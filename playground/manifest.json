@@ -59,7 +59,7 @@
     },
     {
       "path": "core/libraries/registry.py",
-      "bytes": 12666
+      "bytes": 12823
     },
     {
       "path": "core/library_words.py",
@@ -99,7 +99,7 @@
     },
     {
       "path": "core/runner/inline_replacer.py",
-      "bytes": 24193
+      "bytes": 24002
     },
     {
       "path": "core/runner/interactive.py",
@@ -134,6 +134,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 442709,
-  "sha256": "9716389fd5261e9783eeb783ef948fa9bba786f13d57154f7d807799cfd842d9"
+  "total_bytes": 442675,
+  "sha256": "8e798bfc529b5f415159d2f14dd8574f12557663c0b589924da0dd31a76b09d6"
 }
