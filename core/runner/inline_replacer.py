@@ -155,6 +155,11 @@ def _inline_replace(text: str) -> str:
 
     text = re.sub(r"ادخل\s*\(", "input(", text)
     
+    # Core syntax has precedence over optional library aliases (unittest
+    # also defines a spelling for "not").
+    for pat, repl in _LOGICAL_PATTERNS:
+        text = pat.sub(repl, text)
+
     # Library patterns first (more specific, longer names)
     text = re.compile(_library_modules['datetime'].DATETIME_PATTERN).sub(lambda m: f"{_safe(_library_modules['datetime'].DATETIME_FUNCS, m.group(1))}(", text)
     text = re.compile(_library_modules['pathlib'].PATHLIB_PATTERN).sub(lambda m: f"{_safe(_library_modules['pathlib'].PATHLIB_FUNCS, m.group(1))}(", text)

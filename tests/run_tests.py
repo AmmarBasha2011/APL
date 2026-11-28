@@ -94,6 +94,7 @@ def main(argv: list[str]) -> int:
         ("examples list", "test_examples_list.py"),
         ("verifier sample", "test_verifier.py"),
         ("cache and libraries", "test_cache_libraries.py"),
+        ("library isolation", "test_library_isolation.py"),
         ("clear cache", "test_clear_cache.py"),
         ("install safety", "test_install_safety.py"),
         ("companion apps", "test_apps.py"),
