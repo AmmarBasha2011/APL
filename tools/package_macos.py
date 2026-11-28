@@ -48,6 +48,8 @@ with tempfile.TemporaryDirectory() as tmp:
     shutil.copy2(package / "apl", lib / "apl")
     (lib / "apl").chmod(0o755)
     shutil.copytree(package / "APL-Docs", lib / "APL-Docs")
+    # APL's own Python (libraries install their packages into it).
+    shutil.copytree(package / "python", lib / "python", symlinks=True)
     make_icns("apl", lib / "apl.icns")
     bin_dir = root / "usr" / "local" / "bin"
     bin_dir.mkdir(parents=True)

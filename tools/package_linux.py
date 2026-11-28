@@ -30,6 +30,8 @@ with tempfile.TemporaryDirectory() as tmp:
     shutil.copy2(package / "apl", opt / "apl")
     (opt / "apl").chmod(0o755)
     shutil.copytree(package / "APL-Docs", opt / "APL-Docs")
+    # APL's own Python (libraries install their packages into it).
+    shutil.copytree(package / "python", opt / "python", symlinks=True)
     # On PATH.
     bin_dir = root / "usr" / "bin"
     bin_dir.mkdir(parents=True)

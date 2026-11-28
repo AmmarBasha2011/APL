@@ -11,7 +11,7 @@ Which Python runs pip, in order:
      <install folder>/python.
   3. The one APL downloaded earlier into ~/.apl/python.
   4. When APL runs from source (not the single-file program): the Python
-     running it, if it has pip.
+     running it, if it is the default version and has pip.
   5. Otherwise APL downloads a standalone Python once into ~/.apl/python
      (python-build-standalone, checked against the release's SHA256SUMS).
 
@@ -87,7 +87,8 @@ def find_python():
         python = _python_in(folder)
         if python and _works(python):
             return python
-    if not _frozen() and _works(sys.executable):
+    if (not _frozen() and '%d.%d' % sys.version_info[:2] == DEFAULT_PYTHON
+            and _works(sys.executable)):
         return Path(sys.executable)
     return None
 
