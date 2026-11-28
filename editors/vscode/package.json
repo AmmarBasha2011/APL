@@ -2,7 +2,7 @@
   "name": "apl-ammar",
   "displayName": "APL - لغة عمار البرمجية",
   "description": "تلوين واقتراحات للغة APL العربية (عمار)",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "AmmarBasha2011",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
@@ -61,7 +61,12 @@
         "label": "APL Icons (أيقونة ملفات APL)",
         "path": "./icons/apl-icon-theme.json"
       }
-    ]
+    ],
+    "configurationDefaults": {
+      "files.associations": {
+        "*.apl": "apl"
+      }
+    }
   },
   "icon": "icon.png",
   "homepage": "https://github.com/AmmarBasha2011/APL",
