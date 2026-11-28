@@ -88,8 +88,10 @@
         <button id="run" class="primary" disabled>تشغيل ▶</button>
         <button id="clear">مسح</button>
         <select id="examples" aria-label="أمثلة جاهزة">
-          <option value="">أمثلة جاهزة…</option>
+          <option value="">أمثلة جاهزة (أول 200)…</option>
         </select>
+        <input id="exfind" type="text" placeholder="رقم أو اسم مثال (1 إلى 50000)" aria-label="افتح مثال برقمه أو اسمه" size="22">
+        <button id="exopen">افتح</button>
         <span id="status">بيحمّل المحرك…</span>
       </div>
     </div>
@@ -270,10 +272,13 @@ function run() {
   }, 30);
 }
 
+let exampleItems = [];
 async function loadExamples() {
   try {
-    const items = await (await fetch(EXAMPLES_INDEX, { cache: "no-store" })).json();
-    for (const item of items) {
+    exampleItems = await (await fetch(EXAMPLES_INDEX, { cache: "no-store" })).json();
+    // 50000 options would freeze the page: the list shows the first 200,
+    // and the box next to it opens any example by number or name.
+    for (const item of exampleItems.slice(0, 200)) {
       const option = document.createElement("option");
       option.value = item.file;
       option.textContent = item.number + " — " + item.name;
@@ -284,6 +289,37 @@ async function loadExamples() {
     examples.title = "الأمثلة مش متاحة دلوقتي";
   }
 }
+
+function findExample(word) {
+  word = (word || "").trim().toLowerCase();
+  if (!word) return null;
+  if (/^\d+$/.test(word)) {
+    const n = String(parseInt(word, 10));
+    return exampleItems.find((item) => String(parseInt(item.number, 10)) === n) || null;
+  }
+  return exampleItems.find((item) => item.name.toLowerCase() === word || item.file.toLowerCase() === word)
+    || exampleItems.find((item) => item.name.toLowerCase().includes(word)) || null;
+}
+
+document.getElementById("exopen").addEventListener("click", () => {
+  const box = document.getElementById("exfind");
+  const item = findExample(box.value);
+  if (!item) {
+    setStatus("مفيش مثال بالرقم أو الاسم ده", "bad");
+    return;
+  }
+  if (![...examples.options].some((o) => o.value === item.file)) {
+    const option = document.createElement("option");
+    option.value = item.file;
+    option.textContent = item.number + " — " + item.name;
+    examples.appendChild(option);
+  }
+  examples.value = item.file;
+  examples.dispatchEvent(new Event("change"));
+});
+document.getElementById("exfind").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") document.getElementById("exopen").click();
+});
 
 examples.addEventListener("change", async () => {
   const file = examples.value;

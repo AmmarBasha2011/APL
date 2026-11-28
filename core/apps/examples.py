@@ -23,16 +23,20 @@ CACHE = HOME / "examples"
 SAFE_NAME = re.compile(r"^[\w.\- ]+\.apl$", re.UNICODE)
 
 
-def _get(url, timeout=20):
-    request = urllib.request.Request(url, headers={"User-Agent": "APL-examples"})
+def _get(url, timeout=60):
+    request = urllib.request.Request(url, headers={"User-Agent": "APL-examples", "Accept-Encoding": "gzip"})
     with urllib.request.urlopen(request, timeout=timeout) as response:
-        return response.read()
+        raw = response.read()
+        if response.headers.get("Content-Encoding") == "gzip":
+            import gzip
+            raw = gzip.decompress(raw)
+        return raw
 
 
 def index():
     """The example list: fresh when a day old or less, else refetched."""
     cache = HOME / "examples-index.json"
-    fresh = cache.is_file() and time.time() - cache.stat().st_mtime < 86400
+    fresh = cache.is_file() and time.time() - cache.stat().st_mtime < 3600
     if not fresh:
         try:
             data = _get("https://raw.githubusercontent.com/%s/%s/index.json" % (REPO, BRANCH))

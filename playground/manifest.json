@@ -27,7 +27,7 @@
     },
     {
       "path": "core/apps/examples.py",
-      "bytes": 13558
+      "bytes": 13728
     },
     {
       "path": "core/apps/gui.py",
@@ -43,7 +43,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 62302
+      "bytes": 62489
     },
     {
       "path": "core/console_bidi.py",
@@ -134,6 +134,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 441184,
-  "sha256": "21b9bf54b1980f7e23c429ebb14f0963b0a808226fb7b0d3c9790dae99fa21fc"
+  "total_bytes": 441541,
+  "sha256": "cc2dfccfe72ec44a60ddfa43adb8e92247c1a765f61cbb6cd7da4764ef9dcd32"
 }
