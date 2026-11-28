@@ -42,11 +42,19 @@ _METHOD_ALIASES = {
     "إزالة_بادئة": "removeprefix", "إزالة_لاحقة": "removesuffix",
     # Lists, dictionaries and sets
     "مسح_الكل": "clear",
+    # functools caches: .cache_info() and .cache_clear()
+    "معلومات_الكاش": "cache_info", "امسح_الكاش": "cache_clear",
     "المفاتيح": "keys", "القيم": "values", "العناصر": "items",
     "اجلب": "get", "حدّث_القاموس": "update", "أضف_افتراضي": "setdefault",
     "فرق_متماثل": "symmetric_difference", "جزء_من": "issubset",
     "يحوي_كل": "issuperset", "منفصلة": "isdisjoint", "تجاهل_عنصر": "discard",
 }
+# Attribute aliases (no call parentheses). The English names keep working.
+_ATTRIBUTE_ALIASES = {
+    "إصابات": "hits", "إخفاقات": "misses",
+    "أقصى_حجم": "maxsize", "الحجم_الحالي": "currsize",
+}
+_ATTRIBUTE_PATTERN = re.compile(r"\.(" + "|".join(_ATTRIBUTE_ALIASES) + r")(?![\w\u0600-\u06FF])")
 _METHOD_PATTERN = re.compile(r"\." + "(" + "|".join(_METHOD_ALIASES.keys()) + r")\s*\(")
 
 # Type names for isinstance()

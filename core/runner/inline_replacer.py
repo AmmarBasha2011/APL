@@ -6,7 +6,7 @@ Handles all inline text replacements during transpilation
 from core.runner import regex_cache as re
 from core.runner.patterns import (
     TYPE_ALIASES, _TYPE_PATTERN, _INLINE_FUNCS, _INLINE_FUNC_PATTERN,
-    _METHOD_ALIASES, _METHOD_PATTERN, _TYPE_NAMES, _CONSTANTS, _CONSTANT_PATTERN,
+    _METHOD_ALIASES, _METHOD_PATTERN, _ATTRIBUTE_ALIASES, _ATTRIBUTE_PATTERN, _TYPE_NAMES, _CONSTANTS, _CONSTANT_PATTERN,
     _LOGICAL_PATTERNS, _KW_ALIASES, _IO_ALIASES, _IO_PATTERN, _UDF_NAMES
 )
 try:  # APL ships no libraries: these keyword tables are optional.
@@ -137,6 +137,8 @@ def _inline_replace(text: str) -> str:
     text = re.sub(r"'''[\s\S]*?'''", _save, text)
     text = re.sub(r'"[^"]*"', _save, text)
     text = re.sub(r"'[^']*'", _save, text)
+
+    text = _ATTRIBUTE_PATTERN.sub(lambda m: '.' + _ATTRIBUTE_ALIASES[m.group(1)], text)
 
     # Type hints: translate Arabic types in function signatures
     for arabic_type, english_type in _TYPE_NAMES.items():

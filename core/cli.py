@@ -925,13 +925,13 @@ EXAMPLES_BRANCH = 'main'
 
 
 def _examples_index(force=False):
-    """The example list published in APL-Examples, cached for a day."""
+    """The example list published in APL-Examples, cached for an hour."""
     import json
     import time
     import urllib.error
     import urllib.request
     cache = _library_folder().parent / 'examples-index.json'
-    if not force and cache.is_file() and time.time() - cache.stat().st_mtime < 86400:
+    if not force and cache.is_file() and time.time() - cache.stat().st_mtime < 3600:
         try:
             return json.loads(cache.read_text(encoding='utf-8'))
         except ValueError:
@@ -954,6 +954,21 @@ def _examples_index(force=False):
     except OSError:
         pass
     return data
+
+
+def _fetch_example_file(item):
+    """Download one example file. Returns (bytes, None) or (None, error)."""
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+    url = (f'https://raw.githubusercontent.com/{EXAMPLES_REPO}/{EXAMPLES_BRANCH}/'
+           f'examples/{urllib.parse.quote(item["file"])}')
+    request = urllib.request.Request(url, headers={'User-Agent': 'APL-examples'})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.read(), None
+    except (urllib.error.URLError, OSError) as error:
+        return None, error
 
 
 def _match_example(items, wanted):
@@ -1175,13 +1190,23 @@ def _example(rest):
         close = [entry['name'] for entry in items if rest[1].lower() in entry['name'].lower()][:3]
         hint = f' يمكن تقصد: {"، ".join(close)}' if close else ''
         return _error(f'مفيش مثال بالرقم أو الاسم ده: {rest[1]}.{hint}')
-    url = (f'https://raw.githubusercontent.com/{EXAMPLES_REPO}/{EXAMPLES_BRANCH}/'
-           f'examples/{item["file"]}')
-    request = urllib.request.Request(url, headers={'User-Agent': 'APL-examples'})
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            data = response.read()
-    except (urllib.error.URLError, OSError) as error:
+    data, error = _fetch_example_file(item)
+    if data is None and getattr(error, 'code', None) == 404:
+        # The index on this machine is older than the repository (the examples
+        # were renumbered or renamed): fetch the current index and match again.
+        try:
+            fresh = _examples_index(force=True)
+        except RuntimeError as refresh_error:
+            return _error(f'تعذر تنزيل المثال: {error}. وتعذر تحديث القائمة: {refresh_error}')
+        again = _match_example(fresh, rest[1])
+        if again is None:
+            return _error(f'القائمة اتحدّثت ومفيش مثال بالرقم أو الاسم ده: {rest[1]}. '
+                          'شوف الأرقام الحالية بـ: عمار مثال قائمة')
+        if again.get('file') != item.get('file'):
+            print(f'القائمة كانت قديمة واتحدّثت. المثال دلوقتي: {again["number"]}. {again["name"]}')
+        item = again
+        data, error = _fetch_example_file(item)
+    if data is None:
         return _error(f'تعذر تنزيل المثال: {error}')
     target = Path(item['file'])
     target.write_bytes(data)

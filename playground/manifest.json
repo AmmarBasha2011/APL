@@ -43,7 +43,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 60989
+      "bytes": 62302
     },
     {
       "path": "core/console_bidi.py",
@@ -99,7 +99,7 @@
     },
     {
       "path": "core/runner/inline_replacer.py",
-      "bytes": 23873
+      "bytes": 24002
     },
     {
       "path": "core/runner/interactive.py",
@@ -111,7 +111,7 @@
     },
     {
       "path": "core/runner/patterns.py",
-      "bytes": 16529
+      "bytes": 16999
     },
     {
       "path": "core/runner/regex_cache.py",
@@ -134,6 +134,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 439272,
-  "sha256": "702f2dd2ca009bb3480496a75fbbffa97bb99395529cd95ec8bccc402bb98ce6"
+  "total_bytes": 441184,
+  "sha256": "21b9bf54b1980f7e23c429ebb14f0963b0a808226fb7b0d3c9790dae99fa21fc"
 }
