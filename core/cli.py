@@ -519,7 +519,12 @@ def _pip_command():
             parts = [part[1:-1] if len(part) > 1 and part[0] == part[-1]
                      and part[0] in '"\'' else part for part in parts]
         return parts
-    return [sys.executable, '-m', 'pip', 'install']
+    from core import pyenv
+    try:
+        return pyenv.pip_command()
+    except Exception as error:
+        print(f'  تعذر تجهيز Python الخاص بـ APL: {error}', file=sys.stderr)
+        raise OSError(str(error))
 
 
 _PIP_SPEC = re.compile(
@@ -542,15 +547,36 @@ def _install_python_deps(requires):
         return not bad
     print('  بنسطّب حزم Python: ' + '، '.join(requires))
     try:
+        from core import pyenv
         result = subprocess.run(_pip_command() + requires, capture_output=True,
-                                text=True, encoding='utf-8', errors='replace')
+                                text=True, encoding='utf-8', errors='replace',
+                                env=pyenv.clean_env())
     except OSError as error:
         print(f'  تعذر تشغيل pip: {error}', file=sys.stderr)
         print('  سطّبها بنفسك: pip install ' + ' '.join(requires), file=sys.stderr)
         return False
+    if result.returncode != 0 and len(requires) > 1:
+        # One package with no build for this Python must not block the rest:
+        # retry them one by one and name the ones that failed.
+        failed = []
+        for item in requires:
+            single = subprocess.run(_pip_command() + [item], capture_output=True,
+                                    text=True, encoding='utf-8', errors='replace',
+                                    env=pyenv.clean_env())
+            if single.returncode != 0:
+                failed.append(item)
+                result = single
+        if failed and len(failed) < len(requires):
+            print('  اتسطّبت الحزم، ما عدا: ' + '، '.join(failed), file=sys.stderr)
+            print('  الحزم دي مش متاحة لـ Python بتاع APL (' + pyenv.DEFAULT_PYTHON
+                  + ') أو فيها مشكلة. المكتبة اتسطبت وباقي حزمها شغالة.', file=sys.stderr)
+            for line in (result.stderr or result.stdout or '').strip().splitlines()[-2:]:
+                print('  ' + line, file=sys.stderr)
+            return False
+        requires = failed or requires
     if result.returncode != 0:
-        print('  فشل تثبيت حزم Python. المكتبة اتسطبت، بس محتاجة الحزم دي. '
-              'جرّب: pip install ' + ' '.join(requires), file=sys.stderr)
+        print('  فشل تثبيت حزم Python. المكتبة اتسطبت، بس محتاجة الحزم دي: '
+              + ' '.join(requires), file=sys.stderr)
         for line in (result.stderr or result.stdout or '').strip().splitlines()[-3:]:
             print('  ' + line, file=sys.stderr)
         return False
@@ -1297,6 +1323,8 @@ def _library(rest):
 def main(argv=None):
     """نقطة الدخول: يقرأ الأمر وينفذه ويرجع رمز الخروج."""
     _configure_console()
+    from core import pyenv as _pyenv
+    _pyenv.activate()
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv:
         if sys.stdin.isatty():

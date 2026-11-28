@@ -36,6 +36,7 @@ Name: "associate"; Description: "فتح ملفات .apl بـ APL"; Flags: checke
 Source: "{#SourceDir}\apl.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\apl.exe"; DestDir: "{app}"; DestName: "عمار.exe"; Flags: ignoreversion
 Source: "{#SourceDir}\APL-Docs\*"; DestDir: "{app}\APL-Docs"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#SourceDir}\python\*"; DestDir: "{app}\python"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#SourceDir}\icons\*.ico"; DestDir: "{app}\icons"; Flags: ignoreversion
 
 [Icons]

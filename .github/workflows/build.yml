@@ -44,7 +44,18 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
+
+      # بايثون 3.14 جوه APL نفسها: المثبّتات بتشيله معاها، فالمكتبات بتسطّب
+      # اعتمادياتها في بيئة APL من غير بايثون على الجهاز.
+      - name: بايثون داخل APL
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p package
+          python tools/fetch_python.py package/python 3.14
 
       - name: نسخة من التوثيق (للتشغيل بدون نت)
         uses: actions/checkout@v4
@@ -117,6 +128,13 @@ jobs:
           "./package/apl$ext" شغل hello.apl
           "./package/apl$ext" مكتبة قائمة | head -n 1
           "./package/apl$ext" فحص hello.apl
+          # A library's Python packages install into APL's own Python, with no system Python involved.
+          export APL_HOME="$PWD/apl-home-test"
+          "./package/apl$ext" مكتبة تحميل pygdeep
+          test -d "$APL_HOME/site-packages/pygments"
+          test ! -d "$APL_HOME/python"
+          printf 'استورد pygments\nاطبع pygments.__version__\n' > deps.apl
+          "./package/apl$ext" شغل deps.apl
 
       - name: اختبار البرامج المرافقة
         shell: bash
