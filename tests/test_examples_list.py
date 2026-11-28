@@ -79,6 +79,42 @@ def main() -> int:
         check("number %s does not match by prefix" % wanted, cli._match_example(sparse, wanted) is None)
     check("a name still matches by part", cli._match_example(sparse, "ex-155")["number"] == "155")
 
+    # A stale cached index (examples renumbered since) must refresh and retry, not 404.
+    import urllib.error
+    old_items = [{"number": "155", "name": "old", "file": "155-old.apl", "summary": "s"}]
+    new_items = [{"number": "155", "name": "new", "file": "155-new.apl", "summary": "s"}]
+    calls = []
+    real_index, real_fetch = cli._examples_index, cli._fetch_example_file
+    def fake_index(force=False):
+        return new_items if force else old_items
+    def fake_fetch(item):
+        calls.append(item["file"])
+        if item["file"] == "155-old.apl":
+            return None, urllib.error.HTTPError("u", 404, "Not Found", None, None)
+        return "print".encode(), None
+    cli._examples_index, cli._fetch_example_file = fake_index, fake_fetch
+    try:
+        import os, tempfile
+        here = os.getcwd(); os.chdir(tempfile.mkdtemp())
+        code = cli._example(["حمل", "155"])
+        os.chdir(here)
+    finally:
+        cli._examples_index, cli._fetch_example_file = real_index, real_fetch
+    check("a 404 from a stale index refreshes it and retries", code == 0 and calls == ["155-old.apl", "155-new.apl"], str(calls))
+
+    # functools cache info has Arabic names; the English ones keep working.
+    import subprocess, sys, tempfile, os
+    prog = ("@كاش_مؤقت_دالة\nدالة ف(ن):\n    لو ن < 2:\n        ارجع ن\n    ارجع ف(ن - 1) + ف(ن - 2)\n"
+            "ف(30)\nم = ف.معلومات_الكاش()\nاطبع م.إصابات, م.إخفاقات, م.الحجم_الحالي, ف.cache_info().hits\n"
+            "ف.امسح_الكاش()\nاطبع ف.معلومات_الكاش().الحجم_الحالي\n")
+    handle, path = tempfile.mkstemp(suffix=".apl"); os.close(handle)
+    open(path, "w", encoding="utf-8").write(prog)
+    done = subprocess.run([sys.executable, str(Path(cli.__file__).resolve().parent.parent / "apl.py"), "شغل", path],
+                          capture_output=True, text=True, encoding="utf-8")
+    os.unlink(path)
+    lines = [l.strip("\u202b\u202c ").strip() for l in done.stdout.strip().splitlines()]
+    check("cache_info has Arabic names (hits, misses, size, clear)", lines == ["28 31 31 28", "0"], done.stdout + done.stderr)
+
     print()
     total = len(CHECKS)
     print(f"{total - len(FAILURES)}/{total} example list checks passed")
