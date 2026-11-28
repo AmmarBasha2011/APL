@@ -238,6 +238,20 @@ def substitute_all(text, user_names):
     table pairs described in _vocabulary; both are applied here, so a library
     from any repository works without a line of code added to the language.
     """
+    # Legacy substitute functions and generic vocabulary tables must both
+    # respect identifiers owned by the program. Hide those identifiers from
+    # every library pass, including constants on assignment left-hand sides.
+    import re as _re
+    protected = {}
+    if user_names:
+        pattern = _re.compile(r'(?<![\w.])(' + '|'.join(
+            _re.escape(n) for n in sorted(user_names, key=len, reverse=True)
+            if n.isidentifier()) + r')(?!\w)')
+        def hide(match):
+            token = f'_APL_BOUND_{len(protected)}_'
+            protected[token] = match.group(0)
+            return token
+        text = pattern.sub(hide, text)
     for entry in ENTRIES:
         mod = module(entry)
         substitute = getattr(mod, entry['substitute'], None) if entry.get('substitute') else None
@@ -246,12 +260,18 @@ def substitute_all(text, user_names):
             text = substitute(text)
             continue
         text = _apply_vocabulary(text, mod, entry['name'].upper() + '_')
+    if protected:
+        text = _re.sub(r'_APL_BOUND_\d+_', lambda m: protected.get(m.group(0), m.group(0)), text)
     return text
 
 
 def imports_for(code):
     """Import lines the generated Python needs for the libraries it mentions."""
     from core.runner import regex_cache as re
+    from core.runner.source import protect
+    # Module names mentioned in comments or string literals are not imports.
+    # Retain only code tokens for dependency discovery.
+    code, _, _ = protect(code)
     needs = []
     for entry in ENTRIES:
         check = entry.get('import_check')
