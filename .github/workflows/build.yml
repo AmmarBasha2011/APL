@@ -73,7 +73,13 @@ jobs:
           for pair in "Terminal:terminal" "REPL:repl" "Libraries:libraries" "Docs:docs" "Examples:examples" "Benchmark:benchmark"; do
             label="${pair%%:*}"; sub="${pair##*:}"
             if [ "${{ matrix.artifact }}" = "APL-windows" ]; then
-              printf '@echo off\r\nchcp 65001 >nul\r\n"%%~dp0apl.exe" %s %%*\r\nif errorlevel 1 pause\r\n' "$sub" > "package/APL-$label.cmd"
+              case "$sub" in
+                libraries|docs|examples|benchmark)
+                  # Window apps: start them on their own so no console stays open.
+                  printf '@echo off\r\nchcp 65001 >nul\r\nstart "" "%%~dp0apl.exe" %s %%*\r\n' "$sub" > "package/APL-$label.cmd";;
+                *)
+                  printf '@echo off\r\nchcp 65001 >nul\r\n"%%~dp0apl.exe" %s %%*\r\nif errorlevel 1 pause\r\n' "$sub" > "package/APL-$label.cmd";;
+              esac
             else
               # .command opens in Terminal when double-clicked on a Mac.
               suffix=sh; case "${{ matrix.artifact }}" in APL-macos*) suffix=command;; esac
@@ -95,10 +101,10 @@ jobs:
             printf 'البرامج المرافقة (دوس مرتين على الملف):\n'
             printf '  APL-Terminal   طرفية عادية بتعرض العربي صح\n'
             printf '  APL-REPL       جرب الأوامر مباشرة\n'
-            printf '  APL-Libraries  المكتبات المعتمدة (في المتصفح)\n'
+            printf '  APL-Libraries  المكتبات المعتمدة (نافذة: تثبيت وحذف)\n'
             printf '  APL-Docs       التوثيق بدون نت، وبيتزامن مع الريبو لما فيه نت\n'
             printf '  APL-Examples   تصفح الأمثلة وانسخها وشغلها\n'
-            printf '  APL-Benchmark  قياس سرعة APL\n'
+            printf '  APL-Benchmark  قياس سرعة الجهاز وAPL ونقاط في الآخر\n'
           } > "package/اقرأني.txt"
 
       - name: اختبار الملف التنفيذي

@@ -95,6 +95,15 @@ BODY = """<style>.row{padding:8px 12px;border:1px solid var(--line);border-radiu
 
 
 def run(argv):
+    from core.apps import gui
+    if "--web" not in argv and gui.available():
+        code = run_gui(argv)
+        if code is not None:
+            return code
+    return run_web(argv)
+
+
+def run_web(argv):
     items = index()
     if not items:
         print("مفيش قائمة أمثلة محفوظة ومفيش اتصال بالإنترنت.")
@@ -134,3 +143,159 @@ def run(argv):
     except KeyboardInterrupt:
         pass
     return 0
+
+
+def run_gui(argv):
+    """The desktop window. Returns None when no window can be opened."""
+    from core.apps import gui
+    root = gui.open_root("APL Examples")
+    if root is None:
+        return None
+    import tkinter as tk
+    from tkinter import filedialog
+    P = gui.PAL
+    shell = gui.Shell(root, "أمثلة APL", "تصفح أمثلة لغة عمار وانسخها وشغّلها", "APL")
+    state = {"items": [], "all": [], "current": None, "text": ""}
+
+    # right: the list. left: the example.
+    listing = tk.Frame(shell.body, bg=P["bg"], width=430)
+    listing.pack(side="right", fill="y")
+    listing.pack_propagate(False)
+    tk.Frame(shell.body, bg=P["line"], width=1).pack(side="right", fill="y")
+    detail = tk.Frame(shell.body, bg=P["bg"])
+    detail.pack(side="left", fill="both", expand=True)
+
+    count = gui.Label(listing, "", 10, color=P["muted"], anchor="e")
+
+    def draw_row(c, item, y, w, h, selected):
+        fill = P["card2"] if selected else P["card"]
+        c.create_rectangle(10, y + 5, w - 10, y + h - 5, fill=fill, outline=P["accent"] if selected else P["line"])
+        c.create_text(w - 24, y + h / 2, text=str(item.get("number", "")), fill=P["accent"], anchor="e",
+                      font=gui.font(12, "bold", "mono"))
+        title = item.get("summary") or item.get("name") or item.get("file", "")
+        c.create_text(w - 84, y + h / 2 - 9, text=gui.ar(gui.clip(title, gui.font(12, "bold"), w - 160)),
+                      fill=P["ink"], anchor="e", font=gui.font(12, "bold"))
+        c.create_text(w - 84, y + h / 2 + 12, text=gui.ar(gui.clip(item.get("file", ""), gui.font(9), w - 160)),
+                      fill=P["muted"], anchor="e", font=gui.font(9))
+
+    def select(item):
+        state["current"] = item
+        title.set(item.get("summary") or item.get("name") or item.get("file"))
+        fname.set("%s   ·   %s" % (item.get("number", ""), item.get("file", "")))
+        code.set_code("جاري التحميل...")
+        out.set("")
+        shell.say("جاري جلب المثال...")
+        name = item["file"]
+        shell.background(lambda: code_of(name), lambda text, err: loaded(name, text))
+
+    def loaded(name, text):
+        if not state["current"] or state["current"]["file"] != name:
+            return
+        if text is None:
+            code.set_code("تعذر جلب المثال. اتأكد من الاتصال بالإنترنت.")
+            shell.say("تعذر جلب المثال")
+            return
+        state["text"] = text
+        code.set_code(text)
+        shell.say("%d سطر" % (text.count("\n") + 1))
+
+    vlist = gui.VirtualList(listing, select, draw_row)
+
+    def refilter(word):
+        found = search(state["all"], word)
+        state["items"] = found
+        vlist.set_items(found)
+        count.set("%d مثال" % len(found) if word else "%d مثال في المكتبة" % len(found))
+
+    box = gui.SearchBox(listing, "ابحث: رقم أو اسم أو وصف", refilter)
+    box.pack(fill="x", padx=12, pady=(14, 6))
+    count.pack(fill="x", padx=16)
+    vlist.pack(fill="both", expand=True, pady=(6, 8))
+    shell.register(box, count)
+
+    top = tk.Frame(detail, bg=P["bg"])
+    top.pack(fill="x", padx=24, pady=(20, 8))
+    title = gui.Label(top, "اختار مثال من القائمة", 17, "bold", anchor="e")
+    title.pack(fill="x")
+    fname = gui.Label(top, "", 10, color=P["muted"], anchor="e", kind="mono")
+    fname.pack(fill="x")
+    bar = tk.Frame(detail, bg=P["bg"])
+    bar.pack(fill="x", padx=24, pady=(4, 10))
+
+    def run_current():
+        if not state["text"]:
+            return
+        run_btn.set_enabled(False)
+        run_btn.set_text("بيشتغل...")
+        out.set("بيشتغل...", "dim")
+        text = state["text"]
+
+        def work():
+            started = time.time()
+            with tempfile.TemporaryDirectory() as folder:
+                program = Path(folder) / "example.apl"
+                program.write_text(text, encoding="utf-8")
+                result = common.run_apl(["شغل", str(program)], timeout=30, cwd=folder)
+            return result, time.time() - started
+
+        def done(result, error):
+            run_btn.set_enabled(True)
+            run_btn.set_text("شغّل  (F5)")
+            if error:
+                out.set("خطأ: %s" % error, "err")
+                return
+            (exit_code, output), took = result
+            if exit_code is None:
+                out.set(output + "\n[اتوقف بعد 30 ثانية]", "err")
+            elif exit_code == 0:
+                out.set((output.strip() or "(خلص من غير ناتج)") + "\n\n✓ خلص في %.2f ثانية" % took, "ok")
+            else:
+                out.set(output + "\n[كود الخروج %s]" % exit_code, "err")
+            shell.say("خلص التشغيل في %.2f ثانية" % took)
+        shell.background(work, done)
+
+    def copy_current():
+        if state["text"]:
+            gui.copy_text(root, state["text"])
+            copy_btn.set_text("✓  اتنسخ")
+            root.after(1400, lambda: copy_btn.set_text("نسخ"))
+
+    def save_current():
+        if not state["text"] or not state["current"]:
+            return
+        path = filedialog.asksaveasfilename(defaultextension=".apl", initialfile=state["current"]["file"],
+                                            filetypes=[("APL", "*.apl")])
+        if path:
+            Path(path).write_text(state["text"], encoding="utf-8")
+            shell.say("اتحفظ في " + path)
+
+    run_btn = gui.Btn(bar, "شغّل  (F5)", run_current, "accent", 12, padx=22)
+    run_btn.pack(side="right")
+    copy_btn = gui.Btn(bar, "نسخ", copy_current)
+    copy_btn.pack(side="right", padx=8)
+    save_btn = gui.Btn(bar, "حفظ باسم", save_current)
+    save_btn.pack(side="right")
+    shell.register(title, fname, run_btn, copy_btn, save_btn)
+    code = gui.CodeView(detail, height=14)
+    code.pack(fill="both", expand=True, padx=24)
+    outlabel = gui.Label(detail, "الناتج", 11, "bold", color=P["muted"], anchor="e")
+    outlabel.pack(fill="x", padx=26, pady=(12, 4))
+    out = gui.Output(detail, height=7)
+    out.pack(fill="x", padx=24, pady=(0, 18))
+    shell.register(outlabel)
+    root.bind("<Control-Return>", lambda e: run_current())
+    root.bind("<F5>", lambda e: run_current())
+
+    def loaded_index(items, err):
+        state["all"] = items or []
+        if not state["all"]:
+            count.set("مفيش قائمة أمثلة ومفيش اتصال بالإنترنت")
+            shell.say("مفيش اتصال")
+            return
+        refilter(box.buffer)
+        shell.say("جاهز: %d مثال. Ctrl+Enter للتشغيل" % len(state["all"]))
+        if "--selftest" in argv or os.environ.get("APL_DEMO"):
+            vlist.select(0)
+    shell.say("جاري تحميل القائمة...")
+    shell.background(index, loaded_index)
+    return shell.run("--selftest" in argv)

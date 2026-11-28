@@ -1351,7 +1351,7 @@ def main(argv=None):
         from core.apps import launch
         return launch(command[4:], argv)
     if command == 'example':
-        if not argv:
+        if not argv or all(a.startswith('--') for a in argv):
             from core.apps import launch
             return launch('examples', argv)
         return _example(argv)

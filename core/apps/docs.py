@@ -144,6 +144,15 @@ def render(rel):
 
 
 def run(argv, libraries=False):
+    from core.apps import gui
+    if "--web" not in argv and gui.available():
+        code = run_gui(argv, libraries)
+        if code is not None:
+            return code
+    return run_web(argv, libraries)
+
+
+def run_web(argv, libraries=False):
     prepare_cache()
     status = sync()
     if status["online"]:
@@ -187,3 +196,300 @@ def _shell(rel, items, status):
         else "بدون إنترنت: النسخة المحفوظة على جهازك"
     body = render(rel) + '<p class="muted">%s</p>' % note
     return web.page("APL Docs", body, nav)
+
+
+def library_catalog():
+    """The published libraries: [{name, repo, title}], from the install or GitHub."""
+    path = Path(__file__).resolve().parents[2] / "data" / "libraries.json"
+    bundle = getattr(sys, "_MEIPASS", None)
+    candidates = [path] + ([Path(bundle) / "data" / "libraries.json"] if bundle else []) + [HOME / "libraries-index.json"]
+    for candidate in candidates:
+        try:
+            data = json.loads(candidate.read_text(encoding="utf-8"))
+            if data:
+                return data
+        except (OSError, ValueError):
+            continue
+    try:
+        raw = _get("https://raw.githubusercontent.com/AmmarBasha2011/APL/main/data/libraries.json", 12)
+        HOME.mkdir(parents=True, exist_ok=True)
+        (HOME / "libraries-index.json").write_bytes(raw)
+        return json.loads(raw.decode("utf-8"))
+    except (urllib.error.URLError, OSError, ValueError):
+        return []
+
+
+def installed_names():
+    """Names of the libraries installed on this machine."""
+    from core.libraries import registry
+    home = registry.library_home()
+    names = set()
+    try:
+        for module in registry.installed_modules():
+            names.add(module[:-6] if module.endswith("_funcs") else module)
+        if home.is_dir():
+            names.update(p.name for p in home.iterdir() if p.is_dir())
+    except OSError:
+        pass
+    return names
+
+
+def run_gui(argv, libraries=False):
+    """The desktop window for Docs (and Libraries). None when there is no display."""
+    from core.apps import gui, common
+    root = gui.open_root("APL Libraries" if libraries else "APL Docs")
+    if root is None:
+        return None
+    import re
+    import tkinter as tk
+    P = gui.PAL
+    prepare_cache()
+    shell = gui.Shell(root, "مكتبات APL" if libraries else "توثيق APL",
+                      "المكتبات المعتمدة: تثبيت وحذف وتصفح" if libraries else "التوثيق الرسمي بدون نت، وبيتزامن لما فيه نت",
+                      "APL")
+    state = {"page": None, "pages": [], "text": {}, "tab": "libs" if libraries else "docs",
+             "libs": [], "shown": [], "filter": "all", "cur": None, "word": ""}
+
+    def read_pages():
+        state["pages"] = pages()
+        state["text"] = {}
+        for _, rel in state["pages"]:
+            try:
+                state["text"][rel] = (CACHE / rel).read_text(encoding="utf-8")
+            except OSError:
+                state["text"][rel] = ""
+
+    # ------------------------------------------------------------ docs view
+    docs_view = tk.Frame(shell.body, bg=P["bg"])
+    side = tk.Frame(docs_view, bg=P["panel"], width=300)
+    side.pack(side="right", fill="y")
+    side.pack_propagate(False)
+    tk.Frame(docs_view, bg=P["line"], width=1).pack(side="right", fill="y")
+    reader = gui.RTLText(docs_view)
+    reader.pack(side="left", fill="both", expand=True)
+    navlist = gui.VirtualList(side, lambda item: open_page(item[1]), lambda *a: draw_nav(*a))
+    navlist.ROW = 48
+    nav_count = gui.Label(side, "", 10, color=P["muted"], anchor="e")
+
+    def draw_nav(c, item, y, w, h, selected):
+        title, rel = item
+        if selected:
+            c.create_rectangle(8, y + 4, w - 8, y + h - 4, fill=P["card2"], outline=P["accent"])
+        else:
+            c.create_rectangle(8, y + 4, w - 8, y + h - 4, fill=P["panel"], outline=P["panel"])
+        c.create_text(w - 22, y + h / 2, text=gui.ar(gui.clip(title, gui.font(12, "bold" if selected else "normal"), w - 60)),
+                      fill=P["accent"] if selected else P["ink"], anchor="e",
+                      font=gui.font(12, "bold" if selected else "normal"))
+
+    def open_page(rel):
+        state["page"] = rel
+        reader.set_blocks(gui.parse_markdown(state["text"].get(rel, "")))
+        shell.say("جاهز")
+
+    def doc_filter(word):
+        state["word"] = word
+        needle = word.strip().lower()
+        found = [(t, r) for t, r in state["pages"]
+                 if not needle or needle in t.lower() or needle in state["text"].get(r, "").lower()]
+        navlist.set_items(found)
+        nav_count.set("%d صفحة" % len(found))
+        if found and (not state["page"] or state["page"] not in [r for _, r in found]):
+            navlist.select(0)
+
+    dsearch = gui.SearchBox(side, "ابحث في التوثيق", doc_filter)
+    dsearch.pack(fill="x", padx=10, pady=(14, 4))
+    nav_count.pack(fill="x", padx=14)
+    navlist.pack(fill="both", expand=True, pady=6)
+    sync_btn = None
+
+    def do_sync():
+        sync_btn.set_enabled(False)
+        shell.say("جاري المزامنة...")
+
+        def done(result, error):
+            sync_btn.set_enabled(True)
+            if error or not result["online"]:
+                shell.say("مفيش اتصال: بنعرض النسخة المحفوظة على جهازك")
+                return
+            read_pages()
+            doc_filter(state["word"])
+            if state["page"]:
+                open_page(state["page"])
+            shell.say("متصل: %d ملف اتحدّث، %d زي ما هو" % (len(result["updated"]), result["same"]))
+        shell.background(sync, done)
+
+    sync_btn = gui.Btn(shell.tools, "تحديث التوثيق", do_sync, "chip", 10, padx=12, pady=4)
+    sync_btn.pack(side="left", padx=4)
+    shell.register(dsearch, nav_count, sync_btn)
+
+    # --------------------------------------------------------- libraries view
+    libs_view = tk.Frame(shell.body, bg=P["bg"])
+    lside = tk.Frame(libs_view, bg=P["bg"], width=440)
+    lside.pack(side="right", fill="y")
+    lside.pack_propagate(False)
+    tk.Frame(libs_view, bg=P["line"], width=1).pack(side="right", fill="y")
+    ldetail = tk.Frame(libs_view, bg=P["bg"])
+    ldetail.pack(side="left", fill="both", expand=True)
+
+    def draw_lib(c, item, y, w, h, selected):
+        c.create_rectangle(10, y + 5, w - 10, y + h - 5, fill=P["card2"] if selected else P["card"],
+                           outline=P["accent"] if selected else P["line"])
+        on = item["name"] in state["installed"]
+        c.create_oval(w - 30, y + h / 2 - 6, w - 18, y + h / 2 + 6, fill=P["accent"] if on else P["line"], outline="")
+        c.create_text(w - 44, y + h / 2 - 10, text=item["name"], fill=P["ink"], anchor="e", font=gui.font(13, "bold", "mono"))
+        sub = ("مثبتة  ·  " if on else "") + (item.get("title") or "")
+        c.create_text(w - 44, y + h / 2 + 13, text=gui.ar(gui.clip(sub, gui.font(10), w - 100)), fill=P["muted"],
+                      anchor="e", font=gui.font(10))
+
+    def lib_select(item):
+        state["cur"] = item
+        ltitle.set(item["name"])
+        lsub.set(item.get("title") or "")
+        lrepo.set("github.com/" + item.get("repo", ""))
+        refresh_lib_buttons()
+        lout.set("")
+        shell.say(item["name"])
+
+    def refresh_lib_buttons():
+        item = state["cur"]
+        if not item:
+            return
+        on = item["name"] in state["installed"]
+        install_btn.set_text("إعادة التثبيت" if on else "تثبيت المكتبة")
+        remove_btn.set_enabled(on)
+        lstatus.set("مثبتة على جهازك" if on else "مش مثبتة")
+        lstatus.configure(fg=P["accent"] if on else P["muted"])
+
+    def lib_run(args, label):
+        item = state["cur"]
+        if not item:
+            return
+        install_btn.set_enabled(False)
+        remove_btn.set_enabled(False)
+        lout.set(label + "...", "dim")
+        shell.say(label + "...")
+        name = item["name"]
+
+        def done(result, error):
+            install_btn.set_enabled(True)
+            state["installed"] = installed_names()
+            llist.redraw()
+            refresh_lib_buttons()
+            if error:
+                lout.set("خطأ: %s" % error, "err")
+                return
+            code, output = result
+            lout.set((output.strip() or "خلص") + ("" if code == 0 else "\n[كود الخروج %s]" % code),
+                     "ok" if code == 0 else "err")
+            shell.say("خلص: " + name)
+        shell.background(lambda: common.run_apl(args + [name], timeout=300), done)
+
+    def lib_filter(word=None):
+        if word is not None:
+            state["word"] = word
+        needle = state["word"].strip().lower()
+        found = []
+        for item in state["libs"]:
+            on = item["name"] in state["installed"]
+            if state["filter"] == "on" and not on or state["filter"] == "off" and on:
+                continue
+            blob = (item["name"] + " " + str(item.get("title")) + " " + str(item.get("repo"))).lower()
+            if needle and needle not in blob:
+                continue
+            found.append(item)
+        state["shown"] = found
+        llist.set_items(found)
+        lcount.set("%d مكتبة" % len(found))
+
+    lsearch = gui.SearchBox(lside, "ابحث في المكتبات", lib_filter)
+    lsearch.pack(fill="x", padx=12, pady=(14, 6))
+    chips = tk.Frame(lside, bg=P["bg"])
+    chips.pack(fill="x", padx=12)
+    chip_btns = {}
+
+    def set_filter(kind):
+        state["filter"] = kind
+        for key, btn in chip_btns.items():
+            btn.configure(fg=P["accent"] if key == kind else P["ink"])
+        lib_filter()
+    for key, text in (("off", "غير مثبتة"), ("on", "مثبتة"), ("all", "الكل")):
+        b = gui.Btn(chips, text, lambda k=key: set_filter(k), "chip", 10, padx=12, pady=4)
+        b.pack(side="right", padx=3)
+        chip_btns[key] = b
+    shell.register(*chip_btns.values())
+    lcount = gui.Label(lside, "", 10, color=P["muted"], anchor="e")
+    lcount.pack(fill="x", padx=16, pady=(8, 0))
+    llist = gui.VirtualList(lside, lib_select, draw_lib)
+    llist.ROW = 62
+    llist.pack(fill="both", expand=True, pady=(6, 8))
+    shell.register(lsearch, lcount)
+
+    ltop = tk.Frame(ldetail, bg=P["bg"])
+    ltop.pack(fill="x", padx=24, pady=(22, 6))
+    ltitle = gui.Label(ltop, "اختار مكتبة", 20, "bold", anchor="e", kind="mono")
+    ltitle.pack(fill="x")
+    lsub = gui.Label(ltop, "", 12, color=P["muted"], anchor="e")
+    lsub.pack(fill="x", pady=(2, 0))
+    lrepo = gui.Label(ltop, "", 10, color=P["blue"], anchor="e", kind="mono", cursor="hand2")
+    lrepo.pack(fill="x", pady=(4, 0))
+    lrepo.bind("<Button-1>", lambda e: state["cur"] and gui.open_url("https://github.com/" + state["cur"].get("repo", "")))
+    lstatus = gui.Label(ltop, "", 11, "bold", color=P["muted"], anchor="e")
+    lstatus.pack(fill="x", pady=(10, 0))
+    lbar = tk.Frame(ldetail, bg=P["bg"])
+    lbar.pack(fill="x", padx=24, pady=10)
+    install_btn = gui.Btn(lbar, "تثبيت المكتبة", lambda: lib_run(["مكتبة", "تحميل"], "جاري التثبيت"), "accent", 12, padx=22)
+    install_btn.pack(side="right")
+    remove_btn = gui.Btn(lbar, "حذف", lambda: lib_run(["مكتبة", "حذف"], "جاري الحذف"))
+    remove_btn.pack(side="right", padx=8)
+    web_btn = gui.Btn(lbar, "فتح على GitHub", lambda: state["cur"] and gui.open_url("https://github.com/" + state["cur"].get("repo", "")))
+    web_btn.pack(side="right")
+    lout_label = gui.Label(ldetail, "السجل", 11, "bold", color=P["muted"], anchor="e")
+    lout_label.pack(fill="x", padx=26, pady=(10, 4))
+    lout = gui.Output(ldetail, height=12)
+    lout.pack(fill="both", expand=True, padx=24, pady=(0, 18))
+    shell.register(ltitle, lsub, lrepo, lstatus, install_btn, remove_btn, web_btn, lout_label)
+
+    # ------------------------------------------------------------------ tabs
+    tabs = tk.Frame(shell.tools, bg=P["panel"])
+    tabs.pack(side="left", padx=(0, 12))
+    tab_btns = {}
+
+    def show(tab):
+        state["tab"] = tab
+        docs_view.pack_forget()
+        libs_view.pack_forget()
+        (libs_view if tab == "libs" else docs_view).pack(fill="both", expand=True)
+        for key, btn in tab_btns.items():
+            btn.configure(fg=P["accent"] if key == tab else P["ink"])
+        sync_btn.pack_forget() if tab == "libs" else sync_btn.pack(side="left", padx=4)
+        if tab == "docs" and not state["page"] and state["pages"]:
+            doc_filter("")
+        if tab == "docs":
+            shell.say("التوثيق")
+    for key, text in (("docs", "التوثيق"), ("libs", "المكتبات")):
+        b = gui.Btn(tabs, text, lambda k=key: show(k), "chip", 11, padx=16, pady=5)
+        b.pack(side="left", padx=3)
+        tab_btns[key] = b
+    shell.register(*tab_btns.values())
+
+    # ----------------------------------------------------------------- start
+    read_pages()
+    state["installed"] = installed_names()
+    if not state["pages"]:
+        shell.say("مفيش نسخة محلية من التوثيق. بنحاول نزامن...")
+    doc_filter("")
+    if libraries:
+        for _, rel in state["pages"]:
+            if "مكتب" in rel:
+                open_page(rel)
+
+    def libs_loaded(items, error):
+        state["libs"] = sorted(items or [], key=lambda i: i["name"])
+        state["installed"] = installed_names()
+        lib_filter()
+        if state["libs"] and (os.environ.get("APL_DEMO") or "--selftest" in argv):
+            llist.select(0)
+    shell.background(library_catalog, libs_loaded)
+    show("libs" if libraries else "docs")
+    root.after(300, do_sync)
+    return shell.run("--selftest" in argv)
