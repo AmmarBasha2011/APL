@@ -940,6 +940,9 @@ def _match_example(items, wanted):
     for item in items:
         if str(item.get('number')).lstrip('0') == wanted.lstrip('0'):
             return item
+    if wanted.isdigit():
+        # A number is a number: 15 must never fall back to 152 by prefix.
+        return None
     for item in items:
         if item.get('file', '').lower() == lowered or item.get('name', '').lower() == lowered:
             return item
@@ -1136,6 +1139,13 @@ def _example(rest):
         return _error('حدد رقم أو اسم المثال. مثال: عمار مثال حمل 1')
     item = _match_example(items, rest[1])
     if item is None:
+        if rest[1].strip().isdigit():
+            wanted = int(rest[1])
+            nums = [(abs(int(str(e["number"]).lstrip('0') or 0) - wanted), e) for e in items
+                    if str(e.get('number')).isdigit()]
+            near = [f'{e["number"]} ({e["name"]})' for _, e in sorted(nums, key=lambda x: x[0])[:3]]
+            hint = f' أقرب أرقام موجودة: {"، ".join(near)}.' if near else ''
+            return _error(f'مفيش مثال برقم {rest[1]}.{hint} شوف الأرقام بـ: عمار مثال قائمة')
         close = [entry['name'] for entry in items if rest[1].lower() in entry['name'].lower()][:3]
         hint = f' يمكن تقصد: {"، ".join(close)}' if close else ''
         return _error(f'مفيش مثال بالرقم أو الاسم ده: {rest[1]}.{hint}')

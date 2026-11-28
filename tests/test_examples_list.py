@@ -70,6 +70,15 @@ def main() -> int:
 
     check("the search helper ignores an empty word", cli._search_examples(items, "  ") == [])
 
+    # A number matches exactly: 15 is never 152, and missing numbers say so.
+    sparse = [{"number": n, "name": "ex-" + n, "file": n + "-ex.apl", "summary": ""}
+              for n in ("06", "11", "152", "155", "1000")]
+    check("exact number matches", cli._match_example(sparse, "152")["number"] == "152")
+    check("leading zeros still match", cli._match_example(sparse, "6")["number"] == "06")
+    for wanted in ("1", "10", "15", "100", "15"):
+        check("number %s does not match by prefix" % wanted, cli._match_example(sparse, wanted) is None)
+    check("a name still matches by part", cli._match_example(sparse, "ex-155")["number"] == "155")
+
     print()
     total = len(CHECKS)
     print(f"{total - len(FAILURES)}/{total} example list checks passed")
