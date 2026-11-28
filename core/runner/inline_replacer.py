@@ -157,8 +157,7 @@ def _inline_replace(text: str) -> str:
     
     # Core syntax has precedence over optional library aliases (unittest
     # also defines a spelling for "not").
-    for pat, repl in _LOGICAL_PATTERNS:
-        text = pat.sub(repl, text)
+    text = re.sub(r"(?<![\w\u0600-\u06FF])ليس(?![\w\u0600-\u06FF])", "not", text)
 
     # Library patterns first (more specific, longer names)
     text = re.compile(_library_modules['datetime'].DATETIME_PATTERN).sub(lambda m: f"{_safe(_library_modules['datetime'].DATETIME_FUNCS, m.group(1))}(", text)
