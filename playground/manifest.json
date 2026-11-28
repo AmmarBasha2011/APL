@@ -43,7 +43,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 58316
+      "bytes": 58861
     },
     {
       "path": "core/console_bidi.py",
@@ -66,6 +66,10 @@
       "bytes": 1574
     },
     {
+      "path": "core/pipnames.py",
+      "bytes": 2692
+    },
+    {
       "path": "core/runner/__init__.py",
       "bytes": 496
     },
@@ -83,7 +87,7 @@
     },
     {
       "path": "core/runner/execution.py",
-      "bytes": 6849
+      "bytes": 7866
     },
     {
       "path": "core/runner/fastpath.py",
@@ -99,7 +103,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 64410
+      "bytes": 64556
     },
     {
       "path": "core/runner/patterns.py",
@@ -118,10 +122,14 @@
       "bytes": 20874
     },
     {
+      "path": "core/testing.py",
+      "bytes": 5761
+    },
+    {
       "path": "data/library_words.json",
       "bytes": 51477
     }
   ],
-  "total_bytes": 419616,
-  "sha256": "caf149b539ec55e48b821f6ac93f5e54ad7e5d953ff2076dda712b2cc6df8d05"
+  "total_bytes": 429777,
+  "sha256": "d19b3aaa785f5c8f42ee8dc418afc036592dcfea16a2623e417e58dad532afc9"
 }

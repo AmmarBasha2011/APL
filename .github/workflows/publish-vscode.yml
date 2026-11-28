@@ -1,0 +1,41 @@
+name: Publish VS Code extension
+
+# Publishes editors/vscode to the Visual Studio Marketplace with Trusted
+# Publishing (OIDC): no token is stored in this repository.
+# Run it by pushing a tag like vscode-v1.0.0, or by hand from the Actions tab.
+# One-time setup (done once on the Marketplace site) is in editors/vscode/PUBLISHING.md.
+on:
+  push:
+    tags: ['vscode-v*']
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Package the extension
+        working-directory: editors/vscode
+        run: npx --yes @vscode/vsce package -o apl-ammar.vsix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apl-ammar-vsix
+          path: editors/vscode/apl-ammar.vsix
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish
+        working-directory: editors/vscode
+        run: npx --yes @vscode/vsce publish --oidc

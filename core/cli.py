@@ -64,6 +64,7 @@ ALIASES = {
     'توثيق': 'app-docs', 'docs': 'app-docs',
     'معرض-المكتبات': 'app-libraries', 'libraries': 'app-libraries',
     'قياس': 'app-benchmark', 'benchmark': 'app-benchmark',
+    'اختبار': 'test', 'اختبارات': 'test', 'test': 'test',
     'مصحح': 'debug', 'مصحّح': 'debug', 'debug': 'debug',
     # English spellings
     'run': 'run', 'check': 'check', 'transpile': 'transpile', 'repl': 'repl',
@@ -529,7 +530,8 @@ _PIP_SPEC = re.compile(
 def _install_python_deps(requires):
     """Install a library's Python packages; True when they are in place."""
     import subprocess
-    requires = [item.strip() for item in requires if isinstance(item, str) and item.strip()]
+    from core.pipnames import pip_requirements
+    requires = pip_requirements(requires)
     # A requirement is data from a manifest: it must be a plain package spec,
     # never something pip would read as an option or a URL/path to fetch.
     bad = [item for item in requires if not _PIP_SPEC.match(item)]
@@ -627,14 +629,16 @@ def _install_from_folder(source, name_hint=None, origin=None, deps=True):
         print(f'  {title}')
     requires = meta.get('requires') or []
     if requires:
-        print('  محتاجة من Python: ' + '، '.join(requires))
+        from core.pipnames import pip_requirements
+        print('  محتاجة من Python: ' + '، '.join(pip_requirements(requires)))
         if deps:
             _install_python_deps(requires)
         else:
             # Installing packages is the user's decision, not a side effect of
             # installing a library: say the command, or offer the flag.
+            from core.pipnames import pip_requirements
             print('  اتخطّى تسطيب الحزم (--بدون-اعتمادات). لو مش متسطبة: pip install ' + ' '.join(
-                requirement.split('>')[0].split('=')[0] for requirement in requires))
+                requirement.split('>')[0].split('=')[0] for requirement in pip_requirements(requires)))
     libraries = [name for name in (meta.get('libraries') or []) if isinstance(name, str)]
     if libraries:
         from core.libraries.registry import ENTRIES
@@ -822,7 +826,8 @@ def _library_lock():
         print(line)
         requires = entry.get('requires') or []
         if requires:
-            print('    محتاجة من Python: ' + '، '.join(requires))
+            from core.pipnames import pip_requirements
+            print('    محتاجة من Python: ' + '، '.join(pip_requirements(requires)))
     print(f'مكان القفل: {_lock_path()}')
     print('رجّع كل حاجة زي ما هي بـ: عمار مكتبة استعادة')
     return 0
@@ -1304,7 +1309,9 @@ def main(argv=None):
     if command is None:
         if first.endswith('.apl') or Path(first).is_file():
             return _run([first, *argv])
-        return _error(f'أمر غير معروف: {first}. اكتب: عمار مساعدة')
+        close = difflib.get_close_matches(first, list(ALIASES), n=1, cutoff=.6)
+        hint = f'\nهل تقصد: {close[0]}؟' if close else ''
+        return _error(f'أمر غير معروف: {first}.{hint}\nاكتب: عمار مساعدة')
     if command == 'run':
         return _run(argv)
     if command == 'check':
@@ -1361,6 +1368,9 @@ def main(argv=None):
         return _path(argv)
     if command == 'build':
         return _build(argv)
+    if command == 'test':
+        from core.testing import main as _test_main
+        return _test_main(argv)
     if command == 'trace':
         return _debug(argv, interactive=False)
     if command == 'debug':

@@ -4,7 +4,7 @@
   "description": "تلوين واقتراحات للغة APL العربية (عمار)",
   "version": "1.0.0",
   "publisher": "AmmarBasha2011",
-  "license": "PSF-2.0",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "vscode": "^1.75.0"
   },
@@ -50,5 +50,18 @@
         "path": "./snippets/apl.json"
       }
     ]
+  },
+  "icon": "icon.png",
+  "homepage": "https://github.com/AmmarBasha2011/APL",
+  "bugs": {
+    "url": "https://github.com/AmmarBasha2011/APL/issues"
+  },
+  "galleryBanner": {
+    "color": "#1e1e2e",
+    "theme": "dark"
+  },
+  "scripts": {
+    "package": "vsce package",
+    "publish": "vsce publish"
   }
 }
