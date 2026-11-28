@@ -64,6 +64,7 @@ ALIASES = {
     'توثيق': 'app-docs', 'docs': 'app-docs',
     'معرض-المكتبات': 'app-libraries', 'libraries': 'app-libraries',
     'قياس': 'app-benchmark', 'benchmark': 'app-benchmark',
+    'اختبار': 'test', 'اختبارات': 'test', 'test': 'test',
     'مصحح': 'debug', 'مصحّح': 'debug', 'debug': 'debug',
     # English spellings
     'run': 'run', 'check': 'check', 'transpile': 'transpile', 'repl': 'repl',
@@ -1308,7 +1309,9 @@ def main(argv=None):
     if command is None:
         if first.endswith('.apl') or Path(first).is_file():
             return _run([first, *argv])
-        return _error(f'أمر غير معروف: {first}. اكتب: عمار مساعدة')
+        close = difflib.get_close_matches(first, list(ALIASES), n=1, cutoff=.6)
+        hint = f'\nهل تقصد: {close[0]}؟' if close else ''
+        return _error(f'أمر غير معروف: {first}.{hint}\nاكتب: عمار مساعدة')
     if command == 'run':
         return _run(argv)
     if command == 'check':
@@ -1365,6 +1368,9 @@ def main(argv=None):
         return _path(argv)
     if command == 'build':
         return _build(argv)
+    if command == 'test':
+        from core.testing import main as _test_main
+        return _test_main(argv)
     if command == 'trace':
         return _debug(argv, interactive=False)
     if command == 'debug':
