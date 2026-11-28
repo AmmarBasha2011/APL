@@ -937,10 +937,14 @@ def _examples_index(force=False):
         except ValueError:
             pass
     url = (f'https://raw.githubusercontent.com/{EXAMPLES_REPO}/{EXAMPLES_BRANCH}/index.json')
-    request = urllib.request.Request(url, headers={'User-Agent': 'APL-examples'})
+    request = urllib.request.Request(url, headers={'User-Agent': 'APL-examples', 'Accept-Encoding': 'gzip'})
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            data = json.loads(response.read().decode('utf-8'))
+        with urllib.request.urlopen(request, timeout=60) as response:
+            raw = response.read()
+            if response.headers.get('Content-Encoding') == 'gzip':
+                import gzip
+                raw = gzip.decompress(raw)
+            data = json.loads(raw.decode('utf-8'))
     except (urllib.error.URLError, OSError, ValueError) as error:
         if cache.is_file():
             try:
