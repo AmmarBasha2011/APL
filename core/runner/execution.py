@@ -69,6 +69,26 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         matches = difflib.get_close_matches(error.name, names, n=1, cutoff=.65)
         if matches:
             text += '\nهل تقصد: ' + matches[0] + '؟'
+    # Did-you-mean for a misspelled attribute or a missing local module.
+    if isinstance(error, AttributeError) and getattr(error, 'name', None) \
+            and getattr(error, 'obj', None) is not None:
+        try:
+            options = [n for n in dir(error.obj) if not n.startswith('_')]
+        except Exception:
+            options = []
+        found = difflib.get_close_matches(error.name, options, n=1, cutoff=.6)
+        if found:
+            text += '\nهل تقصد: ' + found[0] + '؟'
+    if isinstance(error, ModuleNotFoundError) and error.name:
+        try:
+            here = Path(filename).resolve().parent
+            local = [p.stem for p in here.glob('*.apl')] + \
+                    [p.name for p in here.iterdir() if p.is_dir() and (p / '__init__.apl').is_file()]
+        except (OSError, ValueError):
+            local = []
+        found = difflib.get_close_matches(error.name.split('.')[0], local, n=1, cutoff=.6)
+        if found:
+            text += '\nهل تقصد: ' + found[0] + '؟'
     # A word that belongs to a library says which one, so the fix is an install
     # rather than a rewrite. The language itself ships no vocabulary.
     from core.library_words import hint as _library_hint
