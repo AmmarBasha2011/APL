@@ -31,7 +31,8 @@ RUNTIME_MODULES = ['sys', 'builtins', 'pathlib', 'zoneinfo', 'decimal',
                    'operator', 'pprint']
 #: The runtime string uses these as well.
 RUNTIME_MODULES += ['core.apps', 'core.apps.web', 'core.apps.common', 'core.apps.terminal',
-                    'core.apps.docs', 'core.apps.examples', 'core.apps.bench', 'core.console_bidi']
+                    'core.apps.docs', 'core.apps.examples', 'core.apps.bench', 'core.console_bidi',
+                    'core.apps.gui', 'core.apps.bench_tests', 'tkinter', 'tkinter.font', 'tkinter.filedialog']
 RUNTIME_MODULES += ['datetime', 'time', 'os', 'shutil', 'json']
 
 
@@ -51,6 +52,8 @@ def main():
     for name in ('registry.json', 'index.json'):
         if (DATA / name).is_file():
             command += ['--add-data', f'core/libraries/{name}{separator}core/libraries']
+    if (ROOT / 'data' / 'libraries.json').is_file():
+        command += ['--add-data', f'data/libraries.json{separator}data']
     for module in RUNTIME_MODULES:
         command += ['--hidden-import', module]
     for module in bundled_modules():

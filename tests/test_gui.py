@@ -1,0 +1,70 @@
+"""Window apps: the shared toolkit helpers, the benchmark scoring and its test list."""
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+os.environ["APL_HOME"] = tempfile.mkdtemp(prefix="aplhome")
+
+from core.apps import bench, bench_tests, common, gui  # noqa: E402
+
+failures = []
+
+
+def check(name, ok, detail=""):
+    if not ok:
+        failures.append(name)
+        print("FAIL", name, detail)
+
+
+# Arabic goes through shaping and reordering; plain text is untouched.
+gui.STATE["visual"] = True
+check("latin untouched", gui.ar("hello") == "hello")
+check("arabic changed", gui.ar("مرحبا") != "مرحبا")
+gui.STATE["visual"] = False
+check("native mode untouched", gui.ar("مرحبا") == "مرحبا")
+
+# Markdown blocks.
+blocks = gui.parse_markdown("# عنوان\n\nنص **غامق** و`كود`\n\n```\nاطبع 1\n```\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n- بند\n")
+kinds = [k for k, _ in blocks]
+check("md kinds", kinds == ["h1", "p", "code", "table", "gap", "li"], kinds)
+check("md inline stripped", ("p", "نص غامق وكود") in blocks or ("p", "نص غامق و كود") in blocks or any("غامق" in b and "**" not in b for k, b in blocks if k == "p"))
+
+# Scoring.
+check("points reference", bench.points(2.0, 2.0) == 1000.0)
+check("points faster", bench.points(2.0, 1.0) == 2000.0)
+check("geomean", abs(bench.geomean([1000, 4000]) - 2000) < 1e-6)
+check("tier", bench.tier(100)[0] == "ضعيف" and bench.tier(5000)[0] == "خارق")
+rows = [{"ok": True, "category": "loops", "py_points": 1000, "apl_points": 500, "ratio": 2.0, "py": 1, "apl": 2}]
+summary = bench.summarize(rows, 0.1)
+check("summary", round(summary["overall"]) == 707 and summary["passed"] == 1, summary)
+
+# The test list: ids unique, categories known, reference covers everything,
+# and the APL program prints what the Python program prints.
+ids = [t[0] for t in bench_tests.TESTS]
+check("unique ids", len(ids) == len(set(ids)))
+check("many tests", len(ids) >= 30, len(ids))
+cats = {k for k, _ in bench_tests.CATEGORIES}
+check("known categories", all(t[1] in cats for t in bench_tests.TESTS))
+check("reference complete", all(i in bench_tests.REFERENCE for i in ids))
+os.environ["APL_NO_CACHE"] = "1"
+with tempfile.TemporaryDirectory() as folder:
+    for key, _, name, apl_source, py_source in bench_tests.TESTS:
+        expected = bench.python_run(py_source)
+        path = Path(folder) / ("t_" + key + ".apl")
+        path.write_text(apl_source, encoding="utf-8")
+        code, out = common.run_apl(["شغل", str(path)], timeout=120, cwd=folder)
+        check("same answer: " + key, code == 0 and out.strip() == expected, (code, out[-200:], expected))
+
+# A real window, when this machine has a display.
+if gui.tk is not None and (os.environ.get("DISPLAY") or sys.platform in ("win32", "darwin")):
+    env = dict(os.environ, APL_GUI="1", PYTHONUTF8="1")
+    for app in ("docs", "libraries", "examples"):
+        done = subprocess.run([sys.executable, str(ROOT / "apl.py"), app, "--selftest"], env=env,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
+        check("window opens: " + app, done.returncode == 0, done.stdout.decode("utf-8", "replace")[-300:])
+
+sys.exit(1 if failures else 0)

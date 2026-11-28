@@ -1,0 +1,828 @@
+"""The window toolkit the companion apps share (tkinter, standard library only).
+
+Premium dark style, right-to-left layout, and Arabic that draws correctly: the
+text is shaped and put in visual order by core.console_bidi before it reaches
+Tk, which does neither itself on Windows and Linux. If Arabic looks wrong on
+a machine, F2 (or the button in the header) switches to Tk's own layout.
+APL_GUI=0 turns the windows off, and the apps fall back to the browser/CLI.
+"""
+import os
+import queue
+import sys
+import threading
+import time
+import unicodedata
+import webbrowser
+
+try:
+    import tkinter as tk
+    import tkinter.font as tkfont
+except Exception:  # no Tk in this Python
+    tk = None
+    tkfont = None
+
+from core import console_bidi
+
+PAL = {
+    "bg": "#06110c", "panel": "#0a1a13", "card": "#0f2a1f", "card2": "#14392a",
+    "line": "#1d3d30", "ink": "#eaf6f0", "muted": "#8fb0a2", "accent": "#3ddc97",
+    "accent_dark": "#0f5a3d", "warn": "#f5b942", "bad": "#ff6b6b", "code": "#050d0a",
+    "blue": "#6cb6ff", "purple": "#c792ea",
+}
+
+#: Visual (pre-shaped) Arabic. macOS draws Arabic itself, so it starts off there.
+STATE = {"visual": sys.platform != "darwin"}
+if os.environ.get("APL_BIDI") in ("0", "1"):
+    STATE["visual"] = os.environ["APL_BIDI"] == "1"
+
+
+def has_arabic(text):
+    return any("\u0600" <= c <= "\u06ff" or "\u0750" <= c <= "\u077f" or "\ufb50" <= c <= "\ufeff" for c in text)
+
+
+def ar(text):
+    """Text ready for a Tk widget."""
+    text = "" if text is None else str(text)
+    if not STATE["visual"] or not has_arabic(text):
+        return text
+    return "\n".join(console_bidi.visual(line) for line in text.split("\n"))
+
+
+def available():
+    """True when a window can be opened here and the user did not turn it off."""
+    if tk is None or os.environ.get("APL_GUI") == "0":
+        return False
+    if os.environ.get("APL_GUI") != "1" and not (sys.stdout.isatty() or sys.stdin.isatty()):
+        return False  # piped or run by a script: keep the text/browser mode
+    if sys.platform.startswith("linux") and not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+        return False
+    return True
+
+
+def open_root(title, size=(1220, 780)):
+    """A themed root window, or None when the display can't be opened."""
+    try:
+        root = tk.Tk()
+    except Exception:
+        return None
+    root.title(title)
+    root.configure(bg=PAL["bg"])
+    width, height = size
+    sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
+    width, height = min(width, sw - 60), min(height, sh - 90)
+    root.geometry("%dx%d+%d+%d" % (width, height, max(0, (sw - width) // 2), max(0, (sh - height) // 3)))
+    root.minsize(min(900, width), min(600, height))
+    _dark_titlebar(root)
+    _icon(root)
+    _hide_console()
+    return root
+
+
+def _hide_console():
+    """The black console behind a window app is not wanted on Windows."""
+    if sys.platform != "win32" or os.environ.get("APL_KEEP_CONSOLE"):
+        return
+    try:
+        import ctypes
+        window = ctypes.windll.kernel32.GetConsoleWindow()
+        if window:
+            ctypes.windll.user32.ShowWindow(window, 0)
+    except Exception:
+        pass
+
+
+def _dark_titlebar(root):
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        root.update_idletasks()
+        hwnd = ctypes.windll.user32.GetParent(root.winfo_id())
+        value = ctypes.c_int(1)
+        for attr in (20, 19):
+            ctypes.windll.dwmapi.DwmSetWindowAttribute(hwnd, attr, ctypes.byref(value), 4)
+    except Exception:
+        pass
+
+
+def _icon(root):
+    from pathlib import Path
+    bases = [Path(__file__).resolve().parents[2]]
+    if getattr(sys, "_MEIPASS", None):
+        bases.append(Path(sys._MEIPASS))
+    for base in bases:
+        icon = base / "assets" / "icons" / "apl" / "256.png"
+        if icon.is_file():
+            try:
+                root._icon = tk.PhotoImage(file=str(icon))
+                root.iconphoto(True, root._icon)
+            except Exception:
+                pass
+            return
+
+
+_FONTS = {}
+
+
+def family(kind):
+    """Best installed font for 'ui' or 'mono'."""
+    if kind in _FONTS:
+        return _FONTS[kind]
+    names = set(tkfont.families())
+    if kind == "mono":
+        wanted = ["Cascadia Mono", "Consolas", "JetBrains Mono", "DejaVu Sans Mono", "Menlo", "Liberation Mono", "Courier New"]
+    else:
+        wanted = ["Segoe UI", "Noto Sans Arabic UI", "Noto Sans Arabic", "Tahoma", "SF Pro Text", "DejaVu Sans", "Arial"]
+    found = next((n for n in wanted if n in names), None) or ("TkFixedFont" if kind == "mono" else "TkDefaultFont")
+    _FONTS[kind] = found
+    return found
+
+
+def font(size=11, weight="normal", kind="ui"):
+    return (family(kind), size, weight)
+
+
+def clip(text, fnt, width):
+    """Cut `text` (logical order) with an ellipsis so it fits `width` pixels."""
+    f = tkfont.Font(font=fnt)
+    if f.measure(text) <= width:
+        return text
+    while text and f.measure(text + "…") > width:
+        text = text[:-1]
+    return text.rstrip() + "…"
+
+
+def wrap(text, fnt, width):
+    """Split logical text into lines that fit `width` pixels, by words."""
+    f = tkfont.Font(font=fnt)
+    lines = []
+    for raw in text.split("\n"):
+        words, current = raw.split(" "), ""
+        for word in words:
+            trial = word if not current else current + " " + word
+            if current and f.measure(trial) > width:
+                lines.append(current)
+                current = word
+            else:
+                current = trial
+        lines.append(current)
+    return lines
+
+
+# ---------------------------------------------------------------- widgets
+
+class Btn(tk.Label if tk else object):
+    """A flat button with hover. kind: accent, ghost, chip."""
+
+    def __init__(self, parent, text, command=None, kind="ghost", size=11, width=None, padx=16, pady=7):
+        self.kind, self.command, self.enabled = kind, command, True
+        self.raw = text
+        super().__init__(parent, text=ar(text), font=font(size, "bold" if kind == "accent" else "normal"),
+                         cursor="hand2", padx=padx, pady=pady, width=width or 0, bd=0)
+        self._paint(False)
+        self.bind("<Enter>", lambda e: self._paint(True))
+        self.bind("<Leave>", lambda e: self._paint(False))
+        self.bind("<Button-1>", self._click)
+
+    def _paint(self, hover):
+        if not self.enabled:
+            self.configure(bg=PAL["card"], fg=PAL["muted"], cursor="arrow")
+            return
+        if self.kind == "accent":
+            self.configure(bg="#6af0b8" if hover else PAL["accent"], fg="#04150e", cursor="hand2")
+        elif self.kind == "chip":
+            self.configure(bg=PAL["card2"] if hover else PAL["card"], fg=PAL["ink"], cursor="hand2")
+        else:
+            self.configure(bg=PAL["card2"] if hover else PAL["card"], fg=PAL["ink"], cursor="hand2")
+
+    def _click(self, _event):
+        if self.enabled and self.command:
+            self.command()
+
+    def set_text(self, text):
+        self.raw = text
+        self.configure(text=ar(text))
+
+    def set_enabled(self, enabled):
+        self.enabled = enabled
+        self._paint(False)
+
+    def retext(self):
+        self.configure(text=ar(self.raw))
+
+
+class Label(tk.Label if tk else object):
+    """A label that shapes Arabic. Keeps its logical text so F2 can redraw."""
+
+    def __init__(self, parent, text="", size=11, weight="normal", color=None, bg=None, kind="ui",
+                 anchor="e", justify="right", **kw):
+        self.raw = text
+        super().__init__(parent, text=ar(text), font=font(size, weight, kind), fg=color or PAL["ink"],
+                         bg=bg or parent.cget("bg"), anchor=anchor, justify=justify, **kw)
+
+    def set(self, text):
+        self.raw = text
+        self.configure(text=ar(text))
+
+    def retext(self):
+        self.configure(text=ar(self.raw))
+
+
+def card(parent, **kw):
+    return tk.Frame(parent, bg=PAL["card"], highlightthickness=1, highlightbackground=PAL["line"],
+                    highlightcolor=PAL["line"], **kw)
+
+
+class ThinScroll(tk.Canvas if tk else object):
+    """A slim dark scrollbar that speaks Tk's yview protocol."""
+
+    def __init__(self, parent, command):
+        super().__init__(parent, width=10, bg=PAL["bg"], highlightthickness=0, bd=0)
+        self.command, self.lo, self.hi = command, 0.0, 1.0
+        self.bind("<Configure>", lambda e: self._draw())
+        self.bind("<Button-1>", self._press)
+        self.bind("<B1-Motion>", self._press)
+
+    def set(self, lo, hi):
+        self.lo, self.hi = float(lo), float(hi)
+        self._draw()
+
+    def _draw(self):
+        self.delete("all")
+        height = self.winfo_height()
+        if self.hi - self.lo >= 0.999:
+            return
+        top, bottom = self.lo * height, max(self.hi * height, self.lo * height + 28)
+        self.create_rectangle(2, top, 8, bottom, fill=PAL["line"], outline="")
+
+    def _press(self, event):
+        height = max(1, self.winfo_height())
+        span = self.hi - self.lo
+        self.command("moveto", max(0.0, min(1.0 - span, event.y / height - span / 2)))
+
+
+def bind_wheel(widget, target):
+    """Mouse wheel scrolls `target` (anything with yview_scroll) when over `widget`."""
+    def wheel(event):
+        step = -1 if (event.num == 4 or event.delta > 0) else 1
+        if sys.platform == "darwin":
+            step = -event.delta
+        target.yview_scroll(step * 3 if abs(step) == 1 else step, "units")
+        return "break"
+    for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+        widget.bind(seq, wheel, add="+")
+
+
+class SearchBox(tk.Frame if tk else object):
+    """A search field that shows Arabic correctly while you type.
+
+    Tk's own entry draws Arabic letters apart and reversed, so keystrokes go
+    into a buffer here and a label draws that buffer properly.
+    """
+
+    def __init__(self, parent, placeholder, on_change):
+        super().__init__(parent, bg=PAL["card"], highlightthickness=1, highlightbackground=PAL["line"],
+                         highlightcolor=PAL["accent"], takefocus=1)
+        self.placeholder, self.on_change, self.buffer, self.caret = placeholder, on_change, "", True
+        self.icon = tk.Label(self, text="⌕", bg=PAL["card"], fg=PAL["muted"], font=font(14))
+        self.icon.pack(side="right", padx=(10, 4))
+        self.view = tk.Label(self, bg=PAL["card"], fg=PAL["ink"], font=font(12), anchor="e", justify="right", pady=8)
+        self.view.pack(side="right", fill="x", expand=True, padx=(8, 0))
+        self.clear_btn = tk.Label(self, text="✕", bg=PAL["card"], fg=PAL["muted"], font=font(11), cursor="hand2")
+        self.clear_btn.pack(side="left", padx=8)
+        self.clear_btn.bind("<Button-1>", lambda e: self.set(""))
+        for w in (self, self.view, self.icon):
+            w.bind("<Button-1>", lambda e: self.focus_set())
+        self.bind("<Key>", self._key)
+        self.bind("<FocusIn>", lambda e: self._focus(True))
+        self.bind("<FocusOut>", lambda e: self._focus(False))
+        self.bind("<Control-v>", self._paste)
+        self.bind("<Command-v>", self._paste)
+        self._draw()
+        self._blink()
+
+    def _focus(self, on):
+        self.configure(highlightbackground=PAL["accent"] if on else PAL["line"])
+        self._draw()
+
+    def _blink(self):
+        self.caret = not self.caret
+        self._draw()
+        self.after(530, self._blink)
+
+    def _draw(self):
+        focused = self.focus_get() is self
+        if self.buffer:
+            self.view.configure(text=ar(self.buffer) + (" ▏" if focused and self.caret else ""), fg=PAL["ink"])
+        else:
+            self.view.configure(text=ar(self.placeholder), fg=PAL["muted"])
+        self.clear_btn.configure(fg=PAL["muted"] if self.buffer else PAL["card"])
+
+    def _key(self, event):
+        if event.keysym == "BackSpace":
+            self.buffer = self.buffer[:-1]
+        elif event.keysym == "Escape":
+            self.buffer = ""
+        elif event.char and event.char.isprintable() and not (event.state & 0x4):
+            self.buffer += event.char
+        else:
+            return
+        self._draw()
+        self.on_change(self.buffer)
+
+    def _paste(self, _event=None):
+        try:
+            self.buffer += self.clipboard_get().replace("\n", " ")
+        except tk.TclError:
+            return
+        self._draw()
+        self.on_change(self.buffer)
+        return "break"
+
+    def set(self, text):
+        self.buffer = text
+        self._draw()
+        self.on_change(text)
+
+    def retext(self):
+        self._draw()
+
+
+class VirtualList(tk.Frame if tk else object):
+    """A long list drawn on a canvas: only the rows you can see exist."""
+
+    ROW = 64
+
+    def __init__(self, parent, on_select, draw_row):
+        super().__init__(parent, bg=PAL["bg"])
+        self.items, self.on_select, self.draw_row, self.selected = [], on_select, draw_row, -1
+        self.top = 0.0  # first visible row, fractional
+        self.canvas = tk.Canvas(self, bg=PAL["bg"], highlightthickness=0, bd=0)
+        self.bar = ThinScroll(self, self._scroll_cmd)
+        self.bar.pack(side="left", fill="y")
+        self.canvas.pack(side="right", fill="both", expand=True)
+        self.canvas.bind("<Configure>", lambda e: self.redraw())
+        self.canvas.bind("<Button-1>", self._click)
+        for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+            self.canvas.bind(seq, self._wheel)
+        self.canvas.bind("<Up>", lambda e: self.move(-1))
+        self.canvas.bind("<Down>", lambda e: self.move(1))
+        self.canvas.bind("<Enter>", lambda e: self.canvas.focus_set())
+
+    def set_items(self, items, keep=False):
+        self.items = items
+        if not keep:
+            self.top, self.selected = 0.0, -1
+        self.redraw()
+
+    def _visible(self):
+        return max(1, self.canvas.winfo_height() // self.ROW)
+
+    def _wheel(self, event):
+        step = -1 if (event.num == 4 or event.delta > 0) else 1
+        if sys.platform == "darwin":
+            step = -event.delta
+        self.top = max(0.0, min(max(0, len(self.items) - self._visible()), self.top + step * 2))
+        self.redraw()
+
+    def _scroll_cmd(self, kind, *args):
+        if kind == "moveto":
+            self.top = float(args[0]) * len(self.items)
+            self.top = max(0.0, min(max(0, len(self.items) - self._visible()), self.top))
+            self.redraw()
+
+    def _click(self, event):
+        self.canvas.focus_set()
+        index = int(self.top + event.y / self.ROW)
+        if 0 <= index < len(self.items):
+            self.select(index)
+
+    def select(self, index):
+        self.selected = index
+        self.redraw()
+        self.on_select(self.items[index])
+
+    def move(self, delta):
+        if not self.items:
+            return
+        index = max(0, min(len(self.items) - 1, (self.selected if self.selected >= 0 else -1) + delta))
+        first = int(self.top)
+        if index < first:
+            self.top = float(index)
+        elif index >= first + self._visible():
+            self.top = float(index - self._visible() + 1)
+        self.select(index)
+
+    def redraw(self):
+        c = self.canvas
+        c.delete("all")
+        width, height = c.winfo_width(), c.winfo_height()
+        total = len(self.items)
+        first = int(self.top)
+        offset = -(self.top - first) * self.ROW
+        for i in range(first, min(total, first + height // self.ROW + 2)):
+            y = offset + (i - first) * self.ROW
+            self.draw_row(c, self.items[i], y, width, self.ROW, i == self.selected)
+        if total:
+            visible = height / self.ROW
+            self.bar.set(self.top / total, min(1.0, (self.top + visible) / total))
+        else:
+            self.bar.set(0, 1)
+
+
+class RTLText(tk.Frame if tk else object):
+    """A read-only rich text view with proper Arabic wrapping.
+
+    Blocks are kept in logical order and laid out again whenever the window
+    changes size, because Arabic has to be wrapped before it is reordered.
+    """
+
+    def __init__(self, parent, bg=None, pad=26):
+        bg = bg or PAL["bg"]
+        super().__init__(parent, bg=bg)
+        self.bg, self.pad, self.blocks, self._job = bg, pad, [], None
+        self.text = tk.Text(self, bg=bg, fg=PAL["ink"], bd=0, highlightthickness=0, wrap="none",
+                            padx=pad, pady=18, cursor="arrow", insertwidth=0, spacing1=0, spacing3=0,
+                            selectbackground=PAL["accent_dark"], inactiveselectbackground=PAL["accent_dark"])
+        self.bar = ThinScroll(self, self.text.yview)
+        self.text.configure(yscrollcommand=self.bar.set)
+        self.bar.pack(side="left", fill="y")
+        self.text.pack(side="right", fill="both", expand=True)
+        self.text.bind("<Configure>", self._configure)
+        bind_wheel(self.text, self.text)
+        self.text.bind("<Key>", self._block_keys)
+        self.text.bind("<Button-1>", lambda e: self.text.focus_set())
+        self._tags()
+
+    def _block_keys(self, event):
+        if event.state & 0x4 and event.keysym.lower() in ("c", "a"):
+            return None
+        return "break"
+
+    def _tags(self):
+        t = self.text
+        t.tag_configure("h1", font=font(24, "bold"), foreground=PAL["accent"], spacing1=14, spacing3=10)
+        t.tag_configure("h2", font=font(18, "bold"), foreground=PAL["ink"], spacing1=16, spacing3=6)
+        t.tag_configure("h3", font=font(14, "bold"), foreground=PAL["blue"], spacing1=10, spacing3=4)
+        t.tag_configure("p", font=font(13), foreground=PAL["ink"], spacing3=3)
+        t.tag_configure("muted", font=font(11), foreground=PAL["muted"], spacing1=8)
+        t.tag_configure("code", font=font(12, kind="mono"), foreground="#cde9dc", background=PAL["code"],
+                        lmargin1=14, lmargin2=14, spacing1=0, spacing3=0)
+        t.tag_configure("codepad", font=font(5), background=PAL["code"])
+        t.tag_configure("arcode", font=font(12))
+        t.tag_configure("table", font=font(12), foreground=PAL["ink"], background=PAL["card"], spacing1=3, spacing3=3)
+        t.tag_configure("tablehead", font=font(12, "bold"), foreground=PAL["accent"], background=PAL["card2"], spacing1=3, spacing3=3)
+        t.tag_configure("rtl", justify="right")
+        t.tag_configure("ltr", justify="left")
+
+    def set_blocks(self, blocks):
+        self.blocks = blocks
+        self.layout()
+        self.text.yview_moveto(0)
+
+    def _configure(self, _event):
+        if self._job:
+            self.after_cancel(self._job)
+        self._job = self.after(160, self.layout)
+
+    def layout(self):
+        self._job = None
+        t = self.text
+        width = max(260, t.winfo_width() - 2 * self.pad - 4)
+        t.configure(state="normal")
+        t.delete("1.0", "end")
+        for kind, body in self.blocks:
+            if kind in ("h1", "h2", "h3", "p", "muted", "li", "quote"):
+                tag = {"li": "p", "quote": "muted"}.get(kind, kind)
+                fnt = t.tag_cget(tag, "font")
+                text = ("•  " + body) if kind == "li" else body
+                for line in wrap(text, fnt, width - (30 if kind == "li" else 0)):
+                    side = "rtl" if has_arabic(body) else "ltr"
+                    t.insert("end", ar(line) + "\n", (tag, side))
+            elif kind == "code":
+                t.insert("end", "\n", ("codepad",))
+                for line in body.split("\n"):
+                    stripped = line.lstrip(" ")
+                    indent = len(line) - len(stripped)
+                    side = "rtl" if has_arabic(stripped) else "ltr"
+                    name = "ind%d%s" % (indent, side)
+                    if name not in t.tag_names():
+                        char = tkfont.Font(font=font(12, kind="mono")).measure("0")
+                        if side == "rtl":
+                            t.tag_configure(name, rmargin=14 + indent * char, justify="right")
+                        else:
+                            t.tag_configure(name, lmargin1=14 + indent * char, lmargin2=14 + indent * char)
+                    t.insert("end", ar(stripped) + "\n", ("code", name) + (("arcode",) if side == "rtl" else ()))
+                t.insert("end", "\n", ("codepad",))
+            elif kind == "table":
+                for n, row in enumerate(body):
+                    line = "   │   ".join(row)
+                    side = "rtl" if has_arabic(line) else "ltr"
+                    t.insert("end", ar(line) + "\n", ("tablehead" if n == 0 else "table", side))
+            elif kind == "gap":
+                t.insert("end", "\n", ("codepad",))
+        t.configure(state="disabled")
+
+    def retext(self):
+        self.layout()
+
+
+def parse_markdown(source):
+    """Markdown into blocks for RTLText: headings, paragraphs, lists, code, tables."""
+    import re
+    lines = source.replace("\r\n", "\n").split("\n")
+    blocks, i = [], 0
+
+    def plain(s):
+        s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", s)
+        s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
+        return re.sub(r"`([^`]+)`", r"\1", s).strip()
+
+    para = []
+
+    def flush():
+        if para:
+            blocks.append(("p", plain(" ".join(para))))
+            para.clear()
+
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith("```"):
+            flush()
+            i += 1
+            code = []
+            while i < len(lines) and not lines[i].startswith("```"):
+                code.append(lines[i])
+                i += 1
+            blocks.append(("code", "\n".join(code)))
+        elif re.match(r"^#{1,6} ", line):
+            flush()
+            n = min(3, len(line) - len(line.lstrip("#")))
+            blocks.append(("h%d" % n, plain(line.lstrip("#"))))
+        elif line.startswith("|") and i + 1 < len(lines) and re.match(r"^\|[\s:|-]+\|?\s*$", lines[i + 1]):
+            flush()
+            rows = [line]
+            i += 2
+            while i < len(lines) and lines[i].startswith("|"):
+                rows.append(lines[i])
+                i += 1
+            i -= 1
+            blocks.append(("table", [[plain(c) for c in r.strip().strip("|").split("|")] for r in rows]))
+            blocks.append(("gap", ""))
+        elif re.match(r"^\s*[-*] ", line):
+            flush()
+            blocks.append(("li", plain(re.sub(r"^\s*[-*] ", "", line))))
+        elif line.startswith(">"):
+            flush()
+            blocks.append(("quote", plain(line.lstrip("> "))))
+        elif not line.strip():
+            flush()
+        else:
+            para.append(line.strip())
+        i += 1
+    flush()
+    return blocks
+
+
+APL_WORDS = {"المتغير", "دالة", "ارجع", "لو", "وإلا", "والا", "طالما", "لكل", "في", "اطبع", "صنف", "دالة_إنشاء",
+             "استورد", "حاول", "امسك", "مثل", "أخيراً", "حالة", "قيمة", "افتراضي", "مع", "كـ", "صح", "خطأ", "لا_شيء",
+             "ذات", "global", "break", "continue", "if", "else", "elif", "for", "while", "def", "class", "return",
+             "import", "print", "in", "True", "False", "None", "with", "as", "try", "except", "finally"}
+
+
+class CodeView(tk.Frame if tk else object):
+    """A code box with APL colours and Arabic that reads right to left."""
+
+    def __init__(self, parent, height=12):
+        super().__init__(parent, bg=PAL["code"], highlightthickness=1, highlightbackground=PAL["line"])
+        self.source = ""
+        self.text = tk.Text(self, bg=PAL["code"], fg="#cde9dc", bd=0, highlightthickness=0, wrap="none",
+                            font=font(13, kind="mono"), height=height, padx=16, pady=12, insertwidth=0,
+                            cursor="arrow", selectbackground=PAL["accent_dark"], spacing1=2, spacing3=2)
+        self.bar = ThinScroll(self, self.text.yview)
+        self.text.configure(yscrollcommand=self.bar.set)
+        self.bar.pack(side="left", fill="y")
+        self.text.pack(side="right", fill="both", expand=True)
+        bind_wheel(self.text, self.text)
+        self.text.bind("<Key>", lambda e: None if (e.state & 0x4 and e.keysym.lower() in ("c", "a")) else "break")
+        self.text.bind("<Button-1>", lambda e: self.text.focus_set())
+        t = self.text
+        t.tag_configure("kw", foreground=PAL["accent"])
+        t.tag_configure("str", foreground=PAL["warn"])
+        t.tag_configure("num", foreground=PAL["blue"])
+        t.tag_configure("com", foreground=PAL["muted"])
+        t.tag_configure("rtl", justify="right")
+        t.tag_configure("arfont", font=font(13))
+
+    def set_code(self, source):
+        import re
+        self.source = source
+        t = self.text
+        t.configure(state="normal")
+        t.delete("1.0", "end")
+        char = tkfont.Font(font=font(13, kind="mono")).measure("0")
+        block_rtl = has_arabic(source)
+        for line in source.split("\n"):
+            stripped = line.lstrip(" ")
+            indent = len(line) - len(stripped)
+            arabic = block_rtl
+            name = "i%d%s" % (indent, arabic)
+            if name not in t.tag_names():
+                if arabic:
+                    t.tag_configure(name, justify="right", rmargin=indent * char)
+                else:
+                    t.tag_configure(name, lmargin1=indent * char, lmargin2=indent * char)
+            if has_arabic(stripped) and STATE["visual"]:
+                start = t.index("end-1c")
+                shown = ar(stripped)
+                t.insert("end", shown + "\n", (name, "arfont"))
+                self._colour_visual(start, shown, stripped)
+                continue
+            start = t.index("end-1c")
+            t.insert("end", stripped + "\n", (name,))
+            for m in re.finditer(r"#.*$|\"[^\"\n]*\"|'[^'\n]*'|\d+(?:\.\d+)?|[\w\u0600-\u06ff]+", stripped):
+                word = m.group(0)
+                tag = None
+                if word.startswith("#"):
+                    tag = "com"
+                elif word[0] in "\"'":
+                    tag = "str"
+                elif word[0].isdigit():
+                    tag = "num"
+                elif word in APL_WORDS:
+                    tag = "kw"
+                if tag:
+                    t.tag_add(tag, "%s+%dc" % (start, m.start()), "%s+%dc" % (start, m.end()))
+        t.configure(state="disabled")
+
+    def _colour_visual(self, start, shown, logical):
+        """Colour keywords, strings and comments in a line that was reordered."""
+        import re
+        t = self.text
+        taken = [False] * len(shown)
+        for m in re.finditer(r"#.*$|\"[^\"\n]*\"|'[^'\n]*'|[\w\u0600-\u06ff]+", logical):
+            word = m.group(0)
+            if word.startswith("#"):
+                tag = "com"
+            elif word[0] in "\"'":
+                tag = "str"
+            elif word in APL_WORDS:
+                tag = "kw"
+            else:
+                continue
+            target = console_bidi.visual(word)
+            at = shown.find(target)
+            while at >= 0:
+                end = at + len(target)
+                free = not any(taken[at:end])
+                edge = (at == 0 or not shown[at - 1].isalnum()) and (end >= len(shown) or not shown[end].isalnum())
+                if free and (edge or tag != "kw"):
+                    for k in range(at, end):
+                        taken[k] = True
+                    t.tag_add(tag, "%s+%dc" % (start, at), "%s+%dc" % (start, end))
+                    break
+                at = shown.find(target, at + 1)
+
+    def set_code_visual(self, source):
+        """Visual order (for pre-shaped Arabic): colour whole lines only."""
+        self.set_code(source)
+
+
+class Output(tk.Frame if tk else object):
+    """A console-style output box."""
+
+    def __init__(self, parent, height=8):
+        super().__init__(parent, bg=PAL["code"], highlightthickness=1, highlightbackground=PAL["line"])
+        self.text = tk.Text(self, bg=PAL["code"], fg="#cde9dc", bd=0, highlightthickness=0, wrap="word",
+                            font=font(12, kind="mono"), height=height, padx=14, pady=10, insertwidth=0,
+                            cursor="arrow", selectbackground=PAL["accent_dark"])
+        self.bar = ThinScroll(self, self.text.yview)
+        self.text.configure(yscrollcommand=self.bar.set)
+        self.bar.pack(side="left", fill="y")
+        self.text.pack(side="right", fill="both", expand=True)
+        bind_wheel(self.text, self.text)
+        self.text.bind("<Key>", lambda e: None if (e.state & 0x4 and e.keysym.lower() in ("c", "a")) else "break")
+        self.text.tag_configure("ok", foreground=PAL["accent"])
+        self.text.tag_configure("err", foreground=PAL["bad"])
+        self.text.tag_configure("dim", foreground=PAL["muted"])
+        self.text.tag_configure("rtl", justify="right", font=font(12))
+
+    def set(self, body, tag=None):
+        t = self.text
+        t.configure(state="normal")
+        t.delete("1.0", "end")
+        for line in body.split("\n"):
+            tags = ([tag] if tag else []) + (["rtl"] if has_arabic(line) else [])
+            t.insert("end", ar(line) + "\n", tuple(tags))
+        t.configure(state="disabled")
+
+    def append(self, body, tag=None):
+        t = self.text
+        t.configure(state="normal")
+        for line in body.split("\n"):
+            tags = ([tag] if tag else []) + (["rtl"] if has_arabic(line) else [])
+            t.insert("end", ar(line) + "\n", tuple(tags))
+        t.see("end")
+        t.configure(state="disabled")
+
+
+# ------------------------------------------------------------------ shell
+
+class Shell:
+    """The window frame: header with the title, a body, and a status bar."""
+
+    def __init__(self, root, title, subtitle, accent_text="APL"):
+        self.root = root
+        self.retexts = []
+        header = tk.Frame(root, bg=PAL["panel"], height=64)
+        header.pack(fill="x")
+        header.pack_propagate(False)
+        tk.Frame(root, bg=PAL["line"], height=1).pack(fill="x")
+        logo = tk.Label(header, text=accent_text, bg=PAL["accent"], fg="#04150e", font=font(13, "bold", "mono"),
+                        padx=10, pady=4)
+        logo.pack(side="right", padx=(0, 18), pady=14)
+        names = tk.Frame(header, bg=PAL["panel"])
+        names.pack(side="right", padx=14)
+        self.title = Label(names, title, 15, "bold", bg=PAL["panel"], anchor="e")
+        self.title.pack(fill="x", pady=(10, 0))
+        self.sub = Label(names, subtitle, 10, color=PAL["muted"], bg=PAL["panel"], anchor="e")
+        self.sub.pack(fill="x")
+        self.tools = tk.Frame(header, bg=PAL["panel"])
+        self.tools.pack(side="left", padx=18)
+        self.arabic_btn = Btn(self.tools, "عربي؟ F2", self.toggle_arabic, "chip", 9, padx=10, pady=4)
+        self.arabic_btn.pack(side="left", padx=4)
+        self.status = Label(root, "", 10, color=PAL["muted"], bg=PAL["panel"], anchor="e", padx=16, pady=5)
+        self.status.pack(side="bottom", fill="x")
+        tk.Frame(root, bg=PAL["line"], height=1).pack(side="bottom", fill="x")
+        self.body = tk.Frame(root, bg=PAL["bg"])
+        self.body.pack(fill="both", expand=True)
+        self.retexts += [self.title, self.sub, self.status, self.arabic_btn]
+        root.bind("<F2>", lambda e: self.toggle_arabic())
+        self._queue = queue.Queue()
+        self._pump()
+
+    def register(self, *widgets):
+        self.retexts += list(widgets)
+
+    def toggle_arabic(self):
+        STATE["visual"] = not STATE["visual"]
+        self.refresh()
+
+    def refresh(self):
+        for widget in self.retexts:
+            try:
+                widget.retext()
+            except tk.TclError:
+                pass
+
+    def say(self, text):
+        self.status.set(text)
+
+    def background(self, work, done=None):
+        """Run work() in a thread; done(result, error) runs on the window thread."""
+        def go():
+            try:
+                self._queue.put((done, work(), None))
+            except Exception as error:  # reported to the window
+                self._queue.put((done, None, error))
+        threading.Thread(target=go, daemon=True).start()
+
+    def post(self, fn):
+        """Run fn() on the window thread, from any thread."""
+        self._queue.put((lambda r, e: fn(), None, None))
+
+    def _pump(self):
+        try:
+            while True:
+                done, result, error = self._queue.get_nowait()
+                if done:
+                    done(result, error)
+        except queue.Empty:
+            pass
+        try:
+            self.root.after(60, self._pump)
+        except tk.TclError:
+            pass
+
+    def run(self, selftest=False):
+        if selftest:
+            self.root.update()
+            self.root.after(1500, self.root.destroy)
+        try:
+            self.root.mainloop()
+        except KeyboardInterrupt:
+            pass
+        return 0
+
+
+def open_url(url):
+    try:
+        webbrowser.open(url)
+    except Exception:
+        pass
+
+
+def copy_text(root, text):
+    root.clipboard_clear()
+    root.clipboard_append(text)
+    root.update()
