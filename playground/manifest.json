@@ -11,7 +11,11 @@
     },
     {
       "path": "core/apps/bench.py",
-      "bytes": 4112
+      "bytes": 28354
+    },
+    {
+      "path": "core/apps/bench_tests.py",
+      "bytes": 15895
     },
     {
       "path": "core/apps/common.py",
@@ -19,11 +23,15 @@
     },
     {
       "path": "core/apps/docs.py",
-      "bytes": 7014
+      "bytes": 20538
     },
     {
       "path": "core/apps/examples.py",
-      "bytes": 6414
+      "bytes": 13558
+    },
+    {
+      "path": "core/apps/gui.py",
+      "bytes": 32866
     },
     {
       "path": "core/apps/terminal.py",
@@ -35,7 +43,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 58275
+      "bytes": 58316
     },
     {
       "path": "core/console_bidi.py",
@@ -114,6 +122,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 325904,
-  "sha256": "eaf18e0f17d3c1e047c65e8e390176baa5f14ddcc919976595b6cb1b5bb6a1fe"
+  "total_bytes": 419616,
+  "sha256": "caf149b539ec55e48b821f6ac93f5e54ad7e5d953ff2076dda712b2cc6df8d05"
 }

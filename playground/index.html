@@ -7,19 +7,20 @@
 <meta name="description" content="اكتب كود APL عربي وشغّله في المتصفح من غير أي تثبيت.">
 <style>
   :root {
-    --ink: #10231d;
-    --paper: #f6f4ee;
-    --card: #ffffff;
-    --line: #d9d3c6;
-    --green: #1d6b4f;
-    --green-soft: #e3efe9;
-    --red: #9c2c22;
-    --muted: #6b6559;
+    color-scheme: dark;
+    --ink: #eaf6f0;
+    --paper: #06110d;
+    --card: #0f2a1f;
+    --line: #1d3d30;
+    --green: #3ddc97;
+    --green-soft: #14392a;
+    --red: #ff6b6b;
+    --muted: #8fb0a2;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--paper);
+    background: radial-gradient(1000px 600px at 80% -10%, #0f3a2b 0, transparent 60%), var(--paper);
     color: var(--ink);
     font: 16px/1.6 "Segoe UI", "Noto Naskh Arabic", "Amiri", system-ui, sans-serif;
   }
@@ -43,16 +44,16 @@
     direction: rtl; text-align: right; white-space: pre-wrap; overflow: auto;
     min-height: 240px;
   }
-  textarea { background: #fbfaf6; border-radius: 10px; padding: 12px; }
+  textarea { background: #0a1a13; color: var(--ink); border-radius: 10px; padding: 12px; }
   textarea:focus { box-shadow: 0 0 0 2px var(--green-soft); }
-  pre { background: #10231d; color: #e9f3ee; border-radius: 10px; padding: 12px; direction: ltr; text-align: left; }
+  pre { background: #050d0a; color: #cde9dc; border-radius: 10px; padding: 12px; direction: ltr; text-align: left; }
   pre.error { color: #ffd7d1; }
   .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
   button, select {
     font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 10px;
     border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
   }
-  button.primary { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+  button.primary { background: var(--green); border-color: var(--green); color: #04150e; font-weight: 600; }
   button:disabled { opacity: .55; cursor: default; }
   #status { font-size: 14px; color: var(--muted); margin-inline-start: auto; }
   #status.busy { color: var(--green); }

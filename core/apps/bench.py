@@ -542,11 +542,11 @@ def run_gui(argv, runs):
         if results and not (state["cancel"] and state["cancel"].is_set()):
             save_run(info, results, summary, state["runs"])
             current.set("خلص. جهازك جاب %d نقطة (%s)" % (summary["overall"], name))
-            shell.say("اتحفظت النتيجة في " + str(HISTORY))
+            shell.say("اتحفظت النتيجة في سجل القياسات")
         draw_groups()
         draw_history()
-        save_btn.pack(side="right", padx=8)
-        copy_btn.pack(side="right", padx=8)
+        save_btn.pack(side="left", padx=4, before=progress)
+        copy_btn.pack(side="left", padx=4, before=progress)
         if "--selftest" in argv:
             root.after(500, root.destroy)
 
