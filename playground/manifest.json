@@ -59,7 +59,7 @@
     },
     {
       "path": "core/libraries/registry.py",
-      "bytes": 12666
+      "bytes": 13800
     },
     {
       "path": "core/library_words.py",
@@ -134,6 +134,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 442709,
-  "sha256": "9716389fd5261e9783eeb783ef948fa9bba786f13d57154f7d807799cfd842d9"
+  "total_bytes": 443843,
+  "sha256": "303e2b1d2dd502d83c357fc72109d7a8a6c834e1ee6643c9d22dae321eb00325"
 }

@@ -231,6 +231,23 @@ def _apply_vocabulary(text, mod, prefix):
     return text
 
 
+def _short_prefixes(mod, full):
+    """Prefixes a module really uses, when it is not NAME_ in capitals.
+
+    27 published libraries name their tables with a short prefix (syslib uses
+    SYS_FUNCS and SYS_SUBSTITUTE, not SYSLIB_FUNCS). The full prefix is tried
+    first; then every prefix found on a *_SUBSTITUTE or *_FUNCS attribute.
+    """
+    found = []
+    for attr in dir(mod):
+        for tail in ('_SUBSTITUTE', '_FUNCS', '_METHODS', '_PROPS', '_CONSTANTS'):
+            if attr.endswith(tail) and attr.isupper() and not attr.startswith('_'):
+                prefix = attr[:-len(tail)] + '_'
+                if prefix != full and prefix not in found:
+                    found.append(prefix)
+    return found
+
+
 def substitute_all(text, user_names):
     """Apply every installed library's Arabic vocabulary.
 
@@ -255,11 +272,21 @@ def substitute_all(text, user_names):
     for entry in ENTRIES:
         mod = module(entry)
         substitute = getattr(mod, entry['substitute'], None) if entry.get('substitute') else None
+        full = entry['name'].upper() + '_'
+        prefixes = [full] + _short_prefixes(mod, full)
+        if not callable(substitute):
+            for prefix in prefixes[1:]:
+                substitute = getattr(mod, prefix + 'SUBSTITUTE', None)
+                if callable(substitute):
+                    break
         if callable(substitute):
             mod.USER_NAMES = user_names
             text = substitute(text)
             continue
-        text = _apply_vocabulary(text, mod, entry['name'].upper() + '_')
+        for prefix in prefixes:
+            if any(True for _ in _vocabulary(mod, prefix)):
+                text = _apply_vocabulary(text, mod, prefix)
+                break
     if protected:
         text = _re.sub(r'_APL_BOUND_\d+_', lambda m: protected.get(m.group(0), m.group(0)), text)
     return text
