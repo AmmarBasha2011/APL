@@ -17,6 +17,8 @@ from core import pyenv  # noqa: E402
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding='utf-8', errors='replace')
     dest = Path(sys.argv[1])
     version = sys.argv[2] if len(sys.argv) > 2 else pyenv.DEFAULT_PYTHON
     python = pyenv.bootstrap(dest, version)
