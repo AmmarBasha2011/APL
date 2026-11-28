@@ -2,7 +2,7 @@
   "name": "apl-ammar",
   "displayName": "APL - لغة عمار البرمجية",
   "description": "تلوين واقتراحات للغة APL العربية (عمار)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "AmmarBasha2011",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
@@ -10,7 +10,8 @@
   },
   "categories": [
     "Programming Languages",
-    "Snippets"
+    "Snippets",
+    "Themes"
   ],
   "keywords": [
     "apl",
@@ -34,7 +35,11 @@
         "extensions": [
           ".apl"
         ],
-        "configuration": "./language-configuration.json"
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/apl.svg",
+          "dark": "./icons/apl.svg"
+        }
       }
     ],
     "grammars": [
@@ -48,6 +53,13 @@
       {
         "language": "apl",
         "path": "./snippets/apl.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "apl-icons",
+        "label": "APL Icons (أيقونة ملفات APL)",
+        "path": "./icons/apl-icon-theme.json"
       }
     ]
   },

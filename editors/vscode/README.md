@@ -21,3 +21,7 @@
 - اقتراحات جاهزة (snippets) لأصناف، دوال، حلقات، ومعالجة أخطاء.
 
 الترخيص: PSF-2.0، نفس ترخيص APL وPython.
+
+## أيقونة الملفات
+
+عشان ملفات `.apl` تظهر بلوجو APL في المستكشف: `Ctrl+Shift+P` ← `Preferences: File Icon Theme` ← اختار **APL Icons**.
