@@ -4,6 +4,69 @@ import atexit
 from pathlib import Path
 
 
+#: Words of the language itself, offered by Tab next to the session's own names.
+KEYWORDS = (
+    "اطبع", "اطبع_بدون", "لو", "إذا", "والا", "والا_لو", "الا", "الا_لو", "لكل", "طالما", "ارجع",
+    "توقف", "اكمل", "دالة", "صنف", "دالة_إنشاء", "ذات", "استورد", "من", "حاول", "امسك", "أخيراً",
+    "في", "و", "أو", "ليس", "صواب", "خطأ", "لا_شيء", "المتغير", "اقرأ", "اكتب", "ادخل", "طول", "نص",
+    "عشري", "قائمة",
+)
+
+
+def names(namespace):
+    """Everything a user can type as a bare word here: language words and session names."""
+    visible = {n for n in namespace if not n.startswith('_')}
+    return sorted(visible | set(KEYWORDS))
+
+
+def completions(text, namespace):
+    """Candidates for the word being typed: `ط` -> طالما, `ع` -> the session's names."""
+    if '.' in text:
+        return None     # attribute completion is left to rlcompleter
+    return [n for n in names(namespace) if n.startswith(text)]
+
+
+def hint(error, namespace):
+    """A "did you mean" line for a misspelled name or attribute, or ''."""
+    import difflib
+    if isinstance(error, NameError) and getattr(error, 'name', None):
+        found = difflib.get_close_matches(error.name, names(namespace), n=1, cutoff=.6)
+        return f"هل تقصد: {found[0]}؟" if found else ''
+    if isinstance(error, AttributeError) and getattr(error, 'name', None) and getattr(error, 'obj', None) is not None:
+        try:
+            options = [n for n in dir(error.obj) if not n.startswith('_')]
+        except Exception:
+            return ''
+        found = difflib.get_close_matches(error.name, options, n=1, cutoff=.6)
+        return f"هل تقصد: {found[0]}؟" if found else ''
+    return ''
+
+
+def needs_more(text):
+    """True while a bracket or a triple-quoted string is still open."""
+    depth, quote, index = 0, None, 0
+    while index < len(text):
+        char = text[index]
+        if quote:
+            if char == '\\':
+                index += 1
+            elif text.startswith(quote, index):
+                index += len(quote) - 1
+                quote = None
+        elif char == '#':
+            while index < len(text) and text[index] != '\n':
+                index += 1
+        elif char in '"\'':
+            quote = char * 3 if text.startswith(char * 3, index) else char
+            index += len(quote) - 1
+        elif char in '([{':
+            depth += 1
+        elif char in ')]}':
+            depth -= 1
+        index += 1
+    return depth > 0 or (quote is not None and len(quote) == 3)
+
+
 def configure(namespace):
     try:
         import readline
@@ -15,7 +78,20 @@ def configure(namespace):
             # First run: there is no history file yet.
             pass
         readline.set_history_length(1000)
-        readline.set_completer(rlcompleter.Completer(namespace).complete)
+        fallback = rlcompleter.Completer(namespace)
+        matches = []
+
+        def complete(text, state):
+            if state == 0:
+                found = completions(text, namespace)
+                matches[:] = found if found is not None else []
+                if found is None:
+                    matches.append(None)
+            if matches and matches[0] is None:
+                return fallback.complete(text, state)
+            return matches[state] if state < len(matches) else None
+        readline.set_completer(complete)
+        readline.set_completer_delims(' \t\n`~!@#$%^&*()-=+[{]}\\|;:\'",<>/?')
         readline.parse_and_bind('tab: complete')
 
         def save():
