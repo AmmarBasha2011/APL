@@ -85,19 +85,116 @@ def available():
     return True
 
 
+# ------------------------------------------------------------------ high DPI
+# On a 4K screen Windows stretches a program that does not declare itself DPI-aware,
+# which looks blurry. The apps declare it, then every pixel size in the code (written
+# for a 96 dpi screen) is multiplied by SCALE["s"]. Fonts are in points, so Tk scales
+# them by itself. APL_SCALE=2 tries this on any machine.
+
+SCALE = {"s": 1.0}
+_SCALED_KEYS = {"padx", "pady", "ipadx", "ipady", "wraplength", "highlightthickness", "bd", "borderwidth",
+                "spacing1", "spacing2", "spacing3", "insertwidth"}
+_SIZED = {"frame", "canvas", "toplevel", "labelframe"}
+
+
+def sc(value):
+    """A pixel size written for 96 dpi, as pixels on this screen."""
+    return int(round(value * SCALE["s"]))
+
+
+def _scaled(value):
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return max(1, int(round(value * SCALE["s"]))) if value else value
+    if isinstance(value, (tuple, list)) and value and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in value):
+        return tuple(_scaled(v) for v in value)
+    return value
+
+
+def _install_scaling():
+    if getattr(tk.Misc, "_apl_scaled", False):
+        return
+    tk.Misc._apl_scaled = True
+    plain_options = tk.Misc._options
+    plain_create = tk.Canvas._create
+    plain_width, plain_height = tk.Misc.winfo_width, tk.Misc.winfo_height
+
+    def options(self, cnf, kw=None):
+        if SCALE["s"] != 1.0:
+            merged = dict(tk._cnfmerge((cnf, kw)) if kw else tk._cnfmerge(cnf))
+            sized = getattr(self, "widgetName", "") in _SIZED or isinstance(self, tk.Canvas)
+            for key in list(merged):
+                if key in _SCALED_KEYS or (sized and key in ("width", "height")):
+                    merged[key] = _scaled(merged[key])
+            cnf, kw = merged, None
+        return plain_options(self, cnf, kw)
+
+    def create(self, item_type, args, kw):
+        if SCALE["s"] != 1.0:
+            flat = tk._flatten(args)
+            args = tuple(a * SCALE["s"] if isinstance(a, (int, float)) and not isinstance(a, bool) else a for a in flat)
+        return plain_create(self, item_type, args, kw)
+
+    tk.Misc._options = options
+    tk.Canvas._create = create
+    # Canvas code works in 96 dpi units: its width and height answer in them too.
+    tk.Canvas.winfo_width = lambda self: int(plain_width(self) / SCALE["s"])
+    tk.Canvas.winfo_height = lambda self: int(plain_height(self) / SCALE["s"])
+
+
+def _declare_dpi_aware():
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        try:
+            ctypes.windll.shcore.SetProcessDpiAwareness(1)  # system DPI: steady with Tk
+        except Exception:
+            ctypes.windll.user32.SetProcessDPIAware()
+    except Exception:
+        pass
+
+
+def _screen_scale(root):
+    """Pixels per 96 dpi unit on this screen (1.0 on a normal screen)."""
+    forced = os.environ.get("APL_SCALE")
+    if forced:
+        try:
+            return max(1.0, min(4.0, float(forced)))
+        except ValueError:
+            pass
+    if sys.platform != "win32":
+        return 1.0
+    dpi = 0
+    try:
+        import ctypes
+        dpi = ctypes.windll.user32.GetDpiForSystem()
+    except Exception:
+        pass
+    if not dpi:
+        dpi = root.winfo_fpixels("1i")
+    return max(1.0, min(4.0, round(dpi / 96.0, 2)))
+
+
 def open_root(title, size=(1220, 780)):
     """A themed root window, or None when the display can't be opened."""
+    _declare_dpi_aware()
     try:
         root = tk.Tk()
     except Exception:
         return None
+    SCALE["s"] = _screen_scale(root)
+    if SCALE["s"] != 1.0 or os.environ.get("APL_SCALE"):
+        root.tk.call("tk", "scaling", SCALE["s"] * 96.0 / 72.0)
+    _install_scaling()
     root.title(title)
     root.configure(bg=PAL["bg"])
-    width, height = size
+    width, height = sc(size[0]), sc(size[1])
     sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
-    width, height = min(width, sw - 60), min(height, sh - 90)
+    width, height = min(width, sw - sc(60)), min(height, sh - sc(90))
     root.geometry("%dx%d+%d+%d" % (width, height, max(0, (sw - width) // 2), max(0, (sh - height) // 3)))
-    root.minsize(min(900, width), min(600, height))
+    root.minsize(min(sc(900), width), min(sc(600), height))
     _dark_titlebar(root)
     _icon(root)
     _hide_console()
@@ -182,7 +279,7 @@ def measurer(fnt):
 
 def clip(text, fnt, width):
     """Cut `text` (logical order) with an ellipsis so it fits `width` pixels."""
-    width = int(width)
+    width = int(width * SCALE["s"])  # callers give 96 dpi units
     key = (text, tuple(fnt) if isinstance(fnt, (tuple, list)) else fnt, width)
     hit = _CLIPS.get(key)
     if hit is not None:
@@ -331,7 +428,7 @@ class ThinScroll(tk.Canvas if tk else object):
         self.create_rectangle(2, top, 8, bottom, fill=PAL["line"], outline="")
 
     def _press(self, event):
-        height = max(1, self.winfo_height())
+        height = max(1, tk.Misc.winfo_height(self))  # event.y is in real pixels
         span = self.hi - self.lo
         self.command("moveto", max(0.0, min(1.0 - span, event.y / height - span / 2)))
 
@@ -539,7 +636,7 @@ class VirtualList(tk.Frame if tk else object):
 
     def _click(self, event):
         self.canvas.focus_set()
-        index = int(self.top + event.y / self.ROW)
+        index = int(self.top + event.y / (self.ROW * SCALE["s"]))
         if 0 <= index < len(self.items):
             self.select(index)
 
