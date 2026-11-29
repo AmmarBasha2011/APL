@@ -95,6 +95,13 @@ LIBRARY_ALIASES = {
     'lock': 'lock', 'lockfile': 'lock', 'sync': 'sync', 'restore': 'sync',
 }
 
+#: `عمار ثبت <اسم>` (and `apl install <name>`) is `عمار مكتبة ...` without the middle word.
+SHORTCUTS = {
+    'install': 'install', 'ثبت': 'install', 'ثبّت': 'install', 'حمّل': 'install', 'حمل': 'install',
+    'uninstall': 'remove', 'احذف': 'remove', 'ازل': 'remove',
+    'search': 'search', 'ابحث': 'search', 'بحث': 'search',
+}
+
 #: Where `عمار مكتبة تحميل` fetches a library from.
 DEFAULT_SOURCE = ('https://raw.githubusercontent.com/AmmarBasha2011/APL'
                   '/libraries/core/libraries/')
@@ -1383,6 +1390,8 @@ def main(argv=None):
         first = 'نسخة'
     if first in ('-c', '--code'):
         return _execute_code(argv)
+    if first in SHORTCUTS:
+        return _library([SHORTCUTS[first], *argv])
     command = _command(first)
     if command is None:
         if first.endswith('.apl') or Path(first).is_file():
