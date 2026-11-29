@@ -79,6 +79,11 @@
     "title": "مكتبة celery للغة APL"
   },
   {
+    "name": "click",
+    "repo": "AmmarBasha2011/apl-click",
+    "title": "مكتبة click للغة APL"
+  },
+  {
     "name": "collections",
     "repo": "AmmarBasha2011/apl-collections",
     "title": "مكتبة collections للغة APL"
@@ -227,6 +232,11 @@
     "title": "مكتبة logging للغة APL"
   },
   {
+    "name": "markdown",
+    "repo": "AmmarBasha2011/apl-markdown",
+    "title": "مكتبة markdown للغة APL"
+  },
+  {
     "name": "math",
     "repo": "AmmarBasha2011/apl-math",
     "title": "مكتبة math للغة APL"
@@ -350,6 +360,11 @@
     "title": "مكتبة pprint للغة APL"
   },
   {
+    "name": "psutil",
+    "repo": "AmmarBasha2011/apl-psutil",
+    "title": "مكتبة psutil للغة APL"
+  },
+  {
     "name": "pydantic",
     "repo": "AmmarBasha2011/apl-pydantic",
     "title": "مكتبة pydantic — التحقق من البيانات للغة APL",
@@ -362,6 +377,11 @@
     "name": "pygdeep",
     "repo": "AmmarBasha2011/apl-pygdeep",
     "title": "مكتبة pygdeep للغة APL"
+  },
+  {
+    "name": "pygments",
+    "repo": "AmmarBasha2011/apl-pygments",
+    "title": "مكتبة pygments للغة APL"
   },
   {
     "name": "random",
@@ -544,6 +564,11 @@
     "name": "time",
     "repo": "AmmarBasha2011/apl-time",
     "title": "مكتبة time للغة APL"
+  },
+  {
+    "name": "tqdm",
+    "repo": "AmmarBasha2011/apl-tqdm",
+    "title": "مكتبة tqdm للغة APL"
   },
   {
     "name": "twisted_ext",
