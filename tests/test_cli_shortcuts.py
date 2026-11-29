@@ -30,5 +30,6 @@ for short, long_ in (("install", "install"), ("ثبت", "install"), ("uninstall"
     check(f"{short} behaves like library {long_} with no name", a == b, (a, b))
 code, text = apl("install", "no-such-library-xyz")
 check("install of an unknown library fails cleanly", code != 0 and "Traceback" not in text, text)
-check("help lists the short form", "عمار ثبت" in apl("help")[1])
+code, text = apl("help")
+check("help lists the short form", code == 0 and "عمار ثبت" in text, text[-200:])
 sys.exit(1 if failures else 0)
