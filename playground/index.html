@@ -239,6 +239,7 @@ async function boot() {
     runButton.disabled = false;
     setStatus("جاهز", "");
     if (output.textContent.startsWith("جاهز أول")) show("", false);
+    if (autoRun) { autoRun = false; run(); }
   } catch (error) {
     setStatus("المحرك ماقدرش يحمّل", "bad");
     show("تعذر تحميل المحرك: " + (error && error.message ? error.message : error) +
@@ -359,6 +360,23 @@ sourceBox.addEventListener("keydown", (event) => {
 
 const saved = localStorage.getItem(STORAGE_KEY);
 if (saved !== null) sourceBox.value = saved;
+
+// A link like playground/#code=<base64url of UTF-8 source>&run=1 opens the
+// playground with that code (the docs "try" buttons use it). The code only
+// goes into the editor; it runs once the engine is ready, and only if run=1.
+let autoRun = false;
+(function readCodeFromLink() {
+  const match = /^#code=([A-Za-z0-9_-]*)(&run=1)?$/.exec(location.hash);
+  if (!match || !match[1] || match[1].length > 20000) return;
+  try {
+    const b64 = match[1].replace(/-/g, "+").replace(/_/g, "/");
+    const bytes = Uint8Array.from(atob(b64 + "===".slice((b64.length + 3) % 4)), (c) => c.charCodeAt(0));
+    sourceBox.value = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    autoRun = !!match[2];
+  } catch (error) {
+    // a broken link just leaves the editor as it was
+  }
+})();
 
 boot();
 loadExamples();
