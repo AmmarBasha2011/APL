@@ -55,6 +55,9 @@ with tempfile.TemporaryDirectory() as tmp:
     bin_dir.mkdir(parents=True)
     os.symlink(f"{LIB}/apl", bin_dir / "apl")
     os.symlink(f"{LIB}/apl", bin_dir / "عمار")
+    shim = bin_dir / "apl-terminal"  # `apl-terminal` opens the command-line terminal
+    shim.write_text(f'#!/bin/sh\nexec {LIB}/apl terminal "$@"\n', encoding="utf-8")
+    shim.chmod(0o755)
     group = root / "Applications" / "APL"
     group.mkdir(parents=True)
     for app in apps:

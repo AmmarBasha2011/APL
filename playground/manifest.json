@@ -35,7 +35,7 @@
     },
     {
       "path": "core/apps/terminal.py",
-      "bytes": 6597
+      "bytes": 8616
     },
     {
       "path": "core/apps/web.py",
@@ -43,11 +43,11 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 62422
+      "bytes": 62428
     },
     {
       "path": "core/console_bidi.py",
-      "bytes": 10828
+      "bytes": 11691
     },
     {
       "path": "core/libraries/__init__.py",
@@ -138,6 +138,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 457877,
-  "sha256": "c3c11b3c7468d3479b4b68ce323ec968d57bedd32ee2f85d833094346fce58c0"
+  "total_bytes": 460765,
+  "sha256": "c22e3418f363f8ffac92b5b0b7d7bae3fa90c2a6be77c9dba05e323f1a6af1f3"
 }

@@ -1,5 +1,6 @@
 """Companion apps: markdown, docs sync, examples safety, terminal, token check."""
 import os
+import subprocess
 import sys
 import tempfile
 import time
@@ -8,6 +9,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ROOT = Path(__file__).resolve().parent.parent
 os.environ["APL_HOME"] = tempfile.mkdtemp(prefix="aplhome")
 
 from core.apps import docs, examples, terminal, web  # noqa: E402
@@ -81,24 +83,24 @@ for bad in ("../x.apl", "a/b.apl", "x.py", "..\\x.apl"):
 items = [{"number": "01", "name": "calculator", "file": "01-c.apl", "summary": "آلة حاسبة"}]
 check("example search", examples.search(items, "حاسبة") == items and examples.search(items, "zzz") == [])
 
-# Terminal: commands, cd, stdin.
+# Terminal: a command-line program (no window, no web page).
 session = terminal.Session()
-job = session.start("echo مرحبا")
-time.sleep(1.5)
-check("terminal echo", "مرحبا" in session.read(job)["out"])
 sub = tempfile.mkdtemp()
-session.start("cd " + sub)
-check("terminal cd", os.path.realpath(session.cwd) == os.path.realpath(sub), session.cwd)
-job = session.start('"%s" -c "print(input())"' % sys.executable)
-session.send(job, "أهلاً")
-out = ""
-for _ in range(30):
-    part = session.read(job)
-    out += part["out"]
-    if part["done"]:
-        break
-    time.sleep(.2)
-check("terminal stdin", "أهلاً" in out, out)
+check("terminal cd", session.cd(sub) == "" and os.path.realpath(session.cwd) == os.path.realpath(sub), session.cwd)
+check("terminal cd missing", "مش موجود" in session.cd(os.path.join(sub, "nope")))
+open(os.path.join(sub, "hello_file.txt"), "w").close()
+check("terminal tab completes files", terminal.complete("cat hel", sub) == ["cat hello_file.txt"], terminal.complete("cat hel", sub))
+check("terminal tab completes builtins", "history" in terminal.complete("hist", sub))
+open(os.path.join(sub, "p.apl"), "w", encoding="utf-8").write('اطبع "من ملف"\n')
+script = "echo مرحبا\n= اطبع 1 + 2\np.apl\ncd %s\npwd\nhistory\nexit\n" % sub
+done = subprocess.run([sys.executable, str(ROOT / "apl.py"), "terminal"], input=script.encode("utf-8"), cwd=sub,
+                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60,
+                      env=dict(os.environ, PYTHONUTF8="1", APL_HOME=tempfile.mkdtemp(), APL_BIDI="0"))
+text = done.stdout.decode("utf-8", "replace")
+check("terminal runs a system command", "مرحبا" in text, text)
+check("terminal runs inline APL", "\n3\n" in text.replace("\r", ""), text)
+check("terminal runs an .apl file", "من ملف" in text, text)
+check("terminal pwd and history", os.path.realpath(sub) in text and "echo مرحبا" in text, text)
 
 # The web server demands its token.
 server, url = web.serve(lambda h, m, p, q, b: (200, "text/plain", b"ok"), "t", block=False, quiet=True)

@@ -285,6 +285,20 @@ def read_line(prompt="", getch=None, out=None):
                 buffer[:] = list(history[position]) if position < len(history) else []
                 draw()
             continue
+        if key == "\t":
+            if COMPLETER is not None:
+                options = COMPLETER("".join(buffer))
+                if options:
+                    best = _common_prefix(options)
+                    if len(best) > len(buffer):
+                        buffer[:] = list(best)
+                        draw()
+                    elif len(options) > 1:
+                        out.write("\n" + visual("  ".join(o.rsplit(" ", 1)[-1] for o in options)) + "\n")
+                        drawn = 0
+                        out.write(head)
+                        draw()
+            continue
         if key == "\x1b":
             buffer.clear()
             draw()
@@ -295,6 +309,15 @@ def read_line(prompt="", getch=None, out=None):
 
 
 _HISTORY = []
+COMPLETER = None  # optional: COMPLETER(text) -> list of full-line candidates (Tab)
+
+
+def _common_prefix(items):
+    first, last = min(items), max(items)
+    n = 0
+    while n < len(first) and n < len(last) and first[n] == last[n]:
+        n += 1
+    return first[:n]
 
 
 def _input(prompt=""):

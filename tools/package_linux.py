@@ -37,6 +37,9 @@ with tempfile.TemporaryDirectory() as tmp:
     bin_dir.mkdir(parents=True)
     os.symlink("/opt/apl/apl", bin_dir / "apl")
     os.symlink("/opt/apl/apl", bin_dir / "عمار")
+    shim = bin_dir / "apl-terminal"  # `apl-terminal` opens the command-line terminal
+    shim.write_text('#!/bin/sh\nexec /opt/apl/apl terminal "$@"\n', encoding="utf-8")
+    shim.chmod(0o755)
     # Menu entries and icons.
     applications = root / "usr" / "share" / "applications"
     applications.mkdir(parents=True)
