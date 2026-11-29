@@ -23,7 +23,7 @@
     },
     {
       "path": "core/apps/docs.py",
-      "bytes": 21394
+      "bytes": 21453
     },
     {
       "path": "core/apps/examples.py",
@@ -35,7 +35,7 @@
     },
     {
       "path": "core/apps/terminal.py",
-      "bytes": 8616
+      "bytes": 8630
     },
     {
       "path": "core/apps/web.py",
@@ -75,7 +75,7 @@
     },
     {
       "path": "core/pyenv.py",
-      "bytes": 7367
+      "bytes": 7676
     },
     {
       "path": "core/runner/__init__.py",
@@ -138,6 +138,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 460765,
-  "sha256": "c22e3418f363f8ffac92b5b0b7d7bae3fa90c2a6be77c9dba05e323f1a6af1f3"
+  "total_bytes": 461147,
+  "sha256": "c944f610b34d5b2e033cbd0cae088b402253fa206c12c3698b26cf4e09d4bfad"
 }

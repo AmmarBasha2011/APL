@@ -28,7 +28,7 @@ WANTED = ("docs/", "README.md")
 
 
 def git_sha(data: bytes) -> str:
-    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data, usedforsecurity=False).hexdigest()  # git blob id, not a security hash
 
 
 def _wanted(path):

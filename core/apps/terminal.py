@@ -142,7 +142,7 @@ def _run_shell(session, command, extra=None, direct=False):
     try:
         proc = subprocess.Popen(args, shell=shell, cwd=session.cwd, env=common.child_env(),
                                 stdout=subprocess.PIPE if relay else None,
-                                stderr=subprocess.STDOUT if relay else None)
+                                stderr=subprocess.STDOUT if relay else None)  # nosec B602
     except OSError as error:
         print("تعذر التشغيل: %s" % error)
         return

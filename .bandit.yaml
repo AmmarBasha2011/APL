@@ -1,0 +1,13 @@
+# Bandit settings for APL. Reasons are per rule, nothing is skipped silently.
+exclude_dirs: [tests, .git, editors, node_modules]
+skips:
+  # APL is an interpreter: running generated Python with exec/eval is its job.
+  - B102
+  - B307
+  # urlopen is only called with fixed https:// URLs (GitHub, releases), never user-supplied schemes.
+  - B310
+  # Low severity noise for a CLI that launches tools and swallows optional errors.
+  - B110
+  - B404
+  - B603
+  - B607
