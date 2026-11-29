@@ -1,0 +1,1005 @@
+"""The APL runtime prologue.
+
+Every compiled program is prefixed with this text and it is exec'd into the
+program's own namespace, which is why it is a string and why the modules it
+imports are listed by hand in tools/build_program.py and tools/build_exe.py.
+"""
+
+_RUNTIME = """
+import sys
+import builtins
+import pathlib
+import zoneinfo
+import decimal
+import fractions
+import string
+import enum
+import secrets
+import getpass
+import operator
+import pprint
+
+_apl_orig_print = getattr(builtins.print, '_apl_orig', builtins.print)
+
+def _apl_passthrough_decorator(func):
+    # Bare Arabic decorator with no call parentheses: returns func unchanged.
+    return func
+
+class _apl_db:
+    # Placeholder for Flask-SQLAlchemy style db.* keys; a real app assigns its own.
+    Model = None
+    session = None
+    add = None
+    delete = None
+    commit = None
+    rollback = None
+    close = None
+    flush = None
+    refresh = None
+    query = None
+    cr = None
+
+_apl_flask_db = _apl_db
+_apl_db.session = _apl_db
+_apl_db_placeholder = _apl_db
+
+def _apl_bytes_to_text(b):
+    # Render bytes as a readable string (base64 payloads are ASCII-safe)
+    try:
+        return b.decode("utf-8")
+    except (UnicodeDecodeError, AttributeError):
+        return b.decode("latin-1")
+
+
+# --- batch-2 library runtime helpers -------------------------------------
+def _D(x):
+    import decimal as _dc
+    return x if isinstance(x, _dc.Decimal) else _dc.Decimal(str(x))
+
+def _apl_decimal_add(a, b): return _D(a) + _D(b)
+def _apl_decimal_sub(a, b): return _D(a) - _D(b)
+def _apl_decimal_mul(a, b): return _D(a) * _D(b)
+def _apl_decimal_div(a, b, places=10):
+    import decimal as _dc
+    q = _dc.Decimal(1).scaleb(-places)
+    return (_D(a) / _D(b)).quantize(q)
+def _apl_decimal_mod(a, b): return _D(a) % _D(b)
+def _apl_decimal_pow(a, b): return _D(a) ** _D(b)
+def _apl_decimal_sqrt(a): return _D(a).sqrt()
+def _apl_decimal_cmp(a, b): return (_D(a) > _D(b)) - (_D(a) < _D(b))
+def _apl_decimal_copy(a): return +_D(a)
+def _apl_decimal_quantize(a, places=2):
+    import decimal as _dc
+    return _D(a).quantize(_dc.Decimal(1).scaleb(-places))
+def _apl_decimal_fma(a, b, c): return _D(a) * _D(b) + _D(c)
+
+def _apl_secret_int(low, high=None):
+    import secrets as _sc
+    if high is None:
+        return _sc.randbelow(low)
+    return _sc.randbelow(high - low) + low
+
+def _apl_fraction_value(f): return float(f)
+def _apl_fraction_recip(f):
+    import fractions as _fr
+    return _fr.Fraction(1, 1) / f
+
+def _apl_zone_from_key(key): return zoneinfo.ZoneInfo(key)
+
+def _apl_operator_all(iterable): return builtins.all(iterable)
+def _apl_operator_any(iterable): return builtins.any(iterable)
+def _apl_operator_invert(n): return ~n
+def _apl_operator_pow(a, b): return a ** b
+
+def _apl_json_load_file(path, encoding="utf-8"):
+    import json as _j
+    with open(path, "r", encoding=encoding) as f:
+        return _j.load(f)
+
+def _apl_json_dump_file(obj, path, encoding="utf-8", indent=2):
+    import json as _j
+    with open(path, "w", encoding=encoding) as f:
+        return _j.dump(obj, f, ensure_ascii=False, indent=indent)
+
+def _apl_ap_add_argument(parser, *args, **kwargs):
+    return parser.add_argument(*args, **kwargs)
+
+def _apl_ap_add_argument_group(parser, *args, **kwargs):
+    return parser.add_argument_group(*args, **kwargs)
+
+def _apl_ap_parse_args(parser, args=None, namespace=None):
+    return parser.parse_args(args, namespace)
+
+def _apl_ap_parse_known_args(parser, args=None, namespace=None):
+    return parser.parse_known_args(args, namespace)
+
+def _apl_ap_format_help(parser):
+    return parser.format_help()
+
+def _apl_ap_print_help(parser):
+    return parser.print_help()
+
+def _apl_ap_parser_copy(parser):
+    return parser
+
+def _apl_super_init(*args, **kwargs):
+    # استدعاء_الأب(صنف_الأب, ذات, ...) invokes the parent's __init__ directly.
+    # A plain super() cannot be used here: the zero-argument form needs the
+    # __class__ closure cell, which is only available inside a class body.
+    if args and isinstance(args[0], type) and len(args) > 1 and not isinstance(args[1], type):
+        صنف_الأب, rest = args[0], args[2:]
+    elif len(args) > 1 and isinstance(args[1], type):
+        صنف_الأب, rest = args[1], args[2:]
+    else:
+        صنف_الأب, rest = None, args[1:] if args else ()
+    if صنف_الأب is None:
+        return object.__init__(args[0]) if args else None
+    return صنف_الأب.__init__(args[1] if len(args) > 1 and args[0] is صنف_الأب else args[0], *rest, **kwargs)
+
+def _apl_path_exists(p):
+    return pathlib.Path(p).exists()
+
+def _apl_path_unlink(p):
+    return pathlib.Path(p).unlink()
+
+def _APL_SELF(method, *args, **kwargs):
+    # Standalone form of a method alias: علوي("x") -> "x".upper()
+    if not args:
+        return method
+    obj, rest = args[0], args[1:]
+    if rest and isinstance(rest[0], str) and method in (str.split, str.startswith, str.endswith, str.replace):
+        return getattr(obj, method)(rest[0], *rest[1:], **kwargs)
+    return getattr(obj, method)(*rest, **kwargs)
+
+def _apl_has_arabic(v):
+    return any('\\u0600' <= c <= '\\u06FF' or '\\u0750' <= c <= '\\u07FF' or '\\u08A0' <= c <= '\\u08FF' or '\\uFB50' <= c <= '\\uFDFF' for c in str(v))
+
+def _apl_print(*args, **kwargs):
+    if any(_apl_has_arabic(a) for a in args):
+        _apl_orig_print('\\u202B', *args, '\\u202C', **kwargs)
+    else:
+        _apl_orig_print(*args, **kwargs)
+
+_apl_print._apl_orig = _apl_orig_print
+builtins.print = _apl_print
+
+def _apl_input(prompt=""):
+    # اقرأ سطر واحد من المستخدم
+    try:
+        return builtins.input(prompt)
+    except EOFError:
+        return ""
+
+
+def _apl_import_file(path, target=None):
+    # شغّل ملف APL تاني جوه نفس النطاق
+    import pathlib
+    candidate = pathlib.Path(path)
+    if not candidate.is_absolute() and target is not None:
+        base = pathlib.Path(target.get("__file__") or ".").parent
+        if (base / candidate).is_file():
+            candidate = base / candidate
+    if not candidate.is_file():
+        raise FileNotFoundError(path)
+    from core.runner.execution import Compilation
+    namespace = target if target is not None else {}
+    namespace.setdefault("__name__", candidate.stem)
+    namespace["__file__"] = str(candidate)
+    compilation = Compilation(candidate.read_text(encoding="utf-8"), str(candidate))
+    exec(compilation.code, namespace)
+    return namespace
+
+
+def _apl_ar_message(error):
+    from core.runner.main import _ar_message as _translate
+    return _translate(error)
+
+
+class _apl_error(Exception):
+    # The object bound by "امسك مثل خطأ:". It is a real exception (so re-raising
+    # works) whose message is the Arabic text of the error it wraps.
+    def __init__(self, error):
+        self.original = error
+        super().__init__(_apl_ar_message(error))
+
+    def __getattr__(self, name):
+        return getattr(self.__dict__.get("original"), name)
+
+
+def _apl_exception(error):
+    return _apl_error(error)
+
+
+def _apl_error_text(error):
+    # رسالة(خطأ) - النص العربي للخطأ الممسوك
+    return _apl_ar_message(error)
+
+
+_ERROR_AR = {
+    "SyntaxError": "خطأ في الصياغة",
+    "NameError": "خطأ: متغير غير معروف",
+    "TypeError": "خطأ في نوع البيانات",
+    "ValueError": "خطأ في القيمة",
+    "IndexError": "خطأ: الفهرس خارج النطاق",
+    "KeyError": "خطأ: المفتاح غير موجود",
+    "ZeroDivisionError": "خطأ: القسمة على صفر",
+    "FileNotFoundError": "خطأ: الملف غير موجود",
+    "ImportError": "خطأ: استيراد فاشل",
+    "AttributeError": "خطأ: الخاصية غير موجودة",
+    "EOFError": "خطأ: لا توجد بيانات إدخال",
+    "IndentationError": "خطأ: مشكلة في المسافات",
+    "StopIteration": "تم التوقف",
+    "RuntimeError": "خطأ في التشغيل",
+    "PermissionError": "خطأ: صلاحية مرفوضة",
+    "TimeoutError": "خطأ: انتهاء الوقت",
+    "ConnectionError": "خطأ: فشل الاتصال",
+    "OSError": "خطأ: نظام التشغيل",
+    "OverflowError": "خطأ: تجاوز السعة",
+    "RecursionError": "خطأ: استدعاء متكرر عميق",
+    "ModuleNotFoundError": "خطأ: الوحدة غير موجودة",
+    "AssertionError": "خطأ: التأكيد فشل",
+    "JSONDecodeError": "خطأ: نص JSON غير صالح",
+    "UnicodeDecodeError": "خطأ: ترميز النص غير مفهوم",
+    "FileExistsError": "خطأ: الملف موجود بالفعل",
+    "IsADirectoryError": "خطأ: ده مجلد مش ملف",
+    "NotADirectoryError": "خطأ: ده ملف مش مجلد",
+    "KeyboardInterrupt": "توقف بواسطة المستخدم",
+}
+
+_old_excepthook = sys.excepthook
+def _apl_excepthook(typ, val, tb):
+    name = _ERROR_AR.get(typ.__name__, typ.__name__)
+    import traceback
+    traceback.print_exception(typ, val, tb)
+    sys.stderr.write(f"\\u202B{name}: {_apl_ar_message(val)}\\u202C\\n")
+sys.excepthook = _apl_excepthook
+
+def _apl_enum(name, spec, base=None):
+    # تعداد("الحالة", "نشط، معطل، pending") -> a real enum class.
+    # Members are numbered from 1 in the order given; the Arabic member names
+    # are valid Python identifiers, so the class exposes them directly.
+    import enum as _enum
+    members = {}
+    for i, raw in enumerate(str(spec).replace("\u060c", ",").split(","), 1):
+        key = raw.strip()
+        if not key:
+            continue
+        members[key] = i
+    _base = base or _enum.Enum
+    return _enum.Enum(name, members, type=_base) if _base is not _enum.Enum \
+        else _enum.Enum(name, members)
+
+def _apl_enum_value(cls, key):
+    return cls[key].value
+
+def _apl_enum_all_names(cls):
+    return [m.name for m in cls]
+
+def _apl_enum_all_values(cls):
+    return [m.value for m in cls]
+
+def _apl_enum_has_value(cls, v):
+    return v in [m.value for m in cls]
+
+def _apl_read(target, mode="r", encoding="utf-8"):
+    # اقرأ(file) or اقرأ(open_handle)
+    if hasattr(target, "read"):
+        return target.read()
+    with open(target, mode, encoding=encoding) as _f:
+        return _f.read()
+
+def _apl_write(target, s, mode="w", encoding="utf-8"):
+    # اكتب(file, s) or اكتب(open_handle, s)
+    if hasattr(target, "write"):
+        return target.write(s)
+    with open(target, mode, encoding=encoding) as _f:
+        return _f.write(s)
+
+def _apl_close(target=None):
+    if target is not None and hasattr(target, "close"):
+        return target.close()
+
+def _apl_fetch(url):
+    return urllib.request.urlopen(url).read().decode("utf-8")
+
+
+# --- xml.etree.ElementTree helpers --------------------------------------
+# Every helper imports the module lazily, so an APL program that never touches
+# XML never pays for the ElementTree import.
+def _apl_xml_et():
+    import xml.etree.ElementTree as _ET
+    return _ET
+
+def _apl_xml_parse(source, parser=None):
+    # اقرأ_إكس_إم_إل("ملف.xml") -> جذر الشجرة (ElementTree.parse)
+    return _apl_xml_et().parse(source, parser=parser)
+
+def _apl_xml_safe_parse(source, parser=None):
+    # نفس القراءة لكن ترفض أي مرجع خارجي (حماية من هجمات XXE)
+    return _apl_xml_et().parse(source, parser=_apl_xml_et().XMLParser())
+
+def _apl_xml_fromstring(text, parser=None):
+    return _apl_xml_et().fromstring(text, parser=parser)
+
+def _apl_xml_fromstringlist(sequence, parser=None):
+    return _apl_xml_et().fromstringlist(sequence, parser=parser)
+
+def _apl_xml_tostring(element, encoding="unicode", **kwargs):
+    # النص العربي يجب أن يبقى عربياً: encoding="unicode" افتراضياً
+    return _apl_xml_et().tostring(element, encoding=encoding, **kwargs)
+
+def _apl_xml_tostring_raw(element, encoding="utf-8", **kwargs):
+    return _apl_xml_et().tostring(element, encoding=encoding, **kwargs)
+
+def _apl_xml_tolist(element, encoding="unicode", **kwargs):
+    # قائمة أجزاء النص (str افتراضياً، حتى يبقى العربي مقروءاً)
+    return _apl_xml_et().tostringlist(element, encoding=encoding, **kwargs)
+
+def _apl_xml_canonicalize(xml_data=None, **kwargs):
+    return _apl_xml_et().canonicalize(xml_data, **kwargs)
+
+def _apl_xml_save(element, path, encoding="utf-8", **kwargs):
+    # احفظ_إكس_إم_إل(جذر, "ملف.xml") — يقبل Element أو ElementTree
+    _t = _apl_xml_et()
+    tree = element if isinstance(element, _t.ElementTree) else _t.ElementTree(element)
+    tree.write(path, encoding=encoding, **kwargs)
+    return path
+
+def _apl_xml_dump(element, **kwargs):
+    print(_apl_xml_tostring(element, **kwargs))
+    return element
+
+def _apl_xml_element(tag, attrib=None, **kwargs):
+    return _apl_xml_et().Element(tag, attrib if attrib is not None else {}, **kwargs)
+
+def _apl_xml_subelement(parent, tag, attrib=None, **kwargs):
+    # SubElement ينشئ الابن ويضيفه للأب في خطوة واحدة (makeelement لا يضيف)
+    return _apl_xml_et().SubElement(parent, tag, attrib if attrib is not None else {}, **kwargs)
+
+def _apl_xml_tree(element=None, file=None):
+    _t = _apl_xml_et()
+    return _t.ElementTree(element) if element is not None else _t.ElementTree(file=file)
+
+def _apl_xml_treebuilder(element_factory=None):
+    _t = _apl_xml_et()
+    return _t.TreeBuilder(element_factory=element_factory) if element_factory else _t.TreeBuilder()
+
+def _apl_xml_pull_parser(events=None):
+    _t = _apl_xml_et()
+    return _t.XMLPullParser(events=events or ("end",))
+
+def _apl_xml_children(element, tag=None):
+    return list(element) if tag is None else list(element.findall(tag))
+
+def _apl_xml_count(element, tag=None):
+    return len(element) if tag is None else len(element.findall(tag))
+
+def _apl_xml_text(element):
+    return "".join(element.itertext())
+
+def _apl_xml_path(root, element):
+    # احسب_المسار(الجذر, العنصر) -> مسار مطلق بصيغة /أب/ابن
+    index = {child: parent for parent in root.iter() for child in parent}
+
+    def _segment(node):
+        tag = node.tag if isinstance(node.tag, str) else str(node.tag)
+        parent = index.get(node)
+        siblings = [c for c in (list(parent) if parent is not None else []) if c.tag == node.tag]
+        if len(siblings) <= 1:
+            return tag
+        return tag + "[" + str(siblings.index(node) + 1) + "]"
+
+    parts = []
+    node = element
+    while node is not None:
+        parts.append(_segment(node))
+        node = index.get(node)
+    # المسار يبدأ دائماً بالجذر: /طلاب/طالب[1]
+    return "/" + "/".join(reversed(parts))
+
+def _apl_xml_by_id(element, target):
+    for node in element.iter():
+        if node.get("id") == target:
+            return node
+    return None
+
+def _apl_xml_copy(element):
+    tmpl = element.makeelement(element.tag, dict(element.attrib))
+    tmpl.text = element.text
+    tmpl.tail = element.tail
+    for child in element:
+        tmpl.append(_apl_xml_copy(child))
+    return tmpl
+
+def _apl_xml_namespace(tag):
+    if isinstance(tag, str) and tag.startswith("{"):
+        end = tag.find("}")
+        return tag[1:end] if end > 0 else ""
+    return ""
+
+def _apl_xml_register_namespace(prefix, uri):
+    _apl_xml_et().register_namespace(prefix, uri)
+    return prefix
+
+def _apl_xml_get(element, key, default=None):
+    # اقرأ_خاصية(عنصر, "الاسم") — الصيغة الحرة لعنصر.اقرأ_خاصية("الاسم")
+    return element.get(key, default)
+
+def _apl_xml_set(element, key, value):
+    # عين_خاصية(عنصر, "الاسم", "قيمة") — الصيغة الحرة لعنصر.عين_خاصية(...)
+    element.set(key, value)
+    return element
+
+def _apl_xml_find(element, path, namespaces=None):
+    # الصيغة الحرة لعنصر.ابحث_عنصر: تجد(الجذر, "كتاب")
+    return element.find(path, namespaces) if namespaces else element.find(path)
+
+def _apl_xml_findall(element, path, namespaces=None):
+    return element.findall(path, namespaces) if namespaces else element.findall(path)
+
+def _apl_xml_findtext(element, path, default=None, namespaces=None):
+    return element.findtext(path, default, namespaces)
+
+def _apl_xml_append(parent, child):
+    parent.append(child)
+    return child
+
+def _apl_xml_remove(parent, child):
+    parent.remove(child)
+    return parent
+
+def _apl_xml_clear(element):
+    element.clear()
+    return element
+
+def _apl_xml_set_text(element, text):
+    element.text = text
+    return element
+
+def _apl_xml_set_tail(element, text):
+    element.tail = text
+    return element
+
+def _apl_xml_event_start(tag, attrs):
+    # باني.ابدأ("صنف", {"سعر": "2"}) — حدث بداية وسم للباني
+    if hasattr(tag, "start"):
+        return tag.start(tag, attrs)
+    return (tag, attrs)
+
+def _apl_xml_event_end(tag):
+    # باني.أنهِ("صنف")
+    if hasattr(tag, "end"):
+        return tag.end(tag)
+    return tag
+
+def _apl_xml_indent(tree, space="  ", level=0):
+    # رتّب_الشجرة(الجذر) — إخراج مُزاح بصرياً (ElementTree.indent من 3.9+)
+    _t = _apl_xml_et()
+    target = tree.getroot() if isinstance(tree, _t.ElementTree) else tree
+    if hasattr(_t, "indent"):
+        _t.indent(target, space=space, level=level)
+    return tree
+
+def _apl_xml_pretty(element, space="  "):
+    # نسخة منسّقة من الشجرة (لا تعدّل الأصل) ثم إرجاع النص
+    copy = _apl_xml_copy(element.getroot() if isinstance(element, _apl_xml_et().ElementTree) else element)
+    _apl_xml_indent(copy, space)
+    return _apl_xml_tostring(copy)
+
+def _apl_xml_strip(element):
+    # أزل_المسافات(عنصر) — حذف النصوص والذيل المكوّنة من مسافات فقط
+    for node in element.iter():
+        if node.text is not None and not node.text.strip():
+            node.text = None
+        if node.tail is not None and not node.tail.strip():
+            node.tail = None
+    return element
+
+def _apl_xml_set_tag(element, tag):
+    element.tag = tag
+    return element
+
+def _apl_xml_set_attrib(element, attrib):
+    element.attrib.clear()
+    element.attrib.update(attrib)
+    return element
+
+def _apl_xml_check(text, parser=None):
+    # تحقق_من_عنصر(نص) -> صحيح/خطأ (مناسب للاستخدام مباشرة داخل لو)
+    try:
+        _apl_xml_et().fromstring(text, parser=parser)
+        return True
+    except Exception:
+        return False
+
+def _apl_xml_check_message(text, parser=None):
+    # خطأ_التحقق(نص) -> رسالة الخطأ، أو نص فارغ إن كانت الصياغة صحيحة
+    try:
+        _apl_xml_et().fromstring(text, parser=parser)
+        return ""
+    except Exception as exc:
+        return str(exc)
+
+# --- archive / compression helpers (zipfile, tarfile, gzip, bz2, lzma) ------
+# --- archive / compression helpers (zipfile, tarfile, gzip, bz2, lzma) ------
+# Same rule as the XML helpers: each one imports its module inside its body so
+# a program that never touches an archive pays nothing at startup.
+def _apl_archive_bytes(data):
+    if isinstance(data, str):
+        return data.encode("utf-8")
+    return data
+
+def _apl_archive_text(data):
+    if isinstance(data, (bytes, bytearray)):
+        return bytes(data).decode("utf-8", "replace")
+    return data
+
+def _apl_archive_as_list(items):
+    if items is None:
+        return []
+    if isinstance(items, (str, bytes)):
+        return [items]
+    return list(items)
+
+def _apl_archive_safe_name(name):
+    # رفض أي عضو يحاول الخروج عن مجلد الاستخراج (zip-slip)
+    norm = str(name).replace("\\\\", "/")
+    if norm.startswith("/") or (len(norm) > 1 and norm[1] == ":"):
+        raise ValueError("عضو غير آمن (مسار مطلق): " + str(name))
+    if ".." in norm.split("/"):
+        raise ValueError("عضو غير آمن (خروج عن المجلد): " + str(name))
+    return name
+
+def _apl_file_size(path):
+    import os
+    return os.path.getsize(path)
+
+def _apl_size_human(size, decimals=1):
+    units = ["بايت", "ك.ب", "م.ب", "ج.ب", "ت.ب"]
+    value = float(size)
+    index = 0
+    while value >= 1024 and index < len(units) - 1:
+        value /= 1024.0
+        index += 1
+    if index == 0:
+        return "%d بايت" % int(value)
+    return ("%." + str(int(decimals)) + "f %s") % (value, units[index])
+
+def _apl_compression_ratio(original, compressed):
+    original = float(original)
+    if original <= 0:
+        return 0.0
+    return round(float(compressed) / original * 100.0, 2)
+
+# ---------- ZIP ----------
+def _apl_zip_open(path, mode="r", compression=None, compresslevel=None):
+    import zipfile
+    kwargs = {}
+    if mode[:1] in ("w", "x"):
+        kwargs["compression"] = zipfile.ZIP_DEFLATED if compression is None else compression
+    elif compression is not None:
+        kwargs["compression"] = compression
+    if compresslevel is not None:
+        kwargs["compresslevel"] = compresslevel
+    return zipfile.ZipFile(path, mode, **kwargs)
+
+def _apl_zip_read_open(path, **kwargs):
+    return _apl_zip_open(path, "r", **kwargs)
+
+def _apl_zip_is(path):
+    import zipfile
+    return zipfile.is_zipfile(path)
+
+def _apl_zip_names(path):
+    import zipfile
+    with zipfile.ZipFile(path) as archive:
+        return archive.namelist()
+
+def _apl_zip_count(path):
+    return len(_apl_zip_names(path))
+
+def _apl_zip_contains(path, member):
+    return member in _apl_zip_names(path)
+
+def _apl_zip_info(path, member):
+    import zipfile
+    with zipfile.ZipFile(path) as archive:
+        return archive.getinfo(member)
+
+def _apl_zip_read_bytes(path, member, pwd=None):
+    import zipfile
+    with zipfile.ZipFile(path) as archive:
+        if pwd is not None:
+            archive.setpassword(_apl_archive_bytes(pwd))
+        return archive.read(member)
+
+def _apl_zip_read(path, member, pwd=None):
+    return _apl_archive_text(_apl_zip_read_bytes(path, member, pwd))
+
+def _apl_zip_uncompressed(path):
+    with_open = _apl_zip_open(path, "r")
+    with with_open as archive:
+        return sum(info.file_size for info in archive.infolist())
+
+def _apl_zip_stats(path):
+    with _apl_zip_open(path, "r") as archive:
+        infos = archive.infolist()
+        raw = sum(info.file_size for info in infos)
+        packed = sum(info.compress_size for info in infos)
+    return {
+        "عدد_الأعضاء": len(infos),
+        "الحجم_الأصلي": raw,
+        "الحجم_المضغوط": packed,
+        "نسبة_الضغط": _apl_compression_ratio(raw, packed),
+        "الحجم_المقروء": _apl_size_human(packed),
+    }
+
+def _apl_zip_summary(path):
+    with _apl_zip_open(path, "r") as archive:
+        infos = archive.infolist()
+        lines = []
+        raw = 0
+        packed = 0
+        for info in infos:
+            raw += info.file_size
+            packed += info.compress_size
+            lines.append(
+                "%s  |  %s ← %s" % (
+                    info.filename,
+                    _apl_size_human(info.compress_size),
+                    _apl_size_human(info.file_size),
+                )
+            )
+        lines.append(
+            "الإجمالي: %d عضواً | %s مضغوط من %s (%.2f%%)" % (
+                len(infos), _apl_size_human(packed), _apl_size_human(raw),
+                _apl_compression_ratio(raw, packed),
+            )
+        )
+        return lines
+
+def _apl_zip_print(path):
+    lines = _apl_zip_summary(path)
+    for line in lines:
+        print(line)
+    return lines
+
+def _apl_zip_create(path, items=None, compresslevel=None):
+    import os
+    import zipfile
+    entries = _apl_archive_as_list(items)
+    kwargs = {"compression": zipfile.ZIP_DEFLATED}
+    if compresslevel is not None:
+        kwargs["compresslevel"] = compresslevel
+    with zipfile.ZipFile(path, "w", **kwargs) as archive:
+        for entry in entries:
+            if os.path.isdir(entry):
+                base = os.path.dirname(os.path.abspath(entry))
+                for root, dirs, files in os.walk(entry):
+                    dirs.sort()
+                    for name in sorted(files):
+                        full = os.path.join(root, name)
+                        archive.write(full, os.path.relpath(full, base))
+            elif os.path.exists(entry):
+                archive.write(entry, os.path.basename(entry))
+            else:
+                raise FileNotFoundError("العنصر غير موجود: " + str(entry))
+    return path
+
+def _apl_zip_add(path, items, compresslevel=None):
+    import os
+    import zipfile
+    entries = _apl_archive_as_list(items)
+    kwargs = {}
+    if compresslevel is not None:
+        kwargs["compresslevel"] = compresslevel
+    with zipfile.ZipFile(path, "a", **kwargs) as archive:
+        for entry in entries:
+            if os.path.isdir(entry):
+                base = os.path.dirname(os.path.abspath(entry))
+                for root, dirs, files in os.walk(entry):
+                    dirs.sort()
+                    for name in sorted(files):
+                        full = os.path.join(root, name)
+                        archive.write(full, os.path.relpath(full, base))
+            elif os.path.exists(entry):
+                archive.write(entry, os.path.basename(entry))
+            else:
+                raise FileNotFoundError("العنصر غير موجود: " + str(entry))
+    return path
+
+def _apl_zip_remove(path, members):
+    import os
+    import zipfile
+    names = set(_apl_archive_as_list(members))
+    temp = str(path) + ".tmp"
+    with zipfile.ZipFile(path) as source:
+        with zipfile.ZipFile(temp, "w", compression=zipfile.ZIP_DEFLATED) as target:
+            for info in source.infolist():
+                if info.filename in names:
+                    continue
+                target.writestr(info, source.read(info.filename))
+    os.replace(temp, path)
+    return sorted(names)
+
+def _apl_zip_extract(path, dest=".", members=None, pwd=None):
+    import os
+    import zipfile
+    names = members if members is not None else None
+    if isinstance(names, (str, bytes)):
+        names = [names]
+    with zipfile.ZipFile(path) as archive:
+        targets = list(names) if names is not None else archive.namelist()
+        for name in targets:
+            _apl_archive_safe_name(name)
+        if pwd is not None:
+            archive.setpassword(_apl_archive_bytes(pwd))
+        os.makedirs(dest, exist_ok=True)
+        archive.extractall(dest, members=names)
+        return targets
+
+# ---------- TAR ----------
+def _apl_tar_open(path, mode="r:*"):
+    import tarfile
+    return tarfile.open(path, mode)
+
+def _apl_tar_is(path):
+    import tarfile
+    return tarfile.is_tarfile(path)
+
+def _apl_tar_names(path):
+    import tarfile
+    with tarfile.open(path, "r:*") as archive:
+        return archive.getnames()
+
+def _apl_tar_members(path):
+    import tarfile
+    with tarfile.open(path, "r:*") as archive:
+        return archive.getmembers()
+
+def _apl_tar_info(path, member):
+    import tarfile
+    with tarfile.open(path, "r:*") as archive:
+        return archive.getmember(member)
+
+def _apl_tar_read(path, member):
+    import tarfile
+    with tarfile.open(path, "r:*") as archive:
+        handle = archive.extractfile(member)
+        if handle is None:
+            raise ValueError("العضو ليس ملفاً عادياً: " + str(member))
+        return _apl_archive_text(handle.read())
+
+def _apl_tar_create(path, items=None, mode="w:gz"):
+    import os
+    import tarfile
+    entries = _apl_archive_as_list(items)
+    with tarfile.open(path, mode) as archive:
+        for entry in entries:
+            if os.path.exists(entry):
+                archive.add(entry, arcname=os.path.basename(entry))
+            else:
+                raise FileNotFoundError("العنصر غير موجود: " + str(entry))
+    return path
+
+def _apl_tar_add(path, items, mode="a"):
+    import os
+    import tarfile
+    entries = _apl_archive_as_list(items)
+    with tarfile.open(path, mode) as archive:
+        for entry in entries:
+            if os.path.exists(entry):
+                archive.add(entry, arcname=os.path.basename(entry))
+            else:
+                raise FileNotFoundError("العنصر غير موجود: " + str(entry))
+    return path
+
+def _apl_tar_extract(path, dest=".", members=None):
+    import os
+    import tarfile
+    names = members
+    if isinstance(names, (str, bytes)):
+        names = [names]
+    with tarfile.open(path, "r:*") as archive:
+        targets = list(names) if names is not None else archive.getnames()
+        for name in targets:
+            _apl_archive_safe_name(name)
+        os.makedirs(dest, exist_ok=True)
+        kwargs = {}
+        try:
+            import inspect
+            if "filter" in inspect.signature(archive.extractall).parameters:
+                kwargs["filter"] = "data"
+        except Exception:
+            kwargs = {}
+        archive.extractall(dest, members=names, **kwargs)
+        return targets
+
+# ---------- gzip / bz2 / lzma ----------
+def _apl_gzip_compress(data, compresslevel=9):
+    import gzip
+    return gzip.compress(_apl_archive_bytes(data), compresslevel=int(compresslevel))
+
+def _apl_gzip_decompress(data):
+    import gzip
+    return _apl_archive_text(gzip.decompress(_apl_archive_bytes(data)))
+
+def _apl_bz2_compress(data, compresslevel=9):
+    import bz2
+    return bz2.compress(_apl_archive_bytes(data), compresslevel=int(compresslevel))
+
+def _apl_bz2_decompress(data):
+    import bz2
+    return _apl_archive_text(bz2.decompress(_apl_archive_bytes(data)))
+
+def _apl_lzma_compress(data, compresslevel=None):
+    import lzma
+    preset = 6 if compresslevel is None else int(compresslevel)
+    return lzma.compress(_apl_archive_bytes(data), preset=preset)
+
+def _apl_lzma_decompress(data):
+    import lzma
+    return _apl_archive_text(lzma.decompress(_apl_archive_bytes(data)))
+
+def _apl_gz_read_file(path):
+    import gzip
+    with gzip.open(path, "rt", encoding="utf-8", errors="replace") as handle:
+        return handle.read()
+
+def _apl_gz_write_file(path, text):
+    import gzip
+    with gzip.open(path, "wt", encoding="utf-8") as handle:
+        handle.write(_apl_archive_text(text))
+    return path
+
+def _apl_gz_file(source, dest=None):
+    import gzip
+    import shutil
+    target = dest or (str(source) + ".gz")
+    with open(source, "rb") as reader, gzip.open(target, "wb") as writer:
+        shutil.copyfileobj(reader, writer)
+    return target
+
+def _apl_gz_unfile(source, dest=None):
+    import gzip
+    import shutil
+    target = dest or (str(source)[:-3] if str(source).endswith(".gz") else str(source) + ".out")
+    with gzip.open(source, "rb") as reader, open(target, "wb") as writer:
+        shutil.copyfileobj(reader, writer)
+    return target
+
+def _apl_bz2_read_file(path):
+    import bz2
+    with bz2.open(path, "rt", encoding="utf-8", errors="replace") as handle:
+        return handle.read()
+
+def _apl_bz2_write_file(path, text):
+    import bz2
+    with bz2.open(path, "wt", encoding="utf-8") as handle:
+        handle.write(_apl_archive_text(text))
+    return path
+
+def _apl_lzma_read_file(path):
+    import lzma
+    with lzma.open(path, "rt", encoding="utf-8", errors="replace") as handle:
+        return handle.read()
+
+def _apl_lzma_write_file(path, text):
+    import lzma
+    with lzma.open(path, "wt", encoding="utf-8") as handle:
+        handle.write(_apl_archive_text(text))
+    return path
+
+def _apl_archive_detect(path):
+    import os
+    import zipfile
+    try:
+        import tarfile
+        if tarfile.is_tarfile(path):
+            return "TAR"
+    except Exception:
+        pass
+    if zipfile.is_zipfile(path):
+        return "ZIP"
+    lower = str(path).lower()
+    for suffix, kind in ((".tar.gz", "TAR"), (".tgz", "TAR"), (".tar.bz2", "TAR"),
+                         (".tar.xz", "TAR"), (".tar", "TAR"), (".gz", "GZIP"),
+                         (".bz2", "BZ2"), (".xz", "XZ"), (".lzma", "LZMA"),
+                         (".zip", "ZIP")):
+        if lower.endswith(suffix):
+            return kind
+    return "غير معروف"
+
+def _apl_archive_open(path, mode="r"):
+    import zipfile
+    if zipfile.is_zipfile(path):
+        return zipfile.ZipFile(path, mode)
+    import tarfile
+    tar_mode = mode if mode not in ("r", "w") else ("r:*" if mode == "r" else "w:gz")
+    return tarfile.open(path, tar_mode)
+
+# --- network helpers (socket, ssl, email, smtp, imap, ftp) -------------------
+# Same contract as the archive helpers: every import happens inside the body,
+# so a program that never touches the network imports nothing here.
+def _apl_net_close(conn):
+    # أغلق_مقبس(م) works for a socket object and for a raw file descriptor.
+    import socket
+    if hasattr(conn, "close"):
+        return conn.close()
+    return socket.close(conn)
+
+def _apl_net_bytes(data, encoding="utf-8"):
+    # أرسل_بيانات("نص") is accepted just like bytes.
+    if isinstance(data, str):
+        return data.encode(encoding)
+    return data
+
+def _apl_net_text(data, encoding="utf-8"):
+    if isinstance(data, (bytes, bytearray)):
+        return bytes(data).decode(encoding, "replace")
+    return data
+
+def _apl_net_addr(address):
+    # Accepts ("host", port), "host:port" or ["host", port] and returns a tuple.
+    if isinstance(address, str):
+        host, _, port = address.rpartition(":")
+        return (host or "127.0.0.1", int(port))
+    return tuple(address)
+
+def _apl_net_send(conn, data):
+    import socket
+    sock = conn if hasattr(conn, "sendall") else socket.socket(fileno=conn)
+    payload = _apl_net_bytes(data)
+    sock.sendall(payload)
+    return len(payload)
+
+def _apl_net_recv(conn, size=4096):
+    import socket
+    sock = conn if hasattr(conn, "recv") else socket.socket(fileno=conn)
+    return _apl_net_text(sock.recv(size))
+
+def _apl_net_send_text(conn, data, encoding="utf-8"):
+    payload = _apl_net_bytes(data, encoding)
+    conn["socket"].sendall(payload) if isinstance(conn, dict) else conn.sendall(payload)
+    return len(payload)
+
+def _apl_ssl_context(cafile=None, capath=None, cadata=None, تحقق=True):
+    # سياق_آمن_افتراضي() with an Arabic switch:
+    #   سياق_آمن_افتراضي(تحقق = خطأ)  -> no certificate check (local testing)
+    # The parameter name is Arabic on purpose: the call site already reads
+    # `تحقق = خطأ`, so no keyword mapping is needed.
+    import ssl
+    context = ssl.create_default_context(cafile=cafile, capath=capath, cadata=cadata)
+    if not تحقق:
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+    return context
+
+def _apl_email_attach(message, data, filename=None, subtype=None, cid=None):
+    # أضف_مرفقاً(بايتات, اسم_الملف = "...") without guessing the MIME type.
+    import mimetypes
+    import os
+    if isinstance(data, str) and os.path.isfile(data):
+        filename = filename or os.path.basename(data)
+        with open(data, "rb") as handle:
+            data = handle.read()
+    guess_name = filename or "attachment.bin"
+    mime, _ = mimetypes.guess_type(guess_name)
+    maintype, _, sub = (mime or "application/octet-stream").partition("/")
+    message.add_attachment(data, maintype=maintype, subtype=subtype or sub, filename=filename, cid=cid)
+    return message
+
+def _apl_email_body_list(message):
+    # أجزاء_الرسالة(ر) -> قائمة الأجزاء المفكوكة، مفيدة لكل جزء في ...
+    return list(message.walk())
+
+def _apl_http_status(response):
+    return int(response.status)
+
+def _apl_http_text(response, encoding="utf-8"):
+    return response.read().decode(encoding, "replace")
+
+def _apl_http_json(response):
+    import json
+    return json.loads(_apl_http_text(response))
+"""

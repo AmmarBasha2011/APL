@@ -47,7 +47,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 63308
+      "bytes": 63314
     },
     {
       "path": "core/console_bidi.py",
@@ -87,11 +87,15 @@
     },
     {
       "path": "core/runner/__init__.py",
-      "bytes": 496
+      "bytes": 490
     },
     {
       "path": "core/runner/cache.py",
       "bytes": 7099
+    },
+    {
+      "path": "core/runner/compiler.py",
+      "bytes": 12849
     },
     {
       "path": "core/runner/constfold.py",
@@ -102,8 +106,12 @@
       "bytes": 4330
     },
     {
+      "path": "core/runner/errors.py",
+      "bytes": 4039
+    },
+    {
       "path": "core/runner/execution.py",
-      "bytes": 7866
+      "bytes": 7875
     },
     {
       "path": "core/runner/fastpath.py",
@@ -115,11 +123,11 @@
     },
     {
       "path": "core/runner/interactive.py",
-      "bytes": 1491
+      "bytes": 1495
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 63937
+      "bytes": 10378
     },
     {
       "path": "core/runner/patterns.py",
@@ -128,6 +136,10 @@
     {
       "path": "core/runner/regex_cache.py",
       "bytes": 892
+    },
+    {
+      "path": "core/runner/runtime.py",
+      "bytes": 35859
     },
     {
       "path": "core/runner/source.py",
@@ -146,6 +158,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 465917,
-  "sha256": "2df24be07882d6762b3458950756737d870790b6042c7a811b59cd41fbed954b"
+  "total_bytes": 465118,
+  "sha256": "fa8ded9a33a3f70f52de2154a43637abb468ecb226286ac5dd1890f16d4784d6"
 }

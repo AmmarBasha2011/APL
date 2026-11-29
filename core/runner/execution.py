@@ -13,7 +13,7 @@ from core.runner.source import source_line
 
 class Compilation:
     def __init__(self, source, filename):
-        from core.runner.main import transpile
+        from core.runner.compiler import transpile
         self.source, self.filename = source, filename
         self.python = ''
         try:
@@ -45,7 +45,7 @@ _IMPORT_NAMES = {
 
 
 def diagnostic(error, compilation=None, source='', filename='<apl>'):
-    from core.runner.main import _get_error_ar
+    from core.runner.errors import _get_error_ar
     line, column = 1, 1
     if compilation:
         source, filename = compilation.source, compilation.filename
@@ -112,7 +112,7 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
 
 
 def execute(compilation, namespace):
-    from core.runner.main import _RUNTIME
+    from core.runner.runtime import _RUNTIME
     exec(compile(_RUNTIME, '<apl-runtime>', 'exec'), namespace)
     # Keep original source for traceback/debug consumers, generated code for maps.
     linecache.cache[compilation.filename] = (len(compilation.source), None,

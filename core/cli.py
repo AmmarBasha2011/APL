@@ -218,7 +218,7 @@ def _transpile(rest):
         return _error('حدد الملف. مثال: عمار ترجمة برنامج.apl')
     file, source = rest[0], ''
     from core.runner.execution import diagnostic
-    from core.runner.main import _RUNTIME
+    from core.runner.runtime import _RUNTIME
     try:
         source, compilation = _compile(file)
     except Exception as error:
@@ -1237,7 +1237,7 @@ def _example(rest):
 def _debug(rest, interactive):
     """عمار تتبع ملف.apl / عمار مصحح ملف.apl [--توقف 3,7]"""
     from core.runner.execution import Compilation
-    from core.runner.main import _RUNTIME
+    from core.runner.runtime import _RUNTIME
     from core.runner.debugger import run as trace_run
     args = [item for item in rest if not item.startswith('-')]
     breakpoints = []
