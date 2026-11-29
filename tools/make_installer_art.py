@@ -73,8 +73,9 @@ def tall(scale):
 
 def small(scale):
     w, h = 55 * scale, 58 * scale
-    img = Image.new("RGB", (w, h), BG1)
-    mark = logo(46 * scale)
+    # The modern wizard draws this image on its white header: a dark tile looked like a black square.
+    img = Image.new("RGB", (w, h), (255, 255, 255))
+    mark = logo(44 * scale)
     img.paste(mark, ((w - mark.width) // 2, (h - mark.height) // 2), mark)
     return img
 
