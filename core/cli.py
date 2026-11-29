@@ -66,6 +66,7 @@ ALIASES = {
     'إصلاح': 'app-repair', 'اصلاح': 'app-repair', 'repair': 'app-repair',
     'اختبار': 'test', 'اختبارات': 'test', 'test': 'test',
     'مصحح': 'debug', 'مصحّح': 'debug', 'debug': 'debug',
+    'فحص-الجودة': 'lint', 'جودة': 'lint', 'lint': 'lint',
     'بروفايل': 'profile', 'تحليل': 'profile', 'profile': 'profile',
     # English spellings
     'run': 'run', 'check': 'check', 'transpile': 'transpile', 'repl': 'repl',
@@ -1241,6 +1242,34 @@ def _example(rest):
     return 0
 
 
+def _lint(rest):
+    """عمار فحص-الجودة ملف.apl [ملف تاني ...]: بيطلع 1 لو لقى ملاحظات"""
+    from core.runner.execution import Compilation, diagnostic
+    from core.runner import linter
+    files = [item for item in rest if not item.startswith('-')]
+    if not files:
+        return _error('حدد الملف. مثال: عمار فحص-الجودة برنامج.apl')
+    total = 0
+    for file in files:
+        try:
+            source = Path(file).read_text(encoding='utf-8')
+        except OSError as error:
+            return _error(f'مش قادر أقرا الملف: {error}')
+        try:
+            compilation = Compilation(source, file)
+        except Exception as error:
+            print(diagnostic(error, None, source, file), file=sys.stderr)
+            return 1
+        for line, rule, message in linter.lint(compilation, source):
+            print(f'{file}:{line}: [{rule}] {message}')
+            total += 1
+    if total:
+        print(f'\n{total} ملاحظة')
+        return 1
+    print('تمام: مفيش ملاحظات')
+    return 0
+
+
 def _profile(rest):
     """عمار بروفايل ملف.apl [--أعلى 10]"""
     from core.runner.execution import Compilation
@@ -1504,6 +1533,8 @@ def main(argv=None):
     if command == 'test':
         from core.testing import main as _test_main
         return _test_main(argv)
+    if command == 'lint':
+        return _lint(argv)
     if command == 'profile':
         return _profile(argv)
     if command == 'trace':
