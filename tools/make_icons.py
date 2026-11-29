@@ -7,7 +7,6 @@ Needs Chrome (to draw the SVG) and Pillow (to write .ico and PNG sizes). The
 results are committed under assets/, so builds don't need either. The logo and
 the badges are original drawings made for this project.
 """
-import re
 import shutil
 import subprocess
 import tempfile

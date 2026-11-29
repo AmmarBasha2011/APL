@@ -3,7 +3,6 @@ import os
 import subprocess
 import sys
 import tempfile
-import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -88,7 +87,7 @@ session = terminal.Session()
 sub = tempfile.mkdtemp()
 check("terminal cd", session.cd(sub) == "" and os.path.realpath(session.cwd) == os.path.realpath(sub), session.cwd)
 check("terminal cd missing", "مش موجود" in session.cd(os.path.join(sub, "nope")))
-open(os.path.join(sub, "hello_file.txt"), "w").close()
+Path(os.path.join(sub, "hello_file.txt")).touch()
 check("terminal tab completes files", terminal.complete("cat hel", sub) == ["cat hello_file.txt"], terminal.complete("cat hel", sub))
 check("terminal tab completes builtins", "history" in terminal.complete("hist", sub))
 open(os.path.join(sub, "p.apl"), "w", encoding="utf-8").write('اطبع "من ملف"\n')

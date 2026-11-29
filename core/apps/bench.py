@@ -55,6 +55,7 @@ def _cpu_name():
             if line.lower().startswith("model name"):
                 return line.split(":", 1)[1].strip()
     except Exception:
+        # No /proc on macOS or Windows, or unreadable: let the platform answer instead.
         pass
     return platform.processor() or platform.machine()
 
@@ -78,6 +79,7 @@ def _ram_gb():
             if line.startswith("MemTotal"):
                 return int(line.split()[1]) / 2 ** 20
     except Exception:
+        # No /proc/meminfo outside Linux: the caller reports memory as unknown.
         pass
     return None
 
@@ -221,6 +223,7 @@ def save_run(info, results, summary, runs):
         HOME.mkdir(parents=True, exist_ok=True)
         HISTORY.write_text(json.dumps(history[-30:], ensure_ascii=False), encoding="utf-8")
     except OSError:
+        # A read-only home must not fail the benchmark run; history is a convenience.
         pass
     return entry
 
@@ -317,6 +320,7 @@ def start_worker(runs, on_event):
             try:
                 proc.kill()
             except OSError:
+                # The process already exited between the check and the kill.
                 pass
     return Handle()
 
@@ -534,9 +538,6 @@ def run_gui(argv, runs):
     history_canvas.bind("<Configure>", lambda e: draw_history())
 
     # ---- running
-    def update_rows(index=None):
-        vlist.redraw()
-
     def emit(kind, payload):
         shell.post(lambda: on_event(kind, payload))
 

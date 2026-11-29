@@ -69,6 +69,7 @@ def fetch(timeout=8):
         cache_path().parent.mkdir(parents=True, exist_ok=True)
         cache_path().write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     except OSError:
+        # The catalog cache only saves a fetch; failing to store it is harmless.
         pass
     return data
 

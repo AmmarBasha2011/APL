@@ -105,9 +105,7 @@ def run_file(path: Path, verbose=False, out=print):
         start = time.perf_counter()
         try:
             func()
-        except BaseException as error:
-            if isinstance(error, KeyboardInterrupt):
-                raise
+        except Exception as error:
             failed += 1
             line = _line_of(error, compilation, str(path.resolve()))
             where = f' (سطر {line})' if line else ''

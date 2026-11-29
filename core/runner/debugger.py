@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import sys
 
-from core.runner.source import MARKER, source_line  # noqa: F401  (MARKER re-exported)
+from core.runner.source import MARKER  # noqa: F401  (MARKER re-exported)
 
 
 def line_map(python_code: str) -> dict:

@@ -10,7 +10,6 @@ import os
 import queue
 import sys
 import threading
-import time
 import unicodedata
 import webbrowser
 
@@ -211,6 +210,7 @@ def _hide_console():
         if window:
             ctypes.windll.user32.ShowWindow(window, 0)
     except Exception:
+        # No console attached (pythonw) or no console API: nothing to hide.
         pass
 
 
@@ -225,6 +225,7 @@ def _dark_titlebar(root):
         for attr in (20, 19):
             ctypes.windll.dwmapi.DwmSetWindowAttribute(hwnd, attr, ctypes.byref(value), 4)
     except Exception:
+        # Older Windows without this DWM attribute: keep the default title bar.
         pass
 
 
@@ -240,6 +241,7 @@ def _icon(root):
                 root._icon = tk.PhotoImage(file=str(icon))
                 root.iconphoto(True, root._icon)
             except Exception:
+                # A missing or unreadable icon must not stop the window from opening.
                 pass
             return
 
@@ -561,7 +563,7 @@ class SearchBox(tk.Frame if tk else object):
         try:
             self.buffer += self.clipboard_get().replace("\n", " ")
         except tk.TclError:
-            return
+            return None
         self._draw()
         self._changed()
         return "break"
@@ -1019,6 +1021,7 @@ class Shell:
             try:
                 widget.retext()
             except tk.TclError:
+                # The widget was destroyed before its turn to re-text came.
                 pass
 
     def say(self, text):
@@ -1048,6 +1051,7 @@ class Shell:
         try:
             self.root.after(60, self._pump)
         except tk.TclError:
+            # The window closed while the next pump tick was being scheduled.
             pass
 
     def run(self, selftest=False):
@@ -1057,6 +1061,7 @@ class Shell:
         try:
             self.root.mainloop()
         except KeyboardInterrupt:
+            # Ctrl+C in the console is a normal way to close the window.
             pass
         return 0
 
@@ -1065,6 +1070,7 @@ def open_url(url):
     try:
         webbrowser.open(url)
     except Exception:
+        # No browser registered: the URL is still printed in the window.
         pass
 
 

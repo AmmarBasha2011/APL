@@ -105,6 +105,7 @@ def sync(timeout=8):
             (CACHE / path).unlink()
             removed.append(path)
         except OSError:
+            # Already gone, which is exactly what removing it wanted.
             pass
     return {"online": True, "updated": updated, "removed": removed,
             "same": len(remote) - len(updated)}
@@ -156,7 +157,6 @@ def render(rel):
                 return m.group(0)
             return 'href="/doc/%s"' % urllib.parse.quote(
                 (Path(rel).parent / href).as_posix().lstrip("./") if not href.startswith("/") else href)
-        import re
         return re.sub(r'href="([^"]+)"', fix, body)
 
     return web.markdown(text, rewrite)
@@ -235,6 +235,7 @@ def installed_names():
         if home.is_dir():
             names.update(p.name for p in home.iterdir() if p.is_dir())
     except OSError:
+        # Home missing or unreadable: report the names found so far.
         pass
     return names
 
@@ -245,7 +246,6 @@ def run_gui(argv, libraries=False):
     root = gui.open_root("APL Libraries" if libraries else "APL Docs")
     if root is None:
         return None
-    import re
     import tkinter as tk
     P = gui.PAL
     prepare_cache()

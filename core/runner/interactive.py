@@ -12,6 +12,7 @@ def configure(namespace):
         try:
             readline.read_history_file(str(history))
         except OSError:
+            # First run: there is no history file yet.
             pass
         readline.set_history_length(1000)
         readline.set_completer(rlcompleter.Completer(namespace).complete)
@@ -23,6 +24,7 @@ def configure(namespace):
                 history.chmod(0o600)
                 readline.write_history_file(str(history))
             except OSError:
+                # History is best-effort: a read-only home must not break the REPL.
                 pass
         atexit.register(save)
     except ImportError:

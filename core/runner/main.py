@@ -1,4 +1,4 @@
-import sys, os, io
+import sys, os
 from core.runner import regex_cache as re
 
 # Install lazy library proxies BEFORE anything imports a library module. This is
@@ -7,23 +7,11 @@ from core.runner import regex_cache as re
 from core.libraries import lazy as _apl_lazy
 _apl_lazy.install()
 
-from core.runner import _inline_replace
-from core.runner.transpiler import transpile_line
+from core.runner import transpiler as _tp
 from core.runner.patterns import _UDF_NAMES
-
-def _build_reserved_keys():
-    """Deprecated no-op.
-
-    This used to import all 41 library modules and union their Arabic keys.
-    The result was never read anywhere in the codebase, so it only cost startup
-    time (~1,956 regex compiles). Kept for API compatibility; returns an empty
-    set. Library loading is now lazy (see core.libraries.lazy).
-    """
-    return set()
 
 from core.libraries.registry import ENTRIES, module, imports_for
 LIBRARY_MODULES = [entry['module'] for entry in ENTRIES]
-_RESERVED_KEYS = _build_reserved_keys()  # empty: unused, see docstring
 
 # Constant folding on by default; APL_NO_FOLD=1 turns it off.
 _APL_FOLD = os.environ.get("APL_NO_FOLD", "") not in ("1", "true", "yes")
@@ -40,6 +28,7 @@ if sys.platform == "win32":
         kernel32.SetConsoleOutputCP(65001)
         kernel32.SetConsoleCP(65001)
     except Exception:
+        # No console API (piped output, or not Windows): nothing to set.
         pass
 
 
@@ -199,7 +188,6 @@ def _transpile(source: str) -> str:
     lines = source.split("\n")
     result = []
     _class_indent = None      # indent of the innermost open class body
-    import core.runner.transpiler as _tp
     _tp._IN_MATCH = False
     _ir.USER_ATTRIBUTES = set(re.findall(r"ذات\.([^\W\d]\w*)\s*=(?!=)", source))
     _global_names = set(_ir.USER_NAMES)
@@ -209,7 +197,6 @@ def _transpile(source: str) -> str:
         if line.strip() and not line.lstrip().startswith('#'):
             while _scopes and _indent <= _scopes[-1][0]:
                 _scopes.pop()
-        _local_names = set()
         _signature = re.match(r"\s*(?:دالة\s+|دالة_|def\s+)[^ (]+\((.*?)\)", line)
         if _signature:
             _local_names = {p.split(':')[0].split('=')[0].strip().lstrip('*')
@@ -220,7 +207,7 @@ def _transpile(source: str) -> str:
         for _binding in re.finditer(r"(?:لكل|for|مثل)\s+([^\W\d]\w*)|\(([^()]+)\)\s*=>", line):
             _ir.USER_NAMES.update((_binding.group(1) or _binding.group(2)).replace(' ', '').split(','))
         try:
-            _out = transpile_line(line)
+            _out = _tp.transpile_line(line)
             result.append(" " * _indent + f"# apl-source:{_origins[_source_index]}")
             result.append(_out)
         except SyntaxError as e:
@@ -1596,8 +1583,6 @@ def legacy_main():
             print("Usage: python apl.py -c '<code>'")
             sys.exit(1)
         code = sys.argv[2]
-        # Split by newlines and semicolons for multi-statement support
-        lines = code.replace(';', '\n').split('\n')
         # go through transpile() so the library-import block is emitted.
         # Building the code line-by-line here skipped it, so
         # `apl.py -c "اطبع جذر(16)"` produced `math.sqrt(...)` with no

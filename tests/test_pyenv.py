@@ -39,7 +39,8 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         os.environ["APL_HOME"] = tmp
         check("site dir lives under APL_HOME", pyenv.site_dir() == Path(tmp) / "site-packages")
-        check("a missing site dir is not added to sys.path", (pyenv.activate() or str(pyenv.site_dir()) not in sys.path))
+        pyenv.activate()
+        check("a missing site dir is not added to sys.path", str(pyenv.site_dir()) not in sys.path)
         pyenv.site_dir().mkdir()
         pyenv.activate()
         check("the site dir is added once it exists", str(pyenv.site_dir()) in sys.path)

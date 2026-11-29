@@ -87,6 +87,7 @@ class Client:
             self.send("shutdown")
             self.send("exit", request=False)
         except Exception:
+            # The server may already be gone; shutdown is best-effort in a test.
             pass
         try:
             self.proc.wait(timeout=10)
