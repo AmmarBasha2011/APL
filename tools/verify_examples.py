@@ -324,6 +324,7 @@ def main(argv=None) -> int:
     parser.add_argument("--timeout", type=float, default=20.0)
     parser.add_argument("--only", type=int, default=None, help="start at this example number")
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--shard", default=None, help="I/N: only the I-th of N equal parts of the folder (0-based, numeric order)")
     parser.add_argument("--sample", type=int, default=None,
                         help="عدد الأمثلة في عيّنة موزّعة على المجلد كله")
     parser.add_argument("--strict", action="store_true",
@@ -348,7 +349,13 @@ def main(argv=None) -> int:
         baseline = [name for name in data if isinstance(name, str)]
 
     folder = Path(args.dir)
-    programs = sorted(folder.glob("*.apl"))
+    programs = sorted(folder.glob("*.apl"), key=lambda p: (int(m.group(1)) if (m := re.match(r"(\d+)", p.name)) else -1, p.name))
+    if args.shard:
+        index, _, count = args.shard.partition("/")
+        index, count = int(index), int(count)
+        size = -(-len(programs) // count)  # every example lands in exactly one shard
+        programs = programs[index * size:(index + 1) * size]
+        print(f"شريحة {index + 1} من {count}: {len(programs)} مثال")
     if not programs:
         print(f"مفيش أمثلة في {folder}")
         return 1
