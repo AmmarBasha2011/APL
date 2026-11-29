@@ -10,6 +10,7 @@ first run works offline too.
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import urllib.error
@@ -121,13 +122,31 @@ def pages():
     return items
 
 
+_LIBS_SECTION = re.compile(r"(## المكتبات الرسمية \()(\d+)(\)[^\n]*\n(?:[^\n]*\n)*?\| المكتبة \| الريبو \|\n\|[^\n]*\n)((?:\|[^\n]*\n?)+)")
+
+
+def with_live_libraries(text, catalog=None):
+    """The docs page lists the official libraries: keep that count and table equal
+    to the live catalogue, so a library published today shows up without waiting
+    for a docs release."""
+    if "المكتبات الرسمية" not in text:
+        return text
+    items = catalog if catalog is not None else library_catalog(False)
+    if not items:
+        return text
+    items = sorted(items, key=lambda i: i["name"])
+    rows = "".join("| %s | [apl-%s](https://github.com/%s) |\n" % (
+        i["name"], i["name"], i.get("repo") or "AmmarBasha2011/apl-" + i["name"]) for i in items)
+    return _LIBS_SECTION.sub(lambda m: m.group(1) + str(len(items)) + m.group(3) + rows, text, count=1)
+
+
 def render(rel):
     target = (CACHE / rel).resolve()
     if CACHE.resolve() not in target.parents and target != CACHE.resolve():
         return None
     if not target.is_file() or target.suffix != ".md":
         return None
-    text = target.read_text(encoding="utf-8")
+    text = with_live_libraries(target.read_text(encoding="utf-8"))
 
     def rewrite(body):
         # Relative links between pages stay inside the app.
@@ -269,7 +288,7 @@ def run_gui(argv, libraries=False):
 
     def open_page(rel):
         state["page"] = rel
-        reader.set_blocks(gui.parse_markdown(state["text"].get(rel, "")))
+        reader.set_blocks(gui.parse_markdown(with_live_libraries(state["text"].get(rel, ""), state["libs"] or None)))
         shell.say("جاهز")
 
     def doc_filter(word):
@@ -481,6 +500,8 @@ def run_gui(argv, libraries=False):
         # GitHub has the newest list: new libraries appear without reinstalling.
         if items and {i["name"] for i in items} != {i["name"] for i in state["libs"]}:
             libs_loaded(items, error)
+            if state["page"]:
+                open_page(state["page"])
             shell.say("قائمة المكتبات اتحدّثت: %d مكتبة" % len(state["libs"]))
     shell.background(library_catalog, libs_updated)
     show("libs" if libraries else "docs")

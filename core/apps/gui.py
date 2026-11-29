@@ -45,7 +45,18 @@ def has_arabic(text):
 def ar(text):
     """Text ready for a Tk widget."""
     text = "" if text is None else str(text)
-    if not STATE["visual"] or not has_arabic(text):
+    if not has_arabic(text):
+        return text
+    if not STATE["visual"]:
+        # The OS lays the line out. A line that opens with Latin letters would get a
+        # left-to-right base and scramble the Arabic words after it: a right-to-left
+        # mark (zero width) in front fixes the base direction.
+        for ch in text:
+            kind = unicodedata.bidirectional(ch)
+            if kind in ("R", "AL"):
+                break
+            if kind == "L":
+                return "\u200f" + text
         return text
     return "\n".join(console_bidi.visual(line) for line in text.split("\n"))
 

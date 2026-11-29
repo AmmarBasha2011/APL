@@ -26,6 +26,16 @@ check("latin untouched", gui.ar("hello") == "hello")
 check("arabic changed", gui.ar("مرحبا") != "مرحبا")
 gui.STATE["visual"] = False
 check("native mode untouched", gui.ar("مرحبا") == "مرحبا")
+check("native: Arabic-first line untouched", gui.ar("(1) مرحبا Python") == "(1) مرحبا Python")
+check("native: Latin-first line gets an RLM", gui.ar("Python لغة") == "\u200fPython لغة")
+check("native: pure Latin untouched", gui.ar("Python") == "Python")
+
+# The docs page keeps its library count and table equal to the catalogue.
+from core.apps import docs as _docs  # noqa: E402
+_page = "## المكتبات الرسمية (3)\n\nشرح\n\n| المكتبة | الريبو |\n|---|---|\n| a | [apl-a](https://github.com/AmmarBasha2011/apl-a) |\n\nباقي"
+_live = _docs.with_live_libraries(_page, [{"name": "b", "repo": "AmmarBasha2011/apl-b"}, {"name": "a"}])
+check("docs library count is live", "(2)" in _live and "| b | [apl-b](https://github.com/AmmarBasha2011/apl-b) |" in _live and "باقي" in _live and "(3)" not in _live, _live)
+check("docs page without the section is untouched", _docs.with_live_libraries("نص عادي", [{"name": "a"}]) == "نص عادي")
 
 # Platform default: Windows and macOS draw Arabic themselves, Linux needs pre-shaping.
 import importlib, sys as _sys
