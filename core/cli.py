@@ -70,7 +70,7 @@ ALIASES = {
     # English spellings
     'run': 'run', 'check': 'check', 'transpile': 'transpile', 'repl': 'repl',
     'version': 'version', 'help': 'help', 'clear-cache': 'clear-cache',
-    'library': 'library', 'example': 'example', 'project': 'project',
+    'library': 'library', 'example': 'example',
 }
 
 #: Sub-commands of `عمار مشروع`.
@@ -114,6 +114,7 @@ def _configure_console():
         try:
             stream.reconfigure(encoding='utf-8', errors='replace')
         except (AttributeError, ValueError):
+            # A stream without reconfigure (closed, or a wrapper): keep its encoding.
             pass
     # Piped input is UTF-8 everywhere, but a Windows pipe is decoded with the
     # ANSI code page, so an Arabic command (`م` in the stepper, a typed answer
@@ -122,6 +123,7 @@ def _configure_console():
         if not sys.stdin.isatty():
             sys.stdin.reconfigure(encoding='utf-8', errors='replace')
     except (AttributeError, ValueError, OSError):
+        # Stdin is not reconfigurable (closed, or a wrapper): keep the default.
         pass
     if sys.platform == 'win32':
         try:
@@ -129,6 +131,7 @@ def _configure_console():
             ctypes.windll.kernel32.SetConsoleOutputCP(65001)
             ctypes.windll.kernel32.SetConsoleCP(65001)
         except Exception:
+            # No console API (piped output, or not Windows): nothing to set.
             pass
     # The Windows console draws Arabic reversed and unjoined: lay it out
     # ourselves when stdout is a console (files and pipes are left alone).
@@ -499,6 +502,7 @@ def _write_lock(name, entry):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + '\n',
                         encoding='utf-8')
     except OSError:
+        # Settings are best-effort: a read-only home keeps the current values.
         pass
 
 
@@ -962,6 +966,7 @@ def _examples_index(force=False):
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
     except OSError:
+        # The cache only saves work next time; failing to store it changes nothing.
         pass
     return data
 

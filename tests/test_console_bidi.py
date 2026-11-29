@@ -89,11 +89,13 @@ try:
     _typed(["\x04"])
     check("ctrl+d on empty line raises EOFError", False)
 except EOFError:
+    # Expected: Ctrl+D on an empty line must raise EOFError.
     pass
 try:
     _typed(["\x03"])
     check("ctrl+c raises KeyboardInterrupt", False)
 except KeyboardInterrupt:
+    # Expected: Ctrl+C must raise KeyboardInterrupt.
     pass
 got, _ = _typed(["\x00", "H", "\r"])
 check("up arrow recalls history", got == "x=1", got)

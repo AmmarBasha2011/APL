@@ -3,7 +3,7 @@ APL - Transpile Dispatch
 """
 
 import re
-from core.runner.patterns import _TYPE_NAMES, _UDF_NAMES
+from core.runner.patterns import _TYPE_NAMES
 from core.runner.inline_replacer import _inline_replace, decorator_target
 
 # Arabic decorator names -> Python decorators
@@ -137,6 +137,7 @@ def _kw(line: str, kw: str) -> bool:
 
 def transpile_line(line: str) -> str:
     """Translate a single line of APL code to Python"""
+    global _IN_MATCH
     indent = line[: len(line) - len(line.lstrip())]
     stripped = line.strip()
 
@@ -301,7 +302,6 @@ def transpile_line(line: str) -> str:
             rest = stripped
         else:
             rest = stripped
-        mname = re.match(r"^([^\s(]+)", rest)
         if not rest or rest.startswith("("):
             # nameless "دالة(...)" is not a valid definition
             return f"{indent}pass"
@@ -392,14 +392,13 @@ def transpile_line(line: str) -> str:
 
     # "حالة <expr>:" opens a match; inside a match body the same spelling is
     # used for a case. _IN_MATCH is set by the line loop in main.transpile.
-    from core.runner import transpiler as _self_mod
-    if _self_mod._IN_MATCH and re.match(r"^حالة\s+.+:\s*$", stripped):
+    if _IN_MATCH and re.match(r"^حالة\s+.+:\s*$", stripped):
         _pat = stripped[len("حالة"):].strip().rstrip(":").strip()
         return f"{indent}case {_inline_replace(_pat)}:"
     _apl_match = re.match(r"^حالة(?:\s+(.*?))?\s*:\s*$", stripped)
     if _apl_match:
         expr = (_apl_match.group(1) or "").strip()
-        _self_mod._IN_MATCH = True
+        _IN_MATCH = True
         return f"{indent}match {_inline_replace(expr)}:"
 
     if stripped.startswith("مع") and "مثل" in stripped:

@@ -11,7 +11,6 @@ PATH), adds a menu entry with its own icon for each app, and registers the
 import json
 import os
 import shutil
-import stat
 import subprocess
 import sys
 import tempfile

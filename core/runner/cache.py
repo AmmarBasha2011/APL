@@ -63,8 +63,10 @@ def _engine_fingerprint() -> str:
                     h.update(str(p.relative_to(home)).encode("utf-8"))
                     h.update(p.read_bytes())
                 except OSError:
+                    # File vanished between listing and hashing: skip it.
                     pass
     except Exception:
+        # Hashing is best-effort: an unreadable tree still yields a key.
         pass
     return h.hexdigest()[:12]
 
@@ -123,6 +125,7 @@ def store(source_path: Path, source: str, python_code: str) -> None:
         tmp.write_text(python_code, encoding="utf-8")
         os.replace(tmp, p)
     except OSError:
+        # A failed cache write only costs a recompile next time.
         pass
 
 
@@ -162,6 +165,7 @@ def clear(source_path: Path | None = None, roots=None) -> int:
                 f.unlink()
                 removed += 1
             except OSError:
+                # Already removed by another run.
                 pass
         return removed
 
@@ -177,6 +181,7 @@ def clear(source_path: Path | None = None, roots=None) -> int:
                     f.unlink()
                     removed += 1
                 except OSError:
+                    # Already removed by another run.
                     pass
     return removed
 
@@ -195,4 +200,5 @@ def prune(source_path: Path, keep: int = 3) -> None:
         try:
             old.unlink()
         except OSError:
+            # Already removed by another run.
             pass

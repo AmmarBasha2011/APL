@@ -16,7 +16,6 @@ docs tooling) is unaffected.
 
 from __future__ import annotations
 
-import importlib
 import sys
 from types import ModuleType
 
@@ -25,7 +24,6 @@ from .registry import ENTRIES
 _MODULE_NAMES = [entry['name'] for entry in ENTRIES]
 
 _loaded: dict[str, ModuleType] = {}
-_loading: set[str] = set()
 
 
 def loaded_modules() -> list[str]:

@@ -129,7 +129,7 @@ def serve(routes, title, open_path="/", port=0, block=True, quiet=False):
                 status, ctype, data = routes(self, method, urllib.parse.unquote(parsed.path), query, body)
             except Exception as error:  # a broken page must not kill the app
                 status, ctype, data = 500, "text/plain; charset=utf-8", ("خطأ: %s" % error).encode("utf-8")
-            self._send(status, ctype, data, cookie=(given == token))
+            return self._send(status, ctype, data, cookie=(given == token))
 
         def _send(self, status, ctype, data, cookie=False):
             self.send_response(status)
@@ -157,6 +157,7 @@ def serve(routes, title, open_path="/", port=0, block=True, quiet=False):
         try:
             server.serve_forever()
         except KeyboardInterrupt:
+            # Ctrl+C is how the server is meant to be stopped.
             pass
     else:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -167,6 +168,7 @@ def open_browser(url):
     try:
         webbrowser.open(url)
     except Exception:
+        # No browser registered: the URL was already printed instead.
         pass
 
 

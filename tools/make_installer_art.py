@@ -6,7 +6,6 @@ real shaping (Raqm), so the installer never depends on a font or on RTL support
 in the wizard itself. Output goes to packaging/art/ and is committed.
 Run:  python tools/make_installer_art.py   (needs Pillow with Raqm, cairosvg for the logo)
 """
-import subprocess
 import sys
 from pathlib import Path
 
@@ -84,7 +83,7 @@ def small(scale):
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for scale, tag in ((1, "100"), (3 // 2 if False else 1.5, "150"), (2, "200")):
+    for scale, tag in ((1, "100"), (1.5, "150"), (2, "200")):
         s = scale
         w, h = int(164 * s), int(314 * s)
         big = tall(s) if float(s).is_integer() else tall(2).resize((w, h), Image.LANCZOS)

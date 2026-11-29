@@ -108,6 +108,7 @@ def vocabulary():
                 if isinstance(word, str) and isinstance(library, str):
                     VOCABULARY.setdefault(word, library)
         except Exception:
+            # No library table available: keep the vocabulary found so far.
             pass
         return VOCABULARY
     for path in sorted(home.glob("*_funcs.py")):

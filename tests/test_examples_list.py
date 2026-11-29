@@ -108,7 +108,8 @@ def main() -> int:
             "ف(30)\nم = ف.معلومات_الكاش()\nاطبع م.إصابات, م.إخفاقات, م.الحجم_الحالي, ف.cache_info().hits\n"
             "ف.امسح_الكاش()\nاطبع ف.معلومات_الكاش().الحجم_الحالي\n")
     handle, path = tempfile.mkstemp(suffix=".apl"); os.close(handle)
-    open(path, "w", encoding="utf-8").write(prog)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(prog)
     done = subprocess.run([sys.executable, str(Path(cli.__file__).resolve().parent.parent / "apl.py"), "شغل", path],
                           capture_output=True, text=True, encoding="utf-8")
     os.unlink(path)

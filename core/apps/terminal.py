@@ -64,6 +64,7 @@ def complete(text, cwd):
                 full = (folder_part + "/" if folder_part else "") + entry
                 found.append(full + ("/" if (base / entry).is_dir() else ""))
     except OSError:
+        # Unreadable directory: complete from what was listed before it.
         pass
     if not head:
         found = [b for b in BUILTINS if b.startswith(word)] + found
@@ -180,6 +181,7 @@ def _remember(line):
         with HISTORY_FILE.open("a", encoding="utf-8") as handle:
             handle.write(line.replace("\n", " ") + "\n")
     except OSError:
+        # History is a convenience; a read-only home must not break the shell.
         pass
 
 
@@ -211,6 +213,7 @@ def run(argv):
         from core import console_bidi
         console_bidi.COMPLETER = lambda text: complete(text, session.cwd)
     except ImportError:
+        # No bidi console layer installed: completion works without it.
         pass
     interactive = sys.stdin.isatty()
     if interactive:

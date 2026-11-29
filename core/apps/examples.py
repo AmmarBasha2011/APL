@@ -43,6 +43,7 @@ def index():
             HOME.mkdir(parents=True, exist_ok=True)
             cache.write_bytes(data)
         except (urllib.error.URLError, OSError):
+            # Offline or GitHub unreachable: fall back to the cached copy below.
             pass
     if cache.is_file():
         return json.loads(cache.read_text(encoding="utf-8"))

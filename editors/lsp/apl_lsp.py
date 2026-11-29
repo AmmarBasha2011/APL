@@ -87,9 +87,6 @@ ROOT = Path(os.environ.get("APL_HOME") or Path(__file__).resolve().parents[2])
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-_ARABIC_WORD = re.compile(r"[^\W\d]\w*", re.UNICODE)
-
-
 def _quiet():
     """Silence anything the interpreter prints while we import or compile."""
 

@@ -11,7 +11,7 @@
     },
     {
       "path": "core/apps/bench.py",
-      "bytes": 30654
+      "bytes": 30928
     },
     {
       "path": "core/apps/bench_tests.py",
@@ -23,31 +23,31 @@
     },
     {
       "path": "core/apps/docs.py",
-      "bytes": 21453
+      "bytes": 21560
     },
     {
       "path": "core/apps/examples.py",
-      "bytes": 13728
+      "bytes": 13809
     },
     {
       "path": "core/apps/gui.py",
-      "bytes": 41265
+      "bytes": 41800
     },
     {
       "path": "core/apps/repair.py",
-      "bytes": 3940
+      "bytes": 3929
     },
     {
       "path": "core/apps/terminal.py",
-      "bytes": 8630
+      "bytes": 8854
     },
     {
       "path": "core/apps/web.py",
-      "bytes": 7467
+      "bytes": 7607
     },
     {
       "path": "core/cli.py",
-      "bytes": 62924
+      "bytes": 63308
     },
     {
       "path": "core/console_bidi.py",
@@ -59,15 +59,15 @@
     },
     {
       "path": "core/libraries/lazy.py",
-      "bytes": 3184
+      "bytes": 3140
     },
     {
       "path": "core/libraries/registry.py",
-      "bytes": 13800
+      "bytes": 13790
     },
     {
       "path": "core/library_catalog.py",
-      "bytes": 2966
+      "bytes": 3047
     },
     {
       "path": "core/library_words.py",
@@ -91,7 +91,7 @@
     },
     {
       "path": "core/runner/cache.py",
-      "bytes": 6737
+      "bytes": 7099
     },
     {
       "path": "core/runner/constfold.py",
@@ -99,7 +99,7 @@
     },
     {
       "path": "core/runner/debugger.py",
-      "bytes": 4343
+      "bytes": 4330
     },
     {
       "path": "core/runner/execution.py",
@@ -111,19 +111,19 @@
     },
     {
       "path": "core/runner/inline_replacer.py",
-      "bytes": 24203
+      "bytes": 24191
     },
     {
       "path": "core/runner/interactive.py",
-      "bytes": 1352
+      "bytes": 1491
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 64556
+      "bytes": 63937
     },
     {
       "path": "core/runner/patterns.py",
-      "bytes": 16999
+      "bytes": 5554
     },
     {
       "path": "core/runner/regex_cache.py",
@@ -135,17 +135,17 @@
     },
     {
       "path": "core/runner/transpiler.py",
-      "bytes": 20874
+      "bytes": 20765
     },
     {
       "path": "core/testing.py",
-      "bytes": 5761
+      "bytes": 5682
     },
     {
       "path": "data/library_words.json",
       "bytes": 51477
     }
   ],
-  "total_bytes": 475932,
-  "sha256": "94475fec395db3714273af5cb51a41e239e31cd9a1875d6812b802c481850776"
+  "total_bytes": 465917,
+  "sha256": "2df24be07882d6762b3458950756737d870790b6042c7a811b59cd41fbed954b"
 }

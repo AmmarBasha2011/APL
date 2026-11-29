@@ -1,5 +1,4 @@
 """APL Repair: a window that checks the install and fixes what it can."""
-import sys
 
 
 def run(argv):
