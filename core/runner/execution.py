@@ -1,5 +1,4 @@
 """Compilation, source-aware diagnostics and local APL imports."""
-import difflib
 import importlib.abc
 import importlib.util
 import linecache
@@ -13,20 +12,30 @@ from core.runner.source import source_line
 
 class Compilation:
     def __init__(self, source, filename):
-        from core.runner.compiler import transpile
         self.source, self.filename = source, filename
         self.python = ''
         try:
             from core.runner import cache
             path = Path(filename)
+            hit, code = False, None
             if path.is_file():
                 self.python = cache.load_cached(path, source) or ''
+                if self.python:
+                    hit = True
+                    code = cache.load_code(path, source, filename)
             if not self.python:
+                from core.runner.compiler import transpile
                 self.python = transpile(source)
-            self.code = compile(self.python, filename, 'exec')
+            fresh = code is None
+            if fresh:
+                code = compile(self.python, filename, 'exec')
+            self.code = code
             if path.is_file():
-                cache.store(path, source, self.python)
-                cache.prune(path)
+                if not hit:
+                    cache.store(path, source, self.python)
+                    cache.prune(path)
+                if fresh:
+                    cache.store_code(path, source, filename, code)
         except SyntaxError as error:
             if self.python:
                 error.lineno = source_line(self.python, error.lineno or 1)
@@ -45,6 +54,7 @@ _IMPORT_NAMES = {
 
 
 def diagnostic(error, compilation=None, source='', filename='<apl>'):
+    import difflib
     from core.runner.errors import _get_error_ar
     line, column = 1, 1
     if compilation:
@@ -113,7 +123,8 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
 
 def execute(compilation, namespace):
     from core.runner.runtime import _RUNTIME
-    exec(compile(_RUNTIME, '<apl-runtime>', 'exec'), namespace)
+    from core.runner.cache import runtime_code as _runtime_code
+    exec(_runtime_code(_RUNTIME), namespace)
     # Keep original source for traceback/debug consumers, generated code for maps.
     linecache.cache[compilation.filename] = (len(compilation.source), None,
                                             compilation.source.splitlines(True), compilation.filename)

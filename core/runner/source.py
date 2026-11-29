@@ -1,6 +1,6 @@
 """Source-spanning literal protection and source-map markers."""
+import os
 import re
-import uuid
 
 MARKER = re.compile(r"^\s*# apl-source:(\d+)\s*$")
 
@@ -27,7 +27,7 @@ def protect(source):
     Literal spelling is restored only after optimization. F-string expressions
     use Python syntax, as before; no substitutions happen inside a literal.
     """
-    prefix = "_APL_LITERAL_" + uuid.uuid4().hex + "_"
+    prefix = "_APL_LITERAL_" + os.urandom(16).hex() + "_"
     values, out, origins = {}, [], [1]
     i, line = 0, 1
     while i < len(source):

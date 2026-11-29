@@ -9,15 +9,44 @@ _RUNTIME = """
 import sys
 import builtins
 import pathlib
-import zoneinfo
-import decimal
-import fractions
-import string
 import enum
-import secrets
-import getpass
 import operator
-import pprint
+
+
+class _apl_LazyMod:
+    # Standard-library modules a program may name without importing them. They
+    # load on first use: importing all of them cost ~15 ms on every start.
+    __slots__ = ('_apl_name', '_apl_mod')
+
+    def __init__(self, name):
+        object.__setattr__(self, '_apl_name', name)
+        object.__setattr__(self, '_apl_mod', None)
+
+    def _apl_load(self):
+        mod = object.__getattribute__(self, '_apl_mod')
+        if mod is None:
+            import importlib
+            mod = importlib.import_module(object.__getattribute__(self, '_apl_name'))
+            object.__setattr__(self, '_apl_mod', mod)
+        return mod
+
+    def __getattr__(self, attr):
+        return getattr(_apl_LazyMod._apl_load(self), attr)
+
+    def __dir__(self):
+        return dir(_apl_LazyMod._apl_load(self))
+
+    def __repr__(self):
+        return repr(_apl_LazyMod._apl_load(self))
+
+
+zoneinfo = _apl_LazyMod('zoneinfo')
+decimal = _apl_LazyMod('decimal')
+fractions = _apl_LazyMod('fractions')
+string = _apl_LazyMod('string')
+secrets = _apl_LazyMod('secrets')
+getpass = _apl_LazyMod('getpass')
+pprint = _apl_LazyMod('pprint')
 
 _apl_orig_print = getattr(builtins.print, '_apl_orig', builtins.print)
 

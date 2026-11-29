@@ -12,8 +12,6 @@ import json
 import os
 import sys
 import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 URL = "https://raw.githubusercontent.com/AmmarBasha2011/APL/main/data/libraries.json"
@@ -54,6 +52,8 @@ def shipped():
 
 def fetch(timeout=8):
     """The current list from GitHub, saved to the cache. [] when it cannot be had."""
+    import urllib.error
+    import urllib.request
     request = urllib.request.Request(URL, headers={"User-Agent": "APL-libraries", "Accept-Encoding": "gzip"})
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
