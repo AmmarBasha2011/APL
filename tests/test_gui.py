@@ -27,6 +27,20 @@ check("arabic changed", gui.ar("مرحبا") != "مرحبا")
 gui.STATE["visual"] = False
 check("native mode untouched", gui.ar("مرحبا") == "مرحبا")
 
+# Platform default: Windows and macOS draw Arabic themselves, Linux needs pre-shaping.
+import importlib, sys as _sys
+_real, _env = _sys.platform, os.environ.pop("APL_BIDI", None)
+try:
+    for plat, want in (("win32", False), ("darwin", False), ("linux", True)):
+        _sys.platform = plat
+        importlib.reload(gui)
+        check("bidi default on " + plat, gui.STATE["visual"] is want, str(gui.STATE))
+finally:
+    _sys.platform = _real
+    if _env is not None:
+        os.environ["APL_BIDI"] = _env
+    importlib.reload(gui)
+
 # Markdown blocks.
 blocks = gui.parse_markdown("# عنوان\n\nنص **غامق** و`كود`\n\n```\nاطبع 1\n```\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n- بند\n")
 kinds = [k for k, _ in blocks]

@@ -31,7 +31,7 @@
     },
     {
       "path": "core/apps/gui.py",
-      "bytes": 32866
+      "bytes": 32862
     },
     {
       "path": "core/apps/terminal.py",
@@ -134,6 +134,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 443853,
-  "sha256": "81ca35dc642bc43c302f1afe171aa24be47363b0ce3b44060c8f5134cf2da509"
+  "total_bytes": 443849,
+  "sha256": "9d6bdc3445d9dc47ec29d06e92b36516f6efc23b7a40c1dbef6e023ab7e30b15"
 }
