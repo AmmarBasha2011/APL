@@ -7,7 +7,7 @@
     },
     {
       "path": "core/apps/__init__.py",
-      "bytes": 842
+      "bytes": 936
     },
     {
       "path": "core/apps/bench.py",
@@ -34,6 +34,10 @@
       "bytes": 37546
     },
     {
+      "path": "core/apps/repair.py",
+      "bytes": 3940
+    },
+    {
       "path": "core/apps/terminal.py",
       "bytes": 8630
     },
@@ -43,7 +47,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 62428
+      "bytes": 62512
     },
     {
       "path": "core/console_bidi.py",
@@ -76,6 +80,10 @@
     {
       "path": "core/pyenv.py",
       "bytes": 7676
+    },
+    {
+      "path": "core/repair.py",
+      "bytes": 6536
     },
     {
       "path": "core/runner/__init__.py",
@@ -138,6 +146,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 461147,
-  "sha256": "c944f610b34d5b2e033cbd0cae088b402253fa206c12c3698b26cf4e09d4bfad"
+  "total_bytes": 471801,
+  "sha256": "ac53f735a1f390dbc1f670f5e15c2ed7da3222c597ccf3a512ef9de243bea62c"
 }
