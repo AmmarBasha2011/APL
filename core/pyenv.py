@@ -157,8 +157,13 @@ def bootstrap(dest=None, version=DEFAULT_PYTHON, say=print) -> Path:
         archive.write_bytes(data)
         with tarfile.open(archive) as tar:
             members = [m for m in tar.getmembers()
-                       if not (m.name.startswith('/') or '..' in Path(m.name).parts)]
-            tar.extractall(tmp, members=members)
+                       if not (m.name.startswith('/') or '..' in Path(m.name).parts)
+                       and not ((m.issym() or m.islnk())
+                                and (m.linkname.startswith('/') or '..' in Path(m.linkname).parts))]
+            if hasattr(tarfile, 'data_filter'):
+                tar.extractall(tmp, members=members, filter='data')
+            else:
+                tar.extractall(tmp, members=members)  # nosec B202
         extracted = Path(tmp) / 'python'
         if not extracted.is_dir():
             raise RuntimeError('شكل ملف Python مش متوقع')
