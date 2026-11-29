@@ -83,6 +83,25 @@ with tempfile.TemporaryDirectory() as folder:
         code, out = common.run_apl(["شغل", str(path)], timeout=120, cwd=folder)
         check("same answer: " + key, code == 0 and out.strip() == expected, (code, out[-200:], expected))
 
+# wheel handling and cached layout
+class _E:
+    def __init__(self, delta=0, num=0):
+        self.delta, self.num = delta, num
+check("wheel down on windows", gui.wheel_notches(_E(delta=-120)) == 1.0)
+check("wheel up on windows", gui.wheel_notches(_E(delta=120)) == -1.0)
+check("touchpad small delta is fractional", abs(gui.wheel_notches(_E(delta=-30))) < 1.0)
+check("x11 buttons", gui.wheel_notches(_E(num=4)) == -1.0 and gui.wheel_notches(_E(num=5)) == 1.0)
+check("ar is cached", gui.ar("مرحبا hello") is gui.ar("مرحبا hello"))
+# the benchmark runs in its own process and reports JSON lines
+_events = []
+_h = bench.start_worker(1, lambda k, p: _events.append(k))
+import time as _t
+_t0 = _t.time()
+while "start" not in _events and _t.time() - _t0 < 30:
+    _t.sleep(0.2)
+_h.cancel()
+check("benchmark worker process reports progress", "start" in _events, _events)
+
 # A real window, when this machine has a display.
 if gui.tk is not None and (os.environ.get("DISPLAY") or sys.platform in ("win32", "darwin")):
     env = dict(os.environ, APL_GUI="1", PYTHONUTF8="1")

@@ -273,12 +273,62 @@ def run_cli(runs):
     return 1 if summary["failed"] else 0
 
 
+def clock_text(seconds):
+    seconds = int(max(0, seconds))
+    return "%d:%02d" % (seconds // 60, seconds % 60)
+
+
+def run_worker(runs):
+    """Headless: run every test and print one JSON event per line (the window reads them)."""
+    def emit(kind, payload):
+        sys.stdout.write(json.dumps([kind, payload], ensure_ascii=False) + "\n")
+        sys.stdout.flush()
+    run_all(runs, emit)
+    return 0
+
+
+def start_worker(runs, on_event):
+    """Run the benchmark in its own process so the window never shares a lock with it.
+    Returns an object with cancel(). on_event(kind, payload) is called from a reader thread."""
+    command = common.apl_command() + ["benchmark", "--worker", str(runs)]
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    proc = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                            env=common.child_env(), creationflags=flags)
+    state = {"cancelled": False, "done": False}
+
+    def read():
+        for raw in proc.stdout:
+            try:
+                kind, payload = json.loads(raw.decode("utf-8"))
+            except ValueError:
+                continue
+            if kind == "done":
+                state["done"] = True
+            on_event(kind, payload)
+        proc.wait()
+        if not state["done"]:
+            on_event("cancelled" if state["cancelled"] else "failed", None)
+
+    threading.Thread(target=read, daemon=True).start()
+
+    class Handle:
+        def cancel(self):
+            state["cancelled"] = True
+            try:
+                proc.kill()
+            except OSError:
+                pass
+    return Handle()
+
+
 def run(argv):
     from core.apps import gui
     runs = 3
     for item in argv:
         if item.isdigit():
             runs = max(1, min(int(item), 10))
+    if "--worker" in argv:
+        return run_worker(runs)
     if "--cli" not in argv and gui.available():
         code = run_gui(argv, runs)
         if code is not None:
@@ -502,7 +552,9 @@ def run_gui(argv, runs):
             for r in state["rows"]:
                 r["running"] = False
             state["rows"][i]["running"] = True
-            current.set("بيقيس: %s   (%d من %d)" % (payload["name"], i + 1, payload["total"]))
+            spent = time.time() - clock["start"]
+            eta = (" · باقي حوالي %s" % clock_text(spent / i * (payload["total"] - i))) if i >= 2 else ""
+            current.set("بيقيس: %s   (%d من %d)%s" % (payload["name"], i + 1, payload["total"], eta))
             state["progress"] = i / payload["total"]
             draw_progress()
             vlist.redraw()
@@ -522,8 +574,19 @@ def run_gui(argv, runs):
             vlist.redraw()
         elif kind == "cancelled":
             current.set("اتوقف القياس")
+            finish_cancelled()
+        elif kind == "failed":
+            current.set("القياس وقف فجأة. جرّب تاني")
+            finish_cancelled()
         elif kind == "done":
             finish(payload)
+
+    def finish_cancelled():
+        state["running"] = False
+        state["worker"] = None
+        start_btn.set_text("قيس تاني")
+        for b in chips.values():
+            b.set_enabled(True)
 
     def finish(summary):
         state["running"] = False
@@ -553,6 +616,8 @@ def run_gui(argv, runs):
     def toggle():
         if state["running"]:
             state["cancel"].set()
+            if state.get("worker"):
+                state["worker"].cancel()
             start_btn.set_text("بيوقف...")
             return
         state["running"] = True
@@ -573,7 +638,7 @@ def run_gui(argv, runs):
         save_btn.pack_forget()
         copy_btn.pack_forget()
         cancel, runs_now = state["cancel"], state["runs"]
-        threading.Thread(target=lambda: run_all(runs_now, emit, cancel), daemon=True).start()
+        state["worker"] = start_worker(runs_now, emit)
         tick()
 
     def tick():

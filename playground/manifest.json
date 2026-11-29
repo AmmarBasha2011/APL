@@ -11,7 +11,7 @@
     },
     {
       "path": "core/apps/bench.py",
-      "bytes": 28354
+      "bytes": 30654
     },
     {
       "path": "core/apps/bench_tests.py",
@@ -31,7 +31,7 @@
     },
     {
       "path": "core/apps/gui.py",
-      "bytes": 33318
+      "bytes": 37546
     },
     {
       "path": "core/apps/terminal.py",
@@ -138,6 +138,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 451349,
-  "sha256": "525f756fc824d1b4a5d710a2f9836919a9bfd8931116d7fb49e9ddc03066a2ec"
+  "total_bytes": 457877,
+  "sha256": "c3c11b3c7468d3479b4b68ce323ec968d57bedd32ee2f85d833094346fce58c0"
 }

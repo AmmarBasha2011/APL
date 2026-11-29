@@ -42,9 +42,22 @@ def has_arabic(text):
     return any("\u0600" <= c <= "\u06ff" or "\u0750" <= c <= "\u077f" or "\ufb50" <= c <= "\ufeff" for c in text)
 
 
+_AR_CACHE = {}
+
+
 def ar(text):
-    """Text ready for a Tk widget."""
+    """Text ready for a Tk widget (cached: the same strings are drawn again and again)."""
     text = "" if text is None else str(text)
+    key = (text, STATE["visual"])
+    hit = _AR_CACHE.get(key)
+    if hit is None:
+        if len(_AR_CACHE) > 20000:
+            _AR_CACHE.clear()
+        hit = _AR_CACHE[key] = _ar(text)
+    return hit
+
+
+def _ar(text):
     if not has_arabic(text):
         return text
     if not STATE["visual"]:
@@ -155,30 +168,79 @@ def font(size=11, weight="normal", kind="ui"):
     return (family(kind), size, weight)
 
 
+_FONTS, _CLIPS = {}, {}
+
+
+def measurer(fnt):
+    """One shared Font object per font (making one per call is slow on Windows)."""
+    key = tuple(fnt) if isinstance(fnt, (tuple, list)) else fnt
+    f = _FONTS.get(key)
+    if f is None:
+        f = _FONTS[key] = tkfont.Font(font=fnt)
+    return f
+
+
 def clip(text, fnt, width):
     """Cut `text` (logical order) with an ellipsis so it fits `width` pixels."""
-    f = tkfont.Font(font=fnt)
+    width = int(width)
+    key = (text, tuple(fnt) if isinstance(fnt, (tuple, list)) else fnt, width)
+    hit = _CLIPS.get(key)
+    if hit is not None:
+        return hit
+    f = measurer(fnt)
     if f.measure(text) <= width:
-        return text
-    while text and f.measure(text + "…") > width:
-        text = text[:-1]
-    return text.rstrip() + "…"
+        out = text
+    else:
+        low, high = 0, len(text)  # longest prefix that fits with the ellipsis
+        while low < high:
+            mid = (low + high + 1) // 2
+            if f.measure(text[:mid] + "…") <= width:
+                low = mid
+            else:
+                high = mid - 1
+        out = text[:low].rstrip() + "…"
+    if len(_CLIPS) > 20000:
+        _CLIPS.clear()
+    _CLIPS[key] = out
+    return out
+
+
+_WORDS, _WRAPS = {}, {}
 
 
 def wrap(text, fnt, width):
-    """Split logical text into lines that fit `width` pixels, by words."""
-    f = tkfont.Font(font=fnt)
+    """Split logical text into lines that fit `width` pixels, by words.
+    Each word is measured once (cached), so long pages wrap in milliseconds."""
+    fkey = tuple(fnt) if isinstance(fnt, (tuple, list)) else fnt
+    key = (text, fkey, int(width))
+    hit = _WRAPS.get(key)
+    if hit is not None:
+        return list(hit)
+    f = measurer(fnt)
+    sizes = _WORDS.setdefault(fkey, {})
+    if len(sizes) > 50000:
+        sizes.clear()
+
+    def size(word):
+        w = sizes.get(word)
+        if w is None:
+            w = sizes[word] = f.measure(word)
+        return w
+    space = size(" ")
     lines = []
     for raw in text.split("\n"):
-        words, current = raw.split(" "), ""
-        for word in words:
-            trial = word if not current else current + " " + word
-            if current and f.measure(trial) > width:
+        current, used = "", 0
+        for word in raw.split(" "):
+            w = size(word)
+            if current and used + space + w > width:
                 lines.append(current)
-                current = word
+                current, used = word, w
             else:
-                current = trial
+                current, used = (word, w) if not current else (current + " " + word, used + space + w)
         lines.append(current)
+    if len(_WRAPS) > 5000:
+        _WRAPS.clear()
+    _WRAPS[key] = tuple(lines)
     return lines
 
 
@@ -274,16 +336,64 @@ class ThinScroll(tk.Canvas if tk else object):
         self.command("moveto", max(0.0, min(1.0 - span, event.y / height - span / 2)))
 
 
-def bind_wheel(widget, target):
-    """Mouse wheel scrolls `target` (anything with yview_scroll) when over `widget`."""
-    def wheel(event):
-        step = -1 if (event.num == 4 or event.delta > 0) else 1
-        if sys.platform == "darwin":
-            step = -event.delta
-        target.yview_scroll(step * 3 if abs(step) == 1 else step, "units")
-        return "break"
+_WHEEL = {"installed": False}
+
+
+def wheel_notches(event):
+    """Mouse wheel / touchpad movement in notches (+ is down). Handles Windows (delta in
+    multiples of 120, smaller for precision touchpads), macOS (small ints) and X11 buttons."""
+    num = getattr(event, "num", 0)
+    if num == 4:
+        return -1.0
+    if num == 5:
+        return 1.0
+    delta = getattr(event, "delta", 0) or 0
+    if sys.platform == "darwin":
+        return -delta / 3.0
+    return -delta / 120.0
+
+
+def _wheel_dispatch(event):
+    """Tk on Windows sends the wheel to the focused widget, not the one under the pointer,
+    so one handler for the whole app finds the widget under the pointer instead."""
+    try:
+        widget = event.widget.winfo_containing(event.x_root, event.y_root)
+    except (KeyError, tk.TclError, AttributeError):
+        widget = None
+    while widget is not None:
+        handler = getattr(widget, "wheel_handler", None)
+        if handler:
+            handler(wheel_notches(event))
+            return "break"
+        widget = getattr(widget, "master", None)
+    return None
+
+
+def _install_wheel(widget):
+    if _WHEEL["installed"]:
+        return
+    _WHEEL["installed"] = True
     for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
-        widget.bind(seq, wheel, add="+")
+        widget.bind_all(seq, _wheel_dispatch)
+
+
+def set_wheel(widget, handler):
+    """Make the wheel over `widget` (and its children) call handler(notches)."""
+    widget.wheel_handler = handler
+    _install_wheel(widget)
+
+
+def bind_wheel(widget, target, lines=3):
+    """Mouse wheel scrolls `target` (anything with yview_scroll) when over `widget`."""
+    pending = {"n": 0.0}
+
+    def handler(notches):
+        pending["n"] += notches * lines
+        whole = int(pending["n"])
+        if whole:
+            pending["n"] -= whole
+            target.yview_scroll(whole, "units")
+    set_wheel(widget, handler)
 
 
 class SearchBox(tk.Frame if tk else object):
@@ -318,9 +428,16 @@ class SearchBox(tk.Frame if tk else object):
         self.configure(highlightbackground=PAL["accent"] if on else PAL["line"])
         self._draw()
 
+    def _changed(self):
+        """Search after a short pause in typing, not on every key."""
+        if getattr(self, "_debounce", None):
+            self.after_cancel(self._debounce)
+        self._debounce = self.after(90, lambda: self.on_change(self.buffer))
+
     def _blink(self):
         self.caret = not self.caret
-        self._draw()
+        if self.focus_get() is self:
+            self._draw()
         self.after(530, self._blink)
 
     def _draw(self):
@@ -341,7 +458,7 @@ class SearchBox(tk.Frame if tk else object):
         else:
             return
         self._draw()
-        self.on_change(self.buffer)
+        self._changed()
 
     def _paste(self, _event=None):
         try:
@@ -349,7 +466,7 @@ class SearchBox(tk.Frame if tk else object):
         except tk.TclError:
             return
         self._draw()
-        self.on_change(self.buffer)
+        self._changed()
         return "break"
 
     def set(self, text):
@@ -376,10 +493,14 @@ class VirtualList(tk.Frame if tk else object):
         self.canvas.pack(side="right", fill="both", expand=True)
         self.canvas.bind("<Configure>", lambda e: self.redraw())
         self.canvas.bind("<Button-1>", self._click)
-        for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
-            self.canvas.bind(seq, self._wheel)
-        self.canvas.bind("<Up>", lambda e: self.move(-1))
-        self.canvas.bind("<Down>", lambda e: self.move(1))
+        self._idle = None
+        set_wheel(self, lambda n: self.scroll_by(n * 1.5))
+        for seq, step in (("<Up>", -1), ("<Down>", 1)):
+            self.canvas.bind(seq, lambda e, d=step: self.move(d))
+        self.canvas.bind("<Prior>", lambda e: self.scroll_by(-self._visible()))
+        self.canvas.bind("<Next>", lambda e: self.scroll_by(self._visible()))
+        self.canvas.bind("<Home>", lambda e: self.scroll_to(0))
+        self.canvas.bind("<End>", lambda e: self.scroll_to(len(self.items)))
         self.canvas.bind("<Enter>", lambda e: self.canvas.focus_set())
 
     def set_items(self, items, keep=False):
@@ -391,18 +512,30 @@ class VirtualList(tk.Frame if tk else object):
     def _visible(self):
         return max(1, self.canvas.winfo_height() // self.ROW)
 
-    def _wheel(self, event):
-        step = -1 if (event.num == 4 or event.delta > 0) else 1
-        if sys.platform == "darwin":
-            step = -event.delta
-        self.top = max(0.0, min(max(0, len(self.items) - self._visible()), self.top + step * 2))
+    def scroll_by(self, rows):
+        self.scroll_to(self.top + rows)
+
+    def scroll_to(self, top):
+        top = max(0.0, min(float(max(0, len(self.items) - self._visible())), top))
+        if top != self.top:
+            self.top = top
+            self.redraw_soon()
+
+    def redraw_soon(self):
+        """Draw once per idle moment however many wheel events arrived."""
+        if self._idle is None:
+            self._idle = self.after_idle(self._idle_draw)
+
+    def _idle_draw(self):
+        self._idle = None
         self.redraw()
 
     def _scroll_cmd(self, kind, *args):
         if kind == "moveto":
-            self.top = float(args[0]) * len(self.items)
-            self.top = max(0.0, min(max(0, len(self.items) - self._visible()), self.top))
-            self.redraw()
+            self.scroll_to(float(args[0]) * len(self.items))
+        elif kind == "scroll":
+            amount = int(args[0]) * (self._visible() if args[1] == "pages" else 1)
+            self.scroll_by(amount)
 
     def _click(self, event):
         self.canvas.focus_set()
@@ -427,6 +560,9 @@ class VirtualList(tk.Frame if tk else object):
         self.select(index)
 
     def redraw(self):
+        if self._idle is not None:
+            self.after_cancel(self._idle)
+            self._idle = None
         c = self.canvas
         c.delete("all")
         width, height = c.winfo_width(), c.winfo_height()
@@ -493,7 +629,9 @@ class RTLText(tk.Frame if tk else object):
         self.layout()
         self.text.yview_moveto(0)
 
-    def _configure(self, _event):
+    def _configure(self, event):
+        if getattr(self, "_laid_width", None) == event.width and self.blocks:
+            return  # only the height changed: the wrapping is still right
         if self._job:
             self.after_cancel(self._job)
         self._job = self.after(160, self.layout)
@@ -501,6 +639,7 @@ class RTLText(tk.Frame if tk else object):
     def layout(self):
         self._job = None
         t = self.text
+        self._laid_width = t.winfo_width()
         width = max(260, t.winfo_width() - 2 * self.pad - 4)
         t.configure(state="normal")
         t.delete("1.0", "end")
