@@ -92,7 +92,7 @@
         <select id="examples" aria-label="أمثلة جاهزة">
           <option value="">أمثلة جاهزة (أول 200)…</option>
         </select>
-        <input id="exfind" type="text" placeholder="رقم أو اسم مثال (1 إلى 50000)" aria-label="افتح مثال برقمه أو اسمه" size="22">
+        <input id="exfind" type="text" placeholder="رقم أو اسم مثال (1 إلى 100000)" aria-label="افتح مثال برقمه أو اسمه" size="22">
         <button id="exopen">افتح</button>
         <span id="status">بيحمّل المحرك…</span>
       </div>
@@ -278,7 +278,7 @@ let exampleItems = [];
 async function loadExamples() {
   try {
     exampleItems = await (await fetch(EXAMPLES_INDEX, { cache: "no-store" })).json();
-    // 50000 options would freeze the page: the list shows the first 200,
+    // 100000 options would freeze the page: the list shows the first 200,
     // and the box next to it opens any example by number or name.
     for (const item of exampleItems.slice(0, 200)) {
       const option = document.createElement("option");
