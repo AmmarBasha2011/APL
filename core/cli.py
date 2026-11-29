@@ -78,6 +78,7 @@ ALIASES = {
 PROJECT_ALIASES = {
     'جديد': 'new', 'إنشاء': 'new', 'انشاء': 'new', 'اعمل': 'new',
     'تشغيل': 'run', 'شغل': 'run', 'نفذ': 'run',
+    'ci': 'ci', 'اختبارات-تلقائية': 'ci',
     'new': 'new', 'init': 'new', 'create': 'new',
     'run': 'run', 'start': 'run',
 }
@@ -298,10 +299,52 @@ build/
 """
 
 
+PROJECT_TEST = """# اختبار بسيط: بدّله باختبارات برنامجك. شغّله بـ: عمار اختبار
+دالة اختبار_البداية():
+    تأكد 1 + 1 == 2
+"""
+
+PROJECT_CI = """# Runs on every push and pull request: the project's tests and the quality check.
+# APL is fetched from its repository; pin `ref` to a release tag (for example
+# v1.0.0-alpha.7) to keep results stable.
+name: اختبارات
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: AmmarBasha2011/APL
+          ref: main
+          path: .apl-engine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: اختبار
+        run: python .apl-engine/apl.py test
+      - name: فحص الجودة
+        run: python .apl-engine/apl.py lint main.apl
+"""
+
+
+def _project_ci():
+    """عمار مشروع ci - add .github/workflows/ci.yml to the project in this folder."""
+    target = Path('.github') / 'workflows' / 'ci.yml'
+    if target.exists():
+        return _error(f'{target} موجود بالفعل، ما غيّرتوش.')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(PROJECT_CI, encoding='utf-8')
+    print(f'تم إضافة {target}: بيشغّل عمار اختبار وعمار فحص-الجودة مع كل push.')
+    return 0
+
+
 def _project_usage():
     print('الاستخدام: عمار مشروع [جديد|تشغيل]')
     print('  عمار مشروع جديد <اسم>   اعمل مجلد مشروع فيه main.apl و README')
     print('  عمار مشروع تشغيل        شغّل المشروع اللي في المجلد الحالي')
+    print('  عمار مشروع ci           أضف GitHub Actions جاهز (اختبار + فحص الجودة)')
     return 0
 
 
@@ -327,11 +370,17 @@ def _project_new(name):
     }
     (folder / PROJECT_FILE).write_text(
         json.dumps(config, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (folder / 'اختبار_رئيسي.apl').write_text(PROJECT_TEST, encoding='utf-8')
+    ci = folder / '.github' / 'workflows' / 'ci.yml'
+    ci.parent.mkdir(parents=True, exist_ok=True)
+    ci.write_text(PROJECT_CI, encoding='utf-8')
     print(f'تم عمل مشروع {name} في {folder.resolve()}')
     print('  main.apl         البرنامج')
     print(f'  {PROJECT_FILE}   اسم المشروع والملف اللي بيتشغل')
     print('  README.md        طريقة التشغيل')
+    print('  اختبار_رئيسي.apl   اختبار مبدئي (عمار اختبار)')
     print('  .gitignore')
+    print('  .github/workflows/ci.yml   اختبارات تلقائية على GitHub')
     print()
     print(f'ابدأ بـ: cd {folder} ثم عمار مشروع تشغيل')
     return 0
@@ -373,6 +422,8 @@ def _project(rest):
         return _project_new(args[0])
     if action == 'run':
         return _project_run()
+    if action == 'ci':
+        return _project_ci()
     return _project_usage()
 
 
