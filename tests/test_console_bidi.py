@@ -68,4 +68,34 @@ off = subprocess.run([sys.executable, str(ROOT / "apl.py"), "-c", 'اطبع "م�
                      capture_output=True, env=dict(env, APL_BIDI="0")).stdout.decode("utf-8")
 check("off is plain", "مرحبا" in off, off)
 
+# Typed input: the line is kept in logical order and echoed in visual order.
+def _typed(keys, prompt=">>> "):
+    feed = iter(keys)
+    sink = io.StringIO()
+    result = b.read_line(prompt, getch=lambda: next(feed), out=sink)
+    return result, sink.getvalue()
+
+
+b._HISTORY.clear()
+got, shown = _typed(list("عمار") + ["\r"])
+check("input returns logical text", got == "عمار", got)
+check("input echo is visual", b.visual("عمار") in shown.split("\r")[-1] or b.visual("عمار") in shown, shown)
+check("input never echoes raw reversed order", "رامع" not in shown, shown)
+got, shown = _typed(list("ابج") + ["\x08", "\r"])
+check("backspace", got == "اب", got)
+got, _ = _typed(list("x=1") + ["\r"])
+check("latin input", got == "x=1", got)
+try:
+    _typed(["\x04"])
+    check("ctrl+d on empty line raises EOFError", False)
+except EOFError:
+    pass
+try:
+    _typed(["\x03"])
+    check("ctrl+c raises KeyboardInterrupt", False)
+except KeyboardInterrupt:
+    pass
+got, _ = _typed(["\x00", "H", "\r"])
+check("up arrow recalls history", got == "x=1", got)
+
 sys.exit(1 if failures else 0)
