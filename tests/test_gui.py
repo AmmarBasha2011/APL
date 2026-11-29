@@ -102,6 +102,22 @@ while "start" not in _events and _t.time() - _t0 < 30:
 _h.cancel()
 check("benchmark worker process reports progress", "start" in _events, _events)
 
+# High DPI: pixel sizes are multiplied, canvases keep answering in 96 dpi units.
+if gui.tk is not None and (os.environ.get("DISPLAY") or sys.platform in ("win32", "darwin")):
+    os.environ["APL_SCALE"] = "2"
+    _root = gui.open_root("dpi")
+    if _root is not None:
+        check("dpi scale read", gui.SCALE["s"] == 2.0, gui.SCALE)
+        _cv = gui.tk.Canvas(_root, width=100, height=50)
+        _cv.pack()
+        _root.update()
+        check("canvas width scaled", int(_cv.cget("width")) == 200, _cv.cget("width"))
+        check("canvas reports 96 dpi units", abs(_cv.winfo_width() - 100) <= 3, _cv.winfo_width())
+        check("clip uses 96 dpi widths", len(gui.clip("x" * 200, gui.font(12), 100)) < 200)
+        _root.destroy()
+    del os.environ["APL_SCALE"]
+    gui.SCALE["s"] = 1.0
+
 # A real window, when this machine has a display.
 if gui.tk is not None and (os.environ.get("DISPLAY") or sys.platform in ("win32", "darwin")):
     env = dict(os.environ, APL_GUI="1", PYTHONUTF8="1")
