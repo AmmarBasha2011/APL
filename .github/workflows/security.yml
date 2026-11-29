@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
       - run: pip install bandit
       - name: Bandit (medium and above)
-        run: bandit -r . -c .bandit.yaml -ll -q
+        run: bandit -r . -c .bandit.yaml -x ./tests,./.git,./editors/vscode,./node_modules -ll -q
 
   pip-audit:
     name: pip-audit

@@ -1,5 +1,4 @@
 # Bandit settings for APL. Reasons are per rule, nothing is skipped silently.
-exclude_dirs: [tests, .git, editors, node_modules]
 skips:
   # APL is an interpreter: running generated Python with exec/eval is its job.
   - B102
