@@ -38,9 +38,9 @@ def logo(px):
     """The official assets/logo.svg, drawn as is. (ImageMagick's SVG renderer drops the
     gradients and washes the chevron out, so use cairosvg.)"""
     import cairosvg
-    tmp = Path("/tmp/apl-logo.png")
-    cairosvg.svg2png(url=str(ROOT / "assets/logo.svg"), write_to=str(tmp), output_width=px, output_height=px)
-    return Image.open(tmp).convert("RGBA")
+    import io
+    png = cairosvg.svg2png(url=str(ROOT / "assets/logo.svg"), output_width=px, output_height=px)
+    return Image.open(io.BytesIO(png)).convert("RGBA")
 
 
 def gradient(w, h):

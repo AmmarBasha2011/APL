@@ -437,14 +437,22 @@ def _unpack(data, target):
     """Extract a GitHub tarball and return the folder holding the project."""
     import io
     import tarfile
+    root = Path(target).resolve()
     with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
         for member in archive.getmembers():
-            parts = Path(member.name).parts
-            if not parts or parts[0] in ('..', '/') or member.name.startswith('/'):
+            name = member.name.replace('\\', '/')
+            parts = [part for part in name.split('/') if part not in ('', '.')]
+            if (not parts or name.startswith('/') or '..' in parts
+                    or ':' in parts[0]):
                 raise ValueError('أرشيف غير آمن')
             if member.issym() or member.islnk():
                 continue
-            archive.extract(member, target)
+            if root not in (root / name).resolve().parents:
+                raise ValueError('أرشيف غير آمن')
+            if hasattr(tarfile, 'data_filter'):
+                archive.extract(member, target, filter='data')
+            else:
+                archive.extract(member, target)  # nosec B202
     roots = [path for path in Path(target).iterdir() if path.is_dir()]
     return roots[0] if len(roots) == 1 else Path(target)
 
