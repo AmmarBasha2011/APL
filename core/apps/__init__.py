@@ -22,4 +22,7 @@ def launch(name, argv):
     if name == "benchmark":
         from core.apps import bench
         return bench.run(argv)
+    if name == "repair":
+        from core.apps import repair
+        return repair.run(argv)
     raise ValueError(name)

@@ -64,6 +64,7 @@ ALIASES = {
     'توثيق': 'app-docs', 'docs': 'app-docs',
     'معرض-المكتبات': 'app-libraries', 'libraries': 'app-libraries',
     'قياس': 'app-benchmark', 'benchmark': 'app-benchmark',
+    'إصلاح': 'app-repair', 'اصلاح': 'app-repair', 'repair': 'app-repair',
     'اختبار': 'test', 'اختبارات': 'test', 'test': 'test',
     'مصحح': 'debug', 'مصحّح': 'debug', 'debug': 'debug',
     # English spellings

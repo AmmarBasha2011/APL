@@ -26,7 +26,21 @@ PrivilegesRequiredOverridesAllowed=dialog
 ChangesEnvironment=yes
 ChangesAssociations=yes
 WizardStyle=modern
+; Dark green wizard art with the Arabic text baked in (tools/make_installer_art.py).
+WizardImageFile=art\wizard-100.bmp,art\wizard-150.bmp,art\wizard-200.bmp
+WizardSmallImageFile=art\small-100.bmp,art\small-150.bmp,art\small-200.bmp
+WizardImageBackColor=$0C1106
+WizardImageAlphaFormat=none
+UninstallDisplayName=APL - لغة عمار البرمجية
 ArchitecturesInstallIn64BitMode=x64compatible
+
+[Messages]
+WelcomeLabel1=أهلاً بك في APL
+WelcomeLabel2=هيتثبّت لغة APL (لغة عمار البرمجية) ومعاها بايثون خاص بيها وستة برامج: Terminal وREPL وLibraries وDocs وExamples وBenchmark. وبتتضاف apl وعمار على PATH.
+FinishedHeadingLabel=APL اتثبّتت
+FinishedLabelNoIcons=التثبيت خلص. افتح ترمنال جديد واكتب: عمار نسخة
+ConfirmUninstall=هتتمسح APL من الجهاز (برامجك وملفاتك مش هتتأثر). تكمّل؟
+UninstalledAll=APL اتمسحت من الجهاز.
 
 [Tasks]
 Name: "desktopicon"; Description: "أيقونة APL REPL على سطح المكتب"; Flags: unchecked
@@ -47,6 +61,7 @@ Name: "{group}\APL Libraries"; Filename: "{app}\apl.exe"; Parameters: "libraries
 Name: "{group}\APL Docs"; Filename: "{app}\apl.exe"; Parameters: "docs"; IconFilename: "{app}\icons\docs.ico"; Comment: "Offline docs"
 Name: "{group}\APL Examples"; Filename: "{app}\apl.exe"; Parameters: "examples"; IconFilename: "{app}\icons\examples.ico"; Comment: "Browse, copy and run examples"
 Name: "{group}\APL Benchmark"; Filename: "{app}\apl.exe"; Parameters: "benchmark"; IconFilename: "{app}\icons\benchmark.ico"; Comment: "Speed benchmark"
+Name: "{group}\APL Repair"; Filename: "{app}\apl.exe"; Parameters: "repair"; IconFilename: "{app}\icons\apl.ico"; Comment: "Check the install and fix problems"
 Name: "{group}\Uninstall APL"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\APL REPL"; Filename: "{app}\apl.exe"; Parameters: "repl"; IconFilename: "{app}\icons\repl.ico"; Tasks: desktopicon
 
