@@ -215,6 +215,99 @@ class Stream:
         return getattr(self._inner, name)
 
 
+def _width(text):
+    """Columns a drawn string takes: combining marks take none."""
+    return sum(0 if _is_mark(c) else 1 for c in text)
+
+
+def read_line(prompt="", getch=None, out=None):
+    """Read one line and echo it in visual order.
+
+    A Windows console draws what you type one code point at a time, left to
+    right, so typed Arabic shows reversed and unjoined (`عمار` appears as
+    `رامع`), whatever we do to the output. This keeps the typed text in
+    logical order and redraws the line, shaped and reordered, after every key.
+    Supports typing, Backspace, Enter, Up/Down history of this session,
+    Ctrl+C (KeyboardInterrupt) and Ctrl+D / Ctrl+Z on an empty line (EOFError).
+    Left/Right/Home/End/Delete are ignored: edits happen at the end of the line.
+    """
+    if getch is None:
+        import msvcrt
+        getch = msvcrt.getwch
+    if out is None:
+        out = sys.stdout
+        out = getattr(out, "_inner", out)
+    buffer = []
+    drawn = 0
+    head = visual(prompt) if prompt else ""
+    history = _HISTORY
+    position = len(history)
+
+    def draw():
+        nonlocal drawn
+        text = visual("".join(buffer))
+        width = _width(text)
+        pad = max(0, drawn - width)
+        out.write("\r" + head + text + " " * pad + "\b" * pad)
+        out.flush()
+        drawn = width
+
+    out.write(head)
+    out.flush()
+    while True:
+        key = getch()
+        if key in ("\r", "\n"):
+            out.write("\n")
+            out.flush()
+            line = "".join(buffer)
+            if line.strip() and (not history or history[-1] != line):
+                history.append(line)
+            return line
+        if key == "\x03":
+            out.write("\n")
+            out.flush()
+            raise KeyboardInterrupt
+        if key in ("\x04", "\x1a"):
+            if not buffer:
+                out.write("\n")
+                out.flush()
+                raise EOFError
+            continue
+        if key in ("\x08", "\x7f"):
+            if buffer:
+                buffer.pop()
+                draw()
+            continue
+        if key in ("\x00", "\xe0"):
+            code = getch()
+            if code in ("H", "P") and history:
+                position = max(0, position - 1) if code == "H" else min(len(history), position + 1)
+                buffer[:] = list(history[position]) if position < len(history) else []
+                draw()
+            continue
+        if key == "\x1b":
+            buffer.clear()
+            draw()
+            continue
+        if key >= " ":
+            buffer.append(key)
+            draw()
+
+
+_HISTORY = []
+
+
+def _input(prompt=""):
+    """Replacement for input() on a Windows console."""
+    try:
+        return read_line(str(prompt))
+    except (ImportError, OSError):
+        return _real_input(prompt)
+
+
+_real_input = input
+
+
 def wanted(stream):
     setting = os.environ.get("APL_BIDI", "")
     if setting == "0":
@@ -234,3 +327,18 @@ def install():
         if isinstance(stream, Stream) or not wanted(stream):
             continue
         setattr(sys, name, Stream(stream))
+    _install_input()
+
+
+def _install_input():
+    """Typed Arabic needs the same care as printed Arabic (see read_line)."""
+    import builtins
+    if builtins.input is _input or os.environ.get("APL_BIDI_INPUT") == "0":
+        return
+    try:
+        tty = sys.stdin.isatty()
+        import msvcrt  # noqa: F401  (Windows only)
+    except (ImportError, AttributeError, ValueError, OSError):
+        return
+    if tty and wanted(sys.stdout):
+        builtins.input = _input
