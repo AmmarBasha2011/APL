@@ -9,4 +9,4 @@ from core.runner.patterns import (
 )
 from core.runner.inline_replacer import _inline_replace, _replace_type_names
 from core.runner.transpiler import transpile_line
-from core.runner.main import main, run_file, transpile_to_code, run_repl, print_help
+from core.runner.main import run_file, transpile_to_code, run_repl, print_help

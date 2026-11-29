@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'core' / 'libraries'
 
-#: Imported by the _RUNTIME prologue in core/runner/main.py (a string, so
+#: Imported by the _RUNTIME prologue in core/runner/runtime.py (a string, so
 #: PyInstaller cannot see these imports).
 RUNTIME_MODULES = ['sys', 'builtins', 'pathlib', 'zoneinfo', 'decimal',
                    'fractions', 'string', 'enum', 'secrets', 'getpass',
