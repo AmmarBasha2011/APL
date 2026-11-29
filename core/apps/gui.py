@@ -152,7 +152,7 @@ def _declare_dpi_aware():
         except Exception:
             ctypes.windll.user32.SetProcessDPIAware()
     except Exception:
-        pass
+        pass  # no DPI API here (not Windows): keep the default scaling
 
 
 def _screen_scale(root):
@@ -170,7 +170,7 @@ def _screen_scale(root):
         import ctypes
         dpi = ctypes.windll.user32.GetDpiForSystem()
     except Exception:
-        pass
+        pass  # no DPI API here (not Windows): keep the default scaling
     if not dpi:
         dpi = root.winfo_fpixels("1i")
     return max(1.0, min(4.0, round(dpi / 96.0, 2)))

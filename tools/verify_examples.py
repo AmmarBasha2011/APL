@@ -202,7 +202,6 @@ def run_playground(path: Path, work: Path, timeout: float):
     """Run one example through the playground's own bootstrap."""
     if NEEDS_STDIN.search(path.read_text(encoding="utf-8")):
         return {"ok": False, "stage": "playground", "detail": "بيستنى إدخال (ادخل) — بيتعلّق في المتصفح"}
-    source = work / "program.py"
     runner = work / "runner.py"
     runner.write_text(PLAYGROUND_RUNNER.format(
         root=str(work / "apl"), bootstrap=bootstrap(), source=str(path)), encoding="utf-8")
