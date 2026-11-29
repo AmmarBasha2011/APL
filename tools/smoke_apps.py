@@ -67,34 +67,13 @@ done = subprocess.run([EXE, "benchmark", "1"], stdout=subprocess.PIPE, stderr=su
 text = done.stdout.decode("utf-8", "replace")
 check("benchmark", done.returncode == 0 and "Python" in text, text[-300:])
 
-# Terminal: run a command through the page's own API.
-proc, url, seen = start("terminal")
-try:
-    check("terminal starts", url is not None, seen)
-    if url:
-        base = url.split("?")[0]
-        _, cookie = fetch(url)
-        cookie = cookie.split(";")[0]
-        started = json.loads(fetch(base + "api/start", json.dumps({"cmd": "echo مرحبا"}).encode(), cookie)[0])
-        out = ""
-        for _ in range(40):
-            part = json.loads(fetch(base + "api/read", json.dumps({"id": started["id"]}).encode(), cookie)[0])
-            out += part["out"]
-            if part["done"]:
-                break
-            time.sleep(.25)
-        check("terminal runs Arabic", "مرحبا" in out, out)
-        apl_out = ""
-        started = json.loads(fetch(base + "api/start", json.dumps({"cmd": "apl نسخة"}).encode(), cookie)[0])
-        for _ in range(60):
-            part = json.loads(fetch(base + "api/read", json.dumps({"id": started["id"]}).encode(), cookie)[0])
-            apl_out += part["out"]
-            if part["done"]:
-                break
-            time.sleep(.25)
-        check("terminal finds apl", "APL" in apl_out, apl_out)
-finally:
-    stop(proc)
+# Terminal: a command-line program; feed it lines on stdin.
+done = subprocess.run([EXE, "terminal"], input="echo مرحبا\napl نسخة\n= اطبع 20 + 22\nexit\n".encode("utf-8"),
+                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=ENV, timeout=120)
+text = done.stdout.decode("utf-8", "replace")
+check("terminal runs Arabic", "مرحبا" in text, text)
+check("terminal finds apl", "APL" in text, text)
+check("terminal runs APL code", "42" in text, text)
 
 # Docs and Libraries.
 for name in ("docs", "libraries"):

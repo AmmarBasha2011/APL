@@ -78,6 +78,9 @@ jobs:
           mkdir -p package
           cp "dist/apl$ext" "package/عمار$ext"
           cp "dist/apl$ext" "package/apl$ext"
+          if [ "${{ matrix.artifact }}" = "APL-windows" ]; then
+            printf '@echo off\r\nchcp 65001 >nul\r\n"%%~dp0apl.exe" terminal %%*\r\n' > package/apl-terminal.cmd
+          fi
           mkdir -p package/APL-Docs
           cp -r docs-src/docs docs-src/README.md package/APL-Docs/
           # One launcher per tool. English sub-command names keep the files ASCII.
@@ -110,7 +113,7 @@ jobs:
               printf 'وبعدين دوس على APL-*.command.\n';;
             esac
             printf 'البرامج المرافقة (دوس مرتين على الملف):\n'
-            printf '  APL-Terminal   طرفية عادية بتعرض العربي صح\n'
+            printf '  APL-Terminal   طرفية سطر أوامر للنظام وكود APL\n'
             printf '  APL-REPL       جرب الأوامر مباشرة\n'
             printf '  APL-Libraries  المكتبات المعتمدة (نافذة: تثبيت وحذف)\n'
             printf '  APL-Docs       التوثيق بدون نت، وبيتزامن مع الريبو لما فيه نت\n'

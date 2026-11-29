@@ -35,12 +35,13 @@ Name: "associate"; Description: "فتح ملفات .apl بـ APL"; Flags: checke
 [Files]
 Source: "{#SourceDir}\apl.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\apl.exe"; DestDir: "{app}"; DestName: "عمار.exe"; Flags: ignoreversion
+Source: "{#SourceDir}\apl-terminal.cmd"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\APL-Docs\*"; DestDir: "{app}\APL-Docs"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#SourceDir}\python\*"; DestDir: "{app}\python"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#SourceDir}\icons\*.ico"; DestDir: "{app}\icons"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\APL Terminal"; Filename: "{app}\apl.exe"; Parameters: "terminal"; IconFilename: "{app}\icons\terminal.ico"; Comment: "Terminal with proper Arabic"
+Name: "{group}\APL Terminal"; Filename: "{app}\apl.exe"; Parameters: "terminal"; IconFilename: "{app}\icons\terminal.ico"; Comment: "Command-line terminal for the system and APL"
 Name: "{group}\APL REPL"; Filename: "{app}\apl.exe"; Parameters: "repl"; IconFilename: "{app}\icons\repl.ico"; Comment: "Try APL commands directly"
 Name: "{group}\APL Libraries"; Filename: "{app}\apl.exe"; Parameters: "libraries"; IconFilename: "{app}\icons\libraries.ico"; Comment: "The libraries we maintain"
 Name: "{group}\APL Docs"; Filename: "{app}\apl.exe"; Parameters: "docs"; IconFilename: "{app}\icons\docs.ico"; Comment: "Offline docs"

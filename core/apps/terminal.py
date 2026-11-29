@@ -1,148 +1,237 @@
-"""APL Terminal: an ordinary terminal that reads and writes Arabic properly.
+"""APL Terminal: a command-line terminal for the whole system, with Arabic that reads right.
 
-It is a plain command terminal, not the APL REPL: whatever you type runs in the
-system shell (cmd on Windows, sh on Linux), so `dir`, `ls`, `cd`, `python` and
-`عمار شغل برنامج.apl` all work. The window is a local browser page, because a
-browser lays out Arabic (shaping and right-to-left) correctly where many
-console windows do not. Programs that read input get a line at a time.
-Full-screen programs such as vim are not supported.
+Run it with `apl terminal` (or `عمار محطة`). Whatever you type runs in the system
+shell (cmd on Windows, sh elsewhere), so `dir`, `ls`, `cd`, `python`, `git` and
+`عمار شغل برنامج.apl` all work. Extras:
+
+  = <كود APL>      run a line of APL code, e.g.  = اطبع 1 + 2
+  برنامج.apl       a lone .apl file runs with APL
+  cd, pwd, clear, history, help, exit   built in (Arabic names work too)
+  Up / Down        history (kept in ~/.apl/terminal-history)
+  Tab              completes commands and file names
+  Ctrl+C           stops the running command, not the terminal
+
+On a Windows console typed and printed Arabic is shaped and ordered for you
+(see core/console_bidi.py). Elsewhere the terminal already does it.
 """
 import os
 import subprocess
 import sys
-import threading
-import time
+import tempfile
 from pathlib import Path
 
-from core.apps import common, web
+from core.apps import common
 
-BODY = """<style>#t{height:70vh;overflow:auto;background:#050d0a;border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;word-break:break-word;direction:ltr;unicode-bidi:plaintext;text-align:start;font-family:Consolas,'Cascadia Code',monospace}
-#l{display:flex;gap:8px;margin-top:10px}#c{flex:1;direction:auto;font-family:Consolas,monospace}.p{color:var(--g);direction:ltr;unicode-bidi:isolate}</style>
-<div id="t"></div><form id="l"><span class="p" id="cwd"></span><input id="c" autocomplete="off" autofocus placeholder="اكتب أمر واضغط Enter"><button>تشغيل</button></form>"""
+BUILTINS = ["cd", "pwd", "clear", "cls", "history", "help", "exit", "quit", "خروج", "مساعدة", "مسح"]
+HISTORY_FILE = Path(os.environ.get("APL_HOME") or (Path.home() / ".apl")) / "terminal-history"
 
-SCRIPT = """<script>
-const t=document.getElementById('t'),c=document.getElementById('c'),cw=document.getElementById('cwd');
-let id=null,hist=[],hp=0;
-function add(s){t.textContent+=s;t.scrollTop=t.scrollHeight}
-async function api(p,b){const r=await fetch(p,{method:'POST',body:JSON.stringify(b||{})});return r.json()}
-async function poll(){if(id===null)return;const d=await api('/api/read',{id});add(d.out);if(d.cwd)cw.textContent=d.cwd+' $';
-if(d.done){id=null;add('\\n');}else setTimeout(poll,120)}
-document.getElementById('l').onsubmit=async e=>{e.preventDefault();const v=c.value;c.value='';
-if(id!==null){add(v+'\\n');await api('/api/send',{id,text:v});return}
-hist.push(v);hp=hist.length;add(cw.textContent+' '+v+'\\n');if(!v.trim())return;
-if(v.trim()==='clear'||v.trim()==='cls'){t.textContent='';return}
-const d=await api('/api/start',{cmd:v});id=d.id;cw.textContent=d.cwd+' $';poll()};
-c.onkeydown=e=>{if(e.key==='ArrowUp'&&hp>0){c.value=hist[--hp];e.preventDefault()}else if(e.key==='ArrowDown'&&hp<hist.length){c.value=hist[++hp]||'';e.preventDefault()}};
-api('/api/cwd').then(d=>cw.textContent=d.cwd+' $');
-</script>"""
+HELP = """APL Terminal: أوامر النظام العادية + كود APL
+  أي أمر         بيشتغل في الشل (dir, ls, python, git, عمار ...)
+  = كود APL      شغّل سطر APL، مثال:  = اطبع 1 + 2
+  ملف.apl        بيشغّل الملف بـ APL
+  cd / pwd       المجلد الحالي      clear / مسح   مسح الشاشة
+  history        الأوامر السابقة     exit / خروج   خروج
+  Tab            إكمال أسماء الملفات والأوامر      Ctrl+C  إيقاف الأمر الجاري"""
 
 
 class Session:
+    """Where the terminal is: the current folder."""
+
     def __init__(self):
         self.cwd = os.getcwd()
-        self.jobs = {}
-        self.counter = 0
-        self.lock = threading.Lock()
 
-    def start(self, cmd):
-        stripped = cmd.strip()
-        self.counter += 1
-        job_id = self.counter
-        job = {"buf": [], "done": False, "proc": None, "lock": threading.Lock()}
-        self.jobs[job_id] = job
-        if stripped == "cd" or stripped.startswith("cd ") or stripped.lower().startswith("cd\t"):
-            target = stripped[2:].strip().strip('"') or str(Path.home())
-            path = Path(os.path.expanduser(target))
-            path = path if path.is_absolute() else Path(self.cwd) / path
-            if path.is_dir():
-                self.cwd = str(path.resolve())
-            else:
-                job["buf"].append("المجلد مش موجود: %s\n" % target)
-            job["done"] = True
-            return job_id
+    def cd(self, target):
+        """Change folder. Returns an error message, or "" when it worked."""
+        target = target.strip().strip('"') or str(Path.home())
+        path = Path(os.path.expanduser(target))
+        path = path if path.is_absolute() else Path(self.cwd) / path
+        if path.is_dir():
+            self.cwd = str(path.resolve())
+            return ""
+        return "المجلد مش موجود: %s" % target
+
+
+def complete(text, cwd):
+    """Candidates for the last word of `text` (commands first, then file names)."""
+    head, _, word = text.rpartition(" ")
+    folder_part, _, prefix = word.replace("\\", "/").rpartition("/")
+    base = Path(os.path.expanduser(folder_part)) if folder_part else Path(".")
+    base = base if base.is_absolute() else Path(cwd) / base
+    found = []
+    try:
+        for entry in sorted(os.listdir(base)):
+            if entry.lower().startswith(prefix.lower()):
+                full = (folder_part + "/" if folder_part else "") + entry
+                found.append(full + ("/" if (base / entry).is_dir() else ""))
+    except OSError:
+        pass
+    if not head:
+        found = [b for b in BUILTINS if b.startswith(word)] + found
+    return [(head + " " if head else "") + f for f in found]
+
+
+def _prompt(cwd):
+    home = str(Path.home())
+    shown = "~" + cwd[len(home):] if cwd.startswith(home) else cwd
+    return "%s %s " % (shown, ">" if sys.platform == "win32" else "$")
+
+
+def _stream_needs_relay():
+    """True when stdout is wrapped to fix Arabic: output must pass through us."""
+    return hasattr(sys.stdout, "_inner")
+
+
+def run_line(session, line):
+    """Run one typed line. Returns False to leave the terminal."""
+    stripped = line.strip()
+    if not stripped:
+        return True
+    word = stripped.split()[0]
+    if word.lower() in ("exit", "quit") or word == "خروج":
+        return False
+    if word.lower() in ("clear", "cls") or word == "مسح":
+        sys.stdout.write("\033[2J\033[H" if sys.platform != "win32" else "")
         if sys.platform == "win32":
-            cmd = "chcp 65001 >nul & " + cmd  # cmd prints Arabic in UTF-8
-        try:
-            proc = subprocess.Popen(cmd, shell=True, cwd=self.cwd, stdin=subprocess.PIPE,
-                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                    env=common.child_env())
-        except OSError as error:
-            job["buf"].append("تعذر التشغيل: %s\n" % error)
-            job["done"] = True
-            return job_id
-        job["proc"] = proc
+            os.system("cls")
+        sys.stdout.flush()
+        return True
+    if word.lower() == "pwd":
+        print(session.cwd)
+        return True
+    if word.lower() in ("help",) or word == "مساعدة":
+        print(HELP)
+        return True
+    if word.lower() == "history":
+        for number, entry in enumerate(_history_lines(), 1):
+            print("%4d  %s" % (number, entry))
+        return True
+    if word.lower() == "cd":
+        message = session.cd(stripped[2:].strip())
+        if message:
+            print(message)
+        return True
+    if stripped.startswith("="):
+        _run_apl_code(session, stripped[1:].strip())
+        return True
+    if len(stripped.split()) == 1 and stripped.lower().endswith(".apl"):
+        _run_shell(session, common.apl_command(), ["شغل", str(Path(session.cwd) / word)], direct=True)
+        return True
+    _run_shell(session, stripped)
+    return True
 
-        def pump():
+
+def _run_apl_code(session, code):
+    if not code:
+        print("اكتب كود APL بعد العلامة =")
+        return
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "line.apl"
+        path.write_text(code + "\n", encoding="utf-8")
+        _run_shell(session, common.apl_command(), ["شغل", str(path)], direct=True)
+
+
+def _run_shell(session, command, extra=None, direct=False):
+    relay = _stream_needs_relay()
+    sys.stdout.flush()
+    if direct:
+        args, shell = list(command) + list(extra), False
+    elif sys.platform == "win32":
+        args, shell = "chcp 65001 >nul & " + command, True
+    else:
+        args, shell = command, True
+    try:
+        proc = subprocess.Popen(args, shell=shell, cwd=session.cwd, env=common.child_env(),
+                                stdout=subprocess.PIPE if relay else None,
+                                stderr=subprocess.STDOUT if relay else None)
+    except OSError as error:
+        print("تعذر التشغيل: %s" % error)
+        return
+    try:
+        if relay:
             import codecs
             decoder = codecs.getincrementaldecoder("utf-8")("replace")
             while True:
-                chunk = proc.stdout.read1(4096) if hasattr(proc.stdout, "read1") else proc.stdout.read(1)
+                chunk = proc.stdout.read1(4096)
                 if not chunk:
                     break
-                with job["lock"]:
-                    job["buf"].append(decoder.decode(chunk))
-            proc.wait()
-            with job["lock"]:
-                if proc.returncode:
-                    job["buf"].append("\n[كود الخروج %s]" % proc.returncode)
-                job["done"] = True
+                sys.stdout.write(decoder.decode(chunk))
+                sys.stdout.flush()
+        proc.wait()
+    except KeyboardInterrupt:
+        proc.kill()
+        print("\n[اتوقف]")
+        return
+    if proc.returncode:
+        print("[كود الخروج %s]" % proc.returncode)
 
-        threading.Thread(target=pump, daemon=True).start()
-        return job_id
 
-    def read(self, job_id):
-        job = self.jobs.get(job_id)
-        if job is None:
-            return {"out": "", "done": True, "cwd": self.cwd}
-        with job["lock"]:
-            out, job["buf"] = "".join(job["buf"]), []
-            done = job["done"]
-        if done:
-            self.jobs.pop(job_id, None)
-        return {"out": out, "done": done, "cwd": self.cwd}
+def _history_lines():
+    try:
+        return [l.rstrip("\n") for l in HISTORY_FILE.read_text(encoding="utf-8").splitlines() if l.strip()]
+    except OSError:
+        return []
 
-    def send(self, job_id, text):
-        job = self.jobs.get(job_id)
-        if job and job["proc"] and job["proc"].poll() is None:
-            try:
-                job["proc"].stdin.write((text + "\n").encode("utf-8"))
-                job["proc"].stdin.flush()
-            except OSError:
-                pass
 
-    def stop(self):
-        for job in self.jobs.values():
-            if job["proc"] and job["proc"].poll() is None:
-                job["proc"].kill()
+def _remember(line):
+    if not line.strip():
+        return
+    try:
+        HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with HISTORY_FILE.open("a", encoding="utf-8") as handle:
+            handle.write(line.replace("\n", " ") + "\n")
+    except OSError:
+        pass
+
+
+def _setup_readline(session):
+    """History and Tab on Linux/macOS. (Windows uses console_bidi.read_line.)"""
+    try:
+        import readline
+    except ImportError:
+        return
+    for entry in _history_lines()[-500:]:
+        readline.add_history(entry)
+    matches = []
+
+    def completer(text, state):
+        nonlocal matches
+        if state == 0:
+            matches = complete(readline.get_line_buffer(), session.cwd)
+            matches = [m.rsplit(" ", 1)[-1] if " " in m and not m.endswith(" ") else m for m in matches]
+        return matches[state] if state < len(matches) else None
+    readline.set_completer(completer)
+    readline.set_completer_delims(" \t\n")
+    readline.parse_and_bind("tab: complete")
 
 
 def run(argv):
-    import json
     session = Session()
-
-    def routes(handler, method, path, query, body):
-        if path == "/":
-            return 200, "text/html; charset=utf-8", web.page("APL Terminal", BODY, "", SCRIPT).encode("utf-8")
-        data = json.loads(body.decode("utf-8") or "{}") if body else {}
-        if path == "/api/cwd":
-            return 200, "application/json", web.json_bytes({"cwd": session.cwd})
-        if path == "/api/start":
-            job_id = session.start(str(data.get("cmd", "")))
-            return 200, "application/json", web.json_bytes({"id": job_id, "cwd": session.cwd})
-        if path == "/api/read":
-            return 200, "application/json", web.json_bytes(session.read(data.get("id")))
-        if path == "/api/send":
-            session.send(data.get("id"), str(data.get("text", "")))
-            return 200, "application/json", b"{}"
-        return 404, "text/plain; charset=utf-8", b"not found"
-
-    _, url = web.serve(routes, "APL Terminal", block=False)
-    web.open_browser(url)
+    # Arabic on a Windows console is shaped by console_bidi: Tab uses this hook.
     try:
-        while True:
-            time.sleep(3600)
-    except KeyboardInterrupt:
+        from core import console_bidi
+        console_bidi.COMPLETER = lambda text: complete(text, session.cwd)
+    except ImportError:
         pass
-    finally:
-        session.stop()
+    interactive = sys.stdin.isatty()
+    if interactive:
+        _setup_readline(session)
+        print("APL Terminal: أوامر النظام وكود APL.  help للمساعدة، exit للخروج.")
+    while True:
+        try:
+            line = input(_prompt(session.cwd) if interactive else "")
+        except EOFError:
+            break
+        except KeyboardInterrupt:
+            print()
+            continue
+        if not interactive:
+            print(_prompt(session.cwd) + line)
+        if not line.strip():
+            continue
+        _remember(line)
+        try:
+            if not run_line(session, line):
+                break
+        except KeyboardInterrupt:
+            print("\n[اتوقف]")
     return 0
