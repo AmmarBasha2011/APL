@@ -4,7 +4,7 @@ Inno Setup shows two bitmaps: a tall one on the welcome and finish pages and a
 small one in the corner of the other pages. Arabic is drawn here, once, with
 real shaping (Raqm), so the installer never depends on a font or on RTL support
 in the wizard itself. Output goes to packaging/art/ and is committed.
-Run:  python tools/make_installer_art.py   (needs Pillow with Raqm, ImageMagick for the logo)
+Run:  python tools/make_installer_art.py   (needs Pillow with Raqm, cairosvg for the logo)
 """
 import subprocess
 import sys
@@ -35,9 +35,11 @@ def latin(size):
 
 
 def logo(px):
+    """The official assets/logo.svg, drawn as is. (ImageMagick's SVG renderer drops the
+    gradients and washes the chevron out, so use cairosvg.)"""
+    import cairosvg
     tmp = Path("/tmp/apl-logo.png")
-    subprocess.run(["convert", "-background", "none", str(ROOT / "assets/logo.svg"),
-                    "-resize", f"{px}x{px}", str(tmp)], check=True)
+    cairosvg.svg2png(url=str(ROOT / "assets/logo.svg"), write_to=str(tmp), output_width=px, output_height=px)
     return Image.open(tmp).convert("RGBA")
 
 
@@ -75,7 +77,7 @@ def small(scale):
     w, h = 55 * scale, 58 * scale
     # The modern wizard draws this image on its white header: a dark tile looked like a black square.
     img = Image.new("RGB", (w, h), (255, 255, 255))
-    mark = logo(44 * scale)
+    mark = logo(48 * scale)
     img.paste(mark, ((w - mark.width) // 2, (h - mark.height) // 2), mark)
     return img
 
