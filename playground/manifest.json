@@ -23,7 +23,7 @@
     },
     {
       "path": "core/apps/docs.py",
-      "bytes": 20538
+      "bytes": 20336
     },
     {
       "path": "core/apps/examples.py",
@@ -43,7 +43,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 62489
+      "bytes": 62422
     },
     {
       "path": "core/console_bidi.py",
@@ -60,6 +60,10 @@
     {
       "path": "core/libraries/registry.py",
       "bytes": 13800
+    },
+    {
+      "path": "core/library_catalog.py",
+      "bytes": 2966
     },
     {
       "path": "core/library_words.py",
@@ -134,6 +138,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 443849,
-  "sha256": "9d6bdc3445d9dc47ec29d06e92b36516f6efc23b7a40c1dbef6e023ab7e30b15"
+  "total_bytes": 446546,
+  "sha256": "32bfadb07fa4e0c43e22aa1af3d6db7c3f4661cdba0741972a693aa0aab0af0f"
 }

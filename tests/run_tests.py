@@ -92,6 +92,7 @@ def main(argv: list[str]) -> int:
         ("pip dependencies", "test_pip_deps.py"),
         ("commands", "test_commands.py"),
         ("examples list", "test_examples_list.py"),
+        ("library catalog", "test_library_catalog.py"),
         ("verifier sample", "test_verifier.py"),
         ("cache and libraries", "test_cache_libraries.py"),
         ("library isolation", "test_library_isolation.py"),

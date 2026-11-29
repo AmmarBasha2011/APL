@@ -198,25 +198,11 @@ def _shell(rel, items, status):
     return web.page("APL Docs", body, nav)
 
 
-def library_catalog():
-    """The published libraries: [{name, repo, title}], from the install or GitHub."""
-    path = Path(__file__).resolve().parents[2] / "data" / "libraries.json"
-    bundle = getattr(sys, "_MEIPASS", None)
-    candidates = [path] + ([Path(bundle) / "data" / "libraries.json"] if bundle else []) + [HOME / "libraries-index.json"]
-    for candidate in candidates:
-        try:
-            data = json.loads(candidate.read_text(encoding="utf-8"))
-            if data:
-                return data
-        except (OSError, ValueError):
-            continue
-    try:
-        raw = _get("https://raw.githubusercontent.com/AmmarBasha2011/APL/main/data/libraries.json", 12)
-        HOME.mkdir(parents=True, exist_ok=True)
-        (HOME / "libraries-index.json").write_bytes(raw)
-        return json.loads(raw.decode("utf-8"))
-    except (urllib.error.URLError, OSError, ValueError):
-        return []
+def library_catalog(refresh=True):
+    """The published libraries: [{name, repo, title}]. Shipped list, saved copy
+    and GitHub, newest first (core.library_catalog). refresh=False is offline."""
+    from core import library_catalog as catalog
+    return catalog.load(refresh)
 
 
 def installed_names():
@@ -489,7 +475,14 @@ def run_gui(argv, libraries=False):
         lib_filter()
         if state["libs"] and (os.environ.get("APL_DEMO") or "--selftest" in argv):
             llist.select(0)
-    shell.background(library_catalog, libs_loaded)
+    libs_loaded(library_catalog(False), None)  # instant: saved copy and shipped list
+
+    def libs_updated(items, error):
+        # GitHub has the newest list: new libraries appear without reinstalling.
+        if items and {i["name"] for i in items} != {i["name"] for i in state["libs"]}:
+            libs_loaded(items, error)
+            shell.say("قائمة المكتبات اتحدّثت: %d مكتبة" % len(state["libs"]))
+    shell.background(library_catalog, libs_updated)
     show("libs" if libraries else "docs")
     root.after(300, do_sync)
     return shell.run("--selftest" in argv)

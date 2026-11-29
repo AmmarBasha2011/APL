@@ -756,13 +756,10 @@ def _library_list(show_all):
 
 
 def _library_index():
-    """The list of published libraries that ships with APL."""
-    import json
-    path = Path(__file__).resolve().parent.parent / 'data' / 'libraries.json'
-    try:
-        return json.loads(path.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        return []
+    """The published libraries: GitHub's current list (cached an hour), the saved
+    copy, and the list that shipped with this install."""
+    from core import library_catalog
+    return library_catalog.load()
 
 
 def _index_match(word):
