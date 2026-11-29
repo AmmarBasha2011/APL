@@ -47,7 +47,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 63314
+      "bytes": 63367
     },
     {
       "path": "core/console_bidi.py",
@@ -55,7 +55,7 @@
     },
     {
       "path": "core/libraries/__init__.py",
-      "bytes": 1085
+      "bytes": 1519
     },
     {
       "path": "core/libraries/lazy.py",
@@ -67,7 +67,7 @@
     },
     {
       "path": "core/library_catalog.py",
-      "bytes": 3047
+      "bytes": 3055
     },
     {
       "path": "core/library_words.py",
@@ -79,7 +79,7 @@
     },
     {
       "path": "core/pyenv.py",
-      "bytes": 7676
+      "bytes": 7704
     },
     {
       "path": "core/repair.py",
@@ -87,11 +87,11 @@
     },
     {
       "path": "core/runner/__init__.py",
-      "bytes": 490
+      "bytes": 1125
     },
     {
       "path": "core/runner/cache.py",
-      "bytes": 7099
+      "bytes": 9951
     },
     {
       "path": "core/runner/compiler.py",
@@ -111,7 +111,7 @@
     },
     {
       "path": "core/runner/execution.py",
-      "bytes": 7875
+      "bytes": 8310
     },
     {
       "path": "core/runner/fastpath.py",
@@ -139,11 +139,11 @@
     },
     {
       "path": "core/runner/runtime.py",
-      "bytes": 35859
+      "bytes": 36882
     },
     {
       "path": "core/runner/source.py",
-      "bytes": 3643
+      "bytes": 3645
     },
     {
       "path": "core/runner/transpiler.py",
@@ -151,13 +151,13 @@
     },
     {
       "path": "core/testing.py",
-      "bytes": 5682
+      "bytes": 5735
     },
     {
       "path": "data/library_words.json",
       "bytes": 51477
     }
   ],
-  "total_bytes": 465179,
-  "sha256": "13db0f487685cf1ef98e0ac6cad3b09a897217fe640f29e89f4e85500b02d706"
+  "total_bytes": 470702,
+  "sha256": "8120aa9ba1f92252fd21b79c6c6b80aec006d5debe7e684ff9609d19a0ebc0ea"
 }

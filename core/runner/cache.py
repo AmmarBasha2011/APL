@@ -30,15 +30,37 @@ CACHE_DIRNAME = "__pycache__"
 _SRC_ROOT = Path(__file__).resolve().parents[2]
 
 
+_FINGERPRINT = []
+
+
+def _stamp(h, path) -> None:
+    """Fold a file's identity (size and modification time) into the hash.
+
+    Reading and hashing ~140 files on every launch cost more than the whole
+    translation of a small program. A changed file changes its mtime and size.
+    """
+    try:
+        info = path.stat()
+        h.update(b"%d:%d" % (info.st_size, info.st_mtime_ns))
+    except OSError:
+        h.update(b"?")
+
+
 def _engine_fingerprint() -> str:
-    """SHA-256 over every engine source file that affects translation."""
+    """Hash of every engine source file that affects translation (once per run)."""
+    if not _FINGERPRINT:
+        _FINGERPRINT.append(_compute_fingerprint())
+    return _FINGERPRINT[0]
+
+
+def _compute_fingerprint() -> str:
     h = hashlib.sha256()
     for rel in sorted(str(p.relative_to(_SRC_ROOT))
                       for p in (_SRC_ROOT / "core/runner").glob("*.py")):
         p = _SRC_ROOT / rel
         try:
             h.update(rel.encode("utf-8"))
-            h.update(p.read_bytes())
+            _stamp(h, p)
         except OSError:
             h.update(rel.encode("utf-8"))
     # المكتبات كمان بتاعلة على الترجمة: أي تعديل في أي ملف مكتبة لازم يلغي
@@ -48,7 +70,7 @@ def _engine_fingerprint() -> str:
     if lib_dir.is_dir():
         for p in sorted([*lib_dir.glob("*.py"), *lib_dir.glob("*.json")]):
             h.update(p.name.encode("utf-8"))
-            h.update(p.read_bytes())
+            _stamp(h, p)
     # Installed libraries (~/.apl/libraries or APL_LIBRARIES) change the
     # translation too: a program compiled before a library was installed must
     # not keep its un-substituted translation afterwards.
@@ -61,7 +83,7 @@ def _engine_fingerprint() -> str:
             for p in sorted(set(files)):
                 try:
                     h.update(str(p.relative_to(home)).encode("utf-8"))
-                    h.update(p.read_bytes())
+                    _stamp(h, p)
                 except OSError:
                     # File vanished between listing and hashing: skip it.
                     pass
@@ -115,6 +137,66 @@ def load_cached(source_path: Path, source: str) -> str | None:
     return None
 
 
+def runtime_code(text: str):
+    """The compiled runtime prologue, kept in the user's APL folder.
+
+    Compiling its ~1000 lines cost ~7 ms on every start. The file name carries
+    a hash of the text, so any change to the runtime makes a new entry.
+    """
+    if not enabled():
+        return compile(text, "<apl-runtime>", "exec")
+    import marshal
+    home = Path(os.environ.get("APL_HOME") or (Path.home() / ".apl")) / "cache"
+    name = "runtime-%08x-%s.bin" % (sys.hexversion, hashlib.sha1(text.encode("utf-8"), usedforsecurity=False).hexdigest()[:16])
+    path = home / name
+    try:
+        return marshal.loads(path.read_bytes())
+    except (OSError, EOFError, ValueError, TypeError):
+        pass
+    code = compile(text, "<apl-runtime>", "exec")
+    try:
+        home.mkdir(parents=True, exist_ok=True)
+        for old in home.glob("runtime-*.bin"):
+            old.unlink()
+        tmp = path.with_suffix(".tmp")
+        tmp.write_bytes(marshal.dumps(code))
+        os.replace(tmp, path)
+    except OSError:
+        pass
+    return code
+
+
+def load_code(source_path: Path, source: str, filename: str):
+    """The compiled code object saved next to the translation, or None.
+
+    Skips parsing and compiling the translated program on a warm start. It is
+    only trusted for the same Python build and the same file name.
+    """
+    if not enabled():
+        return None
+    import marshal
+    p = cache_path(source_path, source).with_suffix(".bin")
+    try:
+        version, name, code = marshal.loads(p.read_bytes())
+    except (OSError, EOFError, ValueError, TypeError):
+        return None
+    return code if version == sys.hexversion and name == filename else None
+
+
+def store_code(source_path: Path, source: str, filename: str, code) -> None:
+    """Save the compiled code object. Never raises."""
+    if not enabled():
+        return
+    import marshal
+    try:
+        p = cache_path(source_path, source).with_suffix(".bin")
+        tmp = p.with_suffix(".bin.tmp")
+        tmp.write_bytes(marshal.dumps((sys.hexversion, filename, code)))
+        os.replace(tmp, p)
+    except (OSError, ValueError):
+        pass
+
+
 def store(source_path: Path, source: str, python_code: str) -> None:
     """Save a successful translation. Never raises."""
     if not enabled():
@@ -159,8 +241,10 @@ def clear(source_path: Path | None = None, roots=None) -> int:
     removed = 0
     if source_path is not None:
         d = source_path.parent / CACHE_DIRNAME
-        pat = source_path.stem + ".*.py"
-        for f in (d.glob(pat) if d.is_dir() else []):
+        found = []
+        if d.is_dir():
+            found = [*d.glob(source_path.stem + ".*.py"), *d.glob(source_path.stem + ".*.bin")]
+        for f in found:
             try:
                 f.unlink()
                 removed += 1
@@ -174,9 +258,9 @@ def clear(source_path: Path | None = None, roots=None) -> int:
         if d in seen or not d.is_dir():
             continue
         seen.add(d)
-        for f in d.glob("*.py"):
+        for f in [*d.glob("*.py"), *d.glob("*.bin")]:
             # only our generated files, never a real .pyc
-            if len(f.name.split(".")) >= 3 and f.name.endswith(".py"):
+            if len(f.name.split(".")) >= 3 and f.name.endswith((".py", ".bin")):
                 try:
                     f.unlink()
                     removed += 1
@@ -197,8 +281,9 @@ def prune(source_path: Path, keep: int = 3) -> None:
         reverse=True,
     )
     for old in entries[keep:]:
-        try:
-            old.unlink()
-        except OSError:
-            # Already removed by another run.
-            pass
+        for stale in (old, old.with_suffix(".bin")):
+            try:
+                stale.unlink()
+            except OSError:
+                # Already removed by another run.
+                pass

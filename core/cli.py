@@ -37,7 +37,6 @@ clear-cache, library) تعمل بنفس الطريقة.
 # Distributed under the Python Software Foundation License Version 2 (PSF-2.0),
 # the same license as Python. See LICENSE and NOTICE.
 
-import difflib
 import os
 import re
 import sys
@@ -1266,7 +1265,8 @@ def _debug(rest, interactive):
         print(diagnostic(error, None, source, file), file=sys.stderr)
         return 1
     namespace = {'__name__': '__main__'}
-    exec(compile(_RUNTIME, '<apl-runtime>', 'exec'), namespace)
+    from core.runner.cache import runtime_code as _runtime_code
+    exec(_runtime_code(_RUNTIME), namespace)
     # Everything the runtime prologue put there is machinery, not the user's
     # program, so `متغيرات` shows only what the program itself created.
     hidden = frozenset(namespace)
@@ -1387,6 +1387,7 @@ def main(argv=None):
     if command is None:
         if first.endswith('.apl') or Path(first).is_file():
             return _run([first, *argv])
+        import difflib
         close = difflib.get_close_matches(first, list(ALIASES), n=1, cutoff=.6)
         hint = f'\nهل تقصد: {close[0]}؟' if close else ''
         return _error(f'أمر غير معروف: {first}.{hint}\nاكتب: عمار مساعدة')

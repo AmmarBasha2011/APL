@@ -91,7 +91,8 @@ def run_file(path: Path, verbose=False, out=print):
     sys.path.insert(0, str(path.resolve().parent))
     try:
         with project_imports(path.resolve().parent):
-            exec(compile(_RUNTIME, '<apl-runtime>', 'exec'), namespace)
+            from core.runner.cache import runtime_code as _runtime_code
+            exec(_runtime_code(_RUNTIME), namespace)
             exec(compilation.code, namespace)
     except Exception as error:
         out(f'✗ {path}: فشل تحميل الملف')

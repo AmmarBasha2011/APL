@@ -18,16 +18,9 @@ Which Python runs pip, in order:
 The single-file program cannot run `python -m pip` on itself (it would just
 start APL again), which is why step 2 to 5 exist.
 """
-import hashlib
-import json
 import os
 import re
-import shutil
-import subprocess
 import sys
-import tarfile
-import tempfile
-import urllib.request
 from pathlib import Path
 
 #: The Python APL ships with. The single-file program is built with the same
@@ -70,6 +63,7 @@ def _python_in(folder: Path):
 
 
 def _works(python) -> bool:
+    import subprocess
     try:
         result = subprocess.run([str(python), '-m', 'pip', '--version'],
                                 capture_output=True, text=True, timeout=60, env=clean_env())
@@ -105,6 +99,7 @@ def _platform_triple() -> str:
 
 
 def _get(url: str, binary=False):
+    import urllib.request
     request = urllib.request.Request(url, headers={'User-Agent': 'apl'})
     token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
     if token and url.startswith('https://api.github.com/'):
@@ -131,6 +126,7 @@ def pick_asset(assets, version: str, triple: str):
 def bootstrap(dest=None, version=DEFAULT_PYTHON, say=print) -> Path:
     """Download a standalone Python into `dest` (default ~/.apl/python)."""
     dest = Path(dest) if dest else home() / 'python'
+    import json
     release = json.loads(_get(RELEASES))
     assets = release.get('assets', [])
     asset = pick_asset(assets, version, _platform_triple())
@@ -148,8 +144,12 @@ def bootstrap(dest=None, version=DEFAULT_PYTHON, say=print) -> Path:
         raise RuntimeError('مش لاقي المجموع الاختباري للملف، مش هثبّت من غير تحقق')
     say(f'  بنحمّل Python {version} الخاص بـ APL (مرة واحدة)...')
     data = _get(asset['browser_download_url'], binary=True)
+    import hashlib
     if hashlib.sha256(data).hexdigest() != expected:
         raise RuntimeError('المجموع الاختباري لـ Python مش مطابق، اتلغى التثبيت')
+    import shutil
+    import tarfile
+    import tempfile
     parent = dest.parent
     parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=parent) as tmp:
