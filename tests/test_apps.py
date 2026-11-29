@@ -90,7 +90,7 @@ check("terminal cd missing", "مش موجود" in session.cd(os.path.join(sub, "
 Path(os.path.join(sub, "hello_file.txt")).touch()
 check("terminal tab completes files", terminal.complete("cat hel", sub) == ["cat hello_file.txt"], terminal.complete("cat hel", sub))
 check("terminal tab completes builtins", "history" in terminal.complete("hist", sub))
-open(os.path.join(sub, "p.apl"), "w", encoding="utf-8").write('اطبع "من ملف"\n')
+Path(os.path.join(sub, "p.apl")).write_text('اطبع "من ملف"\n', encoding="utf-8")
 script = "echo مرحبا\n= اطبع 1 + 2\np.apl\ncd %s\npwd\nhistory\nexit\n" % sub
 done = subprocess.run([sys.executable, str(ROOT / "apl.py"), "terminal"], input=script.encode("utf-8"), cwd=sub,
                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60,

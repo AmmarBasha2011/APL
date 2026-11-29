@@ -7,7 +7,6 @@ from core.libraries import lazy as _apl_lazy
 _apl_lazy.install()
 
 from core.libraries.registry import ENTRIES, module
-LIBRARY_MODULES = [entry['module'] for entry in ENTRIES]
 
 _library_modules = {entry['name']: module(entry) for entry in ENTRIES}
 globals().update({entry['module']: _library_modules[entry['name']] for entry in ENTRIES})
