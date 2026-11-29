@@ -206,8 +206,10 @@ def run_repl():
         # A block header (ends with ":") keeps reading indented lines, so
         # `دالة س(ص):` + body works exactly like in a file.
         eof = False
-        if line.rstrip().endswith(':'):
+        from core.runner.interactive import needs_more
+        if line.rstrip().endswith(':') or needs_more(line):
             block = [line]
+            opened_by_brackets = not line.rstrip().endswith(':')
             while True:
                 try:
                     cont = input("... ")
@@ -218,6 +220,11 @@ def run_repl():
                     eof = True
                     print()
                     break
+                if opened_by_brackets:
+                    block.append(cont)
+                    if not needs_more("\n".join(block)):
+                        break
+                    continue
                 if not cont.strip():
                     break
                 block.append(cont)
@@ -230,8 +237,10 @@ def run_repl():
             print("\nمع السلامة 👋")
             break
         except Exception as e:
+            from core.runner.interactive import hint
             msg = _get_error_ar(e)
-            print(f"\u202B{msg}\u202C", file=sys.stderr)
+            extra = hint(e, _namespace)
+            print(f"\u202B{msg}{chr(10) + extra if extra else ''}\u202C", file=sys.stderr)
         if eof:
             print()
             break
