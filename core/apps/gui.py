@@ -3,7 +3,7 @@
 Premium dark style, right-to-left layout, and Arabic that draws correctly: the
 text is shaped and put in visual order by core.console_bidi before it reaches
 Tk, which does neither itself on Windows and Linux. If Arabic looks wrong on
-a machine, F2 (or the button in the header) switches to Tk's own layout.
+a machine, APL_BIDI=0 switches to Tk's own layout (the default on Windows and macOS, which draw Arabic themselves).
 APL_GUI=0 turns the windows off, and the apps fall back to the browser/CLI.
 """
 import os
@@ -31,7 +31,9 @@ PAL = {
 }
 
 #: Visual (pre-shaped) Arabic. macOS draws Arabic itself, so it starts off there.
-STATE = {"visual": sys.platform != "darwin"}
+#: Windows and macOS shape and reorder Arabic themselves (Windows GDI does it on
+#: logical text; pre-shaping there reversed mixed Arabic/number lines twice).
+STATE = {"visual": not sys.platform.startswith(("win", "darwin"))}
 if os.environ.get("APL_BIDI") in ("0", "1"):
     STATE["visual"] = os.environ["APL_BIDI"] == "1"
 
@@ -212,7 +214,7 @@ class Btn(tk.Label if tk else object):
 
 
 class Label(tk.Label if tk else object):
-    """A label that shapes Arabic. Keeps its logical text so F2 can redraw."""
+    """A label that shapes Arabic. Keeps its logical text so it can be redrawn."""
 
     def __init__(self, parent, text="", size=11, weight="normal", color=None, bg=None, kind="ui",
                  anchor="e", justify="right", **kw):
@@ -749,15 +751,12 @@ class Shell:
         self.sub.pack(fill="x")
         self.tools = tk.Frame(header, bg=PAL["panel"])
         self.tools.pack(side="left", padx=18)
-        self.arabic_btn = Btn(self.tools, "عربي؟ F2", self.toggle_arabic, "chip", 9, padx=10, pady=4)
-        self.arabic_btn.pack(side="left", padx=4)
         self.status = Label(root, "", 10, color=PAL["muted"], bg=PAL["panel"], anchor="e", padx=16, pady=5)
         self.status.pack(side="bottom", fill="x")
         tk.Frame(root, bg=PAL["line"], height=1).pack(side="bottom", fill="x")
         self.body = tk.Frame(root, bg=PAL["bg"])
         self.body.pack(fill="both", expand=True)
-        self.retexts += [self.title, self.sub, self.status, self.arabic_btn]
-        root.bind("<F2>", lambda e: self.toggle_arabic())
+        self.retexts += [self.title, self.sub, self.status]
         self._queue = queue.Queue()
         self._pump()
 
