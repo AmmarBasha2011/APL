@@ -53,7 +53,7 @@ check("a used import is not reported", "[unused-import] الاستيراد ده 
 code, text = apl("lint", "good.apl")
 check("clean file is silent and exits 0", code == 0 and "[" not in text, (code, text))
 
-(work / "broken.apl").write_text("دالة (:\n", encoding="utf-8")
+(work / "broken.apl").write_text("اطبع(\"\n", encoding="utf-8")
 code, text = apl("lint", "broken.apl")
 check("a syntax error is shown in Arabic, no traceback", code == 1 and "Traceback" not in text, text)
 check("no file is an error", apl("lint")[0] != 0)

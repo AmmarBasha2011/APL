@@ -1242,7 +1242,7 @@ def _example(rest):
     return 0
 
 
-def _lint(rest):
+def _lint_command(rest):
     """عمار فحص-الجودة ملف.apl [ملف تاني ...]: بيطلع 1 لو لقى ملاحظات"""
     from core.runner.execution import Compilation, diagnostic
     from core.runner import linter
@@ -1534,7 +1534,7 @@ def main(argv=None):
         from core.testing import main as _test_main
         return _test_main(argv)
     if command == 'lint':
-        return _lint(argv)
+        return _lint_command(argv)
     if command == 'profile':
         return _profile(argv)
     if command == 'trace':
