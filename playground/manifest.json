@@ -23,7 +23,7 @@
     },
     {
       "path": "core/apps/docs.py",
-      "bytes": 20336
+      "bytes": 21394
     },
     {
       "path": "core/apps/examples.py",
@@ -31,7 +31,7 @@
     },
     {
       "path": "core/apps/gui.py",
-      "bytes": 32862
+      "bytes": 33318
     },
     {
       "path": "core/apps/terminal.py",
@@ -138,6 +138,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 446546,
-  "sha256": "32bfadb07fa4e0c43e22aa1af3d6db7c3f4661cdba0741972a693aa0aab0af0f"
+  "total_bytes": 448060,
+  "sha256": "bbff30260d779fbf80323a791c9c4dc96cbc5e2bcd7aa847e1d49c5951267ec4"
 }
