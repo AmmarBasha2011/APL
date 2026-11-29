@@ -66,6 +66,7 @@ ALIASES = {
     'إصلاح': 'app-repair', 'اصلاح': 'app-repair', 'repair': 'app-repair',
     'اختبار': 'test', 'اختبارات': 'test', 'test': 'test',
     'مصحح': 'debug', 'مصحّح': 'debug', 'debug': 'debug',
+    'بروفايل': 'profile', 'تحليل': 'profile', 'profile': 'profile',
     # English spellings
     'run': 'run', 'check': 'check', 'transpile': 'transpile', 'repl': 'repl',
     'version': 'version', 'help': 'help', 'clear-cache': 'clear-cache',
@@ -1240,6 +1241,50 @@ def _example(rest):
     return 0
 
 
+def _profile(rest):
+    """عمار بروفايل ملف.apl [--أعلى 10]"""
+    from core.runner.execution import Compilation
+    from core.runner.runtime import _RUNTIME
+    from core.runner import profiler
+    args, top, index = [], 10, 0
+    while index < len(rest):
+        item = rest[index]
+        if item in ('--أعلى', '--top') and index + 1 < len(rest) and rest[index + 1].isdigit():
+            top = max(1, int(rest[index + 1]))
+            index += 2
+            continue
+        if not item.startswith('-'):
+            args.append(item)
+        index += 1
+    if not args:
+        return _error('حدد الملف. مثال: عمار بروفايل برنامج.apl')
+    file = args[0]
+    try:
+        source = Path(file).read_text(encoding='utf-8')
+    except OSError as error:
+        return _error(f'مش قادر أقرا الملف: {error}')
+    try:
+        compilation = Compilation(source, file)
+    except Exception as error:
+        from core.runner.execution import diagnostic
+        print(diagnostic(error, None, source, file), file=sys.stderr)
+        return 1
+    namespace = {'__name__': '__main__'}
+    from core.runner.cache import runtime_code as _runtime_code
+    exec(_runtime_code(_RUNTIME), namespace)
+    try:
+        seconds, hits, total = profiler.measure(compilation, namespace)
+    except SystemExit:
+        return 1
+    except Exception as error:
+        from core.runner.execution import diagnostic
+        print(diagnostic(error, compilation, source, file), file=sys.stderr)
+        return 1
+    print()
+    print(profiler.report(seconds, hits, total, source.split('\n'), top))
+    return 0
+
+
 def _debug(rest, interactive):
     """عمار تتبع ملف.apl / عمار مصحح ملف.apl [--توقف 3,7]"""
     from core.runner.execution import Compilation
@@ -1459,6 +1504,8 @@ def main(argv=None):
     if command == 'test':
         from core.testing import main as _test_main
         return _test_main(argv)
+    if command == 'profile':
+        return _profile(argv)
     if command == 'trace':
         return _debug(argv, interactive=False)
     if command == 'debug':
