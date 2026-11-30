@@ -23,4 +23,7 @@ catalog = {i["name"]: i for i in json.loads((ROOT / "data" / "libraries.json").r
 check("httpkit is in the catalogue", catalog.get("httpkit", {}).get("repo") == "AmmarBasha2011/apl-httpkit")
 for word in ("خادم_ويب", "طلب_نص", "طلب_json", "ارسل_json", "نزّل_ملف", "قالب_نص"):
     check("word %s maps to httpkit" % word, library_for(word) == "httpkit")
+check("hijri is in the catalogue", catalog.get("hijri", {}).get("repo") == "AmmarBasha2011/apl-hijri")
+for word in ("هجري_اليوم", "هجري_من_ميلادي", "ميلادي_من_هجري", "نسّق_هجري"):
+    check("word %s maps to hijri" % word, library_for(word) == "hijri")
 sys.exit(1 if failures else 0)
