@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 os.environ["APL_HOME"] = tempfile.mkdtemp(prefix="aplhome")
 
-from core.apps import packager, playground, stepper, studio  # noqa: E402
+from core.apps import learn, packager, projects, playground, stepper, studio  # noqa: E402
 
 failures = []
 
@@ -76,11 +76,30 @@ with tempfile.TemporaryDirectory() as folder:
 check("packager reads path", packager.output_path("x\nتم: /a/b/prog (12 كيلوبايت)\n") == "/a/b/prog")
 check("packager no path", packager.output_path("فشل") is None)
 
+# Learn: every lesson passes with its solution and fails with its starter code.
+for lesson in learn.lessons():
+    passed, _, output = learn.check(lesson, lesson["solution"])
+    check("learn solution: " + lesson["id"], passed, output)
+    check("learn starter fails: " + lesson["id"], not learn.check(lesson, lesson["start"])[0])
+learn.save_progress({"hello"})
+check("learn progress", learn.load_progress() == {"hello"})
+
+# Projects: every template makes a project that runs.
+with tempfile.TemporaryDirectory() as parent:
+    for key in projects.TEMPLATES:
+        made, message, folder = projects.create(key, "p_" + key, parent)
+        check("projects create: " + key, made, message)
+        if made:
+            code, output = projects.run_project(folder)
+            check("projects run: " + key, code == 0 and output.strip() != "", (code, output))
+    check("projects bad name", not projects.create("blank", "../x", parent)[0])
+    check("projects duplicate", not projects.create("blank", "p_blank", parent)[0])
+
 # A real window, when this machine has a display.
 from core.apps import gui  # noqa: E402
 if gui.tk is not None and (os.environ.get("DISPLAY") or sys.platform in ("win32", "darwin")):
     env = dict(os.environ, APL_GUI="1", PYTHONUTF8="1")
-    for app in ("studio", "playground", "debugger", "packager"):
+    for app in ("studio", "playground", "debugger", "packager", "learn-app", "projects"):
         done = subprocess.run([sys.executable, str(ROOT / "apl.py"), app, "--selftest"], env=env,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
         check("window opens: " + app, done.returncode == 0, done.stdout.decode("utf-8", "replace")[-300:])

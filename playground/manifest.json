@@ -7,7 +7,7 @@
     },
     {
       "path": "core/apps/__init__.py",
-      "bytes": 1227
+      "bytes": 1269
     },
     {
       "path": "core/apps/bench.py",
@@ -34,12 +34,20 @@
       "bytes": 41918
     },
     {
+      "path": "core/apps/learn.py",
+      "bytes": 9793
+    },
+    {
       "path": "core/apps/packager.py",
       "bytes": 6488
     },
     {
       "path": "core/apps/playground.py",
       "bytes": 5770
+    },
+    {
+      "path": "core/apps/projects.py",
+      "bytes": 9214
     },
     {
       "path": "core/apps/repair.py",
@@ -63,7 +71,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 72105
+      "bytes": 72246
     },
     {
       "path": "core/console_bidi.py",
@@ -190,6 +198,6 @@
       "bytes": 51912
     }
   ],
-  "total_bytes": 541943,
-  "sha256": "b40b619476ac9e365d5a3bba11b760380522c910e16aa2756033ae4fdd1392b1"
+  "total_bytes": 561133,
+  "sha256": "2654931e427d7bd726030be11548b423b9a2bf45aae1cfc77f54b29b6b3b23ed"
 }
