@@ -73,7 +73,14 @@ m = lc._merge(a, b)
 check("newest wins per name", m == [{"name": "x", "title": "new"}, {"name": "y"}], str(m))
 
 lc.fetch = real_fetch
+# raw.githubusercontent can serve a stale (shorter) list for a minute or two after a
+# merge, so retry before calling it a failure.
 live = lc.fetch()
+for _ in range(5):
+    if live == [] or len(live) >= len(ship):
+        break
+    time.sleep(30)
+    live = lc.fetch()
 check("the live list parses (network)", live == [] or len(live) >= len(ship), str(len(live)))
 
 print()

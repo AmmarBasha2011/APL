@@ -145,12 +145,12 @@ def runtime_code(text: str):
     """
     if not enabled():
         return compile(text, "<apl-runtime>", "exec")
-    import marshal
+    import marshal  # the cache holds only files this program wrote itself, keyed to this Python build
     home = Path(os.environ.get("APL_HOME") or (Path.home() / ".apl")) / "cache"
     name = "runtime-%08x-%s.bin" % (sys.hexversion, hashlib.sha1(text.encode("utf-8"), usedforsecurity=False).hexdigest()[:16])
     path = home / name
     try:
-        return marshal.loads(path.read_bytes())
+        return marshal.loads(path.read_bytes())  # nosec B302
     except (OSError, EOFError, ValueError, TypeError):
         pass
     code = compile(text, "<apl-runtime>", "exec")
@@ -174,10 +174,10 @@ def load_code(source_path: Path, source: str, filename: str):
     """
     if not enabled():
         return None
-    import marshal
+    import marshal  # the cache holds only files this program wrote itself, keyed to this Python build
     p = cache_path(source_path, source).with_suffix(".bin")
     try:
-        version, name, code = marshal.loads(p.read_bytes())
+        version, name, code = marshal.loads(p.read_bytes())  # nosec B302
     except (OSError, EOFError, ValueError, TypeError):
         return None
     return code if version == sys.hexversion and name == filename else None
@@ -187,7 +187,7 @@ def store_code(source_path: Path, source: str, filename: str, code) -> None:
     """Save the compiled code object. Never raises."""
     if not enabled():
         return
-    import marshal
+    import marshal  # the cache holds only files this program wrote itself, keyed to this Python build
     try:
         p = cache_path(source_path, source).with_suffix(".bin")
         tmp = p.with_suffix(".bin.tmp")
