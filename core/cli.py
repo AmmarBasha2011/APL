@@ -65,6 +65,8 @@ ALIASES = {
     'استوديو': 'app-studio', 'studio': 'app-studio',
     'مصحح-نافذة': 'app-debugger', 'debugger': 'app-debugger',
     'حزّام': 'app-packager', 'packager': 'app-packager',
+    'تعلم-نافذة': 'app-learn', 'learn-app': 'app-learn',
+    'مشاريع-نافذة': 'app-projects', 'projects': 'app-projects',
     'ملعب': 'app-playground', 'playground': 'app-playground',
     'قياس': 'app-benchmark', 'benchmark': 'app-benchmark',
     'إصلاح': 'app-repair', 'اصلاح': 'app-repair', 'repair': 'app-repair',
