@@ -7,7 +7,7 @@
     },
     {
       "path": "core/apps/__init__.py",
-      "bytes": 1269
+      "bytes": 1352
     },
     {
       "path": "core/apps/bench.py",
@@ -30,6 +30,10 @@
       "bytes": 13809
     },
     {
+      "path": "core/apps/formatter.py",
+      "bytes": 3943
+    },
+    {
       "path": "core/apps/gui.py",
       "bytes": 41918
     },
@@ -44,6 +48,10 @@
     {
       "path": "core/apps/playground.py",
       "bytes": 5770
+    },
+    {
+      "path": "core/apps/profiler.py",
+      "bytes": 6831
     },
     {
       "path": "core/apps/projects.py",
@@ -66,12 +74,16 @@
       "bytes": 8854
     },
     {
+      "path": "core/apps/tests_app.py",
+      "bytes": 3669
+    },
+    {
       "path": "core/apps/web.py",
       "bytes": 7607
     },
     {
       "path": "core/cli.py",
-      "bytes": 72246
+      "bytes": 72452
     },
     {
       "path": "core/console_bidi.py",
@@ -198,6 +210,6 @@
       "bytes": 51974
     }
   ],
-  "total_bytes": 561195,
-  "sha256": "80e66a5b8d3b643453b4e7919f031743ceed0815a1899bc6b8822eb2f7fd26ce"
+  "total_bytes": 575927,
+  "sha256": "b8ec178894ef5c1321210340231c2069bf87415b8a8ef7b4b9e0474a4a2966e7"
 }

@@ -66,6 +66,11 @@ Name: "{group}\APL Studio"; Filename: "{app}\apl.exe"; Parameters: "studio"; Ico
 Name: "{group}\APL Playground"; Filename: "{app}\apl.exe"; Parameters: "playground"; IconFilename: "{app}\icons\apl.ico"; Comment: "Type a line, see the result"
 Name: "{group}\APL Debugger"; Filename: "{app}\apl.exe"; Parameters: "debugger"; IconFilename: "{app}\icons\apl.ico"; Comment: "Step through a program"
 Name: "{group}\APL Packager"; Filename: "{app}\apl.exe"; Parameters: "packager"; IconFilename: "{app}\icons\apl.ico"; Comment: "Build a program into an executable"
+Name: "{group}\APL Learn"; Filename: "{app}\apl.exe"; Parameters: "learn-app"; IconFilename: "{app}\icons\apl.ico"; Comment: "Lessons with runnable examples"
+Name: "{group}\APL Projects"; Filename: "{app}\apl.exe"; Parameters: "projects"; IconFilename: "{app}\icons\apl.ico"; Comment: "Create and open projects"
+Name: "{group}\APL Profiler"; Filename: "{app}\apl.exe"; Parameters: "profiler"; IconFilename: "{app}\icons\apl.ico"; Comment: "Which line is slow"
+Name: "{group}\APL Formatter"; Filename: "{app}\apl.exe"; Parameters: "formatter"; IconFilename: "{app}\icons\apl.ico"; Comment: "Auto-format your code"
+Name: "{group}\APL Tests"; Filename: "{app}\apl.exe"; Parameters: "tests"; IconFilename: "{app}\icons\apl.ico"; Comment: "Run your project tests"
 Name: "{group}\Uninstall APL"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\APL REPL"; Filename: "{app}\apl.exe"; Parameters: "repl"; IconFilename: "{app}\icons\repl.ico"; Tasks: desktopicon
 

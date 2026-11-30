@@ -95,11 +95,26 @@ with tempfile.TemporaryDirectory() as parent:
     check("projects bad name", not projects.create("blank", "../x", parent)[0])
     check("projects duplicate", not projects.create("blank", "p_blank", parent)[0])
 
+
+# Profiler, Formatter, Tests.
+from core.apps import profiler, formatter, tests_app  # noqa: E402
+import tempfile as _tf  # noqa: E402
+_d = Path(_tf.mkdtemp())
+(_d / "p.apl").write_text("المتغير مجموع = 0\nلكل ن في range(2000):\n    مجموع += ن\nاطبع مجموع\n", encoding="utf-8")
+_r = profiler.profile(_d / "p.apl")
+check("profiler runs", _r["ok"] and _r["output"].strip() == "1999000", _r)
+check("profiler counts hits", any(row[3] >= 2000 for row in _r["rows"]))
+check("formatter trims", formatter.format_source("اطبع 1   \n\n\n\nاطبع 2") == "اطبع 1\n\nاطبع 2\n")
+check("formatter counts", formatter.changed_lines("a \nb", "a\nb") == 1)
+(_d / "اختبار_أ.apl").write_text("اطبع 1\n", encoding="utf-8")
+_t = tests_app.run_tests(_d)
+check("tests app parses", _t["passed"] is not None and _t["failed"] == 0, _t)
+
 # A real window, when this machine has a display.
 from core.apps import gui  # noqa: E402
 if gui.tk is not None and (os.environ.get("DISPLAY") or sys.platform in ("win32", "darwin")):
     env = dict(os.environ, APL_GUI="1", PYTHONUTF8="1")
-    for app in ("studio", "playground", "debugger", "packager", "learn-app", "projects"):
+    for app in ("studio", "playground", "debugger", "packager", "learn-app", "projects", "profiler", "formatter", "tests"):
         done = subprocess.run([sys.executable, str(ROOT / "apl.py"), app, "--selftest"], env=env,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
         check("window opens: " + app, done.returncode == 0, done.stdout.decode("utf-8", "replace")[-300:])
