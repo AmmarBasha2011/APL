@@ -7,7 +7,7 @@
     },
     {
       "path": "core/apps/__init__.py",
-      "bytes": 936
+      "bytes": 1227
     },
     {
       "path": "core/apps/bench.py",
@@ -34,8 +34,24 @@
       "bytes": 41918
     },
     {
+      "path": "core/apps/packager.py",
+      "bytes": 6488
+    },
+    {
+      "path": "core/apps/playground.py",
+      "bytes": 5770
+    },
+    {
       "path": "core/apps/repair.py",
       "bytes": 3929
+    },
+    {
+      "path": "core/apps/stepper.py",
+      "bytes": 10666
+    },
+    {
+      "path": "core/apps/studio.py",
+      "bytes": 10219
     },
     {
       "path": "core/apps/terminal.py",
@@ -47,7 +63,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 68949
+      "bytes": 69208
     },
     {
       "path": "core/console_bidi.py",
@@ -166,6 +182,6 @@
       "bytes": 51693
     }
   ],
-  "total_bytes": 493327,
-  "sha256": "2fcb4b45f5f784f98e84d3b879ed4b4f11433687432f1d12406e852718570bd1"
+  "total_bytes": 527020,
+  "sha256": "8c38c7f396a52ba7ce3528241276ffd70b01a74c7870a7836c7e98599cc3b02d"
 }
