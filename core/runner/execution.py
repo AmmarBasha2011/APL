@@ -76,6 +76,14 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
     if isinstance(error, NameError) and error.name:
         import re
         names = set(re.findall(r'[^\W\d]\w*', source)) - {error.name}
+        # Words of the language itself and the program's own names, so a typo of اطبع is caught.
+        from core.runner.interactive import KEYWORDS
+        names |= set(KEYWORDS)
+        try:
+            names |= {n for n in vars(__import__('builtins')) if not n.startswith('_')}
+        except Exception:
+            pass
+        names -= {error.name}
         matches = difflib.get_close_matches(error.name, names, n=1, cutoff=.65)
         if matches:
             text += '\nهل تقصد: ' + matches[0] + '؟'
@@ -89,6 +97,15 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         found = difflib.get_close_matches(error.name, options, n=1, cutoff=.6)
         if found:
             text += '\nهل تقصد: ' + found[0] + '؟'
+    if isinstance(error, SyntaxError):
+        # A misspelled keyword at the start of the line is the usual cause.
+        import re
+        from core.runner.interactive import KEYWORDS
+        first = re.match(r'\s*([^\W\d]\w*)', excerpt)
+        if first and first.group(1) not in KEYWORDS:
+            found = difflib.get_close_matches(first.group(1), KEYWORDS, n=1, cutoff=.75)
+            if found:
+                text += '\nهل تقصد: ' + found[0] + '؟'
     if isinstance(error, ModuleNotFoundError) and error.name:
         try:
             here = Path(filename).resolve().parent
