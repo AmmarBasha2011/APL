@@ -107,11 +107,11 @@
     },
     {
       "path": "core/runner/errors.py",
-      "bytes": 4039
+      "bytes": 7842
     },
     {
       "path": "core/runner/execution.py",
-      "bytes": 8310
+      "bytes": 9135
     },
     {
       "path": "core/runner/fastpath.py",
@@ -166,6 +166,6 @@
       "bytes": 51477
     }
   ],
-  "total_bytes": 488483,
-  "sha256": "9ba8e25acdcf2322fd36d14fbb32017eb72693460dbab49048f25b9810bef7b7"
+  "total_bytes": 493111,
+  "sha256": "1be5c73175d7e7b6a17b512be443f9fb02d0c316a47d61009346fafa548f8941"
 }
