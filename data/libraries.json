@@ -673,5 +673,10 @@
     "name": "httpkit",
     "repo": "AmmarBasha2011/apl-httpkit",
     "title": "مكتبة httpkit: طلبات HTTP وخادم ويب صغير وقوالب بالعربي"
+  },
+  {
+    "name": "hijri",
+    "repo": "AmmarBasha2011/apl-hijri",
+    "title": "مكتبة hijri: التاريخ الهجري والميلادي بالعربي"
   }
 ]
