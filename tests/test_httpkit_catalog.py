@@ -26,4 +26,6 @@ for word in ("خادم_ويب", "طلب_نص", "طلب_json", "ارسل_json", "
 check("hijri is in the catalogue", catalog.get("hijri", {}).get("repo") == "AmmarBasha2011/apl-hijri")
 for word in ("هجري_اليوم", "هجري_من_ميلادي", "ميلادي_من_هجري", "نسّق_هجري"):
     check("word %s maps to hijri" % word, library_for(word) == "hijri")
+check("draw is in the catalogue", catalog.get("draw", {}).get("repo") == "AmmarBasha2011/apl-draw")
+check("word لوحة_رسم maps to draw", library_for("لوحة_رسم") == "draw")
 sys.exit(1 if failures else 0)

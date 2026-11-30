@@ -678,5 +678,10 @@
     "name": "hijri",
     "repo": "AmmarBasha2011/apl-hijri",
     "title": "مكتبة hijri: التاريخ الهجري والميلادي بالعربي"
+  },
+  {
+    "name": "draw",
+    "repo": "AmmarBasha2011/apl-draw",
+    "title": "مكتبة draw: رسم أشكال وألوان بالعربي (ملف SVG)"
   }
 ]
