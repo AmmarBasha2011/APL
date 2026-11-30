@@ -222,6 +222,11 @@
     "title": "مكتبة json للغة APL"
   },
   {
+    "name": "jsonschema",
+    "repo": "AmmarBasha2011/apl-jsonschema",
+    "title": "مكتبة jsonschema للغة APL"
+  },
+  {
     "name": "lightgbm",
     "repo": "AmmarBasha2011/apl-lightgbm",
     "title": "مكتبة lightgbm للغة APL"
@@ -316,6 +321,11 @@
     "title": "مكتبة os للغة APL"
   },
   {
+    "name": "packaging",
+    "repo": "AmmarBasha2011/apl-packaging",
+    "title": "مكتبة packaging للغة APL"
+  },
+  {
     "name": "pandas_ext",
     "repo": "AmmarBasha2011/apl-pandas_ext",
     "title": "مكتبة pandas_ext للغة APL"
@@ -343,6 +353,11 @@
     "name": "pkgs_ext2",
     "repo": "AmmarBasha2011/apl-pkgs_ext2",
     "title": "مكتبة pkgs_ext2 للغة APL"
+  },
+  {
+    "name": "platformdirs",
+    "repo": "AmmarBasha2011/apl-platformdirs",
+    "title": "مكتبة platformdirs للغة APL"
   },
   {
     "name": "plotly_ext",
@@ -382,6 +397,11 @@
     "name": "pygments",
     "repo": "AmmarBasha2011/apl-pygments",
     "title": "مكتبة pygments للغة APL"
+  },
+  {
+    "name": "pyparsing",
+    "repo": "AmmarBasha2011/apl-pyparsing",
+    "title": "مكتبة pyparsing للغة APL"
   },
   {
     "name": "random",
@@ -584,6 +604,11 @@
     "name": "urllib",
     "repo": "AmmarBasha2011/apl-urllib",
     "title": "مكتبة urllib للغة APL"
+  },
+  {
+    "name": "urllib3",
+    "repo": "AmmarBasha2011/apl-urllib3",
+    "title": "مكتبة urllib3 للغة APL"
   },
   {
     "name": "utildeep",
