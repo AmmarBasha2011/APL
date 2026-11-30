@@ -1419,6 +1419,7 @@
 "مدخل": "subprocess",
 "مدقق": "fastapi",
 "مدى": "numpy",
+"مدى_ام_القرى": "hijri",
 "مراجع": "pygdeep",
 "مراقب": "fastapi",
 "مراقبة": "fastapi",
