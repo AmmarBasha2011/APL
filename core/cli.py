@@ -72,6 +72,7 @@ ALIASES = {
     'مصحح': 'debug', 'مصحّح': 'debug', 'debug': 'debug',
     'فحص-الجودة': 'lint', 'جودة': 'lint', 'lint': 'lint',
     'بروفايل': 'profile', 'تحليل': 'profile', 'profile': 'profile',
+    'درس': 'lesson', 'دروس': 'lesson', 'تعلم': 'lesson', 'تعلّم': 'lesson', 'lesson': 'lesson', 'learn': 'lesson',
     # English spellings
     'run': 'run', 'check': 'check', 'transpile': 'transpile', 'repl': 'repl',
     'version': 'version', 'help': 'help', 'clear-cache': 'clear-cache',
@@ -1325,6 +1326,42 @@ def _lint_command(rest):
     return 0
 
 
+def _lesson(rest):
+    """عمار درس [رقم]: بدون رقم يعرض الدروس، ومعاه رقم يشرح الدرس ويشغّل مثاله."""
+    from core.runner import lessons
+    words = [item for item in rest if not item.startswith('-')]
+    if not words:
+        print('دروس APL القصيرة. اختار رقم: عمار درس <رقم>')
+        print()
+        for number, title in enumerate(lessons.titles(), 1):
+            print(f'  {number:>2}. {title}')
+        return 0
+    try:
+        number = int(words[0])
+    except ValueError:
+        return _error('اكتب رقم الدرس. مثال: عمار درس 1')
+    if not 1 <= number <= len(lessons.LESSONS):
+        return _error(f'الدروس من 1 لـ {len(lessons.LESSONS)}')
+    for line in lessons.render(number):
+        print(line)
+    print()
+    print('الناتج:')
+    from core.runner.execution import execute_file
+    import tempfile
+    handle, path = tempfile.mkstemp(suffix='.apl')
+    try:
+        with os.fdopen(handle, 'w', encoding='utf-8') as out:
+            out.write(lessons.LESSONS[number - 1]['code'])
+        code = execute_file(path)
+    finally:
+        os.unlink(path)
+    print()
+    print('جرب بنفسك: ' + lessons.LESSONS[number - 1]['exercise'])
+    if number < len(lessons.LESSONS):
+        print(f'الدرس الجاي: عمار درس {number + 1}')
+    return code or 0
+
+
 def _profile(rest):
     """عمار بروفايل ملف.apl [--أعلى 10]"""
     from core.runner.execution import Compilation
@@ -1590,6 +1627,8 @@ def main(argv=None):
         return _test_main(argv)
     if command == 'lint':
         return _lint_command(argv)
+    if command == 'lesson':
+        return _lesson(argv)
     if command == 'profile':
         return _profile(argv)
     if command == 'trace':
