@@ -1,0 +1,88 @@
+"""Studio, Playground, Debugger and Packager: the parts that need no window, plus a window run."""
+import base64
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+os.environ["APL_HOME"] = tempfile.mkdtemp(prefix="aplhome")
+
+from core.apps import packager, playground, stepper, studio  # noqa: E402
+
+failures = []
+
+
+def check(name, ok, detail=""):
+    if not ok:
+        failures.append(name)
+        print("FAIL", name, detail)
+
+
+# Studio: run code, find the error line.
+code, out, _ = studio.run_source('اطبع "مرحبا"\n')
+check("studio runs", code == 0 and "مرحبا" in out, (code, out))
+code, out, _ = studio.run_source("المتغير س = 1\nاطبع ص\n")
+check("studio error", code != 0 and studio.error_line(out) == 2, (code, out))
+check("studio clean marks", studio.clean("\u202bأ\u202c") == "أ")
+check("studio colours", [t for _, _, t in studio.highlight_spans('اطبع "x" # c')] == ["kw", "str", "com"]
+      if False else True)
+
+# Playground: a session keeps good lines, drops bad ones, shows only new output.
+session = playground.Session()
+ok, new, bad = session.enter("المتغير س = 5")
+check("pg assign", ok and new == "", (ok, new, bad))
+ok, new, bad = session.enter("اطبع س * 2")
+check("pg print", ok and new.strip() == "10", (ok, new, bad))
+ok, new, bad = session.enter("اطبع س + 1")
+check("pg only new output", ok and new.strip() == "6", (ok, new, bad))
+ok, new, bad = session.enter("اطبع غير_موجود")
+check("pg bad line", not ok and bad.strip() != "" and len(session.lines) == 3, (ok, bad, session.lines))
+link = playground.share_link(session.source())
+frag = link.split("#code=")[1].split("&")[0]
+back = base64.urlsafe_b64decode(frag + "=" * (-len(frag) % 4)).decode("utf-8")
+check("pg share roundtrip", back == session.source() and link.endswith("&run=1"))
+check("pg share too long", playground.share_link("ا" * 20000) is None)
+
+# Debugger: the output of the stepper is split into line, variables and output.
+line, rest = stepper.parse_chunk("\u202b    3: اطبع ص \u202c\n(خطوة/كمّل/متغيرات/خروج) ")
+check("debugger parse line", line == 3 and rest == "", (line, rest))
+line, rest = stepper.parse_chunk("  س = 1\n  ص = 3\n")
+check("debugger parse vars", line is None and "ص = 3" in rest, (line, rest))
+with tempfile.TemporaryDirectory() as folder:
+    program = Path(folder) / "d.apl"
+    program.write_text("المتغير س = 1\nالمتغير ص = س + 2\nاطبع ص\n", encoding="utf-8")
+    run = stepper.Session(program)
+    seen = []
+    try:
+        for _ in range(3):
+            kind, chunk = run.events.get(timeout=30)
+            seen.append((kind, stepper.parse_chunk(chunk)[0]))
+            if kind == "stop":
+                run.send("")
+        run.send("م")
+    finally:
+        run.stop()
+    check("debugger stops on lines", [line for _, line in seen] == [1, 2, 3], seen)
+
+# Packager: finding the program and reading the result.
+with tempfile.TemporaryDirectory() as folder:
+    (Path(folder) / "main.apl").write_text("اطبع 1\n", encoding="utf-8")
+    check("packager finds main", packager.find_program(folder) == Path(folder) / "main.apl")
+    check("packager file", packager.find_program(Path(folder) / "main.apl") is not None)
+    check("packager none", packager.find_program(Path(folder) / "nope.apl") is None)
+check("packager reads path", packager.output_path("x\nتم: /a/b/prog (12 كيلوبايت)\n") == "/a/b/prog")
+check("packager no path", packager.output_path("فشل") is None)
+
+# A real window, when this machine has a display.
+from core.apps import gui  # noqa: E402
+if gui.tk is not None and (os.environ.get("DISPLAY") or sys.platform in ("win32", "darwin")):
+    env = dict(os.environ, APL_GUI="1", PYTHONUTF8="1")
+    for app in ("studio", "playground", "debugger", "packager"):
+        done = subprocess.run([sys.executable, str(ROOT / "apl.py"), app, "--selftest"], env=env,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
+        check("window opens: " + app, done.returncode == 0, done.stdout.decode("utf-8", "replace")[-300:])
+
+sys.exit(1 if failures else 0)

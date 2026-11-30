@@ -5,6 +5,10 @@ language and starts with `عمار <اسم>`. They use only the standard library
 """
 
 
+#: Apps that live in their own module: name -> module.
+MODULES = {"studio": "studio", "playground": "playground", "debugger": "stepper", "packager": "packager"}
+
+
 def launch(name, argv):
     """Start a companion app by name. Returns an exit code."""
     if name == "terminal":
@@ -25,4 +29,7 @@ def launch(name, argv):
     if name == "repair":
         from core.apps import repair
         return repair.run(argv)
+    if name in MODULES:
+        import importlib
+        return importlib.import_module("core.apps." + MODULES[name]).run(argv)
     raise ValueError(name)

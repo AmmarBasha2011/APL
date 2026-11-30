@@ -62,6 +62,10 @@ Name: "{group}\APL Docs"; Filename: "{app}\apl.exe"; Parameters: "docs"; IconFil
 Name: "{group}\APL Examples"; Filename: "{app}\apl.exe"; Parameters: "examples"; IconFilename: "{app}\icons\examples.ico"; Comment: "Browse, copy and run examples"
 Name: "{group}\APL Benchmark"; Filename: "{app}\apl.exe"; Parameters: "benchmark"; IconFilename: "{app}\icons\benchmark.ico"; Comment: "Speed benchmark"
 Name: "{group}\APL Repair"; Filename: "{app}\apl.exe"; Parameters: "repair"; IconFilename: "{app}\icons\apl.ico"; Comment: "Check the install and fix problems"
+Name: "{group}\APL Studio"; Filename: "{app}\apl.exe"; Parameters: "studio"; IconFilename: "{app}\icons\apl.ico"; Comment: "Code editor with one-click run"
+Name: "{group}\APL Playground"; Filename: "{app}\apl.exe"; Parameters: "playground"; IconFilename: "{app}\icons\apl.ico"; Comment: "Type a line, see the result"
+Name: "{group}\APL Debugger"; Filename: "{app}\apl.exe"; Parameters: "debugger"; IconFilename: "{app}\icons\apl.ico"; Comment: "Step through a program"
+Name: "{group}\APL Packager"; Filename: "{app}\apl.exe"; Parameters: "packager"; IconFilename: "{app}\icons\apl.ico"; Comment: "Build a program into an executable"
 Name: "{group}\Uninstall APL"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\APL REPL"; Filename: "{app}\apl.exe"; Parameters: "repl"; IconFilename: "{app}\icons\repl.ico"; Tasks: desktopicon
 
