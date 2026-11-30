@@ -72,6 +72,7 @@ ALIASES = {
     'مصحح': 'debug', 'مصحّح': 'debug', 'debug': 'debug',
     'فحص-الجودة': 'lint', 'جودة': 'lint', 'lint': 'lint',
     'بروفايل': 'profile', 'تحليل': 'profile', 'profile': 'profile',
+    'فحص-أنواع': 'types', 'أنواع': 'types', 'types': 'types',
     'درس': 'lesson', 'دروس': 'lesson', 'تعلم': 'lesson', 'تعلّم': 'lesson', 'lesson': 'lesson', 'learn': 'lesson',
     # English spellings
     'run': 'run', 'check': 'check', 'transpile': 'transpile', 'repl': 'repl',
@@ -1326,6 +1327,34 @@ def _lint_command(rest):
     return 0
 
 
+def _types_command(rest):
+    """عمار فحص-أنواع ملف.apl: بيفحص تلميحات الأنواع قبل التشغيل، وبيطلع 1 لو لقى تعارض"""
+    from core.runner.execution import Compilation, diagnostic
+    from core.runner import typecheck
+    files = [item for item in rest if not item.startswith('-')]
+    if not files:
+        return _error('حدد الملف. مثال: عمار فحص-أنواع برنامج.apl')
+    total = 0
+    for file in files:
+        try:
+            source = Path(file).read_text(encoding='utf-8')
+        except OSError as error:
+            return _error(f'مش قادر أقرا الملف: {error}')
+        try:
+            compilation = Compilation(source, file)
+        except Exception as error:
+            print(diagnostic(error, None, source, file), file=sys.stderr)
+            return 1
+        for line, message in typecheck.check(compilation, source):
+            print(f'{file}:{line}: {message}')
+            total += 1
+    if total:
+        print(f'\n{total} تعارض في الأنواع')
+        return 1
+    print('تمام: الأنواع سليمة')
+    return 0
+
+
 def _lesson(rest):
     """عمار درس [رقم]: بدون رقم يعرض الدروس، ومعاه رقم يشرح الدرس ويشغّل مثاله."""
     from core.runner import lessons
@@ -1627,6 +1656,8 @@ def main(argv=None):
         return _test_main(argv)
     if command == 'lint':
         return _lint_command(argv)
+    if command == 'types':
+        return _types_command(argv)
     if command == 'lesson':
         return _lesson(argv)
     if command == 'profile':
