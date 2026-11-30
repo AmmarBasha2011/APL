@@ -73,15 +73,11 @@ m = lc._merge(a, b)
 check("newest wins per name", m == [{"name": "x", "title": "new"}, {"name": "y"}], str(m))
 
 lc.fetch = real_fetch
-# raw.githubusercontent can serve a stale (shorter) list for a minute or two after a
-# merge, so retry before calling it a failure.
+# The list on GitHub may be older OR newer than the one shipped in this checkout (a PR that adds
+# a library is ahead of main until it merges; raw.githubusercontent also lags after a merge).
+# So only check that it parses and is plausible, never that it is at least as long as ours.
 live = lc.fetch()
-for _ in range(5):
-    if live == [] or len(live) >= len(ship):
-        break
-    time.sleep(30)
-    live = lc.fetch()
-check("the live list parses (network)", live == [] or len(live) >= len(ship), str(len(live)))
+check("the live list parses (network)", live == [] or (len(live) > 100 and all(i.get("name") for i in live)), str(len(live)))
 
 print()
 print("%d library catalog checks failed" % len(failures) if failures else "library catalog checks passed")
