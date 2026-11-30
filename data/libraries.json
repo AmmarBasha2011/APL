@@ -668,5 +668,10 @@
     "name": "zoneinfo",
     "repo": "AmmarBasha2011/apl-zoneinfo",
     "title": "مكتبة zoneinfo للغة APL"
+  },
+  {
+    "name": "httpkit",
+    "repo": "AmmarBasha2011/apl-httpkit",
+    "title": "مكتبة httpkit: طلبات HTTP وخادم ويب صغير وقوالب بالعربي"
   }
 ]
