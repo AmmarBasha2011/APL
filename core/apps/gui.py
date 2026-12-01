@@ -976,11 +976,16 @@ class Output(tk.Frame if tk else object):
         self.text.tag_configure("dim", foreground=PAL["muted"])
         self.text.tag_configure("rtl", justify="right", font=font(12))
 
-    def set(self, body, tag=None):
+    def set(self, body, tag=None, ltr=False):
+        """ltr=True: lines that mix Arabic and Latin (release notes, code) keep their
+        logical order from the left, so brackets and punctuation stay in place."""
         t = self.text
         t.configure(state="normal")
         t.delete("1.0", "end")
         for line in body.split("\n"):
+            if ltr:
+                t.insert("end", ar_code(line) + "\n", (tag,) if tag else ())
+                continue
             tags = ([tag] if tag else []) + (["rtl"] if has_arabic(line) else [])
             t.insert("end", ar(line) + "\n", tuple(tags))
         t.configure(state="disabled")

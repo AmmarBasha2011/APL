@@ -8,13 +8,60 @@ installed can be updated here: each one is downloaded again from its repo.
 import json
 import os
 
-RELEASES = "https://api.github.com/repos/AmmarBasha2011/APL/releases?per_page=5"
+RELEASES = "https://api.github.com/repos/AmmarBasha2011/APL/releases?per_page=8"
 PAGE = "https://github.com/AmmarBasha2011/APL/releases"
 
 
 def current_version():
     from core.runner.main import __version__
     return __version__
+
+
+def current_tag():
+    """The release this build came from (v1.0.0-alpha.12), or '' for a source checkout
+    or a build that predates release numbers."""
+    try:
+        from core import release_tag
+    except ImportError:
+        return ""
+    return (release_tag.TAG or "").strip()
+
+
+def version_key(tag):
+    """Sortable numbers of a tag: v1.0.0-alpha.12 -> (1, 0, 0, 12)."""
+    import re
+    return tuple(int(n) for n in re.findall(r"\d+", tag or ""))
+
+
+def status_of(tag, releases):
+    """('latest' | 'older' | 'unknown', newest tag or ''): is this build the newest release?"""
+    newest = max((r[0] for r in releases), key=version_key, default="")
+    if not newest:
+        return "unknown", ""
+    if not tag:
+        return "unknown", newest
+    return ("latest" if version_key(tag) >= version_key(newest) else "older"), newest
+
+
+def short_notes(body, limit=6):
+    """The change lines of a release note (the '- ' bullets), cut to `limit`, links removed."""
+    import re
+    lines = []
+    for raw in (body or "").splitlines():
+        raw = raw.strip()
+        if raw.startswith("- "):
+            line = re.sub(r"\s*\(\[#\d+\]\([^)]*\)\)", "", raw[2:]).strip()
+            if line:
+                lines.append(line)
+    extra = len(lines) - limit
+    lines = lines[:limit]
+    if extra > 0:
+        lines.append("... و%d تغيير تاني" % extra)
+    return lines
+
+
+def release_page(tag):
+    return "https://github.com/AmmarBasha2011/APL/releases/tag/%s" % tag if tag else PAGE
 
 
 def parse_releases(data):
@@ -50,30 +97,37 @@ def update_libraries(names, say=None):
 def run(argv):
     from core.apps import gui
     if "--web" in argv or not gui.available():
-        print("APL Update محتاج نافذة. APL v%s" % current_version())
+        print("APL Update محتاج نافذة. APL v%s %s" % (current_version(), current_tag()))
         return 1
     return run_gui(argv)
 
 
+EXPLAIN = ("الشاشة دي بتقولك: نسخة APL اللي عندك قديمة ولا لأ.\n"
+           "• «نزّل آخر إصدار»: بيفتح صفحة آخر إصدار، نزّل منها المثبّت بتاع جهازك وشغّله فوق القديم.\n"
+           "• «حدّث مكتباتي»: بينزّل تاني كل مكتبة مثبتة عندك بآخر نسخة.")
+
+
 def run_gui(argv):
     from core.apps import gui, store
-    root = gui.open_root("APL Update", size=(960, 720))
+    root = gui.open_root("APL Update", size=(960, 760))
     if root is None:
         print("APL Update محتاج شاشة.")
         return 1
     import tkinter as tk
     import webbrowser
     P = gui.PAL
-    shell = gui.Shell(root, "تحديثات APL", "إيه الجديد، وحدّث مكتباتك", "APL")
-    state = {"libs": []}
-    head = gui.Label(shell.body, "نسختك: APL v%s" % current_version(), 17, "bold", anchor="e")
-    status = gui.Label(shell.body, "بيشوف آخر الإصدارات...", 12, color=P["muted"], anchor="e")
-    out = gui.Output(shell.body, height=20)
+    shell = gui.Shell(root, "تحديثات APL", "هل نسختك آخر نسخة؟ وإيه الجديد", "APL")
+    state = {"libs": [], "newest": ""}
+    tag = current_tag()
+    head = gui.Label(shell.body, "نسختك: %s" % (tag or "غير معروفة (نسخة قديمة أو من الكود)"), 16, "bold", anchor="e")
+    verdict = gui.Label(shell.body, "بيشوف آخر الإصدارات...", 14, "bold", color=P["muted"], anchor="e")
+    explain = gui.Label(shell.body, EXPLAIN, 10, color=P["muted"], anchor="e", wraplength=860, justify="right")
+    out = gui.Output(shell.body, height=18)
     bar = tk.Frame(shell.body, bg=P["bg"])
 
     def check():
-        check_btn.set_enabled(False)
-        status.set("بيشوف آخر الإصدارات...")
+        update_btn.set_enabled(False)
+        verdict.set("بيشوف آخر الإصدارات...")
 
         def work():
             try:
@@ -82,21 +136,40 @@ def run_gui(argv):
                 return error, store.installed()
 
         def finished(result, error):
-            check_btn.set_enabled(True)
             if error:
-                status.set("خطأ: %s" % error)
+                verdict.set("خطأ: %s" % error)
+                update_btn.set_enabled(True)
                 return
             releases, have = result
             state["libs"] = sorted(have)
             libs_btn.set_enabled(bool(have))
             if isinstance(releases, Exception):
-                status.set("مفيش اتصال بـ GitHub")
+                verdict.set("مفيش اتصال بالنت، مش قادر أعرف")
                 out.set("تعذر قراءة الإصدارات: %s\nمكتباتك: %s" % (releases, "، ".join(state["libs"]) or "مفيش"), "err")
+                update_btn.set_text("افتح صفحة الإصدارات")
+                update_btn.set_enabled(True)
                 return
-            status.set("آخر إصدار: %s | مكتبات مثبتة: %d" % (releases[0][0] if releases else "?", len(have)))
-            text = "\n\n".join("%s%s\n%s" % (tag, " (تجريبي)" if pre else "", body or name) for tag, name, body, pre in releases)
-            out.set(text or "مفيش إصدارات منشورة.", None)
+            kind, newest = status_of(tag, releases)
+            state["newest"] = newest
+            if kind == "latest":
+                verdict.set("✓ إنت على آخر إصدار (%s)" % newest)
+                update_btn.set_text("افتح صفحة الإصدار")
+            elif kind == "older":
+                verdict.set("فيه إصدار أحدث: %s" % newest)
+                update_btn.set_text("نزّل آخر إصدار")
+            else:
+                verdict.set("آخر إصدار: %s (مش عارف نسختك بالظبط)" % newest)
+                update_btn.set_text("نزّل آخر إصدار")
+            update_btn.set_enabled(True)
+            blocks = []
+            for rtag, name, body, pre in releases[:5]:
+                notes = short_notes(body) or [name]
+                blocks.append("%s%s\n%s" % (rtag, " (تجريبي)" if pre else "", "\n".join("  • " + n for n in notes)))
+            out.set("\n\n".join(blocks) or "مفيش إصدارات منشورة.", None, ltr=True)
         shell.background(work, finished)
+
+    def open_release():
+        webbrowser.open(release_page(state["newest"]))
 
     def refresh_libs():
         libs_btn.set_enabled(False)
@@ -108,20 +181,21 @@ def run_gui(argv):
             if error:
                 out.set("خطأ: %s" % error, "err")
                 return
-            out.set("\n".join("%s %s" % ("تم" if ok else "فشل", n) for n, ok in result) or "مفيش مكتبات", None)
+            out.set("\n".join("%s %s" % ("تم" if ok else "فشل", n) for n, ok in result) or "مفيش مكتبات", None, ltr=True)
         shell.background(lambda: update_libraries(names), finished)
 
-    check_btn = gui.Btn(bar, "افحص", check, "accent")
-    page_btn = gui.Btn(bar, "صفحة الإصدارات", lambda: webbrowser.open(PAGE))
+    update_btn = gui.Btn(bar, "نزّل آخر إصدار", open_release, "accent", 12, padx=22)
     libs_btn = gui.Btn(bar, "حدّث مكتباتي", refresh_libs)
     libs_btn.set_enabled(False)
-    for b in (check_btn, page_btn, libs_btn):
+    again_btn = gui.Btn(bar, "افحص تاني", check)
+    for b in (update_btn, libs_btn, again_btn):
         b.pack(side="right", padx=(8, 0))
     head.pack(fill="x", padx=24, pady=(18, 4))
-    status.pack(fill="x", padx=24, pady=(0, 8))
+    verdict.pack(fill="x", padx=24, pady=(0, 6))
+    explain.pack(fill="x", padx=24, pady=(0, 8))
     bar.pack(fill="x", padx=24, pady=(0, 10))
     out.pack(fill="both", expand=True, padx=24, pady=(0, 16))
-    shell.register(head, status, check_btn, page_btn, libs_btn)
+    shell.register(head, verdict, explain, update_btn, libs_btn, again_btn)
     root.after(200, check)
     shell.say("جاهز")
     return shell.run("--selftest" in argv)
