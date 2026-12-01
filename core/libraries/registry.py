@@ -43,9 +43,18 @@ def _read_json(name):
 
 
 def library_home():
-    """Folder that holds installed libraries (APL_LIBRARIES overrides it)."""
+    """Folder that holds installed libraries.
+
+    Order: APL_LIBRARIES, then the project environment (a `.apl/libraries`
+    folder under the nearest project root, made by `عمار مشروع بيئة`), then
+    the machine-wide folder.
+    """
     override = os.environ.get('APL_LIBRARIES')
-    return Path(override) if override else Path.home() / '.apl' / 'libraries'
+    if override:
+        return Path(override)
+    from core.project import project_env
+    env = project_env()
+    return env if env is not None else Path.home() / '.apl' / 'libraries'
 
 
 # Optional metadata a library store can ship: index.json (catalog of what the
