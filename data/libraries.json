@@ -708,5 +708,10 @@
     "name": "zoneinfo",
     "repo": "AmmarBasha2011/apl-zoneinfo",
     "title": "مكتبة zoneinfo للغة APL"
+  },
+  {
+    "name": "charts",
+    "repo": "AmmarBasha2011/apl-charts",
+    "title": "مكتبة charts: رسوم بيانية بسيطة بالعربي (SVG)"
   }
 ]
