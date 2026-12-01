@@ -1463,5 +1463,255 @@
     "name": "flask_login",
     "repo": "AmmarBasha2011/apl-flask_login",
     "title": "مكتبة flask_login: تسجيل الدخول لفلاسك"
+  },
+  {
+    "name": "twilio",
+    "repo": "AmmarBasha2011/apl-twilio",
+    "title": "مكتبة twilio: الرسائل والاتصالات"
+  },
+  {
+    "name": "kubernetes",
+    "repo": "AmmarBasha2011/apl-kubernetes",
+    "title": "مكتبة kubernetes: إدارة الحاويات"
+  },
+  {
+    "name": "cython",
+    "repo": "AmmarBasha2011/apl-cython",
+    "title": "مكتبة cython: ترجمة بايثون إلى C"
+  },
+  {
+    "name": "arcade",
+    "repo": "AmmarBasha2011/apl-arcade",
+    "title": "مكتبة arcade: ألعاب ثنائية الأبعاد"
+  },
+  {
+    "name": "ansible",
+    "repo": "AmmarBasha2011/apl-ansible",
+    "title": "مكتبة ansible: أتمتة الخوادم"
+  },
+  {
+    "name": "ortools",
+    "repo": "AmmarBasha2011/apl-ortools",
+    "title": "مكتبة ortools: البرمجة الخطية"
+  },
+  {
+    "name": "streamlit",
+    "repo": "AmmarBasha2011/apl-streamlit",
+    "title": "مكتبة streamlit: تطبيقات البيانات"
+  },
+  {
+    "name": "mitmproxy",
+    "repo": "AmmarBasha2011/apl-mitmproxy",
+    "title": "مكتبة mitmproxy: اعتراض الشبكة"
+  },
+  {
+    "name": "discord",
+    "repo": "AmmarBasha2011/apl-discord",
+    "title": "مكتبة discord: بوتات ديسكورد"
+  },
+  {
+    "name": "pptx",
+    "repo": "AmmarBasha2011/apl-pptx",
+    "title": "مكتبة pptx: عروض باوربوينت"
+  },
+  {
+    "name": "slack_sdk",
+    "repo": "AmmarBasha2011/apl-slack_sdk",
+    "title": "مكتبة slack_sdk: واجهة سلاك"
+  },
+  {
+    "name": "pony",
+    "repo": "AmmarBasha2011/apl-pony",
+    "title": "مكتبة pony: ORM بايثوني"
+  },
+  {
+    "name": "elasticsearch",
+    "repo": "AmmarBasha2011/apl-elasticsearch",
+    "title": "مكتبة elasticsearch: محرك البحث"
+  },
+  {
+    "name": "scrapy",
+    "repo": "AmmarBasha2011/apl-scrapy",
+    "title": "مكتبة scrapy: استخراج بيانات الويب"
+  },
+  {
+    "name": "gevent",
+    "repo": "AmmarBasha2011/apl-gevent",
+    "title": "مكتبة gevent: التزامن بـ greenlets"
+  },
+  {
+    "name": "pylint",
+    "repo": "AmmarBasha2011/apl-pylint",
+    "title": "مكتبة pylint: فحص الكود"
+  },
+  {
+    "name": "selenium",
+    "repo": "AmmarBasha2011/apl-selenium",
+    "title": "مكتبة selenium: أتمتة المتصفح"
+  },
+  {
+    "name": "netmiko",
+    "repo": "AmmarBasha2011/apl-netmiko",
+    "title": "مكتبة netmiko: أجهزة الشبكات"
+  },
+  {
+    "name": "psycopg",
+    "repo": "AmmarBasha2011/apl-psycopg",
+    "title": "مكتبة psycopg: قاعدة PostgreSQL"
+  },
+  {
+    "name": "zmq",
+    "repo": "AmmarBasha2011/apl-zmq",
+    "title": "مكتبة zmq: رسائل ZeroMQ"
+  },
+  {
+    "name": "tortoise",
+    "repo": "AmmarBasha2011/apl-tortoise",
+    "title": "مكتبة tortoise: ORM غير متزامن"
+  },
+  {
+    "name": "weasyprint",
+    "repo": "AmmarBasha2011/apl-weasyprint",
+    "title": "مكتبة weasyprint: HTML إلى PDF"
+  },
+  {
+    "name": "igraph",
+    "repo": "AmmarBasha2011/apl-igraph",
+    "title": "مكتبة igraph: الرسوم البيانية"
+  },
+  {
+    "name": "opentelemetry",
+    "repo": "AmmarBasha2011/apl-opentelemetry",
+    "title": "مكتبة opentelemetry: التتبع والمراقبة"
+  },
+  {
+    "name": "trio",
+    "repo": "AmmarBasha2011/apl-trio",
+    "title": "مكتبة trio: البرمجة غير المتزامنة"
+  },
+  {
+    "name": "pydot",
+    "repo": "AmmarBasha2011/apl-pydot",
+    "title": "مكتبة pydot: رسوم DOT"
+  },
+  {
+    "name": "duckdb",
+    "repo": "AmmarBasha2011/apl-duckdb",
+    "title": "مكتبة duckdb: قاعدة تحليلية"
+  },
+  {
+    "name": "asyncpg",
+    "repo": "AmmarBasha2011/apl-asyncpg",
+    "title": "مكتبة asyncpg: PostgreSQL غير متزامن"
+  },
+  {
+    "name": "docker",
+    "repo": "AmmarBasha2011/apl-docker",
+    "title": "مكتبة docker: إدارة دوكر"
+  },
+  {
+    "name": "pymupdf",
+    "repo": "AmmarBasha2011/apl-pymupdf",
+    "title": "مكتبة pymupdf: PDF والصور"
+  },
+  {
+    "name": "protobuf",
+    "repo": "AmmarBasha2011/apl-protobuf",
+    "title": "مكتبة protobuf: رسائل Protobuf"
+  },
+  {
+    "name": "pulp",
+    "repo": "AmmarBasha2011/apl-pulp",
+    "title": "مكتبة pulp: التحسين الخطي"
+  },
+  {
+    "name": "catboost",
+    "repo": "AmmarBasha2011/apl-catboost",
+    "title": "مكتبة catboost: تعلم الآلة"
+  },
+  {
+    "name": "locust",
+    "repo": "AmmarBasha2011/apl-locust",
+    "title": "مكتبة locust: اختبار الأحمال"
+  },
+  {
+    "name": "mongoengine",
+    "repo": "AmmarBasha2011/apl-mongoengine",
+    "title": "مكتبة mongoengine: MongoDB ORM"
+  },
+  {
+    "name": "pyinstaller",
+    "repo": "AmmarBasha2011/apl-pyinstaller",
+    "title": "مكتبة pyinstaller: تحزيم البرامج"
+  },
+  {
+    "name": "dash",
+    "repo": "AmmarBasha2011/apl-dash",
+    "title": "مكتبة dash: لوحات البيانات"
+  },
+  {
+    "name": "pikepdf",
+    "repo": "AmmarBasha2011/apl-pikepdf",
+    "title": "مكتبة pikepdf: تعديل PDF"
+  },
+  {
+    "name": "pre_commit",
+    "repo": "AmmarBasha2011/apl-pre_commit",
+    "title": "مكتبة pre_commit: خطافات git"
+  },
+  {
+    "name": "grpc",
+    "repo": "AmmarBasha2011/apl-grpc",
+    "title": "مكتبة grpc: استدعاء gRPC"
+  },
+  {
+    "name": "tweepy",
+    "repo": "AmmarBasha2011/apl-tweepy",
+    "title": "مكتبة tweepy: واجهة تويتر"
+  },
+  {
+    "name": "setuptools",
+    "repo": "AmmarBasha2011/apl-setuptools",
+    "title": "مكتبة setuptools: بناء الحزم"
+  },
+  {
+    "name": "msal",
+    "repo": "AmmarBasha2011/apl-msal",
+    "title": "مكتبة msal: مصادقة Microsoft"
+  },
+  {
+    "name": "uvloop",
+    "repo": "AmmarBasha2011/apl-uvloop",
+    "title": "مكتبة uvloop: حلقة أحداث سريعة"
+  },
+  {
+    "name": "pdfplumber",
+    "repo": "AmmarBasha2011/apl-pdfplumber",
+    "title": "مكتبة pdfplumber: قراءة PDF"
+  },
+  {
+    "name": "neo4j",
+    "repo": "AmmarBasha2011/apl-neo4j",
+    "title": "مكتبة neo4j: قاعدة الرسوم البيانية"
+  },
+  {
+    "name": "prometheus_client",
+    "repo": "AmmarBasha2011/apl-prometheus_client",
+    "title": "مكتبة prometheus_client: مقاييس المراقبة"
+  },
+  {
+    "name": "azure_core",
+    "repo": "AmmarBasha2011/apl-azure_core",
+    "title": "مكتبة azure_core: أساسيات Azure"
+  },
+  {
+    "name": "googleapiclient",
+    "repo": "AmmarBasha2011/apl-googleapiclient",
+    "title": "مكتبة googleapiclient: واجهات جوجل"
+  },
+  {
+    "name": "botocore",
+    "repo": "AmmarBasha2011/apl-botocore",
+    "title": "مكتبة botocore: واجهات AWS منخفضة المستوى"
   }
 ]
