@@ -75,7 +75,7 @@
     },
     {
       "path": "core/apps/studio.py",
-      "bytes": 10219
+      "bytes": 12849
     },
     {
       "path": "core/apps/terminal.py",
@@ -226,6 +226,6 @@
       "bytes": 52338
     }
   ],
-  "total_bytes": 603585,
-  "sha256": "43d48e40aefb9b7705a4fd8dd05e41b76cb86a82dbaf0972a27de931a4b0a9bb"
+  "total_bytes": 606215,
+  "sha256": "c2333298e3bf231a52377008ba3ccc5ee73c9bda302fa14574cf397074817a99"
 }

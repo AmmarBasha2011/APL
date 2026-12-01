@@ -71,13 +71,50 @@ def highlight_spans(line):
     return spans
 
 
+#: U+200F RIGHT-TO-LEFT MARK. It is shown in front of a line that holds Arabic so the
+#: operating system lays the line out right to left. It is only a display aid: it
+#: never leaves the editor (see strip_marks and EditorText.get). APL_EDITOR_RTL=0
+#: turns it off.
+RLM = "\u200f"
+
+
+def rtl_enabled():
+    return os.environ.get("APL_EDITOR_RTL", "1") != "0"
+
+
+def strip_marks(text):
+    """The text without the display marks. Run, save and copy all go through this."""
+    return text.replace(RLM, "")
+
+
+def mark_lines(source):
+    """The source with the mark in front of each line that has Arabic (display text)."""
+    from core.apps.gui import has_arabic
+    lines = []
+    for line in strip_marks(source).split("\n"):
+        lines.append(RLM + line if has_arabic(line) else line)
+    return "\n".join(lines)
+
+
+def _editor_text_class():
+    import tkinter as tk
+
+    class EditorText(tk.Text):
+        """tk.Text whose get() never returns the display marks."""
+
+        def get(self, *args):
+            return strip_marks(super().get(*args))
+
+    return EditorText
+
+
 def make_editor(parent, height=16):
     """An editable code box with APL colours. Returns (frame, text widget)."""
     import tkinter as tk
     from core.apps import gui
     P = gui.PAL
     frame = tk.Frame(parent, bg=P["code"], highlightthickness=1, highlightbackground=P["line"])
-    text = tk.Text(frame, bg=P["code"], fg="#cde9dc", bd=0, highlightthickness=0, wrap="none", undo=True,
+    text = _editor_text_class()(frame, bg=P["code"], fg="#cde9dc", bd=0, highlightthickness=0, wrap="none", undo=True,
                    font=gui.font(13, kind="mono"), height=height, padx=16, pady=12,
                    insertbackground=P["accent"], selectbackground=P["accent_dark"], spacing1=2, spacing3=2)
     bar = gui.ThinScroll(frame, text.yview)
@@ -90,14 +127,47 @@ def make_editor(parent, height=16):
     text.tag_configure("num", foreground=P["blue"])
     text.tag_configure("com", foreground=P["muted"])
     text.tag_configure("bad", background="#4a1f24")
+    text.tag_configure("rtl", justify="right")
     text.tag_raise("sel")
     pending = {"id": None}
+    undoing = {"now": False}
+
+    def direction():
+        """Put the mark in front of every line with Arabic, and right-align it."""
+        if not rtl_enabled() or undoing["now"]:
+            return
+        from core.apps.gui import has_arabic
+        text.tag_remove("rtl", "1.0", "end")
+        modified = text.edit_modified()
+        for number in range(1, int(text.index("end-1c").split(".")[0]) + 1):
+            raw = tk.Text.get(text, "%d.0" % number, "%d.0 lineend" % number)
+            body = raw.lstrip(RLM)
+            if has_arabic(body):
+                if not raw.startswith(RLM):
+                    text.insert("%d.0" % number, RLM)
+                text.tag_add("rtl", "%d.0" % number, "%d.0 lineend+1c" % number)
+            elif raw.startswith(RLM):
+                text.delete("%d.0" % number, "%d.1" % number)
+        text.edit_modified(modified)
+
+    def copy_clean(event=None):
+        try:
+            chosen = tk.Text.get(text, "sel.first", "sel.last")
+        except tk.TclError:
+            return "break"
+        text.clipboard_clear()
+        text.clipboard_append(strip_marks(chosen))
+        return "break"
+
+    text.bind("<<Copy>>", copy_clean)
 
     def paint():
         pending["id"] = None
+        direction()
         for tag in ("kw", "str", "num", "com"):
             text.tag_remove(tag, "1.0", "end")
-        for number, line in enumerate(text.get("1.0", "end-1c").split("\n"), 1):
+        # Raw text, mark included, so the positions match what is on screen.
+        for number, line in enumerate(tk.Text.get(text, "1.0", "end-1c").split("\n"), 1):
             for start, end, tag in highlight_spans(line):
                 text.tag_add(tag, "%d.%d" % (number, start), "%d.%d" % (number, end))
 
@@ -105,7 +175,12 @@ def make_editor(parent, height=16):
         if pending["id"] is None:
             pending["id"] = text.after(120, paint)
 
-    text.bind("<KeyRelease>", later)
+    def key_up(event):
+        # Undo/redo must not be fought by the mark: skip one repaint of the marks.
+        undoing["now"] = bool(event.state & 0x4 and event.keysym.lower() in ("z", "y"))
+        later()
+
+    text.bind("<KeyRelease>", key_up)
     text.paint = paint
 
     def indent(event):
