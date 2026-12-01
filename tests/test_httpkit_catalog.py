@@ -28,4 +28,7 @@ for word in ("هجري_اليوم", "هجري_من_ميلادي", "ميلادي_
     check("word %s maps to hijri" % word, library_for(word) == "hijri")
 check("draw is in the catalogue", catalog.get("draw", {}).get("repo") == "AmmarBasha2011/apl-draw")
 check("word لوحة_رسم maps to draw", library_for("لوحة_رسم") == "draw")
+check("charts is in the catalogue", catalog.get("charts", {}).get("repo") == "AmmarBasha2011/apl-charts")
+for word in ("رسم_أعمدة", "رسم_خطوط", "رسم_دائري"):
+    check("word %s maps to charts" % word, library_for(word) == "charts")
 sys.exit(1 if failures else 0)
