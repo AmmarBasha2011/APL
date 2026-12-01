@@ -133,7 +133,7 @@ def run_gui(argv, path):
         source.delete("1.0", "end")
         stops = set(breakpoints())
         for i, line in enumerate(state["lines"], 1):
-            source.insert("end", "%3d  %s\n" % (i, gui.ar(line)), ("stop",) if i in stops else ())
+            source.insert("end", "%3d  %s\n" % (i, gui.ar_code(line)), ("stop",) if i in stops else ())
         source.configure(state="disabled")
 
     def mark(line):

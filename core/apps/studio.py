@@ -76,6 +76,12 @@ def highlight_spans(line):
 #: never leaves the editor (see strip_marks and EditorText.get). APL_EDITOR_RTL=0
 #: turns it off.
 RLM = "\u200f"
+LRM = "\u200e"
+
+
+def editor_mark():
+    """The mark in use: RLM (default), LRM with APL_EDITOR_RTL=ltr."""
+    return LRM if os.environ.get("APL_EDITOR_RTL") == "ltr" else RLM
 
 
 def rtl_enabled():
@@ -84,7 +90,7 @@ def rtl_enabled():
 
 def strip_marks(text):
     """The text without the display marks. Run, save and copy all go through this."""
-    return text.replace(RLM, "")
+    return text.replace(RLM, "").replace(LRM, "")
 
 
 def mark_lines(source):
@@ -92,7 +98,7 @@ def mark_lines(source):
     from core.apps.gui import has_arabic
     lines = []
     for line in strip_marks(source).split("\n"):
-        lines.append(RLM + line if has_arabic(line) else line)
+        lines.append(editor_mark() + line if has_arabic(line) else line)
     return "\n".join(lines)
 
 
@@ -141,12 +147,14 @@ def make_editor(parent, height=16):
         modified = text.edit_modified()
         for number in range(1, int(text.index("end-1c").split(".")[0]) + 1):
             raw = tk.Text.get(text, "%d.0" % number, "%d.0 lineend" % number)
-            body = raw.lstrip(RLM)
+            body = raw.lstrip(RLM + LRM)
             if has_arabic(body):
-                if not raw.startswith(RLM):
-                    text.insert("%d.0" % number, RLM)
+                if raw[:1] != editor_mark():
+                    if raw[:1] in (RLM, LRM):
+                        text.delete("%d.0" % number, "%d.1" % number)
+                    text.insert("%d.0" % number, editor_mark())
                 text.tag_add("rtl", "%d.0" % number, "%d.0 lineend+1c" % number)
-            elif raw.startswith(RLM):
+            elif raw[:1] in (RLM, LRM):
                 text.delete("%d.0" % number, "%d.1" % number)
         text.edit_modified(modified)
 

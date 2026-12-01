@@ -73,6 +73,22 @@ def _ar(text):
     return "\n".join(console_bidi.visual(line) for line in text.split("\n"))
 
 
+#: U+200E LEFT-TO-RIGHT MARK. Code keeps its logical order: brackets, commas and quotes stay
+#: where they were typed and each Arabic word still reads right to left inside it.
+LRM = "\u200e"
+
+
+def ar_code(text):
+    """A line of code for a Tk widget: a left-to-right base, so punctuation is not scrambled.
+
+    Where the text is already reordered by console_bidi (STATE["visual"]) it is unchanged.
+    """
+    text = "" if text is None else str(text)
+    if STATE["visual"] or not has_arabic(text):
+        return ar(text)
+    return LRM + text
+
+
 def available():
     """True when a window can be opened here and the user did not turn it off."""
     if tk is None or os.environ.get("APL_GUI") == "0":
@@ -890,7 +906,9 @@ class CodeView(tk.Frame if tk else object):
                 self._colour_visual(start, shown, stripped)
                 continue
             start = t.index("end-1c")
-            t.insert("end", stripped + "\n", (name,))
+            shown_line = ar_code(stripped)
+            lead = len(shown_line) - len(stripped)
+            t.insert("end", shown_line + "\n", (name,))
             for m in re.finditer(r"#.*$|\"[^\"\n]*\"|'[^'\n]*'|\d+(?:\.\d+)?|[\w\u0600-\u06ff]+", stripped):
                 word = m.group(0)
                 tag = None
@@ -903,7 +921,7 @@ class CodeView(tk.Frame if tk else object):
                 elif word in APL_WORDS:
                     tag = "kw"
                 if tag:
-                    t.tag_add(tag, "%s+%dc" % (start, m.start()), "%s+%dc" % (start, m.end()))
+                    t.tag_add(tag, "%s+%dc" % (start, m.start() + lead), "%s+%dc" % (start, m.end() + lead))
         t.configure(state="disabled")
 
     def _colour_visual(self, start, shown, logical):
