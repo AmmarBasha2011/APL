@@ -190,6 +190,12 @@ IMPORT_MODULES = ["json"]
 | [APL-Examples](https://github.com/AmmarBasha2011/APL-Examples) | الأمثلة، كل مثال برقم واسم |
 | `apl-<اسم>` (134 ريبو) | مكتبة واحدة في كل ريبو، بكونفيج وتوثيق ورخصة |
 
+## المساهمة
+
+عندك بلاغ أو فكرة أو كود؟ اقرأ [CONTRIBUTING.md](CONTRIBUTING.md). النقاشات
+والأسئلة مكانها [Discussions](https://github.com/AmmarBasha2011/APL/discussions)،
+وبلاغات الثغرات الأمنية ليها طريقتها في [SECURITY.md](SECURITY.md).
+
 ## الرخصة
 
 PSF-2.0، نفس رخصة Python. APL مبنية على Python ومستخدمة مكتبتها القياسية، والحقوق
