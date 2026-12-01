@@ -39,7 +39,7 @@
     },
     {
       "path": "core/apps/gui.py",
-      "bytes": 42575
+      "bytes": 42877
     },
     {
       "path": "core/apps/learn.py",
@@ -71,7 +71,7 @@
     },
     {
       "path": "core/apps/store.py",
-      "bytes": 7069
+      "bytes": 11953
     },
     {
       "path": "core/apps/studio.py",
@@ -87,7 +87,7 @@
     },
     {
       "path": "core/apps/updater.py",
-      "bytes": 5279
+      "bytes": 8430
     },
     {
       "path": "core/apps/web.py",
@@ -132,6 +132,10 @@
     {
       "path": "core/pyenv.py",
       "bytes": 7704
+    },
+    {
+      "path": "core/release_tag.py",
+      "bytes": 135
     },
     {
       "path": "core/repair.py",
@@ -230,6 +234,6 @@
       "bytes": 52338
     }
   ],
-  "total_bytes": 612200,
-  "sha256": "6f2c61d48f0b0d912a1dba309fbb24f69406f917330eb0956b27ffdd6e21fb4e"
+  "total_bytes": 620672,
+  "sha256": "0e291389334cf5dace62caa187d2c7e4e2c48e2c9f0153f231f77067f0e28538"
 }

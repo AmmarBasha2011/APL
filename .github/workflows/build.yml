@@ -67,6 +67,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip pyinstaller tzdata
 
+      - name: رقم الإصدار داخل الملف التنفيذي
+        shell: bash
+        run: |
+          printf 'TAG = "%s"\n' "${{ inputs.release_tag }}" > core/release_tag.py
+          cat core/release_tag.py
+
       - name: بناء الملف التنفيذي
         run: python tools/build_exe.py
 

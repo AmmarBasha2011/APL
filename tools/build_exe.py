@@ -55,6 +55,8 @@ def main():
             command += ['--add-data', f'core/libraries/{name}{separator}core/libraries']
     if (ROOT / 'data' / 'libraries.json').is_file():
         command += ['--add-data', f'data/libraries.json{separator}data']
+    if (ROOT / 'data' / 'library_words.json').is_file():
+        command += ['--add-data', f'data/library_words.json{separator}data']
     for module in RUNTIME_MODULES:
         command += ['--hidden-import', module]
     for module in bundled_modules():

@@ -10,6 +10,15 @@ from pathlib import Path
 from core.apps import common, studio
 
 
+HELP_LIBS = "اختار مكتبة من القايمة اللي على اليمين، وهتلاقي شرحها هنا، وبعدين اضغط «ثبّتها»."
+HELP_STEPS = ("إزاي تستخدم المتجر:\n"
+              "1. اكتب جزء من اسم المكتبة في خانة البحث.\n"
+              "2. اضغط على المكتبة في القايمة: هيظهر شرحها وكلماتها العربية.\n"
+              "3. اضغط «ثبّتها». هتشوف رسالة لما تخلص. المكتبات المثبتة عليها علامة «مثبتة».\n"
+              "الزر مقفول لحد ما تختار مكتبة.")
+HELP_PROJECTS = "اختار مشروع جاهز، وهتشوف كوده هنا، وبعدين اضغط «اعمل المشروع» واختار المجلد."
+
+
 def installed():
     """Names of the installed libraries."""
     from core.libraries import registry
@@ -18,8 +27,56 @@ def installed():
 
 
 def catalogue(refresh=True):
+    """The library list. With refresh it asks GitHub every time, so the count is current."""
     from core import library_catalog
-    return sorted(library_catalog.load(refresh=refresh), key=lambda i: i["name"])
+    return sorted(library_catalog.load(refresh=refresh, force=refresh), key=lambda i: i["name"])
+
+
+def words_of(name, limit=40):
+    """The Arabic words a library adds, from data/library_words.json (word -> library)."""
+    import json
+    import sys
+    paths = [Path(__file__).resolve().parent.parent.parent / "data" / "library_words.json"]
+    bundle = getattr(sys, "_MEIPASS", None)
+    if bundle:
+        paths.append(Path(bundle) / "data" / "library_words.json")
+    for path in paths:
+        try:
+            table = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        return sorted(w for w, lib in table.items() if lib == name)[:limit]
+    return []
+
+
+def readme_of(repo, timeout=8):
+    """The first lines of the library README from GitHub, or '' offline."""
+    import urllib.request
+    url = "https://raw.githubusercontent.com/%s/main/README.md" % repo
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "APL-store"})
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            text = response.read().decode("utf-8", "replace")
+    except (OSError, ValueError):
+        return ""
+    lines = [ln.rstrip() for ln in text.splitlines()]
+    return "\n".join(lines[:45]).strip()
+
+
+def details_of(item):
+    """Everything the right pane shows for a library: description, repo, words, README."""
+    parts = [item.get("title") or item["name"], ""]
+    if item.get("repo"):
+        parts.append("المصدر: https://github.com/%s" % item["repo"])
+    words = words_of(item["name"])
+    if words:
+        parts += ["", "كلمات عربية بتضيفها: " + "، ".join(words)]
+    readme = readme_of(item["repo"]) if item.get("repo") else ""
+    if readme:
+        parts += ["", "--- README ---", readme]
+    else:
+        parts += ["", "(مقدرتش أقرا الشرح من النت، بس التثبيت ممكن يشتغل.)"]
+    return "\n".join(parts)
 
 
 def match(items, word):
@@ -82,12 +139,20 @@ def run_gui(argv):
         state["item"] = item
         title.set(label(item))
         if state["mode"] == "libs":
-            desc.set((item.get("title") or "") + "\n" + (item.get("repo") or ""))
-            action_btn.set("شيلها" if item["name"] in state["have"] else "ثبّتها")
+            have = item["name"] in state["have"]
+            desc.set((item.get("title") or "") + ("\n✓ مثبتة عندك" if have else "\nمش مثبتة"))
+            action_btn.set_text("شيلها" if have else "ثبّتها")
+            out.set("بيجيب الشرح...", "dim")
+            chosen = item
+
+            def got(result, error):
+                if state["item"] is chosen:  # the user may have clicked another one meanwhile
+                    out.set(result if not error else "تعذر جلب الشرح: %s" % error, None, ltr=True)
+            shell.background(lambda: details_of(chosen), got)
         else:
             desc.set(item["desc"])
-            out.set(item["code"], None)
-            action_btn.set("اعمل المشروع")
+            out.set(item["code"], None, ltr=True)
+            action_btn.set_text("اعمل المشروع")
         action_btn.set_enabled(True)
 
     vlist = gui.VirtualList(side, select, draw_row)
@@ -105,7 +170,8 @@ def run_gui(argv):
     def load_libs():
         state["mode"] = "libs"
         action_btn.set_enabled(False)
-        title.set("بيحمّل القايمة...")
+        title.set("بيحمّل القايمة من GitHub...")
+        action_btn.set_text("اختار مكتبة الأول")
         out.set("", None)
 
         def work():
@@ -114,10 +180,13 @@ def run_gui(argv):
         def finished(result, error):
             if error:
                 title.set("تعذر تحميل القايمة")
+                desc.set("اتأكد إن النت شغال وجرّب «مكتبات» تاني.")
                 return
             state["all"], state["have"] = result
             title.set("%d مكتبة (%d مثبتة)" % (len(state["all"]), len(state["have"])))
-            desc.set("")
+            desc.set(HELP_LIBS)
+            out.set(HELP_STEPS, None)
+            action_btn.set_text("اختار مكتبة الأول")
             refresh_list()
         shell.background(work, finished)
 
@@ -126,10 +195,16 @@ def run_gui(argv):
         state["all"] = [{"name": k, "title": v[0], "desc": v[1], "code": v[2]} for k, v in projects.TEMPLATES.items()]
         state["have"] = set()
         title.set("%d مشروع جاهز" % len(state["all"]))
-        desc.set("")
+        desc.set(HELP_PROJECTS)
         out.set("", None)
+        action_btn.set_text("اختار مشروع الأول")
         action_btn.set_enabled(False)
         refresh_list()
+
+    def select_label(item):
+        have = item["name"] in state["have"]
+        desc.set((item.get("title") or "") + ("\n✓ مثبتة عندك" if have else "\nمش مثبتة"))
+        action_btn.set_text("شيلها" if have else "ثبّتها")
 
     def act():
         item = state["item"]
@@ -146,18 +221,29 @@ def run_gui(argv):
         name = item["name"]
         removing = name in state["have"]
         action_btn.set_enabled(False)
-        out.set("بيشتغل...", "dim")
+        action_btn.set_text("بيشيل..." if removing else "بيثبّت...")
+        out.set(("بيشيل %s ..." if removing else "بيثبّت %s ... (ممكن ياخد من ثواني لدقيقة، لازم نت)") % name, "dim")
+        shell.say("بيثبّت " + name if not removing else "بيشيل " + name)
 
         def finished(result, error):
             action_btn.set_enabled(True)
             if error:
                 out.set("خطأ: %s" % error, "err")
+                select_label(item)
                 return
             ok, text = result
-            out.set(text.strip() or "تم", "ok" if ok else "err")
+            if ok and not removing:
+                text = "✓ اتثبتت مكتبة %s.\nاستخدم كلماتها في برنامجك على طول (من غير import)، وجرب مثال الشرح اللي في صفحتها.\n\n%s" % (name, text.strip())
+            elif ok:
+                text = "✓ اتشالت مكتبة %s.\n\n%s" % (name, text.strip())
+            else:
+                text = "✗ العملية فشلت.\nاتأكد إن النت شغال وجرّب تاني.\n\n%s" % text.strip()
             state["have"] = installed()
             vlist.set_items(state["shown"], keep=True)
-            select(item)
+            title.set("%d مكتبة (%d مثبتة)" % (len(state["all"]), len(state["have"])))
+            select_label(item)
+            out.set(text, "ok" if ok else "err", ltr=True)
+            shell.say("خلصت" if ok else "فشلت")
         shell.background(lambda: library_action("حذف" if removing else "تحميل", name), finished)
 
     libs_btn = gui.Btn(top, "مكتبات", load_libs, "accent")
