@@ -15,6 +15,11 @@
     "title": "مكتبة aiohttp للغة APL"
   },
   {
+    "name": "anyio",
+    "repo": "AmmarBasha2011/apl-anyio",
+    "title": "مكتبة anyio للغة APL"
+  },
+  {
     "name": "archive",
     "repo": "AmmarBasha2011/apl-archive",
     "title": "مكتبة archive للغة APL"
@@ -62,6 +67,11 @@
     "name": "botdeep",
     "repo": "AmmarBasha2011/apl-botdeep",
     "title": "مكتبة botdeep للغة APL"
+  },
+  {
+    "name": "bs4",
+    "repo": "AmmarBasha2011/apl-bs4",
+    "title": "مكتبة bs4 للغة APL"
   },
   {
     "name": "cachetools",
@@ -138,6 +148,11 @@
     "title": "مكتبة datetime للغة APL"
   },
   {
+    "name": "dateutil",
+    "repo": "AmmarBasha2011/apl-dateutil",
+    "title": "مكتبة dateutil للغة APL"
+  },
+  {
     "name": "decimal",
     "repo": "AmmarBasha2011/apl-decimal",
     "title": "مكتبة decimal للغة APL"
@@ -151,6 +166,11 @@
     "name": "docutils_ext",
     "repo": "AmmarBasha2011/apl-docutils_ext",
     "title": "مكتبة docutils_ext للغة APL"
+  },
+  {
+    "name": "draw",
+    "repo": "AmmarBasha2011/apl-draw",
+    "title": "مكتبة draw: رسم أشكال وألوان بالعربي (ملف SVG)"
   },
   {
     "name": "enum",
@@ -191,6 +211,16 @@
     "name": "hashlib",
     "repo": "AmmarBasha2011/apl-hashlib",
     "title": "مكتبة hashlib للغة APL"
+  },
+  {
+    "name": "hijri",
+    "repo": "AmmarBasha2011/apl-hijri",
+    "title": "مكتبة hijri: التاريخ الهجري والميلادي بالعربي"
+  },
+  {
+    "name": "httpkit",
+    "repo": "AmmarBasha2011/apl-httpkit",
+    "title": "مكتبة httpkit: طلبات HTTP وخادم ويب صغير وقوالب بالعربي"
   },
   {
     "name": "humanize",
@@ -483,6 +513,11 @@
     "title": "مكتبة sqlite3 للغة APL"
   },
   {
+    "name": "sqlparse",
+    "repo": "AmmarBasha2011/apl-sqlparse",
+    "title": "مكتبة sqlparse للغة APL"
+  },
+  {
     "name": "statistics",
     "repo": "AmmarBasha2011/apl-statistics",
     "title": "مكتبة statistics للغة APL"
@@ -665,23 +700,13 @@
     "title": "مكتبة xml للغة APL"
   },
   {
+    "name": "yaml",
+    "repo": "AmmarBasha2011/apl-yaml",
+    "title": "مكتبة yaml للغة APL"
+  },
+  {
     "name": "zoneinfo",
     "repo": "AmmarBasha2011/apl-zoneinfo",
     "title": "مكتبة zoneinfo للغة APL"
-  },
-  {
-    "name": "httpkit",
-    "repo": "AmmarBasha2011/apl-httpkit",
-    "title": "مكتبة httpkit: طلبات HTTP وخادم ويب صغير وقوالب بالعربي"
-  },
-  {
-    "name": "hijri",
-    "repo": "AmmarBasha2011/apl-hijri",
-    "title": "مكتبة hijri: التاريخ الهجري والميلادي بالعربي"
-  },
-  {
-    "name": "draw",
-    "repo": "AmmarBasha2011/apl-draw",
-    "title": "مكتبة draw: رسم أشكال وألوان بالعربي (ملف SVG)"
   }
 ]
