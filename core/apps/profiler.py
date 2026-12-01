@@ -104,10 +104,11 @@ def run_gui(argv, path):
         c.create_rectangle(10, y + 4, w - 10, y + h - 4, fill=P["card"], outline=P["line"])
         c.create_rectangle(w - 10 - max(2, (w - 20) * share), y + h - 9, w - 10, y + h - 5, fill=P["accent"], outline="")
         c.create_text(w - 22, y + h / 2 - 6, text=str(number), fill=P["accent"], anchor="e", font=gui.font(12, "bold", "mono"))
-        c.create_text(w - 70, y + h / 2 - 6, text=gui.ar(gui.clip(text, gui.font(12), w - 360)), fill=P["ink"],
+        c.create_text(w - 70, y + h / 2 - 6, text=gui.ar_code(gui.clip(text, gui.font(12), w - 360)), fill=P["ink"],
                       anchor="e", font=gui.font(12))
-        c.create_text(24, y + h / 2 - 6, text="%.1f ms   %d مرة   %d%%" % (took * 1000, hits, share * 100),
-                      fill=P["muted"], anchor="w", font=gui.font(10, kind="mono"))
+        # Three short pieces, each one script only, so the OS cannot mix their order.
+        for x, piece in ((24, "%.1f ms" % (took * 1000)), (118, gui.ar("%d مرة" % hits)), (190, "%d%%" % (share * 100))):
+            c.create_text(x, y + h / 2 - 6, text=piece, fill=P["muted"], anchor="w", font=gui.font(10, kind="mono"))
 
     vlist = gui.VirtualList(shell.body, lambda r: None, draw_row)
     out = gui.Output(shell.body, height=5)

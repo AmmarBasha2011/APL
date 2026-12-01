@@ -39,7 +39,7 @@
     },
     {
       "path": "core/apps/gui.py",
-      "bytes": 41918
+      "bytes": 42575
     },
     {
       "path": "core/apps/learn.py",
@@ -55,7 +55,7 @@
     },
     {
       "path": "core/apps/profiler.py",
-      "bytes": 6831
+      "bytes": 6970
     },
     {
       "path": "core/apps/projects.py",
@@ -67,7 +67,7 @@
     },
     {
       "path": "core/apps/stepper.py",
-      "bytes": 10666
+      "bytes": 10671
     },
     {
       "path": "core/apps/store.py",
@@ -75,7 +75,7 @@
     },
     {
       "path": "core/apps/studio.py",
-      "bytes": 12849
+      "bytes": 13187
     },
     {
       "path": "core/apps/terminal.py",
@@ -226,6 +226,6 @@
       "bytes": 52338
     }
   ],
-  "total_bytes": 606215,
-  "sha256": "c2333298e3bf231a52377008ba3ccc5ee73c9bda302fa14574cf397074817a99"
+  "total_bytes": 607354,
+  "sha256": "82941dfa83c08ea7ef3b1ed76a349acca1595b21e53fc9a5a9bc989efe668206"
 }

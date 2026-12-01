@@ -65,3 +65,22 @@ class EditorWidget(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CodeLines(unittest.TestCase):
+    def test_ar_code_keeps_logical_order(self):
+        from core.apps import gui
+        gui.STATE["visual"] = False
+        line = 'اطبع(احسب(6, 3, "+"))'
+        shown = gui.ar_code(line)
+        self.assertEqual(shown, gui.LRM + line)
+        self.assertEqual(gui.ar_code("x = 1"), "x = 1")
+        self.assertEqual(shown.replace(gui.LRM, ""), line)
+
+    def test_ltr_option(self):
+        os.environ["APL_EDITOR_RTL"] = "ltr"
+        try:
+            self.assertTrue(studio.mark_lines("اطبع(1)").startswith(studio.LRM))
+            self.assertEqual(studio.strip_marks(studio.mark_lines("اطبع(1)")), "اطبع(1)")
+        finally:
+            del os.environ["APL_EDITOR_RTL"]
