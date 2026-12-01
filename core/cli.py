@@ -17,6 +17,7 @@
 المشاريع:
     عمار مشروع جديد <اسم>     مجلد مشروع جديد جاهز للتشغيل
     عمار مشروع تشغيل          تشغيل المشروع اللي في المجلد الحالي
+    عمار مشروع بيئة           بيئة مكتبات خاصة بالمشروع
 
 المكتبات:
     عمار مكتبة تحميل <اسم>    تحميل مكتبة إلى مجلد المكتبات
@@ -94,8 +95,10 @@ PROJECT_ALIASES = {
     'جديد': 'new', 'إنشاء': 'new', 'انشاء': 'new', 'اعمل': 'new',
     'تشغيل': 'run', 'شغل': 'run', 'نفذ': 'run',
     'ci': 'ci', 'اختبارات-تلقائية': 'ci',
+    'بيئة': 'env', 'بيئه': 'env',
     'new': 'new', 'init': 'new', 'create': 'new',
     'run': 'run', 'start': 'run',
+    'env': 'env', 'environment': 'env',
 }
 
 #: Sub-commands of `عمار مكتبة`.
@@ -272,6 +275,8 @@ def _execute_code(rest):
 # --------------------------------------------------------------------------
 
 PROJECT_FILE = 'apl-project.json'
+#: The project file new projects get (legacy apl-project.json still works).
+PROJECT_TOML = 'apl.toml'
 
 #: The starting program of `عمار مشروع جديد`.
 PROJECT_PROGRAM = """# برنامج APL جديد
@@ -303,7 +308,8 @@ PROJECT_README = """# {name}
 عمار مكتبة استعادة                # رجّع نفس الإصدارات
 ```
 
-المكتبات اللي المشروع ده محتاجها بتتكتب في `apl-project.json` تحت `libraries`.
+المكتبات اللي المشروع ده محتاجها بتتكتب في `apl.toml` تحت `libraries`.
+ولو عايز مكتبات المشروع متسطبة لوحدها (مش للجهاز كله): `عمار مشروع بيئة`.
 """
 
 PROJECT_GITIGNORE = """__pycache__/
@@ -355,17 +361,48 @@ def _project_ci():
     return 0
 
 
+def _project_env():
+    """عمار مشروع بيئة - a library environment that belongs to this project.
+
+    Creates <root>/.apl/libraries. From then on, library installs and runs
+    inside the project use that folder (and the project's own lockfile next
+    to it) instead of the machine-wide one, so two projects can pin
+    different versions.
+    """
+    from core.project import env_dir, find_root
+    root = find_root()
+    if root is None:
+        return _error('مفيش apl.toml ولا apl-project.json هنا ولا في مجلد أعلى. '
+                      'اعمل مشروع: عمار مشروع جديد <اسم>')
+    target = env_dir(root)
+    if target.is_dir():
+        print(f'البيئة موجودة فعلاً: {target}')
+        return 0
+    target.mkdir(parents=True)
+    gitignore = root / '.gitignore'
+    if gitignore.is_file():
+        lines = gitignore.read_text(encoding='utf-8').splitlines()
+        if '.apl/' not in [line.strip() for line in lines]:
+            gitignore.write_text(
+                gitignore.read_text(encoding='utf-8').rstrip('\n') + '\n.apl/\n',
+                encoding='utf-8')
+    print(f'تم عمل بيئة للمشروع: {target}')
+    print('  المكتبات اللي هتتسطب جوه المشروع ده هتيجي هنا (وفي قفل خاص بيها)،')
+    print('  من غير ما تلمس باقي الجهاز. المجلد .apl/ اتضاف للـ .gitignore.')
+    return 0
+
+
 def _project_usage():
-    print('الاستخدام: عمار مشروع [جديد|تشغيل]')
+    print('الاستخدام: عمار مشروع [جديد|تشغيل|بيئة]')
     print('  عمار مشروع جديد <اسم>   اعمل مجلد مشروع فيه main.apl و README')
     print('  عمار مشروع تشغيل        شغّل المشروع اللي في المجلد الحالي')
+    print('  عمار مشروع بيئة         بيئة مكتبات خاصة بالمشروع (.apl/libraries)')
     print('  عمار مشروع ci           أضف GitHub Actions جاهز (اختبار + فحص الجودة)')
     return 0
 
 
 def _project_new(name):
     """عمار مشروع جديد <اسم> - a folder that runs with one command."""
-    import json
     name = name.strip().rstrip('/')
     if not name or name in ('.', '..'):
         return _error('حدد اسم المشروع. مثال: عمار مشروع جديد تجريبي')
@@ -373,25 +410,19 @@ def _project_new(name):
     if folder.exists() and any(folder.iterdir()):
         return _error(f'المجلد {folder} موجود وفيه ملفات. اختار اسم تاني.')
     folder.mkdir(parents=True, exist_ok=True)
+    from core.project import write_toml
     (folder / 'main.apl').write_text(PROJECT_PROGRAM, encoding='utf-8')
     (folder / 'README.md').write_text(
         PROJECT_README.format(name=name, lang='APL'), encoding='utf-8')
     (folder / '.gitignore').write_text(PROJECT_GITIGNORE, encoding='utf-8')
-    config = {
-        'name': name,
-        'version': '0.1.0',
-        'entry': 'main.apl',
-        'libraries': [],
-    }
-    (folder / PROJECT_FILE).write_text(
-        json.dumps(config, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    write_toml(folder / PROJECT_TOML, name)
     (folder / 'اختبار_رئيسي.apl').write_text(PROJECT_TEST, encoding='utf-8')
     ci = folder / '.github' / 'workflows' / 'ci.yml'
     ci.parent.mkdir(parents=True, exist_ok=True)
     ci.write_text(PROJECT_CI, encoding='utf-8')
     print(f'تم عمل مشروع {name} في {folder.resolve()}')
     print('  main.apl         البرنامج')
-    print(f'  {PROJECT_FILE}   اسم المشروع والملف اللي بيتشغل')
+    print(f'  {PROJECT_TOML}   اسم المشروع والملف اللي بيتشغل')
     print('  README.md        طريقة التشغيل')
     print('  اختبار_رئيسي.apl   اختبار مبدئي (عمار اختبار)')
     print('  .gitignore')
@@ -403,17 +434,16 @@ def _project_new(name):
 
 def _project_run():
     """عمار مشروع تشغيل - run the entry file of the project in this folder."""
-    import json
-    path = Path(PROJECT_FILE)
-    if not path.is_file():
-        return _error(f'مفيش {PROJECT_FILE} هنا. اعمل مشروع: عمار مشروع جديد <اسم>')
+    from core.project import load_config
     try:
-        config = json.loads(path.read_text(encoding='utf-8'))
+        config_name, config = load_config(Path.cwd())
+    except FileNotFoundError:
+        return _error('مفيش apl.toml ولا apl-project.json هنا. اعمل مشروع: عمار مشروع جديد <اسم>')
     except ValueError as error:
-        return _error(f'{PROJECT_FILE} مش JSON سليم: {error}')
+        return _error(f'ملف المشروع مش سليم: {error}')
     entry = config.get('entry') or 'main.apl'
     if not Path(entry).is_file():
-        return _error(f'الملف {entry} المذكور في {PROJECT_FILE} مش موجود.')
+        return _error(f'الملف {entry} المذكور في {config_name} مش موجود.')
     libraries = [item for item in (config.get('libraries') or []) if isinstance(item, str)]
     if libraries:
         from core.libraries.registry import ENTRIES
@@ -439,6 +469,8 @@ def _project(rest):
         return _project_run()
     if action == 'ci':
         return _project_ci()
+    if action == 'env':
+        return _project_env()
     return _project_usage()
 
 
@@ -550,7 +582,15 @@ def _read_package(folder):
 
 
 def _lock_path():
-    """The lockfile: exactly what is installed, from where, at which version."""
+    """The lockfile: exactly what is installed, from where, at which version.
+
+    Inside a project environment (`عمار مشروع بيئة`) the lock belongs to the
+    project, next to its own library folder.
+    """
+    from core.project import project_env
+    env = project_env()
+    if env is not None:
+        return env.parent / 'lock.json'
     return Path.home() / '.apl' / 'lock.json'
 
 

@@ -212,12 +212,10 @@ def store(source_path: Path, source: str, python_code: str) -> None:
 
 
 def project_root(start: Path | None = None) -> Path | None:
-    """The nearest folder above `start` (default: here) holding apl-project.json."""
-    here = (start or Path.cwd()).resolve()
-    for folder in (here, *here.parents):
-        if (folder / "apl-project.json").is_file():
-            return folder
-    return None
+    """The nearest folder above `start` (default: here) holding a project file
+    (apl.toml or apl-project.json)."""
+    from core.project import find_root
+    return find_root(start)
 
 
 def default_roots() -> list:

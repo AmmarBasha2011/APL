@@ -16,6 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 APL = ROOT / "apl.py"
+sys.path.insert(0, str(ROOT))
+from core.project import load_config  # noqa: E402
 
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
@@ -50,13 +52,15 @@ def main() -> int:
     folder = work / "تجريبي"
     check("عمار مشروع جديد creates the folder", folder.is_dir(), clean(made.stdout + made.stderr))
     check("the project has a program", (folder / "main.apl").is_file())
-    check("the project has a config", (folder / "apl-project.json").is_file())
+    check("the project has a config", (folder / "apl.toml").is_file())
     check("the project has a README", (folder / "README.md").is_file())
     check("the project has a .gitignore", (folder / ".gitignore").is_file())
 
-    config = json.loads((folder / "apl-project.json").read_text(encoding="utf-8"))
+    config_name, config = load_config(folder)
+    check("the config is apl.toml", config_name == "apl.toml", config_name)
     check("the config names the entry file", config.get("entry") == "main.apl", json.dumps(config))
     check("the config carries the project name", config.get("name") == "تجريبي", json.dumps(config))
+    check("the config lists libraries", config.get("libraries") == [], json.dumps(config))
 
     ran = run(["مشروع", "تشغيل"], folder)
     check("عمار مشروع تشغيل runs the project",
