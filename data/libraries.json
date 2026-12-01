@@ -1213,5 +1213,255 @@
     "name": "intervaltree",
     "repo": "AmmarBasha2011/apl-intervaltree",
     "title": "مكتبة intervaltree: أشجار الفترات"
+  },
+  {
+    "name": "yt_dlp",
+    "repo": "AmmarBasha2011/apl-yt_dlp",
+    "title": "مكتبة yt_dlp: تنزيل الفيديو"
+  },
+  {
+    "name": "xarray",
+    "repo": "AmmarBasha2011/apl-xarray",
+    "title": "مكتبة xarray: مصفوفات متعددة الأبعاد"
+  },
+  {
+    "name": "altair",
+    "repo": "AmmarBasha2011/apl-altair",
+    "title": "مكتبة altair: رسوم تفاعلية"
+  },
+  {
+    "name": "dask",
+    "repo": "AmmarBasha2011/apl-dask",
+    "title": "مكتبة dask: حوسبة موزعة"
+  },
+  {
+    "name": "pyarrow",
+    "repo": "AmmarBasha2011/apl-pyarrow",
+    "title": "مكتبة pyarrow: بيانات Arrow"
+  },
+  {
+    "name": "jedi",
+    "repo": "AmmarBasha2011/apl-jedi",
+    "title": "مكتبة jedi: إكمال الكود"
+  },
+  {
+    "name": "kombu",
+    "repo": "AmmarBasha2011/apl-kombu",
+    "title": "مكتبة kombu: رسائل الطوابير"
+  },
+  {
+    "name": "pymongo",
+    "repo": "AmmarBasha2011/apl-pymongo",
+    "title": "مكتبة pymongo: قاعدة MongoDB"
+  },
+  {
+    "name": "falcon",
+    "repo": "AmmarBasha2011/apl-falcon",
+    "title": "مكتبة falcon: واجهات API"
+  },
+  {
+    "name": "hypothesis",
+    "repo": "AmmarBasha2011/apl-hypothesis",
+    "title": "مكتبة hypothesis: اختبار بالخصائص"
+  },
+  {
+    "name": "mutagen",
+    "repo": "AmmarBasha2011/apl-mutagen",
+    "title": "مكتبة mutagen: وسوم الموسيقى"
+  },
+  {
+    "name": "tornado",
+    "repo": "AmmarBasha2011/apl-tornado",
+    "title": "مكتبة tornado: خادم ويب غير متزامن"
+  },
+  {
+    "name": "coverage",
+    "repo": "AmmarBasha2011/apl-coverage",
+    "title": "مكتبة coverage: تغطية الاختبارات"
+  },
+  {
+    "name": "rq",
+    "repo": "AmmarBasha2011/apl-rq",
+    "title": "مكتبة rq: طوابير Redis"
+  },
+  {
+    "name": "pika",
+    "repo": "AmmarBasha2011/apl-pika",
+    "title": "مكتبة pika: RabbitMQ"
+  },
+  {
+    "name": "h5py",
+    "repo": "AmmarBasha2011/apl-h5py",
+    "title": "مكتبة h5py: ملفات HDF5"
+  },
+  {
+    "name": "virtualenv",
+    "repo": "AmmarBasha2011/apl-virtualenv",
+    "title": "مكتبة virtualenv: بيئات بايثون"
+  },
+  {
+    "name": "huey",
+    "repo": "AmmarBasha2011/apl-huey",
+    "title": "مكتبة huey: مهام الخلفية"
+  },
+  {
+    "name": "sklearn",
+    "repo": "AmmarBasha2011/apl-sklearn",
+    "title": "مكتبة sklearn: تعلم الآلة"
+  },
+  {
+    "name": "lark",
+    "repo": "AmmarBasha2011/apl-lark",
+    "title": "مكتبة lark: محلل القواعد"
+  },
+  {
+    "name": "starlette",
+    "repo": "AmmarBasha2011/apl-starlette",
+    "title": "مكتبة starlette: إطار ويب غير متزامن"
+  },
+  {
+    "name": "cherrypy",
+    "repo": "AmmarBasha2011/apl-cherrypy",
+    "title": "مكتبة cherrypy: إطار ويب"
+  },
+  {
+    "name": "skimage",
+    "repo": "AmmarBasha2011/apl-skimage",
+    "title": "مكتبة skimage: معالجة الصور"
+  },
+  {
+    "name": "shapely",
+    "repo": "AmmarBasha2011/apl-shapely",
+    "title": "مكتبة shapely: الأشكال الجغرافية"
+  },
+  {
+    "name": "bottle",
+    "repo": "AmmarBasha2011/apl-bottle",
+    "title": "مكتبة bottle: إطار ويب صغير"
+  },
+  {
+    "name": "parso",
+    "repo": "AmmarBasha2011/apl-parso",
+    "title": "مكتبة parso: محلل بايثون"
+  },
+  {
+    "name": "nbformat",
+    "repo": "AmmarBasha2011/apl-nbformat",
+    "title": "مكتبة nbformat: دفاتر Jupyter"
+  },
+  {
+    "name": "uvicorn",
+    "repo": "AmmarBasha2011/apl-uvicorn",
+    "title": "مكتبة uvicorn: خادم ASGI"
+  },
+  {
+    "name": "wtforms",
+    "repo": "AmmarBasha2011/apl-wtforms",
+    "title": "مكتبة wtforms: نماذج الويب"
+  },
+  {
+    "name": "moviepy",
+    "repo": "AmmarBasha2011/apl-moviepy",
+    "title": "مكتبة moviepy: تحرير الفيديو"
+  },
+  {
+    "name": "commonmark",
+    "repo": "AmmarBasha2011/apl-commonmark",
+    "title": "مكتبة commonmark: ماركداون CommonMark"
+  },
+  {
+    "name": "seaborn",
+    "repo": "AmmarBasha2011/apl-seaborn",
+    "title": "مكتبة seaborn: رسوم إحصائية"
+  },
+  {
+    "name": "folium",
+    "repo": "AmmarBasha2011/apl-folium",
+    "title": "مكتبة folium: الخرائط"
+  },
+  {
+    "name": "flake8",
+    "repo": "AmmarBasha2011/apl-flake8",
+    "title": "مكتبة flake8: فحص الكود"
+  },
+  {
+    "name": "geopy",
+    "repo": "AmmarBasha2011/apl-geopy",
+    "title": "مكتبة geopy: الإحداثيات"
+  },
+  {
+    "name": "ply",
+    "repo": "AmmarBasha2011/apl-ply",
+    "title": "مكتبة ply: محلل لغات"
+  },
+  {
+    "name": "pyproj",
+    "repo": "AmmarBasha2011/apl-pyproj",
+    "title": "مكتبة pyproj: الإسقاطات الجغرافية"
+  },
+  {
+    "name": "autopep8",
+    "repo": "AmmarBasha2011/apl-autopep8",
+    "title": "مكتبة autopep8: تنسيق بايثون"
+  },
+  {
+    "name": "markdown2",
+    "repo": "AmmarBasha2011/apl-markdown2",
+    "title": "مكتبة markdown2: ماركداون إلى HTML"
+  },
+  {
+    "name": "twine",
+    "repo": "AmmarBasha2011/apl-twine",
+    "title": "مكتبة twine: نشر الحزم"
+  },
+  {
+    "name": "questionary",
+    "repo": "AmmarBasha2011/apl-questionary",
+    "title": "مكتبة questionary: أسئلة تفاعلية"
+  },
+  {
+    "name": "tinydb",
+    "repo": "AmmarBasha2011/apl-tinydb",
+    "title": "مكتبة tinydb: قاعدة بيانات وثائق صغيرة"
+  },
+  {
+    "name": "responses",
+    "repo": "AmmarBasha2011/apl-responses",
+    "title": "مكتبة responses: محاكاة طلبات HTTP"
+  },
+  {
+    "name": "cerberus",
+    "repo": "AmmarBasha2011/apl-cerberus",
+    "title": "مكتبة cerberus: التحقق من القواميس"
+  },
+  {
+    "name": "selectolax",
+    "repo": "AmmarBasha2011/apl-selectolax",
+    "title": "مكتبة selectolax: محلل HTML سريع"
+  },
+  {
+    "name": "dill",
+    "repo": "AmmarBasha2011/apl-dill",
+    "title": "مكتبة dill: تسلسل متقدم"
+  },
+  {
+    "name": "png",
+    "repo": "AmmarBasha2011/apl-png",
+    "title": "مكتبة png: صور PNG"
+  },
+  {
+    "name": "inflect",
+    "repo": "AmmarBasha2011/apl-inflect",
+    "title": "مكتبة inflect: الجمع والأرقام الإنجليزية"
+  },
+  {
+    "name": "cpuinfo",
+    "repo": "AmmarBasha2011/apl-cpuinfo",
+    "title": "مكتبة cpuinfo: معلومات المعالج"
+  },
+  {
+    "name": "flask_login",
+    "repo": "AmmarBasha2011/apl-flask_login",
+    "title": "مكتبة flask_login: تسجيل الدخول لفلاسك"
   }
 ]
