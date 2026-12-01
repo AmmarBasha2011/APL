@@ -71,6 +71,9 @@ Name: "{group}\APL Projects"; Filename: "{app}\apl.exe"; Parameters: "projects";
 Name: "{group}\APL Profiler"; Filename: "{app}\apl.exe"; Parameters: "profiler"; IconFilename: "{app}\icons\apl.ico"; Comment: "Which line is slow"
 Name: "{group}\APL Formatter"; Filename: "{app}\apl.exe"; Parameters: "formatter"; IconFilename: "{app}\icons\apl.ico"; Comment: "Auto-format your code"
 Name: "{group}\APL Tests"; Filename: "{app}\apl.exe"; Parameters: "tests"; IconFilename: "{app}\icons\apl.ico"; Comment: "Run your project tests"
+Name: "{group}\APL Games"; Filename: "{app}\apl.exe"; Parameters: "games"; IconFilename: "{app}\icons\apl.ico"; Comment: "Games to learn from and edit"
+Name: "{group}\APL Store"; Filename: "{app}\apl.exe"; Parameters: "store"; IconFilename: "{app}\icons\apl.ico"; Comment: "Libraries and ready projects"
+Name: "{group}\APL Update"; Filename: "{app}\apl.exe"; Parameters: "update-app"; IconFilename: "{app}\icons\apl.ico"; Comment: "What is new and library updates"
 Name: "{group}\Uninstall APL"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\APL REPL"; Filename: "{app}\apl.exe"; Parameters: "repl"; IconFilename: "{app}\icons\repl.ico"; Tasks: desktopicon
 
