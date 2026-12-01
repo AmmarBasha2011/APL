@@ -47,7 +47,7 @@
     },
     {
       "path": "core/apps/packager.py",
-      "bytes": 6488
+      "bytes": 6943
     },
     {
       "path": "core/apps/playground.py",
@@ -95,7 +95,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 74818
+      "bytes": 76726
     },
     {
       "path": "core/console_bidi.py",
@@ -218,6 +218,10 @@
       "bytes": 5377
     },
     {
+      "path": "core/standalone.py",
+      "bytes": 2483
+    },
+    {
       "path": "core/testing.py",
       "bytes": 5735
     },
@@ -226,6 +230,6 @@
       "bytes": 52338
     }
   ],
-  "total_bytes": 607354,
-  "sha256": "82941dfa83c08ea7ef3b1ed76a349acca1595b21e53fc9a5a9bc989efe668206"
+  "total_bytes": 612200,
+  "sha256": "6f2c61d48f0b0d912a1dba309fbb24f69406f917330eb0956b27ffdd6e21fb4e"
 }
