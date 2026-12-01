@@ -87,9 +87,17 @@ with tempfile.TemporaryDirectory() as folder:
 class _E:
     def __init__(self, delta=0, num=0):
         self.delta, self.num = delta, num
-check("wheel down on windows", gui.wheel_notches(_E(delta=-120)) == 1.0)
-check("wheel up on windows", gui.wheel_notches(_E(delta=120)) == -1.0)
-check("touchpad small delta is fractional", abs(gui.wheel_notches(_E(delta=-30))) < 1.0)
+import sys as _sys
+_real_platform = _sys.platform
+try:
+    _sys.platform = "win32"   # the maths depends on the OS: pin it so the test means the same everywhere
+    check("wheel down on windows", gui.wheel_notches(_E(delta=-120)) == 1.0)
+    check("wheel up on windows", gui.wheel_notches(_E(delta=120)) == -1.0)
+    check("touchpad small delta is fractional", abs(gui.wheel_notches(_E(delta=-30))) < 1.0)
+    _sys.platform = "darwin"
+    check("wheel down on macOS", gui.wheel_notches(_E(delta=-3)) == 1.0)
+finally:
+    _sys.platform = _real_platform
 check("x11 buttons", gui.wheel_notches(_E(num=4)) == -1.0 and gui.wheel_notches(_E(num=5)) == 1.0)
 check("ar is cached", gui.ar("مرحبا hello") is gui.ar("مرحبا hello"))
 # the benchmark runs in its own process and reports JSON lines
