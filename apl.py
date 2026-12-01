@@ -11,9 +11,13 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from core.cli import main
+from core import standalone
 
 if __name__ == "__main__":
     try:
+        packed = standalone.run_embedded()
+        if packed is not None:
+            raise SystemExit(packed)
         raise SystemExit(main())
     except BrokenPipeError:
         # `python apl.py help | head` closes the pipe early: exit quietly
