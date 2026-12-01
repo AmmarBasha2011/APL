@@ -713,5 +713,255 @@
     "name": "charts",
     "repo": "AmmarBasha2011/apl-charts",
     "title": "مكتبة charts: رسوم بيانية بسيطة بالعربي (SVG)"
+  },
+  {
+    "name": "dnspython",
+    "repo": "AmmarBasha2011/apl-dnspython",
+    "title": "مكتبة dnspython: استعلامات DNS"
+  },
+  {
+    "name": "fpdf",
+    "repo": "AmmarBasha2011/apl-fpdf",
+    "title": "مكتبة fpdf: إنشاء ملفات PDF"
+  },
+  {
+    "name": "docx",
+    "repo": "AmmarBasha2011/apl-docx",
+    "title": "مكتبة docx: ملفات وورد"
+  },
+  {
+    "name": "lxml",
+    "repo": "AmmarBasha2011/apl-lxml",
+    "title": "مكتبة lxml: معالجة XML و HTML"
+  },
+  {
+    "name": "boltons",
+    "repo": "AmmarBasha2011/apl-boltons",
+    "title": "مكتبة boltons: أدوات بايثون إضافية"
+  },
+  {
+    "name": "werkzeug",
+    "repo": "AmmarBasha2011/apl-werkzeug",
+    "title": "مكتبة werkzeug: أدوات الويب"
+  },
+  {
+    "name": "pypdf",
+    "repo": "AmmarBasha2011/apl-pypdf",
+    "title": "مكتبة pypdf: ملفات PDF"
+  },
+  {
+    "name": "mistune",
+    "repo": "AmmarBasha2011/apl-mistune",
+    "title": "مكتبة mistune: محلل ماركداون سريع"
+  },
+  {
+    "name": "xlsxwriter",
+    "repo": "AmmarBasha2011/apl-xlsxwriter",
+    "title": "مكتبة xlsxwriter: كتابة ملفات إكسل"
+  },
+  {
+    "name": "babel",
+    "repo": "AmmarBasha2011/apl-babel",
+    "title": "مكتبة babel: الترجمة والتدويل"
+  },
+  {
+    "name": "netaddr",
+    "repo": "AmmarBasha2011/apl-netaddr",
+    "title": "مكتبة netaddr: عناوين الشبكة"
+  },
+  {
+    "name": "pyflakes",
+    "repo": "AmmarBasha2011/apl-pyflakes",
+    "title": "مكتبة pyflakes: فحص أخطاء بايثون"
+  },
+  {
+    "name": "pexpect",
+    "repo": "AmmarBasha2011/apl-pexpect",
+    "title": "مكتبة pexpect: التحكم في البرامج التفاعلية"
+  },
+  {
+    "name": "tomlkit",
+    "repo": "AmmarBasha2011/apl-tomlkit",
+    "title": "مكتبة tomlkit: TOML مع حفظ التنسيق"
+  },
+  {
+    "name": "qrcode",
+    "repo": "AmmarBasha2011/apl-qrcode",
+    "title": "مكتبة qrcode: رموز QR"
+  },
+  {
+    "name": "markdown_it",
+    "repo": "AmmarBasha2011/apl-markdown_it",
+    "title": "مكتبة markdown_it: محلل ماركداون"
+  },
+  {
+    "name": "cssselect",
+    "repo": "AmmarBasha2011/apl-cssselect",
+    "title": "مكتبة cssselect: محددات CSS"
+  },
+  {
+    "name": "html5lib",
+    "repo": "AmmarBasha2011/apl-html5lib",
+    "title": "مكتبة html5lib: محلل HTML5"
+  },
+  {
+    "name": "isort",
+    "repo": "AmmarBasha2011/apl-isort",
+    "title": "مكتبة isort: ترتيب الاستيراد"
+  },
+  {
+    "name": "jwt",
+    "repo": "AmmarBasha2011/apl-jwt",
+    "title": "مكتبة jwt: رموز JWT"
+  },
+  {
+    "name": "chardet",
+    "repo": "AmmarBasha2011/apl-chardet",
+    "title": "مكتبة chardet: كشف ترميز النص"
+  },
+  {
+    "name": "humanfriendly",
+    "repo": "AmmarBasha2011/apl-humanfriendly",
+    "title": "مكتبة humanfriendly: تنسيق مقروء للبشر"
+  },
+  {
+    "name": "pycodestyle",
+    "repo": "AmmarBasha2011/apl-pycodestyle",
+    "title": "مكتبة pycodestyle: أسلوب كود بايثون"
+  },
+  {
+    "name": "toolz",
+    "repo": "AmmarBasha2011/apl-toolz",
+    "title": "مكتبة toolz: أدوات البرمجة الوظيفية"
+  },
+  {
+    "name": "jmespath",
+    "repo": "AmmarBasha2011/apl-jmespath",
+    "title": "مكتبة jmespath: استعلام JSON"
+  },
+  {
+    "name": "cachecontrol",
+    "repo": "AmmarBasha2011/apl-cachecontrol",
+    "title": "مكتبة cachecontrol: تخزين مؤقت لـ HTTP"
+  },
+  {
+    "name": "coloredlogs",
+    "repo": "AmmarBasha2011/apl-coloredlogs",
+    "title": "مكتبة coloredlogs: سجلات ملونة"
+  },
+  {
+    "name": "pyfiglet",
+    "repo": "AmmarBasha2011/apl-pyfiglet",
+    "title": "مكتبة pyfiglet: الكتابة الفنية بالحروف"
+  },
+  {
+    "name": "ftfy",
+    "repo": "AmmarBasha2011/apl-ftfy",
+    "title": "مكتبة ftfy: إصلاح النصوص التالفة"
+  },
+  {
+    "name": "prettytable",
+    "repo": "AmmarBasha2011/apl-prettytable",
+    "title": "مكتبة prettytable: جداول نصية جميلة"
+  },
+  {
+    "name": "wrapt",
+    "repo": "AmmarBasha2011/apl-wrapt",
+    "title": "مكتبة wrapt: المغلفات والديكورات"
+  },
+  {
+    "name": "itsdangerous",
+    "repo": "AmmarBasha2011/apl-itsdangerous",
+    "title": "مكتبة itsdangerous: التوقيع الآمن للبيانات"
+  },
+  {
+    "name": "msgpack",
+    "repo": "AmmarBasha2011/apl-msgpack",
+    "title": "مكتبة msgpack: ترميز MessagePack"
+  },
+  {
+    "name": "pytz",
+    "repo": "AmmarBasha2011/apl-pytz",
+    "title": "مكتبة pytz: المناطق الزمنية"
+  },
+  {
+    "name": "wcwidth",
+    "repo": "AmmarBasha2011/apl-wcwidth",
+    "title": "مكتبة wcwidth: عرض الحروف في الطرفية"
+  },
+  {
+    "name": "dotenv",
+    "repo": "AmmarBasha2011/apl-dotenv",
+    "title": "مكتبة dotenv: ملفات البيئة"
+  },
+  {
+    "name": "w3lib",
+    "repo": "AmmarBasha2011/apl-w3lib",
+    "title": "مكتبة w3lib: أدوات الويب"
+  },
+  {
+    "name": "docopt",
+    "repo": "AmmarBasha2011/apl-docopt",
+    "title": "مكتبة docopt: واجهات سطر الأوامر"
+  },
+  {
+    "name": "distro",
+    "repo": "AmmarBasha2011/apl-distro",
+    "title": "مكتبة distro: توزيعة لينكس"
+  },
+  {
+    "name": "toml",
+    "repo": "AmmarBasha2011/apl-toml",
+    "title": "مكتبة toml: ملفات TOML"
+  },
+  {
+    "name": "idna",
+    "repo": "AmmarBasha2011/apl-idna",
+    "title": "مكتبة idna: أسماء النطاقات الدولية"
+  },
+  {
+    "name": "shortuuid",
+    "repo": "AmmarBasha2011/apl-shortuuid",
+    "title": "مكتبة shortuuid: معرفات قصيرة"
+  },
+  {
+    "name": "jsonpatch",
+    "repo": "AmmarBasha2011/apl-jsonpatch",
+    "title": "مكتبة jsonpatch: ترقيع JSON"
+  },
+  {
+    "name": "zipp",
+    "repo": "AmmarBasha2011/apl-zipp",
+    "title": "مكتبة zipp: مسارات ملفات ZIP"
+  },
+  {
+    "name": "bidict",
+    "repo": "AmmarBasha2011/apl-bidict",
+    "title": "مكتبة bidict: قواميس ثنائية الاتجاه"
+  },
+  {
+    "name": "mccabe",
+    "repo": "AmmarBasha2011/apl-mccabe",
+    "title": "مكتبة mccabe: تعقيد الكود"
+  },
+  {
+    "name": "markupsafe",
+    "repo": "AmmarBasha2011/apl-markupsafe",
+    "title": "مكتبة markupsafe: نصوص HTML الآمنة"
+  },
+  {
+    "name": "parse",
+    "repo": "AmmarBasha2011/apl-parse",
+    "title": "مكتبة parse: التحليل بقوالب النصوص"
+  },
+  {
+    "name": "simplejson",
+    "repo": "AmmarBasha2011/apl-simplejson",
+    "title": "مكتبة simplejson: JSON بسيط"
+  },
+  {
+    "name": "emoji",
+    "repo": "AmmarBasha2011/apl-emoji",
+    "title": "مكتبة emoji: الإيموجي"
   }
 ]
