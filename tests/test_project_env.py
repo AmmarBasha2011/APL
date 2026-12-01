@@ -43,7 +43,7 @@ def main() -> int:
     work = Path(tempfile.mkdtemp(prefix="apl-env-test-"))
     home = work / "userhome"
     home.mkdir()
-    env = dict(os.environ, APL_HOME=str(work / "apl-home"), HOME=str(home))
+    env = dict(os.environ, APL_HOME=str(work / "apl-home"), HOME=str(home), USERPROFILE=str(home))
 
     def run(args, cwd):
         return subprocess.run([sys.executable, str(APL), *args], cwd=str(cwd), env=env,
