@@ -95,6 +95,8 @@ _LOGICAL_PATTERNS = [
     (re.compile(r"(?<![\w\u0600-\u06FF])في(?![\w\u0600-\u06FF])"), "in"),
     # فلترة داخل القوائم: [س لكل س في نطاق(9) لو س % 2 == 0]
     (re.compile(r"(?<=[\w\)\]\u0600-\u06FF])\s+لو\s+"), " if "),
+    # async/await:  س = ترقب ف()  ->  s = await f()
+    (re.compile(r"(?<![\w\u0600-\u06FF])ترقب(?![\w\u0600-\u06FF])"), "await"),
 ]
 
 # Keyword arguments - حجج الكلمات المفتاحية
