@@ -95,7 +95,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 72674
+      "bytes": 74818
     },
     {
       "path": "core/console_bidi.py",
@@ -111,7 +111,7 @@
     },
     {
       "path": "core/libraries/registry.py",
-      "bytes": 13790
+      "bytes": 14068
     },
     {
       "path": "core/library_catalog.py",
@@ -124,6 +124,10 @@
     {
       "path": "core/pipnames.py",
       "bytes": 2692
+    },
+    {
+      "path": "core/project.py",
+      "bytes": 4249
     },
     {
       "path": "core/pyenv.py",
@@ -139,7 +143,7 @@
     },
     {
       "path": "core/runner/cache.py",
-      "bytes": 10231
+      "bytes": 10153
     },
     {
       "path": "core/runner/compiler.py",
@@ -222,6 +226,6 @@
       "bytes": 52031
     }
   ],
-  "total_bytes": 596685,
-  "sha256": "ec26c4e6a28aa46f8c8f8eb9045fdf4c7af99c322a3ed2474d1e18fb837b4348"
+  "total_bytes": 603278,
+  "sha256": "5fbf0a31908416e7c0064363c768e78708d31ee0357722d8fa63f064d3f64f88"
 }
