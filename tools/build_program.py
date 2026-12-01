@@ -30,6 +30,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+sys.path.insert(0, str(ROOT / 'tools'))
+from app_modules import hidden_imports  # noqa: E402
+
 #: Imported by the _RUNTIME prologue in core/runner/runtime.py (a string, so
 #: PyInstaller cannot see these imports).
 RUNTIME_MODULES = ['sys', 'builtins', 'pathlib', 'zoneinfo', 'decimal',
@@ -73,7 +76,7 @@ def command(entry: Path, name: str, work: Path, dist: Path) -> list[str]:
             '--distpath', str(dist), '--workpath', str(work / 'build'),
             '--specpath', str(work),
             '--add-data', f'{core}{os.pathsep}core']
-    for module in RUNTIME_MODULES:
+    for module in RUNTIME_MODULES + hidden_imports():
         args += ['--hidden-import', module]
     args.append(str(entry))
     return args

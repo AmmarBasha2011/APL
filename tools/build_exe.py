@@ -26,13 +26,14 @@ DATA = ROOT / 'core' / 'libraries'
 
 #: Imported by the _RUNTIME prologue in core/runner/runtime.py (a string, so
 #: PyInstaller cannot see these imports).
+from app_modules import hidden_imports  # noqa: E402
+
 RUNTIME_MODULES = ['sys', 'builtins', 'pathlib', 'zoneinfo', 'decimal',
                    'fractions', 'string', 'enum', 'secrets', 'getpass',
                    'operator', 'pprint']
 #: The runtime string uses these as well.
-RUNTIME_MODULES += ['core.apps', 'core.apps.web', 'core.apps.common', 'core.apps.terminal',
-                    'core.apps.docs', 'core.apps.examples', 'core.apps.bench', 'core.console_bidi',
-                    'core.apps.gui', 'core.apps.bench_tests', 'tkinter', 'tkinter.font', 'tkinter.filedialog']
+RUNTIME_MODULES += ['core.console_bidi', 'tkinter', 'tkinter.font', 'tkinter.filedialog']
+RUNTIME_MODULES += hidden_imports()
 RUNTIME_MODULES += ['datetime', 'time', 'os', 'shutil', 'json']
 
 
