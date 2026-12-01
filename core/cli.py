@@ -1542,7 +1542,7 @@ def _build(rest):
     import importlib.util
     script = Path(__file__).resolve().parent.parent / 'tools' / 'build_program.py'
     if not script.is_file():
-        return _error('أمر بناء محتاج نسخة الريبو كاملة (مجلد tools).')
+        return _build_installed(rest)
     spec = importlib.util.spec_from_file_location('apl_build_program', script)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -1575,6 +1575,46 @@ def _build(rest):
     size = outcome.get('size') or 0
     print(f'تم: {outcome["path"]} ({size // 1024} كيلوبايت)')
     print('  الملف ده بيشتغل لوحده على أي جهاز، من غير APL ومن غير بايثون.')
+    return 0
+
+
+def _build_installed(rest):
+    """`عمار بناء` from an installed APL (no repo, no PyInstaller): copy this executable
+    and append the program to it. See core/standalone.py."""
+    from core import standalone
+    name = None
+    args = []
+    index = 0
+    while index < len(rest):
+        item = rest[index]
+        if item in ('--اسم', '--name') and index + 1 < len(rest):
+            name = rest[index + 1]
+            index += 2
+            continue
+        if not item.startswith('-'):
+            args.append(item)
+        index += 1
+    if not args:
+        return _error('حدد الملف. مثال: عمار بناء برنامج.apl')
+    target = Path(args[0])
+    if not target.is_file():
+        return _error(f'مفيش ملف اسمه {target}')
+    if not getattr(sys, 'frozen', False):
+        return _error('أمر بناء محتاج نسخة الريبو كاملة (مجلد tools) أو APL المثبّت من الـexe/الـpkg.')
+    source = target.read_text(encoding='utf-8')
+    from core.runner.execution import Compilation
+    try:
+        Compilation(source, str(target))
+    except Exception as error:  # noqa: BLE001 - reported, not raised
+        return _error(f'البرنامج فيه خطأ ومش هيتحول: {error}')
+    stem = (name or target.stem).strip() or target.stem
+    output = Path.cwd() / (stem + ('.exe' if os.name == 'nt' else ''))
+    if output.resolve() == Path(sys.executable).resolve():
+        return _error('الاسم ده هو نفس ملف APL. اختار اسم تاني.')
+    standalone.pack(sys.executable, source, target.name, output)
+    print(f'تم: {output} ({output.stat().st_size // 1024} كيلوبايت)')
+    print('  الملف ده بيشتغل لوحده على أي جهاز، من غير APL ومن غير بايثون.')
+    print('  ملحوظة: بيحمل ملف البرنامج ده بس، مش الملفات التانية اللي بيستدعيها.')
     return 0
 
 
