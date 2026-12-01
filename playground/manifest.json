@@ -123,7 +123,7 @@
     },
     {
       "path": "core/pipnames.py",
-      "bytes": 2692
+      "bytes": 3041
     },
     {
       "path": "core/project.py",
@@ -234,6 +234,6 @@
       "bytes": 52338
     }
   ],
-  "total_bytes": 620672,
-  "sha256": "0e291389334cf5dace62caa187d2c7e4e2c48e2c9f0153f231f77067f0e28538"
+  "total_bytes": 621021,
+  "sha256": "3e4451734333858bdbaf73dbc9fbd5fdd929527f9f952a236551a2f9974042e7"
 }
