@@ -110,11 +110,23 @@ check("formatter counts", formatter.changed_lines("a \nb", "a\nb") == 1)
 _t = tests_app.run_tests(_d)
 check("tests app parses", _t["passed"] is not None and _t["failed"] == 0, _t)
 
+# Games, Store, Update.
+from core.apps import games, store, updater  # noqa: E402
+for _key, _game in games.GAMES.items():
+    _code, _out = games.run_game(_game[2])
+    check("game runs: " + _key, _code == 0 and _out.strip(), _out[-200:])
+_items = store.catalogue(refresh=False)
+check("store catalogue", len(_items) > 50)
+check("store search", all("num" in i["name"].lower() or "num" in (i.get("title") or "").lower() for i in store.match(_items, "num")))
+check("store empty search", len(store.match(_items, "")) == len(_items))
+check("update parses", updater.parse_releases([{"tag_name": "v1", "body": "x"}, {"draft": True, "tag_name": "d"}, "x"]) == [("v1", "v1", "x", False)])
+check("update version", bool(updater.current_version()))
+
 # A real window, when this machine has a display.
 from core.apps import gui  # noqa: E402
 if gui.tk is not None and (os.environ.get("DISPLAY") or sys.platform in ("win32", "darwin")):
     env = dict(os.environ, APL_GUI="1", PYTHONUTF8="1")
-    for app in ("studio", "playground", "debugger", "packager", "learn-app", "projects", "profiler", "formatter", "tests"):
+    for app in ("studio", "playground", "debugger", "packager", "learn-app", "projects", "profiler", "formatter", "tests", "games", "store", "update-app", "doctor"):
         done = subprocess.run([sys.executable, str(ROOT / "apl.py"), app, "--selftest"], env=env,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
         check("window opens: " + app, done.returncode == 0, done.stdout.decode("utf-8", "replace")[-300:])

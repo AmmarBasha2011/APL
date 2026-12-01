@@ -7,7 +7,8 @@ language and starts with `عمار <اسم>`. They use only the standard library
 
 #: Apps that live in their own module: name -> module.
 MODULES = {"studio": "studio", "playground": "playground", "debugger": "stepper", "packager": "packager", "learn": "learn", "projects": "projects",
-           "profiler": "profiler", "formatter": "formatter", "tests": "tests_app"}
+           "profiler": "profiler", "formatter": "formatter", "tests": "tests_app",
+           "games": "games", "store": "store", "update": "updater"}
 
 
 def launch(name, argv):
