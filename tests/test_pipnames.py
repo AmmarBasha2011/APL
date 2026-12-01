@@ -28,4 +28,9 @@ check("a version pin survives", pip_requirements(["numpy>=1.20", "numpy.char"]),
 check("google namespace packages", pip_requirements(["google.api_core.future", "google.auth.crypt"]),
       ["google-api-core", "google-auth"])
 check("a package that is only a submodule path", pip_requirements(["sphinx.addnodes", "sphinx.application"]), ["sphinx"])
+check("dotted names that are real pip packages are kept",
+      pip_requirements(["ruamel.yaml", "discord.py", "ruamel.yaml.cmdline"]),
+      ["ruamel.yaml", "discord.py", "ruamel.yaml.cmdline"])
+check("a pinned dotted pip package keeps its pin",
+      pip_requirements(["ruamel.yaml>=0.18"]), ["ruamel.yaml>=0.18"])
 sys.exit(1 if failures else 0)

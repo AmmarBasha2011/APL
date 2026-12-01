@@ -28,6 +28,11 @@ _EXTRA_STDLIB = {'annotationlib', 'compression', 'tomllib', 'idlelib',
                  'genericpath', 'ntpath', 'nturl2path', 'posixpath'}
 _SPEC = re.compile(r'^([A-Za-z0-9][A-Za-z0-9._-]*)(\[[A-Za-z0-9,._-]+\])?(.*)$')
 
+# Dotted names that are real pip packages, not submodule import paths:
+# pip_requirements(["ruamel.yaml"]) must install ruamel.yaml, not "ruamel".
+DOTTED_PIP = {'ruamel.yaml', 'ruamel.yaml.cmdline', 'discord.py',
+              'backports.zoneinfo', 'backports.cached-property'}
+
 
 def _stdlib():
     names = getattr(sys, 'stdlib_module_names', None)
@@ -48,9 +53,11 @@ def pip_requirements(requires):
         name, extras, rest = match.group(1), match.group(2) or '', match.group(3)
         parts = name.split('.')
         top = parts[0]
-        if top in stdlib:
+        if name.lower() in DOTTED_PIP:
+            package = name
+        elif top in stdlib:
             continue
-        if top == 'google' and len(parts) > 1:
+        elif top == 'google' and len(parts) > 1:
             package = GOOGLE_TO_PIP.get(parts[1], 'googleapis-common-protos')
         elif len(parts) > 1 and not rest:
             package = IMPORT_TO_PIP.get(top, top)       # a submodule path
