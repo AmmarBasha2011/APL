@@ -291,6 +291,18 @@ def transpile_line(line: str) -> str:
             return f"{indent}@property\n{indent}def {name}(ذات):"
         return f"{indent}@property {rest}"
 
+    # Async function:  دالة_غير_متزامنة اسم(...):  ->  async def اسم(...):
+    # Paired with the inline keyword ترقب (await) in patterns._LOGICAL_PATTERNS.
+    if _kw(stripped, "دالة_غير_متزامنة"):
+        rest = stripped[len("دالة_غير_متزامنة"):].strip()
+        if not rest or rest.startswith("("):
+            # nameless "دالة_غير_متزامنة(...)" is not a valid definition
+            return f"{indent}pass"
+        # Translate type hints in function signature
+        for arabic_type, english_type in _TYPE_NAMES.items():
+            rest = re.sub(rf':\s*{arabic_type}(?=[^\w])', f': {english_type}', rest)
+            rest = re.sub(rf'->\s*{arabic_type}(?=[^\w])', f'-> {english_type}', rest)
+        return f"{indent}async def {rest}"
     if ((stripped.startswith("دالة_") or stripped.startswith("_apl_udf_دالة_"))
             and "(" in stripped) or stripped.startswith("دالة ") \
             or (stripped.startswith("دالة(") and False):

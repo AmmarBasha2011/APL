@@ -20,6 +20,7 @@ _USER_NAME_PATTERNS = (
     r"^\s*(?:async\s+)?def\s+([^\s(:]+)",
     r"^\s*class\s+([^\s(:]+)",
     r"^\s*دالة\s+([^\s(]+)",
+    r"^\s*دالة_غير_متزامنة\s+([^\s(]+)",
     r"^\s*دالة_([^\s(]+)\s*\(",
     r"^\s*صنف\s+([^\s(:]+)",
     r"^\s*(?:المتغير|عام\s+المتغير|خاص\s+المتغير)\s+([^\s=]+)",
@@ -101,7 +102,14 @@ def _transpile(source: str) -> str:
             # "دالة اسم(...)"  -> the identifier is "اسم"
             # "دالة_فيب(...)": the identifier is دالة_فيب -> protect "فيب" and re-add prefix
             # "دالة مربع(...)":  the identifier is مربع
-            if _s.startswith("دالة_"):
+            if _s.startswith("دالة_غير_متزامنة"):
+                # async def: "دالة_غير_متزامنة" is the KEYWORD; the user name
+                # follows it. Registering the keyword itself would
+                # placeholder-ise it and transpile_line would miss it.
+                _m = re.match(r"^دالة_غير_متزامنة\s+([^\s(:]+)", _s)
+                if _m:
+                    _UDF_NAMES.add(_m.group(1))
+            elif _s.startswith("دالة_"):
                 _m = re.match(r"^دالة_([^\s(:]+)", _s)
                 # "دالة_إنشاء" is the CONSTRUCTOR keyword, not a user-defined
                 # name: registering it made the pre-pass placeholder-ise the
@@ -179,7 +187,7 @@ def _transpile(source: str) -> str:
         if line.strip() and not line.lstrip().startswith('#'):
             while _scopes and _indent <= _scopes[-1][0]:
                 _scopes.pop()
-        _signature = re.match(r"\s*(?:دالة\s+|دالة_|def\s+)[^ (]+\((.*?)\)", line)
+        _signature = re.match(r"\s*(?:دالة\s+|دالة_غير_متزامنة\s+|دالة_|async\s+def\s+|def\s+)[^ (]+\((.*?)\)", line)
         if _signature:
             _local_names = {p.split(':')[0].split('=')[0].strip().lstrip('*')
                             for p in _signature.group(1).split(',') if p.strip()}
