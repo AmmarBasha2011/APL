@@ -963,5 +963,255 @@
     "name": "emoji",
     "repo": "AmmarBasha2011/apl-emoji",
     "title": "مكتبة emoji: الإيموجي"
+  },
+  {
+    "name": "scapy",
+    "repo": "AmmarBasha2011/apl-scapy",
+    "title": "مكتبة scapy: حزم الشبكة"
+  },
+  {
+    "name": "holidays",
+    "repo": "AmmarBasha2011/apl-holidays",
+    "title": "مكتبة holidays: الإجازات الرسمية"
+  },
+  {
+    "name": "reportlab",
+    "repo": "AmmarBasha2011/apl-reportlab",
+    "title": "مكتبة reportlab: تقارير PDF"
+  },
+  {
+    "name": "mpmath",
+    "repo": "AmmarBasha2011/apl-mpmath",
+    "title": "مكتبة mpmath: رياضيات بدقة عالية"
+  },
+  {
+    "name": "dynaconf",
+    "repo": "AmmarBasha2011/apl-dynaconf",
+    "title": "مكتبة dynaconf: إدارة الإعدادات"
+  },
+  {
+    "name": "prompt_toolkit",
+    "repo": "AmmarBasha2011/apl-prompt_toolkit",
+    "title": "مكتبة prompt_toolkit: إدخال تفاعلي"
+  },
+  {
+    "name": "bitarray",
+    "repo": "AmmarBasha2011/apl-bitarray",
+    "title": "مكتبة bitarray: مصفوفات البت"
+  },
+  {
+    "name": "paramiko",
+    "repo": "AmmarBasha2011/apl-paramiko",
+    "title": "مكتبة paramiko: اتصال SSH"
+  },
+  {
+    "name": "pymysql",
+    "repo": "AmmarBasha2011/apl-pymysql",
+    "title": "مكتبة pymysql: قواعد MySQL"
+  },
+  {
+    "name": "peewee",
+    "repo": "AmmarBasha2011/apl-peewee",
+    "title": "مكتبة peewee: قواعد البيانات ORM"
+  },
+  {
+    "name": "ruamel_yaml",
+    "repo": "AmmarBasha2011/apl-ruamel_yaml",
+    "title": "مكتبة ruamel_yaml: YAML مع حفظ التعليقات"
+  },
+  {
+    "name": "alembic",
+    "repo": "AmmarBasha2011/apl-alembic",
+    "title": "مكتبة alembic: ترحيل قواعد البيانات"
+  },
+  {
+    "name": "invoke",
+    "repo": "AmmarBasha2011/apl-invoke",
+    "title": "مكتبة invoke: تنفيذ المهام"
+  },
+  {
+    "name": "xlrd",
+    "repo": "AmmarBasha2011/apl-xlrd",
+    "title": "مكتبة xlrd: قراءة إكسل القديم"
+  },
+  {
+    "name": "icalendar",
+    "repo": "AmmarBasha2011/apl-icalendar",
+    "title": "مكتبة icalendar: ملفات التقويم"
+  },
+  {
+    "name": "fire",
+    "repo": "AmmarBasha2011/apl-fire",
+    "title": "مكتبة fire: سطر أوامر تلقائي"
+  },
+  {
+    "name": "passlib",
+    "repo": "AmmarBasha2011/apl-passlib",
+    "title": "مكتبة passlib: كلمات المرور"
+  },
+  {
+    "name": "num2words",
+    "repo": "AmmarBasha2011/apl-num2words",
+    "title": "مكتبة num2words: الأرقام إلى كلمات"
+  },
+  {
+    "name": "websockets",
+    "repo": "AmmarBasha2011/apl-websockets",
+    "title": "مكتبة websockets: WebSocket"
+  },
+  {
+    "name": "pint",
+    "repo": "AmmarBasha2011/apl-pint",
+    "title": "مكتبة pint: وحدات القياس"
+  },
+  {
+    "name": "blessed",
+    "repo": "AmmarBasha2011/apl-blessed",
+    "title": "مكتبة blessed: الطرفية الملونة"
+  },
+  {
+    "name": "oauthlib",
+    "repo": "AmmarBasha2011/apl-oauthlib",
+    "title": "مكتبة oauthlib: بروتوكول OAuth"
+  },
+  {
+    "name": "gitpython",
+    "repo": "AmmarBasha2011/apl-gitpython",
+    "title": "مكتبة gitpython: مستودعات git"
+  },
+  {
+    "name": "serial",
+    "repo": "AmmarBasha2011/apl-serial",
+    "title": "مكتبة serial: المنفذ التسلسلي"
+  },
+  {
+    "name": "pyopenssl",
+    "repo": "AmmarBasha2011/apl-pyopenssl",
+    "title": "مكتبة pyopenssl: التشفير والشهادات"
+  },
+  {
+    "name": "watchdog",
+    "repo": "AmmarBasha2011/apl-watchdog",
+    "title": "مكتبة watchdog: مراقبة الملفات"
+  },
+  {
+    "name": "langdetect",
+    "repo": "AmmarBasha2011/apl-langdetect",
+    "title": "مكتبة langdetect: كشف لغة النص"
+  },
+  {
+    "name": "pynacl",
+    "repo": "AmmarBasha2011/apl-pynacl",
+    "title": "مكتبة pynacl: تشفير NaCl"
+  },
+  {
+    "name": "joblib",
+    "repo": "AmmarBasha2011/apl-joblib",
+    "title": "مكتبة joblib: الحفظ والتوازي"
+  },
+  {
+    "name": "phonenumbers",
+    "repo": "AmmarBasha2011/apl-phonenumbers",
+    "title": "مكتبة phonenumbers: أرقام الهواتف"
+  },
+  {
+    "name": "paho_mqtt",
+    "repo": "AmmarBasha2011/apl-paho_mqtt",
+    "title": "مكتبة paho_mqtt: بروتوكول MQTT"
+  },
+  {
+    "name": "imageio",
+    "repo": "AmmarBasha2011/apl-imageio",
+    "title": "مكتبة imageio: قراءة وكتابة الصور"
+  },
+  {
+    "name": "mako",
+    "repo": "AmmarBasha2011/apl-mako",
+    "title": "مكتبة mako: قوالب النصوص"
+  },
+  {
+    "name": "apscheduler",
+    "repo": "AmmarBasha2011/apl-apscheduler",
+    "title": "مكتبة apscheduler: جدولة متقدمة"
+  },
+  {
+    "name": "svgwrite",
+    "repo": "AmmarBasha2011/apl-svgwrite",
+    "title": "مكتبة svgwrite: رسم SVG"
+  },
+  {
+    "name": "httpx",
+    "repo": "AmmarBasha2011/apl-httpx",
+    "title": "مكتبة httpx: عميل HTTP"
+  },
+  {
+    "name": "textblob",
+    "repo": "AmmarBasha2011/apl-textblob",
+    "title": "مكتبة textblob: معالجة النصوص"
+  },
+  {
+    "name": "jsonpickle",
+    "repo": "AmmarBasha2011/apl-jsonpickle",
+    "title": "مكتبة jsonpickle: تسلسل الكائنات إلى JSON"
+  },
+  {
+    "name": "bitstring",
+    "repo": "AmmarBasha2011/apl-bitstring",
+    "title": "مكتبة bitstring: سلاسل البت"
+  },
+  {
+    "name": "typer",
+    "repo": "AmmarBasha2011/apl-typer",
+    "title": "مكتبة typer: أوامر الطرفية"
+  },
+  {
+    "name": "pendulum",
+    "repo": "AmmarBasha2011/apl-pendulum",
+    "title": "مكتبة pendulum: التواريخ والأوقات"
+  },
+  {
+    "name": "marshmallow",
+    "repo": "AmmarBasha2011/apl-marshmallow",
+    "title": "مكتبة marshmallow: تسلسل وتحقق الكائنات"
+  },
+  {
+    "name": "cattrs",
+    "repo": "AmmarBasha2011/apl-cattrs",
+    "title": "مكتبة cattrs: تحويل الكائنات"
+  },
+  {
+    "name": "aiofiles",
+    "repo": "AmmarBasha2011/apl-aiofiles",
+    "title": "مكتبة aiofiles: ملفات غير متزامنة"
+  },
+  {
+    "name": "diskcache",
+    "repo": "AmmarBasha2011/apl-diskcache",
+    "title": "مكتبة diskcache: تخزين مؤقت على القرص"
+  },
+  {
+    "name": "voluptuous",
+    "repo": "AmmarBasha2011/apl-voluptuous",
+    "title": "مكتبة voluptuous: التحقق من البيانات"
+  },
+  {
+    "name": "rapidfuzz",
+    "repo": "AmmarBasha2011/apl-rapidfuzz",
+    "title": "مكتبة rapidfuzz: المطابقة الضبابية"
+  },
+  {
+    "name": "configobj",
+    "repo": "AmmarBasha2011/apl-configobj",
+    "title": "مكتبة configobj: ملفات الإعداد"
+  },
+  {
+    "name": "alive_progress",
+    "repo": "AmmarBasha2011/apl-alive_progress",
+    "title": "مكتبة alive_progress: أشرطة التقدم"
+  },
+  {
+    "name": "intervaltree",
+    "repo": "AmmarBasha2011/apl-intervaltree",
+    "title": "مكتبة intervaltree: أشجار الفترات"
   }
 ]
