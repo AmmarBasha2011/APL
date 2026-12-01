@@ -259,6 +259,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/download-artifact@v4
         with:
@@ -271,6 +273,13 @@ jobs:
           cp artifacts/*/* out/
           (cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
 
+      - name: ملاحظات الإصدار من التغييرات الفعلية
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+          python3 tools/release_notes.py "${{ inputs.release_tag }}" > notes.md
+          cat notes.md
+
       - name: نشر الـ Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -280,4 +289,4 @@ jobs:
             --target "${{ github.sha }}" \
             --title "APL ${{ inputs.release_tag }} (Alpha)" \
             --prerelease \
-            --notes "نسخة Alpha: أكيد فيها أخطاء. مثبّتات حقيقية: ويندوز (APL-Setup .exe)، لينكس (.deb)، وماك (.pkg لـ Apple Silicon وIntel). كلها بتضيف apl وعمار للـ PATH وبتعمل 6 برامج بأيقونات: Terminal وREPL وLibraries وDocs وExamples وBenchmark. المثبّتات غير موقّعة، واتجربت في CI بس ومحدش جربها بإيده (ويندوز: SmartScreen يطلب Run anyway، ماك: كليك يمين ثم Open)."
+            --notes-file notes.md
