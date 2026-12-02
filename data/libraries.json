@@ -164,6 +164,11 @@
     "title": "مكتبة asyncssh للغة APL"
   },
   {
+    "name": "asyncua",
+    "repo": "AmmarBasha2011/apl-asyncua",
+    "title": "مكتبة asyncua للغة APL"
+  },
+  {
     "name": "authlib",
     "repo": "AmmarBasha2011/apl-authlib",
     "title": "مكتبة authlib للغة APL"
@@ -302,6 +307,11 @@
     "name": "camelot",
     "repo": "AmmarBasha2011/apl-camelot",
     "title": "مكتبة camelot للغة APL"
+  },
+  {
+    "name": "casadi",
+    "repo": "AmmarBasha2011/apl-casadi",
+    "title": "مكتبة casadi للغة APL"
   },
   {
     "name": "cassandra",
@@ -678,6 +688,11 @@
     "title": "مكتبة evaluate للغة APL"
   },
   {
+    "name": "evdev",
+    "repo": "AmmarBasha2011/apl-evdev",
+    "title": "مكتبة evdev للغة APL"
+  },
+  {
     "name": "eventlet",
     "repo": "AmmarBasha2011/apl-eventlet",
     "title": "مكتبة eventlet للغة APL"
@@ -876,6 +891,11 @@
     "name": "gunicorn",
     "repo": "AmmarBasha2011/apl-gunicorn",
     "title": "مكتبة gunicorn للغة APL"
+  },
+  {
+    "name": "guppy3",
+    "repo": "AmmarBasha2011/apl-guppy3",
+    "title": "مكتبة guppy3 للغة APL"
   },
   {
     "name": "h5py",
@@ -1436,6 +1456,11 @@
     "title": "مكتبة nltk_ext للغة APL"
   },
   {
+    "name": "nuitka",
+    "repo": "AmmarBasha2011/apl-nuitka",
+    "title": "مكتبة nuitka للغة APL"
+  },
+  {
     "name": "num2words",
     "repo": "AmmarBasha2011/apl-num2words",
     "title": "مكتبة num2words: الأرقام إلى كلمات"
@@ -1479,6 +1504,11 @@
     "name": "openai",
     "repo": "AmmarBasha2011/apl-openai",
     "title": "مكتبة openai للغة APL"
+  },
+  {
+    "name": "openmdao",
+    "repo": "AmmarBasha2011/apl-openmdao",
+    "title": "مكتبة openmdao للغة APL"
   },
   {
     "name": "openpyxl_ext",
@@ -1539,6 +1569,11 @@
     "name": "paho_mqtt",
     "repo": "AmmarBasha2011/apl-paho_mqtt",
     "title": "مكتبة paho_mqtt: بروتوكول MQTT"
+  },
+  {
+    "name": "pandapower",
+    "repo": "AmmarBasha2011/apl-pandapower",
+    "title": "مكتبة pandapower للغة APL"
   },
   {
     "name": "pandas_ext",
@@ -1645,6 +1680,11 @@
     "title": "مكتبة pint: وحدات القياس"
   },
   {
+    "name": "pipenv",
+    "repo": "AmmarBasha2011/apl-pipenv",
+    "title": "مكتبة pipenv للغة APL"
+  },
+  {
     "name": "pkgs_ext1",
     "repo": "AmmarBasha2011/apl-pkgs_ext1",
     "title": "مكتبة pkgs_ext1 للغة APL"
@@ -1688,6 +1728,11 @@
     "name": "png",
     "repo": "AmmarBasha2011/apl-png",
     "title": "مكتبة png: صور PNG"
+  },
+  {
+    "name": "poetry",
+    "repo": "AmmarBasha2011/apl-poetry",
+    "title": "مكتبة poetry للغة APL"
   },
   {
     "name": "polars",
@@ -1814,6 +1859,11 @@
     "title": "مكتبة pygad للغة APL"
   },
   {
+    "name": "pygame",
+    "repo": "AmmarBasha2011/apl-pygame",
+    "title": "مكتبة pygame للغة APL"
+  },
+  {
     "name": "pygdeep",
     "repo": "AmmarBasha2011/apl-pygdeep",
     "title": "مكتبة pygdeep للغة APL"
@@ -1859,6 +1909,11 @@
     "title": "مكتبة pymongo: قاعدة MongoDB"
   },
   {
+    "name": "pymoo",
+    "repo": "AmmarBasha2011/apl-pymoo",
+    "title": "مكتبة pymoo للغة APL"
+  },
+  {
     "name": "pympler",
     "repo": "AmmarBasha2011/apl-pympler",
     "title": "مكتبة pympler للغة APL"
@@ -1879,9 +1934,19 @@
     "title": "مكتبة pynacl: تشفير NaCl"
   },
   {
+    "name": "pynvml",
+    "repo": "AmmarBasha2011/apl-pynvml",
+    "title": "مكتبة pynvml للغة APL"
+  },
+  {
     "name": "pyomo",
     "repo": "AmmarBasha2011/apl-pyomo",
     "title": "مكتبة pyomo للغة APL"
+  },
+  {
+    "name": "pyopengl",
+    "repo": "AmmarBasha2011/apl-pyopengl",
+    "title": "مكتبة pyopengl للغة APL"
   },
   {
     "name": "pyopenssl",
@@ -1904,6 +1969,11 @@
     "title": "مكتبة pyproj: الإسقاطات الجغرافية"
   },
   {
+    "name": "pyqtgraph",
+    "repo": "AmmarBasha2011/apl-pyqtgraph",
+    "title": "مكتبة pyqtgraph للغة APL"
+  },
+  {
     "name": "pyrogram",
     "repo": "AmmarBasha2011/apl-pyrogram",
     "title": "مكتبة pyrogram للغة APL"
@@ -1924,14 +1994,34 @@
     "title": "مكتبة pyscf للغة APL"
   },
   {
+    "name": "pysdl2",
+    "repo": "AmmarBasha2011/apl-pysdl2",
+    "title": "مكتبة pysdl2 للغة APL"
+  },
+  {
+    "name": "pyside6",
+    "repo": "AmmarBasha2011/apl-pyside6",
+    "title": "مكتبة pyside6 للغة APL"
+  },
+  {
     "name": "pysnmp",
     "repo": "AmmarBasha2011/apl-pysnmp",
     "title": "مكتبة pysnmp للغة APL"
   },
   {
+    "name": "python_xlib",
+    "repo": "AmmarBasha2011/apl-python_xlib",
+    "title": "مكتبة python_xlib للغة APL"
+  },
+  {
     "name": "pytz",
     "repo": "AmmarBasha2011/apl-pytz",
     "title": "مكتبة pytz: المناطق الزمنية"
+  },
+  {
+    "name": "pyvisa",
+    "repo": "AmmarBasha2011/apl-pyvisa",
+    "title": "مكتبة pyvisa للغة APL"
   },
   {
     "name": "pyvista",
@@ -1992,6 +2082,11 @@
     "name": "rasterio",
     "repo": "AmmarBasha2011/apl-rasterio",
     "title": "مكتبة rasterio للغة APL"
+  },
+  {
+    "name": "raylib",
+    "repo": "AmmarBasha2011/apl-raylib",
+    "title": "مكتبة raylib للغة APL"
   },
   {
     "name": "rdkit",
@@ -2108,6 +2203,11 @@
     "title": "مكتبة selenium: أتمتة المتصفح"
   },
   {
+    "name": "seleniumbase",
+    "repo": "AmmarBasha2011/apl-seleniumbase",
+    "title": "مكتبة seleniumbase للغة APL"
+  },
+  {
     "name": "sendgrid",
     "repo": "AmmarBasha2011/apl-sendgrid",
     "title": "مكتبة sendgrid للغة APL"
@@ -2126,6 +2226,11 @@
     "name": "setuptools",
     "repo": "AmmarBasha2011/apl-setuptools",
     "title": "مكتبة setuptools: بناء الحزم"
+  },
+  {
+    "name": "sfepy",
+    "repo": "AmmarBasha2011/apl-sfepy",
+    "title": "مكتبة sfepy للغة APL"
   },
   {
     "name": "shap",
@@ -2352,6 +2457,11 @@
     "title": "مكتبة taskdeep للغة APL"
   },
   {
+    "name": "tcod",
+    "repo": "AmmarBasha2011/apl-tcod",
+    "title": "مكتبة tcod للغة APL"
+  },
+  {
     "name": "telegram",
     "repo": "AmmarBasha2011/apl-telegram",
     "title": "مكتبة telegram للغة APL"
@@ -2481,6 +2591,11 @@
     "title": "مكتبة tsfresh للغة APL"
   },
   {
+    "name": "ttkbootstrap",
+    "repo": "AmmarBasha2011/apl-ttkbootstrap",
+    "title": "مكتبة ttkbootstrap للغة APL"
+  },
+  {
     "name": "tweepy",
     "repo": "AmmarBasha2011/apl-tweepy",
     "title": "مكتبة tweepy: واجهة تويتر"
@@ -2583,6 +2698,11 @@
     "name": "voluptuous",
     "repo": "AmmarBasha2011/apl-voluptuous",
     "title": "مكتبة voluptuous: التحقق من البيانات"
+  },
+  {
+    "name": "vtk",
+    "repo": "AmmarBasha2011/apl-vtk",
+    "title": "مكتبة vtk للغة APL"
   },
   {
     "name": "w3lib",
