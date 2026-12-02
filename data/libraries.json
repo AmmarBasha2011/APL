@@ -549,6 +549,11 @@
     "title": "مكتبة charts: رسوم بيانية بسيطة بالعربي (SVG)"
   },
   {
+    "name": "cheroot",
+    "repo": "AmmarBasha2011/apl-cheroot",
+    "title": "مكتبة cheroot للغة APL"
+  },
+  {
     "name": "cherrypy",
     "repo": "AmmarBasha2011/apl-cherrypy",
     "title": "مكتبة cherrypy: إطار ويب"
@@ -656,6 +661,11 @@
     "name": "construct",
     "repo": "AmmarBasha2011/apl-construct",
     "title": "مكتبة construct للغة APL"
+  },
+  {
+    "name": "couchdb",
+    "repo": "AmmarBasha2011/apl-couchdb",
+    "title": "مكتبة couchdb للغة APL"
   },
   {
     "name": "coverage",
@@ -1063,6 +1073,11 @@
     "title": "مكتبة fastapi للغة APL"
   },
   {
+    "name": "fastapi_users",
+    "repo": "AmmarBasha2011/apl-fastapi_users",
+    "title": "مكتبة fastapi_users للغة APL"
+  },
+  {
     "name": "fastavro",
     "repo": "AmmarBasha2011/apl-fastavro",
     "title": "مكتبة fastavro للغة APL"
@@ -1191,6 +1206,16 @@
     "name": "gcp_monitoring",
     "repo": "AmmarBasha2011/apl-gcp_monitoring",
     "title": "مكتبة gcp_monitoring للغة APL"
+  },
+  {
+    "name": "gcp_pubsub",
+    "repo": "AmmarBasha2011/apl-gcp_pubsub",
+    "title": "مكتبة gcp_pubsub للغة APL"
+  },
+  {
+    "name": "gcp_redis",
+    "repo": "AmmarBasha2011/apl-gcp_redis",
+    "title": "مكتبة gcp_redis للغة APL"
   },
   {
     "name": "gcp_resourcemanager",
@@ -1817,6 +1842,11 @@
     "title": "مكتبة llvmlite للغة APL"
   },
   {
+    "name": "lmdb",
+    "repo": "AmmarBasha2011/apl-lmdb",
+    "title": "مكتبة lmdb للغة APL"
+  },
+  {
     "name": "lmfit",
     "repo": "AmmarBasha2011/apl-lmfit",
     "title": "مكتبة lmfit للغة APL"
@@ -1975,6 +2005,11 @@
     "name": "mongoengine",
     "repo": "AmmarBasha2011/apl-mongoengine",
     "title": "مكتبة mongoengine: MongoDB ORM"
+  },
+  {
+    "name": "mongomock",
+    "repo": "AmmarBasha2011/apl-mongomock",
+    "title": "مكتبة mongomock للغة APL"
   },
   {
     "name": "more_itertools",
@@ -3224,6 +3259,11 @@
     "title": "مكتبة responses: محاكاة طلبات HTTP"
   },
   {
+    "name": "respx",
+    "repo": "AmmarBasha2011/apl-respx",
+    "title": "مكتبة respx للغة APL"
+  },
+  {
     "name": "returns",
     "repo": "AmmarBasha2011/apl-returns",
     "title": "مكتبة returns للغة APL"
@@ -3491,6 +3531,11 @@
     "name": "sphinx_ext",
     "repo": "AmmarBasha2011/apl-sphinx_ext",
     "title": "مكتبة sphinx_ext للغة APL"
+  },
+  {
+    "name": "splinter",
+    "repo": "AmmarBasha2011/apl-splinter",
+    "title": "مكتبة splinter للغة APL"
   },
   {
     "name": "spotipy",
