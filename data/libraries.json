@@ -10,6 +10,11 @@
     "title": "مكتبة PyPDF2 للغة APL"
   },
   {
+    "name": "ably",
+    "repo": "AmmarBasha2011/apl-ably",
+    "title": "مكتبة ably للغة APL"
+  },
+  {
     "name": "acp",
     "repo": "AmmarBasha2011/apl-acp",
     "title": "مكتبة acp للغة APL"
@@ -140,6 +145,11 @@
     "title": "مكتبة argparse للغة APL"
   },
   {
+    "name": "ariadne",
+    "repo": "AmmarBasha2011/apl-ariadne",
+    "title": "مكتبة ariadne للغة APL"
+  },
+  {
     "name": "arrow",
     "repo": "AmmarBasha2011/apl-arrow",
     "title": "مكتبة arrow — التواريخ والأوقات للغة APL",
@@ -229,6 +239,11 @@
     "title": "مكتبة azure_mgmt_datafactory للغة APL"
   },
   {
+    "name": "azure_mgmt_network",
+    "repo": "AmmarBasha2011/apl-azure_mgmt_network",
+    "title": "مكتبة azure_mgmt_network للغة APL"
+  },
+  {
     "name": "azure_mgmt_web",
     "repo": "AmmarBasha2011/apl-azure_mgmt_web",
     "title": "مكتبة azure_mgmt_web للغة APL"
@@ -267,6 +282,11 @@
     "name": "bidict",
     "repo": "AmmarBasha2011/apl-bidict",
     "title": "مكتبة bidict: قواميس ثنائية الاتجاه"
+  },
+  {
+    "name": "bigquery",
+    "repo": "AmmarBasha2011/apl-bigquery",
+    "title": "مكتبة bigquery للغة APL"
   },
   {
     "name": "biopython",
@@ -419,6 +439,16 @@
     "title": "مكتبة cerberus: التحقق من القواميس"
   },
   {
+    "name": "chalice",
+    "repo": "AmmarBasha2011/apl-chalice",
+    "title": "مكتبة chalice للغة APL"
+  },
+  {
+    "name": "chameleon",
+    "repo": "AmmarBasha2011/apl-chameleon",
+    "title": "مكتبة chameleon للغة APL"
+  },
+  {
     "name": "chardet",
     "repo": "AmmarBasha2011/apl-chardet",
     "title": "مكتبة chardet: كشف ترميز النص"
@@ -447,6 +477,11 @@
     "name": "click",
     "repo": "AmmarBasha2011/apl-click",
     "title": "مكتبة click للغة APL"
+  },
+  {
+    "name": "clickhouse_connect",
+    "repo": "AmmarBasha2011/apl-clickhouse_connect",
+    "title": "مكتبة clickhouse_connect للغة APL"
   },
   {
     "name": "clickhouse_driver",
@@ -541,6 +576,11 @@
     "name": "csv",
     "repo": "AmmarBasha2011/apl-csv",
     "title": "مكتبة csv للغة APL"
+  },
+  {
+    "name": "curio",
+    "repo": "AmmarBasha2011/apl-curio",
+    "title": "مكتبة curio للغة APL"
   },
   {
     "name": "customtkinter",
@@ -853,6 +893,11 @@
     "title": "مكتبة faker للغة APL"
   },
   {
+    "name": "fakeredis",
+    "repo": "AmmarBasha2011/apl-fakeredis",
+    "title": "مكتبة fakeredis للغة APL"
+  },
+  {
     "name": "falcon",
     "repo": "AmmarBasha2011/apl-falcon",
     "title": "مكتبة falcon: واجهات API"
@@ -953,9 +998,34 @@
     "title": "مكتبة funcy للغة APL"
   },
   {
+    "name": "gcp_aiplatform",
+    "repo": "AmmarBasha2011/apl-gcp_aiplatform",
+    "title": "مكتبة gcp_aiplatform للغة APL"
+  },
+  {
     "name": "gcp_compute",
     "repo": "AmmarBasha2011/apl-gcp_compute",
     "title": "مكتبة gcp_compute للغة APL"
+  },
+  {
+    "name": "gcp_container",
+    "repo": "AmmarBasha2011/apl-gcp_container",
+    "title": "مكتبة gcp_container للغة APL"
+  },
+  {
+    "name": "gcp_dataproc",
+    "repo": "AmmarBasha2011/apl-gcp_dataproc",
+    "title": "مكتبة gcp_dataproc للغة APL"
+  },
+  {
+    "name": "gcp_monitoring",
+    "repo": "AmmarBasha2011/apl-gcp_monitoring",
+    "title": "مكتبة gcp_monitoring للغة APL"
+  },
+  {
+    "name": "gcp_resourcemanager",
+    "repo": "AmmarBasha2011/apl-gcp_resourcemanager",
+    "title": "مكتبة gcp_resourcemanager للغة APL"
   },
   {
     "name": "gcp_run",
@@ -1121,6 +1191,11 @@
     "name": "hatch",
     "repo": "AmmarBasha2011/apl-hatch",
     "title": "مكتبة hatch للغة APL"
+  },
+  {
+    "name": "hcloud",
+    "repo": "AmmarBasha2011/apl-hcloud",
+    "title": "مكتبة hcloud للغة APL"
   },
   {
     "name": "healpy",
@@ -1387,6 +1462,11 @@
     "title": "مكتبة kafka للغة APL"
   },
   {
+    "name": "kazoo",
+    "repo": "AmmarBasha2011/apl-kazoo",
+    "title": "مكتبة kazoo للغة APL"
+  },
+  {
     "name": "kedro",
     "repo": "AmmarBasha2011/apl-kedro",
     "title": "مكتبة kedro للغة APL"
@@ -1470,6 +1550,11 @@
     "name": "linearmodels",
     "repo": "AmmarBasha2011/apl-linearmodels",
     "title": "مكتبة linearmodels للغة APL"
+  },
+  {
+    "name": "linode",
+    "repo": "AmmarBasha2011/apl-linode",
+    "title": "مكتبة linode للغة APL"
   },
   {
     "name": "litellm",
@@ -1692,6 +1777,11 @@
     "title": "مكتبة nameko للغة APL"
   },
   {
+    "name": "napalm",
+    "repo": "AmmarBasha2011/apl-napalm",
+    "title": "مكتبة napalm للغة APL"
+  },
+  {
     "name": "nats",
     "repo": "AmmarBasha2011/apl-nats",
     "title": "مكتبة nats للغة APL"
@@ -1705,6 +1795,11 @@
     "name": "nbformat",
     "repo": "AmmarBasha2011/apl-nbformat",
     "title": "مكتبة nbformat: دفاتر Jupyter"
+  },
+  {
+    "name": "ncclient",
+    "repo": "AmmarBasha2011/apl-ncclient",
+    "title": "مكتبة ncclient للغة APL"
   },
   {
     "name": "nengo",
@@ -1771,6 +1866,11 @@
     "title": "مكتبة nicegui للغة APL"
   },
   {
+    "name": "niquests",
+    "repo": "AmmarBasha2011/apl-niquests",
+    "title": "مكتبة niquests للغة APL"
+  },
+  {
     "name": "nltk_ext",
     "repo": "AmmarBasha2011/apl-nltk_ext",
     "title": "مكتبة nltk_ext للغة APL"
@@ -1829,6 +1929,11 @@
     "name": "openai",
     "repo": "AmmarBasha2011/apl-openai",
     "title": "مكتبة openai للغة APL"
+  },
+  {
+    "name": "openapi_core",
+    "repo": "AmmarBasha2011/apl-openapi_core",
+    "title": "مكتبة openapi_core للغة APL"
   },
   {
     "name": "openbabel",
@@ -2205,9 +2310,19 @@
     "title": "مكتبة pulumi_kubernetes للغة APL"
   },
   {
+    "name": "py2neo",
+    "repo": "AmmarBasha2011/apl-py2neo",
+    "title": "مكتبة py2neo للغة APL"
+  },
+  {
     "name": "py7zr",
     "repo": "AmmarBasha2011/apl-py7zr",
     "title": "مكتبة py7zr للغة APL"
+  },
+  {
+    "name": "pyairtable",
+    "repo": "AmmarBasha2011/apl-pyairtable",
+    "title": "مكتبة pyairtable للغة APL"
   },
   {
     "name": "pyarrow",
@@ -2294,6 +2409,11 @@
     "title": "مكتبة pygdeep للغة APL"
   },
   {
+    "name": "pygit2",
+    "repo": "AmmarBasha2011/apl-pygit2",
+    "title": "مكتبة pygit2 للغة APL"
+  },
+  {
     "name": "pyglet",
     "repo": "AmmarBasha2011/apl-pyglet",
     "title": "مكتبة pyglet للغة APL"
@@ -2364,6 +2484,11 @@
     "title": "مكتبة pynacl: تشفير NaCl"
   },
   {
+    "name": "pynamodb",
+    "repo": "AmmarBasha2011/apl-pynamodb",
+    "title": "مكتبة pynamodb للغة APL"
+  },
+  {
     "name": "pynvml",
     "repo": "AmmarBasha2011/apl-pynvml",
     "title": "مكتبة pynvml للغة APL"
@@ -2392,6 +2517,11 @@
     "name": "pypdf",
     "repo": "AmmarBasha2011/apl-pypdf",
     "title": "مكتبة pypdf: ملفات PDF"
+  },
+  {
+    "name": "pypika",
+    "repo": "AmmarBasha2011/apl-pypika",
+    "title": "مكتبة pypika للغة APL"
   },
   {
     "name": "pyproj",
@@ -2587,6 +2717,11 @@
     "name": "redis",
     "repo": "AmmarBasha2011/apl-redis",
     "title": "مكتبة redis للغة APL"
+  },
+  {
+    "name": "redshift",
+    "repo": "AmmarBasha2011/apl-redshift",
+    "title": "مكتبة redshift للغة APL"
   },
   {
     "name": "reflex",
@@ -2898,6 +3033,11 @@
     "title": "مكتبة starlette: إطار ويب غير متزامن"
   },
   {
+    "name": "starlette_admin",
+    "repo": "AmmarBasha2011/apl-starlette_admin",
+    "title": "مكتبة starlette_admin للغة APL"
+  },
+  {
     "name": "statistics",
     "repo": "AmmarBasha2011/apl-statistics",
     "title": "مكتبة statistics للغة APL"
@@ -2916,6 +3056,11 @@
     "name": "stdlib_ext",
     "repo": "AmmarBasha2011/apl-stdlib_ext",
     "title": "مكتبة stdlib_ext للغة APL"
+  },
+  {
+    "name": "stem",
+    "repo": "AmmarBasha2011/apl-stem",
+    "title": "مكتبة stem للغة APL"
   },
   {
     "name": "stix2",
@@ -2951,6 +3096,11 @@
     "name": "subprocess",
     "repo": "AmmarBasha2011/apl-subprocess",
     "title": "مكتبة subprocess للغة APL"
+  },
+  {
+    "name": "suds",
+    "repo": "AmmarBasha2011/apl-suds",
+    "title": "مكتبة suds للغة APL"
   },
   {
     "name": "sunpy",
@@ -3066,6 +3216,11 @@
     "title": "مكتبة threading للغة APL"
   },
   {
+    "name": "tiledb",
+    "repo": "AmmarBasha2011/apl-tiledb",
+    "title": "مكتبة tiledb للغة APL"
+  },
+  {
     "name": "time",
     "repo": "AmmarBasha2011/apl-time",
     "title": "مكتبة time للغة APL"
@@ -3179,6 +3334,11 @@
     "name": "typer",
     "repo": "AmmarBasha2011/apl-typer",
     "title": "مكتبة typer: أوامر الطرفية"
+  },
+  {
+    "name": "typesense",
+    "repo": "AmmarBasha2011/apl-typesense",
+    "title": "مكتبة typesense للغة APL"
   },
   {
     "name": "unicorn",
