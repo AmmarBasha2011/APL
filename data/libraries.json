@@ -15,6 +15,11 @@
     "title": "مكتبة ably للغة APL"
   },
   {
+    "name": "accelerate",
+    "repo": "AmmarBasha2011/apl-accelerate",
+    "title": "مكتبة accelerate للغة APL"
+  },
+  {
     "name": "acme",
     "repo": "AmmarBasha2011/apl-acme",
     "title": "مكتبة acme للغة APL"
@@ -68,6 +73,11 @@
     "name": "aiokafka",
     "repo": "AmmarBasha2011/apl-aiokafka",
     "title": "مكتبة aiokafka للغة APL"
+  },
+  {
+    "name": "albument",
+    "repo": "AmmarBasha2011/apl-albument",
+    "title": "مكتبة albument للغة APL"
   },
   {
     "name": "albumentations",
@@ -207,6 +217,11 @@
     "name": "astropy_ext",
     "repo": "AmmarBasha2011/apl-astropy_ext",
     "title": "مكتبة astropy_ext للغة APL"
+  },
+  {
+    "name": "astroquery",
+    "repo": "AmmarBasha2011/apl-astroquery",
+    "title": "مكتبة astroquery للغة APL"
   },
   {
     "name": "asyncio",
@@ -419,6 +434,11 @@
     "title": "مكتبة blessed: الطرفية الملونة"
   },
   {
+    "name": "bokeh",
+    "repo": "AmmarBasha2011/apl-bokeh",
+    "title": "مكتبة bokeh للغة APL"
+  },
+  {
     "name": "bokeh_ext",
     "repo": "AmmarBasha2011/apl-bokeh_ext",
     "title": "مكتبة bokeh_ext للغة APL"
@@ -447,6 +467,11 @@
     "name": "botocore",
     "repo": "AmmarBasha2011/apl-botocore",
     "title": "مكتبة botocore: واجهات AWS منخفضة المستوى"
+  },
+  {
+    "name": "botorch",
+    "repo": "AmmarBasha2011/apl-botorch",
+    "title": "مكتبة botorch للغة APL"
   },
   {
     "name": "bottle",
@@ -813,6 +838,11 @@
     "title": "مكتبة daphne للغة APL"
   },
   {
+    "name": "darts",
+    "repo": "AmmarBasha2011/apl-darts",
+    "title": "مكتبة darts للغة APL"
+  },
+  {
     "name": "dash",
     "repo": "AmmarBasha2011/apl-dash",
     "title": "مكتبة dash: لوحات البيانات"
@@ -1033,6 +1063,11 @@
     "title": "مكتبة dropbox للغة APL"
   },
   {
+    "name": "dspy",
+    "repo": "AmmarBasha2011/apl-dspy",
+    "title": "مكتبة dspy للغة APL"
+  },
+  {
     "name": "duckdb",
     "repo": "AmmarBasha2011/apl-duckdb",
     "title": "مكتبة duckdb: قاعدة تحليلية"
@@ -1183,6 +1218,11 @@
     "title": "مكتبة falcon: واجهات API"
   },
   {
+    "name": "fastai",
+    "repo": "AmmarBasha2011/apl-fastai",
+    "title": "مكتبة fastai للغة APL"
+  },
+  {
     "name": "fastapi",
     "repo": "AmmarBasha2011/apl-fastapi",
     "title": "مكتبة fastapi للغة APL"
@@ -1251,6 +1291,11 @@
     "name": "flatbuffers",
     "repo": "AmmarBasha2011/apl-flatbuffers",
     "title": "مكتبة flatbuffers للغة APL"
+  },
+  {
+    "name": "flax",
+    "repo": "AmmarBasha2011/apl-flax",
+    "title": "مكتبة flax للغة APL"
   },
   {
     "name": "flet",
@@ -1478,6 +1523,11 @@
     "title": "مكتبة gql للغة APL"
   },
   {
+    "name": "gradio",
+    "repo": "AmmarBasha2011/apl-gradio",
+    "title": "مكتبة gradio للغة APL"
+  },
+  {
     "name": "graphene",
     "repo": "AmmarBasha2011/apl-graphene",
     "title": "مكتبة graphene للغة APL"
@@ -1506,6 +1556,11 @@
     "name": "grpc",
     "repo": "AmmarBasha2011/apl-grpc",
     "title": "مكتبة grpc: استدعاء gRPC"
+  },
+  {
+    "name": "guidance",
+    "repo": "AmmarBasha2011/apl-guidance",
+    "title": "مكتبة guidance للغة APL"
   },
   {
     "name": "gunicorn",
@@ -1551,6 +1606,11 @@
     "name": "hatch",
     "repo": "AmmarBasha2011/apl-hatch",
     "title": "مكتبة hatch للغة APL"
+  },
+  {
+    "name": "haystack",
+    "repo": "AmmarBasha2011/apl-haystack",
+    "title": "مكتبة haystack للغة APL"
   },
   {
     "name": "hcloud",
@@ -1962,6 +2022,16 @@
     "title": "مكتبة langdetect: كشف لغة النص"
   },
   {
+    "name": "langfuse",
+    "repo": "AmmarBasha2011/apl-langfuse",
+    "title": "مكتبة langfuse للغة APL"
+  },
+  {
+    "name": "langsmith",
+    "repo": "AmmarBasha2011/apl-langsmith",
+    "title": "مكتبة langsmith للغة APL"
+  },
+  {
     "name": "lark",
     "repo": "AmmarBasha2011/apl-lark",
     "title": "مكتبة lark: محلل القواعد"
@@ -2000,6 +2070,11 @@
     "name": "lightgbm",
     "repo": "AmmarBasha2011/apl-lightgbm",
     "title": "مكتبة lightgbm للغة APL"
+  },
+  {
+    "name": "lightning",
+    "repo": "AmmarBasha2011/apl-lightning",
+    "title": "مكتبة lightning للغة APL"
   },
   {
     "name": "lime",
@@ -2466,6 +2541,11 @@
     "title": "مكتبة numpy للغة APL"
   },
   {
+    "name": "numpyro",
+    "repo": "AmmarBasha2011/apl-numpyro",
+    "title": "مكتبة numpyro للغة APL"
+  },
+  {
     "name": "oauth2client",
     "repo": "AmmarBasha2011/apl-oauth2client",
     "title": "مكتبة oauth2client للغة APL"
@@ -2626,6 +2706,11 @@
     "title": "مكتبة pandas_ext للغة APL"
   },
   {
+    "name": "pandera",
+    "repo": "AmmarBasha2011/apl-pandera",
+    "title": "مكتبة pandera للغة APL"
+  },
+  {
     "name": "panel",
     "repo": "AmmarBasha2011/apl-panel",
     "title": "مكتبة panel للغة APL"
@@ -2706,6 +2791,11 @@
     "title": "مكتبة pefile للغة APL"
   },
   {
+    "name": "peft",
+    "repo": "AmmarBasha2011/apl-peft",
+    "title": "مكتبة peft للغة APL"
+  },
+  {
     "name": "pelican",
     "repo": "AmmarBasha2011/apl-pelican",
     "title": "مكتبة pelican للغة APL"
@@ -2734,6 +2824,11 @@
     "name": "pexpect",
     "repo": "AmmarBasha2011/apl-pexpect",
     "title": "مكتبة pexpect: التحكم في البرامج التفاعلية"
+  },
+  {
+    "name": "pgmpy",
+    "repo": "AmmarBasha2011/apl-pgmpy",
+    "title": "مكتبة pgmpy للغة APL"
   },
   {
     "name": "pgzero",
@@ -3309,6 +3404,11 @@
     "title": "مكتبة pyresample للغة APL"
   },
   {
+    "name": "pyro",
+    "repo": "AmmarBasha2011/apl-pyro",
+    "title": "مكتبة pyro للغة APL"
+  },
+  {
     "name": "pyrogram",
     "repo": "AmmarBasha2011/apl-pyrogram",
     "title": "مكتبة pyrogram للغة APL"
@@ -3494,6 +3594,11 @@
     "title": "مكتبة qutip للغة APL"
   },
   {
+    "name": "ragas",
+    "repo": "AmmarBasha2011/apl-ragas",
+    "title": "مكتبة ragas للغة APL"
+  },
+  {
     "name": "random",
     "repo": "AmmarBasha2011/apl-random",
     "title": "مكتبة random للغة APL"
@@ -3596,6 +3701,11 @@
     "requires": [
       "rich"
     ]
+  },
+  {
+    "name": "river",
+    "repo": "AmmarBasha2011/apl-river",
+    "title": "مكتبة river للغة APL"
   },
   {
     "name": "robot",
@@ -3716,6 +3826,11 @@
     "name": "sendgrid",
     "repo": "AmmarBasha2011/apl-sendgrid",
     "title": "مكتبة sendgrid للغة APL"
+  },
+  {
+    "name": "sentencetrans",
+    "repo": "AmmarBasha2011/apl-sentencetrans",
+    "title": "مكتبة sentencetrans للغة APL"
   },
   {
     "name": "sentry_sdk",
@@ -4221,6 +4336,11 @@
     "title": "مكتبة torchgeo2 للغة APL"
   },
   {
+    "name": "torchmetrics",
+    "repo": "AmmarBasha2011/apl-torchmetrics",
+    "title": "مكتبة torchmetrics للغة APL"
+  },
+  {
     "name": "torchvision",
     "repo": "AmmarBasha2011/apl-torchvision",
     "title": "مكتبة torchvision للغة APL"
@@ -4279,6 +4399,11 @@
     "name": "troposphere",
     "repo": "AmmarBasha2011/apl-troposphere",
     "title": "مكتبة troposphere للغة APL"
+  },
+  {
+    "name": "tsai",
+    "repo": "AmmarBasha2011/apl-tsai",
+    "title": "مكتبة tsai للغة APL"
   },
   {
     "name": "tsfresh",
