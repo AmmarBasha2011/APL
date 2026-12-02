@@ -1,5 +1,10 @@
 [
   {
+    "name": "MDAnalysis",
+    "repo": "AmmarBasha2011/apl-MDAnalysis",
+    "title": "مكتبة MDAnalysis للغة APL"
+  },
+  {
     "name": "acp",
     "repo": "AmmarBasha2011/apl-acp",
     "title": "مكتبة acp للغة APL"
@@ -84,6 +89,11 @@
     "title": "مكتبة ase للغة APL"
   },
   {
+    "name": "astroid",
+    "repo": "AmmarBasha2011/apl-astroid",
+    "title": "مكتبة astroid للغة APL"
+  },
+  {
     "name": "astropy_ext",
     "repo": "AmmarBasha2011/apl-astropy_ext",
     "title": "مكتبة astropy_ext للغة APL"
@@ -97,6 +107,11 @@
     "name": "asyncpg",
     "repo": "AmmarBasha2011/apl-asyncpg",
     "title": "مكتبة asyncpg: PostgreSQL غير متزامن"
+  },
+  {
+    "name": "authlib",
+    "repo": "AmmarBasha2011/apl-authlib",
+    "title": "مكتبة authlib للغة APL"
   },
   {
     "name": "autopep8",
@@ -122,6 +137,11 @@
     "name": "base64",
     "repo": "AmmarBasha2011/apl-base64",
     "title": "مكتبة base64 للغة APL"
+  },
+  {
+    "name": "behave",
+    "repo": "AmmarBasha2011/apl-behave",
+    "title": "مكتبة behave للغة APL"
   },
   {
     "name": "bidict",
@@ -259,6 +279,16 @@
     "title": "مكتبة click للغة APL"
   },
   {
+    "name": "clickhouse_driver",
+    "repo": "AmmarBasha2011/apl-clickhouse_driver",
+    "title": "مكتبة clickhouse_driver للغة APL"
+  },
+  {
+    "name": "cohere",
+    "repo": "AmmarBasha2011/apl-cohere",
+    "title": "مكتبة cohere للغة APL"
+  },
+  {
     "name": "collections",
     "repo": "AmmarBasha2011/apl-collections",
     "title": "مكتبة collections للغة APL"
@@ -291,6 +321,11 @@
     "name": "configparser",
     "repo": "AmmarBasha2011/apl-configparser",
     "title": "مكتبة configparser للغة APL"
+  },
+  {
+    "name": "confluent_kafka",
+    "repo": "AmmarBasha2011/apl-confluent_kafka",
+    "title": "مكتبة confluent_kafka للغة APL"
   },
   {
     "name": "coverage",
@@ -401,6 +436,11 @@
     "name": "decouple",
     "repo": "AmmarBasha2011/apl-decouple",
     "title": "مكتبة decouple للغة APL"
+  },
+  {
+    "name": "dendropy",
+    "repo": "AmmarBasha2011/apl-dendropy",
+    "title": "مكتبة dendropy للغة APL"
   },
   {
     "name": "devtools",
@@ -618,9 +658,24 @@
     "title": "مكتبة gevent: التزامن بـ greenlets"
   },
   {
+    "name": "github",
+    "repo": "AmmarBasha2011/apl-github",
+    "title": "مكتبة github للغة APL"
+  },
+  {
+    "name": "gitlab",
+    "repo": "AmmarBasha2011/apl-gitlab",
+    "title": "مكتبة gitlab للغة APL"
+  },
+  {
     "name": "gitpython",
     "repo": "AmmarBasha2011/apl-gitpython",
     "title": "مكتبة gitpython: مستودعات git"
+  },
+  {
+    "name": "glfw",
+    "repo": "AmmarBasha2011/apl-glfw",
+    "title": "مكتبة glfw للغة APL"
   },
   {
     "name": "googleapiclient",
@@ -681,6 +736,11 @@
     "name": "huey",
     "repo": "AmmarBasha2011/apl-huey",
     "title": "مكتبة huey: مهام الخلفية"
+  },
+  {
+    "name": "huggingface_hub",
+    "repo": "AmmarBasha2011/apl-huggingface_hub",
+    "title": "مكتبة huggingface_hub للغة APL"
   },
   {
     "name": "humanfriendly",
@@ -763,6 +823,11 @@
     "title": "مكتبة invoke: تنفيذ المهام"
   },
   {
+    "name": "ipython",
+    "repo": "AmmarBasha2011/apl-ipython",
+    "title": "مكتبة ipython للغة APL"
+  },
+  {
     "name": "isort",
     "repo": "AmmarBasha2011/apl-isort",
     "title": "مكتبة isort: ترتيب الاستيراد"
@@ -840,6 +905,11 @@
     "name": "kubernetes",
     "repo": "AmmarBasha2011/apl-kubernetes",
     "title": "مكتبة kubernetes: إدارة الحاويات"
+  },
+  {
+    "name": "langchain_core",
+    "repo": "AmmarBasha2011/apl-langchain_core",
+    "title": "مكتبة langchain_core للغة APL"
   },
   {
     "name": "langdetect",
@@ -1116,6 +1186,11 @@
     "title": "مكتبة openpyxl_ext للغة APL"
   },
   {
+    "name": "opensearchpy",
+    "repo": "AmmarBasha2011/apl-opensearchpy",
+    "title": "مكتبة opensearchpy للغة APL"
+  },
+  {
     "name": "opentelemetry",
     "repo": "AmmarBasha2011/apl-opentelemetry",
     "title": "مكتبة opentelemetry: التتبع والمراقبة"
@@ -1305,6 +1380,11 @@
     "title": "مكتبة pptx: عروض باوربوينت"
   },
   {
+    "name": "praw",
+    "repo": "AmmarBasha2011/apl-praw",
+    "title": "مكتبة praw للغة APL"
+  },
+  {
     "name": "pre_commit",
     "repo": "AmmarBasha2011/apl-pre_commit",
     "title": "مكتبة pre_commit: خطافات git"
@@ -1479,6 +1559,11 @@
     "title": "مكتبة pyscf للغة APL"
   },
   {
+    "name": "pysnmp",
+    "repo": "AmmarBasha2011/apl-pysnmp",
+    "title": "مكتبة pysnmp للغة APL"
+  },
+  {
     "name": "pytz",
     "repo": "AmmarBasha2011/apl-pytz",
     "title": "مكتبة pytz: المناطق الزمنية"
@@ -1512,6 +1597,11 @@
     "name": "questionary",
     "repo": "AmmarBasha2011/apl-questionary",
     "title": "مكتبة questionary: أسئلة تفاعلية"
+  },
+  {
+    "name": "qutip",
+    "repo": "AmmarBasha2011/apl-qutip",
+    "title": "مكتبة qutip للغة APL"
   },
   {
     "name": "random",
@@ -1583,6 +1673,11 @@
     "title": "مكتبة ruamel_yaml: YAML مع حفظ التعليقات"
   },
   {
+    "name": "sanic",
+    "repo": "AmmarBasha2011/apl-sanic",
+    "title": "مكتبة sanic للغة APL"
+  },
+  {
     "name": "scapy",
     "repo": "AmmarBasha2011/apl-scapy",
     "title": "مكتبة scapy: حزم الشبكة"
@@ -1626,6 +1721,11 @@
     "name": "selenium",
     "repo": "AmmarBasha2011/apl-selenium",
     "title": "مكتبة selenium: أتمتة المتصفح"
+  },
+  {
+    "name": "sentry_sdk",
+    "repo": "AmmarBasha2011/apl-sentry_sdk",
+    "title": "مكتبة sentry_sdk للغة APL"
   },
   {
     "name": "serial",
@@ -1778,6 +1878,11 @@
     "title": "مكتبة storedeep للغة APL"
   },
   {
+    "name": "strawberry",
+    "repo": "AmmarBasha2011/apl-strawberry",
+    "title": "مكتبة strawberry للغة APL"
+  },
+  {
     "name": "streamlit",
     "repo": "AmmarBasha2011/apl-streamlit",
     "title": "مكتبة streamlit: تطبيقات البيانات"
@@ -1916,9 +2021,19 @@
     "title": "مكتبة tortoise: ORM غير متزامن"
   },
   {
+    "name": "tox",
+    "repo": "AmmarBasha2011/apl-tox",
+    "title": "مكتبة tox للغة APL"
+  },
+  {
     "name": "tqdm",
     "repo": "AmmarBasha2011/apl-tqdm",
     "title": "مكتبة tqdm للغة APL"
+  },
+  {
+    "name": "trimesh",
+    "repo": "AmmarBasha2011/apl-trimesh",
+    "title": "مكتبة trimesh للغة APL"
   },
   {
     "name": "trio",
@@ -2110,6 +2225,11 @@
     "title": "مكتبة xgboost للغة APL"
   },
   {
+    "name": "xhtml2pdf",
+    "repo": "AmmarBasha2011/apl-xhtml2pdf",
+    "title": "مكتبة xhtml2pdf للغة APL"
+  },
+  {
     "name": "xlrd",
     "repo": "AmmarBasha2011/apl-xlrd",
     "title": "مكتبة xlrd: قراءة إكسل القديم"
@@ -2128,6 +2248,11 @@
     "name": "xml",
     "repo": "AmmarBasha2011/apl-xml",
     "title": "مكتبة xml للغة APL"
+  },
+  {
+    "name": "xmlschema",
+    "repo": "AmmarBasha2011/apl-xmlschema",
+    "title": "مكتبة xmlschema للغة APL"
   },
   {
     "name": "yaml",
