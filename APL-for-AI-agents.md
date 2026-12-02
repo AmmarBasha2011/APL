@@ -1,0 +1,515 @@
+# APL for AI agents
+
+Read this whole file before you write any APL code. It teaches you the language from zero.
+Everything marked `apl` below was run and works. Blocks marked `apl-error` fail on purpose to show an error.
+
+## 1. What APL is
+
+APL ("عمار", Ammar Programming Language) is an Arabic programming language that compiles to Python and runs on it.
+You write Arabic keywords (`اطبع`, `لو`, `دالة`, `صنف`), APL turns the file into Python and runs it.
+
+Rules of thumb that explain most of the language:
+
+1. **Python is underneath.** Plain Python syntax is accepted in the same file: `if`, `for`, `def`, `class`, `import`, `try/except`, `raise`, `lambda`, f-strings, comprehensions with `for`. When an Arabic keyword does not exist, use the Python one.
+2. **Blocks use a colon and indentation**, like Python.
+3. **All Python built-ins and the whole Python standard library work.** Names like `sorted`, `sum`, `max`, `len`, `range`, `json`, `os`, `math` keep their English names. Only a fixed set of words has an Arabic spelling (listed below).
+4. **Libraries are separate.** The language core ships no vocabulary beyond that fixed set. Libraries (871 of them, one GitHub repo each, `apl-<name>`) add Arabic words for Python packages. See section 7.
+5. Arabic identifiers (variable, function and class names) are fine.
+6. Comments start with `#`.
+
+Install: download the installer from <https://github.com/AmmarBasha2011/APL/releases> (Windows `.exe`, macOS `.pkg`, Linux `.deb`, Python 3.11 is bundled), or from source: `git clone https://github.com/AmmarBasha2011/APL.git` and run `python apl.py ...` (Python 3.11 is what is tested). Once installed the command is `عمار`. From source use `python apl.py` instead of `عمار`.
+
+## 2. Commands
+
+```
+عمار شغل ملف.apl [args]       run a program (sys.argv holds the args)
+عمار شغل ملف.apl --راقب        rerun whenever the file or a neighbouring .apl changes
+عمار فحص ملف.apl               check syntax only (does not run)
+عمار فحص-الجودة ملف.apl        lint: unused import/variable, dead code
+عمار فحص-أنواع ملف.apl         check type hints (optional)
+عمار ترجمة ملف.apl             print the generated Python
+عمار -c 'اطبع("hi")'           run a snippet
+عمار طرفية                     interactive prompt (REPL)
+عمار اختبار [مسار]             run tests (see section 9)
+عمار تنسيق ملف.apl [--كتابة]   format (--كتابة writes the file)
+عمار تتبع ملف.apl              print every executed line
+عمار مصحح ملف.apl              step debugger (--توقف 3,7 sets breakpoints)
+عمار بروفايل ملف.apl           slowest lines
+عمار بناء ملف.apl [--اسم x] [--ضم مسار]   standalone executable (installed APL only)
+عمار مشروع جديد <اسم>          new project folder
+عمار مشروع تشغيل               run the project in the current folder
+عمار مكتبة بحث <كلمة>          search libraries
+عمار مكتبة تحميل <اسم>         install a library
+عمار مكتبة قائمة               installed libraries
+عمار بلاغ                      prepare a crash report (asks the user before opening a browser)
+عمار مساعدة                    full help
+```
+
+Use `عمار فحص` after every edit. It is fast and catches syntax errors without running side effects. Aliases exist in English too (`run`, `check`, `test`, `lint`, `library`).
+
+## 3. The language
+
+### Printing, variables, numbers
+
+`اطبع` prints. Parentheses are optional. The word `المتغير` before an assignment is optional.
+
+```apl
+اطبع "أهلاً بالعالم"
+المتغير س = 5
+ص = 3
+اطبع(س + ص, س * ص, س / ص, س // ص, س % ص, س ** ص)
+اطبع "a", "b"
+اطبع_بدون("بدون سطر جديد ")
+اطبع()
+اطبع(٣ + ٢)
+```
+
+Arabic-Indic digits (`٣`) are numbers, equal to `3`. Digits inside strings are left alone.
+
+### Strings and interpolation
+
+A `{name}` inside **any** string literal is replaced by the variable's value, with no `f` needed. `f"..."` also works.
+
+```apl
+اسم = "عمار"
+عمر = 25
+اطبع "أهلاً {اسم}، عمرك {عمر}"
+اطبع(f"بعد سنة: {عمر + 1}")
+اطبع("طول الاسم:", طول(اسم))
+اطبع("abc".علوي(), "  x ".تقليم(), "a,b".تقسيم(","), "-".ضم(["1", "2"]))
+اطبع("مرحبا".استبدال("ا", "ى"))
+```
+
+Careful: a `{name}` where `name` is a plain identifier is replaced, so `"{abc}"` raises a NameError when `abc` is not defined. Anything else in braces is left as it is (`"{1, 2}"`, `"{}"`, `"{x:>5}"`, `"{f(x)}"`, JSON text like `'{"a": 1}'`). That means format specs and calls are NOT evaluated in plain strings: use `f"..."` or `.format()` for them. If you need a literal `{name}`, build it with `+`, for example `chr(123) + "name}"`.
+
+### Conditions and loops
+
+```apl
+درجة = 75
+لو درجة >= 90:
+    اطبع "ممتاز"
+والا لو درجة >= 60:
+    اطبع "ناجح"
+والا:
+    اطبع "حاول تاني"
+
+لكل ع في نطاق(3):
+    اطبع ع
+
+ن = 0
+طالما ن < 3:
+    ن += 1
+    لو ن == 2:
+        اكمل
+    اطبع("ن =", ن)
+
+لكل أ في [1, 2, 3, 4]:
+    لو أ == 4:
+        توقف
+اطبع(1 if درجة > 50 else 0)
+```
+
+- `لو` = if, `والا لو` = elif, `والا` = else, `لكل ... في` = for, `طالما` = while, `توقف` = break, `اكمل` = continue.
+- Ternary is the Python form `a if cond else b`. There is no Arabic ternary.
+- Logical words: `و` (and), `أو` (or), `ليس` (not), `في` (in). `==`, `!=`, `<`, `>`, `<=`, `>=`, and `is` are as in Python.
+- Truth values: `صواب` True, `خطأ` False, `لا_شيء` None.
+
+### Lists, dictionaries, sets, comprehensions
+
+```apl
+أرقام = [1, 2, 3, 4]
+أرقام.أضف(5)
+اطبع([ع * 2 لكل ع في أرقام])
+اطبع([ع لكل ع في أرقام لو ع % 2 == 0])
+م = {"أ": 1, "ب": 2}
+م["ج"] = 3
+اطبع(م["أ"], طول(م), م.اجلب("د", 0))
+لكل مفتاح, قيمة في م.items():
+    اطبع(مفتاح, قيمة)
+اطبع({k: v for k, v in م.items() if v > 1})
+اطبع(sorted(أرقام, reverse=True), sum(أرقام), max(أرقام), min(أرقام))
+اطبع(مجموعة([1, 2]), قائمة(نطاق(3)))
+```
+
+Arabic spellings of common methods, all of which also work in English:
+
+| Arabic | Python | Arabic | Python |
+|---|---|---|---|
+| `.أضف(x)` | `.append` | `.تقسيم(s)` | `.split` |
+| `.ضم(l)` | `.join` | `.استبدال(a,b)` | `.replace` |
+| `.علوي()` `.سفلي()` | `.upper` `.lower` | `.تقليم()` | `.strip` |
+| `.بداية(x)` `.نهاية(x)` | `.startswith` `.endswith` | `.أزل(x)` | `.remove` |
+| `.وسع(l)` | `.extend` | `.أدخل(i,x)` | `.insert` |
+| `.عكس()` `.فرز()` | `.reverse` `.sort` | `.حذف()` | `.pop` |
+| `.نسخ()` | `.copy` | `.عد(x)` | `.count` |
+| `.المفاتيح()` `.القيم()` `.العناصر()` | `.keys` `.values` `.items` | `.اجلب(k, d)` | `.get` |
+| `.اتحاد` `.تقاطع` `.فرق` | `.union` `.intersection` `.difference` | `.تنسيق()` | `.format` |
+
+Type words: `صحيح` int, `نص` str, `عشري` float, `منطق` bool, `قائمة` list, `مجموعة` tuple (note: a tuple, not a set), `مصفوفة` set, `قاموس` dict, `بايت` bytes. Other helpers: `نطاق` range, `طول` len. Everything else (`sorted`, `sum`, `max`, `min`, `abs`, `enumerate`, `zip`, `isinstance`, `type`) is the English Python name.
+Constants: `ط` pi, `ه` e, `تاو` tau, `لانهائي_موجب` inf.
+
+### Functions and lambdas
+
+```apl
+دالة جمع(أ, ب=10):
+    ارجع أ + ب
+
+دالة عاملي(ن):
+    لو ن <= 1:
+        ارجع 1
+    ارجع ن * عاملي(ن - 1)
+
+دالة مجموع_الكل(*أعداد, **خيارات):
+    ارجع sum(أعداد)
+
+اطبع(جمع(1), جمع(1, 2), جمع(ب=1, أ=2), عاملي(5), مجموع_الكل(1, 2, 3))
+مضاعف = (س) => س * 2
+اطبع(مضاعف(4))
+اطبع(list(map(lambda x: x + 1, [1, 2])))
+```
+
+### Classes
+
+`صنف` = class, `دالة_إنشاء` = `__init__`, `ذات` = `self` (it is always the first parameter). Inheritance is `صنف ابن(أب):`.
+
+```apl
+صنف حيوان:
+    دالة_إنشاء(ذات, اسم):
+        ذات.اسم = اسم
+
+    دالة صوت(ذات):
+        ارجع ذات.اسم + " بيصوّت"
+
+    def __str__(self):
+        return "حيوان:" + self.اسم
+
+صنف كلب(حيوان):
+    دالة صوت(ذات):
+        ارجع ذات.اسم + ": هو هو"
+
+ك = كلب("ريكس")
+اطبع(ك.صوت())
+اطبع(isinstance(ك, حيوان), str(ك))
+```
+
+### Errors
+
+```apl
+حاول:
+    س = 1 / 0
+امسك ZeroDivisionError مثل خطأ_ما:
+    اطبع("قسمة على صفر:", خطأ_ما)
+أخيراً:
+    اطبع("خلصنا")
+
+حاول:
+    raise ValueError("قيمة غلط")
+امسك (ValueError, KeyError) مثل e:
+    اطبع("ممسوك:", e)
+```
+
+`حاول` = try, `امسك X مثل e` = except X as e, `أخيراً` = finally. To raise an error write the Python `raise` (there is no Arabic word). Do not use a bare name like `خطأ` as the exception variable name: `خطأ` means False. Pick another name (`e`, `ع`, `خطأ_ما`).
+
+Uncaught errors stop the program, go to **stderr**, are in Arabic and give the file, line and column plus a hint. Exit code is 1.
+
+### Match
+
+```apl
+س = 2
+حالة س:
+    قيمة 1:
+        اطبع("واحد")
+    قيمة 2:
+        اطبع("اتنين")
+    افتراضي:
+        اطبع("تاني")
+```
+
+### Files, input, with
+
+```apl
+استورد json, os
+بيانات = {"اسم": "عمار", "أرقام": [1, 2]}
+اكتب("/tmp/apl_guide_demo.json", json.dumps(بيانات, ensure_ascii=False))
+م = json.loads(اقرأ("/tmp/apl_guide_demo.json"))
+اطبع(م["اسم"], os.path.exists("/tmp/apl_guide_demo.json"))
+مع فتح("/tmp/apl_guide_demo.txt", "w", encoding="utf-8") مثل ف:
+    ف.write("سطر")
+اطبع(اقرأ("/tmp/apl_guide_demo.txt"))
+```
+
+`اقرأ(path)` returns the whole file as text, `اكتب(path, text)` writes it, `فتح` is `open`, `ادخل("سؤال؟ ")` reads a line from the user (blocks when stdin is empty, so avoid it in programs that must run unattended), `طلب(url)` is an HTTP fetch.
+
+### Async
+
+```apl
+استورد asyncio
+
+دالة_غير_متزامنة جلب(ن):
+    await asyncio.sleep(0)
+    ارجع ن * 2
+
+دالة_غير_متزامنة رئيسي():
+    نتائج = await asyncio.gather(جلب(1), جلب(2))
+    اطبع(نتائج)
+
+asyncio.run(رئيسي())
+```
+
+`دالة_غير_متزامنة` = `async def`, `ترقب` = `await` (the English `await` works as well).
+
+### Importing
+
+```apl
+استورد math
+من collections استورد Counter
+اطبع(math.sqrt(16), Counter("aab").most_common(1))
+```
+
+Another APL file in the same project: `استورد "مساعد.apl"`. This brings that file's names straight into the current file (no prefix). See the project example in section 8.
+
+## 4. Mistakes agents make (read this list)
+
+1. **Inventing Arabic words.** If you are not sure a word exists, use the Python word. `ارفع`, `اطلق`, `نوع(x)` do NOT exist. Raise with `raise`; type with `type(x)`; sort with `sorted`, sum with `sum`.
+2. **Ternary and dict comprehensions.** Use `a if c else b` and `{k: v for k, v in ...}` with Python's `for` and `if`. The Arabic comprehension form (`لكل ... لو`) works for lists only.
+3. **`مجموعة` is a tuple.** A set is `مصفوفة(...)` or `set(...)`.
+4. **Reusing `خطأ`** as a variable (it is False). Reusing `ط`, `ه` (pi, e) as variable names also breaks math.
+5. **Braces in strings** that look like `{name}` are interpolated. See section 3.
+6. **Parsing program output.** When a printed line contains Arabic letters, `اطبع` wraps it with invisible direction marks (U+202B before, U+202C after, plus a space) so it displays right. If a program must write exact bytes (for a file, a pipe, JSON), use `sys.stdout.write(text + "\n")` or write to a file with `اكتب`/`open`. Do not compare stdout of Arabic lines with `==` in tests; test the functions' return values instead.
+7. **Library words clash.** A library word that equals a core word or another library's word is rewritten and breaks. If a word in a library does not behave, check its README table and your imports.
+8. **Words from a library that is not installed.** The error says which library owns the word and prints the install command. Install it with `عمار مكتبة تحميل <اسم>`.
+9. **Forgetting the colon** after `لو`, `لكل`, `طالما`, `دالة`, `صنف`, `حاول`, `امسك`, `أخيراً`, `والا`.
+10. **Mixed tabs and spaces.** Use 4 spaces. `عمار فحص` warns about tabs and trailing spaces.
+11. **`ادخل` in unattended runs** hangs waiting for stdin.
+12. Case: the interpreter is case-sensitive; Arabic has no case, so `اطبع` is the only spelling.
+
+When you get a syntax error, the message shows the line, a caret, and often `هل تقصد: ...؟` (did you mean) with the closest known word. Believe it, then fix the word.
+
+## 5. Writing good APL
+
+- Put reusable code in functions, and keep a `رئيسي()` entry function or top-level script. There is no required `main` function.
+- Prefer Arabic names for your own functions and variables when the program is meant for Arabic readers, English when the code is meant to be shared with English readers. Both work.
+- Do not parse your own output. Return values from functions, test those.
+- Use the Python standard library for what APL has no word for (`json`, `csv`, `sqlite3`, `datetime`, `pathlib`, `re`, `argparse`).
+- Keep each file a few hundred lines. Split with `استورد "ملف.apl"`.
+
+## 6. Command-line arguments
+
+```apl
+استورد sys
+اسم = sys.argv[1] if len(sys.argv) > 1 else "ضيف"
+اطبع("أهلاً", اسم)
+```
+
+Run `عمار شغل prog.apl عمار` and `sys.argv[1]` is `عمار`.
+
+## 7. Libraries
+
+A library is a GitHub repo named `apl-<name>` under `AmmarBasha2011` (871 of them) that wraps a real Python package and adds Arabic words for its functions. Most programs need none. Reach for one when the user asks for a package's features (tables, dates, HTTP, data files...).
+
+```
+عمار مكتبة بحث tabulate           search by name or word
+عمار مكتبة تحميل tabulate          install (also pip-installs the Python package it wraps)
+عمار ثبت tabulate                  shorter spelling of the same command
+عمار مكتبة قائمة                   what is installed
+عمار مكتبة حذف tabulate            remove
+عمار مكتبة تحميل tabulate@1.0.0    a fixed version
+عمار مكتبة تحميل owner/repo        any GitHub repo that has an apl-library.json
+عمار مكتبة تحميل ./folder          a local folder
+عمار مكتبة تحميل <اسم> --بدون-اعتمادات   do not pip-install the Python packages
+عمار مكتبة قفل   /   عمار مكتبة استعادة   lock file in ~/.apl/lock.json / restore from it
+```
+
+After install, the library's words work in every program with no import line. The words and what they map to are in `~/.apl/libraries/<name>/README.md` (a table) and in the library repo's README `https://github.com/AmmarBasha2011/apl-<name>`. Always read that table before you use a library: use the exact Arabic word, and call it like the Python function it maps to (same arguments).
+
+Example with `tabulate` (first run `عمار مكتبة تحميل tabulate`). The words: `جدول_نصي` is `tabulate.tabulate`, `نمط_شبكة` is the `'grid'` format.
+
+```apl-library
+جدول_نصي([[1, 2], [3, 4]], headers=["أ", "ب"], tablefmt=نمط_شبكة)
+```
+
+Installing code from a library runs with the user's permissions when used, like any program. Only install libraries the user asked for or that come from `AmmarBasha2011/apl-*`. Installing does not run the library code; using it does.
+
+Make your own library: a public repo with an `apl-library.json` (`name`, `version`, `entry`, `requires`, `license`) and a Python file with tables like `MYLIB_FUNCS = {"قراءة": "json.loads"}` plus `MYLIB_PATTERN`. Full steps are in the APL README (section "إنشاء مكتبة بنفسك").
+
+## 8. Project structure
+
+`عمار مشروع جديد myproj` creates:
+
+```
+myproj/
+  main.apl            entry point (what `عمار مشروع تشغيل` runs)
+  apl.toml            name, entry, libraries = ["tabulate"]
+  اختبار_رئيسي.apl    a sample test file
+  README.md
+  .gitignore
+```
+
+`apl.toml`:
+
+```
+name = "myproj"
+entry = "main.apl"
+libraries = []
+```
+
+Typical layout for something bigger: `main.apl`, one `.apl` per concern (`مساعد.apl`, `بيانات.apl`), tests next to them named `اختبار_*.apl`, and `عمار مشروع تشغيل` or `عمار شغل main.apl` to start. `عمار مشروع بيئة` installs the project's libraries into the project instead of the machine.
+
+A small full project, `مساعد.apl`:
+
+```apl-snippet
+دالة ترحيب(اسم):
+    ارجع "أهلاً " + اسم
+```
+
+and `main.apl`:
+
+```apl-snippet
+استورد "مساعد.apl"
+اطبع(ترحيب("عمار"))
+```
+
+Run with `عمار شغل main.apl`.
+
+## 9. Tests
+
+Test files are named `اختبار_*.apl` (or `test_*.apl`, `*_اختبار.apl`, `*_test.apl`). Each function named `اختبار_*` (or `test_*`) is a test. It passes if it finishes without an error. Helpers are available in the file with no import: `تأكد`, `تأكد_يساوي(الفعلي, المتوقع)`, `تأكد_مختلف(أ, ب)`, `تأكد_خطأ(دالة, نوع)`, `تأكد_قريب(أ, ب)`, `تأكد_فيه(عنصر, مجموعة)`.
+
+`اختبار_حساب.apl`:
+
+```apl-snippet
+دالة اختبار_جمع():
+    تأكد 1 + 1 == 2
+
+دالة اختبار_يساوي():
+    تأكد_يساوي(2 * 3, 6)
+
+دالة اختبار_خطأ():
+    تأكد_خطأ(lambda: 1 / 0, ZeroDivisionError)
+```
+
+Run `عمار اختبار` in the folder. It prints `✗` and the line for each failure and ends with a count. In a normal program `تأكد(شرط)` is an assert that stops the program with an Arabic message.
+
+## 10. Full examples
+
+### A. Inventory with a class, a dict and errors
+
+```apl
+صنف مخزن:
+    دالة_إنشاء(ذات):
+        ذات.أصناف = {}
+
+    دالة أضف_صنف(ذات, اسم, كمية):
+        لو كمية <= 0:
+            raise ValueError("الكمية لازم تكون موجبة")
+        ذات.أصناف[اسم] = ذات.أصناف.get(اسم, 0) + كمية
+
+    دالة اسحب(ذات, اسم, كمية):
+        لو اسم ليس في ذات.أصناف:
+            raise KeyError(اسم)
+        لو ذات.أصناف[اسم] < كمية:
+            raise ValueError("مفيش كفاية من " + اسم)
+        ذات.أصناف[اسم] -= كمية
+
+    دالة الإجمالي(ذات):
+        ارجع sum(ذات.أصناف.values())
+
+م = مخزن()
+م.أضف_صنف("تفاح", 10)
+م.أضف_صنف("موز", 5)
+م.اسحب("تفاح", 3)
+اطبع("الإجمالي:", م.الإجمالي())
+لكل محاولة في [("موز", 9), ("برتقال", 1)]:
+    حاول:
+        م.اسحب(*محاولة)
+    امسك ValueError مثل e:
+        اطبع("رفض:", e)
+    امسك KeyError مثل e:
+        اطبع("مش موجود:", e)
+```
+
+### B. Word counter that reads a file
+
+```apl
+استورد re
+from collections import Counter
+
+النص = "ا ب ا ج ب ا"
+اكتب("/tmp/apl_guide_words.txt", النص)
+
+دالة عد_الكلمات(مسار):
+    كلمات = re.findall(r"\w+", اقرأ(مسار))
+    ارجع Counter(كلمات)
+
+عدّاد = عد_الكلمات("/tmp/apl_guide_words.txt")
+لكل كلمة, ن في عدّاد.most_common():
+    اطبع(كلمة, ن)
+```
+
+### C. A tiny command-line tool with SQLite
+
+```apl
+استورد sqlite3
+
+دالة جهّز(اتصال):
+    اتصال.execute("create table if not exists مهام (id integer primary key, نص text, تم integer default 0)")
+
+دالة أضف(اتصال, نص):
+    اتصال.execute("insert into مهام (نص) values (?)", (نص,))
+    اتصال.commit()
+
+دالة اعرض(اتصال):
+    لكل صف في اتصال.execute("select id, نص, تم from مهام order by id"):
+        علامة = "x" if صف[2] else " "
+        اطبع("[" + علامة + "]", صف[0], صف[1])
+
+اتصال = sqlite3.connect(":memory:")
+جهّز(اتصال)
+أضف(اتصال, "اشتري خبز")
+أضف(اتصال, "ذاكر APL")
+اتصال.execute("update مهام set تم = 1 where id = 1")
+اعرض(اتصال)
+```
+
+### D. JSON in, report out
+
+```apl
+استورد json
+
+طلبات = json.loads('[{"اسم": "أحمد", "مبلغ": 120}, {"اسم": "سارة", "مبلغ": 80}, {"اسم": "أحمد", "مبلغ": 30}]')
+مجاميع = {}
+لكل ط في طلبات:
+    مجاميع[ط["اسم"]] = مجاميع.get(ط["اسم"], 0) + ط["مبلغ"]
+لكل اسم, مبلغ في sorted(مجاميع.items(), key=lambda x: -x[1]):
+    اطبع(اسم, ":", مبلغ)
+اطبع("المجموع:", sum(مجاميع.values()))
+```
+
+### E. A failing program, to see the error format
+
+```apl-error
+دالة قسمة(أ, ب):
+    ارجع أ / ب
+اطبع(قسمة(1, 0))
+```
+
+The error shows `APL-ZeroDivisionError`, the file, line and column, the source line with a caret, and exit code 1.
+
+## 11. Workflow for an AI agent building an APL project
+
+1. Read this file. Run `عمار نسخة` to confirm APL is installed. If the command is missing, install it (section 1).
+2. `عمار مشروع جديد <اسم>` and `cd` into it.
+3. Decide if a library is needed. If so, `عمار مكتبة بحث <كلمة>`, install it, read its README word table.
+4. Write the code in small files. After **each** edit run `عمار فحص <ملف>`, then `عمار شغل <ملف>`.
+5. Add tests as `اختبار_*.apl` and run `عمار اختبار`. Fix until all pass.
+6. Run `عمار فحص-الجودة` for lint notes.
+7. If the user wants a single file to share: `عمار بناء main.apl --اسم برنامجي` (works from an installed APL, produces an executable that needs neither APL nor Python).
+8. When you hit a bug that looks like APL's own fault (a word rewritten wrongly, a crash in APL itself), run `عمار بلاغ`. It shows the report text and asks the user before opening a GitHub issue. Never send reports on your own.
+
+## 12. Where to look things up
+
+- Language and tools docs: <https://github.com/AmmarBasha2011/APL-Docs> (site: <https://ammarbasha2011.github.io/APL-Docs/>)
+- 2008 runnable examples, with search: <https://github.com/AmmarBasha2011/APL-Examples>, or `عمار مثال بحث <كلمة>`, `عمار مثال جرب <اسم>`
+- Try code with no install: <https://ammarbasha2011.github.io/APL/playground/>
+- Lessons in the terminal: `عمار درس` (10 short lessons)
+- Source and issues: <https://github.com/AmmarBasha2011/APL>
