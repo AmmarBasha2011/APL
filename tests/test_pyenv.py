@@ -24,18 +24,18 @@ def check(name, ok, detail=""):
 
 
 def main():
-    check("default Python is 3.14", pyenv.DEFAULT_PYTHON == "3.14")
+    check("default Python is 3.11", pyenv.DEFAULT_PYTHON == "3.11")
     assets = [{"name": n} for n in (
-        "cpython-3.14.9+20260101-x86_64-pc-windows-msvc-install_only.tar.gz",
-        "cpython-3.14.10+20261124-x86_64-pc-windows-msvc-install_only.tar.gz",
-        "cpython-3.14.10+20261124-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
-        "cpython-3.14.10+20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
-        "cpython-3.140.1+20261124-x86_64-pc-windows-msvc-install_only.tar.gz",
+        "cpython-3.11.9+20260101-x86_64-pc-windows-msvc-install_only.tar.gz",
+        "cpython-3.11.10+20261124-x86_64-pc-windows-msvc-install_only.tar.gz",
+        "cpython-3.11.10+20261124-x86_64-pc-windows-msvc-freethreaded-install_only.tar.gz",
+        "cpython-3.11.10+20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "cpython-3.110.1+20261124-x86_64-pc-windows-msvc-install_only.tar.gz",
         "cpython-3.12.16+20261124-x86_64-pc-windows-msvc-install_only.tar.gz")]
-    best = pyenv.pick_asset(assets, "3.14", "x86_64-pc-windows-msvc")
-    check("newest 3.14 patch, plain build only", best and best["name"].startswith("cpython-3.14.10+")
+    best = pyenv.pick_asset(assets, "3.11", "x86_64-pc-windows-msvc")
+    check("newest 3.11 patch, plain build only", best and best["name"].startswith("cpython-3.11.10+")
           and "freethreaded" not in best["name"] and "stripped" not in best["name"], str(best))
-    check("no asset for another platform", pyenv.pick_asset(assets, "3.14", "aarch64-apple-darwin") is None)
+    check("no asset for another platform", pyenv.pick_asset(assets, "3.11", "aarch64-apple-darwin") is None)
     with tempfile.TemporaryDirectory() as tmp:
         os.environ["APL_HOME"] = tmp
         check("site dir lives under APL_HOME", pyenv.site_dir() == Path(tmp) / "site-packages")
