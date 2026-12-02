@@ -214,6 +214,11 @@
     "title": "مكتبة astroid للغة APL"
   },
   {
+    "name": "astropy",
+    "repo": "AmmarBasha2011/apl-astropy",
+    "title": "مكتبة astropy للغة APL"
+  },
+  {
     "name": "astropy_ext",
     "repo": "AmmarBasha2011/apl-astropy_ext",
     "title": "مكتبة astropy_ext للغة APL"
@@ -374,6 +379,11 @@
     "title": "مكتبة behave للغة APL"
   },
   {
+    "name": "bentoml",
+    "repo": "AmmarBasha2011/apl-bentoml",
+    "title": "مكتبة bentoml للغة APL"
+  },
+  {
     "name": "bibtexparser",
     "repo": "AmmarBasha2011/apl-bibtexparser",
     "title": "مكتبة bibtexparser للغة APL"
@@ -479,6 +489,11 @@
     "title": "مكتبة bottle: إطار ويب صغير"
   },
   {
+    "name": "bottleneck",
+    "repo": "AmmarBasha2011/apl-bottleneck",
+    "title": "مكتبة bottleneck للغة APL"
+  },
+  {
     "name": "braintree",
     "repo": "AmmarBasha2011/apl-braintree",
     "title": "مكتبة braintree للغة APL"
@@ -527,6 +542,11 @@
     "name": "capstone",
     "repo": "AmmarBasha2011/apl-capstone",
     "title": "مكتبة capstone للغة APL"
+  },
+  {
+    "name": "captum",
+    "repo": "AmmarBasha2011/apl-captum",
+    "title": "مكتبة captum للغة APL"
   },
   {
     "name": "cartopy",
@@ -751,6 +771,11 @@
     "name": "construct",
     "repo": "AmmarBasha2011/apl-construct",
     "title": "مكتبة construct للغة APL"
+  },
+  {
+    "name": "control",
+    "repo": "AmmarBasha2011/apl-control",
+    "title": "مكتبة control للغة APL"
   },
   {
     "name": "couchdb",
@@ -1093,6 +1118,11 @@
     "title": "مكتبة dynaconf: إدارة الإعدادات"
   },
   {
+    "name": "dynesty",
+    "repo": "AmmarBasha2011/apl-dynesty",
+    "title": "مكتبة dynesty للغة APL"
+  },
+  {
     "name": "earthengine",
     "repo": "AmmarBasha2011/apl-earthengine",
     "title": "مكتبة earthengine للغة APL"
@@ -1213,6 +1243,11 @@
     "title": "مكتبة factory_boy للغة APL"
   },
   {
+    "name": "fairlearn",
+    "repo": "AmmarBasha2011/apl-fairlearn",
+    "title": "مكتبة fairlearn للغة APL"
+  },
+  {
     "name": "faiss",
     "repo": "AmmarBasha2011/apl-faiss",
     "title": "مكتبة faiss للغة APL"
@@ -1256,6 +1291,11 @@
     "name": "fastparquet",
     "repo": "AmmarBasha2011/apl-fastparquet",
     "title": "مكتبة fastparquet للغة APL"
+  },
+  {
+    "name": "filterpy",
+    "repo": "AmmarBasha2011/apl-filterpy",
+    "title": "مكتبة filterpy للغة APL"
   },
   {
     "name": "fiona",
@@ -1813,6 +1853,11 @@
     "title": "مكتبة impacket للغة APL"
   },
   {
+    "name": "implicit",
+    "repo": "AmmarBasha2011/apl-implicit",
+    "title": "مكتبة implicit للغة APL"
+  },
+  {
     "name": "inflect",
     "repo": "AmmarBasha2011/apl-inflect",
     "title": "مكتبة inflect: الجمع والأرقام الإنجليزية"
@@ -2120,6 +2165,11 @@
     "name": "lightgbm",
     "repo": "AmmarBasha2011/apl-lightgbm",
     "title": "مكتبة lightgbm للغة APL"
+  },
+  {
+    "name": "lightkurve",
+    "repo": "AmmarBasha2011/apl-lightkurve",
+    "title": "مكتبة lightkurve للغة APL"
   },
   {
     "name": "lightning",
@@ -2606,6 +2656,11 @@
     "title": "مكتبة numdeep للغة APL"
   },
   {
+    "name": "numexpr",
+    "repo": "AmmarBasha2011/apl-numexpr",
+    "title": "مكتبة numexpr للغة APL"
+  },
+  {
     "name": "numpy",
     "repo": "AmmarBasha2011/apl-numpy",
     "title": "مكتبة numpy للغة APL"
@@ -2901,6 +2956,11 @@
     "title": "مكتبة pennylane للغة APL"
   },
   {
+    "name": "periodictable",
+    "repo": "AmmarBasha2011/apl-periodictable",
+    "title": "مكتبة periodictable للغة APL"
+  },
+  {
     "name": "petl",
     "repo": "AmmarBasha2011/apl-petl",
     "title": "مكتبة petl للغة APL"
@@ -2929,6 +2989,16 @@
     "name": "phonenumbers",
     "repo": "AmmarBasha2011/apl-phonenumbers",
     "title": "مكتبة phonenumbers: أرقام الهواتف"
+  },
+  {
+    "name": "phonopy",
+    "repo": "AmmarBasha2011/apl-phonopy",
+    "title": "مكتبة phonopy للغة APL"
+  },
+  {
+    "name": "photutils",
+    "repo": "AmmarBasha2011/apl-photutils",
+    "title": "مكتبة photutils للغة APL"
   },
   {
     "name": "piccolo",
@@ -3105,6 +3175,11 @@
     "title": "مكتبة prompt_toolkit: إدخال تفاعلي"
   },
   {
+    "name": "prophet",
+    "repo": "AmmarBasha2011/apl-prophet",
+    "title": "مكتبة prophet للغة APL"
+  },
+  {
     "name": "protobuf",
     "repo": "AmmarBasha2011/apl-protobuf",
     "title": "مكتبة protobuf: رسائل Protobuf"
@@ -3168,6 +3243,11 @@
     "name": "pyairtable",
     "repo": "AmmarBasha2011/apl-pyairtable",
     "title": "مكتبة pyairtable للغة APL"
+  },
+  {
+    "name": "pyamg",
+    "repo": "AmmarBasha2011/apl-pyamg",
+    "title": "مكتبة pyamg للغة APL"
   },
   {
     "name": "pyarabic",
@@ -3764,6 +3844,11 @@
     "title": "مكتبة remi للغة APL"
   },
   {
+    "name": "replicate",
+    "repo": "AmmarBasha2011/apl-replicate",
+    "title": "مكتبة replicate للغة APL"
+  },
+  {
     "name": "reportlab",
     "repo": "AmmarBasha2011/apl-reportlab",
     "title": "مكتبة reportlab: تقارير PDF"
@@ -3838,6 +3923,11 @@
     "title": "مكتبة sacrebleu للغة APL"
   },
   {
+    "name": "safetensors",
+    "repo": "AmmarBasha2011/apl-safetensors",
+    "title": "مكتبة safetensors للغة APL"
+  },
+  {
     "name": "salabim",
     "repo": "AmmarBasha2011/apl-salabim",
     "title": "مكتبة salabim للغة APL"
@@ -3898,6 +3988,11 @@
     "title": "مكتبة secrets للغة APL"
   },
   {
+    "name": "seganything",
+    "repo": "AmmarBasha2011/apl-seganything",
+    "title": "مكتبة seganything للغة APL"
+  },
+  {
     "name": "segno",
     "repo": "AmmarBasha2011/apl-segno",
     "title": "مكتبة segno للغة APL"
@@ -3916,6 +4011,11 @@
     "name": "seleniumbase",
     "repo": "AmmarBasha2011/apl-seleniumbase",
     "title": "مكتبة seleniumbase للغة APL"
+  },
+  {
+    "name": "selfies",
+    "repo": "AmmarBasha2011/apl-selfies",
+    "title": "مكتبة selfies للغة APL"
   },
   {
     "name": "semantick",
@@ -4038,6 +4138,11 @@
     "title": "مكتبة skopt للغة APL"
   },
   {
+    "name": "skorch",
+    "repo": "AmmarBasha2011/apl-skorch",
+    "title": "مكتبة skorch للغة APL"
+  },
+  {
     "name": "sktime",
     "repo": "AmmarBasha2011/apl-sktime",
     "title": "مكتبة sktime للغة APL"
@@ -4071,6 +4176,11 @@
     "name": "smbus2",
     "repo": "AmmarBasha2011/apl-smbus2",
     "title": "مكتبة smbus2 للغة APL"
+  },
+  {
+    "name": "smolagents",
+    "repo": "AmmarBasha2011/apl-smolagents",
+    "title": "مكتبة smolagents للغة APL"
   },
   {
     "name": "snoop",
@@ -4426,6 +4536,11 @@
     "title": "مكتبة together للغة APL"
   },
   {
+    "name": "tokenizers",
+    "repo": "AmmarBasha2011/apl-tokenizers",
+    "title": "مكتبة tokenizers للغة APL"
+  },
+  {
     "name": "toml",
     "repo": "AmmarBasha2011/apl-toml",
     "title": "مكتبة toml: ملفات TOML"
@@ -4459,6 +4574,11 @@
     "name": "torchmetrics",
     "repo": "AmmarBasha2011/apl-torchmetrics",
     "title": "مكتبة torchmetrics للغة APL"
+  },
+  {
+    "name": "torchtune",
+    "repo": "AmmarBasha2011/apl-torchtune",
+    "title": "مكتبة torchtune للغة APL"
   },
   {
     "name": "torchvision",
@@ -4514,6 +4634,11 @@
     "name": "trio",
     "repo": "AmmarBasha2011/apl-trio",
     "title": "مكتبة trio: البرمجة غير المتزامنة"
+  },
+  {
+    "name": "trl",
+    "repo": "AmmarBasha2011/apl-trl",
+    "title": "مكتبة trl للغة APL"
   },
   {
     "name": "troposphere",
