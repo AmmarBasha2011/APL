@@ -515,7 +515,7 @@ def _split_source(spec):
             if len(rest) >= 2:
                 return rest[0], rest[1].removesuffix('.git')
         return None
-    if Path(text).expanduser().is_dir():
+    if _is_local_library(text):
         return None
     if text.count('/') == 1:
         owner, repo = text.split('/')
@@ -814,12 +814,25 @@ def _install_from_folder(source, name_hint=None, origin=None, deps=True):
     return 0
 
 
+def _is_local_library(spec):
+    """True when `spec` means a folder on disk, not a library name.
+
+    A bare name that happens to match a sub-folder (a `packaging` folder next to you)
+    is still a name, unless that folder really holds an apl-library.json.
+    """
+    path = Path(str(spec)).expanduser()
+    if not path.is_dir():
+        return False
+    text = str(spec)
+    return (path / 'apl-library.json').is_file() or any(c in text for c in '/\\') or text.startswith(('.', '~'))
+
+
 def _library_install(spec, deps=True):
     """عمار مكتبة تحميل <اسم|مالك/ريبو|رابط|مسار>"""
     import shutil
     import tempfile
     local = Path(spec).expanduser()
-    if local.is_dir():
+    if _is_local_library(spec):
         return _install_from_folder(local, deps=deps)
     # A plain name: the shipped index says which repo it is, by library name or
     # by the real Python package it wraps.
