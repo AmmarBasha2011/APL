@@ -254,6 +254,11 @@
     "title": "مكتبة azure_core: أساسيات Azure"
   },
   {
+    "name": "azure_cosmos",
+    "repo": "AmmarBasha2011/apl-azure_cosmos",
+    "title": "مكتبة azure_cosmos للغة APL"
+  },
+  {
     "name": "azure_mgmt_compute",
     "repo": "AmmarBasha2011/apl-azure_mgmt_compute",
     "title": "مكتبة azure_mgmt_compute للغة APL"
@@ -267,6 +272,11 @@
     "name": "azure_mgmt_network",
     "repo": "AmmarBasha2011/apl-azure_mgmt_network",
     "title": "مكتبة azure_mgmt_network للغة APL"
+  },
+  {
+    "name": "azure_mgmt_storage",
+    "repo": "AmmarBasha2011/apl-azure_mgmt_storage",
+    "title": "مكتبة azure_mgmt_storage للغة APL"
   },
   {
     "name": "azure_mgmt_web",
@@ -312,6 +322,11 @@
     "name": "bigquery",
     "repo": "AmmarBasha2011/apl-bigquery",
     "title": "مكتبة bigquery للغة APL"
+  },
+  {
+    "name": "bigtable",
+    "repo": "AmmarBasha2011/apl-bigtable",
+    "title": "مكتبة bigtable للغة APL"
   },
   {
     "name": "biopython",
@@ -1108,6 +1123,16 @@
     "title": "مكتبة gcp_run للغة APL"
   },
   {
+    "name": "gcp_speech",
+    "repo": "AmmarBasha2011/apl-gcp_speech",
+    "title": "مكتبة gcp_speech للغة APL"
+  },
+  {
+    "name": "gcs",
+    "repo": "AmmarBasha2011/apl-gcs",
+    "title": "مكتبة gcs للغة APL"
+  },
+  {
     "name": "geemap",
     "repo": "AmmarBasha2011/apl-geemap",
     "title": "مكتبة geemap للغة APL"
@@ -1251,6 +1276,11 @@
     "name": "gymnasium",
     "repo": "AmmarBasha2011/apl-gymnasium",
     "title": "مكتبة gymnasium للغة APL"
+  },
+  {
+    "name": "h2",
+    "repo": "AmmarBasha2011/apl-h2",
+    "title": "مكتبة h2 للغة APL"
   },
   {
     "name": "h5py",
@@ -1398,6 +1428,11 @@
     "title": "مكتبة imageio: قراءة وكتابة الصور"
   },
   {
+    "name": "imapclient",
+    "repo": "AmmarBasha2011/apl-imapclient",
+    "title": "مكتبة imapclient للغة APL"
+  },
+  {
     "name": "imblearn",
     "repo": "AmmarBasha2011/apl-imblearn",
     "title": "مكتبة imblearn للغة APL"
@@ -1416,6 +1451,11 @@
     "name": "influxdb_client",
     "repo": "AmmarBasha2011/apl-influxdb_client",
     "title": "مكتبة influxdb_client للغة APL"
+  },
+  {
+    "name": "instaloader",
+    "repo": "AmmarBasha2011/apl-instaloader",
+    "title": "مكتبة instaloader للغة APL"
   },
   {
     "name": "intervaltree",
@@ -1760,6 +1800,11 @@
     "name": "mediadeep",
     "repo": "AmmarBasha2011/apl-mediadeep",
     "title": "مكتبة mediadeep للغة APL"
+  },
+  {
+    "name": "meilisearch",
+    "repo": "AmmarBasha2011/apl-meilisearch",
+    "title": "مكتبة meilisearch للغة APL"
   },
   {
     "name": "mesa",
@@ -2119,6 +2164,11 @@
     "name": "optuna",
     "repo": "AmmarBasha2011/apl-optuna",
     "title": "مكتبة optuna للغة APL"
+  },
+  {
+    "name": "oracledb",
+    "repo": "AmmarBasha2011/apl-oracledb",
+    "title": "مكتبة oracledb للغة APL"
   },
   {
     "name": "ormar",
@@ -2564,6 +2614,11 @@
     "title": "مكتبة pyftdi للغة APL"
   },
   {
+    "name": "pyftpdlib",
+    "repo": "AmmarBasha2011/apl-pyftpdlib",
+    "title": "مكتبة pyftpdlib للغة APL"
+  },
+  {
     "name": "pygad",
     "repo": "AmmarBasha2011/apl-pygad",
     "title": "مكتبة pygad للغة APL"
@@ -2724,6 +2779,11 @@
     "title": "مكتبة pypika للغة APL"
   },
   {
+    "name": "pyppeteer",
+    "repo": "AmmarBasha2011/apl-pyppeteer",
+    "title": "مكتبة pyppeteer للغة APL"
+  },
+  {
     "name": "pyproj",
     "repo": "AmmarBasha2011/apl-pyproj",
     "title": "مكتبة pyproj: الإسقاطات الجغرافية"
@@ -2834,6 +2894,11 @@
     "title": "مكتبة pyvista للغة APL"
   },
   {
+    "name": "pyvmomi",
+    "repo": "AmmarBasha2011/apl-pyvmomi",
+    "title": "مكتبة pyvmomi للغة APL"
+  },
+  {
     "name": "pywebio",
     "repo": "AmmarBasha2011/apl-pywebio",
     "title": "مكتبة pywebio للغة APL"
@@ -2924,6 +2989,11 @@
     "title": "مكتبة redis للغة APL"
   },
   {
+    "name": "redis_om",
+    "repo": "AmmarBasha2011/apl-redis_om",
+    "title": "مكتبة redis_om للغة APL"
+  },
+  {
     "name": "redshift",
     "repo": "AmmarBasha2011/apl-redshift",
     "title": "مكتبة redshift للغة APL"
@@ -2942,6 +3012,11 @@
     "name": "requests",
     "repo": "AmmarBasha2011/apl-requests",
     "title": "مكتبة requests للغة APL"
+  },
+  {
+    "name": "requests_cache",
+    "repo": "AmmarBasha2011/apl-requests_cache",
+    "title": "مكتبة requests_cache للغة APL"
   },
   {
     "name": "responses",
@@ -3526,6 +3601,11 @@
     "title": "مكتبة trimesh للغة APL"
   },
   {
+    "name": "trino",
+    "repo": "AmmarBasha2011/apl-trino",
+    "title": "مكتبة trino للغة APL"
+  },
+  {
     "name": "trio",
     "repo": "AmmarBasha2011/apl-trio",
     "title": "مكتبة trio: البرمجة غير المتزامنة"
@@ -3838,6 +3918,11 @@
     "name": "z3",
     "repo": "AmmarBasha2011/apl-z3",
     "title": "مكتبة z3 للغة APL"
+  },
+  {
+    "name": "zappa",
+    "repo": "AmmarBasha2011/apl-zappa",
+    "title": "مكتبة zappa للغة APL"
   },
   {
     "name": "zarr",
