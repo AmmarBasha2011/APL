@@ -44,9 +44,9 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.14"
+          python-version: "3.11"
 
-      # بايثون 3.14 جوه APL نفسها: المثبّتات بتشيله معاها، فالمكتبات بتسطّب
+      # بايثون 3.11 جوه APL نفسها: المثبّتات بتشيله معاها، فالمكتبات بتسطّب
       # اعتمادياتها في بيئة APL من غير بايثون على الجهاز.
       - name: بايثون داخل APL
         shell: bash
@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p package
-          python tools/fetch_python.py package/python 3.14
+          python tools/fetch_python.py package/python 3.11
 
       - name: نسخة من التوثيق (للتشغيل بدون نت)
         uses: actions/checkout@v4

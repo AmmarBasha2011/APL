@@ -25,7 +25,7 @@ from pathlib import Path
 
 #: The Python APL ships with. The single-file program is built with the same
 #: version, so compiled packages installed here load inside it.
-DEFAULT_PYTHON = '3.14'
+DEFAULT_PYTHON = '3.11'
 RELEASES = 'https://api.github.com/repos/astral-sh/python-build-standalone/releases/latest'
 
 
