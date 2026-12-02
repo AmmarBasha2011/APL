@@ -115,7 +115,7 @@
     },
     {
       "path": "core/libraries/registry.py",
-      "bytes": 14068
+      "bytes": 14264
     },
     {
       "path": "core/library_catalog.py",
@@ -242,6 +242,6 @@
       "bytes": 52338
     }
   ],
-  "total_bytes": 633230,
-  "sha256": "2e8c7c3c28bfcaeab6a309cabefb1ef392376cbefc502ea042c14f4286b6ad5f"
+  "total_bytes": 633426,
+  "sha256": "96941618f685b9e025e93455afe65538a484a63334ef803829af5bb1af95fa83"
 }
