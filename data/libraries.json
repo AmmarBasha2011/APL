@@ -100,6 +100,11 @@
     "title": "مكتبة anthropic للغة APL"
   },
   {
+    "name": "antlr4",
+    "repo": "AmmarBasha2011/apl-antlr4",
+    "title": "مكتبة antlr4 للغة APL"
+  },
+  {
     "name": "anyio",
     "repo": "AmmarBasha2011/apl-anyio",
     "title": "مكتبة anyio للغة APL"
@@ -164,6 +169,11 @@
     "title": "مكتبة ase للغة APL"
   },
   {
+    "name": "asn1crypto",
+    "repo": "AmmarBasha2011/apl-asn1crypto",
+    "title": "مكتبة asn1crypto للغة APL"
+  },
+  {
     "name": "astroid",
     "repo": "AmmarBasha2011/apl-astroid",
     "title": "مكتبة astroid للغة APL"
@@ -217,6 +227,11 @@
     "name": "autopep8",
     "repo": "AmmarBasha2011/apl-autopep8",
     "title": "مكتبة autopep8: تنسيق بايثون"
+  },
+  {
+    "name": "av",
+    "repo": "AmmarBasha2011/apl-av",
+    "title": "مكتبة av للغة APL"
   },
   {
     "name": "aws_lambda_powertools",
@@ -379,6 +394,11 @@
     "title": "مكتبة cachetools للغة APL"
   },
   {
+    "name": "cairocffi",
+    "repo": "AmmarBasha2011/apl-cairocffi",
+    "title": "مكتبة cairocffi للغة APL"
+  },
+  {
     "name": "camelot",
     "repo": "AmmarBasha2011/apl-camelot",
     "title": "مكتبة camelot للغة APL"
@@ -437,6 +457,16 @@
     "name": "cerberus",
     "repo": "AmmarBasha2011/apl-cerberus",
     "title": "مكتبة cerberus: التحقق من القواميس"
+  },
+  {
+    "name": "certbot",
+    "repo": "AmmarBasha2011/apl-certbot",
+    "title": "مكتبة certbot للغة APL"
+  },
+  {
+    "name": "cffi",
+    "repo": "AmmarBasha2011/apl-cffi",
+    "title": "مكتبة cffi للغة APL"
   },
   {
     "name": "chalice",
@@ -568,9 +598,19 @@
     "title": "مكتبة crypto_ext للغة APL"
   },
   {
+    "name": "cryptography",
+    "repo": "AmmarBasha2011/apl-cryptography",
+    "title": "مكتبة cryptography للغة APL"
+  },
+  {
     "name": "cssselect",
     "repo": "AmmarBasha2011/apl-cssselect",
     "title": "مكتبة cssselect: محددات CSS"
+  },
+  {
+    "name": "cssutils",
+    "repo": "AmmarBasha2011/apl-cssutils",
+    "title": "مكتبة cssutils للغة APL"
   },
   {
     "name": "csv",
@@ -836,6 +876,11 @@
     "name": "elasticsearch_dsl",
     "repo": "AmmarBasha2011/apl-elasticsearch_dsl",
     "title": "مكتبة elasticsearch_dsl للغة APL"
+  },
+  {
+    "name": "elftools",
+    "repo": "AmmarBasha2011/apl-elftools",
+    "title": "مكتبة elftools للغة APL"
   },
   {
     "name": "eli5",
@@ -1472,6 +1517,11 @@
     "title": "مكتبة kedro للغة APL"
   },
   {
+    "name": "keycloak",
+    "repo": "AmmarBasha2011/apl-keycloak",
+    "title": "مكتبة keycloak للغة APL"
+  },
+  {
     "name": "kombu",
     "repo": "AmmarBasha2011/apl-kombu",
     "title": "مكتبة kombu: رسائل الطوابير"
@@ -1520,6 +1570,11 @@
     "name": "libcloud",
     "repo": "AmmarBasha2011/apl-libcloud",
     "title": "مكتبة libcloud للغة APL"
+  },
+  {
+    "name": "libcst",
+    "repo": "AmmarBasha2011/apl-libcst",
+    "title": "مكتبة libcst للغة APL"
   },
   {
     "name": "librosa",
@@ -1670,6 +1725,11 @@
     "name": "mimesis",
     "repo": "AmmarBasha2011/apl-mimesis",
     "title": "مكتبة mimesis للغة APL"
+  },
+  {
+    "name": "mingus",
+    "repo": "AmmarBasha2011/apl-mingus",
+    "title": "مكتبة mingus للغة APL"
   },
   {
     "name": "mistune",
@@ -1911,9 +1971,19 @@
     "title": "مكتبة oci للغة APL"
   },
   {
+    "name": "ocrmypdf",
+    "repo": "AmmarBasha2011/apl-ocrmypdf",
+    "title": "مكتبة ocrmypdf للغة APL"
+  },
+  {
     "name": "odfpy",
     "repo": "AmmarBasha2011/apl-odfpy",
     "title": "مكتبة odfpy للغة APL"
+  },
+  {
+    "name": "oletools",
+    "repo": "AmmarBasha2011/apl-oletools",
+    "title": "مكتبة oletools للغة APL"
   },
   {
     "name": "onnx",
@@ -1924,6 +1994,11 @@
     "name": "onnxruntime",
     "repo": "AmmarBasha2011/apl-onnxruntime",
     "title": "مكتبة onnxruntime للغة APL"
+  },
+  {
+    "name": "open3d",
+    "repo": "AmmarBasha2011/apl-open3d",
+    "title": "مكتبة open3d للغة APL"
   },
   {
     "name": "openai",
@@ -2330,9 +2405,19 @@
     "title": "مكتبة pyarrow: بيانات Arrow"
   },
   {
+    "name": "pyasn1",
+    "repo": "AmmarBasha2011/apl-pyasn1",
+    "title": "مكتبة pyasn1 للغة APL"
+  },
+  {
     "name": "pyboy",
     "repo": "AmmarBasha2011/apl-pyboy",
     "title": "مكتبة pyboy للغة APL"
+  },
+  {
+    "name": "pybtex",
+    "repo": "AmmarBasha2011/apl-pybtex",
+    "title": "مكتبة pybtex للغة APL"
   },
   {
     "name": "pycodestyle",
@@ -2352,6 +2437,11 @@
     "requires": [
       "pydantic"
     ]
+  },
+  {
+    "name": "pydicom",
+    "repo": "AmmarBasha2011/apl-pydicom",
+    "title": "مكتبة pydicom للغة APL"
   },
   {
     "name": "pydot",
@@ -2449,9 +2539,19 @@
     "title": "مكتبة pymatgen للغة APL"
   },
   {
+    "name": "pymdownx",
+    "repo": "AmmarBasha2011/apl-pymdownx",
+    "title": "مكتبة pymdownx للغة APL"
+  },
+  {
     "name": "pymilvus",
     "repo": "AmmarBasha2011/apl-pymilvus",
     "title": "مكتبة pymilvus للغة APL"
+  },
+  {
+    "name": "pymisp",
+    "repo": "AmmarBasha2011/apl-pymisp",
+    "title": "مكتبة pymisp للغة APL"
   },
   {
     "name": "pymongo",
@@ -3152,6 +3252,11 @@
     "title": "مكتبة taskdeep للغة APL"
   },
   {
+    "name": "tatsu",
+    "repo": "AmmarBasha2011/apl-tatsu",
+    "title": "مكتبة tatsu للغة APL"
+  },
+  {
     "name": "tcod",
     "repo": "AmmarBasha2011/apl-tcod",
     "title": "مكتبة tcod للغة APL"
@@ -3214,6 +3319,16 @@
     "name": "threading",
     "repo": "AmmarBasha2011/apl-threading",
     "title": "مكتبة threading للغة APL"
+  },
+  {
+    "name": "thrift",
+    "repo": "AmmarBasha2011/apl-thrift",
+    "title": "مكتبة thrift للغة APL"
+  },
+  {
+    "name": "tifffile",
+    "repo": "AmmarBasha2011/apl-tifffile",
+    "title": "مكتبة tifffile للغة APL"
   },
   {
     "name": "tiledb",
@@ -3455,6 +3570,11 @@
     "title": "مكتبة waitress للغة APL"
   },
   {
+    "name": "wand",
+    "repo": "AmmarBasha2011/apl-wand",
+    "title": "مكتبة wand للغة APL"
+  },
+  {
     "name": "wandb",
     "repo": "AmmarBasha2011/apl-wandb",
     "title": "مكتبة wandb للغة APL"
@@ -3553,6 +3673,11 @@
     "name": "xlwings",
     "repo": "AmmarBasha2011/apl-xlwings",
     "title": "مكتبة xlwings للغة APL"
+  },
+  {
+    "name": "xlwt",
+    "repo": "AmmarBasha2011/apl-xlwt",
+    "title": "مكتبة xlwt للغة APL"
   },
   {
     "name": "xml",
