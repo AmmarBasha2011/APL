@@ -15,6 +15,11 @@
     "title": "مكتبة ably للغة APL"
   },
   {
+    "name": "acme",
+    "repo": "AmmarBasha2011/apl-acme",
+    "title": "مكتبة acme للغة APL"
+  },
+  {
     "name": "acp",
     "repo": "AmmarBasha2011/apl-acp",
     "title": "مكتبة acp للغة APL"
@@ -299,6 +304,11 @@
     "title": "مكتبة bandit للغة APL"
   },
   {
+    "name": "barcode",
+    "repo": "AmmarBasha2011/apl-barcode",
+    "title": "مكتبة barcode للغة APL"
+  },
+  {
     "name": "base64",
     "repo": "AmmarBasha2011/apl-base64",
     "title": "مكتبة base64 للغة APL"
@@ -312,6 +322,11 @@
     "name": "behave",
     "repo": "AmmarBasha2011/apl-behave",
     "title": "مكتبة behave للغة APL"
+  },
+  {
+    "name": "bibtexparser",
+    "repo": "AmmarBasha2011/apl-bibtexparser",
+    "title": "مكتبة bibtexparser للغة APL"
   },
   {
     "name": "bidict",
@@ -422,6 +437,11 @@
     "name": "cairocffi",
     "repo": "AmmarBasha2011/apl-cairocffi",
     "title": "مكتبة cairocffi للغة APL"
+  },
+  {
+    "name": "cairosvg",
+    "repo": "AmmarBasha2011/apl-cairosvg",
+    "title": "مكتبة cairosvg للغة APL"
   },
   {
     "name": "camelot",
@@ -903,6 +923,11 @@
     "title": "مكتبة earthengine للغة APL"
   },
   {
+    "name": "ebooklib",
+    "repo": "AmmarBasha2011/apl-ebooklib",
+    "title": "مكتبة ebooklib للغة APL"
+  },
+  {
     "name": "ecdsa",
     "repo": "AmmarBasha2011/apl-ecdsa",
     "title": "مكتبة ecdsa للغة APL"
@@ -956,6 +981,11 @@
     "name": "exchangelib",
     "repo": "AmmarBasha2011/apl-exchangelib",
     "title": "مكتبة exchangelib للغة APL"
+  },
+  {
+    "name": "exifread",
+    "repo": "AmmarBasha2011/apl-exifread",
+    "title": "مكتبة exifread للغة APL"
   },
   {
     "name": "extract_msg",
@@ -1423,6 +1453,11 @@
     "title": "مكتبة igraph: الرسوم البيانية"
   },
   {
+    "name": "ijson",
+    "repo": "AmmarBasha2011/apl-ijson",
+    "title": "مكتبة ijson للغة APL"
+  },
+  {
     "name": "imageio",
     "repo": "AmmarBasha2011/apl-imageio",
     "title": "مكتبة imageio: قراءة وكتابة الصور"
@@ -1522,6 +1557,11 @@
     "title": "مكتبة jira للغة APL"
   },
   {
+    "name": "jks",
+    "repo": "AmmarBasha2011/apl-jks",
+    "title": "مكتبة jks للغة APL"
+  },
+  {
     "name": "jmespath",
     "repo": "AmmarBasha2011/apl-jmespath",
     "title": "مكتبة jmespath: استعلام JSON"
@@ -1605,6 +1645,11 @@
     "name": "keycloak",
     "repo": "AmmarBasha2011/apl-keycloak",
     "title": "مكتبة keycloak للغة APL"
+  },
+  {
+    "name": "keyring",
+    "repo": "AmmarBasha2011/apl-keyring",
+    "title": "مكتبة keyring للغة APL"
   },
   {
     "name": "keystone",
@@ -1912,6 +1957,11 @@
     "title": "مكتبة msgspec للغة APL"
   },
   {
+    "name": "msoffcrypto",
+    "repo": "AmmarBasha2011/apl-msoffcrypto",
+    "title": "مكتبة msoffcrypto للغة APL"
+  },
+  {
     "name": "msprime",
     "repo": "AmmarBasha2011/apl-msprime",
     "title": "مكتبة msprime للغة APL"
@@ -2071,6 +2121,11 @@
     "title": "مكتبة numpy للغة APL"
   },
   {
+    "name": "oauth2client",
+    "repo": "AmmarBasha2011/apl-oauth2client",
+    "title": "مكتبة oauth2client للغة APL"
+  },
+  {
     "name": "oauthlib",
     "repo": "AmmarBasha2011/apl-oauthlib",
     "title": "مكتبة oauthlib: بروتوكول OAuth"
@@ -2089,6 +2144,11 @@
     "name": "odfpy",
     "repo": "AmmarBasha2011/apl-odfpy",
     "title": "مكتبة odfpy للغة APL"
+  },
+  {
+    "name": "olefile",
+    "repo": "AmmarBasha2011/apl-olefile",
+    "title": "مكتبة olefile للغة APL"
   },
   {
     "name": "oletools",
@@ -2266,6 +2326,11 @@
     "title": "مكتبة pdfplumber: قراءة PDF"
   },
   {
+    "name": "pdfrw",
+    "repo": "AmmarBasha2011/apl-pdfrw",
+    "title": "مكتبة pdfrw للغة APL"
+  },
+  {
     "name": "pdm",
     "repo": "AmmarBasha2011/apl-pdm",
     "title": "مكتبة pdm للغة APL"
@@ -2338,6 +2403,11 @@
     "requires": [
       "pillow"
     ]
+  },
+  {
+    "name": "pillow_heif",
+    "repo": "AmmarBasha2011/apl-pillow_heif",
+    "title": "مكتبة pillow_heif للغة APL"
   },
   {
     "name": "pint",
@@ -2674,6 +2744,11 @@
     "title": "مكتبة pyinstaller: تحزيم البرامج"
   },
   {
+    "name": "pylatexenc",
+    "repo": "AmmarBasha2011/apl-pylatexenc",
+    "title": "مكتبة pylatexenc للغة APL"
+  },
+  {
     "name": "pylint",
     "repo": "AmmarBasha2011/apl-pylint",
     "title": "مكتبة pylint: فحص الكود"
@@ -2804,6 +2879,11 @@
     "title": "مكتبة pyqtgraph للغة APL"
   },
   {
+    "name": "pyquery",
+    "repo": "AmmarBasha2011/apl-pyquery",
+    "title": "مكتبة pyquery للغة APL"
+  },
+  {
     "name": "pyresample",
     "repo": "AmmarBasha2011/apl-pyresample",
     "title": "مكتبة pyresample للغة APL"
@@ -2844,6 +2924,11 @@
     "title": "مكتبة pysdl2 للغة APL"
   },
   {
+    "name": "pyshark",
+    "repo": "AmmarBasha2011/apl-pyshark",
+    "title": "مكتبة pyshark للغة APL"
+  },
+  {
     "name": "pyside6",
     "repo": "AmmarBasha2011/apl-pyside6",
     "title": "مكتبة pyside6 للغة APL"
@@ -2877,6 +2962,11 @@
     "name": "python_xlib",
     "repo": "AmmarBasha2011/apl-python_xlib",
     "title": "مكتبة python_xlib للغة APL"
+  },
+  {
+    "name": "pytube",
+    "repo": "AmmarBasha2011/apl-pytube",
+    "title": "مكتبة pytube للغة APL"
   },
   {
     "name": "pytz",
@@ -3063,6 +3153,11 @@
     "title": "مكتبة s3transfer للغة APL"
   },
   {
+    "name": "sacrebleu",
+    "repo": "AmmarBasha2011/apl-sacrebleu",
+    "title": "مكتبة sacrebleu للغة APL"
+  },
+  {
     "name": "salabim",
     "repo": "AmmarBasha2011/apl-salabim",
     "title": "مكتبة salabim للغة APL"
@@ -3116,6 +3211,11 @@
     "name": "secrets",
     "repo": "AmmarBasha2011/apl-secrets",
     "title": "مكتبة secrets للغة APL"
+  },
+  {
+    "name": "segno",
+    "repo": "AmmarBasha2011/apl-segno",
+    "title": "مكتبة segno للغة APL"
   },
   {
     "name": "selectolax",
@@ -3193,6 +3293,11 @@
     "title": "مكتبة simplejson: JSON بسيط"
   },
   {
+    "name": "simplemma",
+    "repo": "AmmarBasha2011/apl-simplemma",
+    "title": "مكتبة simplemma للغة APL"
+  },
+  {
     "name": "simpy",
     "repo": "AmmarBasha2011/apl-simpy",
     "title": "مكتبة simpy للغة APL"
@@ -3221,6 +3326,11 @@
     "name": "sktime",
     "repo": "AmmarBasha2011/apl-sktime",
     "title": "مكتبة sktime للغة APL"
+  },
+  {
+    "name": "skvideo",
+    "repo": "AmmarBasha2011/apl-skvideo",
+    "title": "مكتبة skvideo للغة APL"
   },
   {
     "name": "skyfield",
@@ -3401,6 +3511,11 @@
     "name": "supervisor",
     "repo": "AmmarBasha2011/apl-supervisor",
     "title": "مكتبة supervisor للغة APL"
+  },
+  {
+    "name": "svglib",
+    "repo": "AmmarBasha2011/apl-svglib",
+    "title": "مكتبة svglib للغة APL"
   },
   {
     "name": "svgwrite",
