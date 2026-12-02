@@ -55,6 +55,11 @@
     "title": "مكتبة aiokafka للغة APL"
   },
   {
+    "name": "albumentations",
+    "repo": "AmmarBasha2011/apl-albumentations",
+    "title": "مكتبة albumentations للغة APL"
+  },
+  {
     "name": "alembic",
     "repo": "AmmarBasha2011/apl-alembic",
     "title": "مكتبة alembic: ترحيل قواعد البيانات"
@@ -314,6 +319,11 @@
     "title": "مكتبة boltons: أدوات بايثون إضافية"
   },
   {
+    "name": "borb",
+    "repo": "AmmarBasha2011/apl-borb",
+    "title": "مكتبة borb للغة APL"
+  },
+  {
     "name": "botdeep",
     "repo": "AmmarBasha2011/apl-botdeep",
     "title": "مكتبة botdeep للغة APL"
@@ -352,6 +362,11 @@
     "name": "camelot",
     "repo": "AmmarBasha2011/apl-camelot",
     "title": "مكتبة camelot للغة APL"
+  },
+  {
+    "name": "capstone",
+    "repo": "AmmarBasha2011/apl-capstone",
+    "title": "مكتبة capstone للغة APL"
   },
   {
     "name": "cartopy",
@@ -471,6 +486,11 @@
     "name": "coloredlogs",
     "repo": "AmmarBasha2011/apl-coloredlogs",
     "title": "مكتبة coloredlogs: سجلات ملونة"
+  },
+  {
+    "name": "colour",
+    "repo": "AmmarBasha2011/apl-colour",
+    "title": "مكتبة colour للغة APL"
   },
   {
     "name": "commonmark",
@@ -703,6 +723,11 @@
     "title": "مكتبة docopt: واجهات سطر الأوامر"
   },
   {
+    "name": "docutils",
+    "repo": "AmmarBasha2011/apl-docutils",
+    "title": "مكتبة docutils للغة APL"
+  },
+  {
     "name": "docutils_ext",
     "repo": "AmmarBasha2011/apl-docutils_ext",
     "title": "مكتبة docutils_ext للغة APL"
@@ -808,6 +833,16 @@
     "title": "مكتبة exchangelib للغة APL"
   },
   {
+    "name": "extract_msg",
+    "repo": "AmmarBasha2011/apl-extract_msg",
+    "title": "مكتبة extract_msg للغة APL"
+  },
+  {
+    "name": "ezdxf",
+    "repo": "AmmarBasha2011/apl-ezdxf",
+    "title": "مكتبة ezdxf للغة APL"
+  },
+  {
     "name": "factory_boy",
     "repo": "AmmarBasha2011/apl-factory_boy",
     "title": "مكتبة factory_boy للغة APL"
@@ -881,6 +916,11 @@
     "name": "folium",
     "repo": "AmmarBasha2011/apl-folium",
     "title": "مكتبة folium: الخرائط"
+  },
+  {
+    "name": "fonttools",
+    "repo": "AmmarBasha2011/apl-fonttools",
+    "title": "مكتبة fonttools للغة APL"
   },
   {
     "name": "fpdf",
@@ -1206,6 +1246,11 @@
     "name": "imblearn",
     "repo": "AmmarBasha2011/apl-imblearn",
     "title": "مكتبة imblearn للغة APL"
+  },
+  {
+    "name": "impacket",
+    "repo": "AmmarBasha2011/apl-impacket",
+    "title": "مكتبة impacket للغة APL"
   },
   {
     "name": "inflect",
@@ -1716,6 +1761,11 @@
     "title": "مكتبة newrelic للغة APL"
   },
   {
+    "name": "nibabel",
+    "repo": "AmmarBasha2011/apl-nibabel",
+    "title": "مكتبة nibabel للغة APL"
+  },
+  {
     "name": "nicegui",
     "repo": "AmmarBasha2011/apl-nicegui",
     "title": "مكتبة nicegui للغة APL"
@@ -1854,6 +1904,11 @@
     "name": "paho_mqtt",
     "repo": "AmmarBasha2011/apl-paho_mqtt",
     "title": "مكتبة paho_mqtt: بروتوكول MQTT"
+  },
+  {
+    "name": "panda3d",
+    "repo": "AmmarBasha2011/apl-panda3d",
+    "title": "مكتبة panda3d للغة APL"
   },
   {
     "name": "pandapower",
@@ -2249,6 +2304,11 @@
     "title": "مكتبة pygments للغة APL"
   },
   {
+    "name": "pyhanko",
+    "repo": "AmmarBasha2011/apl-pyhanko",
+    "title": "مكتبة pyhanko للغة APL"
+  },
+  {
     "name": "pyiceberg",
     "repo": "AmmarBasha2011/apl-pyiceberg",
     "title": "مكتبة pyiceberg للغة APL"
@@ -2337,6 +2397,16 @@
     "name": "pyproj",
     "repo": "AmmarBasha2011/apl-pyproj",
     "title": "مكتبة pyproj: الإسقاطات الجغرافية"
+  },
+  {
+    "name": "pyqt5",
+    "repo": "AmmarBasha2011/apl-pyqt5",
+    "title": "مكتبة pyqt5 للغة APL"
+  },
+  {
+    "name": "pyqt6",
+    "repo": "AmmarBasha2011/apl-pyqt6",
+    "title": "مكتبة pyqt6 للغة APL"
   },
   {
     "name": "pyqtgraph",
@@ -2583,6 +2653,11 @@
     "title": "مكتبة salabim للغة APL"
   },
   {
+    "name": "saml2",
+    "repo": "AmmarBasha2011/apl-saml2",
+    "title": "مكتبة saml2 للغة APL"
+  },
+  {
     "name": "sanic",
     "repo": "AmmarBasha2011/apl-sanic",
     "title": "مكتبة sanic للغة APL"
@@ -2693,6 +2768,11 @@
     "title": "مكتبة shutil للغة APL"
   },
   {
+    "name": "simpleitk",
+    "repo": "AmmarBasha2011/apl-simpleitk",
+    "title": "مكتبة simpleitk للغة APL"
+  },
+  {
     "name": "simplejson",
     "repo": "AmmarBasha2011/apl-simplejson",
     "title": "مكتبة simplejson: JSON بسيط"
@@ -2701,6 +2781,11 @@
     "name": "simpy",
     "repo": "AmmarBasha2011/apl-simpy",
     "title": "مكتبة simpy للغة APL"
+  },
+  {
+    "name": "skia",
+    "repo": "AmmarBasha2011/apl-skia",
+    "title": "مكتبة skia للغة APL"
   },
   {
     "name": "skimage",
@@ -2803,6 +2888,11 @@
     "title": "مكتبة sqlparse للغة APL"
   },
   {
+    "name": "stanza",
+    "repo": "AmmarBasha2011/apl-stanza",
+    "title": "مكتبة stanza للغة APL"
+  },
+  {
     "name": "starlette",
     "repo": "AmmarBasha2011/apl-starlette",
     "title": "مكتبة starlette: إطار ويب غير متزامن"
@@ -2826,6 +2916,11 @@
     "name": "stdlib_ext",
     "repo": "AmmarBasha2011/apl-stdlib_ext",
     "title": "مكتبة stdlib_ext للغة APL"
+  },
+  {
+    "name": "stix2",
+    "repo": "AmmarBasha2011/apl-stix2",
+    "title": "مكتبة stix2 للغة APL"
   },
   {
     "name": "storedeep",
@@ -2996,6 +3091,11 @@
     "title": "مكتبة toolz: أدوات البرمجة الوظيفية"
   },
   {
+    "name": "torchvision",
+    "repo": "AmmarBasha2011/apl-torchvision",
+    "title": "مكتبة torchvision للغة APL"
+  },
+  {
     "name": "tornado",
     "repo": "AmmarBasha2011/apl-tornado",
     "title": "مكتبة tornado: خادم ويب غير متزامن"
@@ -3081,6 +3181,11 @@
     "title": "مكتبة typer: أوامر الطرفية"
   },
   {
+    "name": "unicorn",
+    "repo": "AmmarBasha2011/apl-unicorn",
+    "title": "مكتبة unicorn للغة APL"
+  },
+  {
     "name": "unittest",
     "repo": "AmmarBasha2011/apl-unittest",
     "title": "مكتبة unittest للغة APL"
@@ -3148,6 +3253,11 @@
     "name": "vcr",
     "repo": "AmmarBasha2011/apl-vcr",
     "title": "مكتبة vcr للغة APL"
+  },
+  {
+    "name": "vedo",
+    "repo": "AmmarBasha2011/apl-vedo",
+    "title": "مكتبة vedo للغة APL"
   },
   {
     "name": "virtualenv",
@@ -3313,6 +3423,11 @@
     "name": "yt_dlp",
     "repo": "AmmarBasha2011/apl-yt_dlp",
     "title": "مكتبة yt_dlp: تنزيل الفيديو"
+  },
+  {
+    "name": "z3",
+    "repo": "AmmarBasha2011/apl-z3",
+    "title": "مكتبة z3 للغة APL"
   },
   {
     "name": "zarr",
