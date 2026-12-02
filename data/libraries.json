@@ -30,6 +30,11 @@
     "title": "مكتبة aio_pika للغة APL"
   },
   {
+    "name": "aiobotocore",
+    "repo": "AmmarBasha2011/apl-aiobotocore",
+    "title": "مكتبة aiobotocore للغة APL"
+  },
+  {
     "name": "aiofiles",
     "repo": "AmmarBasha2011/apl-aiofiles",
     "title": "مكتبة aiofiles: ملفات غير متزامنة"
@@ -105,6 +110,11 @@
     "title": "مكتبة apscheduler: جدولة متقدمة"
   },
   {
+    "name": "arango",
+    "repo": "AmmarBasha2011/apl-arango",
+    "title": "مكتبة arango للغة APL"
+  },
+  {
     "name": "arcade",
     "repo": "AmmarBasha2011/apl-arcade",
     "title": "مكتبة arcade: ألعاب ثنائية الأبعاد"
@@ -169,6 +179,11 @@
     "title": "مكتبة asyncua للغة APL"
   },
   {
+    "name": "atlassian",
+    "repo": "AmmarBasha2011/apl-atlassian",
+    "title": "مكتبة atlassian للغة APL"
+  },
+  {
     "name": "authlib",
     "repo": "AmmarBasha2011/apl-authlib",
     "title": "مكتبة authlib للغة APL"
@@ -192,6 +207,16 @@
     "name": "azure_core",
     "repo": "AmmarBasha2011/apl-azure_core",
     "title": "مكتبة azure_core: أساسيات Azure"
+  },
+  {
+    "name": "azure_mgmt_compute",
+    "repo": "AmmarBasha2011/apl-azure_mgmt_compute",
+    "title": "مكتبة azure_mgmt_compute للغة APL"
+  },
+  {
+    "name": "azure_mgmt_datafactory",
+    "repo": "AmmarBasha2011/apl-azure_mgmt_datafactory",
+    "title": "مكتبة azure_mgmt_datafactory للغة APL"
   },
   {
     "name": "babel",
@@ -287,6 +312,11 @@
     "name": "bottle",
     "repo": "AmmarBasha2011/apl-bottle",
     "title": "مكتبة bottle: إطار ويب صغير"
+  },
+  {
+    "name": "braintree",
+    "repo": "AmmarBasha2011/apl-braintree",
+    "title": "مكتبة braintree للغة APL"
   },
   {
     "name": "bs4",
@@ -493,6 +523,11 @@
     "title": "مكتبة dask: حوسبة موزعة"
   },
   {
+    "name": "databricks_sdk",
+    "repo": "AmmarBasha2011/apl-databricks_sdk",
+    "title": "مكتبة databricks_sdk للغة APL"
+  },
+  {
     "name": "databricks_sql",
     "repo": "AmmarBasha2011/apl-databricks_sql",
     "title": "مكتبة databricks_sql للغة APL"
@@ -506,6 +541,11 @@
     "name": "datadeep",
     "repo": "AmmarBasha2011/apl-datadeep",
     "title": "مكتبة datadeep للغة APL"
+  },
+  {
+    "name": "datadog",
+    "repo": "AmmarBasha2011/apl-datadog",
+    "title": "مكتبة datadog للغة APL"
   },
   {
     "name": "datafiles",
@@ -593,6 +633,11 @@
     "title": "مكتبة django للغة APL"
   },
   {
+    "name": "djangorestframework",
+    "repo": "AmmarBasha2011/apl-djangorestframework",
+    "title": "مكتبة djangorestframework للغة APL"
+  },
+  {
     "name": "dnspython",
     "repo": "AmmarBasha2011/apl-dnspython",
     "title": "مكتبة dnspython: استعلامات DNS"
@@ -666,6 +711,11 @@
     "name": "elasticsearch",
     "repo": "AmmarBasha2011/apl-elasticsearch",
     "title": "مكتبة elasticsearch: محرك البحث"
+  },
+  {
+    "name": "elasticsearch_dsl",
+    "repo": "AmmarBasha2011/apl-elasticsearch_dsl",
+    "title": "مكتبة elasticsearch_dsl للغة APL"
   },
   {
     "name": "eli5",
@@ -751,6 +801,16 @@
     "name": "flask",
     "repo": "AmmarBasha2011/apl-flask",
     "title": "مكتبة flask للغة APL"
+  },
+  {
+    "name": "flask_admin",
+    "repo": "AmmarBasha2011/apl-flask_admin",
+    "title": "مكتبة flask_admin للغة APL"
+  },
+  {
+    "name": "flask_appbuilder",
+    "repo": "AmmarBasha2011/apl-flask_appbuilder",
+    "title": "مكتبة flask_appbuilder للغة APL"
   },
   {
     "name": "flask_login",
@@ -853,6 +913,26 @@
     "title": "مكتبة gmpy2 للغة APL"
   },
   {
+    "name": "google_cloud_aiplatform",
+    "repo": "AmmarBasha2011/apl-google_cloud_aiplatform",
+    "title": "مكتبة google_cloud_aiplatform للغة APL"
+  },
+  {
+    "name": "google_cloud_bigquery",
+    "repo": "AmmarBasha2011/apl-google_cloud_bigquery",
+    "title": "مكتبة google_cloud_bigquery للغة APL"
+  },
+  {
+    "name": "google_cloud_dataflow",
+    "repo": "AmmarBasha2011/apl-google_cloud_dataflow",
+    "title": "مكتبة google_cloud_dataflow للغة APL"
+  },
+  {
+    "name": "google_cloud_run",
+    "repo": "AmmarBasha2011/apl-google_cloud_run",
+    "title": "مكتبة google_cloud_run للغة APL"
+  },
+  {
     "name": "googleapiclient",
     "repo": "AmmarBasha2011/apl-googleapiclient",
     "title": "مكتبة googleapiclient: واجهات جوجل"
@@ -943,6 +1023,11 @@
     "title": "مكتبة httpx: عميل HTTP"
   },
   {
+    "name": "hubspot",
+    "repo": "AmmarBasha2011/apl-hubspot",
+    "title": "مكتبة hubspot للغة APL"
+  },
+  {
     "name": "huey",
     "repo": "AmmarBasha2011/apl-huey",
     "title": "مكتبة huey: مهام الخلفية"
@@ -961,6 +1046,11 @@
     "name": "humanize",
     "repo": "AmmarBasha2011/apl-humanize",
     "title": "مكتبة humanize للغة APL"
+  },
+  {
+    "name": "hvac",
+    "repo": "AmmarBasha2011/apl-hvac",
+    "title": "مكتبة hvac للغة APL"
   },
   {
     "name": "hvplot",
@@ -1127,6 +1217,11 @@
     "title": "مكتبة jupyter_client للغة APL"
   },
   {
+    "name": "jupyter_server",
+    "repo": "AmmarBasha2011/apl-jupyter_server",
+    "title": "مكتبة jupyter_server للغة APL"
+  },
+  {
     "name": "jwt",
     "repo": "AmmarBasha2011/apl-jwt",
     "title": "مكتبة jwt: رموز JWT"
@@ -1225,6 +1320,11 @@
     "name": "logging",
     "repo": "AmmarBasha2011/apl-logging",
     "title": "مكتبة logging للغة APL"
+  },
+  {
+    "name": "luigi",
+    "repo": "AmmarBasha2011/apl-luigi",
+    "title": "مكتبة luigi للغة APL"
   },
   {
     "name": "lxml",
@@ -1765,6 +1865,11 @@
     "title": "مكتبة pre_commit: خطافات git"
   },
   {
+    "name": "prefect",
+    "repo": "AmmarBasha2011/apl-prefect",
+    "title": "مكتبة prefect للغة APL"
+  },
+  {
     "name": "prettytable",
     "repo": "AmmarBasha2011/apl-prettytable",
     "title": "مكتبة prettytable: جداول نصية جميلة"
@@ -1795,9 +1900,34 @@
     "title": "مكتبة psycopg: قاعدة PostgreSQL"
   },
   {
+    "name": "psycopg2",
+    "repo": "AmmarBasha2011/apl-psycopg2",
+    "title": "مكتبة psycopg2 للغة APL"
+  },
+  {
     "name": "pulp",
     "repo": "AmmarBasha2011/apl-pulp",
     "title": "مكتبة pulp: التحسين الخطي"
+  },
+  {
+    "name": "pulumi",
+    "repo": "AmmarBasha2011/apl-pulumi",
+    "title": "مكتبة pulumi للغة APL"
+  },
+  {
+    "name": "pulumi_aws",
+    "repo": "AmmarBasha2011/apl-pulumi_aws",
+    "title": "مكتبة pulumi_aws للغة APL"
+  },
+  {
+    "name": "pulumi_gcp",
+    "repo": "AmmarBasha2011/apl-pulumi_gcp",
+    "title": "مكتبة pulumi_gcp للغة APL"
+  },
+  {
+    "name": "pulumi_kubernetes",
+    "repo": "AmmarBasha2011/apl-pulumi_kubernetes",
+    "title": "مكتبة pulumi_kubernetes للغة APL"
   },
   {
     "name": "py7zr",
@@ -2009,6 +2139,11 @@
     "title": "مكتبة pysnmp للغة APL"
   },
   {
+    "name": "pyspark",
+    "repo": "AmmarBasha2011/apl-pyspark",
+    "title": "مكتبة pyspark للغة APL"
+  },
+  {
     "name": "python_xlib",
     "repo": "AmmarBasha2011/apl-python_xlib",
     "title": "مكتبة python_xlib للغة APL"
@@ -2102,6 +2237,11 @@
     "name": "redis",
     "repo": "AmmarBasha2011/apl-redis",
     "title": "مكتبة redis للغة APL"
+  },
+  {
+    "name": "reflex",
+    "repo": "AmmarBasha2011/apl-reflex",
+    "title": "مكتبة reflex للغة APL"
   },
   {
     "name": "reportlab",
@@ -2293,6 +2433,11 @@
     "title": "مكتبة skyfield للغة APL"
   },
   {
+    "name": "slack_bolt",
+    "repo": "AmmarBasha2011/apl-slack_bolt",
+    "title": "مكتبة slack_bolt للغة APL"
+  },
+  {
     "name": "slack_sdk",
     "repo": "AmmarBasha2011/apl-slack_sdk",
     "title": "مكتبة slack_sdk: واجهة سلاك"
@@ -2470,6 +2615,11 @@
     "name": "telethon",
     "repo": "AmmarBasha2011/apl-telethon",
     "title": "مكتبة telethon للغة APL"
+  },
+  {
+    "name": "temporalio",
+    "repo": "AmmarBasha2011/apl-temporalio",
+    "title": "مكتبة temporalio للغة APL"
   },
   {
     "name": "tenacity",
@@ -2710,6 +2860,11 @@
     "title": "مكتبة w3lib: أدوات الويب"
   },
   {
+    "name": "wagtail",
+    "repo": "AmmarBasha2011/apl-wagtail",
+    "title": "مكتبة wagtail للغة APL"
+  },
+  {
     "name": "waitress",
     "repo": "AmmarBasha2011/apl-waitress",
     "title": "مكتبة waitress للغة APL"
@@ -2748,6 +2903,11 @@
     "name": "weblibs",
     "repo": "AmmarBasha2011/apl-weblibs",
     "title": "مكتبة weblibs للغة APL"
+  },
+  {
+    "name": "webob",
+    "repo": "AmmarBasha2011/apl-webob",
+    "title": "مكتبة webob للغة APL"
   },
   {
     "name": "webserver",
