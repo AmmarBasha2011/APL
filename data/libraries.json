@@ -35,14 +35,29 @@
     "title": "مكتبة aiofiles: ملفات غير متزامنة"
   },
   {
+    "name": "aiogram",
+    "repo": "AmmarBasha2011/apl-aiogram",
+    "title": "مكتبة aiogram للغة APL"
+  },
+  {
     "name": "aiohttp",
     "repo": "AmmarBasha2011/apl-aiohttp",
     "title": "مكتبة aiohttp للغة APL"
   },
   {
+    "name": "aiokafka",
+    "repo": "AmmarBasha2011/apl-aiokafka",
+    "title": "مكتبة aiokafka للغة APL"
+  },
+  {
     "name": "alembic",
     "repo": "AmmarBasha2011/apl-alembic",
     "title": "مكتبة alembic: ترحيل قواعد البيانات"
+  },
+  {
+    "name": "algolia",
+    "repo": "AmmarBasha2011/apl-algolia",
+    "title": "مكتبة algolia للغة APL"
   },
   {
     "name": "alive_progress",
@@ -68,6 +83,21 @@
     "name": "anyio",
     "repo": "AmmarBasha2011/apl-anyio",
     "title": "مكتبة anyio للغة APL"
+  },
+  {
+    "name": "appium",
+    "repo": "AmmarBasha2011/apl-appium",
+    "title": "مكتبة appium للغة APL"
+  },
+  {
+    "name": "apprise",
+    "repo": "AmmarBasha2011/apl-apprise",
+    "title": "مكتبة apprise للغة APL"
+  },
+  {
+    "name": "appwrite",
+    "repo": "AmmarBasha2011/apl-appwrite",
+    "title": "مكتبة appwrite للغة APL"
   },
   {
     "name": "apscheduler",
@@ -119,9 +149,19 @@
     "title": "مكتبة asyncio للغة APL"
   },
   {
+    "name": "asyncmy",
+    "repo": "AmmarBasha2011/apl-asyncmy",
+    "title": "مكتبة asyncmy للغة APL"
+  },
+  {
     "name": "asyncpg",
     "repo": "AmmarBasha2011/apl-asyncpg",
     "title": "مكتبة asyncpg: PostgreSQL غير متزامن"
+  },
+  {
+    "name": "asyncssh",
+    "repo": "AmmarBasha2011/apl-asyncssh",
+    "title": "مكتبة asyncssh للغة APL"
   },
   {
     "name": "authlib",
@@ -129,9 +169,19 @@
     "title": "مكتبة authlib للغة APL"
   },
   {
+    "name": "autobahn",
+    "repo": "AmmarBasha2011/apl-autobahn",
+    "title": "مكتبة autobahn للغة APL"
+  },
+  {
     "name": "autopep8",
     "repo": "AmmarBasha2011/apl-autopep8",
     "title": "مكتبة autopep8: تنسيق بايثون"
+  },
+  {
+    "name": "aws_lambda_powertools",
+    "repo": "AmmarBasha2011/apl-aws_lambda_powertools",
+    "title": "مكتبة aws_lambda_powertools للغة APL"
   },
   {
     "name": "azure_core",
@@ -192,6 +242,11 @@
     "name": "black",
     "repo": "AmmarBasha2011/apl-black",
     "title": "مكتبة black للغة APL"
+  },
+  {
+    "name": "blacksheep",
+    "repo": "AmmarBasha2011/apl-blacksheep",
+    "title": "مكتبة blacksheep للغة APL"
   },
   {
     "name": "bleak",
@@ -319,6 +374,11 @@
     "title": "مكتبة clickhouse_driver للغة APL"
   },
   {
+    "name": "cloudflare",
+    "repo": "AmmarBasha2011/apl-cloudflare",
+    "title": "مكتبة cloudflare للغة APL"
+  },
+  {
     "name": "cohere",
     "repo": "AmmarBasha2011/apl-cohere",
     "title": "مكتبة cohere للغة APL"
@@ -423,6 +483,11 @@
     "title": "مكتبة dask: حوسبة موزعة"
   },
   {
+    "name": "databricks_sql",
+    "repo": "AmmarBasha2011/apl-databricks_sql",
+    "title": "مكتبة databricks_sql للغة APL"
+  },
+  {
     "name": "dataclasses",
     "repo": "AmmarBasha2011/apl-dataclasses",
     "title": "مكتبة dataclasses للغة APL"
@@ -461,6 +526,11 @@
     "name": "dateutil",
     "repo": "AmmarBasha2011/apl-dateutil",
     "title": "مكتبة dateutil للغة APL"
+  },
+  {
+    "name": "ddtrace",
+    "repo": "AmmarBasha2011/apl-ddtrace",
+    "title": "مكتبة ddtrace للغة APL"
   },
   {
     "name": "deap",
@@ -558,9 +628,19 @@
     "title": "مكتبة draw: رسم أشكال وألوان بالعربي (ملف SVG)"
   },
   {
+    "name": "dropbox",
+    "repo": "AmmarBasha2011/apl-dropbox",
+    "title": "مكتبة dropbox للغة APL"
+  },
+  {
     "name": "duckdb",
     "repo": "AmmarBasha2011/apl-duckdb",
     "title": "مكتبة duckdb: قاعدة تحليلية"
+  },
+  {
+    "name": "dulwich",
+    "repo": "AmmarBasha2011/apl-dulwich",
+    "title": "مكتبة dulwich للغة APL"
   },
   {
     "name": "dynaconf",
@@ -596,6 +676,16 @@
     "name": "evaluate",
     "repo": "AmmarBasha2011/apl-evaluate",
     "title": "مكتبة evaluate للغة APL"
+  },
+  {
+    "name": "eventlet",
+    "repo": "AmmarBasha2011/apl-eventlet",
+    "title": "مكتبة eventlet للغة APL"
+  },
+  {
+    "name": "exchangelib",
+    "repo": "AmmarBasha2011/apl-exchangelib",
+    "title": "مكتبة exchangelib للغة APL"
   },
   {
     "name": "factory_boy",
@@ -693,6 +783,16 @@
     "title": "مكتبة funcy للغة APL"
   },
   {
+    "name": "gcp_compute",
+    "repo": "AmmarBasha2011/apl-gcp_compute",
+    "title": "مكتبة gcp_compute للغة APL"
+  },
+  {
+    "name": "gcp_run",
+    "repo": "AmmarBasha2011/apl-gcp_run",
+    "title": "مكتبة gcp_run للغة APL"
+  },
+  {
     "name": "geopandas",
     "repo": "AmmarBasha2011/apl-geopandas",
     "title": "مكتبة geopandas للغة APL"
@@ -751,6 +851,16 @@
     "name": "graphene",
     "repo": "AmmarBasha2011/apl-graphene",
     "title": "مكتبة graphene للغة APL"
+  },
+  {
+    "name": "graphql_core",
+    "repo": "AmmarBasha2011/apl-graphql_core",
+    "title": "مكتبة graphql_core للغة APL"
+  },
+  {
+    "name": "gremlin",
+    "repo": "AmmarBasha2011/apl-gremlin",
+    "title": "مكتبة gremlin للغة APL"
   },
   {
     "name": "groq",
@@ -851,6 +961,11 @@
     "name": "hypothesis",
     "repo": "AmmarBasha2011/apl-hypothesis",
     "title": "مكتبة hypothesis: اختبار بالخصائص"
+  },
+  {
+    "name": "ibis",
+    "repo": "AmmarBasha2011/apl-ibis",
+    "title": "مكتبة ibis للغة APL"
   },
   {
     "name": "icalendar",
@@ -1012,6 +1127,16 @@
     "title": "مكتبة kubernetes: إدارة الحاويات"
   },
   {
+    "name": "kubernetes_asyncio",
+    "repo": "AmmarBasha2011/apl-kubernetes_asyncio",
+    "title": "مكتبة kubernetes_asyncio للغة APL"
+  },
+  {
+    "name": "lancedb",
+    "repo": "AmmarBasha2011/apl-lancedb",
+    "title": "مكتبة lancedb للغة APL"
+  },
+  {
     "name": "langchain",
     "repo": "AmmarBasha2011/apl-langchain",
     "title": "مكتبة langchain للغة APL"
@@ -1030,6 +1155,16 @@
     "name": "lark",
     "repo": "AmmarBasha2011/apl-lark",
     "title": "مكتبة lark: محلل القواعد"
+  },
+  {
+    "name": "ldap3",
+    "repo": "AmmarBasha2011/apl-ldap3",
+    "title": "مكتبة ldap3 للغة APL"
+  },
+  {
+    "name": "libcloud",
+    "repo": "AmmarBasha2011/apl-libcloud",
+    "title": "مكتبة libcloud للغة APL"
   },
   {
     "name": "librosa",
@@ -1177,6 +1312,11 @@
     "title": "مكتبة more_itertools للغة APL"
   },
   {
+    "name": "moto",
+    "repo": "AmmarBasha2011/apl-moto",
+    "title": "مكتبة moto للغة APL"
+  },
+  {
     "name": "motor",
     "repo": "AmmarBasha2011/apl-motor",
     "title": "مكتبة motor للغة APL"
@@ -1281,6 +1421,11 @@
     "title": "مكتبة nevergrad للغة APL"
   },
   {
+    "name": "newrelic",
+    "repo": "AmmarBasha2011/apl-newrelic",
+    "title": "مكتبة newrelic للغة APL"
+  },
+  {
     "name": "nicegui",
     "repo": "AmmarBasha2011/apl-nicegui",
     "title": "مكتبة nicegui للغة APL"
@@ -1309,6 +1454,11 @@
     "name": "oauthlib",
     "repo": "AmmarBasha2011/apl-oauthlib",
     "title": "مكتبة oauthlib: بروتوكول OAuth"
+  },
+  {
+    "name": "oci",
+    "repo": "AmmarBasha2011/apl-oci",
+    "title": "مكتبة oci للغة APL"
   },
   {
     "name": "odfpy",
@@ -1341,6 +1491,11 @@
     "title": "مكتبة opensearchpy للغة APL"
   },
   {
+    "name": "openstack",
+    "repo": "AmmarBasha2011/apl-openstack",
+    "title": "مكتبة openstack للغة APL"
+  },
+  {
     "name": "opentelemetry",
     "repo": "AmmarBasha2011/apl-opentelemetry",
     "title": "مكتبة opentelemetry: التتبع والمراقبة"
@@ -1354,6 +1509,11 @@
     "name": "optuna",
     "repo": "AmmarBasha2011/apl-optuna",
     "title": "مكتبة optuna للغة APL"
+  },
+  {
+    "name": "ormar",
+    "repo": "AmmarBasha2011/apl-ormar",
+    "title": "مكتبة ormar للغة APL"
   },
   {
     "name": "ortools",
@@ -1456,6 +1616,11 @@
     "title": "مكتبة phonenumbers: أرقام الهواتف"
   },
   {
+    "name": "piccolo",
+    "repo": "AmmarBasha2011/apl-piccolo",
+    "title": "مكتبة piccolo للغة APL"
+  },
+  {
     "name": "pika",
     "repo": "AmmarBasha2011/apl-pika",
     "title": "مكتبة pika: RabbitMQ"
@@ -1488,6 +1653,11 @@
     "name": "pkgs_ext2",
     "repo": "AmmarBasha2011/apl-pkgs_ext2",
     "title": "مكتبة pkgs_ext2 للغة APL"
+  },
+  {
+    "name": "plaid",
+    "repo": "AmmarBasha2011/apl-plaid",
+    "title": "مكتبة plaid للغة APL"
   },
   {
     "name": "platformdirs",
@@ -1659,6 +1829,11 @@
     "title": "مكتبة pygments للغة APL"
   },
   {
+    "name": "pyiceberg",
+    "repo": "AmmarBasha2011/apl-pyiceberg",
+    "title": "مكتبة pyiceberg للغة APL"
+  },
+  {
     "name": "pyinstaller",
     "repo": "AmmarBasha2011/apl-pyinstaller",
     "title": "مكتبة pyinstaller: تحزيم البرامج"
@@ -1672,6 +1847,11 @@
     "name": "pymatgen",
     "repo": "AmmarBasha2011/apl-pymatgen",
     "title": "مكتبة pymatgen للغة APL"
+  },
+  {
+    "name": "pymilvus",
+    "repo": "AmmarBasha2011/apl-pymilvus",
+    "title": "مكتبة pymilvus للغة APL"
   },
   {
     "name": "pymongo",
@@ -1722,6 +1902,16 @@
     "name": "pyproj",
     "repo": "AmmarBasha2011/apl-pyproj",
     "title": "مكتبة pyproj: الإسقاطات الجغرافية"
+  },
+  {
+    "name": "pyrogram",
+    "repo": "AmmarBasha2011/apl-pyrogram",
+    "title": "مكتبة pyrogram للغة APL"
+  },
+  {
+    "name": "pyroute2",
+    "repo": "AmmarBasha2011/apl-pyroute2",
+    "title": "مكتبة pyroute2 للغة APL"
   },
   {
     "name": "pysam",
@@ -1871,6 +2061,11 @@
     "name": "scapy",
     "repo": "AmmarBasha2011/apl-scapy",
     "title": "مكتبة scapy: حزم الشبكة"
+  },
+  {
+    "name": "schemathesis",
+    "repo": "AmmarBasha2011/apl-schemathesis",
+    "title": "مكتبة schemathesis للغة APL"
   },
   {
     "name": "scipy",
@@ -2113,6 +2308,11 @@
     "title": "مكتبة subprocess للغة APL"
   },
   {
+    "name": "supervisor",
+    "repo": "AmmarBasha2011/apl-supervisor",
+    "title": "مكتبة supervisor للغة APL"
+  },
+  {
     "name": "svgwrite",
     "repo": "AmmarBasha2011/apl-svgwrite",
     "title": "مكتبة svgwrite: رسم SVG"
@@ -2155,6 +2355,11 @@
     "name": "telegram",
     "repo": "AmmarBasha2011/apl-telegram",
     "title": "مكتبة telegram للغة APL"
+  },
+  {
+    "name": "telethon",
+    "repo": "AmmarBasha2011/apl-telethon",
+    "title": "مكتبة telethon للغة APL"
   },
   {
     "name": "tenacity",
@@ -2264,6 +2469,11 @@
     "name": "trio",
     "repo": "AmmarBasha2011/apl-trio",
     "title": "مكتبة trio: البرمجة غير المتزامنة"
+  },
+  {
+    "name": "troposphere",
+    "repo": "AmmarBasha2011/apl-troposphere",
+    "title": "مكتبة troposphere للغة APL"
   },
   {
     "name": "tsfresh",
