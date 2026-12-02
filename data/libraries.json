@@ -40,6 +40,11 @@
     "title": "مكتبة ansible: أتمتة الخوادم"
   },
   {
+    "name": "anthropic",
+    "repo": "AmmarBasha2011/apl-anthropic",
+    "title": "مكتبة anthropic للغة APL"
+  },
+  {
     "name": "anyio",
     "repo": "AmmarBasha2011/apl-anyio",
     "title": "مكتبة anyio للغة APL"
@@ -74,6 +79,11 @@
     ]
   },
   {
+    "name": "ase",
+    "repo": "AmmarBasha2011/apl-ase",
+    "title": "مكتبة ase للغة APL"
+  },
+  {
     "name": "astropy_ext",
     "repo": "AmmarBasha2011/apl-astropy_ext",
     "title": "مكتبة astropy_ext للغة APL"
@@ -102,6 +112,11 @@
     "name": "babel",
     "repo": "AmmarBasha2011/apl-babel",
     "title": "مكتبة babel: الترجمة والتدويل"
+  },
+  {
+    "name": "backtrader",
+    "repo": "AmmarBasha2011/apl-backtrader",
+    "title": "مكتبة backtrader للغة APL"
   },
   {
     "name": "base64",
@@ -184,6 +199,11 @@
     "title": "مكتبة camelot للغة APL"
   },
   {
+    "name": "cassandra",
+    "repo": "AmmarBasha2011/apl-cassandra",
+    "title": "مكتبة cassandra للغة APL"
+  },
+  {
     "name": "catboost",
     "repo": "AmmarBasha2011/apl-catboost",
     "title": "مكتبة catboost: تعلم الآلة"
@@ -227,6 +247,11 @@
     "name": "cherrypy",
     "repo": "AmmarBasha2011/apl-cherrypy",
     "title": "مكتبة cherrypy: إطار ويب"
+  },
+  {
+    "name": "cirq",
+    "repo": "AmmarBasha2011/apl-cirq",
+    "title": "مكتبة cirq للغة APL"
   },
   {
     "name": "click",
@@ -296,6 +321,11 @@
     "name": "cv2_ext",
     "repo": "AmmarBasha2011/apl-cv2_ext",
     "title": "مكتبة cv2_ext للغة APL"
+  },
+  {
+    "name": "cvxpy",
+    "repo": "AmmarBasha2011/apl-cvxpy",
+    "title": "مكتبة cvxpy للغة APL"
   },
   {
     "name": "cython",
@@ -431,6 +461,11 @@
     "name": "dotenv",
     "repo": "AmmarBasha2011/apl-dotenv",
     "title": "مكتبة dotenv: ملفات البيئة"
+  },
+  {
+    "name": "dpkt",
+    "repo": "AmmarBasha2011/apl-dpkt",
+    "title": "مكتبة dpkt للغة APL"
   },
   {
     "name": "dramatiq",
@@ -713,6 +748,11 @@
     "title": "مكتبة inflect: الجمع والأرقام الإنجليزية"
   },
   {
+    "name": "influxdb_client",
+    "repo": "AmmarBasha2011/apl-influxdb_client",
+    "title": "مكتبة influxdb_client للغة APL"
+  },
+  {
     "name": "intervaltree",
     "repo": "AmmarBasha2011/apl-intervaltree",
     "title": "مكتبة intervaltree: أشجار الفترات"
@@ -787,6 +827,11 @@
     "title": "مكتبة jwt: رموز JWT"
   },
   {
+    "name": "kafka",
+    "repo": "AmmarBasha2011/apl-kafka",
+    "title": "مكتبة kafka للغة APL"
+  },
+  {
     "name": "kombu",
     "repo": "AmmarBasha2011/apl-kombu",
     "title": "مكتبة kombu: رسائل الطوابير"
@@ -820,6 +865,11 @@
     "name": "lime",
     "repo": "AmmarBasha2011/apl-lime",
     "title": "مكتبة lime للغة APL"
+  },
+  {
+    "name": "litellm",
+    "repo": "AmmarBasha2011/apl-litellm",
+    "title": "مكتبة litellm للغة APL"
   },
   {
     "name": "litestar",
@@ -947,6 +997,11 @@
     "title": "مكتبة msgspec للغة APL"
   },
   {
+    "name": "music21",
+    "repo": "AmmarBasha2011/apl-music21",
+    "title": "مكتبة music21 للغة APL"
+  },
+  {
     "name": "mutagen",
     "repo": "AmmarBasha2011/apl-mutagen",
     "title": "مكتبة mutagen: وسوم الموسيقى"
@@ -955,6 +1010,11 @@
     "name": "mypy",
     "repo": "AmmarBasha2011/apl-mypy",
     "title": "مكتبة mypy للغة APL"
+  },
+  {
+    "name": "mysql",
+    "repo": "AmmarBasha2011/apl-mysql",
+    "title": "مكتبة mysql للغة APL"
   },
   {
     "name": "nbformat",
@@ -1151,6 +1211,11 @@
     "title": "مكتبة pendulum: التواريخ والأوقات"
   },
   {
+    "name": "pennylane",
+    "repo": "AmmarBasha2011/apl-pennylane",
+    "title": "مكتبة pennylane للغة APL"
+  },
+  {
     "name": "pexpect",
     "repo": "AmmarBasha2011/apl-pexpect",
     "title": "مكتبة pexpect: التحكم في البرامج التفاعلية"
@@ -1290,6 +1355,11 @@
     "title": "مكتبة pycodestyle: أسلوب كود بايثون"
   },
   {
+    "name": "pycryptodome",
+    "repo": "AmmarBasha2011/apl-pycryptodome",
+    "title": "مكتبة pycryptodome للغة APL"
+  },
+  {
     "name": "pydantic",
     "repo": "AmmarBasha2011/apl-pydantic",
     "title": "مكتبة pydantic — التحقق من البيانات للغة APL",
@@ -1349,6 +1419,11 @@
     "title": "مكتبة pylint: فحص الكود"
   },
   {
+    "name": "pymatgen",
+    "repo": "AmmarBasha2011/apl-pymatgen",
+    "title": "مكتبة pymatgen للغة APL"
+  },
+  {
     "name": "pymongo",
     "repo": "AmmarBasha2011/apl-pymongo",
     "title": "مكتبة pymongo: قاعدة MongoDB"
@@ -1367,6 +1442,11 @@
     "name": "pynacl",
     "repo": "AmmarBasha2011/apl-pynacl",
     "title": "مكتبة pynacl: تشفير NaCl"
+  },
+  {
+    "name": "pyomo",
+    "repo": "AmmarBasha2011/apl-pyomo",
+    "title": "مكتبة pyomo للغة APL"
   },
   {
     "name": "pyopenssl",
@@ -1394,14 +1474,34 @@
     "title": "مكتبة pysam للغة APL"
   },
   {
+    "name": "pyscf",
+    "repo": "AmmarBasha2011/apl-pyscf",
+    "title": "مكتبة pyscf للغة APL"
+  },
+  {
     "name": "pytz",
     "repo": "AmmarBasha2011/apl-pytz",
     "title": "مكتبة pytz: المناطق الزمنية"
   },
   {
+    "name": "pyvista",
+    "repo": "AmmarBasha2011/apl-pyvista",
+    "title": "مكتبة pyvista للغة APL"
+  },
+  {
     "name": "pywebio",
     "repo": "AmmarBasha2011/apl-pywebio",
     "title": "مكتبة pywebio للغة APL"
+  },
+  {
+    "name": "qdrant_client",
+    "repo": "AmmarBasha2011/apl-qdrant_client",
+    "title": "مكتبة qdrant_client للغة APL"
+  },
+  {
+    "name": "qiskit",
+    "repo": "AmmarBasha2011/apl-qiskit",
+    "title": "مكتبة qiskit للغة APL"
   },
   {
     "name": "qrcode",
@@ -1466,6 +1566,11 @@
     "requires": [
       "rich"
     ]
+  },
+  {
+    "name": "robot",
+    "repo": "AmmarBasha2011/apl-robot",
+    "title": "مكتبة robot للغة APL"
   },
   {
     "name": "rq",
@@ -1616,6 +1721,16 @@
     "name": "sqlalchemy_ext",
     "repo": "AmmarBasha2011/apl-sqlalchemy_ext",
     "title": "مكتبة sqlalchemy_ext للغة APL"
+  },
+  {
+    "name": "sqlfluff",
+    "repo": "AmmarBasha2011/apl-sqlfluff",
+    "title": "مكتبة sqlfluff للغة APL"
+  },
+  {
+    "name": "sqlglot",
+    "repo": "AmmarBasha2011/apl-sqlglot",
+    "title": "مكتبة sqlglot للغة APL"
   },
   {
     "name": "sqlite3",
@@ -1900,6 +2015,11 @@
     "title": "مكتبة virtualenv: بيئات بايثون"
   },
   {
+    "name": "vispy",
+    "repo": "AmmarBasha2011/apl-vispy",
+    "title": "مكتبة vispy للغة APL"
+  },
+  {
     "name": "voluptuous",
     "repo": "AmmarBasha2011/apl-voluptuous",
     "title": "مكتبة voluptuous: التحقق من البيانات"
@@ -1963,6 +2083,11 @@
     "name": "werkzeug",
     "repo": "AmmarBasha2011/apl-werkzeug",
     "title": "مكتبة werkzeug: أدوات الويب"
+  },
+  {
+    "name": "whoosh",
+    "repo": "AmmarBasha2011/apl-whoosh",
+    "title": "مكتبة whoosh للغة APL"
   },
   {
     "name": "wrapt",
