@@ -213,6 +213,8 @@ def execute_file(filepath, args=(), debug=False):
         print(diagnostic(error, compilation, source, str(path)), file=sys.stderr)
         for note in getattr(error, '__notes__', ()):
             print(note, file=sys.stderr)
+        from core import crash
+        crash.record(error)
         raise SystemExit(1) from None
     finally:
         sys.argv, sys.path = old_argv, old_path
