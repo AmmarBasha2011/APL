@@ -274,6 +274,11 @@
     "title": "مكتبة aws_lambda_powertools للغة APL"
   },
   {
+    "name": "axplatform",
+    "repo": "AmmarBasha2011/apl-axplatform",
+    "title": "مكتبة axplatform للغة APL"
+  },
+  {
     "name": "azure_core",
     "repo": "AmmarBasha2011/apl-azure_core",
     "title": "مكتبة azure_core: أساسيات Azure"
@@ -728,6 +733,11 @@
     "title": "مكتبة cpuinfo: معلومات المعالج"
   },
   {
+    "name": "crewai",
+    "repo": "AmmarBasha2011/apl-crewai",
+    "title": "مكتبة crewai للغة APL"
+  },
+  {
     "name": "crispy_forms",
     "repo": "AmmarBasha2011/apl-crispy_forms",
     "title": "مكتبة crispy_forms للغة APL"
@@ -893,6 +903,11 @@
     "title": "مكتبة decouple للغة APL"
   },
   {
+    "name": "deepeval",
+    "repo": "AmmarBasha2011/apl-deepeval",
+    "title": "مكتبة deepeval للغة APL"
+  },
+  {
     "name": "dendropy",
     "repo": "AmmarBasha2011/apl-dendropy",
     "title": "مكتبة dendropy للغة APL"
@@ -906,6 +921,11 @@
     "name": "devtools",
     "repo": "AmmarBasha2011/apl-devtools",
     "title": "مكتبة devtools للغة APL"
+  },
+  {
+    "name": "diffusers",
+    "repo": "AmmarBasha2011/apl-diffusers",
+    "title": "مكتبة diffusers للغة APL"
   },
   {
     "name": "dill",
@@ -1068,6 +1088,11 @@
     "title": "مكتبة eli5 للغة APL"
   },
   {
+    "name": "emcee",
+    "repo": "AmmarBasha2011/apl-emcee",
+    "title": "مكتبة emcee للغة APL"
+  },
+  {
     "name": "emoji",
     "repo": "AmmarBasha2011/apl-emoji",
     "title": "مكتبة emoji: الإيموجي"
@@ -1103,6 +1128,11 @@
     "title": "مكتبة eventlet للغة APL"
   },
   {
+    "name": "evidently",
+    "repo": "AmmarBasha2011/apl-evidently",
+    "title": "مكتبة evidently للغة APL"
+  },
+  {
     "name": "exchangelib",
     "repo": "AmmarBasha2011/apl-exchangelib",
     "title": "مكتبة exchangelib للغة APL"
@@ -1131,6 +1161,11 @@
     "name": "factory_boy",
     "repo": "AmmarBasha2011/apl-factory_boy",
     "title": "مكتبة factory_boy للغة APL"
+  },
+  {
+    "name": "faiss",
+    "repo": "AmmarBasha2011/apl-faiss",
+    "title": "مكتبة faiss للغة APL"
   },
   {
     "name": "faker",
@@ -1453,6 +1488,11 @@
     "title": "مكتبة graphql_core للغة APL"
   },
   {
+    "name": "greatexp",
+    "repo": "AmmarBasha2011/apl-greatexp",
+    "title": "مكتبة greatexp للغة APL"
+  },
+  {
     "name": "gremlin",
     "repo": "AmmarBasha2011/apl-gremlin",
     "title": "مكتبة gremlin للغة APL"
@@ -1693,6 +1733,11 @@
     "title": "مكتبة instaloader للغة APL"
   },
   {
+    "name": "interpret",
+    "repo": "AmmarBasha2011/apl-interpret",
+    "title": "مكتبة interpret للغة APL"
+  },
+  {
     "name": "intervaltree",
     "repo": "AmmarBasha2011/apl-intervaltree",
     "title": "مكتبة intervaltree: أشجار الفترات"
@@ -1877,6 +1922,11 @@
     "title": "مكتبة kombu: رسائل الطوابير"
   },
   {
+    "name": "kornia",
+    "repo": "AmmarBasha2011/apl-kornia",
+    "title": "مكتبة kornia للغة APL"
+  },
+  {
     "name": "kubernetes",
     "repo": "AmmarBasha2011/apl-kubernetes",
     "title": "مكتبة kubernetes: إدارة الحاويات"
@@ -1900,6 +1950,11 @@
     "name": "langchain_core",
     "repo": "AmmarBasha2011/apl-langchain_core",
     "title": "مكتبة langchain_core للغة APL"
+  },
+  {
+    "name": "langchaincomm",
+    "repo": "AmmarBasha2011/apl-langchaincomm",
+    "title": "مكتبة langchaincomm للغة APL"
   },
   {
     "name": "langdetect",
@@ -1975,6 +2030,11 @@
     "name": "litestar",
     "repo": "AmmarBasha2011/apl-litestar",
     "title": "مكتبة litestar للغة APL"
+  },
+  {
+    "name": "llamaindex",
+    "repo": "AmmarBasha2011/apl-llamaindex",
+    "title": "مكتبة llamaindex للغة APL"
   },
   {
     "name": "llvmlite",
@@ -2122,6 +2182,11 @@
     "title": "مكتبة mistletoe للغة APL"
   },
   {
+    "name": "mistralai",
+    "repo": "AmmarBasha2011/apl-mistralai",
+    "title": "مكتبة mistralai للغة APL"
+  },
+  {
     "name": "mistune",
     "repo": "AmmarBasha2011/apl-mistune",
     "title": "مكتبة mistune: محلل ماركداون سريع"
@@ -2137,6 +2202,11 @@
     "title": "مكتبة mkdocs للغة APL"
   },
   {
+    "name": "mlflow",
+    "repo": "AmmarBasha2011/apl-mlflow",
+    "title": "مكتبة mlflow للغة APL"
+  },
+  {
     "name": "mne",
     "repo": "AmmarBasha2011/apl-mne",
     "title": "مكتبة mne للغة APL"
@@ -2145,6 +2215,11 @@
     "name": "moderngl",
     "repo": "AmmarBasha2011/apl-moderngl",
     "title": "مكتبة moderngl للغة APL"
+  },
+  {
+    "name": "modin",
+    "repo": "AmmarBasha2011/apl-modin",
+    "title": "مكتبة modin للغة APL"
   },
   {
     "name": "mongoengine",
@@ -2454,6 +2529,11 @@
     "name": "openbabel",
     "repo": "AmmarBasha2011/apl-openbabel",
     "title": "مكتبة openbabel للغة APL"
+  },
+  {
+    "name": "openfermion",
+    "repo": "AmmarBasha2011/apl-openfermion",
+    "title": "مكتبة openfermion للغة APL"
   },
   {
     "name": "openmdao",
@@ -3434,6 +3514,11 @@
     "title": "مكتبة rasterio للغة APL"
   },
   {
+    "name": "ray",
+    "repo": "AmmarBasha2011/apl-ray",
+    "title": "مكتبة ray للغة APL"
+  },
+  {
     "name": "raylib",
     "repo": "AmmarBasha2011/apl-raylib",
     "title": "مكتبة raylib للغة APL"
@@ -3621,6 +3706,11 @@
     "name": "seleniumbase",
     "repo": "AmmarBasha2011/apl-seleniumbase",
     "title": "مكتبة seleniumbase للغة APL"
+  },
+  {
+    "name": "semantick",
+    "repo": "AmmarBasha2011/apl-semantick",
+    "title": "مكتبة semantick للغة APL"
   },
   {
     "name": "sendgrid",
@@ -4086,9 +4176,19 @@
     "title": "مكتبة time للغة APL"
   },
   {
+    "name": "timm",
+    "repo": "AmmarBasha2011/apl-timm",
+    "title": "مكتبة timm للغة APL"
+  },
+  {
     "name": "tinydb",
     "repo": "AmmarBasha2011/apl-tinydb",
     "title": "مكتبة tinydb: قاعدة بيانات وثائق صغيرة"
+  },
+  {
+    "name": "together",
+    "repo": "AmmarBasha2011/apl-together",
+    "title": "مكتبة together للغة APL"
   },
   {
     "name": "toml",
@@ -4106,9 +4206,19 @@
     "title": "مكتبة toolz: أدوات البرمجة الوظيفية"
   },
   {
+    "name": "torch",
+    "repo": "AmmarBasha2011/apl-torch",
+    "title": "مكتبة torch للغة APL"
+  },
+  {
     "name": "torchaudio",
     "repo": "AmmarBasha2011/apl-torchaudio",
     "title": "مكتبة torchaudio للغة APL"
+  },
+  {
+    "name": "torchgeo2",
+    "repo": "AmmarBasha2011/apl-torchgeo2",
+    "title": "مكتبة torchgeo2 للغة APL"
   },
   {
     "name": "torchvision",
@@ -4144,6 +4254,11 @@
     "name": "traitlets",
     "repo": "AmmarBasha2011/apl-traitlets",
     "title": "مكتبة traitlets للغة APL"
+  },
+  {
+    "name": "transformers",
+    "repo": "AmmarBasha2011/apl-transformers",
+    "title": "مكتبة transformers للغة APL"
   },
   {
     "name": "trimesh",
@@ -4211,6 +4326,11 @@
     "title": "مكتبة typesense للغة APL"
   },
   {
+    "name": "ultralytics",
+    "repo": "AmmarBasha2011/apl-ultralytics",
+    "title": "مكتبة ultralytics للغة APL"
+  },
+  {
     "name": "unicorn",
     "repo": "AmmarBasha2011/apl-unicorn",
     "title": "مكتبة unicorn للغة APL"
@@ -4269,6 +4389,11 @@
     "name": "uvloop",
     "repo": "AmmarBasha2011/apl-uvloop",
     "title": "مكتبة uvloop: حلقة أحداث سريعة"
+  },
+  {
+    "name": "vaex",
+    "repo": "AmmarBasha2011/apl-vaex",
+    "title": "مكتبة vaex للغة APL"
   },
   {
     "name": "validators",
