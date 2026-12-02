@@ -1606,11 +1606,16 @@ def _build_installed(rest):
     from core import standalone
     name = None
     args = []
+    extra = []
     index = 0
     while index < len(rest):
         item = rest[index]
         if item in ('--اسم', '--name') and index + 1 < len(rest):
             name = rest[index + 1]
+            index += 2
+            continue
+        if item in ('--ضم', '--include') and index + 1 < len(rest):
+            extra.append(rest[index + 1])
             index += 2
             continue
         if not item.startswith('-'):
@@ -1633,10 +1638,19 @@ def _build_installed(rest):
     output = Path.cwd() / (stem + ('.exe' if os.name == 'nt' else ''))
     if output.resolve() == Path(sys.executable).resolve():
         return _error('الاسم ده هو نفس ملف APL. اختار اسم تاني.')
-    standalone.pack(sys.executable, source, target.name, output)
+    try:
+        files, notes = standalone.collect_files(target, extra)
+    except ValueError as error:
+        return _error(str(error))
+    standalone.pack(sys.executable, source, target.name, output, files)
     print(f'تم: {output} ({output.stat().st_size // 1024} كيلوبايت)')
     print('  الملف ده بيشتغل لوحده على أي جهاز، من غير APL ومن غير بايثون.')
-    print('  ملحوظة: بيحمل ملف البرنامج ده بس، مش الملفات التانية اللي بيستدعيها.')
+    for note in notes:
+        print('  تنبيه: ' + note)
+    if files:
+        print(f'  اتضم {len(files)} ملف: ' + '، '.join(sorted(files)[:8]) + (' ...' if len(files) > 8 else ''))
+        print('  بيتفكوا في مجلد مؤقت ويشتغل البرنامج منه (المسار الأصلي في APL_ORIGINAL_CWD).')
+        print('  لإضافة ملف أو مجلد بيانات تاني: --ضم مسار')
     return 0
 
 
