@@ -35,6 +35,11 @@
     "title": "مكتبة agate للغة APL"
   },
   {
+    "name": "agentpy",
+    "repo": "AmmarBasha2011/apl-agentpy",
+    "title": "مكتبة agentpy للغة APL"
+  },
+  {
     "name": "aio_pika",
     "repo": "AmmarBasha2011/apl-aio_pika",
     "title": "مكتبة aio_pika للغة APL"
@@ -579,6 +584,11 @@
     "title": "مكتبة chardet: كشف ترميز النص"
   },
   {
+    "name": "charset_normalizer",
+    "repo": "AmmarBasha2011/apl-charset_normalizer",
+    "title": "مكتبة charset_normalizer للغة APL"
+  },
+  {
     "name": "charts",
     "repo": "AmmarBasha2011/apl-charts",
     "title": "مكتبة charts: رسوم بيانية بسيطة بالعربي (SVG)"
@@ -622,6 +632,11 @@
     "name": "clickhouse_driver",
     "repo": "AmmarBasha2011/apl-clickhouse_driver",
     "title": "مكتبة clickhouse_driver للغة APL"
+  },
+  {
+    "name": "cliff",
+    "repo": "AmmarBasha2011/apl-cliff",
+    "title": "مكتبة cliff للغة APL"
   },
   {
     "name": "cloudflare",
@@ -938,6 +953,11 @@
     "title": "مكتبة dnspython: استعلامات DNS"
   },
   {
+    "name": "docformatter",
+    "repo": "AmmarBasha2011/apl-docformatter",
+    "title": "مكتبة docformatter للغة APL"
+  },
+  {
     "name": "docker",
     "repo": "AmmarBasha2011/apl-docker",
     "title": "مكتبة docker: إدارة دوكر"
@@ -1101,6 +1121,11 @@
     "name": "ezdxf",
     "repo": "AmmarBasha2011/apl-ezdxf",
     "title": "مكتبة ezdxf للغة APL"
+  },
+  {
+    "name": "fabric",
+    "repo": "AmmarBasha2011/apl-fabric",
+    "title": "مكتبة fabric للغة APL"
   },
   {
     "name": "factory_boy",
@@ -1528,6 +1553,11 @@
     "title": "مكتبة httpkit: طلبات HTTP وخادم ويب صغير وقوالب بالعربي"
   },
   {
+    "name": "httpretty",
+    "repo": "AmmarBasha2011/apl-httpretty",
+    "title": "مكتبة httpretty للغة APL"
+  },
+  {
     "name": "httpx",
     "repo": "AmmarBasha2011/apl-httpx",
     "title": "مكتبة httpx: عميل HTTP"
@@ -1598,6 +1628,11 @@
     "title": "مكتبة icalendar: ملفات التقويم"
   },
   {
+    "name": "ics",
+    "repo": "AmmarBasha2011/apl-ics",
+    "title": "مكتبة ics للغة APL"
+  },
+  {
     "name": "idlelib",
     "repo": "AmmarBasha2011/apl-idlelib",
     "title": "مكتبة idlelib للغة APL"
@@ -1646,6 +1681,11 @@
     "name": "influxdb_client",
     "repo": "AmmarBasha2011/apl-influxdb_client",
     "title": "مكتبة influxdb_client للغة APL"
+  },
+  {
+    "name": "iniparse",
+    "repo": "AmmarBasha2011/apl-iniparse",
+    "title": "مكتبة iniparse للغة APL"
   },
   {
     "name": "instaloader",
@@ -1827,6 +1867,11 @@
     "title": "مكتبة keystone للغة APL"
   },
   {
+    "name": "kivy",
+    "repo": "AmmarBasha2011/apl-kivy",
+    "title": "مكتبة kivy للغة APL"
+  },
+  {
     "name": "kombu",
     "repo": "AmmarBasha2011/apl-kombu",
     "title": "مكتبة kombu: رسائل الطوابير"
@@ -1905,6 +1950,11 @@
     "name": "lime",
     "repo": "AmmarBasha2011/apl-lime",
     "title": "مكتبة lime للغة APL"
+  },
+  {
+    "name": "line_profiler",
+    "repo": "AmmarBasha2011/apl-line_profiler",
+    "title": "مكتبة line_profiler للغة APL"
   },
   {
     "name": "linearmodels",
@@ -2025,6 +2075,11 @@
     "name": "meilisearch",
     "repo": "AmmarBasha2011/apl-meilisearch",
     "title": "مكتبة meilisearch للغة APL"
+  },
+  {
+    "name": "memray",
+    "repo": "AmmarBasha2011/apl-memray",
+    "title": "مكتبة memray للغة APL"
   },
   {
     "name": "mesa",
@@ -2306,6 +2361,11 @@
     "title": "مكتبة nose2 للغة APL"
   },
   {
+    "name": "nox",
+    "repo": "AmmarBasha2011/apl-nox",
+    "title": "مكتبة nox للغة APL"
+  },
+  {
     "name": "npyscreen",
     "repo": "AmmarBasha2011/apl-npyscreen",
     "title": "مكتبة npyscreen للغة APL"
@@ -2549,6 +2609,11 @@
     "name": "pdm",
     "repo": "AmmarBasha2011/apl-pdm",
     "title": "مكتبة pdm للغة APL"
+  },
+  {
+    "name": "pdoc",
+    "repo": "AmmarBasha2011/apl-pdoc",
+    "title": "مكتبة pdoc للغة APL"
   },
   {
     "name": "peewee",
@@ -2979,6 +3044,11 @@
     "title": "مكتبة pygmo للغة APL"
   },
   {
+    "name": "pygmsh",
+    "repo": "AmmarBasha2011/apl-pygmsh",
+    "title": "مكتبة pygmsh للغة APL"
+  },
+  {
     "name": "pyhanko",
     "repo": "AmmarBasha2011/apl-pyhanko",
     "title": "مكتبة pyhanko للغة APL"
@@ -3037,6 +3107,11 @@
     "name": "pymisp",
     "repo": "AmmarBasha2011/apl-pymisp",
     "title": "مكتبة pymisp للغة APL"
+  },
+  {
+    "name": "pymodbustcp",
+    "repo": "AmmarBasha2011/apl-pymodbustcp",
+    "title": "مكتبة pymodbustcp للغة APL"
   },
   {
     "name": "pymongo",
@@ -3214,6 +3289,21 @@
     "title": "مكتبة pyspark للغة APL"
   },
   {
+    "name": "pytest_bdd",
+    "repo": "AmmarBasha2011/apl-pytest_bdd",
+    "title": "مكتبة pytest_bdd للغة APL"
+  },
+  {
+    "name": "pytest_benchmark",
+    "repo": "AmmarBasha2011/apl-pytest_benchmark",
+    "title": "مكتبة pytest_benchmark للغة APL"
+  },
+  {
+    "name": "pytest_xdist",
+    "repo": "AmmarBasha2011/apl-pytest_xdist",
+    "title": "مكتبة pytest_xdist للغة APL"
+  },
+  {
     "name": "python_can",
     "repo": "AmmarBasha2011/apl-python_can",
     "title": "مكتبة python_can للغة APL"
@@ -3227,6 +3317,11 @@
     "name": "python_control",
     "repo": "AmmarBasha2011/apl-python_control",
     "title": "مكتبة python_control للغة APL"
+  },
+  {
+    "name": "python_magic",
+    "repo": "AmmarBasha2011/apl-python_magic",
+    "title": "مكتبة python_magic للغة APL"
   },
   {
     "name": "python_xlib",
@@ -3274,6 +3369,11 @@
     "title": "مكتبة pyxlsb للغة APL"
   },
   {
+    "name": "qdarkstyle",
+    "repo": "AmmarBasha2011/apl-qdarkstyle",
+    "title": "مكتبة qdarkstyle للغة APL"
+  },
+  {
     "name": "qdrant_client",
     "repo": "AmmarBasha2011/apl-qdrant_client",
     "title": "مكتبة qdrant_client للغة APL"
@@ -3287,6 +3387,11 @@
     "name": "qrcode",
     "repo": "AmmarBasha2011/apl-qrcode",
     "title": "مكتبة qrcode: رموز QR"
+  },
+  {
+    "name": "qtpy",
+    "repo": "AmmarBasha2011/apl-qtpy",
+    "title": "مكتبة qtpy للغة APL"
   },
   {
     "name": "quantlib",
@@ -3653,6 +3758,16 @@
     "title": "مكتبة smart_open للغة APL"
   },
   {
+    "name": "smbus2",
+    "repo": "AmmarBasha2011/apl-smbus2",
+    "title": "مكتبة smbus2 للغة APL"
+  },
+  {
+    "name": "snoop",
+    "repo": "AmmarBasha2011/apl-snoop",
+    "title": "مكتبة snoop للغة APL"
+  },
+  {
     "name": "snowballstemmer",
     "repo": "AmmarBasha2011/apl-snowballstemmer",
     "title": "مكتبة snowballstemmer للغة APL"
@@ -3900,6 +4015,11 @@
     "name": "tensorboard",
     "repo": "AmmarBasha2011/apl-tensorboard",
     "title": "مكتبة tensorboard للغة APL"
+  },
+  {
+    "name": "terminaltables",
+    "repo": "AmmarBasha2011/apl-terminaltables",
+    "title": "مكتبة terminaltables للغة APL"
   },
   {
     "name": "testcontainers",
@@ -4178,6 +4298,11 @@
     "name": "vispy",
     "repo": "AmmarBasha2011/apl-vispy",
     "title": "مكتبة vispy للغة APL"
+  },
+  {
+    "name": "viztracer",
+    "repo": "AmmarBasha2011/apl-viztracer",
+    "title": "مكتبة viztracer للغة APL"
   },
   {
     "name": "vobject",
