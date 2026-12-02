@@ -56,6 +56,7 @@ ALIASES = {
     'مثال': 'example', 'أمثلة': 'example', 'امثلة': 'example', 'examples': 'example',
     'تنسيق': 'format', 'نسّق': 'format', 'format': 'format',
     'مسار': 'path', 'المسار': 'path', 'path': 'path',
+    'بلاغ': 'report', 'report': 'report',
     'بناء': 'build', 'ابن': 'build', 'ابنِ': 'build', 'حزّم': 'build',
     'build': 'build', 'exe': 'build',
     'مشروع': 'project', 'مشاريع': 'project', 'project': 'project',
@@ -201,6 +202,14 @@ def _run(rest):
     debug = '--debug' in args
     if debug:
         args.remove('--debug')
+    for flag in ('--راقب', '--watch'):
+        if flag in args:
+            args.remove(flag)
+            from core import watch
+            if not Path(file).is_file():
+                return _error(f'مفيش ملف اسمه {file}')
+            watch.watch(file, args)
+            return 0
     from core.runner.execution import diagnostic, execute_file
     try:
         execute_file(file, args, debug)
@@ -1699,6 +1708,9 @@ def main(argv=None):
         return _error(f'أمر غير معروف: {first}.{hint}\nاكتب: عمار مساعدة')
     if command == 'run':
         return _run(argv)
+    if command == 'report':
+        from core import crash
+        return crash.run(argv)
     if command == 'check':
         return _check(argv)
     if command == 'transpile':
