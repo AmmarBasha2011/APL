@@ -233,7 +233,9 @@ def _apply_vocabulary(text, mod, prefix):
             target = table.get(word)
             if target is None:
                 return match.group(0)
-            return f'{target}(' if opens_call else str(target)
+            # A member pattern such as r"\.(word)\(" matches the dot too: keep it.
+            lead = '.' if match.group(0).startswith('.') and not str(target).startswith('.') else ''
+            return f'{lead}{target}(' if opens_call else f'{lead}{target}'
 
         text = compiled.sub(replace, text)
     return text
