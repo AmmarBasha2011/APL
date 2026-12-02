@@ -114,6 +114,11 @@
     "title": "مكتبة bidict: قواميس ثنائية الاتجاه"
   },
   {
+    "name": "biopython",
+    "repo": "AmmarBasha2011/apl-biopython",
+    "title": "مكتبة biopython للغة APL"
+  },
+  {
     "name": "bitarray",
     "repo": "AmmarBasha2011/apl-bitarray",
     "title": "مكتبة bitarray: مصفوفات البت"
@@ -174,9 +179,19 @@
     "title": "مكتبة cachetools للغة APL"
   },
   {
+    "name": "camelot",
+    "repo": "AmmarBasha2011/apl-camelot",
+    "title": "مكتبة camelot للغة APL"
+  },
+  {
     "name": "catboost",
     "repo": "AmmarBasha2011/apl-catboost",
     "title": "مكتبة catboost: تعلم الآلة"
+  },
+  {
+    "name": "category_encoders",
+    "repo": "AmmarBasha2011/apl-category_encoders",
+    "title": "مكتبة category_encoders للغة APL"
   },
   {
     "name": "cattrs",
@@ -288,6 +303,11 @@
     "title": "مكتبة cython: ترجمة بايثون إلى C"
   },
   {
+    "name": "daphne",
+    "repo": "AmmarBasha2011/apl-daphne",
+    "title": "مكتبة daphne للغة APL"
+  },
+  {
     "name": "dash",
     "repo": "AmmarBasha2011/apl-dash",
     "title": "مكتبة dash: لوحات البيانات"
@@ -313,6 +333,21 @@
     "title": "مكتبة datafiles للغة APL"
   },
   {
+    "name": "dataset",
+    "repo": "AmmarBasha2011/apl-dataset",
+    "title": "مكتبة dataset للغة APL"
+  },
+  {
+    "name": "datasets",
+    "repo": "AmmarBasha2011/apl-datasets",
+    "title": "مكتبة datasets للغة APL"
+  },
+  {
+    "name": "datashader",
+    "repo": "AmmarBasha2011/apl-datashader",
+    "title": "مكتبة datashader للغة APL"
+  },
+  {
     "name": "datetime",
     "repo": "AmmarBasha2011/apl-datetime",
     "title": "مكتبة datetime للغة APL"
@@ -323,9 +358,19 @@
     "title": "مكتبة dateutil للغة APL"
   },
   {
+    "name": "deap",
+    "repo": "AmmarBasha2011/apl-deap",
+    "title": "مكتبة deap للغة APL"
+  },
+  {
     "name": "decimal",
     "repo": "AmmarBasha2011/apl-decimal",
     "title": "مكتبة decimal للغة APL"
+  },
+  {
+    "name": "decouple",
+    "repo": "AmmarBasha2011/apl-decouple",
+    "title": "مكتبة decouple للغة APL"
   },
   {
     "name": "devtools",
@@ -351,6 +396,11 @@
     "name": "distro",
     "repo": "AmmarBasha2011/apl-distro",
     "title": "مكتبة distro: توزيعة لينكس"
+  },
+  {
+    "name": "django",
+    "repo": "AmmarBasha2011/apl-django",
+    "title": "مكتبة django للغة APL"
   },
   {
     "name": "dnspython",
@@ -383,6 +433,11 @@
     "title": "مكتبة dotenv: ملفات البيئة"
   },
   {
+    "name": "dramatiq",
+    "repo": "AmmarBasha2011/apl-dramatiq",
+    "title": "مكتبة dramatiq للغة APL"
+  },
+  {
     "name": "draw",
     "repo": "AmmarBasha2011/apl-draw",
     "title": "مكتبة draw: رسم أشكال وألوان بالعربي (ملف SVG)"
@@ -403,6 +458,11 @@
     "title": "مكتبة elasticsearch: محرك البحث"
   },
   {
+    "name": "eli5",
+    "repo": "AmmarBasha2011/apl-eli5",
+    "title": "مكتبة eli5 للغة APL"
+  },
+  {
     "name": "emoji",
     "repo": "AmmarBasha2011/apl-emoji",
     "title": "مكتبة emoji: الإيموجي"
@@ -411,6 +471,11 @@
     "name": "enum",
     "repo": "AmmarBasha2011/apl-enum",
     "title": "مكتبة enum للغة APL"
+  },
+  {
+    "name": "evaluate",
+    "repo": "AmmarBasha2011/apl-evaluate",
+    "title": "مكتبة evaluate للغة APL"
   },
   {
     "name": "factory_boy",
@@ -433,9 +498,24 @@
     "title": "مكتبة fastapi للغة APL"
   },
   {
+    "name": "fastparquet",
+    "repo": "AmmarBasha2011/apl-fastparquet",
+    "title": "مكتبة fastparquet للغة APL"
+  },
+  {
+    "name": "fiona",
+    "repo": "AmmarBasha2011/apl-fiona",
+    "title": "مكتبة fiona للغة APL"
+  },
+  {
     "name": "fire",
     "repo": "AmmarBasha2011/apl-fire",
     "title": "مكتبة fire: سطر أوامر تلقائي"
+  },
+  {
+    "name": "firebase_admin",
+    "repo": "AmmarBasha2011/apl-firebase_admin",
+    "title": "مكتبة firebase_admin للغة APL"
   },
   {
     "name": "flake8",
@@ -451,6 +531,11 @@
     "name": "flask_login",
     "repo": "AmmarBasha2011/apl-flask_login",
     "title": "مكتبة flask_login: تسجيل الدخول لفلاسك"
+  },
+  {
+    "name": "flet",
+    "repo": "AmmarBasha2011/apl-flet",
+    "title": "مكتبة flet للغة APL"
   },
   {
     "name": "folium",
@@ -476,6 +561,11 @@
     "name": "functools",
     "repo": "AmmarBasha2011/apl-functools",
     "title": "مكتبة functools للغة APL"
+  },
+  {
+    "name": "geopandas",
+    "repo": "AmmarBasha2011/apl-geopandas",
+    "title": "مكتبة geopandas للغة APL"
   },
   {
     "name": "geopy",
@@ -508,6 +598,11 @@
     "title": "مكتبة grpc: استدعاء gRPC"
   },
   {
+    "name": "gunicorn",
+    "repo": "AmmarBasha2011/apl-gunicorn",
+    "title": "مكتبة gunicorn للغة APL"
+  },
+  {
     "name": "h5py",
     "repo": "AmmarBasha2011/apl-h5py",
     "title": "مكتبة h5py: ملفات HDF5"
@@ -526,6 +621,11 @@
     "name": "holidays",
     "repo": "AmmarBasha2011/apl-holidays",
     "title": "مكتبة holidays: الإجازات الرسمية"
+  },
+  {
+    "name": "holoviews",
+    "repo": "AmmarBasha2011/apl-holoviews",
+    "title": "مكتبة holoviews للغة APL"
   },
   {
     "name": "html5lib",
@@ -558,6 +658,21 @@
     "title": "مكتبة humanize للغة APL"
   },
   {
+    "name": "hvplot",
+    "repo": "AmmarBasha2011/apl-hvplot",
+    "title": "مكتبة hvplot للغة APL"
+  },
+  {
+    "name": "hypercorn",
+    "repo": "AmmarBasha2011/apl-hypercorn",
+    "title": "مكتبة hypercorn للغة APL"
+  },
+  {
+    "name": "hyperopt",
+    "repo": "AmmarBasha2011/apl-hyperopt",
+    "title": "مكتبة hyperopt للغة APL"
+  },
+  {
     "name": "hypothesis",
     "repo": "AmmarBasha2011/apl-hypothesis",
     "title": "مكتبة hypothesis: اختبار بالخصائص"
@@ -586,6 +701,11 @@
     "name": "imageio",
     "repo": "AmmarBasha2011/apl-imageio",
     "title": "مكتبة imageio: قراءة وكتابة الصور"
+  },
+  {
+    "name": "imblearn",
+    "repo": "AmmarBasha2011/apl-imblearn",
+    "title": "مكتبة imblearn للغة APL"
   },
   {
     "name": "inflect",
@@ -687,9 +807,24 @@
     "title": "مكتبة lark: محلل القواعد"
   },
   {
+    "name": "librosa",
+    "repo": "AmmarBasha2011/apl-librosa",
+    "title": "مكتبة librosa للغة APL"
+  },
+  {
     "name": "lightgbm",
     "repo": "AmmarBasha2011/apl-lightgbm",
     "title": "مكتبة lightgbm للغة APL"
+  },
+  {
+    "name": "lime",
+    "repo": "AmmarBasha2011/apl-lime",
+    "title": "مكتبة lime للغة APL"
+  },
+  {
+    "name": "litestar",
+    "repo": "AmmarBasha2011/apl-litestar",
+    "title": "مكتبة litestar للغة APL"
   },
   {
     "name": "locust",
@@ -757,6 +892,11 @@
     "title": "مكتبة mediadeep للغة APL"
   },
   {
+    "name": "mesa",
+    "repo": "AmmarBasha2011/apl-mesa",
+    "title": "مكتبة mesa للغة APL"
+  },
+  {
     "name": "mimesis",
     "repo": "AmmarBasha2011/apl-mimesis",
     "title": "مكتبة mimesis للغة APL"
@@ -802,6 +942,11 @@
     "title": "مكتبة msgpack: ترميز MessagePack"
   },
   {
+    "name": "msgspec",
+    "repo": "AmmarBasha2011/apl-msgspec",
+    "title": "مكتبة msgspec للغة APL"
+  },
+  {
     "name": "mutagen",
     "repo": "AmmarBasha2011/apl-mutagen",
     "title": "مكتبة mutagen: وسوم الموسيقى"
@@ -832,6 +977,11 @@
     "title": "مكتبة netaddr: عناوين الشبكة"
   },
   {
+    "name": "netcdf4",
+    "repo": "AmmarBasha2011/apl-netcdf4",
+    "title": "مكتبة netcdf4 للغة APL"
+  },
+  {
     "name": "netmiko",
     "repo": "AmmarBasha2011/apl-netmiko",
     "title": "مكتبة netmiko: أجهزة الشبكات"
@@ -844,6 +994,16 @@
     "requires": [
       "networkx"
     ]
+  },
+  {
+    "name": "nevergrad",
+    "repo": "AmmarBasha2011/apl-nevergrad",
+    "title": "مكتبة nevergrad للغة APL"
+  },
+  {
+    "name": "nicegui",
+    "repo": "AmmarBasha2011/apl-nicegui",
+    "title": "مكتبة nicegui للغة APL"
   },
   {
     "name": "nltk_ext",
@@ -869,6 +1029,21 @@
     "name": "oauthlib",
     "repo": "AmmarBasha2011/apl-oauthlib",
     "title": "مكتبة oauthlib: بروتوكول OAuth"
+  },
+  {
+    "name": "odfpy",
+    "repo": "AmmarBasha2011/apl-odfpy",
+    "title": "مكتبة odfpy للغة APL"
+  },
+  {
+    "name": "onnx",
+    "repo": "AmmarBasha2011/apl-onnx",
+    "title": "مكتبة onnx للغة APL"
+  },
+  {
+    "name": "onnxruntime",
+    "repo": "AmmarBasha2011/apl-onnxruntime",
+    "title": "مكتبة onnxruntime للغة APL"
   },
   {
     "name": "openai",
@@ -906,6 +1081,11 @@
     "title": "مكتبة os للغة APL"
   },
   {
+    "name": "osmnx",
+    "repo": "AmmarBasha2011/apl-osmnx",
+    "title": "مكتبة osmnx للغة APL"
+  },
+  {
     "name": "packaging",
     "repo": "AmmarBasha2011/apl-packaging",
     "title": "مكتبة packaging للغة APL"
@@ -919,6 +1099,11 @@
     "name": "pandas_ext",
     "repo": "AmmarBasha2011/apl-pandas_ext",
     "title": "مكتبة pandas_ext للغة APL"
+  },
+  {
+    "name": "panel",
+    "repo": "AmmarBasha2011/apl-panel",
+    "title": "مكتبة panel للغة APL"
   },
   {
     "name": "paramiko",
@@ -944,6 +1129,11 @@
     "name": "pathlib",
     "repo": "AmmarBasha2011/apl-pathlib",
     "title": "مكتبة pathlib للغة APL"
+  },
+  {
+    "name": "pdfminer_six",
+    "repo": "AmmarBasha2011/apl-pdfminer_six",
+    "title": "مكتبة pdfminer_six للغة APL"
   },
   {
     "name": "pdfplumber",
@@ -1018,6 +1208,11 @@
     "name": "ply",
     "repo": "AmmarBasha2011/apl-ply",
     "title": "مكتبة ply: محلل لغات"
+  },
+  {
+    "name": "pmdarima",
+    "repo": "AmmarBasha2011/apl-pmdarima",
+    "title": "مكتبة pmdarima للغة APL"
   },
   {
     "name": "png",
@@ -1109,6 +1304,11 @@
     "title": "مكتبة pydot: رسوم DOT"
   },
   {
+    "name": "pydub",
+    "repo": "AmmarBasha2011/apl-pydub",
+    "title": "مكتبة pydub للغة APL"
+  },
+  {
     "name": "pyfiglet",
     "repo": "AmmarBasha2011/apl-pyfiglet",
     "title": "مكتبة pyfiglet: الكتابة الفنية بالحروف"
@@ -1119,9 +1319,19 @@
     "title": "مكتبة pyflakes: فحص أخطاء بايثون"
   },
   {
+    "name": "pygad",
+    "repo": "AmmarBasha2011/apl-pygad",
+    "title": "مكتبة pygad للغة APL"
+  },
+  {
     "name": "pygdeep",
     "repo": "AmmarBasha2011/apl-pygdeep",
     "title": "مكتبة pygdeep للغة APL"
+  },
+  {
+    "name": "pyglet",
+    "repo": "AmmarBasha2011/apl-pyglet",
+    "title": "مكتبة pyglet للغة APL"
   },
   {
     "name": "pygments",
@@ -1179,9 +1389,19 @@
     "title": "مكتبة pyproj: الإسقاطات الجغرافية"
   },
   {
+    "name": "pysam",
+    "repo": "AmmarBasha2011/apl-pysam",
+    "title": "مكتبة pysam للغة APL"
+  },
+  {
     "name": "pytz",
     "repo": "AmmarBasha2011/apl-pytz",
     "title": "مكتبة pytz: المناطق الزمنية"
+  },
+  {
+    "name": "pywebio",
+    "repo": "AmmarBasha2011/apl-pywebio",
+    "title": "مكتبة pywebio للغة APL"
   },
   {
     "name": "qrcode",
@@ -1202,6 +1422,16 @@
     "name": "rapidfuzz",
     "repo": "AmmarBasha2011/apl-rapidfuzz",
     "title": "مكتبة rapidfuzz: المطابقة الضبابية"
+  },
+  {
+    "name": "rasterio",
+    "repo": "AmmarBasha2011/apl-rasterio",
+    "title": "مكتبة rasterio للغة APL"
+  },
+  {
+    "name": "rdkit",
+    "repo": "AmmarBasha2011/apl-rdkit",
+    "title": "مكتبة rdkit للغة APL"
   },
   {
     "name": "re",
@@ -1303,6 +1533,11 @@
     "title": "مكتبة setuptools: بناء الحزم"
   },
   {
+    "name": "shap",
+    "repo": "AmmarBasha2011/apl-shap",
+    "title": "مكتبة shap للغة APL"
+  },
+  {
     "name": "shapely",
     "repo": "AmmarBasha2011/apl-shapely",
     "title": "مكتبة shapely: الأشكال الجغرافية"
@@ -1323,6 +1558,11 @@
     "title": "مكتبة simplejson: JSON بسيط"
   },
   {
+    "name": "simpy",
+    "repo": "AmmarBasha2011/apl-simpy",
+    "title": "مكتبة simpy للغة APL"
+  },
+  {
     "name": "skimage",
     "repo": "AmmarBasha2011/apl-skimage",
     "title": "مكتبة skimage: معالجة الصور"
@@ -1331,6 +1571,16 @@
     "name": "sklearn",
     "repo": "AmmarBasha2011/apl-sklearn",
     "title": "مكتبة sklearn: تعلم الآلة"
+  },
+  {
+    "name": "skopt",
+    "repo": "AmmarBasha2011/apl-skopt",
+    "title": "مكتبة skopt للغة APL"
+  },
+  {
+    "name": "sktime",
+    "repo": "AmmarBasha2011/apl-sktime",
+    "title": "مكتبة sktime للغة APL"
   },
   {
     "name": "slack_sdk",
@@ -1346,6 +1596,11 @@
     "name": "spacy",
     "repo": "AmmarBasha2011/apl-spacy",
     "title": "مكتبة spacy للغة APL"
+  },
+  {
+    "name": "speech_recognition",
+    "repo": "AmmarBasha2011/apl-speech_recognition",
+    "title": "مكتبة speech_recognition للغة APL"
   },
   {
     "name": "sphinx_ext",
@@ -1366,6 +1621,11 @@
     "name": "sqlite3",
     "repo": "AmmarBasha2011/apl-sqlite3",
     "title": "مكتبة sqlite3 للغة APL"
+  },
+  {
+    "name": "sqlite_utils",
+    "repo": "AmmarBasha2011/apl-sqlite_utils",
+    "title": "مكتبة sqlite_utils للغة APL"
   },
   {
     "name": "sqlparse",
@@ -1438,6 +1698,11 @@
     "title": "مكتبة syslib للغة APL"
   },
   {
+    "name": "tables",
+    "repo": "AmmarBasha2011/apl-tables",
+    "title": "مكتبة tables للغة APL"
+  },
+  {
     "name": "tabulate",
     "repo": "AmmarBasha2011/apl-tabulate",
     "title": "مكتبة tabulate — جداول نصية للغة APL",
@@ -1460,6 +1725,11 @@
     "name": "tenacity",
     "repo": "AmmarBasha2011/apl-tenacity",
     "title": "مكتبة tenacity للغة APL"
+  },
+  {
+    "name": "tensorboard",
+    "repo": "AmmarBasha2011/apl-tensorboard",
+    "title": "مكتبة tensorboard للغة APL"
   },
   {
     "name": "textblob",
@@ -1539,6 +1809,11 @@
     "name": "trio",
     "repo": "AmmarBasha2011/apl-trio",
     "title": "مكتبة trio: البرمجة غير المتزامنة"
+  },
+  {
+    "name": "tsfresh",
+    "repo": "AmmarBasha2011/apl-tsfresh",
+    "title": "مكتبة tsfresh للغة APL"
   },
   {
     "name": "tweepy",
@@ -1635,6 +1910,16 @@
     "title": "مكتبة w3lib: أدوات الويب"
   },
   {
+    "name": "waitress",
+    "repo": "AmmarBasha2011/apl-waitress",
+    "title": "مكتبة waitress للغة APL"
+  },
+  {
+    "name": "wandb",
+    "repo": "AmmarBasha2011/apl-wandb",
+    "title": "مكتبة wandb للغة APL"
+  },
+  {
     "name": "watchdog",
     "repo": "AmmarBasha2011/apl-watchdog",
     "title": "مكتبة watchdog: مراقبة الملفات"
@@ -1710,6 +1995,11 @@
     "title": "مكتبة xlsxwriter: كتابة ملفات إكسل"
   },
   {
+    "name": "xlwings",
+    "repo": "AmmarBasha2011/apl-xlwings",
+    "title": "مكتبة xlwings للغة APL"
+  },
+  {
     "name": "xml",
     "repo": "AmmarBasha2011/apl-xml",
     "title": "مكتبة xml للغة APL"
@@ -1720,9 +2010,19 @@
     "title": "مكتبة yaml للغة APL"
   },
   {
+    "name": "yfinance",
+    "repo": "AmmarBasha2011/apl-yfinance",
+    "title": "مكتبة yfinance للغة APL"
+  },
+  {
     "name": "yt_dlp",
     "repo": "AmmarBasha2011/apl-yt_dlp",
     "title": "مكتبة yt_dlp: تنزيل الفيديو"
+  },
+  {
+    "name": "zarr",
+    "repo": "AmmarBasha2011/apl-zarr",
+    "title": "مكتبة zarr للغة APL"
   },
   {
     "name": "zipp",
