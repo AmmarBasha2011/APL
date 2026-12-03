@@ -153,7 +153,7 @@ def _inline_replace(text: str) -> str:
     if text.strip().startswith('مزخرف('):
         text = re.sub(r'(\s*)مزخرف\((.+)\)', lambda m: f'{m.group(1)}@مزخرف({m.group(2)})', text)
 
-    text = re.sub(r"ادخل\s*\(", "input(", text)
+    text = re.sub(r"(?<![\w\u0600-\u06FF])ادخل\s*\(", "input(", text)
     
     # Core syntax has precedence over optional library aliases (unittest
     # also defines a spelling for "not").
@@ -342,7 +342,8 @@ def _inline_replace(text: str) -> str:
     text = text.replace("__خرج_سياق__", "__exit__")
     
     text = _METHOD_PATTERN.sub(lambda m: f".{_METHOD_ALIASES[m.group(1)]}(", text)
-    text = re.sub(r"من\s*\(([^()]+)\)", lambda m: f"isinstance({_replace_type_names(m.group(1))})", text)
+    text = re.sub(r"(?<![\w\u0600-\u06FF])من\s*\(([^()]+)\)",
+                  lambda m: f"isinstance({_replace_type_names(m.group(1))})", text)
     text = _CONSTANT_PATTERN.sub(lambda m: _safe(_CONSTANTS, m.group(1)), text)
     for pat, repl in _LOGICAL_PATTERNS:
         text = pat.sub(repl, text)

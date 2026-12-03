@@ -30,6 +30,15 @@ SUFFIXES = ("FUNCS", "CONSTANTS", "CONSTS", "METHODS", "PROPS")
 ARABIC_WORD = re.compile(r"^[\u0600-\u06FF][\u0600-\u06FF\s]*$")
 
 
+def core_words() -> set[str]:
+    """Words the language itself owns. A library word equal to one of them breaks
+    the language word, so it never goes into the map."""
+    sys.path.insert(0, str(ROOT))
+    from core.runner import patterns
+    from core.runner.interactive import KEYWORDS
+    return set(KEYWORDS) | set(patterns._INLINE_FUNCS) | {"صحيح", "نص", "عشري", "منطق"}
+
+
 def words_in(path: Path) -> dict[str, str]:
     """Word → library name for one library's source file."""
     library = path.stem[: -len("_funcs")]
@@ -38,6 +47,7 @@ def words_in(path: Path) -> dict[str, str]:
     except (SyntaxError, UnicodeDecodeError):
         return {}
     found = {}
+    reserved = core_words()
     for node in tree.body:
         if not (isinstance(node, ast.Assign) and len(node.targets) == 1
                 and isinstance(node.targets[0], ast.Name)):
@@ -52,7 +62,8 @@ def words_in(path: Path) -> dict[str, str]:
         if isinstance(table, dict):
             for word in table:
                 if (isinstance(word, str) and 1 < len(word.strip()) <= 20
-                        and ARABIC_WORD.match(word.strip())):
+                        and ARABIC_WORD.match(word.strip())
+                        and word.strip() not in reserved):
                     found.setdefault(word.strip(), library)
     return found
 

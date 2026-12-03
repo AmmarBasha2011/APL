@@ -183,7 +183,7 @@
     },
     {
       "path": "core/runner/inline_replacer.py",
-      "bytes": 24859
+      "bytes": 24921
     },
     {
       "path": "core/runner/interactive.py",
@@ -247,9 +247,9 @@
     },
     {
       "path": "data/library_words.json",
-      "bytes": 52338
+      "bytes": 52149
     }
   ],
-  "total_bytes": 681864,
-  "sha256": "8b2fdc309e58d663a4ef8daec231064f92c94c37fb9f494d26e114b82adad5cd"
+  "total_bytes": 681737,
+  "sha256": "d677c6b2fb16c8ba74078a60993d92e9865c4cf05b819fbf233a17fe0e3a7f0a"
 }
