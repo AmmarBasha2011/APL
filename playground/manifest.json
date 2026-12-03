@@ -43,7 +43,7 @@
     },
     {
       "path": "core/apps/learn.py",
-      "bytes": 9793
+      "bytes": 9908
     },
     {
       "path": "core/apps/packager.py",
@@ -51,11 +51,11 @@
     },
     {
       "path": "core/apps/playground.py",
-      "bytes": 5770
+      "bytes": 5762
     },
     {
       "path": "core/apps/profiler.py",
-      "bytes": 6970
+      "bytes": 7068
     },
     {
       "path": "core/apps/projects.py",
@@ -67,11 +67,11 @@
     },
     {
       "path": "core/apps/stepper.py",
-      "bytes": 10931
+      "bytes": 11162
     },
     {
       "path": "core/apps/store.py",
-      "bytes": 11953
+      "bytes": 11943
     },
     {
       "path": "core/apps/studio.py",
@@ -87,7 +87,7 @@
     },
     {
       "path": "core/apps/updater.py",
-      "bytes": 8430
+      "bytes": 8420
     },
     {
       "path": "core/apps/web.py",
@@ -95,7 +95,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 94676
+      "bytes": 94596
     },
     {
       "path": "core/console_bidi.py",
@@ -107,7 +107,7 @@
     },
     {
       "path": "core/coverage.py",
-      "bytes": 12713
+      "bytes": 12727
     },
     {
       "path": "core/crash.py",
@@ -123,7 +123,7 @@
     },
     {
       "path": "core/exercises.py",
-      "bytes": 8691
+      "bytes": 8709
     },
     {
       "path": "core/explain.py",
@@ -151,7 +151,7 @@
     },
     {
       "path": "core/library_quality.py",
-      "bytes": 12709
+      "bytes": 13023
     },
     {
       "path": "core/library_words.py",
@@ -171,7 +171,7 @@
     },
     {
       "path": "core/project.py",
-      "bytes": 4249
+      "bytes": 4239
     },
     {
       "path": "core/projectgen.py",
@@ -195,7 +195,7 @@
     },
     {
       "path": "core/runner/cache.py",
-      "bytes": 10153
+      "bytes": 10498
     },
     {
       "path": "core/runner/compiler.py",
@@ -215,7 +215,7 @@
     },
     {
       "path": "core/runner/execution.py",
-      "bytes": 9914
+      "bytes": 10033
     },
     {
       "path": "core/runner/fastpath.py",
@@ -231,7 +231,7 @@
     },
     {
       "path": "core/runner/lessons.py",
-      "bytes": 6185
+      "bytes": 6195
     },
     {
       "path": "core/runner/linter.py",
@@ -275,11 +275,11 @@
     },
     {
       "path": "core/selfupdate.py",
-      "bytes": 12452
+      "bytes": 12436
     },
     {
       "path": "core/standalone.py",
-      "bytes": 7058
+      "bytes": 7296
     },
     {
       "path": "core/starters.py",
@@ -295,7 +295,7 @@
     },
     {
       "path": "core/watch.py",
-      "bytes": 2188
+      "bytes": 2293
     },
     {
       "path": "core/webexport.py",
@@ -306,6 +306,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 861082,
-  "sha256": "d1585485625190ae7120bd4f9f328fdf3ee9a3ea39d6d02350a15efa1da94998"
+  "total_bytes": 862555,
+  "sha256": "891f7f303bdf234ac189bc33d2a1bfd60b2e86675c57cf07e9db3aeb3db3ed40"
 }
