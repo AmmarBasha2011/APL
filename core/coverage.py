@@ -40,10 +40,19 @@ def _local(frame, event, arg):
     return _local
 
 
+# ملفات بايثون نفسها ومكتباتها مش هدفنا، وتتبّعها بيبطّأ كل حاجة.
+_SKIP = tuple({sys.prefix, sys.base_prefix, os.path.dirname(os.__file__)})
+
+
 def _global(frame, event, arg):
-    if event == "call":
-        return _local
-    return None
+    if event != "call":
+        return None
+    filename = frame.f_code.co_filename
+    if not filename.endswith(".py") or filename.startswith(_SKIP):
+        return None
+    if filename.endswith("sitecustomize.py"):
+        return None
+    return _local
 
 
 def _save():
@@ -210,9 +219,10 @@ def render_html(rows, counts, root=ROOT, title="تغطية APL"):
             source = Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
         except OSError:
             source = []
+        exec_lines = executable_lines(path)
         for number, line in enumerate(source, start=1):
             hit = hits.get(number)
-            css = "hit" if hit else ("miss" if number in executable_lines(path) else "")
+            css = "hit" if hit else ("miss" if number in exec_lines else "")
             mark = f"{number:>4} " + (f"{hit:>5} " if hit else "      ")
             parts.append(f'<span class="{css}">{escape(mark + line)}</span>')
         parts.append("</pre>")
