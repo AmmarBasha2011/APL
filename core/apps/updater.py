@@ -26,10 +26,34 @@ def current_tag():
     return (release_tag.TAG or "").strip()
 
 
+#: ترتيب ما قبل الإصدار النهائي: alpha قبل beta قبل rc قبل النهائي.
+PRE_RANK = {"a": 0, "alpha": 0, "pre": 1, "b": 1, "beta": 1, "rc": 2, "c": 2}
+FINAL_RANK = 9
+
+
 def version_key(tag):
-    """Sortable numbers of a tag: v1.0.0-alpha.12 -> (1, 0, 0, 12)."""
+    """مفتاح ترتيب للوسم: v1.0.0-alpha.12 -> (1, 0, 0, 0, 12).
+
+    بيتبع semver في اللي بيهم المستخدم فعلاً:
+    - الأرقام بتتقارن كأرقام: alpha.9 قبل alpha.10 (مش نص).
+    - alpha قبل beta قبل rc قبل الإصدار النهائي، فـ1.0.0 بعد 1.0.0-rc.1
+      (قبل كده كان 1.0.0-alpha.20 يعتبر أحدث من 1.0.0، فاللي على النسخة
+      النهائية كان هيتقاله إن فيه أحدث وياخد نصيحة ينزل نسخة أقدم).
+    - الوسم اللي مش semver (زي 1.13 بتاع نسخة الكود) بيتعامل كإصدار نهائي
+      بأرقامه، زي ما كان.
+    """
     import re
-    return tuple(int(n) for n in re.findall(r"\d+", tag or ""))
+    text = (tag or "").strip()
+    match = re.search(r"(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:[-._]?([A-Za-z]+)[._-]?(\d+)?)?", text)
+    if not match:
+        return (0, 0, 0, FINAL_RANK, 0)
+    major = int(match.group(1) or 0)
+    minor = int(match.group(2) or 0)
+    patch = int(match.group(3) or 0)
+    name = (match.group(4) or "").lower()
+    number = int(match.group(5) or 0)
+    rank = FINAL_RANK if not name else PRE_RANK.get(name, 1)
+    return (major, minor, patch, rank, number)
 
 
 def status_of(tag, releases):
