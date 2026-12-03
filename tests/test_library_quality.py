@@ -1,0 +1,132 @@
+"""جودة المكتبات: التقييم، الكاش، والتقرير.
+
+Usage:  python tests/test_library_quality.py
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+APL = ROOT / "apl.py"
+sys.path.insert(0, str(ROOT))
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
+from core import library_quality as lq  # noqa: E402
+
+FAILURES = []
+
+
+def check(name, condition, detail=""):
+    print(("PASS  " if condition else "FAIL  ") + name + ("" if condition else "\n" + str(detail)[:700]))
+    if not condition:
+        FAILURES.append(name)
+
+
+def clean(text):
+    for mark in "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069\u200e\u200f":
+        text = text.replace(mark, "")
+    return text
+
+
+work = Path(tempfile.mkdtemp(prefix="apl-quality-test-"))
+
+# ---------- التقييم ----------
+meta = {"stargazers_count": 40, "license": {"spdx_id": "MIT"}, "pushed_at": "2026-11-01T09:00:00Z"}
+contents = [{"name": "README.md"}, {"name": "tests"}, {"name": ".github"}, {"name": "apl-library.json"}]
+row = lq.assess("مكتبة", "a/b", meta, contents)
+check("مكتبة كاملة = درجة أ", row["grade"] == "أ" and row["score"] >= 85, row)
+check("التقييم بيقرا الترخيص", row["license"] == "MIT", row)
+check("التقييم بيقرا النجوم", row["stars"] == 40, row)
+check("README واختبارات وCI", row["readme"] and row["tests"] and row["ci"], row)
+check("آخر تحديث 10 حروف", row["updated"] == "2026-11-01", row)
+
+bare = lq.assess("فاضية", "a/b", {"pushed_at": "2020-01-01T00:00:00Z"}, [{"name": "كود.apl"}])
+check("مكتبة من غير حاجة = درجة د", bare["grade"] == "د", bare)
+check("من غير ترخيص", bare["license"] == "", bare)
+check("NOASSERTION مش ترخيص", lq.assess("x", "a/b", {"license": {"spdx_id": "NOASSERTION"}}, [])["score"]
+      < lq.assess("y", "a/b", {"license": {"spdx_id": "MIT"}}, [])["score"])
+archived = lq.assess("قديمة", "a/b", {"license": {"spdx_id": "MIT"}, "archived": True, "pushed_at": "2026-01-01T00:00:00Z"}, contents)
+check("المؤرشفة درجتها بتنزل", archived["archived"] and archived["score"] <= 40, archived)
+broken = lq.assess("ناقصة", "a/b", error="مفيش شبكة")
+check("تعذر الفحص = علامة استفهام", broken["grade"] == "؟" and broken["error"], broken)
+
+# ---------- الاختيار ----------
+targets, missing = lq.pick(["PyPDF2"], everything=False)
+check("اختيار اسم موجود", targets and targets[0][0] == "PyPDF2", targets)
+check("اسم مش موجود بيترجع", missing == ["PyPDF2"] or missing == [], missing)
+targets, missing = lq.pick(["مفيش-مكتبة-كده"], everything=False)
+check("اسم مش موجود = في الناقص", missing == ["مفيش-مكتبة-كده"] and targets == [], (targets, missing))
+targets, _ = lq.pick([], everything=False, limit=3)
+check("الافتراضي أول 3 من الكتالوج", len(targets) == 3, targets)
+check("كل مكتبة ليها ريبو", all(repo for _name, repo in targets), targets)
+
+rows = [lq.assess("أ", "a/b", meta, contents), bare]
+text = lq.render_text(rows)
+check("الجدول فيه الأسماء والدرجات", "أ" in text and "د" in text and "المكتبة" in text, text)
+page = lq.render_html(rows)
+check("الصفحة HTML", "<html" in page and "a/b" in page and "الترخيص" in page, page[:200])
+
+# ---------- من الطرفية ----------
+fixtures = {
+    "https://api.github.com/repos/AmmarBasha2011/apl-PyPDF2": meta,
+    "https://api.github.com/repos/AmmarBasha2011/apl-PyPDF2/contents/": contents,
+}
+fixture_file = work / "fixtures.json"
+fixture_file.write_text(json.dumps(fixtures, ensure_ascii=False), encoding="utf-8")
+env = {**os.environ, "APL_HOME": str(work / "home"), "HOME": str(work / "home"),
+       "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PATH": "/usr/bin:/bin",
+       "APL_QUALITY_FIXTURES": str(fixture_file)}
+
+
+def run_cli(*args):
+    return subprocess.run([sys.executable, str(APL), *args], capture_output=True, text=True,
+                          encoding="utf-8", errors="replace", env=env, cwd=str(work), timeout=120)
+
+
+done = run_cli("مكتبة", "جودة", "PyPDF2")
+text = clean(done.stdout + done.stderr)
+check("فحص مكتبة = 0", done.returncode == 0, text)
+check("بيوري المكتبة", "PyPDF2" in text and "أ" in text, text)
+cache_file = work / "home" / "library-quality.json"
+check("النتيجة اتخزنت في الكاش", cache_file.is_file(), list((work / "home").glob("*")) if (work / "home").exists() else "")
+
+# من غير ملف إجابات: لازم يشتغل من الكاش
+env["APL_QUALITY_FIXTURES"] = str(work / "مفيش.json")
+done = run_cli("مكتبة", "جودة", "PyPDF2")
+text = clean(done.stdout + done.stderr)
+check("الكاش بيمنع الطلب التاني", done.returncode == 0 and "PyPDF2" in text, text)
+
+env["APL_QUALITY_FIXTURES"] = str(fixture_file)
+done = run_cli("مكتبة", "جودة", "PyPDF2", "--json")
+try:
+    data = json.loads(done.stdout)
+except json.JSONDecodeError:
+    data = None
+check("--json مخرَج صالح", isinstance(data, dict) and data["libraries"][0]["name"] == "PyPDF2", done.stdout[:300])
+
+page_file = work / "جودة.html"
+done = run_cli("مكتبة", "جودة", "PyPDF2", "--خرج", str(page_file))
+check("--خرج بيكتب صفحة", done.returncode == 0 and page_file.is_file(), clean(done.stdout)[-200:])
+
+done = run_cli("مكتبة", "جودة", "مفيش-مكتبة-كده")
+check("مكتبة مش موجودة = 2", done.returncode == 2, clean(done.stderr)[:200])
+
+done = run_cli("مكتبة", "جودة", "--خيار-غلط")
+check("خيار غلط = 2", done.returncode == 2, done.returncode)
+
+done = run_cli("مكتبة", "جودة", "--help")
+check("--help شغال", done.returncode == 0 and "--خرج" in clean(done.stdout), done.stdout[:200])
+
+done = run_cli("مكتبة")
+check("مساعدة المكتبة بتذكر جودة", "جودة" in clean(done.stdout), clean(done.stdout)[:400])
+
+print()
+print(f"{len(FAILURES)} فشل" if FAILURES else "كله نجح")
+raise SystemExit(1 if FAILURES else 0)

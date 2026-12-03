@@ -78,6 +78,7 @@ ALIASES = {
     'تحديثات': 'app-update', 'update-app': 'app-update',
     'تحديث': 'update', 'حدّث': 'update', 'حدث': 'update', 'update': 'update',
     'رمل': 'sandbox', 'صندوق': 'sandbox', 'sandbox': 'sandbox',
+    'تغطية': 'coverage', 'تغطيه': 'coverage', 'coverage': 'coverage',
     'طبيب': 'app-repair', 'doctor': 'app-repair',
     'ملعب': 'app-playground', 'playground': 'app-playground',
     'قياس': 'app-benchmark', 'benchmark': 'app-benchmark',
@@ -131,6 +132,7 @@ LIBRARY_ALIASES = {
     'list': 'list', 'all': 'list-all', 'search': 'search', 'find': 'search',
     'remove': 'remove', 'uninstall': 'remove',
     'lock': 'lock', 'lockfile': 'lock', 'sync': 'sync', 'restore': 'sync',
+    'جودة': 'quality', 'quality': 'quality',
 }
 
 #: `عمار ثبت <اسم>` (and `apl install <name>`) is `عمار مكتبة ...` without the middle word.
@@ -553,6 +555,7 @@ def _library_usage():
     print('  عمار مكتبة حذف <اسم>              حذف مكتبة مثبتة')
     print('  عمار مكتبة قفل                    إصدارات المكتبات المثبتة')
     print('  عمار مكتبة استعادة                تنزيل المكتبات المسجّلة في القفل')
+    print('  عمار مكتبة جودة [--الكل|--خرج]     جودة كل مكتبة: ترخيص، README، اختبارات، CI')
     print('  عمار مكتبة تحميل <اسم> --بدون-اعتمادات  من غير تسطيب حزم Python')
     return 0
 
@@ -1973,6 +1976,9 @@ def _library(rest):
         return _library_lock()
     if action == 'sync':
         return _library_sync()
+    if action == 'quality':
+        from core import library_quality
+        return library_quality.main(args)
     return _library_usage()
 
 
@@ -2029,6 +2035,9 @@ def main(argv=None):
         from core.runner.main import run_repl
         run_repl()
         return 0
+    if command == 'coverage':
+        from core import coverage
+        return coverage.main(argv)
     if command == 'sandbox':
         from core import sandbox
         return sandbox.main(argv)
