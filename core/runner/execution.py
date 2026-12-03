@@ -87,6 +87,7 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         try:
             names |= {n for n in vars(__import__('builtins')) if not n.startswith('_')}
         except Exception:
+            # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
             pass
         names -= {error.name}
         matches = difflib.get_close_matches(error.name, names, n=1, cutoff=.65)

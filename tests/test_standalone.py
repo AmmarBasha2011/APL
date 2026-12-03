@@ -1,6 +1,4 @@
 """A program packed into a copy of the APL executable (no PyInstaller needed)."""
-import os
-import subprocess
 import sys
 import tempfile
 import unittest

@@ -15,7 +15,6 @@ silent misread.
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 
 #: Project file names, in the order they are looked for.

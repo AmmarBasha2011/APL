@@ -72,6 +72,7 @@ def save_progress(done):
         HOME.mkdir(parents=True, exist_ok=True)
         PROGRESS.write_text(json.dumps(sorted(done)), encoding="utf-8")
     except OSError:
+        # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
         pass
 
 

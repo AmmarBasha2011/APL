@@ -12,7 +12,6 @@ import hashlib
 import os
 import platform as _platform
 import sys
-import tempfile
 import urllib.request
 from pathlib import Path
 

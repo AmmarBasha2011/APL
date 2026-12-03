@@ -152,6 +152,7 @@ def runtime_code(text: str):
     try:
         return marshal.loads(path.read_bytes())  # nosec B302
     except (OSError, EOFError, ValueError, TypeError):
+        # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
         pass
     code = compile(text, "<apl-runtime>", "exec")
     try:
@@ -162,6 +163,7 @@ def runtime_code(text: str):
         tmp.write_bytes(marshal.dumps(code))
         os.replace(tmp, path)
     except OSError:
+        # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
         pass
     return code
 
@@ -194,6 +196,7 @@ def store_code(source_path: Path, source: str, filename: str, code) -> None:
         tmp.write_bytes(marshal.dumps((sys.hexversion, filename, code)))
         os.replace(tmp, p)
     except (OSError, ValueError):
+        # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
         pass
 
 

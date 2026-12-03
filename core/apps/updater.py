@@ -6,7 +6,6 @@ installer from the release page (opened with a button). The libraries you have
 installed can be updated here: each one is downloaded again from its repo.
 """
 import json
-import os
 
 RELEASES = "https://api.github.com/repos/AmmarBasha2011/APL/releases?per_page=8"
 PAGE = "https://github.com/AmmarBasha2011/APL/releases"

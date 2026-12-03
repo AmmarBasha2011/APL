@@ -106,7 +106,8 @@ def run_source(source, timeout=30):
             out.write(source)
         try:
             with contextlib.redirect_stdout(buffer), contextlib.redirect_stderr(errors):
-                code = execute_file(path)
+                execute_file(path)
+                code = 0
         except SystemExit as exit_error:
             code = exit_error.code or 0
         except Exception as error:  # برنامج المستخدم ممكن يقع بأي طريقة

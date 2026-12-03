@@ -88,6 +88,7 @@ def assess(name, repo, meta=None, contents=None, error=None):
             age_days = (time.time() - time.mktime(time.strptime(row["updated"], "%Y-%m-%d"))) / 86400
             score += 10 if age_days < 365 else (5 if age_days < 730 else 0)
         except ValueError:
+            # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
             pass
     if row["archived"]:
         score = min(score, 40)
@@ -126,6 +127,7 @@ def save_cache(cache):
         cache_path().parent.mkdir(parents=True, exist_ok=True)
         cache_path().write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     except OSError:
+        # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
         pass
 
 
@@ -171,9 +173,11 @@ def render_html(rows, title="جودة مكتبات APL"):
     from html import escape
     parts = ["<!doctype html>", '<html lang="ar" dir="rtl"><head><meta charset="utf-8">',
              f"<title>{escape(title)}</title>",
-             "<style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;padding:24px}"
-             "table{border-collapse:collapse;width:100%}td,th{padding:6px 10px;border-bottom:1px solid #333;text-align:right}"
-             ".a{color:#7ee787}.b{color:#e3b341}.c{color:#ffa657}.d{color:#ff7b72}</style></head><body>",
+             "<style>" + ("body{font-family:system-ui,sans-serif;background:#111;color:#eee;padding:24px}"
+                          "table{border-collapse:collapse;width:100%}"
+                          "td,th{padding:6px 10px;border-bottom:1px solid #333;text-align:right}"
+                          ".a{color:#7ee787}.b{color:#e3b341}.c{color:#ffa657}.d{color:#ff7b72}")
+             + "</style></head><body>",
              f"<h1>{escape(title)}</h1>", "<table>",
              "<tr><th>المكتبة</th><th>الدرجة</th><th>الترخيص</th><th>نجوم</th><th>آخر تحديث</th><th>ناقص</th><th>الريبو</th></tr>"]
     for row in rows:

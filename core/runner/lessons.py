@@ -93,8 +93,9 @@ def run_example(number):
     try:
         with os.fdopen(handle, "w", encoding="utf-8") as out:
             out.write(LESSONS[number - 1]["code"])
+        code = 0
         with contextlib.redirect_stdout(buffer):
-            code = execute_file(path)
+            execute_file(path)
     finally:
         os.unlink(path)
     return (code or 0), buffer.getvalue()
