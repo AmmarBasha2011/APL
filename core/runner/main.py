@@ -116,6 +116,16 @@ def print_help():
     print("  عمار تغطية [--خرج تقرير.html]   أي سطور من كود APL اتشغلت وقت الاختبارات")
     print("  عمار شغل ملف.apl --رمل      تشغيل كود مش موثوق: منع الكتابة بره مجلد مؤقت والشبكة والبرامج التانية")
     print("  عمار تحديث [--تحقق|--نزّل]  آخر إصدار: هل نسختك قديمة، ونزّل ملف التثبيت لجهازك")
+    print()
+    print("النوافذ (نفس الحاجة في شاشة):")
+    from core.cli import ALIASES
+    seen = {}
+    for alias, command in ALIASES.items():
+        if command.startswith('app-') and command not in seen and any('\u0600' <= ch <= '\u06ff' for ch in alias):
+            seen[command] = alias
+    names = [seen[command] for command in sorted(seen)]
+    for start in range(0, len(names), 6):
+        print("  عمار " + " · ".join(names[start:start + 6]))
     print("  عمار نسخة                  رقم الإصدار")
     print("  عمار مساعدة                هذه المساعدة")
     print("  عمار مسح-الكاش [مسار]      حذف الترجمات المخزنة (هنا وفي جذر المشروع)")
