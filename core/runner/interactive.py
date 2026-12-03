@@ -19,11 +19,62 @@ def names(namespace):
     return sorted(visible | set(KEYWORDS))
 
 
+_LIBRARY_WORDS = {}
+
+
+def library_words(refresh=False):
+    """{'words': [...], 'methods': [...]} from the installed libraries (read once per session)."""
+    if _LIBRARY_WORDS and not refresh:
+        return _LIBRARY_WORDS
+    words, methods = set(), set()
+    try:
+        from core.libraries import registry
+        for entry in list(registry.ENTRIES):
+            try:
+                mod = registry.module(entry)
+                full = entry['name'].upper() + '_'
+                for prefix in [full] + registry._short_prefixes(mod, full):
+                    for suffix, table_suffix, opens_call in (
+                            ('METHOD_PATTERN', 'METHODS', True), ('PROP_PATTERN', 'PROPS', False),
+                            ('CONSTANT_PATTERN', 'CONSTANTS', False), ('PATTERN', 'FUNCS', True)):
+                        table = getattr(mod, prefix + table_suffix, None)
+                        if isinstance(table, dict):
+                            (methods if table_suffix in ('METHODS', 'PROPS') else words).update(str(k) for k in table)
+            except Exception:  # noqa: BLE001 - one broken library must not break completion
+                continue
+    except Exception:  # noqa: BLE001
+        pass
+    _LIBRARY_WORDS.update(words=sorted(words), methods=sorted(methods))
+    return _LIBRARY_WORDS
+
+
+def method_words():
+    from core.runner import patterns
+    return sorted(set(patterns._METHOD_ALIASES) | set(patterns._ATTRIBUTE_ALIASES) | set(library_words()['methods']))
+
+
 def completions(text, namespace):
-    """Candidates for the word being typed: `ط` -> طالما, `ع` -> the session's names."""
+    """Candidates for the word being typed: `ط` -> طالما, `ع` -> the session's names,
+    installed library words, and after a dot the Arabic method names (`ق.أ` -> ق.أضف)."""
     if '.' in text:
-        return None     # attribute completion is left to rlcompleter
-    return [n for n in names(namespace) if n.startswith(text)]
+        head, _, tail = text.rpartition('.')
+        if tail and not tail[0].isascii():
+            return [f'{head}.{m}' for m in method_words() if m.startswith(tail)]
+        return None     # English attribute completion is left to rlcompleter
+    pool = set(names(namespace)) | set(library_words()['words'])
+    return sorted(n for n in pool if n.startswith(text))
+
+
+HELP = """الطرفية التفاعلية:
+  Tab         إكمال الكلمات: كلمات اللغة، وأسماء جلستك، وكلمات المكتبات المثبتة
+  ق.<Tab>     بعد النقطة: الدوال العربية (أضف، تقسيم، ...) وكلمات المكتبات
+  ↑ ↓         الأوامر السابقة (محفوظة بين الجلسات في ~/.apl_history)
+  سطر بينتهي بـ ':'   يكمّل على أسطر لحد سطر فاضي
+  خروج        للخروج (أو Ctrl+D)"""
+
+
+def is_help(line):
+    return line.strip() in ('?', 'مساعدة', '.مساعدة', 'help()')
 
 
 def hint(error, namespace):

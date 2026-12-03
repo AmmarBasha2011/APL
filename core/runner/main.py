@@ -206,6 +206,10 @@ def run_repl():
             break
         if not line.strip():
             continue
+        from core.runner.interactive import HELP, is_help
+        if is_help(line):
+            print(HELP)
+            continue
 
         # A block header (ends with ":") keeps reading indented lines, so
         # `دالة س(ص):` + body works exactly like in a file.
