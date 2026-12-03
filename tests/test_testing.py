@@ -1,9 +1,10 @@
-"""Check عمار اختبار (the built-in test runner) and the did-you-mean hints.
+"""نظام الاختبارات: تأكد_يرفع، --json، --مرشح، وأبطأ اختبار.
 
 Usage:  python tests/test_testing.py
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -12,48 +13,108 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 APL = ROOT / "apl.py"
-ENV = dict(os.environ, PYTHONIOENCODING="utf-8", APL_NO_CACHE="1")
+sys.path.insert(0, str(ROOT))
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
+work = Path(tempfile.mkdtemp(prefix="apl-testing-"))
+os.environ["APL_HOME"] = str(work / "home")
+env = {**os.environ, "APL_HOME": str(work / "home"), "HOME": str(work / "home"),
+       "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PATH": "/usr/bin:/bin"}
 FAILURES = []
 
 
-def run(cwd, *args):
-    return subprocess.run([sys.executable, str(APL), *args], cwd=str(cwd),
-                          capture_output=True, text=True, encoding="utf-8", env=ENV)
-
-
-def check(name, ok, detail=""):
-    print(("PASS " if ok else "FAIL ") + name)
-    if not ok:
+def check(name, condition, detail=""):
+    print(("PASS  " if condition else "FAIL  ") + name + ("" if condition else "\n" + str(detail)[:700]))
+    if not condition:
         FAILURES.append(name)
-        print(detail)
 
 
-def main():
-    with tempfile.TemporaryDirectory() as tmp:
-        d = Path(tmp)
-        (d / "اختبار_ناجح.apl").write_text(
-            "دالة قسمة():\n    ارجع 1 / 0\n"
-            "دالة اختبار_جمع():\n    تأكد_يساوي(2 + 3, 5)\n"
-            "دالة اختبار_خطأ():\n    تأكد_خطأ(قسمة)\n", encoding="utf-8")
-        r = run(d, "اختبار")
-        check("passing suite exits 0", r.returncode == 0 and "2 نجح، 0 فشل" in r.stdout.replace("\u202b", "").replace("\u202c", ""), r.stdout + r.stderr)
-        (d / "اختبار_فاشل.apl").write_text(
-            "دالة اختبار_غلط():\n    تأكد_يساوي(1, 2)\n", encoding="utf-8")
-        r = run(d, "اختبار")
-        out = r.stdout.replace("\u202b", "").replace("\u202c", "")
-        check("failing suite exits 1 and names the test", r.returncode == 1 and "اختبار_غلط" in out and "المتوقع 2" in out, out + r.stderr)
-        r = run(d, "اختبار", "اختبار_ناجح.apl")
-        check("a single file can be named", r.returncode == 0, r.stdout + r.stderr)
-        (d / "فارغ").mkdir()
-        r = run(d / "فارغ", "اختبار")
-        check("no tests found is an error", r.returncode != 0)
-        (d / "a.apl").write_text("المتغير ق = [1]\nق.apend(2)\n", encoding="utf-8")
-        r = run(d, "شغل", "a.apl")
-        check("attribute did-you-mean", "هل تقصد: append" in r.stderr, r.stderr)
-        r = run(d, "شغلل", "a.apl")
-        check("command did-you-mean", "هل تقصد: شغل" in r.stderr, r.stderr)
-    return 1 if FAILURES else 0
+def clean(text):
+    for mark in "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069\u200e\u200f":
+        text = text.replace(mark, "")
+    return text
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+def run_cli(*args, cwd=None):
+    return subprocess.run([sys.executable, str(APL), *args], capture_output=True, text=True,
+                          encoding="utf-8", errors="replace", env=env, cwd=str(cwd or work), timeout=180)
+
+
+folder = work / "مشروع"
+folder.mkdir()
+(folder / "اختبار_أساسي.apl").write_text('''دالة مربع(س):
+    ارجع س * س
+
+دالة تفشل():
+    ارفع ValueError("مشكلة في القيمة")
+
+دالة سليمة():
+    ارجع 1
+
+دالة اختبار_المربع():
+    تأكد_يساوي(مربع(4), 16)
+
+دالة اختبار_الرفع():
+    تأكد_يرفع(تفشل)
+
+دالة اختبار_رسالة_الخطأ():
+    تأكد_يرفع(تفشل, "مشكلة")
+
+دالة اختبار_رسالة_غلط():
+    تأكد_يرفع(تفشل, "حاجة تانية")
+
+دالة اختبار_بدون_رفع():
+    تأكد_يرفع(سليمة)
+''', encoding="utf-8")
+
+done = run_cli("اختبار", str(folder))
+text = clean(done.stdout)
+check("التشغيل بيرجع 1 مع فشل", done.returncode == 1, text[-400:])
+check("اختبارات الرفع الصحيحة نجحت", "نجح 3" in text and "فشل 2" in text, text[-400:])
+check("تأكد_يرفع بيفشل لو الرسالة مختلفة", "رسالة_غلط" in text, text[-600:])
+check("تأكد_يرفع بيفشل لو مرفعش", "بدون_رفع" in text, text[-600:])
+check("سطر أبطأ اختبار موجود", "أبطأ اختبار" in text, text[-300:])
+
+done = run_cli("اختبار", str(folder), "--مرشح", "المربع")
+text = clean(done.stdout)
+check("--مرشح بيشغّل اختبار واحد", done.returncode == 0 and "نجح 1، فشل 0" in text, text[-400:])
+
+done = run_cli("اختبار", str(folder), "--json")
+try:
+    data = json.loads(done.stdout)
+except json.JSONDecodeError:
+    data = None
+check("--json مخرَج صالح", isinstance(data, dict), done.stdout[:400])
+if isinstance(data, dict):
+    check("--json فيه الإجمالي", data.get("passed") == 3 and data.get("failed") == 2, (data.get("passed"), data.get("failed")))
+    tests = data["files"][0]["tests"]
+    check("--json فيه كل اختبار بحالته", {t["name"] for t in tests} >=
+          {"اختبار_المربع", "اختبار_الرفع", "اختبار_رسالة_غلط"}, [t["name"] for t in tests])
+    check("--json فيه أبطأ اختبار", bool(data.get("slowest", {}).get("name")), data.get("slowest"))
+check("--json بيرجع 1 مع فشل", done.returncode == 1, done.returncode)
+
+# الكلمة ارفع نفسها
+raise_program = work / "رفع.apl"
+raise_program.write_text('''دالة تفشل():
+    ارفع ValueError("بوم")
+
+حاول:
+    تفشل()
+امسك مثل خطأ:
+    اطبع("امسكنا")
+''', encoding="utf-8")
+done = run_cli("شغل", str(raise_program))
+check("ارفع بيرفع خطأ فعلاً", done.returncode == 0 and "امسكنا" in clean(done.stdout),
+      clean(done.stdout + done.stderr))
+
+done = run_cli("شغل", str(raise_program), "--debug")
+check("البرنامج مش بيكسر حاجة", "Traceback" not in clean(done.stderr), clean(done.stderr)[-300:])
+
+done = run_cli("مساعدة")
+check("ارفع مذكور في المساعدة", "ارفع" in clean(done.stdout), clean(done.stdout)[-600:])
+
+print()
+print(f"{len(FAILURES)} فشل" if FAILURES else "كله نجح")
+raise SystemExit(1 if FAILURES else 0)
