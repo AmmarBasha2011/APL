@@ -17,6 +17,7 @@ import re
 import sys
 import tempfile
 from pathlib import Path
+from core.runner.source import read_source
 
 MARKS = re.compile('[\u202a-\u202e\u2066-\u2069\u200e\u200f]')
 
@@ -148,7 +149,7 @@ def read_solution(argv):
                 path = Path(argv[index + 1])
                 if not path.is_file():
                     return None, f'مفيش ملف بالاسم ده: {path}'
-                return path.read_text(encoding='utf-8'), ''
+                return read_source(path), ''
     if not sys.stdin.isatty():
         text = sys.stdin.read()
         # إدخال فاضي مش حل غلط: زي ما الطالب ما كتبش حاجة.

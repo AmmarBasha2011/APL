@@ -14,6 +14,7 @@ import sys
 import time
 import traceback
 from pathlib import Path
+from core.runner.source import read_source
 
 PREFIXES = ('اختبار_', 'test_')
 FILE_PREFIXES = ('اختبار_', 'test_')
@@ -94,7 +95,7 @@ def run_file(path: Path, verbose=False, out=print, pattern=None):
     """
     from core.runner.execution import Compilation, diagnostic, project_imports
     from core.runner.main import _RUNTIME
-    source = path.read_text(encoding='utf-8')
+    source = read_source(path)
     try:
         compilation = Compilation(source, str(path.resolve()))
     except Exception as error:

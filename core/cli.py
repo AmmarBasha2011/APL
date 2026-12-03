@@ -44,6 +44,8 @@ import re
 import sys
 from pathlib import Path
 
+from core.runner.source import read_source
+
 #: Arabic and English spellings for every command.
 ALIASES = {
     'شغل': 'run', 'تشغيل': 'run', 'نفذ': 'run', 'نفّذ': 'run', 'شغّل': 'run',
@@ -253,7 +255,7 @@ def _run(rest):
 def _compile(file):
     """Compile a file, returning (source, compilation) or raising."""
     from core.runner.execution import Compilation
-    source = Path(file).read_text(encoding='utf-8')
+    source = read_source(file)
     return source, Compilation(source, file)
 
 
@@ -266,7 +268,7 @@ def _check(rest):
         source, _ = _compile(file)
     except Exception as error:
         try:
-            text = Path(file).read_text(encoding='utf-8')
+            text = read_source(file)
         except OSError:
             text = ''
         for note in _lint(text, file):
@@ -1404,7 +1406,7 @@ def _format(rest):
     texts = {}
     for path in files:
         try:
-            source = path.read_text(encoding='utf-8')
+            source = read_source(path)
         except (OSError, UnicodeDecodeError) as error:
             return _error(f'مش قادر أقرا {path}: {error}')
         formatted = _format_text(source)
@@ -1438,7 +1440,7 @@ def _format(rest):
         return 0
     if len(files) > 1:
         return _error('أكتر من ملف: استخدم --كتابة للحفظ أو --تحقق للفحص أو --فرق لعرض الفرق')
-    sys.stdout.write(texts[files[0]][1] if files[0] in texts else files[0].read_text(encoding='utf-8'))
+    sys.stdout.write(texts[files[0]][1] if files[0] in texts else read_source(files[0]))
     return 0
 
 
@@ -1452,7 +1454,7 @@ def _share(rest):
     path = Path(program)
     if not path.is_file():
         return _error(f'مفيش ملف بالاسم ده: {program}')
-    source = path.read_text(encoding='utf-8')
+    source = read_source(path)
     link = playground.share_link(source)
     if link:
         print(f'لينك المتصفح: {link}')
@@ -1678,7 +1680,7 @@ def _types_command(rest):
     total = 0
     for file in files:
         try:
-            source = Path(file).read_text(encoding='utf-8')
+            source = read_source(file)
         except OSError as error:
             return _error(f'مش قادر أقرا الملف: {error}')
         try:
@@ -1773,7 +1775,7 @@ def _profile(rest):
         return _error('حدد الملف. مثال: عمار بروفايل برنامج.apl')
     file = args[0]
     try:
-        source = Path(file).read_text(encoding='utf-8')
+        source = read_source(file)
     except OSError as error:
         return _error(f'مش قادر أقرا الملف: {error}')
     try:
@@ -1823,7 +1825,7 @@ def _debug(rest, interactive):
         return _error('حدد الملف. مثال: عمار تتبع برنامج.apl')
     file = args[0]
     try:
-        source = Path(file).read_text(encoding='utf-8')
+        source = read_source(file)
     except OSError as error:
         return _error(f'مش قادر أقرا الملف: {error}')
     try:

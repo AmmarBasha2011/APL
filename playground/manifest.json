@@ -95,7 +95,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 99144
+      "bytes": 99038
     },
     {
       "path": "core/console_bidi.py",
@@ -123,7 +123,7 @@
     },
     {
       "path": "core/exercises.py",
-      "bytes": 8709
+      "bytes": 8737
     },
     {
       "path": "core/explain.py",
@@ -159,7 +159,7 @@
     },
     {
       "path": "core/notebook.py",
-      "bytes": 12263
+      "bytes": 12285
     },
     {
       "path": "core/pipnames.py",
@@ -215,7 +215,7 @@
     },
     {
       "path": "core/runner/execution.py",
-      "bytes": 10033
+      "bytes": 10016
     },
     {
       "path": "core/runner/fastpath.py",
@@ -255,11 +255,11 @@
     },
     {
       "path": "core/runner/runtime.py",
-      "bytes": 37917
+      "bytes": 37949
     },
     {
       "path": "core/runner/source.py",
-      "bytes": 3645
+      "bytes": 4205
     },
     {
       "path": "core/runner/transpiler.py",
@@ -291,7 +291,7 @@
     },
     {
       "path": "core/testing.py",
-      "bytes": 8987
+      "bytes": 9015
     },
     {
       "path": "core/watch.py",
@@ -299,13 +299,13 @@
     },
     {
       "path": "core/webexport.py",
-      "bytes": 6194
+      "bytes": 6195
     },
     {
       "path": "data/library_words.json",
       "bytes": 52149
     }
   ],
-  "total_bytes": 867103,
-  "sha256": "b72170c3563ec59d0d76f4df33f43ed356b1ae7a664b26bc297bcf77621fd9ea"
+  "total_bytes": 867651,
+  "sha256": "13b170c096d6442eaece8f8dd7a4b63185d1f43fb3d24b9f8c9ed9d2034d14e8"
 }

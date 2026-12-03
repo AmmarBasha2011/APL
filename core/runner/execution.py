@@ -8,7 +8,7 @@ import types
 import traceback
 from contextlib import contextmanager
 
-from core.runner.source import source_line
+from core.runner.source import read_source, source_line
 
 
 class Compilation:
@@ -162,7 +162,7 @@ class APLLoader(importlib.abc.Loader):
         return None
 
     def exec_module(self, module):
-        source = self.path.read_text(encoding='utf-8')
+        source = read_source(self.path)
         compilation = Compilation(source, str(self.path))
         module.__file__ = str(self.path)
         try:
@@ -204,7 +204,7 @@ def project_imports(root):
 
 def execute_file(filepath, args=(), debug=False):
     path = Path(filepath).resolve()
-    source = path.read_text(encoding='utf-8')
+    source = read_source(path)
     compilation = None
     old_argv, old_path = sys.argv[:], sys.path[:]
     try:

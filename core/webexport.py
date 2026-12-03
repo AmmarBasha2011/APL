@@ -20,6 +20,7 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
+from core.runner.source import read_source
 
 #: نسخة Pyodide المثبّتة اللي الصفحة بتحمّلها (من توثيق Pyodide الرسمي).
 PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/'
@@ -29,7 +30,7 @@ def compiled(program_path):
     """(المصدر العربي، كود بايثون الكامل مع الـruntime) للبرنامج."""
     from core.runner.execution import Compilation
     from core.runner.runtime import _RUNTIME
-    source = Path(program_path).read_text(encoding='utf-8')
+    source = read_source(program_path)
     compilation = Compilation(source, str(program_path))
     # The page needs the same text the CLI runs: the runtime prologue first,
     # then the program's generated Python.
@@ -135,7 +136,7 @@ def main(argv=None):
         target = write(program, out, pyodide=pyodide, title=title)
     except Exception as error:
         from core.runner.execution import diagnostic
-        print(diagnostic(error, None, Path(program).read_text(encoding='utf-8'), program))
+        print(diagnostic(error, None, read_source(program), program))
         return 1
     print(f'اتعملت {target}')
     print('افتحها في أي متصفح (كمبيوتر أو موبايل). أول فتح محتاج نت عشان Pyodide، بعدها المتصفح بيخزنه.')
