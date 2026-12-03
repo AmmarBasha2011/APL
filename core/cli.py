@@ -87,6 +87,8 @@ ALIASES = {
     'فحص-أنواع': 'types', 'أنواع': 'types', 'types': 'types',
     'من-بايثون': 'from-python', 'من-بايثون-ل-apl': 'from-python', 'حوّل-بايثون': 'from-python',
     'from-python': 'from-python', 'py2apl': 'from-python',
+    'إضافة': 'plugin', 'اضافة': 'plugin', 'ملحق': 'plugin', 'ملحقات': 'plugin',
+    'plugin': 'plugin', 'plugins': 'plugin',
     'وثّق': 'docgen', 'وثق': 'docgen', 'توليد-التوثيق': 'docgen',
     'توثيق-الكود': 'docgen', 'docgen': 'docgen', 'api-docs': 'docgen',
     'شرح-خطأ': 'explain', 'اشرح-خطأ': 'explain', 'شرح': 'explain', 'explain': 'explain',
@@ -1928,6 +1930,11 @@ def main(argv=None):
         return _library([SHORTCUTS[first], *argv])
     command = _command(first)
     if command is None:
+        # A plugin's command is a real command, so it is looked up here, before
+        # a file name or a typo takes over.
+        from core import plugins as _plugins
+        if first in _plugins.command_map():
+            return _plugins.run(first, argv)
         if first.endswith('.apl') or Path(first).is_file():
             return _run([first, *argv])
         import difflib
@@ -2004,6 +2011,9 @@ def main(argv=None):
         return _lesson(argv)
     if command == 'explain':
         return _explain(argv)
+    if command == 'plugin':
+        from core import plugins
+        return plugins.main(argv)
     if command == 'docgen':
         from core import docgen
         return docgen.main(argv)
