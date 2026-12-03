@@ -11,7 +11,7 @@
     },
     {
       "path": "core/apps/bench.py",
-      "bytes": 30928
+      "bytes": 33764
     },
     {
       "path": "core/apps/bench_tests.py",
@@ -254,6 +254,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 703731,
-  "sha256": "5dad8e3276750803e69709331bb37e263961e0e76f1092d52cf2932f52e6776d"
+  "total_bytes": 706567,
+  "sha256": "9d46af425c9cf0638e7951b3b4b02f78b374434c3add743a1c3c56a30d270a98"
 }

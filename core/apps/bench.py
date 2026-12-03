@@ -250,15 +250,34 @@ def report_text(info, results, summary, runs):
 
 # -------------------------------------------------------------------- CLI
 
-def run_cli(runs):
+def compare_with_previous(results, previous):
+    """Per test: how much slower or faster than the last saved run, on the same machine."""
+    if not previous:
+        return []
+    before = {row.get("id"): row for row in previous.get("tests") or []}
+    changes = []
+    for row in results:
+        old = before.get(row.get("id"))
+        if not old or not row.get("ok") or not old.get("apl"):
+            continue
+        change = (row["apl"] - old["apl"]) / old["apl"]
+        changes.append({"id": row["id"], "name": row["name"], "before": old["apl"],
+                        "now": row["apl"], "change": change})
+    changes.sort(key=lambda item: item["change"], reverse=True)
+    return changes
+
+
+def run_cli(runs, as_json=False, compare=False):
     info = machine_info()
-    print("APL Benchmark: أحسن وقت من %d محاولات لكل اختبار" % runs)
-    print("المعالج: %s (%d نواة) | الذاكرة: %s جيجا | %s | Python %s\n"
+    quiet = as_json
+    say = (lambda *args, **kwargs: None) if quiet else print
+    say("APL Benchmark: أحسن وقت من %d محاولات لكل اختبار" % runs)
+    say("المعالج: %s (%d نواة) | الذاكرة: %s جيجا | %s | Python %s\n"
           % (info["cpu"], info["cores"], info["ram"], info["os"], info["python"]))
-    print("%-38s %10s %10s %8s %7s" % ("الاختبار", "APL (ث)", "Python (ث)", "النسبة", "نقاط"))
+    say("%-38s %10s %10s %8s %7s" % ("الاختبار", "APL (ث)", "Python (ث)", "النسبة", "نقاط"))
 
     def emit(kind, payload):
-        if kind == "result":
+        if kind == "result" and not quiet:
             if payload["ok"]:
                 print("%-38s %10.3f %10.3f %7.1fx %7.0f" % (payload["name"], payload["apl"], payload["py"],
                                                             payload["ratio"], math.sqrt(payload["py_points"] * payload["apl_points"])),
@@ -267,11 +286,45 @@ def run_cli(runs):
                 print("%-38s فشل: %s" % (payload["name"], payload.get("error")), flush=True)
     results, summary = run_all(runs, emit)
     name, _ = tier(summary["overall"])
-    print("\nنقاط الجهاز (Python): %.0f" % summary["machine"])
-    print("نقاط APL: %.0f" % summary["apl"])
-    print("النقاط النهائية: %.0f  (%s)" % (summary["overall"], name))
-    print("متوسط النسبة: APL ÷ Python = %.2fx. وقت APL فيه بدء البرنامج وترجمته." % summary["ratio"])
-    print("1000 نقطة = جهاز المقارنة. الأرقام بتتغير من جهاز لجهاز، وهي للمقارنة مش معيار رسمي.")
+    history = load_history()
+    previous = history[-1] if history else None
+    changes = compare_with_previous(results, previous) if compare else []
+    if as_json:
+        payload = {
+            "machine": info, "runs": runs, "summary": summary,
+            "tests": [{k: row.get(k) for k in ("id", "category", "name", "py", "apl", "net", "ratio", "ok", "error")}
+                      for row in results],
+        }
+        if compare:
+            payload["previous_when"] = (previous or {}).get("when")
+            payload["changes"] = changes
+        # JSON for a program to read: skip the Arabic console wrapper, which adds
+        # direction marks and would break every parser.
+        stream = getattr(sys.stdout, "_inner", sys.stdout)
+        stream.write(json.dumps(payload, ensure_ascii=False) + "\n")
+        stream.flush()
+        save_run(info, results, summary, runs)
+        return 1 if summary["failed"] else 0
+    say("\nنقاط الجهاز (Python): %.0f" % summary["machine"])
+    say("نقاط APL: %.0f" % summary["apl"])
+    say("النقاط النهائية: %.0f  (%s)" % (summary["overall"], name))
+    say("متوسط النسبة: APL ÷ Python = %.2fx. وقت APL فيه بدء البرنامج وترجمته." % summary["ratio"])
+    say("1000 نقطة = جهاز المقارنة. الأرقام بتتغير من جهاز لجهاز، وهي للمقارنة مش معيار رسمي.")
+    if compare:
+        if not previous:
+            print("مفيش قياس قديم محفوظ للمقارنة. ده أول قياس.")
+        else:
+            print("\nالمقارنة بآخر قياس (%s):" % previous.get("when"))
+            slower = [c for c in changes if c["change"] > 0.20]
+            faster = [c for c in changes if c["change"] < -0.20]
+            for item in slower:
+                print("  أبطأ: %-30s %.3f ← %.3f (%+.0f%%)" % (item["name"], item["now"], item["before"],
+                                                              item["change"] * 100))
+            for item in faster:
+                print("  أسرع: %-30s %.3f ← %.3f (%+.0f%%)" % (item["name"], item["now"], item["before"],
+                                                              item["change"] * 100))
+            if not slower and not faster:
+                print("  مفيش فرق أكتر من 20% في أي اختبار.")
     save_run(info, results, summary, runs)
     return 1 if summary["failed"] else 0
 
@@ -333,11 +386,13 @@ def run(argv):
             runs = max(1, min(int(item), 10))
     if "--worker" in argv:
         return run_worker(runs)
-    if "--cli" not in argv and gui.available():
+    as_json = "--json" in argv
+    compare = "--قارن" in argv or "--compare" in argv
+    if not as_json and "--cli" not in argv and gui.available():
         code = run_gui(argv, runs)
         if code is not None:
             return code
-    return run_cli(runs)
+    return run_cli(runs, as_json=as_json, compare=compare)
 
 
 # -------------------------------------------------------------------- GUI
