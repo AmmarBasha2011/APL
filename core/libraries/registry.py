@@ -181,7 +181,14 @@ def module(entry):
         raise ImportError(f'library file missing: {path}')
     mod = importlib.util.module_from_spec(spec)
     sys.modules[name] = mod
-    spec.loader.exec_module(mod)
+    try:
+        spec.loader.exec_module(mod)
+    except BaseException:
+        # Never leave a half-initialized module behind: callers would get it
+        # from sys.modules and fail later with AttributeError instead of the
+        # real import error.
+        del sys.modules[name]
+        raise
     # A file without a catalog entry carries its own import metadata.
     entry['import_check'] = entry.get('import_check') or getattr(mod, 'IMPORT_CHECK', None)
     entry['import_statement'] = (entry.get('import_statement')
