@@ -139,7 +139,7 @@ done = run_cli("مكتبة", "جودة", "PyPDF2")
 text = clean(done.stdout + done.stderr)
 check("الجدول بيوري المنبع", "المنبع" in text and "3.0.1" in text, text)
 
-done = run_cli("مكتبة", "جودة", "PyPDF2", "--خرج", str(page_file))
+run_cli("مكتبة", "جودة", "PyPDF2", "--خرج", str(page_file))
 page = page_file.read_text(encoding="utf-8")
 check("الصفحة فيها عمود المنبع", "المنبع" in page and "3.0.1" in page, page[:200])
 
