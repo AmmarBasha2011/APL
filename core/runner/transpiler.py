@@ -333,6 +333,11 @@ def transpile_line(line: str) -> str:
         rest = stripped[4:].strip()
         return f"{indent}return {_inline_replace(rest)}" if rest else f"{indent}return"
 
+    if stripped.startswith("ارفع"):
+        # رفع خطأ: `ارفع ValueError("رسالة")` -> raise ValueError("رسالة")
+        rest = stripped[4:].strip()
+        return f"{indent}raise {_inline_replace(rest)}" if rest else f"{indent}raise"
+
     if stripped.startswith("توقف"):
         return f"{indent}break"
     if stripped.startswith("اكمل"):
