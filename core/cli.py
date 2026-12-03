@@ -76,6 +76,7 @@ ALIASES = {
     'ألعاب': 'app-games', 'games': 'app-games',
     'متجر': 'app-store', 'store': 'app-store',
     'تحديثات': 'app-update', 'update-app': 'app-update',
+    'تحديث': 'update', 'حدّث': 'update', 'حدث': 'update', 'update': 'update',
     'طبيب': 'app-repair', 'doctor': 'app-repair',
     'ملعب': 'app-playground', 'playground': 'app-playground',
     'قياس': 'app-benchmark', 'benchmark': 'app-benchmark',
@@ -2024,6 +2025,9 @@ def main(argv=None):
         from core.runner.main import run_repl
         run_repl()
         return 0
+    if command == 'update':
+        from core import selfupdate
+        return selfupdate.main(argv)
     if command == 'version':
         from core.runner.main import __version__
         print(f'APL v{__version__} - لغة عمار البرمجية')
