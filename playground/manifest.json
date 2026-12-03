@@ -183,7 +183,7 @@
     },
     {
       "path": "core/runner/interactive.py",
-      "bytes": 4683
+      "bytes": 7146
     },
     {
       "path": "core/runner/lessons.py",
@@ -195,7 +195,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 11732
+      "bytes": 11861
     },
     {
       "path": "core/runner/patterns.py",
@@ -246,6 +246,6 @@
       "bytes": 52338
     }
   ],
-  "total_bytes": 654131,
-  "sha256": "f2713c13bb01b749b664d6a29cbcc7b012aa1a3aa8daa0c71349174c75d48a3b"
+  "total_bytes": 656723,
+  "sha256": "7146749cb5c2242b1158b8b66d4dd57cdc2b937ce9207a0206bdce29a9a3cb49"
 }
