@@ -36,7 +36,7 @@ jobs:
             artifact: APL-windows
             ext: ".exe"
           # ماك: بيتبني ويتجرب في CI بس، ومحدش جربه بإيده، وغير موقّع.
-          - os: macos-latest
+          - os: macos-15
             name: ماك (Apple Silicon)
             artifact: APL-macos-arm64
             ext: ""
