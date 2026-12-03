@@ -13,11 +13,18 @@ from __future__ import annotations
 import json
 import os
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 API = "https://api.github.com/repos/"
 CACHE_TTL = 86400  # يوم: الجودة مش بتتغير كل ساعة
+ERROR_TTL = 600  # فشل الشبكة أو حد الطلبات مش حقيقة دايمة: نعيد المحاولة بعد 10 دقايق
+SAVE_EVERY = 25  # نحفظ الكاش كل شوية عشان الفحص الطويل مايضيعش لو اتقطع
+
+
+class RateLimited(Exception):
+    """GitHub رفض الطلب لأننا عدّينا حد الطلبات."""
 
 
 def home():
@@ -49,8 +56,20 @@ def get_json(url, timeout=10):
     if token:
         headers["Authorization"] = "Bearer " + token
     request = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        if error.code not in (403, 429):
+            raise
+        reset = (error.headers or {}).get("X-RateLimit-Reset") if error.headers else None
+        wait = ""
+        if reset and str(reset).isdigit():
+            minutes = max(1, int((int(reset) - time.time()) // 60))
+            wait = f" جرّب تاني بعد حوالي {minutes} دقيقة."
+        raise RateLimited(
+            "GitHub رفض الطلب: تجاوز حد الطلبات." + wait
+            + " حط GITHUB_TOKEN عشان الحد يبقى 5000 في الساعة بدل 60.") from error
 
 
 def _names(contents):
@@ -100,8 +119,9 @@ def assess(name, repo, meta=None, contents=None, error=None):
 def check(name, repo, cache=None, refresh=False):
     """تقييم مكتبة واحدة، بالكاش لو موجود."""
     cache = cache if cache is not None else {}
-    if not refresh and repo in cache and time.time() - cache[repo].get("_at", 0) < CACHE_TTL:
-        return cache[repo]["row"]
+    entry = cache.get(repo)
+    if not refresh and entry and time.time() - entry.get("_at", 0) < entry.get("_ttl", CACHE_TTL):
+        return entry["row"]
     try:
         meta = get_json(API + repo)
         contents = get_json(API + repo + "/contents/")
@@ -110,7 +130,9 @@ def check(name, repo, cache=None, refresh=False):
         row = assess(name, repo, error=str(error))
     except (OSError, ValueError) as error:
         row = assess(name, repo, error=str(error))
-    cache[repo] = {"_at": time.time(), "row": row}
+    # الفشل بيتخزن بصلاحية قصيرة: عشان مكتبة فشلت بسبب الشبكة تتحاول تاني قريب.
+    ttl = ERROR_TTL if row.get("error") else CACHE_TTL
+    cache[repo] = {"_at": time.time(), "_ttl": ttl, "row": row}
     return row
 
 
@@ -206,6 +228,10 @@ HELP = """عمار مكتبة جودة — كل مكتبة ووراها إيه �
 بيسأل GitHub عن: الترخيص، النجوم، آخر تحديث، مؤرشفة، README، اختبارات، CI.
 من غير تسجيل دخول GitHub بيسمح بـ60 طلب/ساعة (طلبين لكل مكتبة)، فخد بالك
 من --الكل. النتيجة بتتخزن يوم في ~/.apl/library-quality.json.
+
+الفحص الطويل بيتحفظ كل 25 مكتبة، فلو الشبكة قطعت أو وصلت لحد الطلبات،
+التشغيل الجاي بيكمّل من مكانه بدل ما يبدأ من الأول. الفشل نفسه بيتخزن
+10 دقايق بس، عشان مكتبة فشلت بسبب الشبكة تتحاول تاني على طول.
 """
 
 
@@ -255,17 +281,24 @@ def main(argv):
         return 2
     cache = load_cache()
     rows = []
-    for name, repo in targets:
+    stopped = ""
+    for number, (name, repo) in enumerate(targets, 1):
         if not repo:
             rows.append(assess(name, "", error="مفيش ريبو في الكتالوج"))
             continue
-        rows.append(check(name, repo, cache=cache, refresh=refresh))
+        try:
+            rows.append(check(name, repo, cache=cache, refresh=refresh))
+        except RateLimited as error:
+            stopped = str(error)
+            break
+        if number % SAVE_EVERY == 0:
+            save_cache(cache)
     save_cache(cache)
     rows.sort(key=lambda row: (-row.get("score", 0), row["name"]))
     failed = [row for row in rows if row.get("error")]
     if as_json:
-        print(json.dumps({"libraries": rows, "checked": len(rows), "failed": len(failed)},
-                         ensure_ascii=True, indent=2))
+        print(json.dumps({"libraries": rows, "checked": len(rows), "failed": len(failed),
+                          "stopped": stopped}, ensure_ascii=True, indent=2))
     else:
         print(render_text(rows))
         if failed:
@@ -275,6 +308,11 @@ def main(argv):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render_html(rows), encoding="utf-8")
         print(f"التقرير اتكتب: {target}")
+    if stopped:
+        left = len(targets) - len(rows)
+        print(f"\n  وقفنا عند {len(rows)} مكتبة من {len(targets)}: {stopped}")
+        print(f"  اللي خلص اتخزن في الكاش، فالتشغيل الجاي بيكمّل من عند {len(rows) + 1}.")
+        return 1
     return 0 if not failed else 1
 
 
