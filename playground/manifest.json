@@ -95,7 +95,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 85018
+      "bytes": 85277
     },
     {
       "path": "core/console_bidi.py",
@@ -104,6 +104,10 @@
     {
       "path": "core/crash.py",
       "bytes": 4056
+    },
+    {
+      "path": "core/docgen.py",
+      "bytes": 11707
     },
     {
       "path": "core/explain.py",
@@ -203,7 +207,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 12310
+      "bytes": 12442
     },
     {
       "path": "core/runner/patterns.py",
@@ -254,6 +258,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 707000,
-  "sha256": "3f2d8580975b21ba1ba9db58259b6bdaa154a9038b2a35c1d1677ef77dae1954"
+  "total_bytes": 719098,
+  "sha256": "b6077983f25d0d983fc53eb83f58c56b1b77c3ee2b9ce25ea8694472d5f39c9f"
 }
