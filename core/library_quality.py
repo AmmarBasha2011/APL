@@ -373,7 +373,6 @@ def main(argv):
         target.write_text(render_html(rows), encoding="utf-8")
         print(f"التقرير اتكتب: {target}")
     if stopped:
-        left = len(targets) - len(rows)
         print(f"\n  وقفنا عند {len(rows)} مكتبة من {len(targets)}: {stopped}")
         print(f"  اللي خلص اتخزن في الكاش، فالتشغيل الجاي بيكمّل من عند {len(rows) + 1}.")
         return 1
