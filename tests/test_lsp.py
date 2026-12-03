@@ -162,6 +162,30 @@ def main() -> int:
     finally:
         client.close()
 
+    # Formatting: one edit that reindents like `عمار تنسيق`, nothing when already tidy.
+    fmt_client = Client()
+    try:
+        init = fmt_client.send("initialize", {"rootUri": None})
+        caps = (init or {}).get("result", {}).get("capabilities", {})
+        check("the server offers formatting", caps.get("documentFormattingProvider") is True, str(caps))
+        fmt_client.send("textDocument/didOpen", {"textDocument": {
+            "uri": "file:///fmt.apl", "languageId": "apl", "version": 1,
+            "text": "دالة ف(س):\n      ارجع س\n"}}, request=False)
+        fmt = fmt_client.send("textDocument/formatting",
+                              {"textDocument": {"uri": "file:///fmt.apl"}, "options": {}})
+        edits = (fmt or {}).get("result") or []
+        check("formatting returns one edit", len(edits) == 1, str(fmt))
+        check("formatting reindents the body",
+              bool(edits) and "    ارجع س" in edits[0].get("newText", ""), str(edits))
+        fmt_client.send("textDocument/didOpen", {"textDocument": {
+            "uri": "file:///ok.apl", "languageId": "apl", "version": 1,
+            "text": "اطبع 1\n"}}, request=False)
+        same = fmt_client.send("textDocument/formatting",
+                               {"textDocument": {"uri": "file:///ok.apl"}, "options": {}})
+        check("an already tidy file needs no edit", (same or {}).get("result") == [], str(same))
+    finally:
+        fmt_client.close()
+
     print()
     total = len(CHECKS)
     print(f"{total - len(FAILURES)}/{total} lsp checks passed")
