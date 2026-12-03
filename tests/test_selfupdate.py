@@ -63,6 +63,23 @@ check("status: قديم", su.status(releases, "v1.0.0-alpha.18")[0] == "older")
 check("status: مش معروف", su.status(releases, "")[0] == "unknown")
 check("find_release", (su.find_release(releases, "v1.0.0-alpha.19") or [""])[0] == "v1.0.0-alpha.19")
 
+# ---------- ترتيب الإصدارات ----------
+# الأرقام كأرقام: alpha.10 بعد alpha.9، مش قبله زي المقارنة النصية.
+key = su._updater().version_key
+check("alpha.10 أحدث من alpha.9", key("v1.0.0-alpha.10") > key("v1.0.0-alpha.9"))
+check("الإصدار النهائي أحدث من alpha", key("v1.0.0") > key("v1.0.0-alpha.20"))
+check("rc أحدث من beta", key("v1.0.0-rc.1") > key("v1.0.0-beta.9"))
+check("beta أحدث من alpha", key("v1.0.0-beta.1") > key("v1.0.0-alpha.99"))
+check("النهائي أحدث من rc", key("v1.0.0") > key("v1.0.0-rc.2"))
+check("نفس الوسم = نفس المفتاح", key("v1.0.0-alpha.20") == key("1.0.0-alpha.20"))
+mixed = [("v1.0.0-alpha.9", "a9", "", True), ("v1.0.0-alpha.10", "a10", "", True),
+         ("v1.0.0-rc.1", "rc1", "", True), ("v1.0.0", "final", "", False)]
+check("newest بترتيب semver", su.newest(mixed)[0] == "v1.0.0")
+check("اللي على النهائي مش محتاج تحديث", su.status(mixed, "v1.0.0")[0] == "latest")
+check("اللي على rc محتاج تحديث", su.status(mixed, "v1.0.0-rc.1")[0] == "older")
+# نسخة الكود (1.13) مش وسم إصدار: بتتعامل كإصدار نهائي بأرقامها، فمش بتنزل نفسها.
+check("نسخة الكود مش أقدم من الإصدارات", key("1.13") > key("v1.0.0-alpha.20"))
+
 sums = "abc" + "0" * 61 + "  APL-linux.deb\n" + "d" * 64 + " *APL-windows.msi\n"
 parsed = su.checksums([{"name": "SHA256SUMS.txt", "browser_download_url": "file:///s"}],
                       loader=lambda url: sums.encode())
