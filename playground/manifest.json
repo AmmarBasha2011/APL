@@ -67,7 +67,7 @@
     },
     {
       "path": "core/apps/stepper.py",
-      "bytes": 10671
+      "bytes": 10931
     },
     {
       "path": "core/apps/store.py",
@@ -258,6 +258,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 725213,
-  "sha256": "35ba93f6cb8d3de57b01c5b2cbf964c0c43b2b57cec8575df58d9f7d6199ea6e"
+  "total_bytes": 725473,
+  "sha256": "47e484f25277686cb7b5c14c79ef6944e1bdb2f49e7b69724f07d41cf868617f"
 }
