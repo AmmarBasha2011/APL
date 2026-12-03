@@ -410,22 +410,38 @@ def _project_usage():
     return 0
 
 
-def _project_new(name):
+def _starter_kinds():
+    from core import starters
+    return ['ويب', 'لعبة', 'بوت', 'أداة', 'بيانات', 'فاضي']
+
+
+def _project_new(name, kind=None):
     """عمار مشروع جديد <اسم> - a folder that runs with one command."""
     name = name.strip().rstrip('/')
     if not name or name in ('.', '..'):
         return _error('حدد اسم المشروع. مثال: عمار مشروع جديد تجريبي')
+    from core import starters
+    canonical = None
+    if kind:
+        canonical = starters.kind_of(kind)
+        if canonical is None:
+            return _error(f'النوع "{kind}" مش معروف. الأنواع: ' + '، '.join(_starter_kinds()))
     folder = Path(name)
     if folder.exists() and any(folder.iterdir()):
         return _error(f'المجلد {folder} موجود وفيه ملفات. اختار اسم تاني.')
     folder.mkdir(parents=True, exist_ok=True)
     from core.project import write_toml
-    (folder / 'main.apl').write_text(PROJECT_PROGRAM, encoding='utf-8')
+    if canonical in starters.FILES:
+        for rel, text in starters.FILES[canonical].items():
+            (folder / rel).write_text(text, encoding='utf-8')
+    else:
+        (folder / 'main.apl').write_text(PROJECT_PROGRAM, encoding='utf-8')
     (folder / 'README.md').write_text(
         PROJECT_README.format(name=name, lang='APL'), encoding='utf-8')
     (folder / '.gitignore').write_text(PROJECT_GITIGNORE, encoding='utf-8')
     write_toml(folder / PROJECT_TOML, name)
-    (folder / 'اختبار_رئيسي.apl').write_text(PROJECT_TEST, encoding='utf-8')
+    if canonical not in starters.FILES:
+        (folder / 'اختبار_رئيسي.apl').write_text(PROJECT_TEST, encoding='utf-8')
     ci = folder / '.github' / 'workflows' / 'ci.yml'
     ci.parent.mkdir(parents=True, exist_ok=True)
     ci.write_text(PROJECT_CI, encoding='utf-8')
@@ -437,7 +453,12 @@ def _project_new(name):
     print('  .gitignore')
     print('  .github/workflows/ci.yml   اختبارات تلقائية على GitHub')
     print()
-    print(f'ابدأ بـ: cd {folder} ثم عمار مشروع تشغيل')
+    if canonical in starters.FILES:
+        print(f'  النوع: {starters.TITLES[canonical]}')
+        print(f'ابدأ بـ: cd {folder} ثم {starters.RUN_HINT[canonical]}')
+        print('واختبره بـ: عمار اختبار')
+    else:
+        print(f'ابدأ بـ: cd {folder} ثم عمار مشروع تشغيل')
     return 0
 
 
@@ -473,7 +494,18 @@ def _project(rest):
     if action == 'new':
         if not args:
             return _error('حدد اسم المشروع. مثال: عمار مشروع جديد تجريبي')
-        return _project_new(args[0])
+        kind = None
+        rest_args = list(args)
+        for flag in ('--نوع', '--type'):
+            if flag in rest_args:
+                at = rest_args.index(flag)
+                if at + 1 >= len(rest_args):
+                    return _error('حدد النوع بعد --نوع. الأنواع: ' + '، '.join(_starter_kinds()))
+                kind = rest_args[at + 1]
+                del rest_args[at:at + 2]
+        if not rest_args:
+            return _error('حدد اسم المشروع. مثال: عمار مشروع جديد تجريبي --نوع بوت')
+        return _project_new(rest_args[0], kind)
     if action == 'run':
         return _project_run()
     if action == 'ci':
