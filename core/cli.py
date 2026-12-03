@@ -84,6 +84,8 @@ ALIASES = {
     'فحص-الجودة': 'lint', 'جودة': 'lint', 'lint': 'lint',
     'بروفايل': 'profile', 'تحليل': 'profile', 'profile': 'profile',
     'فحص-أنواع': 'types', 'أنواع': 'types', 'types': 'types',
+    'من-بايثون': 'from-python', 'من-بايثون-ل-apl': 'from-python', 'حوّل-بايثون': 'from-python',
+    'from-python': 'from-python', 'py2apl': 'from-python',
     'شرح-خطأ': 'explain', 'اشرح-خطأ': 'explain', 'شرح': 'explain', 'explain': 'explain',
     'درس': 'lesson', 'دروس': 'lesson', 'تعلم': 'lesson', 'تعلّم': 'lesson', 'lesson': 'lesson', 'learn': 'lesson',
     # English spellings
@@ -1925,6 +1927,9 @@ def main(argv=None):
         return _lesson(argv)
     if command == 'explain':
         return _explain(argv)
+    if command == 'from-python':
+        from core.frompython import main as _from_python
+        return _from_python(argv)
     if command == 'profile':
         return _profile(argv)
     if command == 'trace':

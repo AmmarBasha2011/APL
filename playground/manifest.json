@@ -95,7 +95,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 84712
+      "bytes": 85018
     },
     {
       "path": "core/console_bidi.py",
@@ -108,6 +108,10 @@
     {
       "path": "core/explain.py",
       "bytes": 22016
+    },
+    {
+      "path": "core/frompython.py",
+      "bytes": 17654
     },
     {
       "path": "core/libraries/__init__.py",
@@ -199,7 +203,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 12202
+      "bytes": 12310
     },
     {
       "path": "core/runner/patterns.py",
@@ -250,6 +254,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 685663,
-  "sha256": "7e59ec8317e2e8bc37d4106c0154cfc5dd658ce1634a50f14583ee1a0443e6b5"
+  "total_bytes": 703731,
+  "sha256": "5dad8e3276750803e69709331bb37e263961e0e76f1092d52cf2932f52e6776d"
 }
