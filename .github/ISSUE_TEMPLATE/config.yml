@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: سؤال أو نقاش
+    url: https://github.com/AmmarBasha2011/APL/discussions
+    about: الأسئلة والأفكار اللي لسه بتفكر فيها مكانها هنا، مش في Issues.
+  - name: مشكلة أمنية
+    url: https://github.com/AmmarBasha2011/APL/blob/main/SECURITY.md
+    about: لو لقيت ثغرة، اقرا سياسة الأمان الأول وما تنشرش التفاصيل في Issue عام.
