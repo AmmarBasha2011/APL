@@ -240,6 +240,13 @@ def render_text(rows, limit=30):
     return "\n".join(lines)
 
 
+#: صف عناوين التقرير. سطر واحد عشان يبان واضح إنه جدول أعمدة، مش نص ملزوق.
+HEADER_ROW = (
+    "<tr><th>المكتبة</th><th>الدرجة</th><th>الترخيص</th><th>نجوم</th><th>آخر تحديث</th>"
+    "<th>المنبع (PyPI)</th><th>آخر إصدار للمنبع</th><th>ناقص</th><th>الريبو</th></tr>"
+)
+
+
 def render_html(rows, title="جودة مكتبات APL"):
     from html import escape
     parts = ["<!doctype html>", '<html lang="ar" dir="rtl"><head><meta charset="utf-8">',
@@ -249,9 +256,7 @@ def render_html(rows, title="جودة مكتبات APL"):
                           "td,th{padding:6px 10px;border-bottom:1px solid #333;text-align:right}"
                           ".a{color:#7ee787}.b{color:#e3b341}.c{color:#ffa657}.d{color:#ff7b72}")
              + "</style></head><body>",
-             f"<h1>{escape(title)}</h1>", "<table>",
-             "<tr><th>المكتبة</th><th>الدرجة</th><th>الترخيص</th><th>نجوم</th><th>آخر تحديث</th>"
-             "<th>المنبع (PyPI)</th><th>آخر إصدار للمنبع</th><th>ناقص</th><th>الريبو</th></tr>"]
+             f"<h1>{escape(title)}</h1>", "<table>", HEADER_ROW]
     for row in rows:
         cls = {"أ": "a", "ب": "b", "ج": "c", "د": "d"}.get(row["grade"], "")
         missing = [label for key, label in (("readme", "README"), ("tests", "اختبارات"), ("ci", "CI")) if not row.get(key)]
