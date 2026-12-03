@@ -1,4 +1,8 @@
-"""Arabic text for the errors an APL program can raise."""
+"""Arabic text for the errors an APL program can raise.
+
+APL_LANG picks the language of the error body: ar (default), en, or both.
+"""
+import os
 
 _AR_MESSAGES = (
     (r"^division by zero$", "قسمة على صفر"),
@@ -19,6 +23,10 @@ _AR_MESSAGES = (
     (r"^invalid literal for int\(\) with base 10: '(.+)'$", r"'\1' مش رقم صحيح"),
     (r"^could not convert string to float: '(.+)'$", r"'\1' مش رقم"),
     (r"^math domain error$", "القيمة خارج نطاق العملية الرياضية"),
+    (r"^math range error$", "الناتج أكبر من نطاق العملية الرياضية"),
+    (r"^EOF when reading a line$", "البرنامج طلب إدخال ومفيش إدخال موجود"),
+    (r"^<urlopen error \[Errno -2\] Name or service not known>$", "مفيش اتصال: اسم العنوان مش معروف"),
+    (r"^<urlopen error (.+)>$", r"فشل الاتصال: \1"),
     (r"^\[Errno 2\] No such file or directory: '(.+)'$", r"الملف مش موجود: '\1'"),
     (r"^\[Errno 13\] Permission denied: '(.+)'$", r"مفيش صلاحية للوصول: '\1'"),
     (r"^not enough values to unpack.*$", "عدد القيم أقل من المطلوب"),
@@ -107,3 +115,35 @@ def _get_error_ar(e: Exception) -> str:
         "NotADirectoryError": "خطأ: ده ملف مش مجلد",
     }.get(name, name)
     return f"{ar_name}: {_ar_message(e)}"
+
+
+_LANGUAGES = ("ar", "en", "both")
+
+
+def language():
+    """لغة رسائل الخطأ من APL_LANG: ar (الافتراضي) أو en أو both."""
+    value = (os.environ.get("APL_LANG") or "ar").strip().lower()
+    return value if value in _LANGUAGES else "ar"
+
+
+def english_message(error):
+    """رسالة الخطأ كما كتبها بايثون، بنوعها."""
+    text = error.args[0] if error.args and isinstance(error.args[0], str) else str(error)
+    name = type(error).__name__
+    return f"{name}: {text}" if text else name
+
+
+def describe(error, lang=None):
+    """رسالة الخطأ حسب APL_LANG: عربي، إنجليزي، أو الاتنين مع بعض."""
+    lang = lang or language()
+    if lang == "en":
+        return english_message(error)
+    if lang == "both":
+        return _get_error_ar(error) + "\n" + english_message(error)
+    return _get_error_ar(error)
+
+
+def fix_hint(error, lang=None):
+    """سطر الحل المقترح للخطأ، أو '' لو الخطأ مش من الأخطاء الشائعة."""
+    from core.explain import hint_for
+    return hint_for(error, lang or language())

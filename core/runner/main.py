@@ -101,6 +101,7 @@ def print_help():
     print("  عمار مكتبة تحميل <اسم>     نفس الأمر بالصيغة الطويلة")
     print("  عمار مكتبة قائمة           المكتبات المثبتة")
     print("  عمار درس [رقم]             دروس قصيرة بأمثلة بتشتغل (10 دروس)")
+    print("  عمار شرح-خطأ [اسم]         شرح خطأ شائع بالعربي مع الحل والمثال")
     print("  عمار نسخة                  رقم الإصدار")
     print("  عمار مساعدة                هذه المساعدة")
     print("  عمار مسح-الكاش [مسار]      حذف الترجمات المخزنة (هنا وفي جذر المشروع)")
@@ -108,6 +109,7 @@ def print_help():
     print("  python apl.py ملف.apl      نفس الأمر بدون التثبيت (لو مش مثبت)")
     print()
     print("Environment switches:")
+    print("  APL_LANG=ar|en|both  لغة رسائل الأخطاء (ar هي الافتراضية)")
     print("  APL_NO_CACHE=1   Disable the transpilation cache")
     print("  APL_NO_FOLD=1    Disable constant folding")
     print()
@@ -246,8 +248,11 @@ def run_repl():
             break
         except Exception as e:
             from core.runner.interactive import hint
-            msg = _get_error_ar(e)
+            from core.runner.errors import describe, fix_hint
+            msg = describe(e)
             extra = hint(e, _namespace)
+            if not extra:
+                extra = fix_hint(e)
             print(f"\u202B{msg}{chr(10) + extra if extra else ''}\u202C", file=sys.stderr)
         if eof:
             print()
