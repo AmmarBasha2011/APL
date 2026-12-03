@@ -105,6 +105,8 @@ ALIASES = {
 
 #: Sub-commands of `عمار مشروع`.
 PROJECT_ALIASES = {
+    'من-وصف': 'from-description', 'من-وصف-عربي': 'from-description',
+    'from-description': 'from-description', 'ai': 'from-description',
     'جديد': 'new', 'إنشاء': 'new', 'انشاء': 'new', 'اعمل': 'new',
     'تشغيل': 'run', 'شغل': 'run', 'نفذ': 'run',
     'ci': 'ci', 'اختبارات-تلقائية': 'ci',
@@ -413,9 +415,16 @@ def _project_env():
     return 0
 
 
+def _project_from_description(rest):
+    """عمار مشروع من-وصف "..." [--اسم اسم] [--نوع نوع]: مشروع من وصف بالعربي."""
+    from core import projectgen
+    return projectgen.main(rest)
+
+
 def _project_usage():
-    print('الاستخدام: عمار مشروع [جديد|تشغيل|بيئة]')
+    print('الاستخدام: عمار مشروع [جديد|من-وصف|تشغيل|بيئة]')
     print('  عمار مشروع جديد <اسم>   اعمل مجلد مشروع فيه main.apl و README')
+    print('  عمار مشروع من-وصف "بوت بيرد على أسئلة العملاء"   مشروع من وصف بالعربي')
     print('  عمار مشروع تشغيل        شغّل المشروع اللي في المجلد الحالي')
     print('  عمار مشروع بيئة         بيئة مكتبات خاصة بالمشروع (.apl/libraries)')
     print('  عمار مشروع ci           أضف GitHub Actions جاهز (اختبار + فحص الجودة)')
@@ -518,6 +527,8 @@ def _project(rest):
         if not rest_args:
             return _error('حدد اسم المشروع. مثال: عمار مشروع جديد تجريبي --نوع بوت')
         return _project_new(rest_args[0], kind)
+    if action == 'from-description':
+        return _project_from_description(args)
     if action == 'run':
         return _project_run()
     if action == 'ci':
