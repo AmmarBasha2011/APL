@@ -1,3 +1,4 @@
+from pathlib import Path
 """Source-spanning literal protection and source-map markers."""
 import os
 import re
@@ -98,3 +99,15 @@ def source_line(code, generated_line):
         if match:
             current = int(match.group(1))
     return current
+
+
+def read_source(path):
+    """يقرأ ملف APL كنص UTF-8 وبيشيل BOM لو موجود.
+
+    Notepad على ويندوز بيكتب BOM في أول الملف، وده كان بيطلع
+    "invalid non-printable character U+FEFF" بدل ما البرنامج يشتغل.
+    """
+    data = Path(path).read_bytes()
+    text = data.decode("utf-8-sig")
+    # سطور ويندوز (CRLF) بتخلي المدقق شايف مسافة زيادة في آخر كل سطر.
+    return text.replace("\r\n", "\n").replace("\r", "\n")

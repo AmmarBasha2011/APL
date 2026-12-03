@@ -211,10 +211,11 @@ def _apl_import_file(path, target=None):
     if not candidate.is_file():
         raise FileNotFoundError(path)
     from core.runner.execution import Compilation
+    from core.runner.source import read_source
     namespace = target if target is not None else {}
     namespace.setdefault("__name__", candidate.stem)
     namespace["__file__"] = str(candidate)
-    compilation = Compilation(candidate.read_text(encoding="utf-8"), str(candidate))
+    compilation = Compilation(read_source(candidate), str(candidate))
     exec(compilation.code, namespace)
     return namespace
 

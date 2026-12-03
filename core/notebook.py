@@ -23,6 +23,7 @@ import json
 import sys
 from contextlib import redirect_stdout
 from pathlib import Path
+from core.runner.source import read_source
 
 FORMAT = 1
 
@@ -41,7 +42,7 @@ def new_notebook(title='دفتر جديد', cells=None):
 
 def load(path):
     """يقرا الدفتر من ملف ويتأكد من شكله."""
-    text = Path(path).read_text(encoding='utf-8')
+    text = read_source(path)
     try:
         data = json.loads(text)
     except json.JSONDecodeError as error:
