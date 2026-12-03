@@ -186,9 +186,18 @@ def _configure_console():
     install()
 
 
+#: الأسماء الرسمية للأوامر (app-store، docgen، ...) بتشتغل مكتوبة زي ما هي،
+#: مش بس بالاسم العربي: عمار app-store لازم تشتغل زي عمار متجر.
+COMMANDS = frozenset(ALIASES.values())
+
+
 def _command(word):
     """Resolve a typed word to a command name, or None."""
-    return ALIASES.get(word) or ALIASES.get(word.lower())
+    found = ALIASES.get(word) or ALIASES.get(word.lower())
+    if found:
+        return found
+    lowered = word.lower()
+    return lowered if lowered in COMMANDS else None
 
 
 def _error(message):
@@ -1980,6 +1989,56 @@ def _library(rest):
 
 # --------------------------------------------------------------------------
 
+
+#: أوامر بتطبع مساعدتها بنفسها لما تاخد --help.
+_HELP_SELF_HANDLED = frozenset({
+    'help', 'version', 'library', 'project', 'coverage', 'sandbox', 'recipes',
+    'update', 'docgen', 'explain', 'lesson', 'exercises', 'web', 'notebook',
+})
+
+#: سطر مساعدة قصير للأوامر اللي مالهاش مساعدة خاصة بيها.
+_SIMPLE_HELP = {
+    'run': ("عمار شغل ملف.apl [وسايط] — يشغّل برنامج\n"
+            "  عمار شغل ملف.apl --رمل     في صندوق مقفول (من غير كتابة بره مجلد مؤقت ولا شبكة)\n"
+            "  عمار شغل ملف.apl --debug   مع المصحح\n"
+            "  عمار شغل ملف.apl --راقب   يعيد التشغيل مع كل تعديل"),
+    'check': "عمار فحص ملف.apl — يفحص الصياغة من غير تشغيل",
+    'transpile': "عمار ترجمة ملف.apl [--خرج ملف.py] — يطبع كود بايثون اللي بيتولد",
+    'build': ("عمار بناء ملف.apl — ملف تنفيذي مستقل\n"
+              "  --نافذة    برنامج بواجهة\n"
+              "  --خرج      مكان الملف"),
+    'format': "عمار تنسيق ملف.apl [--اكتب] — ينسّق الكود (بيفضل يطبع لو مش --اكتب)",
+    'lint': "عمار فحص-الجودة ملف.apl — تحذيرات الأسلوب والأخطاء الشائعة",
+    'profile': "عمار بروفايل ملف.apl — الأجزاء الأبطأ في البرنامج",
+    'debug': "عمار مصحح ملف.apl — مصحح خطوة بخطوة",
+    'trace': "عمار تتبع ملف.apl — تتبع التنفيذ من غير توقف",
+    'share': "عمار شارك ملف.apl — لينك متصفح للكود + صفحة HTML محلية",
+    'clear-cache': "عمار مسح-الكاش [مسار] — يحذف الترجمات المخزنة",
+    'path': "عمار مسار [عرض|ثبت] — مسار APL على PATH",
+    'plugin': "عمار إضافة [قائمة|ثبت ملف.py|احذف اسم] — ملحقات بتضيف أوامر",
+    'from-python': "عمار من-بايثون ملف.py -o ملف.apl — يحوّل كود بايثون لـ APL",
+    'test': ("عمار اختبار [مجلد] — يشغّل ملفات اختبار_*.apl\n"
+             "  --مرشح نص     يشغّل الاختبارات اللي اسمها فيه النص\n"
+             "  --json        نتيجة كل اختبار للبرامج\n"
+             "  --ملخص        نتيجة قصيرة بس"),
+    'types': "عمار فحص-أنواع ملف.apl — فحص الأنواع من غير تشغيل",
+    'example': ("عمار مثال — تصفح أمثلة APL وتشغيلها\n"
+                "  عمار مثال                 نافذة الأمثلة\n"
+                "  عمار مثال --ويب           نفس الحاجة في المتصفح\n"
+                "  عمار مثال --ويب --خرج examples.html   صفحة واحدة فيها كل الأمثلة"),
+    'report': ("عمار بلاغ — بلاغ عن خطأ في APL\n"
+               "  عمار بلاغ                 يوري آخر خطأ ويسألك تبعت بلاغ ولا لأ"),
+}
+
+
+def _short_help(word, command):
+    """مساعدة قصيرة لأمر مالوش مساعدة خاصة."""
+    if command in _SIMPLE_HELP:
+        return _SIMPLE_HELP[command]
+    return (f"عمار {word} — نافذة من نوافذ APL.\n"
+            "  عمار مساعدة   قايمة كل الأوامر والنوافذ")
+
+
 def main(argv=None):
     """نقطة الدخول: يقرأ الأمر وينفذه ويرجع رمز الخروج."""
     _configure_console()
@@ -2006,6 +2065,13 @@ def main(argv=None):
     if first in SHORTCUTS:
         return _library([SHORTCUTS[first], *argv])
     command = _command(first)
+    if command is not None and {'-h', '--help', 'مساعدة'} & set(argv):
+        # أوامر كتير كانت بتعامل --help كأنه اسم ملف أو تشغّل نفسها: مثال --help
+        # كان بيفتح سيرفر، وبلاغ --help كان بيبدأ بلاغ حقيقي. اللي مالهاش مساعدة
+        # خاصة بتاخد سطر استخدام قصير من هنا.
+        if command not in _HELP_SELF_HANDLED:
+            print(_short_help(first, command))
+            return 0
     if command is None:
         # A plugin's command is a real command, so it is looked up here, before
         # a file name or a typo takes over.
