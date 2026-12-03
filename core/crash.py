@@ -50,6 +50,9 @@ def environment():
 
 def record(error, tb_text=None):
     """Save the last failure (best effort, never raises)."""
+    if os.environ.get("APL_SANDBOX"):
+        # جوه الرمل مفيش بلاغات: المكان مقفول، والبرنامج مش موثوق أصلًا.
+        return
     try:
         if tb_text is None:
             tb_text = "".join(traceback.format_exception(type(error), error, error.__traceback__))

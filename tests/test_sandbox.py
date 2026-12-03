@@ -1,0 +1,133 @@
+"""الرمل: منع الكتابة بره مجلد التشغيل، الشبكة، والوقت.
+
+Usage:  python tests/test_sandbox.py
+"""
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+APL = ROOT / "apl.py"
+sys.path.insert(0, str(ROOT))
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
+from core import sandbox  # noqa: E402
+
+FAILURES = []
+
+
+def check(name, condition, detail=""):
+    print(("PASS  " if condition else "FAIL  ") + name + ("" if condition else "\n" + str(detail)[:700]))
+    if not condition:
+        FAILURES.append(name)
+
+
+def clean(text):
+    for mark in "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069\u200e\u200f":
+        text = text.replace(mark, "")
+    return text
+
+
+work = Path(tempfile.mkdtemp(prefix="apl-sandbox-test-"))
+env = {**os.environ, "APL_HOME": str(work / "home"), "HOME": str(work / "home"),
+       "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PATH": "/usr/bin:/bin"}
+
+
+def program(name, code):
+    path = work / name
+    path.write_text(code, encoding="utf-8")
+    return path
+
+
+def run_cli(*args):
+    return subprocess.run([sys.executable, str(APL), *args], capture_output=True, text=True,
+                          encoding="utf-8", errors="replace", env=env, cwd=str(work), timeout=120)
+
+
+# ---------- وحدات صافية ----------
+policy = sandbox.Policy(write_roots=[work])
+check("الكتابة جوه المجلد مسموحة", policy.may_write(work / "a.txt"))
+check("الكتابة بره ممنوعة", not policy.may_write(Path("/etc/passwd")))
+check("مجلد فرعي جوه مسموح", policy.may_write(work / "داخل" / "b.txt"))
+check("مسار فاضي مسموح", policy.may_write(""))
+check("/dev/null مسموح", policy.may_write("/dev/null"))
+check("--كتابة بتفتح كل حاجة", sandbox.Policy(write_roots=[work], allow_write=True).may_write("/etc/x"))
+check("وضع الكتابة w", sandbox._write_intent("w", None))
+check("وضع القراءة r", not sandbox._write_intent("r", None))
+check("وضع a+", sandbox._write_intent("a+", None))
+check("أعلام O_CREAT", sandbox._write_intent(None, os.O_CREAT | os.O_WRONLY))
+check("أعلام قراءة بس", not sandbox._write_intent(None, os.O_RDONLY))
+check("_split بفاصل", sandbox._split(["a.apl", "--", "س", "ص"]) == ("a.apl", ["س", "ص"]))
+check("_split من غير فاصل", sandbox._split(["a.apl"]) == ("a.apl", []))
+check("_split فاضي", sandbox._split([]) == (None, []))
+
+# ---------- من الطرفية ----------
+ok = program("سليم.apl", 'اطبع("جوه الرمل")\n')
+done = run_cli("شغل", str(ok), "--رمل")
+text = clean(done.stdout)
+check("برنامج سليم = 0", done.returncode == 0, text + clean(done.stderr))
+check("برنامج سليم بيطبع", "جوه الرمل" in text, text)
+check("بيقول مجلد التشغيل", "مجلد التشغيل" in text, text)
+
+outside = work / "بره.txt"
+bad = program("خطر.apl", f'اكتب("{outside}", "خطر")\nاطبع("كتبت")\n')
+done = run_cli("شغل", str(bad), "--رمل")
+text = clean(done.stdout + done.stderr)
+check("كتابة بره = 7", done.returncode == 7, text)
+check("الملف مكتوبش", not outside.exists(), text)
+check("الرسالة بتقول إيه اتمنع", "الرمل منع" in text and "كتابة" in text, text)
+
+inside = program("داخل.apl", 'اكتب("نسبي.txt", "تمام")\nاطبع("كتبت جوه")\n')
+folder = work / "مجلد-التشغيل"
+done = run_cli("رمل", str(inside), "--مجلد", str(folder))
+text = clean(done.stdout + done.stderr)
+check("كتابة نسبية جوه = 0", done.returncode == 0, text)
+check("الملف اتكتب في مجلد التشغيل", (folder / "تشغيل" / "نسبي.txt").is_file(),
+      list(folder.rglob("*")) if folder.exists() else "")
+
+net = program("شبكة.apl", 'اطبع(طلب("http://127.0.0.1:9/"))\n')
+done = run_cli("شغل", str(net), "--رمل")
+text = clean(done.stdout + done.stderr)
+check("الشبكة ممنوعة = 7", done.returncode == 7, text)
+check("الرسالة بتقول شبكة", "شبكة" in text, text)
+
+done = run_cli("شغل", str(net), "--رمل", "--نت")
+text = clean(done.stdout + done.stderr)
+check("--نت مابيمنعش الشبكة", done.returncode != 7, text)
+
+write_flag = program("كتابة.apl", f'اكتب("{outside}", "مسموح")\n')
+done = run_cli("شغل", str(write_flag), "--رمل", "--كتابة")
+text = clean(done.stdout + done.stderr)
+check("--كتابة بتسمح بالكتابة بره", done.returncode == 0 and outside.is_file(), text)
+outside.unlink(missing_ok=True)
+
+loop = program("لوب.apl", 'طالما 1 == 1:\n    س = 1\n')
+done = run_cli("شغل", str(loop), "--رمل", "--مهلة", "2")
+text = clean(done.stdout + done.stderr)
+check("الوقت خلص = 124", done.returncode == 124, text)
+check("الرسالة بتقول الوقت خلص", "الوقت خلص" in text, text)
+
+fails = program("غلط.apl", 'اطبع(مش_موجود)\n')
+done = run_cli("شغل", str(fails), "--رمل")
+text = clean(done.stdout + done.stderr)
+check("خطأ في البرنامج = 1", done.returncode == 1, (done.returncode, text[:300]))
+check("خطأ البرنامج بيبان", "مش_موجود" in text, text[:300])
+
+done = run_cli("شغل", str(work / "مفيش.apl"), "--رمل")
+check("ملف مش موجود = 2", done.returncode == 2, done.returncode)
+
+done = run_cli("رمل", "--help")
+check("--help شغال", done.returncode == 0 and "--نت" in clean(done.stdout), done.stdout[:200])
+
+done = run_cli("مساعدة")
+check("الرمل مذكور في المساعدة", "--رمل" in clean(done.stdout), clean(done.stdout)[:200])
+
+print()
+print(f"{len(FAILURES)} فشل" if FAILURES else "كله نجح")
+raise SystemExit(1 if FAILURES else 0)
