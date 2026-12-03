@@ -235,7 +235,7 @@
     },
     {
       "path": "core/standalone.py",
-      "bytes": 6625
+      "bytes": 7058
     },
     {
       "path": "core/starters.py",
@@ -254,6 +254,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 706567,
-  "sha256": "9d46af425c9cf0638e7951b3b4b02f78b374434c3add743a1c3c56a30d270a98"
+  "total_bytes": 707000,
+  "sha256": "3f2d8580975b21ba1ba9db58259b6bdaa154a9038b2a35c1d1677ef77dae1954"
 }
