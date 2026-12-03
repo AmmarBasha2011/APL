@@ -87,7 +87,7 @@
     },
     {
       "path": "core/apps/updater.py",
-      "bytes": 8420
+      "bytes": 9704
     },
     {
       "path": "core/apps/web.py",
@@ -151,7 +151,7 @@
     },
     {
       "path": "core/library_quality.py",
-      "bytes": 15177
+      "bytes": 19091
     },
     {
       "path": "core/library_words.py",
@@ -306,6 +306,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 872233,
-  "sha256": "7b9c1da7d94ba9ea0de602eb88827e68a0fc7c8860d3648a6e79821d5883a839"
+  "total_bytes": 877431,
+  "sha256": "c3ec356447cf8bda148118594ceb1b54dfa0ac41526533504e124740053f9f75"
 }
