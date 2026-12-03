@@ -341,9 +341,25 @@ class Server:
                                        "triggerCharacters": [" ", ".", "م"]},
                 "hoverProvider": True,
                 "documentSymbolProvider": True,
+                "documentFormattingProvider": True,
             },
             "serverInfo": {"name": "apl-lsp", "version": "1.0"},
         }
+
+    def formatting(self, params):
+        """Same reindent as `عمار تنسيق`, so format-on-save works in any LSP editor."""
+        uri = params["textDocument"]["uri"]
+        text = self.documents.get(uri, "")
+        from core.cli import _format_text
+        formatted = _format_text(text)
+        if formatted == text:
+            return []
+        lines = text.split("\n")
+        return [{
+            "range": {"start": {"line": 0, "character": 0},
+                      "end": {"line": len(lines) - 1, "character": len(lines[-1])}},
+            "newText": formatted,
+        }]
 
     def completion(self, params):
         uri = params["textDocument"]["uri"]
@@ -451,6 +467,8 @@ class Server:
             _result(request_id, self.completion(params))
         elif method == "textDocument/hover":
             _result(request_id, self.hover(params))
+        elif method == "textDocument/formatting":
+            _result(request_id, self.formatting(params))
         elif method == "textDocument/documentSymbol":
             _result(request_id, self.symbols(params))
         elif request_id is not None:
