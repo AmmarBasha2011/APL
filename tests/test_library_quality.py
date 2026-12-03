@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -129,6 +130,67 @@ check("--help شغال", done.returncode == 0 and "--خرج" in clean(done.stdou
 
 done = run_cli("مكتبة")
 check("مساعدة المكتبة بتذكر جودة", "جودة" in clean(done.stdout), clean(done.stdout)[:400])
+
+# ---------- الفشل والكاش ----------
+# مكتبة فشل فحصها لازم تتخزن بصلاحية قصيرة، والنجاح بصلاحية يوم.
+env["APL_QUALITY_FIXTURES"] = str(work / "مفيش.json")
+done = run_cli("مكتبة", "جودة", "numpy")
+cached = json.loads(cache_file.read_text(encoding="utf-8"))
+numpy_repo = next((repo for repo in cached if "numpy" in repo.lower()), "")
+entry = cached.get(numpy_repo, {})
+check("الفشل بيتخزن بصلاحية قصيرة", entry.get("_ttl") == lq.ERROR_TTL, entry)
+pypdf_entry = cached.get("AmmarBasha2011/apl-PyPDF2", {})
+check("النجاح بيتخزن بصلاحية يوم", pypdf_entry.get("_ttl") == lq.CACHE_TTL, pypdf_entry)
+
+# 403 من GitHub = RateLimited برسالة مفهومة، مش "ريبو مش موجود".
+import urllib.error  # noqa: E402
+import urllib.request  # noqa: E402
+
+real_urlopen = urllib.request.urlopen
+
+
+def fake_403(*_args, **_kwargs):
+    raise urllib.error.HTTPError("https://api.github.com/repos/a/b", 403, "rate limit exceeded",
+                                 {"X-RateLimit-Reset": str(int(time.time()) + 1800)}, None)
+
+
+os.environ.pop("APL_QUALITY_FIXTURES", None)
+urllib.request.urlopen = fake_403
+try:
+    try:
+        lq.get_json(lq.API + "a/b")
+        raised = None
+    except lq.RateLimited as error:
+        raised = str(error)
+finally:
+    urllib.request.urlopen = real_urlopen
+check("403 بيقول تجاوز حد الطلبات", raised is not None and "حد الطلبات" in raised and "GITHUB_TOKEN" in raised, raised)
+
+# قطع في نص الفحص: اللي خلص بيتحفظ، والرسالة بتقول هنكمّل منين.
+real_get = lq.get_json
+
+
+def half_broken(url, timeout=10):
+    if "numpy" in url:
+        raise lq.RateLimited("تجاوز حد الطلبات (تجربة).")
+    return contents if url.endswith("/contents/") else meta
+
+
+lq.get_json = half_broken
+cache_file.unlink(missing_ok=True)  # نبدأ من غير كاش عشان الفحص يوصل للشبكة
+import contextlib  # noqa: E402
+import io  # noqa: E402
+buffer = io.StringIO()
+try:
+    with contextlib.redirect_stdout(buffer):
+        code = lq.main(["PyPDF2", "numpy"])
+finally:
+    lq.get_json = real_get
+output = clean(buffer.getvalue())
+check("حد الطلبات = كود 1", code == 1, code)
+check("بيقول هنكمّل منين", "وقفنا" in output and "بيكمّل" in output, output[-400:])
+saved = json.loads(cache_file.read_text(encoding="utf-8"))
+check("اللي خلص اتحفظ قبل التوقف", len(saved) >= 1, len(saved))
 
 print()
 print(f"{len(FAILURES)} فشل" if FAILURES else "كله نجح")
