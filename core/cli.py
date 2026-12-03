@@ -86,6 +86,8 @@ ALIASES = {
     'فحص-أنواع': 'types', 'أنواع': 'types', 'types': 'types',
     'من-بايثون': 'from-python', 'من-بايثون-ل-apl': 'from-python', 'حوّل-بايثون': 'from-python',
     'from-python': 'from-python', 'py2apl': 'from-python',
+    'وثّق': 'docgen', 'وثق': 'docgen', 'توليد-التوثيق': 'docgen',
+    'توثيق-الكود': 'docgen', 'docgen': 'docgen', 'api-docs': 'docgen',
     'شرح-خطأ': 'explain', 'اشرح-خطأ': 'explain', 'شرح': 'explain', 'explain': 'explain',
     'درس': 'lesson', 'دروس': 'lesson', 'تعلم': 'lesson', 'تعلّم': 'lesson', 'lesson': 'lesson', 'learn': 'lesson',
     # English spellings
@@ -1927,6 +1929,9 @@ def main(argv=None):
         return _lesson(argv)
     if command == 'explain':
         return _explain(argv)
+    if command == 'docgen':
+        from core import docgen
+        return docgen.main(argv)
     if command == 'from-python':
         from core.frompython import main as _from_python
         return _from_python(argv)
