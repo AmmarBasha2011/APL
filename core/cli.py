@@ -79,6 +79,7 @@ ALIASES = {
     'تحديث': 'update', 'حدّث': 'update', 'حدث': 'update', 'update': 'update',
     'رمل': 'sandbox', 'صندوق': 'sandbox', 'sandbox': 'sandbox',
     'تغطية': 'coverage', 'تغطيه': 'coverage', 'coverage': 'coverage',
+    'وصفات': 'recipes', 'وصفة': 'recipes', 'cookbook': 'recipes', 'recipes': 'recipes',
     'طبيب': 'app-repair', 'doctor': 'app-repair',
     'ملعب': 'app-playground', 'playground': 'app-playground',
     'قياس': 'app-benchmark', 'benchmark': 'app-benchmark',
@@ -2035,6 +2036,9 @@ def main(argv=None):
         from core.runner.main import run_repl
         run_repl()
         return 0
+    if command == 'recipes':
+        from core import cookbook
+        return cookbook.main(argv)
     if command == 'coverage':
         from core import coverage
         return coverage.main(argv)
