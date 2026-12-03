@@ -67,7 +67,7 @@
     },
     {
       "path": "core/apps/stepper.py",
-      "bytes": 10671
+      "bytes": 10931
     },
     {
       "path": "core/apps/store.py",
@@ -95,7 +95,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 88478
+      "bytes": 88669
     },
     {
       "path": "core/console_bidi.py",
@@ -175,7 +175,7 @@
     },
     {
       "path": "core/runner/debugger.py",
-      "bytes": 4330
+      "bytes": 6967
     },
     {
       "path": "core/runner/errors.py",
@@ -207,7 +207,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 12507
+      "bytes": 12528
     },
     {
       "path": "core/runner/patterns.py",
@@ -258,6 +258,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 722364,
-  "sha256": "b48c6336efd7f0f0df561da7c66af37b1b18e0128e16eecef6014919ce610258"
+  "total_bytes": 725473,
+  "sha256": "47e484f25277686cb7b5c14c79ef6944e1bdb2f49e7b69724f07d41cf868617f"
 }

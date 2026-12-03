@@ -12,9 +12,14 @@ Commands in the stepper:
     (Enter) or س   خطوة — run this line, stop before the next
     ك or c         كمّل — run to the end, or to the next breakpoint
     م or v         متغيرات — print the program's variables
+    اطبع تعبير     p تعبير — evaluate a name or expression in the program
+    توقف 12        b 12 — add a breakpoint while the program is running
+    امسح 12        d 12 — remove a breakpoint
     خ or q         خروج — stop here
 
-Breakpoints are APL line numbers: `عمار مصحح ملف.apl --توقف 12,20`.
+Breakpoints are APL line numbers, or a function name to stop inside it every
+time it is called: `عمار مصحح ملف.apl --توقف 12,20` and
+`عمار مصحح ملف.apl --توقف حساب`.
 """
 from __future__ import annotations
 
@@ -57,29 +62,56 @@ def _variables(namespace: dict, hidden=frozenset()) -> str:
     return '\n'.join(lines)
 
 
+def _first_line_of(source_lines, name):
+    """APL line of a function definition, so a name can be a breakpoint."""
+    import re
+    patterns = (
+        rf'^\s*دالة\s+{re.escape(name)}\s*\(',
+        rf'^\s*دالة_{re.escape(name)}\s*\(',
+        rf'^\s*دالة_غير_متزامنة\s+{re.escape(name)}\s*\(',
+        rf'^\s*def\s+{re.escape(name)}\s*\(',
+    )
+    for number, line in enumerate(source_lines, 1):
+        if any(re.match(pattern, line) for pattern in patterns):
+            return number
+    return None
+
+
 def run(compilation, namespace: dict, interactive: bool = False,
         breakpoints=(), out=None, source: str | None = None,
-        hidden=frozenset()) -> int:
+        hidden=frozenset(), name_stops=()) -> int:
     """Run one compiled program, tracing or stepping through its APL lines."""
     out = out or sys.stdout
     filename = compilation.filename
     mapping = line_map(compilation.python)
     lines = (source if source is not None else compilation.source).split('\n')
     stops = set(breakpoints)
+    names = {name for name in name_stops if name}
+    forced = set()          # frames entered through a named breakpoint
     state = {'last': None, 'continue': not interactive, 'quit': False}
 
     def show(apl_line: int) -> None:
         text = lines[apl_line - 1].strip() if 0 < apl_line <= len(lines) else ''
         print(f'{apl_line:>4}: {text}', file=out, flush=True)
 
+    def evaluate(expression):
+        try:
+            value = eval(expression, namespace)  # the program's own namespace
+        except Exception as error:  # a bad expression must not stop the debugger
+            print(f'  مش عارف أحسب {expression}: {error}', file=out, flush=True)
+            return
+        print(f'  {expression} = {value!r}', file=out, flush=True)
+
     def ask(apl_line: int) -> None:
         show(apl_line)
         while True:
             try:
-                answer = input('(خطوة/كمّل/متغيرات/خروج) ').strip()
+                answer = input('(خطوة/كمّل/متغيرات/اطبع/توقف/امسح/خروج) ').strip()
             except EOFError:
                 state['continue'] = True
                 return
+            word, _, rest = answer.partition(' ')
+            rest = rest.strip()
             if answer in ('', 'س', 's'):
                 return
             if answer in ('ك', 'c'):
@@ -91,17 +123,41 @@ def run(compilation, namespace: dict, interactive: bool = False,
             if answer in ('خ', 'q'):
                 state['quit'] = True
                 return
-            print('  أوامر: خطوة (Enter)، كمّل (ك)، متغيرات (م)، خروج (خ)', file=out)
+            if word in ('اطبع', 'p', 'ع') and rest:
+                evaluate(rest)
+                continue
+            if word in ('توقف', 'b') and rest.isdigit():
+                stops.add(int(rest))
+                print(f'  نقطة توقف على السطر {int(rest)}', file=out, flush=True)
+                continue
+            if word in ('امسح', 'd') and rest.isdigit():
+                stops.discard(int(rest))
+                print(f'  اتمسحت نقطة التوقف على السطر {int(rest)}', file=out, flush=True)
+                continue
+            print('  أوامر: خطوة (Enter)، كمّل (ك)، متغيرات (م)، اطبع تعبير، '
+                  'توقف سطر، امسح سطر، خروج (خ)', file=out)
 
     def tracer(frame, event, arg):
         if frame.f_code.co_filename != filename:
             return None
+        if event == 'call':
+            if frame.f_code.co_name in names:
+                forced.add(id(frame))
+                if interactive:
+                    print(f'  → دالة {frame.f_code.co_name}', file=out, flush=True)
+            return tracer
+        if event == 'return':
+            forced.discard(id(frame))
+            return tracer
         if event == 'line':
             apl_line = _apl_line(mapping, frame.f_lineno)
-            if apl_line != state['last']:
+            entered = id(frame) in forced
+            if entered:
+                forced.discard(id(frame))
+            if entered or apl_line != state['last']:
                 state['last'] = apl_line
                 if interactive:
-                    if not state['continue'] or apl_line in stops:
+                    if entered or not state['continue'] or apl_line in stops:
                         state['continue'] = False
                         ask(apl_line)
                 else:
