@@ -1720,14 +1720,17 @@ def _debug(rest, interactive):
     from core.runner.debugger import run as trace_run
     args = [item for item in rest if not item.startswith('-')]
     breakpoints = []
+    name_stops = []
     index = 0
     while index < len(rest):
         item = rest[index]
-        if item in ('--توقف', '--break') and index + 1 < len(rest):
+        if item in ('--توقف', '--break', '--دالة') and index + 1 < len(rest):
             for piece in rest[index + 1].replace('،', ',').split(','):
                 piece = piece.strip()
                 if piece.isdigit():
                     breakpoints.append(int(piece))
+                elif piece:
+                    name_stops.append(piece)   # a function name: stop inside it
             index += 2
             continue
         index += 1
@@ -1752,7 +1755,8 @@ def _debug(rest, interactive):
     hidden = frozenset(namespace)
     try:
         return trace_run(compilation, namespace, interactive=interactive,
-                         breakpoints=breakpoints, source=source, hidden=hidden)
+                         breakpoints=breakpoints, source=source, hidden=hidden,
+                         name_stops=name_stops)
     except SystemExit:
         print('اتوقف المصحح.')
         return 0

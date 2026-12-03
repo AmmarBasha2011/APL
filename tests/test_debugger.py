@@ -75,6 +75,27 @@ def main() -> int:
     check("a breakpoint stops inside the function",
           at_break.count("2: ارجع س * س") >= 2, at_break)
 
+    # نقاط التوقف: باسم دالة، وزيادة/مسح وانت شغال، واطبع تعبير
+    named = clean(run(["مصحح", str(program), "--توقف", "مربع"], stdin="ك\nك\nك\nك\n").stdout)
+    check("اسم دالة كنقطة توقف بيدخل الدالة", named.count("→ دالة مربع") >= 2, named)
+    check("اسم دالة كنقطة توقف بيوقف جوه الدالة", named.count("2: ارجع س * س") >= 2, named)
+
+    mixed = clean(run(["مصحح", str(program), "--توقف", "5,مربع"], stdin="ك\nك\nك\nك\nك\n").stdout)
+    check("سطر واسم مع بعض", "5: اطبع(مربع(رقم))" in mixed and "→ دالة مربع" in mixed, mixed)
+
+    during = clean(run(["مصحح", str(program)], stdin="توقف 5\nك\nاطبع رقم\nاطبع رقم * 10\nك\n").stdout)
+    check("توقف وانت شغال بيضيف نقطة", "نقطة توقف على السطر 5" in during, during)
+    check("بعد الإضافة بيكمّل لنقطة التوقف", "5: اطبع(مربع(رقم))" in during, during)
+    check("اطبع بيعرض قيمة المتغير", "رقم = 2" in during, during)
+    check("اطبع بيحسب تعبير", "رقم * 10 = 20" in during, during)
+
+    removed = clean(run(["مصحح", str(program)], stdin="توقف 5\nامسح 5\nك\n").stdout)
+    check("امسح بيشيل نقطة التوقف", "اتمسحت نقطة التوقف على السطر 5" in removed, removed)
+    check("بعد المسح البرنامج بيكمّل", "5: اطبع(مربع(رقم))" not in removed and "9" in removed, removed)
+
+    confused = clean(run(["مصحح", str(program)], stdin="كلام غريب\nك\n").stdout)
+    check("أمر مش مفهوم بيوري الأوامر", "أوامر:" in confused, confused)
+
     broken = work / "broken.apl"
     broken.write_text("اطبع(ناقص)\n", encoding="utf-8")
     result = run(["تتبع", str(broken)])
