@@ -18,6 +18,7 @@ import urllib.request
 from pathlib import Path
 
 API = "https://api.github.com/repos/"
+PYPI = "https://pypi.org/pypi/{}/json"
 CACHE_TTL = 86400  # يوم: الجودة مش بتتغير كل ساعة
 ERROR_TTL = 600  # فشل الشبكة أو حد الطلبات مش حقيقة دايمة: نعيد المحاولة بعد 10 دقايق
 SAVE_EVERY = 25  # نحفظ الكاش كل شوية عشان الفحص الطويل مايضيعش لو اتقطع
@@ -85,6 +86,7 @@ def assess(name, repo, meta=None, contents=None, error=None):
     """تقييم مكتبة من رد GitHub. بيرجع dict فيه الحالة والدرجة."""
     row = {"name": name, "repo": repo, "stars": 0, "license": "", "updated": "",
            "archived": False, "readme": False, "tests": False, "ci": False,
+           "upstream_version": "", "upstream_date": "", "upstream_license": "",
            "grade": "؟", "error": error or ""}
     if error or not isinstance(meta, dict):
         return row
@@ -116,7 +118,7 @@ def assess(name, repo, meta=None, contents=None, error=None):
     return row
 
 
-def check(name, repo, cache=None, refresh=False):
+def check(name, repo, cache=None, refresh=False, with_upstream=False):
     """تقييم مكتبة واحدة، بالكاش لو موجود."""
     cache = cache if cache is not None else {}
     entry = cache.get(repo)
@@ -130,9 +132,53 @@ def check(name, repo, cache=None, refresh=False):
         row = assess(name, repo, error=str(error))
     except (OSError, ValueError) as error:
         row = assess(name, repo, error=str(error))
+    if with_upstream:
+        source = upstream(name, cache=cache, refresh=refresh)
+        row["upstream_version"] = source["version"]
+        row["upstream_date"] = source["date"]
+        row["upstream_license"] = source["license"]
     # الفشل بيتخزن بصلاحية قصيرة: عشان مكتبة فشلت بسبب الشبكة تتحاول تاني قريب.
     ttl = ERROR_TTL if row.get("error") else CACHE_TTL
     cache[repo] = {"_at": time.time(), "_ttl": ttl, "row": row}
+    return row
+
+
+def upstream(name, cache=None, refresh=False):
+    """بيانات الحزمة الأصلية على PyPI: آخر نسخة، تاريخها، ترخيصها.
+
+    الدرجة في التقرير بتقيس ريبو المكتبة عندنا (README، اختبارات، CI). المكتبة
+    الحقيقية اللي بنلفها ليها عمر وناس بتحافظ عليها، فبنوريها جنب الدرجة عشان
+    التقرير مايبقاش مضلّل: مكتبة ملفوفة من غير اختبارات عندنا مش معناها إن
+    المكتبة نفسها ضعيفة.
+    """
+    cache = cache if cache is not None else {}
+    key = "pypi:" + name.lower()
+    entry = cache.get(key)
+    if not refresh and entry and time.time() - entry.get("_at", 0) < entry.get("_ttl", CACHE_TTL):
+        return entry["row"]
+    row = {"version": "", "date": "", "license": "", "url": "", "error": ""}
+    try:
+        data = get_json(PYPI.format(name))
+    except LookupError as error:
+        row["error"] = str(error)
+        data = None
+    except (OSError, ValueError) as error:
+        row["error"] = str(error)
+        data = None
+    if isinstance(data, dict):
+        info = data.get("info") if isinstance(data.get("info"), dict) else {}
+        row["version"] = str(info.get("version") or "")
+        # PyPI الجديد بيحط الترخيص في license_expression، والقديم في license.
+        row["license"] = str(info.get("license") or info.get("license_expression") or "")
+        row["url"] = str(info.get("project_url") or info.get("home_page") or "")
+        releases = data.get("releases") if isinstance(data.get("releases"), dict) else {}
+        dates = [files[0].get("upload_time_iso_8601") or files[0].get("upload_time")
+                 for version, files in releases.items()
+                 if isinstance(files, list) and files and isinstance(files[0], dict)]
+        dates = [d for d in dates if d]
+        row["date"] = max(dates)[:10] if dates else ""
+    ttl = ERROR_TTL if row.get("error") else CACHE_TTL
+    cache[key] = {"_at": time.time(), "_ttl": ttl, "row": row}
     return row
 
 
@@ -177,15 +223,18 @@ def pick(names, everything=False, limit=10):
 
 
 def render_text(rows, limit=30):
-    lines = ["  %-24s %-6s %-12s %-6s %-4s %s" % ("المكتبة", "الدرجة", "الترخيص", "نجوم", "آخر", "ناقص")]
+    lines = ["  %-24s %-6s %-12s %-6s %-4s %-14s %s" % ("المكتبة", "الدرجة", "الترخيص", "نجوم", "آخر", "المنبع", "ناقص")]
     for row in rows[:limit]:
         missing = [label for key, label in (("readme", "README"), ("tests", "اختبارات"),
                                             ("ci", "CI")) if not row.get(key)]
         if row.get("error"):
             missing = ["تعذر الفحص"]
-        lines.append("  %-24s %-6s %-12s %-6d %-4s %s" % (
+        source = row.get("upstream_version") or ""
+        if source and row.get("upstream_date"):
+            source += " " + str(row["upstream_date"])[2:7]
+        lines.append("  %-24s %-6s %-12s %-6d %-4s %-14s %s" % (
             row["name"][:24], row["grade"], (row["license"] or "؟")[:12], row["stars"],
-            (row["updated"] or "؟")[2:], "، ".join(missing) or "كامل"))
+            (row["updated"] or "؟")[2:], (source or "؟")[:14], "، ".join(missing) or "كامل"))
     if len(rows) > limit:
         lines.append("  ... و%d مكتبة كمان (شوف --خرج)" % (len(rows) - limit))
     return "\n".join(lines)
@@ -201,14 +250,18 @@ def render_html(rows, title="جودة مكتبات APL"):
                           ".a{color:#7ee787}.b{color:#e3b341}.c{color:#ffa657}.d{color:#ff7b72}")
              + "</style></head><body>",
              f"<h1>{escape(title)}</h1>", "<table>",
-             "<tr><th>المكتبة</th><th>الدرجة</th><th>الترخيص</th><th>نجوم</th><th>آخر تحديث</th><th>ناقص</th><th>الريبو</th></tr>"]
+             "<tr><th>المكتبة</th><th>الدرجة</th><th>الترخيص</th><th>نجوم</th><th>آخر تحديث</th>"
+             "<th>المنبع (PyPI)</th><th>آخر إصدار للمنبع</th><th>ناقص</th><th>الريبو</th></tr>"]
     for row in rows:
         cls = {"أ": "a", "ب": "b", "ج": "c", "د": "d"}.get(row["grade"], "")
         missing = [label for key, label in (("readme", "README"), ("tests", "اختبارات"), ("ci", "CI")) if not row.get(key)]
-        parts.append("<tr><td>%s</td><td class='%s'>%s</td><td>%s</td><td>%d</td><td>%s</td><td>%s</td>"
+        parts.append("<tr><td>%s</td><td class='%s'>%s</td><td>%s</td><td>%d</td><td>%s</td>"
+                     "<td>%s</td><td>%s</td><td>%s</td>"
                      "<td><a href='https://github.com/%s'>%s</a></td></tr>" % (
                          escape(row["name"]), cls, escape(row["grade"]), escape(row["license"] or "؟"),
                          row["stars"], escape(row["updated"] or "؟"),
+                         escape(row.get("upstream_version") or "؟"),
+                         escape(row.get("upstream_date") or "؟"),
                          escape("، ".join(missing) or ("تعذر الفحص" if row.get("error") else "كامل")),
                          escape(row["repo"]), escape(row["repo"])))
     parts.append("</table></body></html>")
@@ -222,10 +275,14 @@ HELP = """عمار مكتبة جودة — كل مكتبة ووراها إيه �
   عمار مكتبة جودة --الكل          كل الكتالوج (محتاج توكن GitHub)
   عمار مكتبة جودة --عدد 25        أول 25 مكتبة من الكتالوج
   عمار مكتبة جودة --خرج جودة.html تقرير صفحة واحدة
+  عمار مكتبة جودة --منبع          زوّد آخر نسخة للكتبة الأصلية من PyPI
   عمار مكتبة جودة --json          مخرَج للبرامج
   عمار مكتبة جودة --تحديث         يتجاهل الكاش
 
 بيسأل GitHub عن: الترخيص، النجوم، آخر تحديث، مؤرشفة، README، اختبارات، CI.
+وبيسأل PyPI عن المكتبة الأصلية: آخر نسخة وتاريخها. الدرجة عن ريبو المكتبة عندنا،
+مش عن المكتبة الأصلية، فمكتبة ملفوفة من غير اختبارات عندنا مش معناها إن المكتبة
+نفسها ضعيفة.
 من غير تسجيل دخول GitHub بيسمح بـ60 طلب/ساعة (طلبين لكل مكتبة)، فخد بالك
 من --الكل. النتيجة بتتخزن يوم في ~/.apl/library-quality.json.
 
@@ -241,6 +298,7 @@ def main(argv):
         print(HELP)
         return 0
     names, everything, limit, out, as_json, refresh = [], False, 10, None, False, False
+    with_upstream = False
     index = 0
     while index < len(args):
         arg = args[index]
@@ -268,6 +326,10 @@ def main(argv):
             refresh = True
             index += 1
             continue
+        if arg in ("--منبع", "--upstream"):
+            with_upstream = True
+            index += 1
+            continue
         if arg.startswith("-"):
             print(f"خيار مش معروف: {arg}\n{HELP}", file=__import__("sys").stderr)
             return 2
@@ -279,6 +341,8 @@ def main(argv):
     if not targets:
         print("مفيش مكتبات نفحصها.", file=__import__("sys").stderr)
         return 2
+    # المنبع بيتسأل افتراضيًا للمكتبات المثبتة أو المسمّاة، ولازم --منبع مع --الكل.
+    include_upstream = with_upstream or not everything
     cache = load_cache()
     rows = []
     stopped = ""
@@ -287,7 +351,7 @@ def main(argv):
             rows.append(assess(name, "", error="مفيش ريبو في الكتالوج"))
             continue
         try:
-            rows.append(check(name, repo, cache=cache, refresh=refresh))
+            rows.append(check(name, repo, cache=cache, refresh=refresh, with_upstream=include_upstream))
         except RateLimited as error:
             stopped = str(error)
             break
@@ -309,7 +373,6 @@ def main(argv):
         target.write_text(render_html(rows), encoding="utf-8")
         print(f"التقرير اتكتب: {target}")
     if stopped:
-        left = len(targets) - len(rows)
         print(f"\n  وقفنا عند {len(rows)} مكتبة من {len(targets)}: {stopped}")
         print(f"  اللي خلص اتخزن في الكاش، فالتشغيل الجاي بيكمّل من عند {len(rows) + 1}.")
         return 1

@@ -81,6 +81,12 @@ check("الصفحة HTML", "<html" in page and "a/b" in page and "الترخيص
 fixtures = {
     "https://api.github.com/repos/AmmarBasha2011/apl-PyPDF2": meta,
     "https://api.github.com/repos/AmmarBasha2011/apl-PyPDF2/contents/": contents,
+    "https://pypi.org/pypi/PyPDF2/json": {
+        "info": {"version": "3.0.1", "license": "BSD-3-Clause",
+                 "project_url": "https://pypi.org/project/PyPDF2/"},
+        "releases": {"3.0.1": [{"upload_time_iso_8601": "2022-12-31T10:00:00Z"}],
+                     "2.0.0": [{"upload_time_iso_8601": "2021-01-02T10:00:00Z"}]},
+    },
 }
 fixture_file = work / "fixtures.json"
 fixture_file.write_text(json.dumps(fixtures, ensure_ascii=False), encoding="utf-8")
@@ -118,6 +124,24 @@ check("--json مخرَج صالح", isinstance(data, dict) and data["libraries"]
 page_file = work / "جودة.html"
 done = run_cli("مكتبة", "جودة", "PyPDF2", "--خرج", str(page_file))
 check("--خرج بيكتب صفحة", done.returncode == 0 and page_file.is_file(), clean(done.stdout)[-200:])
+
+# ---------- المنبع (PyPI) ----------
+os.environ["APL_QUALITY_FIXTURES"] = str(fixture_file)
+source = lq.upstream("PyPDF2")
+check("المنبع: آخر نسخة", source["version"] == "3.0.1", source)
+check("المنبع: تاريخ آخر إصدار", source["date"] == "2022-12-31", source)
+check("المنبع: الترخيص", source["license"] == "BSD-3-Clause", source)
+check("المنبع بيتخزن في الكاش", "pypi:pypdf2" in lq.load_cache(), list(lq.load_cache())[:5])
+missing_source = lq.upstream("مفيش-حزمة-كده")
+check("منبع مش موجود = خطأ وعلامة استفهام", missing_source["error"] and not missing_source["version"], missing_source)
+
+done = run_cli("مكتبة", "جودة", "PyPDF2")
+text = clean(done.stdout + done.stderr)
+check("الجدول بيوري المنبع", "المنبع" in text and "3.0.1" in text, text)
+
+done = run_cli("مكتبة", "جودة", "PyPDF2", "--خرج", str(page_file))
+page = page_file.read_text(encoding="utf-8")
+check("الصفحة فيها عمود المنبع", "المنبع" in page and "3.0.1" in page, page[:200])
 
 done = run_cli("مكتبة", "جودة", "مفيش-مكتبة-كده")
 check("مكتبة مش موجودة = 2", done.returncode == 2, clean(done.stderr)[:200])
