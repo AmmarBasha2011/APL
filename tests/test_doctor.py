@@ -66,7 +66,7 @@ class Doctor(unittest.TestCase):
 
     def test_all_checks_run_and_cli(self):
         keys = {c.key for c in repair.run_checks()}
-        self.assertTrue({"version", "clashes", "project", "crash"} <= keys)
+        self.assertTrue({"version", "clashes", "project", "crash"}.issubset(keys))
         self.assertIn(repair.main(["--cli"]), (0, 1))
 
 
