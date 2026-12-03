@@ -21,6 +21,9 @@ for _stream in (sys.stdout, sys.stderr):
 from core.store_page import build, load_stars, stars_path  # noqa: E402
 
 work = Path(tempfile.mkdtemp(prefix="apl-store-"))
+# الكاش بيتقرا من APL_HOME بتاع العملية نفسها، فلازم يبقى مؤقت عشان الاختبار
+# مايشوفش كاش من تشغيلة قديمة.
+os.environ["APL_HOME"] = str(work / "home")
 env = {**os.environ, "APL_HOME": str(work / "home"), "HOME": str(work / "home"),
        "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PATH": "/usr/bin:/bin"}
 FAILURES = []
