@@ -159,6 +159,13 @@ def _inline_replace(text: str) -> str:
     # also defines a spelling for "not").
     text = re.sub(r"(?<![\w\u0600-\u06FF])ليس(?![\w\u0600-\u06FF])", "not", text)
 
+    # Core call-form builtins have precedence over any library alias. The
+    # unittest library maps صحيح to assertTrue; without this, صحيح(3.7)
+    # became assertTrue(3.7) and crashed with NameError.
+    text = _TYPE_PATTERN.sub(lambda m: f"{_safe(TYPE_ALIASES, m.group(1))}(", text)
+    text = _INLINE_FUNC_PATTERN.sub(lambda m: f"{_safe(_INLINE_FUNCS, m.group(1))}(", text)
+    text = _IO_PATTERN.sub(lambda m: f"{_safe(_IO_ALIASES, m.group(1))}(", text)
+
     # Library patterns first (more specific, longer names)
     text = re.compile(_library_modules['datetime'].DATETIME_PATTERN).sub(lambda m: f"{_safe(_library_modules['datetime'].DATETIME_FUNCS, m.group(1))}(", text)
     text = re.compile(_library_modules['pathlib'].PATHLIB_PATTERN).sub(lambda m: f"{_safe(_library_modules['pathlib'].PATHLIB_FUNCS, m.group(1))}(", text)
@@ -334,10 +341,7 @@ def _inline_replace(text: str) -> str:
     text = text.replace("__دخل_سياق__", "__enter__")
     text = text.replace("__خرج_سياق__", "__exit__")
     
-    text = _TYPE_PATTERN.sub(lambda m: f"{_safe(TYPE_ALIASES, m.group(1))}(", text)
-    text = _INLINE_FUNC_PATTERN.sub(lambda m: f"{_safe(_INLINE_FUNCS, m.group(1))}(", text)
     text = _METHOD_PATTERN.sub(lambda m: f".{_METHOD_ALIASES[m.group(1)]}(", text)
-    text = _IO_PATTERN.sub(lambda m: f"{_safe(_IO_ALIASES, m.group(1))}(", text)
     text = re.sub(r"من\s*\(([^()]+)\)", lambda m: f"isinstance({_replace_type_names(m.group(1))})", text)
     text = _CONSTANT_PATTERN.sub(lambda m: _safe(_CONSTANTS, m.group(1)), text)
     for pat, repl in _LOGICAL_PATTERNS:
