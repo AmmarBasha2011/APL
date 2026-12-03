@@ -77,6 +77,7 @@ ALIASES = {
     'متجر': 'app-store', 'store': 'app-store',
     'تحديثات': 'app-update', 'update-app': 'app-update',
     'تحديث': 'update', 'حدّث': 'update', 'حدث': 'update', 'update': 'update',
+    'رمل': 'sandbox', 'صندوق': 'sandbox', 'sandbox': 'sandbox',
     'طبيب': 'app-repair', 'doctor': 'app-repair',
     'ملعب': 'app-playground', 'playground': 'app-playground',
     'قياس': 'app-benchmark', 'benchmark': 'app-benchmark',
@@ -214,6 +215,9 @@ def _run(rest):
     if not rest:
         return _error('حدد الملف. مثال: عمار شغل برنامج.apl')
     file, args = rest[0], list(rest[1:])
+    if any(flag in args for flag in ('--رمل', '--sandbox')):
+        from core import sandbox
+        return sandbox.main([file, *[a for a in args if a not in ('--رمل', '--sandbox')]])
     debug = '--debug' in args
     if debug:
         args.remove('--debug')
@@ -2025,6 +2029,9 @@ def main(argv=None):
         from core.runner.main import run_repl
         run_repl()
         return 0
+    if command == 'sandbox':
+        from core import sandbox
+        return sandbox.main(argv)
     if command == 'update':
         from core import selfupdate
         return selfupdate.main(argv)
