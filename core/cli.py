@@ -38,6 +38,7 @@ clear-cache, library) تعمل بنفس الطريقة.
 # Distributed under the Python Software Foundation License Version 2 (PSF-2.0),
 # the same license as Python. See LICENSE and NOTICE.
 
+import json
 import os
 import re
 import sys
@@ -1333,26 +1334,81 @@ def _format_text(source: str) -> str:
     return '\n'.join(result) + '\n'
 
 
-def _format(rest):
-    if not rest:
-        return _error('حدد الملف. مثال: عمار تنسيق برنامج.apl')
-    write = '--كتابة' in rest or '--write' in rest
-    files = [item for item in rest if not item.startswith('--')]
-    if not files:
-        return _error('حدد الملف. مثال: عمار تنسيق برنامج.apl')
-    path = Path(files[0])
-    if not path.is_file():
-        return _error(f'الملف مش موجود: {path}')
-    source = path.read_text(encoding='utf-8')
-    formatted = _format_text(source)
-    if write:
-        if formatted != source:
-            path.write_text(formatted, encoding='utf-8')
-            print(f'تم تنسيق {path}')
+#: Folders that never hold the user's own source.
+SKIP_DIRS = {'.git', '.github', '__pycache__', 'dist', 'build', '.venv', 'venv', 'node_modules'}
+
+
+def _apl_files(items):
+    """Expand the file and folder arguments into a list of .apl files.
+
+    A folder means every .apl file under it, recursively, in a stable order.
+    Returns (files, error).
+    """
+    files = []
+    for item in items:
+        path = Path(item)
+        if path.is_dir():
+            files.extend(sorted(p for p in path.rglob('*.apl')
+                                if not any(part in SKIP_DIRS for part in p.parts)))
+        elif path.is_file():
+            files.append(path)
         else:
-            print(f'{path} منسّق أصلاً')
+            return None, f'مفيش مسار بالاسم ده: {item}'
+    return files, None
+
+
+def _format(rest):
+    """عمار تنسيق مسار [مسار ...]: ملف أو مجلد، و--تحقق للـ CI."""
+    write = '--كتابة' in rest or '--write' in rest
+    check = '--تحقق' in rest or '--check' in rest
+    show_diff = '--فرق' in rest or '--diff' in rest
+    targets = [item for item in rest if not item.startswith('-')]
+    if not targets:
+        return _error('حدد الملف. مثال: عمار تنسيق برنامج.apl')
+    files, problem = _apl_files(targets)
+    if problem:
+        return _error(problem)
+    if not files:
+        return _error('مفيش ملفات .apl في المسار ده')
+    changed = []
+    texts = {}
+    for path in files:
+        try:
+            source = path.read_text(encoding='utf-8')
+        except (OSError, UnicodeDecodeError) as error:
+            return _error(f'مش قادر أقرا {path}: {error}')
+        formatted = _format_text(source)
+        if formatted != source:
+            changed.append(path)
+            texts[path] = (source, formatted)
+    if check:
+        # CI mode: no writes, one line per file that needs tidying, exit 1.
+        for path in changed:
+            print(f'{path} محتاج تنسيق')
+        if changed:
+            print(f'\n{len(changed)} ملف محتاج تنسيق من {len(files)}')
+            return 1
+        print(f'تمام: {len(files)} ملف منسّق')
         return 0
-    sys.stdout.write(formatted)
+    if show_diff:
+        import difflib
+        for path in changed:
+            source, formatted = texts[path]
+            sys.stdout.writelines(difflib.unified_diff(
+                source.splitlines(True), formatted.splitlines(True),
+                fromfile=f'{path} (قبل)', tofile=f'{path} (بعد)'))
+        return 0
+    if write:
+        for path in changed:
+            path.write_text(texts[path][1], encoding='utf-8')
+        if changed:
+            print(f'تم تنسيق {len(changed)} ملف' + (f' من {len(files)}' if len(files) > 1 else ''))
+        else:
+            print(f'{files[0]} منسّق أصلاً' if len(files) == 1 else f'تمام: {len(files)} ملف منسّق')
+        return 0
+    if len(files) > 1:
+        return _error('أكتر من ملف: استخدم --كتابة للحفظ أو --تحقق للفحص أو --فرق لعرض الفرق')
+    sys.stdout.write(texts[files[0]][1] if files[0] in texts else files[0].read_text(encoding='utf-8'))
     return 0
 
 
@@ -1485,28 +1541,43 @@ def _example(rest):
 
 
 def _lint_command(rest):
-    """عمار فحص-الجودة ملف.apl [ملف تاني ...]: بيطلع 1 لو لقى ملاحظات"""
+    """عمار فحص-الجودة مسار [مسار ...]: ملف أو مجلد، و--json للـ CI. بيطلع 1 لو لقى ملاحظات"""
     from core.runner.execution import Compilation, diagnostic
     from core.runner import linter
-    files = [item for item in rest if not item.startswith('-')]
-    if not files:
+    as_json = '--json' in rest or '--جيسون' in rest
+    targets = [item for item in rest if not item.startswith('-')]
+    if not targets:
         return _error('حدد الملف. مثال: عمار فحص-الجودة برنامج.apl')
-    total = 0
+    files, problem = _apl_files(targets)
+    if problem:
+        return _error(problem)
+    if not files:
+        return _error('مفيش ملفات .apl في المسار ده')
+    found = []
     for file in files:
         try:
-            source = Path(file).read_text(encoding='utf-8')
-        except OSError as error:
+            source = file.read_text(encoding='utf-8')
+        except (OSError, UnicodeDecodeError) as error:
             return _error(f'مش قادر أقرا الملف: {error}')
         try:
-            compilation = Compilation(source, file)
+            compilation = Compilation(source, str(file))
         except Exception as error:
-            print(diagnostic(error, None, source, file), file=sys.stderr)
+            if as_json:
+                print(json.dumps({'file': str(file), 'error': diagnostic(error, None, source, str(file))},
+                                 ensure_ascii=False, indent=2))
+            else:
+                print(diagnostic(error, None, source, str(file)), file=sys.stderr)
             return 1
         for line, rule, message in linter.lint(compilation, source):
-            print(f'{file}:{line}: [{rule}] {message}')
-            total += 1
-    if total:
-        print(f'\n{total} ملاحظة')
+            found.append({'file': str(file), 'line': line, 'rule': rule, 'message': message})
+    if as_json:
+        print(json.dumps({'notes': found, 'count': len(found), 'files': len(files)},
+                         ensure_ascii=False, indent=2))
+        return 1 if found else 0
+    for note in found:
+        print(f'{note["file"]}:{note["line"]}: [{note["rule"]}] {note["message"]}')
+    if found:
+        print(f'\n{len(found)} ملاحظة')
         return 1
     print('تمام: مفيش ملاحظات')
     return 0
