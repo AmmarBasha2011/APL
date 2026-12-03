@@ -27,9 +27,14 @@ def run(args, extra_env=None):
 
 
 def run_source(source, extra_env=None):
-    path = work / "case.apl"
+    # في مجلد مؤقت خاص: بعض الأمثلة بتكتب ملفات، ومش عايزينها تتنقل للريبو.
+    folder = Path(tempfile.mkdtemp(prefix="aplexplain-case-"))
+    path = folder / "case.apl"
     path.write_text(source, encoding="utf-8")
-    return run([str(path)], extra_env)
+    done = subprocess.run([sys.executable, str(ROOT / "apl.py"), str(path)], capture_output=True,
+                          text=True, encoding="utf-8", cwd=str(folder),
+                          env=dict(env, **(extra_env or {})), timeout=60)
+    return done
 
 
 from core import explain  # noqa: E402
