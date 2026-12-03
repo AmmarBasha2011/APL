@@ -95,7 +95,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 94206
+      "bytes": 94481
     },
     {
       "path": "core/console_bidi.py",
@@ -112,6 +112,10 @@
     {
       "path": "core/docgen.py",
       "bytes": 11707
+    },
+    {
+      "path": "core/examples_page.py",
+      "bytes": 9238
     },
     {
       "path": "core/exercises.py",
@@ -231,7 +235,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 17019
+      "bytes": 17158
     },
     {
       "path": "core/runner/patterns.py",
@@ -298,6 +302,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 841992,
-  "sha256": "caa45921a3b7dd02ff61d56646275f23aad84f0a1fd947ed1c47cfe5f19fef59"
+  "total_bytes": 851644,
+  "sha256": "99326686c1c6ad3913f723cf80c5ba5488c3b2610d0b4a0a07d8c63556ddc00e"
 }

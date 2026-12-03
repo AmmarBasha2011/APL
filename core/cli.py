@@ -2082,6 +2082,10 @@ def main(argv=None):
             return _store_page(argv)
         return launch(command[4:], argv)
     if command == 'example':
+        wants_page = any(a in ('--خرج', '--out', '-o', '-h', '--help', 'مساعدة') for a in argv)
+        if wants_page and any(a in ('--ويب', '--web', '--html') for a in argv):
+            from core import examples_page
+            return examples_page.main(argv)
         if not argv or all(a.startswith('--') for a in argv):
             from core.apps import launch
             return launch('examples', argv)
