@@ -223,7 +223,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 16527
+      "bytes": 16642
     },
     {
       "path": "core/runner/patterns.py",
@@ -247,7 +247,7 @@
     },
     {
       "path": "core/runner/transpiler.py",
-      "bytes": 21570
+      "bytes": 21828
     },
     {
       "path": "core/runner/typecheck.py",
@@ -267,7 +267,7 @@
     },
     {
       "path": "core/testing.py",
-      "bytes": 5735
+      "bytes": 8987
     },
     {
       "path": "core/watch.py",
@@ -282,6 +282,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 786502,
-  "sha256": "16b69d23fe8e39bdd48d7e99037338f47d262471bfd3da029bc6d94b550b644f"
+  "total_bytes": 790127,
+  "sha256": "6f94fa9bf5c9c6573e6fe7b5e86a2244a5a7234fa48a5dbb0affd8112a60624c"
 }
