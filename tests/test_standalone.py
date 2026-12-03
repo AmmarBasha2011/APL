@@ -13,6 +13,23 @@ from core import standalone  # noqa: E402
 
 
 class Standalone(unittest.TestCase):
+
+    def test_embedded_program_configures_the_console_first(self):
+        """A packed program prints Arabic on Windows: the console must be set up
+        before the program runs, not by the CLI it never reaches."""
+        import core.cli as cli
+        from core import standalone as mod
+        calls = []
+        original_console, original_payload = cli._configure_console, mod.embedded_program
+        cli._configure_console = lambda: calls.append("console")
+        mod.embedded_program = lambda: {"name": "a.apl", "source": 'اطبع 1\n'}
+        try:
+            self.assertEqual(mod.run_embedded(), 0)
+        finally:
+            cli._configure_console = original_console
+            mod.embedded_program = original_payload
+        self.assertEqual(calls, ["console"])
+
     def test_pack_and_read_back(self):
         with tempfile.TemporaryDirectory() as d:
             exe = Path(d) / "fake"

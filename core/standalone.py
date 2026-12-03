@@ -157,6 +157,15 @@ def run_embedded():
     found = embedded_program()
     if not found:
         return None
+    # A packed program runs before the CLI sets the console up, and on Windows
+    # that meant printing Arabic to a cp1252 stream: UnicodeEncodeError on the
+    # first right-to-left mark. Configure the console here, where the program
+    # actually starts.
+    try:
+        from core.cli import _configure_console
+        _configure_console()
+    except Exception:  # a broken console must not stop the program itself
+        pass
     from core.runner.execution import Compilation, execute, project_imports
     files = found.get("files") or {}
     if not files:
