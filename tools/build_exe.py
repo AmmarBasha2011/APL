@@ -34,7 +34,8 @@ RUNTIME_MODULES = ['sys', 'builtins', 'pathlib', 'zoneinfo', 'decimal',
 #: The runtime string uses these as well.
 RUNTIME_MODULES += ['core.console_bidi', 'tkinter', 'tkinter.font', 'tkinter.filedialog']
 RUNTIME_MODULES += hidden_imports()
-RUNTIME_MODULES += ['datetime', 'time', 'os', 'shutil', 'json']
+RUNTIME_MODULES += ['datetime', 'time', 'os', 'shutil', 'json',
+                       'concurrent.futures', 'multiprocessing']
 
 
 def bundled_modules():
