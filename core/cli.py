@@ -826,6 +826,12 @@ def _install_from_folder(source, name_hint=None, origin=None, deps=True, collect
     home = _library_folder()
     home.mkdir(parents=True, exist_ok=True)
     target = home / name
+    # Everything is checked before anything is deleted: the target must be a
+    # real folder directly inside the library home, never a link or the home.
+    if not _is_inside(target, home) or target.resolve().parent != home.resolve():
+        return _error(f'مسار التثبيت لمكتبة "{name}" بيطلع بره مجلد المكتبات.')
+    if target.is_symlink():
+        return _error(f'"{target}" رابط رمزي، مش هنمسحه ولا نكتب فوقه.')
     # Same version already in place with its Python packages: nothing to do.
     # Reinstalling used to run pip again, which cost seconds for no reason.
     if not force and target.is_dir():
@@ -835,12 +841,6 @@ def _install_from_folder(source, name_hint=None, origin=None, deps=True, collect
             print(f'مكتبة {name} {meta.get("version") or ""} متسطبة بالفعل. '
                   f'للتحديث: عمار مكتبة تحميل {name} --تحديث')
             return 0
-    # Everything is checked before anything is deleted: the target must be a
-    # real folder directly inside the library home, never a link or the home.
-    if not _is_inside(target, home) or target.resolve().parent != home.resolve():
-        return _error(f'مسار التثبيت لمكتبة "{name}" بيطلع بره مجلد المكتبات.')
-    if target.is_symlink():
-        return _error(f'"{target}" رابط رمزي، مش هنمسحه ولا نكتب فوقه.')
     if target.exists():
         shutil.rmtree(target)
     shutil.copytree(source, target, ignore=shutil.ignore_patterns('.git', '__pycache__'))
