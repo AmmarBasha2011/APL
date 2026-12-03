@@ -191,7 +191,7 @@
     },
     {
       "path": "core/runner/execution.py",
-      "bytes": 9278
+      "bytes": 9914
     },
     {
       "path": "core/runner/fastpath.py",
@@ -215,7 +215,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 12954
+      "bytes": 13283
     },
     {
       "path": "core/runner/patterns.py",
@@ -231,7 +231,7 @@
     },
     {
       "path": "core/runner/runtime.py",
-      "bytes": 36882
+      "bytes": 37917
     },
     {
       "path": "core/runner/source.py",
@@ -270,6 +270,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 755747,
-  "sha256": "51dc0ec2e61d155b6e6b9f4d874c5e676df3f890f19ae2bb7249214ddb40432c"
+  "total_bytes": 757747,
+  "sha256": "6d9d186e90b1a7e79736fe74adbec045265376dbb64638f61beb3eabb8902746"
 }

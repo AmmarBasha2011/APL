@@ -1031,4 +1031,22 @@ def _apl_http_text(response, encoding="utf-8"):
 def _apl_http_json(response):
     import json
     return json.loads(_apl_http_text(response))
+
+def عدد_الأنوية():
+    # عدد أنوية المعالج، عشان تعرف تقسّم على كام.
+    import os
+    return os.cpu_count() or 1
+
+def متوازي(دالة, عناصر, خيوط=None):
+    # نفّذ دالة على كل عنصر على خيوط متوازية، ورجّع النتايج بنفس الترتيب.
+    # خيوط مش عمليات: مفيش pickling وبتشتغل على كل الأنظمة، لكن بايثون بتقفل
+    # الـGIL على الحساب الخالص، فالمكسب الحقيقي في اللي مستني (شبكة، ملفات،
+    # مهلة). للحساب الخالص استخدم multiprocessing مع دالة معرّفة في الملف نفسه.
+    from concurrent.futures import ThreadPoolExecutor
+    عناصر = list(عناصر)
+    if not عناصر:
+        return []
+    عدد = خيوط or min(32, (عدد_الأنوية() or 1) + 4)
+    with ThreadPoolExecutor(max_workers=عدد) as pool:
+        return list(pool.map(دالة, عناصر))
 """

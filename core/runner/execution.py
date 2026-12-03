@@ -4,6 +4,7 @@ import importlib.util
 import linecache
 from pathlib import Path
 import sys
+import types
 import traceback
 from contextlib import contextmanager
 
@@ -209,8 +210,23 @@ def execute_file(filepath, args=(), debug=False):
         compilation = Compilation(source, str(path))
         sys.argv = [str(path), *args]
         sys.path.insert(0, str(path.parent))
-        with project_imports(path.parent):
-            execute(compilation, {'__name__': '__main__', '__file__': str(path), '__package__': None})
+        # A real module registered as __main__, not a bare dict: multiprocessing
+        # pickles a function by looking it up on its module, so a program that
+        # uses a process pool needs __main__ to actually hold the function.
+        module = types.ModuleType('__main__')
+        module.__file__ = str(path)
+        module.__package__ = None
+        module.__spec__ = None
+        previous_main = sys.modules.get('__main__')
+        sys.modules['__main__'] = module
+        try:
+            with project_imports(path.parent):
+                execute(compilation, module.__dict__)
+        finally:
+            if previous_main is None:
+                sys.modules.pop('__main__', None)
+            else:
+                sys.modules['__main__'] = previous_main
     except Exception as error:
         if debug:
             traceback.print_exc()
