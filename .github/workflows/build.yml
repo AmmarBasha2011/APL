@@ -1,9 +1,14 @@
 name: بناء الملفات التنفيذية
 
-# يدوي بالكامل: من تبويب Actions اختر "بناء الملفات التنفيذية" ثم Run workflow.
+# بيتشغّل كل سبت الصبح (بناء بس، من غير نشر)، وكمان يدوي: تبويب Actions ثم
+# "بناء الملفات التنفيذية" ثم Run workflow.
 # لينكس بيتبني على Ubuntu 22.04 (glibc 2.35) علشان الملف يشتغل على توزيعات أقدم.
 # ينتج ملف تنفيذي للويندوز (.exe) وللينكس ولماك (Apple Silicon وIntel).
 on:
+  # بناء أسبوعي من غير نشر: بيخلّي بناء الأربع منصات بيتجرب لوحده بدل ما نكتشف
+  # إنه اتكسر لما حد يفتح تبويب Actions بإيده.
+  schedule:
+    - cron: "0 5 * * 6"
   workflow_dispatch:
     inputs:
       release_tag:
@@ -144,6 +149,27 @@ jobs:
           test ! -d "$APL_HOME/python"
           printf 'استورد pygments\nاطبع pygments.__version__\n' > deps.apl
           "./package/apl$ext" شغل deps.apl
+
+      # بناء برنامج مستقل (بدون PyInstaller) بيتجرب على كل منصة: الملف الناتج
+      # لازم يشتغل لوحده ويطبع نتيجة البرنامج.
+      - name: اختبار بناء برنامج مستقل
+        shell: bash
+        run: |
+          set -euo pipefail
+          ext="${{ matrix.ext }}"
+          printf 'اطبع "أهلاً من البرنامج المستقل"\n' > solo.apl
+          "./package/apl$ext" بناء solo.apl --اسم solo
+          test -f "solo$ext"
+          out=$(./"solo$ext")
+          echo "$out"
+          case "$out" in
+            *"البرنامج المستقل"*) ;;
+            *) echo "الملف المستقل مطبعش الناتج الصح"; exit 1;;
+          esac
+          printf 'لو 1 == 1\n' > broken.apl
+          if "./package/apl$ext" بناء broken.apl --اسم broken; then
+            echo "بناء برنامج فيه خطأ صياغة كان لازم يفشل"; exit 1
+          fi
 
       - name: اختبار البرامج المرافقة
         shell: bash
