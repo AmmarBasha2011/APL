@@ -95,11 +95,15 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 93727
+      "bytes": 94206
     },
     {
       "path": "core/console_bidi.py",
       "bytes": 11691
+    },
+    {
+      "path": "core/coverage.py",
+      "bytes": 12292
     },
     {
       "path": "core/crash.py",
@@ -136,6 +140,10 @@
     {
       "path": "core/library_catalog.py",
       "bytes": 3055
+    },
+    {
+      "path": "core/library_quality.py",
+      "bytes": 12709
     },
     {
       "path": "core/library_words.py",
@@ -223,7 +231,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 16884
+      "bytes": 17019
     },
     {
       "path": "core/runner/patterns.py",
@@ -290,6 +298,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 815956,
-  "sha256": "8dda01b4cd8c5cd8417457380e4963046f251e548c6b694ca56687eebe657ad9"
+  "total_bytes": 841571,
+  "sha256": "97d986cbfff925b3a349b0d0dbb295f7d70dd6fb0cb05ffa1f64315eda6b2a8b"
 }
