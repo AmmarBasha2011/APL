@@ -55,7 +55,7 @@ _IMPORT_NAMES = {
 
 def diagnostic(error, compilation=None, source='', filename='<apl>'):
     import difflib
-    from core.runner.errors import _get_error_ar
+    from core.runner.errors import describe, fix_hint
     line, column = 1, 1
     if compilation:
         source, filename = compilation.source, compilation.filename
@@ -72,7 +72,11 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
     # offsets cannot be reused after Arabic -> Python translation.
     if not isinstance(error, SyntaxError) or column == 1:
         column = len(excerpt) - len(excerpt.lstrip()) + 1
-    text = f'APL-{type(error).__name__}: {filename}:{line}:{column}\n{_get_error_ar(error)}\n{excerpt}\n' + ' ' * (column - 1) + '^'
+    hint = fix_hint(error)
+    text = f'APL-{type(error).__name__}: {filename}:{line}:{column}\n{describe(error)}\n'
+    if hint:
+        text += hint + '\n'
+    text += f'{excerpt}\n' + ' ' * (column - 1) + '^'
     if isinstance(error, NameError) and error.name:
         import re
         names = set(re.findall(r'[^\W\d]\w*', source)) - {error.name}

@@ -84,6 +84,7 @@ ALIASES = {
     'فحص-الجودة': 'lint', 'جودة': 'lint', 'lint': 'lint',
     'بروفايل': 'profile', 'تحليل': 'profile', 'profile': 'profile',
     'فحص-أنواع': 'types', 'أنواع': 'types', 'types': 'types',
+    'شرح-خطأ': 'explain', 'اشرح-خطأ': 'explain', 'شرح': 'explain', 'explain': 'explain',
     'درس': 'lesson', 'دروس': 'lesson', 'تعلم': 'lesson', 'تعلّم': 'lesson', 'lesson': 'lesson', 'learn': 'lesson',
     # English spellings
     'run': 'run', 'check': 'check', 'transpile': 'transpile', 'repl': 'repl',
@@ -1458,6 +1459,28 @@ def _types_command(rest):
     return 0
 
 
+def _explain(rest):
+    """عمار شرح-خطأ [اسم]: يشرح خطأ شائع بالعربي. بدون اسم يعرض القائمة."""
+    from core import explain
+    words = [item for item in rest if not item.startswith('-')]
+    if not words:
+        print('شرح الأخطاء الشائعة. اكتب: عمار شرح-خطأ <اسم الخطأ أو رسالته>')
+        print()
+        for key in explain.keys():
+            print(f'  {key:<22} {explain.TOPICS[key]["name"]}')
+        print()
+        print('مثال: عمار شرح-خطأ ZeroDivisionError')
+        print('      عمار شرح-خطأ "list index out of range"')
+        return 0
+    query = ' '.join(words)
+    key = explain.resolve(query)
+    if not key:
+        return _error(f'مش عارف الخطأ: {query}. جرّب: عمار شرح-خطأ')
+    for line in explain.render(key):
+        print(line)
+    return 0
+
+
 def _lesson(rest):
     """عمار درس [رقم]: بدون رقم يعرض الدروس، ومعاه رقم يشرح الدرس ويشغّل مثاله."""
     from core.runner import lessons
@@ -1820,6 +1843,8 @@ def main(argv=None):
         return _types_command(argv)
     if command == 'lesson':
         return _lesson(argv)
+    if command == 'explain':
+        return _explain(argv)
     if command == 'profile':
         return _profile(argv)
     if command == 'trace':
