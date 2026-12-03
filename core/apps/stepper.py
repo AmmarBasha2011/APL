@@ -15,7 +15,10 @@ from pathlib import Path
 
 from core.apps import common
 
+# The stepper prompt, whatever commands it lists: the window must keep
+# working when the terminal gains a command.
 PROMPT = "(خطوة/كمّل/متغيرات/خروج) "
+PROMPT_RE = re.compile(r"\(خطوة/[^)]*\) ")
 LINE = re.compile(r"^\s*(\d+): ?(.*)$")
 MARKS = re.compile("[\u202a-\u202e\u2066-\u2069]")
 
@@ -26,7 +29,7 @@ def parse_chunk(chunk):
     Returns (line number or None, the rest). The stepper prints `  N: text`
     for the line it stopped on; anything else is program output or variables.
     """
-    text = MARKS.sub("", chunk).replace(PROMPT, "")
+    text = PROMPT_RE.sub("", MARKS.sub("", chunk))
     line, rest = None, []
     for row in text.split("\n"):
         found = LINE.match(row)
@@ -61,9 +64,12 @@ class Session:
             if not data:
                 break
             buffer += decoder.decode(data)
-            while PROMPT in buffer:
-                head, _, buffer = buffer.partition(PROMPT)
-                self.events.put(("stop", head))
+            while True:
+                found = PROMPT_RE.search(buffer)
+                if not found:
+                    break
+                self.events.put(("stop", buffer[:found.start()]))
+                buffer = buffer[found.end():]
         buffer += decoder.decode(b"", True)
         self.alive = False
         self.events.put(("end", buffer))
