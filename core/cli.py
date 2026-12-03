@@ -753,6 +753,31 @@ def _install_python_deps(requires):
     return True
 
 
+def _pip_modules(requires):
+    """The import names a library's Python packages provide, for a quick check."""
+    from core.pipnames import IMPORT_TO_PIP, pip_requirements
+    back = {package.lower(): module for module, package in IMPORT_TO_PIP.items()}
+    modules = set()
+    for name in pip_requirements(requires):
+        base = re.split(r'[\[<>=!~]', name, maxsplit=1)[0].strip()
+        if not base:
+            continue
+        modules.add(back.get(base.lower(), base.replace('-', '_')))
+    return sorted(modules)
+
+
+def _deps_present(requires):
+    """True when every Python package a library needs can already be imported."""
+    import importlib.util
+    for module in _pip_modules(requires):
+        try:
+            if importlib.util.find_spec(module) is None:
+                return False
+        except (ImportError, ValueError):
+            return False
+    return True
+
+
 def _valid_library_name(name):
     """A library name is one plain identifier: it becomes a folder name."""
     return (isinstance(name, str) and name.isidentifier() and len(name) <= 64
@@ -768,7 +793,7 @@ def _is_inside(path, root):
     return resolved != base and base in resolved.parents
 
 
-def _install_from_folder(source, name_hint=None, origin=None, deps=True):
+def _install_from_folder(source, name_hint=None, origin=None, deps=True, collect=None, force=False):
     """Copy one library folder into the library home, without running it."""
     import shutil
     from core.libraries import registry
@@ -807,6 +832,15 @@ def _install_from_folder(source, name_hint=None, origin=None, deps=True):
         return _error(f'مسار التثبيت لمكتبة "{name}" بيطلع بره مجلد المكتبات.')
     if target.is_symlink():
         return _error(f'"{target}" رابط رمزي، مش هنمسحه ولا نكتب فوقه.')
+    # Same version already in place with its Python packages: nothing to do.
+    # Reinstalling used to run pip again, which cost seconds for no reason.
+    if not force and target.is_dir():
+        present = _read_package(target) or {}
+        same = (present.get('version') or None) == (meta.get('version') or None)
+        if same and _deps_present(meta.get('requires') or []):
+            print(f'مكتبة {name} {meta.get("version") or ""} متسطبة بالفعل. '
+                  f'للتحديث: عمار مكتبة تحميل {name} --تحديث')
+            return 0
     if target.exists():
         shutil.rmtree(target)
     shutil.copytree(source, target, ignore=shutil.ignore_patterns('.git', '__pycache__'))
@@ -826,7 +860,10 @@ def _install_from_folder(source, name_hint=None, origin=None, deps=True):
     if requires:
         from core.pipnames import pip_requirements
         print('  محتاجة من Python: ' + '، '.join(pip_requirements(requires)))
-        if deps:
+        if deps and collect is not None:
+            # Several libraries in one command share one pip run at the end.
+            collect.extend(requires)
+        elif deps:
             _install_python_deps(requires)
         else:
             # Installing packages is the user's decision, not a side effect of
@@ -869,13 +906,27 @@ def _is_local_library(spec):
     return (path / 'apl-library.json').is_file() or any(c in text for c in '/\\') or text.startswith(('.', '~'))
 
 
-def _library_install(spec, deps=True):
+def _library_install(spec, deps=True, force=False, collect=None):
     """عمار مكتبة تحميل <اسم|مالك/ريبو|رابط|مسار>"""
     import shutil
     import tempfile
     local = Path(spec).expanduser()
     if _is_local_library(spec):
-        return _install_from_folder(local, deps=deps)
+        return _install_from_folder(local, deps=deps, collect=collect, force=force)
+    # A plain name that is already installed at its version needs no download
+    # and no pip run: that was five seconds for a library with packages.
+    if not force and '/' not in spec and '@' not in spec and '==' not in spec:
+        from core.libraries import registry
+        registry.refresh()
+        installed = next((entry for entry in registry.ENTRIES
+                          if entry.get('name') == spec.strip()), None)
+        if installed:
+            meta = _read_package(_library_folder() / spec.strip()) or {}
+            if _deps_present(meta.get('requires') or []):
+                version = installed.get('version') or ''
+                print(f'مكتبة {spec.strip()} {version} متسطبة بالفعل. '
+                      f'للتحديث: عمار مكتبة تحميل {spec.strip()} --تحديث')
+                return 0
     # A plain name: the shipped index says which repo it is, by library name or
     # by the real Python package it wraps.
     spec, version = _split_version(spec)
@@ -909,11 +960,32 @@ def _library_install(spec, deps=True):
     try:
         folder = _unpack(data, workdir)
         hint = repo[len(DEFAULT_PREFIX):] if repo.startswith(DEFAULT_PREFIX) else repo
-        return _install_from_folder(folder, hint, origin, deps=deps)
+        return _install_from_folder(folder, hint, origin, deps=deps, collect=collect, force=force)
     except ValueError as error:
         return _error(str(error))
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
+
+
+def _library_install_many(specs, deps=True, force=False):
+    """عدة مكتبات في أمر واحد: تنزيل كل واحدة، وpip بيتشغّل مرة واحدة للكل."""
+    import time
+    started = time.time()
+    collect = [] if deps else None
+    failed = []
+    for spec in specs:
+        if len(specs) > 1:
+            print(f'— {spec}')
+        if _library_install(spec, deps=deps, force=force, collect=collect) != 0:
+            failed.append(spec)
+    if collect:
+        unique = sorted({item for item in collect})
+        print(f'بنسطّب حزم Python للكل مرة واحدة ({len(unique)}): ' + '، '.join(unique))
+        _install_python_deps(unique)
+    seconds = time.time() - started
+    print(f'خلصنا: {len(specs) - len(failed)} من {len(specs)} مكتبة في {seconds:.1f} ثانية'
+          + ('، فشل: ' + '، '.join(failed) if failed else ''))
+    return 1 if failed else 0
 
 
 def _library_list(show_all):
@@ -1055,6 +1127,7 @@ def _library_sync():
                  if (home / entry['name']).is_dir()}
     status = 0
     done, ok, skipped = 0, 0, 0
+    collect = []
     for name in sorted(data):
         entry = data[name] or {}
         version = entry.get('version')
@@ -1065,12 +1138,16 @@ def _library_sync():
             continue
         spec = f'{name}@{version}' if version else name
         print(f'  بننزّل {spec}…')
-        code = _library_install(spec)
+        code = _library_install(spec, collect=collect)
         done += 1
         if code == 0:
             ok += 1
         else:
             status = 1
+    if collect:
+        unique = sorted({item for item in collect})
+        print(f'بنسطّب حزم Python للكل مرة واحدة ({len(unique)}): ' + '، '.join(unique))
+        _install_python_deps(unique)
     print(f'خلصنا: {ok} نزلت، {skipped} كانت موجودة'
           + (f'، {done - ok} فشلت' if done - ok else ''))
     return status
@@ -1718,18 +1795,21 @@ def _library(rest):
         # An APL library wraps Python packages, so installing the library
         # installs the packages it names too, unless told not to.
         deps = True
+        force = False
         plain = []
         for item in args:
             if item in ('--مع-الاعتمادات', '--with-deps', '--تبعيات'):
                 deps = True
             elif item in ('--بدون-اعتمادات', '--بدون-تبعيات', '--no-deps'):
                 deps = False
+            elif item in ('--تحديث', '--update', '--force'):
+                force = True
             elif not item.startswith('-'):
                 plain.append(item)
         if not plain:
             return _error(f'حدد اسم المكتبة. مثال: عمار مكتبة {rest[0]} numpy')
         if action == 'install':
-            return _library_install(plain[0], deps=deps)
+            return _library_install_many(plain, deps=deps, force=force)
         return {'remove': _library_remove, 'search': _library_search}[action](plain[0])
     if action in ('list', 'list-all'):
         return _library_list(action == 'list-all')
