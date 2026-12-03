@@ -87,6 +87,8 @@ ALIASES = {
     'فحص-أنواع': 'types', 'أنواع': 'types', 'types': 'types',
     'من-بايثون': 'from-python', 'من-بايثون-ل-apl': 'from-python', 'حوّل-بايثون': 'from-python',
     'from-python': 'from-python', 'py2apl': 'from-python',
+    'ويب': 'web', 'web': 'web', 'صفحة': 'web',
+    'شارك': 'share', 'share': 'share',
     'دفتر': 'notebook', 'دفاتر': 'notebook', 'notebook': 'notebook',
     'إضافة': 'plugin', 'اضافة': 'plugin', 'ملحق': 'plugin', 'ملحقات': 'plugin',
     'plugin': 'plugin', 'plugins': 'plugin',
@@ -1415,6 +1417,27 @@ def _format(rest):
     return 0
 
 
+def _share(rest):
+    """عمار شارك برنامج.apl: لينك متصفح بيشغّل الكود، وصفحة HTML محلية تشتغل من غير تثبيت."""
+    from core.apps import playground
+    from core import webexport
+    program = next((item for item in rest if not item.startswith('-')), None)
+    if not program:
+        return _error('اكتب اسم البرنامج. مثال: عمار شارك برنامج.apl')
+    path = Path(program)
+    if not path.is_file():
+        return _error(f'مفيش ملف بالاسم ده: {program}')
+    source = path.read_text(encoding='utf-8')
+    link = playground.share_link(source)
+    if link:
+        print(f'لينك المتصفح: {link}')
+    else:
+        print('البرنامج أطول من إنه يتحوّل للينك (20 ألف حرف)، بس الصفحة المحلية بتشتغل زي ما هي.')
+    target = webexport.write(path, path.with_suffix('.html'))
+    print(f'صفحة تشتغل على أي جهاز: {target}')
+    return 0
+
+
 def _store_page(rest):
     """عمار متجر --ويب [--خرج store.html] [--نجوم]: صفحة المتجر كملف HTML واحد."""
     from core import library_catalog, store_page
@@ -2048,6 +2071,11 @@ def main(argv=None):
         return _lesson(argv)
     if command == 'explain':
         return _explain(argv)
+    if command == 'web':
+        from core import webexport
+        return webexport.main(argv)
+    if command == 'share':
+        return _share(argv)
     if command == 'notebook':
         from core import notebook
         return notebook.main(argv)
