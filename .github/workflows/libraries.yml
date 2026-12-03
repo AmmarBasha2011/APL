@@ -1,0 +1,50 @@
+name: المكتبات
+
+# أي تغيير في كتالوج المكتبات أو خريطة الكلمات بيتفحص قبل الدمج: الشكل،
+# إن كل كلمة بتشاور على مكتبة موجودة، وإن مفيش كلمة مكتبة بتكسر كلمة من اللغة.
+on:
+  pull_request:
+    paths:
+      - data/libraries.json
+      - data/library_words.json
+      - core/libraries/**
+      - core/library_words.py
+      - tools/check_libraries.py
+      - tools/build_library_words.py
+  push:
+    branches: [main]
+    paths:
+      - data/libraries.json
+      - data/library_words.json
+      - core/libraries/**
+      - core/library_words.py
+      - tools/check_libraries.py
+      - tools/build_library_words.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  libraries:
+    name: فحص ملفات المكتبات
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: فحص الكتالوج وخريطة الكلمات
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/check_libraries.py
+
+      - name: اختبارات المكتبات
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python tests/test_check_libraries.py
+          python tests/test_library_catalog.py
+          python tests/test_library_words.py
