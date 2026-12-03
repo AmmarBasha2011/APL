@@ -1415,6 +1415,40 @@ def _format(rest):
     return 0
 
 
+def _store_page(rest):
+    """عمار متجر --ويب [--خرج store.html] [--نجوم]: صفحة المتجر كملف HTML واحد."""
+    from core import library_catalog, store_page
+    out = 'store.html'
+    for flag in ('--خرج', '--out', '-o'):
+        if flag in rest:
+            index = rest.index(flag)
+            if index + 1 < len(rest):
+                out = rest[index + 1]
+    items = sorted(library_catalog.load(refresh=False, force=False), key=lambda i: i['name'])
+    if not items:
+        return _error('مفيش قايمة مكتبات. جرّب تاني لما النت يشتغل.')
+    installed = set()
+    try:
+        from core.libraries import registry
+        registry.refresh()
+        installed = {entry['name'] for entry in registry.ENTRIES}
+    except Exception:
+        installed = set()
+    stars = store_page.load_stars()
+    if '--نجوم' in rest or '--stars' in rest:
+        _, added = store_page.fetch_stars(items)
+        stars = store_page.load_stars()
+        if added:
+            print(f'اتجابت نجوم {added} مكتبة من GitHub')
+        else:
+            print('مفيش نجوم جديدة (حدود GitHub أو مفيش نت) — الصفحة هتتعمل باللي عندنا')
+    target = store_page.write(items, out, installed=installed, stars=stars)
+    rated = sum(1 for item in items if isinstance(stars.get(item.get('repo') or ''), int))
+    print(f'اتعملت {target}: {len(items)} مكتبة، {len(installed)} مثبتة، {rated} بتقييم')
+    print(f'افتحها في أي متصفح: {Path(target).resolve()}')
+    return 0
+
+
 def _lint(source: str, path: str) -> list:
     """Cheap, honest checks: they never claim the program is correct."""
     notes = []
@@ -1989,6 +2023,8 @@ def main(argv=None):
         return _project(argv)
     if command.startswith('app-'):
         from core.apps import launch
+        if command == 'app-store' and any(a in ('--ويب', '--web', '--html') for a in argv):
+            return _store_page(argv)
         return launch(command[4:], argv)
     if command == 'example':
         if not argv or all(a.startswith('--') for a in argv):
