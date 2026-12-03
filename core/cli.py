@@ -87,6 +87,7 @@ ALIASES = {
     'فحص-أنواع': 'types', 'أنواع': 'types', 'types': 'types',
     'من-بايثون': 'from-python', 'من-بايثون-ل-apl': 'from-python', 'حوّل-بايثون': 'from-python',
     'from-python': 'from-python', 'py2apl': 'from-python',
+    'دفتر': 'notebook', 'دفاتر': 'notebook', 'notebook': 'notebook',
     'إضافة': 'plugin', 'اضافة': 'plugin', 'ملحق': 'plugin', 'ملحقات': 'plugin',
     'plugin': 'plugin', 'plugins': 'plugin',
     'وثّق': 'docgen', 'وثق': 'docgen', 'توليد-التوثيق': 'docgen',
@@ -2011,6 +2012,9 @@ def main(argv=None):
         return _lesson(argv)
     if command == 'explain':
         return _explain(argv)
+    if command == 'notebook':
+        from core import notebook
+        return notebook.main(argv)
     if command == 'plugin':
         from core import plugins
         return plugins.main(argv)
