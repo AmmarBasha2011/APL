@@ -18,9 +18,9 @@ with tempfile.TemporaryDirectory() as tmp:
     from core.runner import inline_replacer
     out = inline_replacer._inline_replace('المتغير س = صحيح(3.7)\nالمتغير ن = طول([1, 2])')
     if 'assertTrue' in out or 'len2' in out:
-        print('FAIL  library vocabulary overrode a builtin:', out)
+        print('FAIL  library vocabulary overrode a builtin')
         sys.exit(1)
     if 'int(3.7)' not in out or 'len([1, 2])' not in out:
-        print('FAIL  builtin translation missing:', out)
+        print('FAIL  builtin translation missing')
         sys.exit(1)
     print('PASS  core builtins keep precedence over library vocabulary')
