@@ -101,6 +101,7 @@ def print_help():
     print("  عمار مكتبة تحميل <اسم>     نفس الأمر بالصيغة الطويلة")
     print("  عمار مكتبة قائمة           المكتبات المثبتة")
     print("  عمار درس [رقم]             دروس قصيرة بأمثلة بتشتغل (10 دروس)")
+    print("  عمار تمارين [رقم]          تمارين عملية بتتصحّح لوحدها (--حل ملف، وجوه الطرفية: تمرين 3)")
     print("  عمار شرح-خطأ [اسم]         شرح خطأ شائع بالعربي مع الحل والمثال")
     print("  عمار ويب ملف.apl --خرج ملف.html   برنامجك يشتغل في المتصفح والموبايل (Pyodide)")
     print("  عمار شارك ملف.apl                 لينك متصفح للكود + صفحة HTML محلية")
@@ -189,6 +190,75 @@ def print_help():
 __version__ = "1.13"
 
 
+def _repl_learn(line):
+    """دروس وتمارين جوه الطرفية: دروس، درس 3، تمارين، تمرين 3."""
+    import re as _re
+    from core.runner import lessons
+    from core import exercises
+    text = line.strip()
+    if text in ('دروس', 'lessons'):
+        print('دروس APL القصيرة. اكتب: درس <رقم>')
+        for number, title in enumerate(lessons.titles(), 1):
+            print(f'  {number:>2}. {title}')
+        print('وتمارين عملية: تمارين')
+        return True
+    match = _re.match(r'^(?:درس|lesson)\s+(\d+)$', text)
+    if match:
+        number = int(match.group(1))
+        if not 1 <= number <= len(lessons.LESSONS):
+            print(f'الدروس من 1 لـ {len(lessons.LESSONS)}')
+            return True
+        for row in lessons.render(number):
+            print(row)
+        print()
+        print('الناتج:')
+        _, printed = lessons.run_example(number)
+        print(printed.rstrip())
+        print()
+        print('جرب بنفسك: ' + lessons.LESSONS[number - 1]['exercise'])
+        print('ولو عايز تمرين بيتصحّح لوحده: تمارين')
+        return True
+    number, is_exercise = exercises.repl_command(text)
+    if not is_exercise:
+        return False
+    if not number:
+        print('تمارين عملية. اكتب: تمرين <رقم>')
+        for index, title in enumerate(exercises.titles(), 1):
+            print(f'  {index:>2}. {title}')
+        return True
+    if not 1 <= number <= len(exercises.EXERCISES):
+        print(f'التمارين من 1 لـ {len(exercises.EXERCISES)}')
+        return True
+    for row in exercises.show(number):
+        print(row)
+    print()
+    print('اكتب حلك هنا، وسطر فاضي عشان يصحّح (Ctrl+D للخروج من التمرين):')
+    lines = []
+    while True:
+        try:
+            chunk = input('... ')
+        except EOFError:
+            print()
+            return True
+        except KeyboardInterrupt:
+            print()
+            return True
+        if not chunk.strip():
+            if not lines:
+                return True
+            ok, message, output = exercises.check(number, '\n'.join(lines) + '\n')
+            if output.strip():
+                print(output.rstrip())
+            print(message)
+            if ok:
+                print('جرّب اللي بعده: تمارين')
+                return True
+            lines = []
+            print('حاول تاني، وسطر فاضي عشان يصحّح:')
+            continue
+        lines.append(chunk)
+
+
 def run_repl():
     """Run interactive REPL"""
     print("APL - لغة عمار البرمجية")
@@ -221,6 +291,8 @@ def run_repl():
         from core.runner.interactive import HELP, is_help
         if is_help(line):
             print(HELP)
+            continue
+        if _repl_learn(line):
             continue
 
         # A block header (ends with ":") keeps reading indented lines, so

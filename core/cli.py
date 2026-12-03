@@ -87,6 +87,7 @@ ALIASES = {
     'فحص-أنواع': 'types', 'أنواع': 'types', 'types': 'types',
     'من-بايثون': 'from-python', 'من-بايثون-ل-apl': 'from-python', 'حوّل-بايثون': 'from-python',
     'from-python': 'from-python', 'py2apl': 'from-python',
+    'تمارين': 'exercises', 'تمرين': 'exercises', 'exercises': 'exercises',
     'ويب': 'web', 'web': 'web', 'صفحة': 'web',
     'شارك': 'share', 'share': 'share',
     'دفتر': 'notebook', 'دفاتر': 'notebook', 'notebook': 'notebook',
@@ -2071,6 +2072,9 @@ def main(argv=None):
         return _lesson(argv)
     if command == 'explain':
         return _explain(argv)
+    if command == 'exercises':
+        from core import exercises
+        return exercises.main(argv)
     if command == 'web':
         from core import webexport
         return webexport.main(argv)
