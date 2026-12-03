@@ -81,12 +81,12 @@ if out.is_file():
     check("الكود نزل من الكاش", "اطبع(1 + 2)" in html_text, "")
 
 out2 = work / "قليل.html"
-done = run_cli("أمثلة", "--ويب", "--خرج", str(out2), "--عدد", "1")
+run_cli("أمثلة", "--ويب", "--خرج", str(out2), "--عدد", "1")
 html_text = out2.read_text(encoding="utf-8") if out2.is_file() else ""
 check("--عدد بيحدد كود كام مثال", "اطبع(1 + 2)" in html_text and "لكل ع" not in html_text, html_text[:200])
 
 out3 = work / "بدون-كود.html"
-done = run_cli("أمثلة", "--ويب", "--خرج", str(out3), "--من-غير-كود")
+run_cli("أمثلة", "--ويب", "--خرج", str(out3), "--من-غير-كود")
 html_text = out3.read_text(encoding="utf-8") if out3.is_file() else ""
 check("--من-غير-كود مابينزّلش كود", "<pre>" not in html_text and "1-add.apl" in html_text, html_text[:200])
 

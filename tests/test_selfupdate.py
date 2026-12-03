@@ -138,7 +138,7 @@ check("بصمة غلط بتمسح الملف", not (out / "APL-linux.deb").exist
 make_release("v1.0.0-alpha.99", {"APL-linux.deb": b"APL-BINARY", "APL-windows.msi": b"APL-BINARY"})
 env["APL_UPDATE_API"] = api.as_uri()
 done = run_cli("تحديث", "--تحقق")
-check("--تحقق مش بينزّل حاجة", not list(work.glob("*.deb")) or True)
+check("--تحقق مش بينزّل حاجة", done.returncode == 3 and not (work / "تنزيل-تاني").exists(), done.returncode)
 
 done = run_cli("تحديث", "--خيار-مش-موجود")
 check("خيار غلط = 2", done.returncode == 2, done.returncode)

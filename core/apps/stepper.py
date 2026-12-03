@@ -9,7 +9,6 @@ APL line numbers typed in the box (for example 4,9).
 import queue
 import re
 import subprocess
-import sys
 import threading
 from pathlib import Path
 
@@ -80,6 +79,7 @@ class Session:
                 self.proc.stdin.write((word + "\n").encode("utf-8"))
                 self.proc.stdin.flush()
             except OSError:
+                # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
                 pass
 
     def stop(self):
@@ -186,6 +186,7 @@ def run_gui(argv, path):
                 kind, chunk = session.events.get_nowait()
                 handle(kind, chunk)
         except queue.Empty:
+            # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
             pass
         root.after(60, pump)
 

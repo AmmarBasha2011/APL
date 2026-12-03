@@ -1,6 +1,5 @@
 """`عمار شغل ملف.apl --راقب`: run the program again every time it (or a .apl file
 next to it) changes. Each run is a fresh process, so no state leaks between runs."""
-import os
 import subprocess
 import sys
 import time
@@ -17,6 +16,7 @@ def watched_files(program):
             if (program.parent / extra).is_file():
                 files.add(program.parent / extra)
     except OSError:
+        # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
         pass
     return files
 

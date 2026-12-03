@@ -641,7 +641,6 @@ def _unpack(data, target):
 
 def _read_package(folder):
     """Read apl-library.json from a library folder, or None when absent."""
-    import json
     path = Path(folder) / 'apl-library.json'
     if not path.is_file():
         return None
@@ -668,7 +667,6 @@ def _lock_path():
 
 
 def _read_lock():
-    import json
     try:
         data = json.loads(_lock_path().read_text(encoding='utf-8'))
     except (OSError, ValueError):
@@ -677,7 +675,6 @@ def _read_lock():
 
 
 def _write_lock(name, entry):
-    import json
     data = _read_lock()
     if entry is None:
         data.pop(name, None)
@@ -1064,7 +1061,6 @@ def _index_match(word):
 
 def _library_search(word):
     """Search the shipped index and the installed packages, then GitHub."""
-    import json
     import urllib.error
     import urllib.request
     from core.libraries.registry import ENTRIES
@@ -1213,7 +1209,6 @@ EXAMPLES_BRANCH = 'main'
 
 def _examples_index(force=False):
     """The example list published in APL-Examples, cached for an hour."""
-    import json
     import time
     import urllib.error
     import urllib.request

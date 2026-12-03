@@ -19,6 +19,7 @@ with tempfile.TemporaryDirectory() as tmp:
             print(f'FAIL  attempt {attempt}: import should have raised')
             sys.exit(1)
         except RuntimeError:
+            # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
             pass
         if name in sys.modules:
             print(f'FAIL  attempt {attempt}: partial module left in sys.modules')

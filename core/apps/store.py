@@ -4,7 +4,6 @@ Run it with `apl store` (or `عمار متجر`). Two lists: libraries (the publ
 catalogue, with install and remove) and ready projects (the templates from the
 Projects app). Installing runs the same thing as `عمار مكتبة تحميل`.
 """
-import os
 from pathlib import Path
 
 from core.apps import common, studio

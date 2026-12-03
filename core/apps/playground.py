@@ -8,7 +8,7 @@ where it runs in the browser with nothing installed.
 """
 import base64
 
-from core.apps import common, studio
+from core.apps import studio
 
 WEB = "https://ammarbasha2011.github.io/APL/playground/"
 

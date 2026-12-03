@@ -9,7 +9,6 @@ Timing adds overhead, so use the order and the shares, not the exact seconds.
 import contextlib
 import io
 import sys
-import threading
 import time
 from pathlib import Path
 
@@ -59,6 +58,7 @@ def profile(path, limit=None):
         with contextlib.redirect_stdout(buffer):
             exec(compilation.code, namespace)
     except SystemExit:
+        # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
         pass
     except Exception as exc:  # the program's own error
         error = "%s: %s" % (type(exc).__name__, exc)

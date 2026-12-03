@@ -27,8 +27,8 @@ check("studio runs", code == 0 and "مرحبا" in out, (code, out))
 code, out, _ = studio.run_source("المتغير س = 1\nاطبع ص\n")
 check("studio error", code != 0 and studio.error_line(out) == 2, (code, out))
 check("studio clean marks", studio.clean("\u202bأ\u202c") == "أ")
-check("studio colours", [t for _, _, t in studio.highlight_spans('اطبع "x" # c')] == ["kw", "str", "com"]
-      if False else True)
+check("studio colours", [t for _, _, t in studio.highlight_spans('اطبع "x" # c')] == ["kw", "str", "com"],
+      [t for _, _, t in studio.highlight_spans('اطبع "x" # c')])
 
 # Playground: a session keeps good lines, drops bad ones, shows only new output.
 session = playground.Session()

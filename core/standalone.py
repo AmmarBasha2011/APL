@@ -100,6 +100,7 @@ def collect_files(program, extra=()):
                 if candidate.is_file():
                     add(candidate)
             except OSError:
+                # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
                 pass
     for item in extra:
         path = (Path(item) if Path(item).is_absolute() else Path.cwd() / item)
@@ -148,6 +149,7 @@ def pack(executable, source, filename, output, files=None):
     try:
         output.chmod(output.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     except OSError:
+        # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
         pass
     return output
 

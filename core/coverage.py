@@ -192,15 +192,15 @@ def render_html(rows, counts, root=ROOT, title="تغطية APL"):
     """صفحة واحدة: جدول ملخص + الكود بسطور متلوّنة."""
     from html import escape
     covered, total, percent = totals(rows)
-    parts = ["<!doctype html>", '<html lang="ar" dir="rtl"><head><meta charset="utf-8">',
-             f"<title>{escape(title)}</title>",
-             "<style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;padding:24px}"
+    style = ("body{font-family:system-ui,sans-serif;background:#111;color:#eee;padding:24px}"
              "table{border-collapse:collapse;width:100%;margin-bottom:24px}"
              "td,th{padding:6px 10px;border-bottom:1px solid #333;text-align:right}"
              ".low{color:#ff7b72}.mid{color:#e3b341}.high{color:#7ee787}"
              "pre{background:#0b0b0b;padding:12px;overflow:auto;line-height:1.45}"
-             ".hit{background:#12351f}.miss{background:#3a1416}code{font-family:ui-monospace,monospace}"
-             "</style></head><body>",
+             ".hit{background:#12351f}.miss{background:#3a1416}code{font-family:ui-monospace,monospace}")
+    parts = ["<!doctype html>", '<html lang="ar" dir="rtl"><head><meta charset="utf-8">',
+             f"<title>{escape(title)}</title>",
+             "<style>" + style + "</style></head><body>",
              f"<h1>{escape(title)}</h1>",
              f"<p>الإجمالي: <b>{percent:.1f}%</b> ({covered} من {total} سطر)</p>",
              "<table><tr><th>الملف</th><th>التغطية</th><th>السطور</th></tr>"]
