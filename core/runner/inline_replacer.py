@@ -254,6 +254,13 @@ def _inline_replace(text: str) -> str:
     _core_tokens = {}
     _core_words = {"ذات": "ذات", "و": "and", "أو": "or", "ليس": "not",
                    "صواب": "True", "خطأ": "False", "لا_شيء": "None", "لو": "if"}
+    # The call-form builtins and constants are core spellings too. A library
+    # that exports one of these names (e.g. unittest mapping صحيح to
+    # assertTrue) must not hijack the builtin: hide them from the library
+    # passes and restore them for their own passes below.
+    for _word in list(TYPE_ALIASES) + list(_INLINE_FUNCS) + list(_IO_ALIASES) + list(_CONSTANTS):
+        if _word not in _core_words:
+            _core_words[_word] = _word
     for _index, (_word, _target) in enumerate(_core_words.items()):
         _token = f"_APL_CORE_{_index}_END_"
         text = re.sub(rf"(?<![\w\u0600-\u06FF]){_word}(?![\w\u0600-\u06FF])", _token, text)
