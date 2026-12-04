@@ -199,7 +199,7 @@
     },
     {
       "path": "core/runner/compiler.py",
-      "bytes": 13403
+      "bytes": 13556
     },
     {
       "path": "core/runner/constfold.py",
@@ -243,7 +243,7 @@
     },
     {
       "path": "core/runner/patterns.py",
-      "bytes": 6924
+      "bytes": 7243
     },
     {
       "path": "core/runner/profiler.py",
@@ -306,6 +306,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 880712,
-  "sha256": "52b5b2b8bd26829094971d8ca60c528459f6d76fd63c51c26eb36b5797b900ec"
+  "total_bytes": 881184,
+  "sha256": "b9c4058469ac9dbe1e4ee19ea2793383114a9c3ea4da9bcb579ae015065edbf5"
 }

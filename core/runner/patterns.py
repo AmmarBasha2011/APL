@@ -89,10 +89,14 @@ _CONSTANT_PATTERN = re.compile(r"(?<!\w)(" + "|".join(_CONSTANTS.keys()) + r")(?
 # كلمات عربية بتبدأ بـ و ومش معناها "and" - الكلمة بتسيب زي ما هي
 _WAW_WORDS = ("وإلا", "والا", "والا_لو", "وإلا_لو", "ولد", "ولّد", "ولد_من", "ولّد_من")
 
+# الأسماء اللي البرنامج نفسه بيعرّفها (متغيرات، متغيرات حلقة، بارامترات، دوال).
+# البرنامج بيحطها هنا قبل أي تحويل، عشان اسم زي «وصول» يفضل زي ما هو.
+_BOUND_NAMES: set = set()
+
 
 def _known_waw_word(word: str) -> bool:
     """هل الكلمة اللي بتبدأ بـ و كلمة معروفة (مش "و" + كلمة)؟"""
-    if word in _WAW_WORDS:
+    if word in _WAW_WORDS or word in _BOUND_NAMES:
         return True
     try:
         from core.library_words import table
