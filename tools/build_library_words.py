@@ -36,7 +36,9 @@ def core_words() -> set[str]:
     sys.path.insert(0, str(ROOT))
     from core.runner import patterns
     from core.runner.interactive import KEYWORDS
-    return set(KEYWORDS) | set(patterns._INLINE_FUNCS) | {"صحيح", "نص", "عشري", "منطق"}
+    return (set(KEYWORDS) | set(patterns._INLINE_FUNCS)
+            | set(patterns._LANGUAGE_LOGIC_WORDS)
+            | {"صحيح", "نص", "عشري", "منطق"})
 
 
 def words_in(path: Path) -> dict[str, str]:

@@ -243,7 +243,7 @@
     },
     {
       "path": "core/runner/patterns.py",
-      "bytes": 7243
+      "bytes": 7648
     },
     {
       "path": "core/runner/profiler.py",
@@ -303,9 +303,9 @@
     },
     {
       "path": "data/library_words.json",
-      "bytes": 52149
+      "bytes": 52127
     }
   ],
-  "total_bytes": 881184,
-  "sha256": "b9c4058469ac9dbe1e4ee19ea2793383114a9c3ea4da9bcb579ae015065edbf5"
+  "total_bytes": 881567,
+  "sha256": "c5716fc2192ca4fff1c418fd888583403e58ec01732bbe8065bcdd073453b84e"
 }
