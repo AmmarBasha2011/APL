@@ -130,6 +130,11 @@
     "title": "مكتبة altair: رسوم تفاعلية"
   },
   {
+    "name": "amazon_ion",
+    "repo": "AmmarBasha2011/apl-amazon_ion",
+    "title": "مكتبة amazon_ion للغة APL"
+  },
+  {
     "name": "amqp",
     "repo": "AmmarBasha2011/apl-amqp",
     "title": "مكتبة amqp للغة APL"
@@ -737,6 +742,11 @@
     "name": "ciw",
     "repo": "AmmarBasha2011/apl-ciw",
     "title": "مكتبة ciw للغة APL"
+  },
+  {
+    "name": "claude_agent_sdk",
+    "repo": "AmmarBasha2011/apl-claude_agent_sdk",
+    "title": "مكتبة claude_agent_sdk للغة APL"
   },
   {
     "name": "cleanlab",
@@ -1623,6 +1633,11 @@
     "title": "مكتبة geemap للغة APL"
   },
   {
+    "name": "genai_prices",
+    "repo": "AmmarBasha2011/apl-genai_prices",
+    "title": "مكتبة genai_prices للغة APL"
+  },
+  {
     "name": "geocoder",
     "repo": "AmmarBasha2011/apl-geocoder",
     "title": "مكتبة geocoder للغة APL"
@@ -1788,6 +1803,11 @@
     "title": "مكتبة gremlin للغة APL"
   },
   {
+    "name": "grimp",
+    "repo": "AmmarBasha2011/apl-grimp",
+    "title": "مكتبة grimp للغة APL"
+  },
+  {
     "name": "groq",
     "repo": "AmmarBasha2011/apl-groq",
     "title": "مكتبة groq للغة APL"
@@ -1796,6 +1816,11 @@
     "name": "grpc",
     "repo": "AmmarBasha2011/apl-grpc",
     "title": "مكتبة grpc: استدعاء gRPC"
+  },
+  {
+    "name": "grpclib",
+    "repo": "AmmarBasha2011/apl-grpclib",
+    "title": "مكتبة grpclib للغة APL"
   },
   {
     "name": "guidance",
@@ -2367,6 +2392,11 @@
     "title": "مكتبة libusb1 للغة APL"
   },
   {
+    "name": "license_expression",
+    "repo": "AmmarBasha2011/apl-license_expression",
+    "title": "مكتبة license_expression للغة APL"
+  },
+  {
     "name": "lifelines",
     "repo": "AmmarBasha2011/apl-lifelines",
     "title": "مكتبة lifelines للغة APL"
@@ -2625,6 +2655,11 @@
     "name": "mockito",
     "repo": "AmmarBasha2011/apl-mockito",
     "title": "مكتبة mockito للغة APL"
+  },
+  {
+    "name": "modal",
+    "repo": "AmmarBasha2011/apl-modal",
+    "title": "مكتبة modal للغة APL"
   },
   {
     "name": "moderngl",
@@ -3241,6 +3276,11 @@
     "title": "مكتبة pgmpy للغة APL"
   },
   {
+    "name": "pgvector",
+    "repo": "AmmarBasha2011/apl-pgvector",
+    "title": "مكتبة pgvector للغة APL"
+  },
+  {
     "name": "pgzero",
     "repo": "AmmarBasha2011/apl-pgzero",
     "title": "مكتبة pgzero للغة APL"
@@ -3612,6 +3652,11 @@
     "name": "pydantic_core",
     "repo": "AmmarBasha2011/apl-pydantic_core",
     "title": "مكتبة pydantic_core للغة APL"
+  },
+  {
+    "name": "pydantic_graph",
+    "repo": "AmmarBasha2011/apl-pydantic_graph",
+    "title": "مكتبة pydantic_graph للغة APL"
   },
   {
     "name": "pydicom",
@@ -4808,6 +4853,11 @@
     "title": "مكتبة sympy_ext للغة APL"
   },
   {
+    "name": "synchronicity",
+    "repo": "AmmarBasha2011/apl-synchronicity",
+    "title": "مكتبة synchronicity للغة APL"
+  },
+  {
     "name": "syrupy",
     "repo": "AmmarBasha2011/apl-syrupy",
     "title": "مكتبة syrupy للغة APL"
@@ -5054,6 +5104,11 @@
     "name": "transformers",
     "repo": "AmmarBasha2011/apl-transformers",
     "title": "مكتبة transformers للغة APL"
+  },
+  {
+    "name": "tree_sitter",
+    "repo": "AmmarBasha2011/apl-tree_sitter",
+    "title": "مكتبة tree_sitter للغة APL"
   },
   {
     "name": "trimesh",
