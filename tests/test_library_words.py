@@ -96,6 +96,19 @@ def main() -> int:
     _attached = _transpile('حرف >= "a" وحرف <= "z"\n')
     check("attached و still means and", " and " in _attached, _attached)
 
+    # كلمة مكتبة مش ممكن تكون كلمة من كلمات اللغة نفسها: اللغة بتكسب،
+    # ولو الاتنين اتساووا التحويل بيطلع كود مش صالح (زي مثل = as).
+    import json as _json
+    from pathlib import Path as _Path
+    from core.runner import patterns as _pat
+    from core.runner.interactive import KEYWORDS as _KEYWORDS
+    _catalog = _json.loads((_Path(__file__).resolve().parent.parent / "data" / "library_words.json")
+                           .read_text(encoding="utf-8"))
+    _language = (set(_KEYWORDS) | set(_pat._INLINE_FUNCS) | set(_pat._LANGUAGE_LOGIC_WORDS)
+                 | {"صحيح", "نص", "عشري", "منطق"})
+    _clash = sorted(set(_catalog) & _language)
+    check("no library word is a language keyword", not _clash, _clash)
+
     print()
     total = len(CHECKS)
     print(f"{total - len(FAILURES)}/{total} library word checks passed")

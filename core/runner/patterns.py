@@ -11,7 +11,7 @@ __all__ = [
     "_METHOD_ALIASES", "_METHOD_PATTERN",
     "_ATTRIBUTE_ALIASES", "_ATTRIBUTE_PATTERN",
     "_TYPE_NAMES", "_CONSTANTS", "_CONSTANT_PATTERN",
-    "_LOGICAL_PATTERNS", "_KW_ALIASES",
+    "_LOGICAL_PATTERNS", "_LANGUAGE_LOGIC_WORDS", "_KW_ALIASES",
     "_IO_ALIASES", "_IO_PATTERN",
     "_UDF_NAMES",
 ]
@@ -128,6 +128,10 @@ _LOGICAL_PATTERNS = [
     # async/await:  س = ترقب ف()  ->  s = await f()
     (re.compile(r"(?<![\w\u0600-\u06FF])ترقب(?![\w\u0600-\u06FF])"), "await"),
 ]
+
+# كلمات اللغة المنطقية والشرطية نفسها. مكتبة ممنوع تاخد كلمة من دول:
+# الكلمة بتاعة اللغة أهم من كلمة المكتبة، ولو الاتنين اتساووا بيطلع كود مش صالح.
+_LANGUAGE_LOGIC_WORDS = ("و", "أو", "ليس", "مثل", "في", "لو", "والا", "وإلا", "ترقب")
 
 # Keyword arguments - حجج الكلمات المفتاحية
 _KW_ALIASES = {
