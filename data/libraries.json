@@ -35,6 +35,11 @@
     "title": "مكتبة advanced للغة APL"
   },
   {
+    "name": "aenum",
+    "repo": "AmmarBasha2011/apl-aenum",
+    "title": "مكتبة aenum للغة APL"
+  },
+  {
     "name": "agate",
     "repo": "AmmarBasha2011/apl-agate",
     "title": "مكتبة agate للغة APL"
@@ -73,6 +78,11 @@
     "name": "aiokafka",
     "repo": "AmmarBasha2011/apl-aiokafka",
     "title": "مكتبة aiokafka للغة APL"
+  },
+  {
+    "name": "albucore",
+    "repo": "AmmarBasha2011/apl-albucore",
+    "title": "مكتبة albucore للغة APL"
   },
   {
     "name": "albument",
@@ -524,6 +534,11 @@
     "title": "مكتبة bottleneck للغة APL"
   },
   {
+    "name": "bqplot",
+    "repo": "AmmarBasha2011/apl-bqplot",
+    "title": "مكتبة bqplot للغة APL"
+  },
+  {
     "name": "braintree",
     "repo": "AmmarBasha2011/apl-braintree",
     "title": "مكتبة braintree للغة APL"
@@ -674,6 +689,11 @@
     "title": "مكتبة charts: رسوم بيانية بسيطة بالعربي (SVG)"
   },
   {
+    "name": "cheap_repr",
+    "repo": "AmmarBasha2011/apl-cheap_repr",
+    "title": "مكتبة cheap_repr للغة APL"
+  },
+  {
     "name": "cheroot",
     "repo": "AmmarBasha2011/apl-cheroot",
     "title": "مكتبة cheroot للغة APL"
@@ -684,9 +704,19 @@
     "title": "مكتبة cherrypy: إطار ويب"
   },
   {
+    "name": "chromadb",
+    "repo": "AmmarBasha2011/apl-chromadb",
+    "title": "مكتبة chromadb للغة APL"
+  },
+  {
     "name": "cirq",
     "repo": "AmmarBasha2011/apl-cirq",
     "title": "مكتبة cirq للغة APL"
+  },
+  {
+    "name": "cirq_google",
+    "repo": "AmmarBasha2011/apl-cirq_google",
+    "title": "مكتبة cirq_google للغة APL"
   },
   {
     "name": "ciw",
@@ -786,6 +816,11 @@
     "name": "conan",
     "repo": "AmmarBasha2011/apl-conan",
     "title": "مكتبة conan للغة APL"
+  },
+  {
+    "name": "configargparse",
+    "repo": "AmmarBasha2011/apl-configargparse",
+    "title": "مكتبة configargparse للغة APL"
   },
   {
     "name": "configobj",
@@ -908,9 +943,19 @@
     "title": "مكتبة cython: ترجمة بايثون إلى C"
   },
   {
+    "name": "cytoolz",
+    "repo": "AmmarBasha2011/apl-cytoolz",
+    "title": "مكتبة cytoolz للغة APL"
+  },
+  {
     "name": "dagster",
     "repo": "AmmarBasha2011/apl-dagster",
     "title": "مكتبة dagster للغة APL"
+  },
+  {
+    "name": "dagster_pipes",
+    "repo": "AmmarBasha2011/apl-dagster_pipes",
+    "title": "مكتبة dagster_pipes للغة APL"
   },
   {
     "name": "daphne",
@@ -1133,6 +1178,11 @@
     "title": "مكتبة dpkt للغة APL"
   },
   {
+    "name": "draftjs_exporter",
+    "repo": "AmmarBasha2011/apl-draftjs_exporter",
+    "title": "مكتبة draftjs_exporter للغة APL"
+  },
+  {
     "name": "dramatiq",
     "repo": "AmmarBasha2011/apl-dramatiq",
     "title": "مكتبة dramatiq للغة APL"
@@ -1213,6 +1263,11 @@
     "title": "مكتبة elasticsearch_dsl للغة APL"
   },
   {
+    "name": "elementpath",
+    "repo": "AmmarBasha2011/apl-elementpath",
+    "title": "مكتبة elementpath للغة APL"
+  },
+  {
     "name": "elftools",
     "repo": "AmmarBasha2011/apl-elftools",
     "title": "مكتبة elftools للغة APL"
@@ -1253,6 +1308,11 @@
     "title": "مكتبة eth_account للغة APL"
   },
   {
+    "name": "eth_utils",
+    "repo": "AmmarBasha2011/apl-eth_utils",
+    "title": "مكتبة eth_utils للغة APL"
+  },
+  {
     "name": "evaluate",
     "repo": "AmmarBasha2011/apl-evaluate",
     "title": "مكتبة evaluate للغة APL"
@@ -1261,6 +1321,11 @@
     "name": "evdev",
     "repo": "AmmarBasha2011/apl-evdev",
     "title": "مكتبة evdev للغة APL"
+  },
+  {
+    "name": "eventkit",
+    "repo": "AmmarBasha2011/apl-eventkit",
+    "title": "مكتبة eventkit للغة APL"
   },
   {
     "name": "eventlet",
@@ -1351,6 +1416,11 @@
     "name": "fastparquet",
     "repo": "AmmarBasha2011/apl-fastparquet",
     "title": "مكتبة fastparquet للغة APL"
+  },
+  {
+    "name": "filelock",
+    "repo": "AmmarBasha2011/apl-filelock",
+    "title": "مكتبة filelock للغة APL"
   },
   {
     "name": "filterpy",
@@ -1468,6 +1538,11 @@
     "title": "مكتبة funcy للغة APL"
   },
   {
+    "name": "gast",
+    "repo": "AmmarBasha2011/apl-gast",
+    "title": "مكتبة gast للغة APL"
+  },
+  {
     "name": "gcp_aiplatform",
     "repo": "AmmarBasha2011/apl-gcp_aiplatform",
     "title": "مكتبة gcp_aiplatform للغة APL"
@@ -1531,6 +1606,11 @@
     "name": "geemap",
     "repo": "AmmarBasha2011/apl-geemap",
     "title": "مكتبة geemap للغة APL"
+  },
+  {
+    "name": "geocoder",
+    "repo": "AmmarBasha2011/apl-geocoder",
+    "title": "مكتبة geocoder للغة APL"
   },
   {
     "name": "geopandas",
@@ -1928,6 +2008,11 @@
     "title": "مكتبة imblearn للغة APL"
   },
   {
+    "name": "img2pdf",
+    "repo": "AmmarBasha2011/apl-img2pdf",
+    "title": "مكتبة img2pdf للغة APL"
+  },
+  {
     "name": "impacket",
     "repo": "AmmarBasha2011/apl-impacket",
     "title": "مكتبة impacket للغة APL"
@@ -1988,9 +2073,19 @@
     "title": "مكتبة ipykernel للغة APL"
   },
   {
+    "name": "ipyleaflet",
+    "repo": "AmmarBasha2011/apl-ipyleaflet",
+    "title": "مكتبة ipyleaflet للغة APL"
+  },
+  {
     "name": "ipython",
     "repo": "AmmarBasha2011/apl-ipython",
     "title": "مكتبة ipython للغة APL"
+  },
+  {
+    "name": "ipyvuetify",
+    "repo": "AmmarBasha2011/apl-ipyvuetify",
+    "title": "مكتبة ipyvuetify للغة APL"
   },
   {
     "name": "ipywidgets",
@@ -2172,6 +2267,11 @@
     "title": "مكتبة kubernetes_asyncio للغة APL"
   },
   {
+    "name": "lance_namespace",
+    "repo": "AmmarBasha2011/apl-lance_namespace",
+    "title": "مكتبة lance_namespace للغة APL"
+  },
+  {
     "name": "lancedb",
     "repo": "AmmarBasha2011/apl-lancedb",
     "title": "مكتبة lancedb للغة APL"
@@ -2185,6 +2285,11 @@
     "name": "langchain_core",
     "repo": "AmmarBasha2011/apl-langchain_core",
     "title": "مكتبة langchain_core للغة APL"
+  },
+  {
+    "name": "langchain_protocol",
+    "repo": "AmmarBasha2011/apl-langchain_protocol",
+    "title": "مكتبة langchain_protocol للغة APL"
   },
   {
     "name": "langchaincomm",
@@ -2736,6 +2841,11 @@
     "title": "مكتبة nltk_ext للغة APL"
   },
   {
+    "name": "nodeenv",
+    "repo": "AmmarBasha2011/apl-nodeenv",
+    "title": "مكتبة nodeenv للغة APL"
+  },
+  {
     "name": "nose2",
     "repo": "AmmarBasha2011/apl-nose2",
     "title": "مكتبة nose2 للغة APL"
@@ -2764,6 +2874,11 @@
     "name": "numba",
     "repo": "AmmarBasha2011/apl-numba",
     "title": "مكتبة numba للغة APL"
+  },
+  {
+    "name": "numcodecs",
+    "repo": "AmmarBasha2011/apl-numcodecs",
+    "title": "مكتبة numcodecs للغة APL"
   },
   {
     "name": "numdeep",
@@ -2976,6 +3091,11 @@
     "title": "مكتبة panel للغة APL"
   },
   {
+    "name": "panel_material_ui",
+    "repo": "AmmarBasha2011/apl-panel_material_ui",
+    "title": "مكتبة panel_material_ui للغة APL"
+  },
+  {
     "name": "paramiko",
     "repo": "AmmarBasha2011/apl-paramiko",
     "title": "مكتبة paramiko: اتصال SSH"
@@ -3111,6 +3231,11 @@
     "title": "مكتبة phonopy للغة APL"
   },
   {
+    "name": "phonors",
+    "repo": "AmmarBasha2011/apl-phonors",
+    "title": "مكتبة phonors للغة APL"
+  },
+  {
     "name": "photutils",
     "repo": "AmmarBasha2011/apl-photutils",
     "title": "مكتبة photutils للغة APL"
@@ -3188,6 +3313,11 @@
     "name": "platypus",
     "repo": "AmmarBasha2011/apl-platypus",
     "title": "مكتبة platypus للغة APL"
+  },
+  {
+    "name": "playa_pdf",
+    "repo": "AmmarBasha2011/apl-playa_pdf",
+    "title": "مكتبة playa_pdf للغة APL"
   },
   {
     "name": "plotly",
@@ -3328,6 +3458,11 @@
     "name": "psycopg2",
     "repo": "AmmarBasha2011/apl-psycopg2",
     "title": "مكتبة psycopg2 للغة APL"
+  },
+  {
+    "name": "pubchempy",
+    "repo": "AmmarBasha2011/apl-pubchempy",
+    "title": "مكتبة pubchempy للغة APL"
   },
   {
     "name": "pudb",
@@ -3839,6 +3974,11 @@
     "title": "مكتبة python_control للغة APL"
   },
   {
+    "name": "python_fasthtml",
+    "repo": "AmmarBasha2011/apl-python_fasthtml",
+    "title": "مكتبة python_fasthtml للغة APL"
+  },
+  {
     "name": "python_magic",
     "repo": "AmmarBasha2011/apl-python_magic",
     "title": "مكتبة python_magic للغة APL"
@@ -3857,6 +3997,11 @@
     "name": "pytube",
     "repo": "AmmarBasha2011/apl-pytube",
     "title": "مكتبة pytube للغة APL"
+  },
+  {
+    "name": "pytweening",
+    "repo": "AmmarBasha2011/apl-pytweening",
+    "title": "مكتبة pytweening للغة APL"
   },
   {
     "name": "pytz",
@@ -3994,6 +4139,11 @@
     "title": "مكتبة re للغة APL"
   },
   {
+    "name": "reactivex",
+    "repo": "AmmarBasha2011/apl-reactivex",
+    "title": "مكتبة reactivex للغة APL"
+  },
+  {
     "name": "redis",
     "repo": "AmmarBasha2011/apl-redis",
     "title": "مكتبة redis للغة APL"
@@ -4012,6 +4162,16 @@
     "name": "reflex",
     "repo": "AmmarBasha2011/apl-reflex",
     "title": "مكتبة reflex للغة APL"
+  },
+  {
+    "name": "reflex_components_radix",
+    "repo": "AmmarBasha2011/apl-reflex_components_radix",
+    "title": "مكتبة reflex_components_radix للغة APL"
+  },
+  {
+    "name": "reflex_components_recharts",
+    "repo": "AmmarBasha2011/apl-reflex_components_recharts",
+    "title": "مكتبة reflex_components_recharts للغة APL"
   },
   {
     "name": "remi",
@@ -4076,6 +4236,11 @@
     "name": "robot",
     "repo": "AmmarBasha2011/apl-robot",
     "title": "مكتبة robot للغة APL"
+  },
+  {
+    "name": "rodi",
+    "repo": "AmmarBasha2011/apl-rodi",
+    "title": "مكتبة rodi للغة APL"
   },
   {
     "name": "rope",
@@ -4266,6 +4431,11 @@
     "name": "shortuuid",
     "repo": "AmmarBasha2011/apl-shortuuid",
     "title": "مكتبة shortuuid: معرفات قصيرة"
+  },
+  {
+    "name": "shtab",
+    "repo": "AmmarBasha2011/apl-shtab",
+    "title": "مكتبة shtab للغة APL"
   },
   {
     "name": "shutil",
