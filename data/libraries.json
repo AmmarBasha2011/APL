@@ -85,6 +85,11 @@
     "title": "مكتبة aiokafka للغة APL"
   },
   {
+    "name": "aioresponses",
+    "repo": "AmmarBasha2011/apl-aioresponses",
+    "title": "مكتبة aioresponses للغة APL"
+  },
+  {
     "name": "aiosmtplib",
     "repo": "AmmarBasha2011/apl-aiosmtplib",
     "title": "مكتبة aiosmtplib للغة APL"
@@ -287,6 +292,11 @@
     "name": "asyncssh",
     "repo": "AmmarBasha2011/apl-asyncssh",
     "title": "مكتبة asyncssh للغة APL"
+  },
+  {
+    "name": "asyncstdlib",
+    "repo": "AmmarBasha2011/apl-asyncstdlib",
+    "title": "مكتبة asyncstdlib للغة APL"
   },
   {
     "name": "asyncua",
@@ -2248,6 +2258,11 @@
     "title": "مكتبة itsdangerous: التوقيع الآمن للبيانات"
   },
   {
+    "name": "jaconv",
+    "repo": "AmmarBasha2011/apl-jaconv",
+    "title": "مكتبة jaconv للغة APL"
+  },
+  {
     "name": "jax",
     "repo": "AmmarBasha2011/apl-jax",
     "title": "مكتبة jax للغة APL"
@@ -2261,6 +2276,11 @@
     "name": "jenkins",
     "repo": "AmmarBasha2011/apl-jenkins",
     "title": "مكتبة jenkins للغة APL"
+  },
+  {
+    "name": "jieba",
+    "repo": "AmmarBasha2011/apl-jieba",
+    "title": "مكتبة jieba للغة APL"
   },
   {
     "name": "jinja2",
@@ -2295,6 +2315,11 @@
     "name": "jose",
     "repo": "AmmarBasha2011/apl-jose",
     "title": "مكتبة jose للغة APL"
+  },
+  {
+    "name": "jsbeautifier",
+    "repo": "AmmarBasha2011/apl-jsbeautifier",
+    "title": "مكتبة jsbeautifier للغة APL"
   },
   {
     "name": "json",
@@ -2370,6 +2395,11 @@
     "name": "kafka",
     "repo": "AmmarBasha2011/apl-kafka",
     "title": "مكتبة kafka للغة APL"
+  },
+  {
+    "name": "kaitaistruct",
+    "repo": "AmmarBasha2011/apl-kaitaistruct",
+    "title": "مكتبة kaitaistruct للغة APL"
   },
   {
     "name": "kazoo",
@@ -2610,6 +2640,11 @@
     "name": "lxml",
     "repo": "AmmarBasha2011/apl-lxml",
     "title": "مكتبة lxml: معالجة XML و HTML"
+  },
+  {
+    "name": "mail_parser",
+    "repo": "AmmarBasha2011/apl-mail_parser",
+    "title": "مكتبة mail_parser للغة APL"
   },
   {
     "name": "mako",
@@ -3605,6 +3640,11 @@
     "title": "مكتبة polars للغة APL"
   },
   {
+    "name": "polib",
+    "repo": "AmmarBasha2011/apl-polib",
+    "title": "مكتبة polib للغة APL"
+  },
+  {
     "name": "polyfactory",
     "repo": "AmmarBasha2011/apl-polyfactory",
     "title": "مكتبة polyfactory للغة APL"
@@ -4279,6 +4319,11 @@
     "title": "مكتبة python_hcl2 للغة APL"
   },
   {
+    "name": "python_ipware",
+    "repo": "AmmarBasha2011/apl-python_ipware",
+    "title": "مكتبة python_ipware للغة APL"
+  },
+  {
     "name": "python_magic",
     "repo": "AmmarBasha2011/apl-python_magic",
     "title": "مكتبة python_magic للغة APL"
@@ -4618,6 +4663,11 @@
     "title": "مكتبة scapy: حزم الشبكة"
   },
   {
+    "name": "schedule",
+    "repo": "AmmarBasha2011/apl-schedule",
+    "title": "مكتبة schedule للغة APL"
+  },
+  {
     "name": "schemathesis",
     "repo": "AmmarBasha2011/apl-schemathesis",
     "title": "مكتبة schemathesis للغة APL"
@@ -4726,6 +4776,11 @@
     "name": "sfepy",
     "repo": "AmmarBasha2011/apl-sfepy",
     "title": "مكتبة sfepy للغة APL"
+  },
+  {
+    "name": "sgmllib3k",
+    "repo": "AmmarBasha2011/apl-sgmllib3k",
+    "title": "مكتبة sgmllib3k للغة APL"
   },
   {
     "name": "shap",
@@ -4856,6 +4911,11 @@
     "name": "slack_sdk",
     "repo": "AmmarBasha2011/apl-slack_sdk",
     "title": "مكتبة slack_sdk: واجهة سلاك"
+  },
+  {
+    "name": "sly",
+    "repo": "AmmarBasha2011/apl-sly",
+    "title": "مكتبة sly للغة APL"
   },
   {
     "name": "smart_open",
@@ -5073,6 +5133,11 @@
     "title": "مكتبة string للغة APL"
   },
   {
+    "name": "stringcase",
+    "repo": "AmmarBasha2011/apl-stringcase",
+    "title": "مكتبة stringcase للغة APL"
+  },
+  {
     "name": "stripe",
     "repo": "AmmarBasha2011/apl-stripe",
     "title": "مكتبة stripe للغة APL"
@@ -5146,6 +5211,11 @@
     "name": "tables",
     "repo": "AmmarBasha2011/apl-tables",
     "title": "مكتبة tables للغة APL"
+  },
+  {
+    "name": "tablib",
+    "repo": "AmmarBasha2011/apl-tablib",
+    "title": "مكتبة tablib للغة APL"
   },
   {
     "name": "tabulate",
@@ -5284,6 +5354,11 @@
     "name": "time_machine",
     "repo": "AmmarBasha2011/apl-time_machine",
     "title": "مكتبة time_machine للغة APL"
+  },
+  {
+    "name": "timezonefinder",
+    "repo": "AmmarBasha2011/apl-timezonefinder",
+    "title": "مكتبة timezonefinder للغة APL"
   },
   {
     "name": "timm",
@@ -5645,6 +5720,11 @@
     "title": "مكتبة webdeep للغة APL"
   },
   {
+    "name": "webdriver_manager",
+    "repo": "AmmarBasha2011/apl-webdriver_manager",
+    "title": "مكتبة webdriver_manager للغة APL"
+  },
+  {
     "name": "weblibs",
     "repo": "AmmarBasha2011/apl-weblibs",
     "title": "مكتبة weblibs للغة APL"
@@ -5745,6 +5825,11 @@
     "title": "مكتبة yapf للغة APL"
   },
   {
+    "name": "yaspin",
+    "repo": "AmmarBasha2011/apl-yaspin",
+    "title": "مكتبة yaspin للغة APL"
+  },
+  {
     "name": "yellowbrick",
     "repo": "AmmarBasha2011/apl-yellowbrick",
     "title": "مكتبة yellowbrick للغة APL"
@@ -5803,5 +5888,10 @@
     "name": "zstandard",
     "repo": "AmmarBasha2011/apl-zstandard",
     "title": "مكتبة zstandard للغة APL"
+  },
+  {
+    "name": "zxcvbn",
+    "repo": "AmmarBasha2011/apl-zxcvbn",
+    "title": "مكتبة zxcvbn للغة APL"
   }
 ]
