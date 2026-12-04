@@ -239,6 +239,11 @@
     "title": "مكتبة assertpy للغة APL"
   },
   {
+    "name": "astor",
+    "repo": "AmmarBasha2011/apl-astor",
+    "title": "مكتبة astor للغة APL"
+  },
+  {
     "name": "astroid",
     "repo": "AmmarBasha2011/apl-astroid",
     "title": "مكتبة astroid للغة APL"
@@ -257,6 +262,11 @@
     "name": "astroquery",
     "repo": "AmmarBasha2011/apl-astroquery",
     "title": "مكتبة astroquery للغة APL"
+  },
+  {
+    "name": "astunparse",
+    "repo": "AmmarBasha2011/apl-astunparse",
+    "title": "مكتبة astunparse للغة APL"
   },
   {
     "name": "asyncio",
@@ -833,6 +843,11 @@
     "title": "مكتبة coloredlogs: سجلات ملونة"
   },
   {
+    "name": "colorful",
+    "repo": "AmmarBasha2011/apl-colorful",
+    "title": "مكتبة colorful للغة APL"
+  },
+  {
     "name": "colour",
     "repo": "AmmarBasha2011/apl-colour",
     "title": "مكتبة colour للغة APL"
@@ -1111,6 +1126,11 @@
     "name": "deepeval",
     "repo": "AmmarBasha2011/apl-deepeval",
     "title": "مكتبة deepeval للغة APL"
+  },
+  {
+    "name": "deepmerge",
+    "repo": "AmmarBasha2011/apl-deepmerge",
+    "title": "مكتبة deepmerge للغة APL"
   },
   {
     "name": "deltalake",
@@ -2282,6 +2302,11 @@
     "title": "مكتبة json للغة APL"
   },
   {
+    "name": "jsondiff",
+    "repo": "AmmarBasha2011/apl-jsondiff",
+    "title": "مكتبة jsondiff للغة APL"
+  },
+  {
     "name": "jsonlines",
     "repo": "AmmarBasha2011/apl-jsonlines",
     "title": "مكتبة jsonlines للغة APL"
@@ -2750,6 +2775,11 @@
     "name": "mitmproxy",
     "repo": "AmmarBasha2011/apl-mitmproxy",
     "title": "مكتبة mitmproxy: اعتراض الشبكة"
+  },
+  {
+    "name": "mixpanel",
+    "repo": "AmmarBasha2011/apl-mixpanel",
+    "title": "مكتبة mixpanel للغة APL"
   },
   {
     "name": "mkdocs",
@@ -3356,6 +3386,11 @@
     "title": "مكتبة pdoc للغة APL"
   },
   {
+    "name": "pebble",
+    "repo": "AmmarBasha2011/apl-pebble",
+    "title": "مكتبة pebble للغة APL"
+  },
+  {
     "name": "peewee",
     "repo": "AmmarBasha2011/apl-peewee",
     "title": "مكتبة peewee: قواعد البيانات ORM"
@@ -3409,6 +3444,11 @@
     "name": "pgmpy",
     "repo": "AmmarBasha2011/apl-pgmpy",
     "title": "مكتبة pgmpy للغة APL"
+  },
+  {
+    "name": "pgpy",
+    "repo": "AmmarBasha2011/apl-pgpy",
+    "title": "مكتبة pgpy للغة APL"
   },
   {
     "name": "pgvector",
@@ -3705,6 +3745,11 @@
     "title": "مكتبة pulumi_kubernetes للغة APL"
   },
   {
+    "name": "puremagic",
+    "repo": "AmmarBasha2011/apl-puremagic",
+    "title": "مكتبة puremagic للغة APL"
+  },
+  {
     "name": "py2neo",
     "repo": "AmmarBasha2011/apl-py2neo",
     "title": "مكتبة py2neo للغة APL"
@@ -3954,6 +3999,11 @@
     "title": "مكتبة pylint: فحص الكود"
   },
   {
+    "name": "pyluach",
+    "repo": "AmmarBasha2011/apl-pyluach",
+    "title": "مكتبة pyluach للغة APL"
+  },
+  {
     "name": "pymatgen",
     "repo": "AmmarBasha2011/apl-pymatgen",
     "title": "مكتبة pymatgen للغة APL"
@@ -4194,6 +4244,11 @@
     "title": "مكتبة pytest_xdist للغة APL"
   },
   {
+    "name": "python_bidi",
+    "repo": "AmmarBasha2011/apl-python_bidi",
+    "title": "مكتبة python_bidi للغة APL"
+  },
+  {
     "name": "python_can",
     "repo": "AmmarBasha2011/apl-python_can",
     "title": "مكتبة python_can للغة APL"
@@ -4292,6 +4347,11 @@
     "name": "pyxlsb",
     "repo": "AmmarBasha2011/apl-pyxlsb",
     "title": "مكتبة pyxlsb للغة APL"
+  },
+  {
+    "name": "pyzipper",
+    "repo": "AmmarBasha2011/apl-pyzipper",
+    "title": "مكتبة pyzipper للغة APL"
   },
   {
     "name": "qdarkstyle",
@@ -4943,6 +5003,11 @@
     "title": "مكتبة statistics للغة APL"
   },
   {
+    "name": "statsd",
+    "repo": "AmmarBasha2011/apl-statsd",
+    "title": "مكتبة statsd للغة APL"
+  },
+  {
     "name": "statsmodels",
     "repo": "AmmarBasha2011/apl-statsmodels",
     "title": "مكتبة statsmodels للغة APL"
@@ -5179,6 +5244,11 @@
     "name": "textx",
     "repo": "AmmarBasha2011/apl-textx",
     "title": "مكتبة textx للغة APL"
+  },
+  {
+    "name": "thefuzz",
+    "repo": "AmmarBasha2011/apl-thefuzz",
+    "title": "مكتبة thefuzz للغة APL"
   },
   {
     "name": "threading",
