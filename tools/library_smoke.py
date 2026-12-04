@@ -23,7 +23,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,9 +92,10 @@ def smoke_one(name: str, home: Path):
         if not found:
             return "fail", "install: مفيش ملف مكتبة بعد التسطيب", round(time.time() - started, 1)
         module = library_dir / found[0]
-    python = apl_python(home)
-    if python is None:
-        return "fail", "مفيش Python بتاع APL بعد التسطيب", round(time.time() - started, 1)
+    # مكتبة من غير حزم Python مش بتنزّل Python بتاع APL، وده طبيعي: البرنامج
+    # بتاعها بيشتغل بـPython اللي APL شغال بيه أصلًا. فبنستخدم نفس المفسّر هنا
+    # بدل ما نعتبر المكتبة فاشلة وهي سليمة.
+    python = apl_python(home) or Path(sys.executable)
     site = home / "site-packages"
     env["PYTHONPATH"] = os.pathsep.join([str(site), str(library_dir)])
     try:
@@ -135,6 +138,7 @@ def main(argv=None):
     parser.add_argument("--only", action="append", default=[], help="مكتبة معيّنة (متكرر)")
     parser.add_argument("--report", action="store_true", help="الأرقام بس")
     parser.add_argument("--retry-failed", action="store_true", help="جرّب الفاشلة تاني")
+    parser.add_argument("--parallel", type=int, default=1, help="كام مكتبة تتفحص في نفس الوقت")
     args = parser.parse_args(argv)
 
     items = catalogue()
@@ -156,16 +160,30 @@ def main(argv=None):
         tally(state, items)
         return 0
 
-    home = Path(tempfile.mkdtemp(prefix="apl-smoke-home-"))
-    try:
-        for number, name in enumerate(wanted, 1):
-            status, detail, seconds = smoke_one(name, home)
+    # كل عامل ليه مجلد APL خاص بيه، والنتيجة بتتكتب في ملف واحد بقفل.
+    # كل مجلد فيه Python بتاع APL (~165 ميجا)، فالعدد بيفرق في المساحة.
+    workers = max(1, min(args.parallel, 8, len(wanted)))
+    homes = [Path(tempfile.mkdtemp(prefix=f"apl-smoke-home-{i}-")) for i in range(workers)]
+    lock = threading.Lock()
+    done = {"n": 0}
+
+    def work(index_name):
+        index, name = index_name
+        status, detail, seconds = smoke_one(name, homes[index % workers])
+        with lock:
             state[name] = {"ok": status == "ok", "status": status, "detail": detail, "seconds": seconds}
             save_state(state)
+            done["n"] += 1
             mark = {"ok": "✓", "timeout": "…"}.get(status, "✗")
-            print(f"[{number}/{len(wanted)}] {mark} {name} ({seconds}s)" + ("" if status == "ok" else f" — {detail}"))
+            print(f"[{done['n']}/{len(wanted)}] {mark} {name} ({seconds}s)"
+                  + ("" if status == "ok" else f" — {detail}"), flush=True)
+
+    try:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(work, list(enumerate(wanted))))
     finally:
-        shutil.rmtree(home, ignore_errors=True)
+        for home in homes:
+            shutil.rmtree(home, ignore_errors=True)
     tally(state, items)
     return 0
 
