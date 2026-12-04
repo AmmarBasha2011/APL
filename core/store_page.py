@@ -17,17 +17,18 @@ import html
 import json
 import os
 from pathlib import Path
+from core.homedir import home as _user_home
 
 STARS_CAP = 60
 STARS_TTL = 7 * 24 * 3600
 
 
 def home():
-    return Path(os.environ.get('APL_HOME', str(Path.home() / '.apl')))
+    return Path(os.environ.get('APL_HOME') or (_user_home() / '.apl'))
 
 
 def stars_path():
-    return home() / 'store-stars.json'
+    return _user_home() / 'store-stars.json'
 
 
 def load_stars():

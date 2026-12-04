@@ -16,6 +16,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from core.homedir import home as _user_home
 
 API = "https://api.github.com/repos/"
 PYPI = "https://pypi.org/pypi/{}/json"
@@ -29,11 +30,11 @@ class RateLimited(Exception):
 
 
 def home():
-    return Path(os.environ.get("APL_HOME", str(Path.home() / ".apl")))
+    return Path(os.environ.get("APL_HOME") or (_user_home() / ".apl"))
 
 
 def cache_path():
-    return home() / "library-quality.json"
+    return _user_home() / "library-quality.json"
 
 
 def _fixtures():

@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import sys
 import types
+from core.homedir import home
 
 _HERE = Path(__file__).resolve().parent
 
@@ -54,7 +55,7 @@ def library_home():
         return Path(override)
     from core.project import project_env
     env = project_env()
-    return env if env is not None else Path.home() / '.apl' / 'libraries'
+    return env if env is not None else home() / '.apl' / 'libraries'
 
 
 # Optional metadata a library store can ship: index.json (catalog of what the

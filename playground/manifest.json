@@ -111,7 +111,7 @@
     },
     {
       "path": "core/crash.py",
-      "bytes": 4233
+      "bytes": 4501
     },
     {
       "path": "core/docgen.py",
@@ -134,6 +134,10 @@
       "bytes": 17654
     },
     {
+      "path": "core/homedir.py",
+      "bytes": 1129
+    },
+    {
       "path": "core/libraries/__init__.py",
       "bytes": 1519
     },
@@ -143,15 +147,15 @@
     },
     {
       "path": "core/libraries/registry.py",
-      "bytes": 14530
+      "bytes": 14555
     },
     {
       "path": "core/library_catalog.py",
-      "bytes": 3055
+      "bytes": 3225
     },
     {
       "path": "core/library_quality.py",
-      "bytes": 19091
+      "bytes": 19141
     },
     {
       "path": "core/library_words.py",
@@ -167,7 +171,7 @@
     },
     {
       "path": "core/plugins.py",
-      "bytes": 7745
+      "bytes": 7789
     },
     {
       "path": "core/project.py",
@@ -179,7 +183,7 @@
     },
     {
       "path": "core/pyenv.py",
-      "bytes": 7704
+      "bytes": 7749
     },
     {
       "path": "core/release_tag.py",
@@ -287,7 +291,7 @@
     },
     {
       "path": "core/store_page.py",
-      "bytes": 7412
+      "bytes": 7462
     },
     {
       "path": "core/testing.py",
@@ -306,6 +310,6 @@
       "bytes": 48990
     }
   ],
-  "total_bytes": 878665,
-  "sha256": "ff3949c304a1770ce1da482bddde048b2f509d4c3451ca782f255589bbd7b717"
+  "total_bytes": 880446,
+  "sha256": "a5a337096e3761e34989e55522f5126d3cd0094217e460ea5854d54c98c1146b"
 }
