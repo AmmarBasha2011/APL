@@ -95,7 +95,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 99038
+      "bytes": 99381
     },
     {
       "path": "core/console_bidi.py",
@@ -219,7 +219,7 @@
     },
     {
       "path": "core/runner/execution.py",
-      "bytes": 11441
+      "bytes": 12876
     },
     {
       "path": "core/runner/fastpath.py",
@@ -310,6 +310,6 @@
       "bytes": 48990
     }
   ],
-  "total_bytes": 883595,
-  "sha256": "bbbc7f8928e6c9416031d538dbbb561ad42d0f3c6eace72ac7c3f193dd6651ac"
+  "total_bytes": 885373,
+  "sha256": "e60a6da335778cc70e0b7916d3595126e2b596578516b34dc2d0e4ea28528fe6"
 }
