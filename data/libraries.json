@@ -10408,5 +10408,20 @@
     "name": "arckit",
     "repo": "AmmarBasha2011/apl-arckit",
     "title": "مكتبة arckit للغة APL"
+  },
+  {
+    "name": "ijd",
+    "repo": "AmmarBasha2011/apl-ijd",
+    "title": "مكتبة IJD — قاعدة بيانات JSON بأسماء عربية للغة APL"
+  },
+  {
+    "name": "inex",
+    "repo": "AmmarBasha2011/apl-inex",
+    "title": "مكتبة INEX — أمان وخوادم وملفات بأسماء عربية للغة APL"
+  },
+  {
+    "name": "ywp",
+    "repo": "AmmarBasha2011/apl-ywp",
+    "title": "مكتبة YWP — أدوات بايثون للمبتدئين بأسماء عربية للغة APL"
   }
 ]
