@@ -124,10 +124,12 @@ def build(provided: dict[str, set[str]], catalog: dict[str, str]):
             if not (1 < len(word) <= 20) or word in reserved:
                 continue
             plain = bool(ARABIC_WORD.match(word))
-            # A word already in the catalog stays in the evidence file even if it
-            # would not be added today (older entries may contain underscores):
-            # the evidence file's job is to prove what the library really has.
-            if plain:
+            # Retention: a word the catalog already carries stays as long as the
+            # library really provides it, even when it would not be added today
+            # (older entries include Arabic words with underscores, like
+            # «طلب_نص» and «رسم_أعمدة», which users do type). The filter only
+            # decides what gets ADDED, never what gets taken away.
+            if plain or word in catalog:
                 words.setdefault(word, library)
             if plain or word in catalog:
                 sources.setdefault(word, library)
