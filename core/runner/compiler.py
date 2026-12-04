@@ -9,6 +9,7 @@ import threading
 
 from core.runner import regex_cache as re
 from core.runner import transpiler as _tp
+from core.runner import patterns as _pat
 from core.runner.patterns import _UDF_NAMES
 from core.libraries.registry import imports_for
 
@@ -92,9 +93,11 @@ def _transpile(source: str) -> str:
     source = _arabic_digits(source)
     from core.runner import inline_replacer as _ir
     _ir.USER_NAMES = _collect_user_names(source)
+    _pat._BOUND_NAMES = _ir.USER_NAMES
     # Pre-scan for user-defined function names so their call sites are protected
     # before any library pattern runs.
     _UDF_NAMES.clear()
+    _pat._BOUND_NAMES = set()
     for _ln in source.split("\n"):
         _s = _ln.strip()
         if _s.startswith("دالة") and ("(" in _s) and not _s.startswith("#"):
@@ -193,6 +196,7 @@ def _transpile(source: str) -> str:
                             for p in _signature.group(1).split(',') if p.strip()}
             _scopes.append((_indent, _local_names))
         _ir.USER_NAMES = _global_names | set().union(*(names for _, names in _scopes))
+        _pat._BOUND_NAMES = _ir.USER_NAMES
         # Comprehension, lambda and exception bindings are user identifiers too.
         for _binding in re.finditer(r"(?:لكل|for|مثل)\s+([^\W\d]\w*)|\(([^()]+)\)\s*=>", line):
             _ir.USER_NAMES.update((_binding.group(1) or _binding.group(2)).replace(' ', '').split(','))
