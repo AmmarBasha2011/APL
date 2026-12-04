@@ -13,6 +13,13 @@ for test in sorted((ROOT / "tests").glob("test_*.py")):
     print(f"{status} {test.name}")
     if result.returncode != 0:
         failed.append(test.name)
-        print((result.stdout + result.stderr)[-1500:])
+        text = result.stdout + result.stderr
+        # Every failing check first (a long run of PASS lines used to push the
+        # one FAIL line out of the tail), then the tail for tracebacks.
+        lines = text.splitlines()
+        for number, line in enumerate(lines):
+            if line.lstrip("\u202b\u202c ").startswith("FAIL"):
+                print("\n".join(lines[number:number + 4]))
+        print(text[-1500:])
 print(f"\n{len(failed)} failing of the test files" if failed else "\nall test files passed")
 sys.exit(1 if failed else 0)

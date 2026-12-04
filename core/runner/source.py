@@ -22,6 +22,78 @@ def _wants_interpolation(literal_prefix, literal):
     return bool(_INTERPOLATION.search(body))
 
 
+# Escapes a string literal may use. Anything else keeps its backslash, so a
+# Windows path the user pasted works as written: Python would otherwise read
+# the backslash before "U" as the start of an 8-hex escape and refuse the
+# program with "truncated" unicodeescape error.
+_SIMPLE_ESCAPES = set("\\'\"abfnrtv0")
+_HEX_ESCAPES = {"x": 2, "u": 4, "U": 8}
+
+
+def _escape_is_known(body, i):
+    """Is body[i] the start of a real escape? Returns its length or 0."""
+    nxt = body[i + 1] if i + 1 < len(body) else ""
+    if not nxt:
+        return 0
+    if nxt in _SIMPLE_ESCAPES:
+        return 2
+    if nxt in _HEX_ESCAPES:
+        count = _HEX_ESCAPES[nxt]
+        digits = body[i + 2:i + 2 + count]
+        if len(digits) == count and all(c in "0123456789abcdefABCDEF" for c in digits):
+            return 2 + count
+        return 0
+    if nxt == "N" and body.startswith("N{", i + 1):
+        end = body.find("}", i + 3)
+        if end > 0:
+            import unicodedata
+            try:
+                unicodedata.lookup(body[i + 3:end])
+            except KeyError:
+                return 0
+            return end + 1 - i
+        return 0
+    if nxt in "01234567":
+        j = i + 1
+        while j < len(body) and j < i + 4 and body[j] in "01234567":
+            j += 1
+        return j - i
+    return 0
+
+
+def _normalize_escapes(literal):
+    """Make a literal safe for Python without changing what it means.
+
+    Escape by escape: a known escape stays as it is, an unknown one becomes a
+    doubled backslash so the backslash itself survives. A pasted Windows path
+    keeps its text, while the usual newline and tab escapes still work.
+    """
+    if not literal:
+        return literal
+    quote = literal[0] * (3 if literal[:3] in ('"""', "'''") else 1)
+    if not literal.startswith(quote):
+        return literal
+    if len(literal) < 2 * len(quote) or not literal.endswith(quote):
+        return literal
+    body = literal[len(quote):len(literal) - len(quote)]
+    out = []
+    i = 0
+    while i < len(body):
+        ch = body[i]
+        if ch != "\\":
+            out.append(ch)
+            i += 1
+            continue
+        size = _escape_is_known(body, i)
+        if size:
+            out.append(body[i:i + size])
+            i += size
+        else:
+            out.append("\\\\")
+            i += 1
+    return quote + "".join(out) + quote
+
+
 def protect(source):
     """Hide literals/comments before any keyword or library substitution.
 
@@ -48,6 +120,15 @@ def protect(source):
             j = i + len(quote)
             while j < len(source):
                 if source[j] == '\\':
+                    if len(quote) == 1 and source.startswith(quote, j + 1):
+                        # A path ending in a backslash: "C:\dir\". When no other
+                        # quote follows on the line, this one closes the literal
+                        # and the backslash is just a backslash.
+                        eol = source.find('\n', j + 2)
+                        rest = source[j + 2:eol if eol >= 0 else len(source)]
+                        if quote not in rest:
+                            j += 2
+                            break
                     j += 2
                     continue
                 if source.startswith(quote, j):
@@ -70,7 +151,11 @@ def protect(source):
             literal = source[i:j]
             if _wants_interpolation(literal_prefix, literal):
                 literal_prefix = 'f'
-            values[key] = literal_prefix + literal
+            if literal_prefix.lower() in ("r", "b"):
+                # raw and bytes literals keep Python's own rules
+                values[key] = literal_prefix + literal
+            else:
+                values[key] = literal_prefix + _normalize_escapes(literal)
             out.append(key)
             line += literal.count('\n')
             i = j
