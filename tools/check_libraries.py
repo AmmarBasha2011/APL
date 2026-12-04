@@ -40,6 +40,7 @@ def core_words():
     words |= set(patterns._INLINE_FUNCS)
     for table in ("_BUILTINS", "_TYPE_WORDS", "_GLOBAL_FUNCS"):
         words |= set(getattr(patterns, table, {}) or {})
+    words |= set(getattr(patterns, "_LANGUAGE_LOGIC_WORDS", ()) or ())
     words |= {"صحيح", "نص", "عشري", "منطق", "طول", "نطاق"}
     return words
 
