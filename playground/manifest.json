@@ -167,7 +167,7 @@
     },
     {
       "path": "core/pipnames.py",
-      "bytes": 3041
+      "bytes": 3144
     },
     {
       "path": "core/plugins.py",
@@ -310,6 +310,6 @@
       "bytes": 48990
     }
   ],
-  "total_bytes": 885373,
-  "sha256": "a6a5b842714c3f3ff779a7c6ab561a58955bd628d38fcf9b0b9f516fdd8c9859"
+  "total_bytes": 885476,
+  "sha256": "626faf1f8b118c817a468130f803d6ad8aeda0342282c1b1f58c221ff2356bbd"
 }
