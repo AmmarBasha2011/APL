@@ -85,6 +85,11 @@
     "title": "مكتبة aiokafka للغة APL"
   },
   {
+    "name": "aiosmtplib",
+    "repo": "AmmarBasha2011/apl-aiosmtplib",
+    "title": "مكتبة aiosmtplib للغة APL"
+  },
+  {
     "name": "albucore",
     "repo": "AmmarBasha2011/apl-albucore",
     "title": "مكتبة albucore للغة APL"
@@ -392,6 +397,11 @@
     "name": "babel",
     "repo": "AmmarBasha2011/apl-babel",
     "title": "مكتبة babel: الترجمة والتدويل"
+  },
+  {
+    "name": "backrefs",
+    "repo": "AmmarBasha2011/apl-backrefs",
+    "title": "مكتبة backrefs للغة APL"
   },
   {
     "name": "backtrader",
@@ -873,6 +883,11 @@
     "title": "مكتبة construct للغة APL"
   },
   {
+    "name": "contextlib2",
+    "repo": "AmmarBasha2011/apl-contextlib2",
+    "title": "مكتبة contextlib2 للغة APL"
+  },
+  {
     "name": "control",
     "repo": "AmmarBasha2011/apl-control",
     "title": "مكتبة control للغة APL"
@@ -1143,6 +1158,11 @@
     "title": "مكتبة distro: توزيعة لينكس"
   },
   {
+    "name": "dj_database_url",
+    "repo": "AmmarBasha2011/apl-dj_database_url",
+    "title": "مكتبة dj_database_url للغة APL"
+  },
+  {
     "name": "django",
     "repo": "AmmarBasha2011/apl-django",
     "title": "مكتبة django للغة APL"
@@ -1251,6 +1271,11 @@
     "name": "dulwich",
     "repo": "AmmarBasha2011/apl-dulwich",
     "title": "مكتبة dulwich للغة APL"
+  },
+  {
+    "name": "dunamai",
+    "repo": "AmmarBasha2011/apl-dunamai",
+    "title": "مكتبة dunamai للغة APL"
   },
   {
     "name": "dvc",
@@ -1388,6 +1413,11 @@
     "title": "مكتبة exifread للغة APL"
   },
   {
+    "name": "expiringdict",
+    "repo": "AmmarBasha2011/apl-expiringdict",
+    "title": "مكتبة expiringdict للغة APL"
+  },
+  {
     "name": "extract_msg",
     "repo": "AmmarBasha2011/apl-extract_msg",
     "title": "مكتبة extract_msg للغة APL"
@@ -1461,6 +1491,11 @@
     "name": "fastparquet",
     "repo": "AmmarBasha2011/apl-fastparquet",
     "title": "مكتبة fastparquet للغة APL"
+  },
+  {
+    "name": "feedparser_sgmllib",
+    "repo": "AmmarBasha2011/apl-feedparser_sgmllib",
+    "title": "مكتبة feedparser_sgmllib للغة APL"
   },
   {
     "name": "filelock",
@@ -1668,6 +1703,11 @@
     "title": "مكتبة geocoder للغة APL"
   },
   {
+    "name": "geoip2",
+    "repo": "AmmarBasha2011/apl-geoip2",
+    "title": "مكتبة geoip2 للغة APL"
+  },
+  {
     "name": "geopandas",
     "repo": "AmmarBasha2011/apl-geopandas",
     "title": "مكتبة geopandas للغة APL"
@@ -1711,6 +1751,11 @@
     "name": "gitpython",
     "repo": "AmmarBasha2011/apl-gitpython",
     "title": "مكتبة gitpython: مستودعات git"
+  },
+  {
+    "name": "giturlparse",
+    "repo": "AmmarBasha2011/apl-giturlparse",
+    "title": "مكتبة giturlparse للغة APL"
   },
   {
     "name": "glfw",
@@ -2262,6 +2307,11 @@
     "title": "مكتبة jsonschema للغة APL"
   },
   {
+    "name": "junitparser",
+    "repo": "AmmarBasha2011/apl-junitparser",
+    "title": "مكتبة junitparser للغة APL"
+  },
+  {
     "name": "jupyter_client",
     "repo": "AmmarBasha2011/apl-jupyter_client",
     "title": "مكتبة jupyter_client للغة APL"
@@ -2670,6 +2720,11 @@
     "name": "minigrid",
     "repo": "AmmarBasha2011/apl-minigrid",
     "title": "مكتبة minigrid للغة APL"
+  },
+  {
+    "name": "minio",
+    "repo": "AmmarBasha2011/apl-minio",
+    "title": "مكتبة minio للغة APL"
   },
   {
     "name": "mir_eval",
@@ -3251,6 +3306,11 @@
     "title": "مكتبة pathlib للغة APL"
   },
   {
+    "name": "pathos",
+    "repo": "AmmarBasha2011/apl-pathos",
+    "title": "مكتبة pathos للغة APL"
+  },
+  {
     "name": "pathvalidate",
     "repo": "AmmarBasha2011/apl-pathvalidate",
     "title": "مكتبة pathvalidate للغة APL"
@@ -3754,6 +3814,11 @@
     "title": "مكتبة pydantic_graph للغة APL"
   },
   {
+    "name": "pydash",
+    "repo": "AmmarBasha2011/apl-pydash",
+    "title": "مكتبة pydash للغة APL"
+  },
+  {
     "name": "pydicom",
     "repo": "AmmarBasha2011/apl-pydicom",
     "title": "مكتبة pydicom للغة APL"
@@ -4149,6 +4214,11 @@
     "title": "مكتبة python_fasthtml للغة APL"
   },
   {
+    "name": "python_frontmatter",
+    "repo": "AmmarBasha2011/apl-python_frontmatter",
+    "title": "مكتبة python_frontmatter للغة APL"
+  },
+  {
     "name": "python_hcl2",
     "repo": "AmmarBasha2011/apl-python_hcl2",
     "title": "مكتبة python_hcl2 للغة APL"
@@ -4157,6 +4227,11 @@
     "name": "python_magic",
     "repo": "AmmarBasha2011/apl-python_magic",
     "title": "مكتبة python_magic للغة APL"
+  },
+  {
+    "name": "python_stdnum",
+    "repo": "AmmarBasha2011/apl-python_stdnum",
+    "title": "مكتبة python_stdnum للغة APL"
   },
   {
     "name": "python_xlib",
@@ -4631,6 +4706,11 @@
     "name": "simple_salesforce",
     "repo": "AmmarBasha2011/apl-simple_salesforce",
     "title": "مكتبة simple_salesforce للغة APL"
+  },
+  {
+    "name": "simpleeval",
+    "repo": "AmmarBasha2011/apl-simpleeval",
+    "title": "مكتبة simpleeval للغة APL"
   },
   {
     "name": "simpleitk",
