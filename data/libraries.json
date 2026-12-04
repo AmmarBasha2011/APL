@@ -85,6 +85,11 @@
     "title": "مكتبة aiokafka للغة APL"
   },
   {
+    "name": "aioquic",
+    "repo": "AmmarBasha2011/apl-aioquic",
+    "title": "مكتبة aioquic للغة APL"
+  },
+  {
     "name": "aioresponses",
     "repo": "AmmarBasha2011/apl-aioresponses",
     "title": "مكتبة aioresponses للغة APL"
@@ -1253,6 +1258,11 @@
     "title": "مكتبة docx: ملفات وورد"
   },
   {
+    "name": "docxtpl",
+    "repo": "AmmarBasha2011/apl-docxtpl",
+    "title": "مكتبة docxtpl للغة APL"
+  },
+  {
     "name": "doit",
     "repo": "AmmarBasha2011/apl-doit",
     "title": "مكتبة doit للغة APL"
@@ -1583,9 +1593,19 @@
     "title": "مكتبة flask_appbuilder للغة APL"
   },
   {
+    "name": "flask_caching",
+    "repo": "AmmarBasha2011/apl-flask_caching",
+    "title": "مكتبة flask_caching للغة APL"
+  },
+  {
     "name": "flask_login",
     "repo": "AmmarBasha2011/apl-flask_login",
     "title": "مكتبة flask_login: تسجيل الدخول لفلاسك"
+  },
+  {
+    "name": "flask_session",
+    "repo": "AmmarBasha2011/apl-flask_session",
+    "title": "مكتبة flask_session للغة APL"
   },
   {
     "name": "flatbuffers",
@@ -2537,6 +2557,11 @@
     "title": "مكتبة libsbml للغة APL"
   },
   {
+    "name": "libtmux",
+    "repo": "AmmarBasha2011/apl-libtmux",
+    "title": "مكتبة libtmux للغة APL"
+  },
+  {
     "name": "libusb1",
     "repo": "AmmarBasha2011/apl-libusb1",
     "title": "مكتبة libusb1 للغة APL"
@@ -2580,6 +2605,11 @@
     "name": "linearmodels",
     "repo": "AmmarBasha2011/apl-linearmodels",
     "title": "مكتبة linearmodels للغة APL"
+  },
+  {
+    "name": "lingua_language_detector",
+    "repo": "AmmarBasha2011/apl-lingua_language_detector",
+    "title": "مكتبة lingua_language_detector للغة APL"
   },
   {
     "name": "linode",
@@ -2792,9 +2822,19 @@
     "title": "مكتبة mir_eval للغة APL"
   },
   {
+    "name": "mirakuru",
+    "repo": "AmmarBasha2011/apl-mirakuru",
+    "title": "مكتبة mirakuru للغة APL"
+  },
+  {
     "name": "mistletoe",
     "repo": "AmmarBasha2011/apl-mistletoe",
     "title": "مكتبة mistletoe للغة APL"
+  },
+  {
+    "name": "mistral_common",
+    "repo": "AmmarBasha2011/apl-mistral_common",
+    "title": "مكتبة mistral_common للغة APL"
   },
   {
     "name": "mistralai",
@@ -2887,6 +2927,11 @@
     "title": "مكتبة moviepy: تحرير الفيديو"
   },
   {
+    "name": "mpire",
+    "repo": "AmmarBasha2011/apl-mpire",
+    "title": "مكتبة mpire للغة APL"
+  },
+  {
     "name": "mpmath",
     "repo": "AmmarBasha2011/apl-mpmath",
     "title": "مكتبة mpmath: رياضيات بدقة عالية"
@@ -2930,6 +2975,11 @@
     "name": "mujoco",
     "repo": "AmmarBasha2011/apl-mujoco",
     "title": "مكتبة mujoco للغة APL"
+  },
+  {
+    "name": "multimethod",
+    "repo": "AmmarBasha2011/apl-multimethod",
+    "title": "مكتبة multimethod للغة APL"
   },
   {
     "name": "music21",
@@ -3269,6 +3319,11 @@
     "name": "oracledb",
     "repo": "AmmarBasha2011/apl-oracledb",
     "title": "مكتبة oracledb للغة APL"
+  },
+  {
+    "name": "orderedmultidict",
+    "repo": "AmmarBasha2011/apl-orderedmultidict",
+    "title": "مكتبة orderedmultidict للغة APL"
   },
   {
     "name": "ormar",
@@ -3695,6 +3750,11 @@
     "title": "مكتبة prefect للغة APL"
   },
   {
+    "name": "premailer",
+    "repo": "AmmarBasha2011/apl-premailer",
+    "title": "مكتبة premailer للغة APL"
+  },
+  {
     "name": "prettytable",
     "repo": "AmmarBasha2011/apl-prettytable",
     "title": "مكتبة prettytable: جداول نصية جميلة"
@@ -3783,6 +3843,11 @@
     "name": "pulumi_kubernetes",
     "repo": "AmmarBasha2011/apl-pulumi_kubernetes",
     "title": "مكتبة pulumi_kubernetes للغة APL"
+  },
+  {
+    "name": "pure_sasl",
+    "repo": "AmmarBasha2011/apl-pure_sasl",
+    "title": "مكتبة pure_sasl للغة APL"
   },
   {
     "name": "puremagic",
@@ -4007,6 +4072,16 @@
     "name": "pyhanko",
     "repo": "AmmarBasha2011/apl-pyhanko",
     "title": "مكتبة pyhanko للغة APL"
+  },
+  {
+    "name": "pyhcl",
+    "repo": "AmmarBasha2011/apl-pyhcl",
+    "title": "مكتبة pyhcl للغة APL"
+  },
+  {
+    "name": "pyhumps",
+    "repo": "AmmarBasha2011/apl-pyhumps",
+    "title": "مكتبة pyhumps للغة APL"
   },
   {
     "name": "pyiceberg",
@@ -4613,6 +4688,11 @@
     "title": "مكتبة rope للغة APL"
   },
   {
+    "name": "rouge_score",
+    "repo": "AmmarBasha2011/apl-rouge_score",
+    "title": "مكتبة rouge_score للغة APL"
+  },
+  {
     "name": "rq",
     "repo": "AmmarBasha2011/apl-rq",
     "title": "مكتبة rq: طوابير Redis"
@@ -4941,6 +5021,11 @@
     "name": "snowballstemmer",
     "repo": "AmmarBasha2011/apl-snowballstemmer",
     "title": "مكتبة snowballstemmer للغة APL"
+  },
+  {
+    "name": "social_auth_core",
+    "repo": "AmmarBasha2011/apl-social_auth_core",
+    "title": "مكتبة social_auth_core للغة APL"
   },
   {
     "name": "socketio",
