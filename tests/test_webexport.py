@@ -60,10 +60,9 @@ embedded = html.unescape(re.search(r'<script id="apl-python" type="text/plain">(
 check("الـruntime مضمّن", "_apl_LazyMod" in embedded and "عدد_الأنوية" in embedded, embedded[:200])
 check("كود البرنامج مضمّن", "def جمع" in embedded, embedded[-400:])
 
-# الصفحة كبيرة: على ويندوز سطر الأوامر حده 32 ألف حرف (WinError 206)، فنكتبها ملف.
-embedded_file = work / "embedded_run.py"
-embedded_file.write_text(embedded, encoding="utf-8")
-run = subprocess.run([sys.executable, str(embedded_file)], capture_output=True, text=True,
+# الصفحة كبيرة: على ويندوز سطر الأوامر حده 32 ألف حرف (WinError 206)، فبنبعتها
+# على stdin وبنشغل بايثون بـ "-" بدل ما نحطها في سطر الأوامر.
+run = subprocess.run([sys.executable, "-"], input=embedded, capture_output=True, text=True,
                      encoding="utf-8", errors="replace", env=env, cwd=str(work), timeout=120)
 check("الكود المضمّن بيطبع زي البرنامج", run.returncode == 0 and "أهلاً من المتصفح" in clean(run.stdout)
       and "5" in clean(run.stdout), clean(run.stdout) + clean(run.stderr)[-400:])
