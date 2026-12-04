@@ -29,7 +29,9 @@ _TYPE_PATTERN = re.compile(r"(?<!\w)(" + "|".join(TYPE_ALIASES.keys()) + r")\s*\
 
 # Inline functions - الدوال المضمنة
 _INLINE_FUNCS = {"نطاق": "range", "طول": "len"}
-_INLINE_FUNC_PATTERN = re.compile("(" + "|".join(_INLINE_FUNCS.keys()) + r")\s*\(")
+# (?<!\w) مقصود: كلمة زي "اطلب" فيها "طلب" جواها، ومش عايزين alias
+# يمسك جزء من كلمة أطول ويطلّع اسم داخلي مش معرّف.
+_INLINE_FUNC_PATTERN = re.compile(r"(?<!\w)(" + "|".join(_INLINE_FUNCS.keys()) + r")\s*\(")
 
 # Method aliases - أسماء الدوال البديلة
 _METHOD_ALIASES = {
@@ -120,4 +122,4 @@ _IO_ALIASES = {
     "طلب": "_apl_fetch",
     "فتح": "open",
 }
-_IO_PATTERN = re.compile("(" + "|".join(_IO_ALIASES.keys()) + r")\s*\(")
+_IO_PATTERN = re.compile(r"(?<!\w)(" + "|".join(_IO_ALIASES.keys()) + r")\s*\(")
