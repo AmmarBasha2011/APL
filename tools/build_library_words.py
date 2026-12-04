@@ -38,6 +38,7 @@ def core_words() -> set[str]:
     from core.runner.interactive import KEYWORDS
     return (set(KEYWORDS) | set(patterns._INLINE_FUNCS)
             | set(patterns._LANGUAGE_LOGIC_WORDS)
+            | set(patterns._METHOD_ALIASES) | set(patterns._ATTRIBUTE_ALIASES)
             | {"صحيح", "نص", "عشري", "منطق"})
 
 

@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data" / "libraries.json"
 WORDS = ROOT / "data" / "library_words.json"
+SOURCES = ROOT / "data" / "library_word_sources.json"
 ARABIC_WORD = re.compile(r"^[\u0600-\u06FF][\u0600-\u06FF\s_0-9]*$")
 HAS_ARABIC = re.compile(r"[\u0600-\u06FF]")
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
@@ -41,6 +42,8 @@ def core_words():
     for table in ("_BUILTINS", "_TYPE_WORDS", "_GLOBAL_FUNCS"):
         words |= set(getattr(patterns, table, {}) or {})
     words |= set(getattr(patterns, "_LANGUAGE_LOGIC_WORDS", ()) or ())
+    words |= set(getattr(patterns, "_METHOD_ALIASES", {}) or {})
+    words |= set(getattr(patterns, "_ATTRIBUTE_ALIASES", {}) or {})
     words |= {"صحيح", "نص", "عشري", "منطق", "طول", "نطاق"}
     return words
 
@@ -83,6 +86,27 @@ def check(quiet=False):
         if repo and not REPO.match(str(repo)):
             errors.append(f"{where}: مستودع غلط {repo!r}")
     facts.append(f"الكتالوج: {len(catalog)} مكتبة، {len(names)} اسم مختلف")
+
+    # كل كلمة في الكتالوج لازم تكون موجودة فعلاً في المكتبة اللي الكتالوج بينسبها لها.
+    # data/library_word_sources.json هي الدليل: بيتولّد من المكتبات نفسها
+    # بـ tools/refresh_library_words.py، ووظيفة الفحص إنه يقارن الكتالوج بيه.
+    if WORDS.is_file():
+        if not SOURCES.is_file():
+            errors.append("مفيش ملف data/library_word_sources.json "
+                          "(شغّل python tools/refresh_library_words.py)")
+        else:
+            sources = load(SOURCES)
+            if not isinstance(sources, dict):
+                errors.append("data/library_word_sources.json لازم يبقى قاموس كلمة -> مكتبة")
+            else:
+                words = load(WORDS) if isinstance(load(WORDS), dict) else {}
+                missing = sorted(w for w, lib in words.items() if sources.get(w) != lib)
+                if missing:
+                    errors.append(
+                        f"{len(missing)} كلمة في الكتالوج مش موجودة في مكتبتها: "
+                        + ", ".join(missing[:10])
+                        + (" ..." if len(missing) > 10 else ""))
+                facts.append(f"كلمات الكتالوج متطابقة مع دليل المكتبات ({len(words)} كلمة)")
 
     if not WORDS.is_file():
         errors.append("مفيش ملف data/library_words.json")
