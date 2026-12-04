@@ -973,6 +973,11 @@
     "title": "مكتبة cytoolz للغة APL"
   },
   {
+    "name": "dacite",
+    "repo": "AmmarBasha2011/apl-dacite",
+    "title": "مكتبة dacite للغة APL"
+  },
+  {
     "name": "dagster",
     "repo": "AmmarBasha2011/apl-dagster",
     "title": "مكتبة dagster للغة APL"
@@ -1438,6 +1443,11 @@
     "title": "مكتبة fastavro للغة APL"
   },
   {
+    "name": "fastmcp",
+    "repo": "AmmarBasha2011/apl-fastmcp",
+    "title": "مكتبة fastmcp للغة APL"
+  },
+  {
     "name": "fastparquet",
     "repo": "AmmarBasha2011/apl-fastparquet",
     "title": "مكتبة fastparquet للغة APL"
@@ -1541,6 +1551,11 @@
     "name": "fractions",
     "repo": "AmmarBasha2011/apl-fractions",
     "title": "مكتبة fractions للغة APL"
+  },
+  {
+    "name": "freezegun",
+    "repo": "AmmarBasha2011/apl-freezegun",
+    "title": "مكتبة freezegun للغة APL"
   },
   {
     "name": "fsspec",
@@ -1821,6 +1836,11 @@
     "name": "grpclib",
     "repo": "AmmarBasha2011/apl-grpclib",
     "title": "مكتبة grpclib للغة APL"
+  },
+  {
+    "name": "gspread",
+    "repo": "AmmarBasha2011/apl-gspread",
+    "title": "مكتبة gspread للغة APL"
   },
   {
     "name": "guidance",
@@ -2337,6 +2357,11 @@
     "title": "مكتبة langchaincomm للغة APL"
   },
   {
+    "name": "langcodes",
+    "repo": "AmmarBasha2011/apl-langcodes",
+    "title": "مكتبة langcodes للغة APL"
+  },
+  {
     "name": "langdetect",
     "repo": "AmmarBasha2011/apl-langdetect",
     "title": "مكتبة langdetect: كشف لغة النص"
@@ -2525,6 +2550,11 @@
     "name": "marshmallow",
     "repo": "AmmarBasha2011/apl-marshmallow",
     "title": "مكتبة marshmallow: تسلسل وتحقق الكائنات"
+  },
+  {
+    "name": "mashumaro",
+    "repo": "AmmarBasha2011/apl-mashumaro",
+    "title": "مكتبة mashumaro للغة APL"
   },
   {
     "name": "math",
@@ -3116,6 +3146,11 @@
     "title": "مكتبة outlines للغة APL"
   },
   {
+    "name": "packageurl_python",
+    "repo": "AmmarBasha2011/apl-packageurl_python",
+    "title": "مكتبة packageurl_python للغة APL"
+  },
+  {
     "name": "packaging",
     "repo": "AmmarBasha2011/apl-packaging",
     "title": "مكتبة packaging للغة APL"
@@ -3445,6 +3480,11 @@
     "title": "مكتبة pony: ORM بايثوني"
   },
   {
+    "name": "postgrest",
+    "repo": "AmmarBasha2011/apl-postgrest",
+    "title": "مكتبة postgrest للغة APL"
+  },
+  {
     "name": "posthog",
     "repo": "AmmarBasha2011/apl-posthog",
     "title": "مكتبة posthog للغة APL"
@@ -3575,6 +3615,11 @@
     "title": "مكتبة py7zr للغة APL"
   },
   {
+    "name": "py_serializable",
+    "repo": "AmmarBasha2011/apl-py_serializable",
+    "title": "مكتبة py_serializable للغة APL"
+  },
+  {
     "name": "pyairtable",
     "repo": "AmmarBasha2011/apl-pyairtable",
     "title": "مكتبة pyairtable للغة APL"
@@ -3630,6 +3675,11 @@
     "title": "مكتبة pycomm3 للغة APL"
   },
   {
+    "name": "pycountry",
+    "repo": "AmmarBasha2011/apl-pycountry",
+    "title": "مكتبة pycountry للغة APL"
+  },
+  {
     "name": "pycparser",
     "repo": "AmmarBasha2011/apl-pycparser",
     "title": "مكتبة pycparser للغة APL"
@@ -3647,6 +3697,11 @@
     "requires": [
       "pydantic"
     ]
+  },
+  {
+    "name": "pydantic_ai_slim",
+    "repo": "AmmarBasha2011/apl-pydantic_ai_slim",
+    "title": "مكتبة pydantic_ai_slim للغة APL"
   },
   {
     "name": "pydantic_core",
@@ -4202,6 +4257,11 @@
     "name": "raylib",
     "repo": "AmmarBasha2011/apl-raylib",
     "title": "مكتبة raylib للغة APL"
+  },
+  {
+    "name": "rdflib",
+    "repo": "AmmarBasha2011/apl-rdflib",
+    "title": "مكتبة rdflib للغة APL"
   },
   {
     "name": "rdkit",
@@ -4783,6 +4843,11 @@
     "title": "مكتبة stomp للغة APL"
   },
   {
+    "name": "storage3",
+    "repo": "AmmarBasha2011/apl-storage3",
+    "title": "مكتبة storage3 للغة APL"
+  },
+  {
     "name": "storedeep",
     "repo": "AmmarBasha2011/apl-storedeep",
     "title": "مكتبة storedeep للغة APL"
@@ -4796,6 +4861,11 @@
     "name": "streamlit",
     "repo": "AmmarBasha2011/apl-streamlit",
     "title": "مكتبة streamlit: تطبيقات البيانات"
+  },
+  {
+    "name": "strenum",
+    "repo": "AmmarBasha2011/apl-strenum",
+    "title": "مكتبة strenum للغة APL"
   },
   {
     "name": "string",
