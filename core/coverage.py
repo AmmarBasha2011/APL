@@ -131,7 +131,9 @@ def merge(cover_dir):
         except (OSError, ValueError):
             continue
         for filename, lines in data.items():
-            target = merged.setdefault(os.path.abspath(filename), {})
+            # realpath مش abspath: على ماك /var بيبقى /private/var، فمسار
+            # واحد بيطلع بشكلين والقارئ بيدوّر بمفتاح تاني ومش بيجيبه.
+            target = merged.setdefault(os.path.realpath(filename), {})
             for lineno, hits in lines.items():
                 try:
                     target[int(lineno)] = target.get(int(lineno), 0) + int(hits)
