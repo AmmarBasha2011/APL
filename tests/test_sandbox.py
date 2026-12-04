@@ -56,7 +56,7 @@ check("الكتابة جوه المجلد مسموحة", policy.may_write(work /
 check("الكتابة بره ممنوعة", not policy.may_write(Path("/etc/passwd")))
 check("مجلد فرعي جوه مسموح", policy.may_write(work / "داخل" / "b.txt"))
 check("مسار فاضي مسموح", policy.may_write(""))
-check("/dev/null مسموح", policy.may_write("/dev/null"))
+check("ملف النظام /dev/null مسموح", policy.may_write(os.devnull))
 check("--كتابة بتفتح كل حاجة", sandbox.Policy(write_roots=[work], allow_write=True).may_write("/etc/x"))
 check("وضع الكتابة w", sandbox._write_intent("w", None))
 check("وضع القراءة r", not sandbox._write_intent("r", None))
@@ -75,8 +75,13 @@ check("برنامج سليم = 0", done.returncode == 0, text + clean(done.stder
 check("برنامج سليم بيطبع", "جوه الرمل" in text, text)
 check("بيقول مجلد التشغيل", "مجلد التشغيل" in text, text)
 
+def apl_path(path):
+    """مسار جوه نص APL: كل شرطة مزدوجة، عشان مسار ويندوز فيه \\a و\\b وغيرهم."""
+    return str(path).replace("\\", "\\\\")
+
+
 outside = work / "بره.txt"
-bad = program("خطر.apl", f'اكتب("{outside}", "خطر")\nاطبع("كتبت")\n')
+bad = program("خطر.apl", f'اكتب("{apl_path(outside)}", "خطر")\nاطبع("كتبت")\n')
 done = run_cli("شغل", str(bad), "--رمل")
 text = clean(done.stdout + done.stderr)
 check("كتابة بره = 7", done.returncode == 7, text)
@@ -101,7 +106,7 @@ done = run_cli("شغل", str(net), "--رمل", "--نت")
 text = clean(done.stdout + done.stderr)
 check("--نت مابيمنعش الشبكة", done.returncode != 7, text)
 
-write_flag = program("كتابة.apl", f'اكتب("{outside}", "مسموح")\n')
+write_flag = program("كتابة.apl", f'اكتب("{apl_path(outside)}", "مسموح")\n')
 done = run_cli("شغل", str(write_flag), "--رمل", "--كتابة")
 text = clean(done.stdout + done.stderr)
 check("--كتابة بتسمح بالكتابة بره", done.returncode == 0 and outside.is_file(), text)
