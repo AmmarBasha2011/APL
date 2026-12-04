@@ -105,6 +105,17 @@ check("من() is still isinstance", "isinstance(" in transpile_line('لو من(�
 check("a name ending in من is left alone", "آisinstance" not in transpile_line('اطبع آمن("س")'),
       transpile_line('اطبع آمن("س")'))
 
+# نفس الفكرة لكلمات الإدخال/الإخراج: "اطلب" كلمة مكتبة requests، وجواها "طلب"
+# اللي بتتقابل لـ_apl_fetch. قبل كده كانت بتطلع "ا_apl_fetch" واسم مش معرّف.
+library_call = transpile_line('رد = اطلب("get", "u")')
+check("a library word ending in طلب is left alone", "_apl_fetch" not in library_call, library_call)
+check("طلب() itself is still fetch", "_apl_fetch(" in transpile_line('رد = طلب("u")'),
+      transpile_line('رد = طلب("u")'))
+check("اقرأ() is still read", "_apl_read(" in transpile_line('س = اقرأ("f")'),
+      transpile_line('س = اقرأ("f")'))
+check("ادخل() is still input", "input(" in transpile_line('س = ادخل("؟ ")'),
+      transpile_line('س = ادخل("؟ ")'))
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} فشل: " + ", ".join(FAILURES))
