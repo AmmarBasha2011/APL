@@ -344,6 +344,11 @@
     "title": "مكتبة azure_mgmt_datafactory للغة APL"
   },
   {
+    "name": "azure_mgmt_keyvault",
+    "repo": "AmmarBasha2011/apl-azure_mgmt_keyvault",
+    "title": "مكتبة azure_mgmt_keyvault للغة APL"
+  },
+  {
     "name": "azure_mgmt_network",
     "repo": "AmmarBasha2011/apl-azure_mgmt_network",
     "title": "مكتبة azure_mgmt_network للغة APL"
@@ -1236,6 +1241,11 @@
     "name": "enum",
     "repo": "AmmarBasha2011/apl-enum",
     "title": "مكتبة enum للغة APL"
+  },
+  {
+    "name": "erfa",
+    "repo": "AmmarBasha2011/apl-erfa",
+    "title": "مكتبة erfa للغة APL"
   },
   {
     "name": "eth_account",
@@ -2370,6 +2380,11 @@
     "name": "matminer",
     "repo": "AmmarBasha2011/apl-matminer",
     "title": "مكتبة matminer للغة APL"
+  },
+  {
+    "name": "matplotlib",
+    "repo": "AmmarBasha2011/apl-matplotlib",
+    "title": "مكتبة matplotlib للغة APL"
   },
   {
     "name": "matplotlib_ext",
@@ -3834,6 +3849,11 @@
     "title": "مكتبة python_xlib للغة APL"
   },
   {
+    "name": "pythreejs",
+    "repo": "AmmarBasha2011/apl-pythreejs",
+    "title": "مكتبة pythreejs للغة APL"
+  },
+  {
     "name": "pytube",
     "repo": "AmmarBasha2011/apl-pytube",
     "title": "مكتبة pytube للغة APL"
@@ -4133,6 +4153,11 @@
     "title": "مكتبة scrapy: استخراج بيانات الويب"
   },
   {
+    "name": "sdl2",
+    "repo": "AmmarBasha2011/apl-sdl2",
+    "title": "مكتبة sdl2 للغة APL"
+  },
+  {
     "name": "seaborn",
     "repo": "AmmarBasha2011/apl-seaborn",
     "title": "مكتبة seaborn: رسوم إحصائية"
@@ -4296,6 +4321,11 @@
     "name": "sklearn",
     "repo": "AmmarBasha2011/apl-sklearn",
     "title": "مكتبة sklearn: تعلم الآلة"
+  },
+  {
+    "name": "sknetwork",
+    "repo": "AmmarBasha2011/apl-sknetwork",
+    "title": "مكتبة sknetwork للغة APL"
   },
   {
     "name": "skopt",
@@ -4473,6 +4503,11 @@
     "title": "مكتبة statistics للغة APL"
   },
   {
+    "name": "statsmodels",
+    "repo": "AmmarBasha2011/apl-statsmodels",
+    "title": "مكتبة statsmodels للغة APL"
+  },
+  {
     "name": "statsmodels_ext",
     "repo": "AmmarBasha2011/apl-statsmodels_ext",
     "title": "مكتبة statsmodels_ext للغة APL"
@@ -4523,6 +4558,11 @@
     "title": "مكتبة string للغة APL"
   },
   {
+    "name": "stripe",
+    "repo": "AmmarBasha2011/apl-stripe",
+    "title": "مكتبة stripe للغة APL"
+  },
+  {
     "name": "structlog",
     "repo": "AmmarBasha2011/apl-structlog",
     "title": "مكتبة structlog للغة APL"
@@ -4556,6 +4596,11 @@
     "name": "svgwrite",
     "repo": "AmmarBasha2011/apl-svgwrite",
     "title": "مكتبة svgwrite: رسم SVG"
+  },
+  {
+    "name": "sympy",
+    "repo": "AmmarBasha2011/apl-sympy",
+    "title": "مكتبة sympy للغة APL"
   },
   {
     "name": "sympy_ext",
