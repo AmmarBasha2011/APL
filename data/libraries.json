@@ -60,6 +60,11 @@
     "title": "مكتبة aiobotocore للغة APL"
   },
   {
+    "name": "aiofile",
+    "repo": "AmmarBasha2011/apl-aiofile",
+    "title": "مكتبة aiofile للغة APL"
+  },
+  {
     "name": "aiofiles",
     "repo": "AmmarBasha2011/apl-aiofiles",
     "title": "مكتبة aiofiles: ملفات غير متزامنة"
@@ -499,6 +504,11 @@
     "title": "مكتبة boltons: أدوات بايثون إضافية"
   },
   {
+    "name": "boolean_py",
+    "repo": "AmmarBasha2011/apl-boolean_py",
+    "title": "مكتبة boolean_py للغة APL"
+  },
+  {
     "name": "borb",
     "repo": "AmmarBasha2011/apl-borb",
     "title": "مكتبة borb للغة APL"
@@ -537,6 +547,11 @@
     "name": "bqplot",
     "repo": "AmmarBasha2011/apl-bqplot",
     "title": "مكتبة bqplot للغة APL"
+  },
+  {
+    "name": "bracex",
+    "repo": "AmmarBasha2011/apl-bracex",
+    "title": "مكتبة bracex للغة APL"
   },
   {
     "name": "braintree",
@@ -2467,6 +2482,11 @@
     "title": "مكتبة markdown_it: محلل ماركداون"
   },
   {
+    "name": "markdownify",
+    "repo": "AmmarBasha2011/apl-markdownify",
+    "title": "مكتبة markdownify للغة APL"
+  },
+  {
     "name": "markupsafe",
     "repo": "AmmarBasha2011/apl-markupsafe",
     "title": "مكتبة markupsafe: نصوص HTML الآمنة"
@@ -2680,6 +2700,11 @@
     "name": "msprime",
     "repo": "AmmarBasha2011/apl-msprime",
     "title": "مكتبة msprime للغة APL"
+  },
+  {
+    "name": "msrest",
+    "repo": "AmmarBasha2011/apl-msrest",
+    "title": "مكتبة msrest للغة APL"
   },
   {
     "name": "mss",
@@ -3877,6 +3902,11 @@
     "name": "pyresample",
     "repo": "AmmarBasha2011/apl-pyresample",
     "title": "مكتبة pyresample للغة APL"
+  },
+  {
+    "name": "pyright",
+    "repo": "AmmarBasha2011/apl-pyright",
+    "title": "مكتبة pyright للغة APL"
   },
   {
     "name": "pyro",
