@@ -12,16 +12,19 @@ import sys
 import traceback
 import urllib.parse
 from pathlib import Path
+from core.homedir import home as _user_home
 
 REPO_ISSUES = "https://github.com/AmmarBasha2011/APL/issues/new"
 MAX_BODY = 3500
 
 
 def home():
-    return Path(os.environ.get("APL_HOME", str(Path.home() / ".apl")))
+    return Path(os.environ.get("APL_HOME") or (_user_home() / ".apl"))
 
 
 def path_file():
+    # جوه مجلد APL مش مجلد البيت مباشرة، عشان APL_HOME يعزل السجل
+    # (الاختبارات والتركيبات المنفصلة مابقتش تشوف عطل من جهاز تاني).
     return home() / "last-crash.json"
 
 

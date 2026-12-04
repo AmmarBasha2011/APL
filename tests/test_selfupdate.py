@@ -119,7 +119,14 @@ def run_cli(*args):
                           encoding="utf-8", errors="replace", env=env, cwd=str(work), timeout=120)
 
 
-api = make_release("v1.0.0-alpha.99", {"APL-linux.deb": b"APL-BINARY", "APL-windows.msi": b"APL-BINARY"})
+# كل الأنظمة ليها ملف في الإصدار التجريبي، والاختبار بيتوقّع اللي بتاع جهازه:
+# قبل كده كان بيفترض لينكس، فكان بيفشل على ماك وويندوز.
+PLATFORM = su.platform_key()
+ASSET = {"linux": "APL-linux.deb", "windows": "APL-windows.msi",
+         "macos-arm64": "APL-macos-arm64.pkg", "macos-intel": "APL-macos-intel.pkg"}[PLATFORM]
+ALL_ASSETS = {name: b"APL-BINARY" for name in
+              ("APL-linux.deb", "APL-windows.msi", "APL-macos-arm64.pkg", "APL-macos-intel.pkg")}
+api = make_release("v1.0.0-alpha.99", dict(ALL_ASSETS))
 env["APL_UPDATE_API"] = api.as_uri()
 
 done = run_cli("تحديث")
@@ -135,13 +142,13 @@ out = work / "تنزيل"
 done = run_cli("تحديث", "--نزّل", "--خرج", str(out))
 text = clean(done.stdout)
 check("--نزّل بيرجع 0", done.returncode == 0, text + done.stderr)
-check("الملف اتنزّل", (out / "APL-linux.deb").is_file(), list(out.iterdir()) if out.exists() else "")
+check("الملف اتنزّل", (out / ASSET).is_file(), list(out.iterdir()) if out.exists() else "")
 check("البصمة اتأكدت", "البصمة مطابقة" in text, text)
-check("بيقول تشغّل الملف إزاي", "dpkg" in text, text)
+check("بيقول تشغّل الملف إزاي", ASSET in text or "dpkg" in text or "تثبيت" in text, text)
 
 # بصمة غلط: الملف لازم يتمسح
-(out / "APL-linux.deb").unlink()
-(work / "APL-linux.deb").write_bytes(b"TAMPERED!!")
+(out / ASSET).unlink()
+(work / ASSET).write_bytes(b"TAMPERED!!")
 bad = work / "bad.json"
 rows = json.loads(api.read_text(encoding="utf-8"))
 bad.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
@@ -149,7 +156,7 @@ env["APL_UPDATE_API"] = bad.as_uri()
 done = run_cli("تحديث", "--نزّل", "--خرج", str(out))
 text = clean(done.stdout)
 check("بصمة غلط = فشل", done.returncode == 2, text + done.stderr)
-check("بصمة غلط بتمسح الملف", not (out / "APL-linux.deb").exists(), text)
+check("بصمة غلط بتمسح الملف", not (out / ASSET).exists(), text)
 
 # إصدار مالوش ملف للنظام: جهاز ويندوز بس فيه لينكس
 make_release("v1.0.0-alpha.99", {"APL-linux.deb": b"APL-BINARY", "APL-windows.msi": b"APL-BINARY"})

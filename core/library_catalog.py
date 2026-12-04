@@ -13,16 +13,18 @@ import os
 import sys
 import time
 from pathlib import Path
+from core.homedir import home as _user_home
 
 URL = "https://raw.githubusercontent.com/AmmarBasha2011/APL/main/data/libraries.json"
 TTL = 3600
 
 
 def home():
-    return Path(os.environ.get("APL_HOME", str(Path.home() / ".apl")))
+    return Path(os.environ.get("APL_HOME") or (_user_home() / ".apl"))
 
 
 def cache_path():
+    # جوه مجلد APL: APL_HOME بيعزل الكاش، والاختبارات مابقتش تقرا كاش الجهاز.
     return home() / "libraries-index.json"
 
 

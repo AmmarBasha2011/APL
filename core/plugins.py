@@ -25,13 +25,14 @@ import importlib.util
 import shutil
 import sys
 from pathlib import Path
+from core.homedir import home as _user_home
 
 
 def folder() -> Path:
     """مجلد الملحقات (بيتعمل لو مش موجود)."""
     import os
-    home = Path(os.environ.get('APL_HOME', str(Path.home() / '.apl')))
-    path = home / 'plugins'
+    base = Path(os.environ.get('APL_HOME') or (_user_home() / '.apl'))
+    path = base / 'plugins'
     path.mkdir(parents=True, exist_ok=True)
     return path
 

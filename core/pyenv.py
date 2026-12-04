@@ -22,6 +22,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from core.homedir import home as _user_home
 
 #: The Python APL ships with. The single-file program is built with the same
 #: version, so compiled packages installed here load inside it.
@@ -30,7 +31,7 @@ RELEASES = 'https://api.github.com/repos/astral-sh/python-build-standalone/relea
 
 
 def home() -> Path:
-    return Path(os.environ.get('APL_HOME') or (Path.home() / '.apl'))
+    return Path(os.environ.get('APL_HOME') or (_user_home() / '.apl'))
 
 
 def site_dir() -> Path:
