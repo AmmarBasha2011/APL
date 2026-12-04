@@ -155,7 +155,7 @@
     },
     {
       "path": "core/library_words.py",
-      "bytes": 1574
+      "bytes": 2201
     },
     {
       "path": "core/notebook.py",
@@ -215,7 +215,7 @@
     },
     {
       "path": "core/runner/execution.py",
-      "bytes": 10016
+      "bytes": 11441
     },
     {
       "path": "core/runner/fastpath.py",
@@ -306,6 +306,6 @@
       "bytes": 52149
     }
   ],
-  "total_bytes": 877640,
-  "sha256": "9033b17e461815d0f8e72caafd1af44732a1ea98039ae783b9d046c9f9c972b8"
+  "total_bytes": 879692,
+  "sha256": "e35da65ea6cdecd243602a9594985f271de38dc27bff6156cbecc5dde639018b"
 }

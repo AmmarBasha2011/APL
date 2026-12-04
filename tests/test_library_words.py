@@ -9,6 +9,7 @@ Usage:  python tests/test_library_words.py
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import tempfile
@@ -39,7 +40,11 @@ def run(program: str):
     work = Path(tempfile.mkdtemp(prefix="apl-words-"))
     path = work / "program.apl"
     path.write_text(program, encoding="utf-8")
-    result = subprocess.run([sys.executable, str(APL), "شغل", str(path)],
+    # مجلد معزول: مكتبة مثبتة على الجهاز بتغيّر الرسالة (لو مثبتة مفيش داعي
+    # نقول سطّبها)، والاختبار لازم يشوف حالة "مش متسطبة".
+    env = {**os.environ, "APL_HOME": str(work / "home"), "HOME": str(work / "home"),
+           "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+    result = subprocess.run([sys.executable, str(APL), "شغل", str(path)], env=env,
                             capture_output=True, text=True, encoding="utf-8", timeout=60)
     return result, (result.stderr or result.stdout).replace("\u202b", "").replace("\u202c", "")
 
@@ -62,6 +67,22 @@ def main() -> int:
 
     result, text = run("اللستة = [1]\nاللستة.ألحق(2)\n")
     check("a missing library method names its library", "apl-advanced" in text, text)
+
+    # مكتبة متسطبة: الرسالة بتبقى "ناديها بأقواس"، مش "سطّبها".
+    from core import library_words
+    real = library_words.installed
+    try:
+        library_words.installed = lambda name: True
+        check("an installed library stops the install hint", library_words.hint("جذر") == "",
+              library_words.hint("جذر"))
+        library_words.installed = lambda name: False
+        check("a missing library still gets the install hint",
+              "عمار مكتبة تحميل" in library_words.hint("جذر"), library_words.hint("جذر"))
+    finally:
+        library_words.installed = real
+
+    from core.runner.execution import library_word_owner
+    check("a word nobody defines has no library owner", library_word_owner("زززززز") is None)
 
     result, text = run("المتغير مجموع = 5\nاطبع(مجموعع)\n")
     check("a plain typo still suggests the nearby name", "هل تقصد" in text, text)

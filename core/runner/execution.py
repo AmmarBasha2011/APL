@@ -54,6 +54,31 @@ _IMPORT_NAMES = {
 }
 
 
+def library_word_owner(name):
+    """(اسم المكتبة, الهدف في Python) لو الاسم ده كلمة في مكتبة مثبتة، وإلا None.
+
+    بتفرق في رسالة الخطأ: "متغير غير معروف" مش helpful لو الاسم كلمة مكتبة
+    اتنسى يناديها بأقواس.
+    """
+    try:
+        from core.libraries import registry
+        entries = registry.ENTRIES
+    except Exception:  # noqa: BLE001 - مفيش مكتبات مثبتة؟ مفيش داعي للفحص
+        return None
+    for entry in entries:
+        try:
+            mod = registry.module(entry)
+        except Exception:  # noqa: BLE001 - مكتبة مكسورة متوقفش رسالة الخطأ
+            continue
+        for attr in dir(mod):
+            if not attr.isupper():
+                continue
+            table = getattr(mod, attr, None)
+            if isinstance(table, dict) and isinstance(table.get(name), str):
+                return entry.get('name', ''), table[name]
+    return None
+
+
 def diagnostic(error, compilation=None, source='', filename='<apl>'):
     import difflib
     from core.runner.errors import describe, fix_hint
@@ -74,6 +99,11 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
     if not isinstance(error, SyntaxError) or column == 1:
         column = len(excerpt) - len(excerpt.lstrip()) + 1
     hint = fix_hint(error)
+    if isinstance(error, NameError) and error.name:
+        owner = library_word_owner(error.name)
+        if owner:
+            hint = (f"الحل: «{error.name}» كلمة من مكتبة {owner[0]}، وبتتنادى زي الدالة: "
+                    f"{error.name}(...). الحل هنا إنك تناديها بأقواس أو تسند ناتج النداء لمتغير.")
     text = f'APL-{type(error).__name__}: {filename}:{line}:{column}\n{describe(error)}\n'
     if hint:
         text += hint + '\n'

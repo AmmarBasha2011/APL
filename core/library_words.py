@@ -37,10 +37,25 @@ def library_for(word: str) -> str | None:
     return found if isinstance(found, str) and found else None
 
 
+def installed(library: str) -> bool:
+    """هل المكتبة دي متسطبة عند المستخدم؟"""
+    try:
+        from core.apps import store
+        return library in set(store.installed())
+    except Exception:  # noqa: BLE001 - لو معرفناش، بنكمل بالافتراض إنها مش متسطبة
+        return False
+
+
 def hint(word: str) -> str:
-    """One Arabic line naming the library that provides the word, or ''."""
+    """One Arabic line naming the library that provides the word, or ''.
+
+    لو المكتبة متسطبة، الكلمة معروفة والرسالة دي مش مكانها: المشكلة بقت إن
+    الكلمة اتكتبت من غير أقواس، ورسالة تانية بتقول ده.
+    """
     library = library_for(word)
     if not library:
+        return ''
+    if installed(library):
         return ''
     return (f'الكلمة "{word}" من مكتبة apl-{library}. '
             f'سطّبها بـ: عمار مكتبة تحميل {library}')
