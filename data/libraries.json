@@ -9683,5 +9683,375 @@
     "name": "ruamel_yaml_jinja2",
     "repo": "AmmarBasha2011/apl-ruamel_yaml_jinja2",
     "title": "مكتبة ruamel للغة APL"
+  },
+  {
+    "name": "partialjson",
+    "repo": "AmmarBasha2011/apl-partialjson",
+    "title": "مكتبة partialjson للغة APL"
+  },
+  {
+    "name": "httpx_oauth",
+    "repo": "AmmarBasha2011/apl-httpx_oauth",
+    "title": "مكتبة httpx_oauth للغة APL"
+  },
+  {
+    "name": "httpie",
+    "repo": "AmmarBasha2011/apl-httpie",
+    "title": "مكتبة httpie للغة APL"
+  },
+  {
+    "name": "llama_index_readers_llama_parse",
+    "repo": "AmmarBasha2011/apl-llama_index_readers_llama_parse",
+    "title": "مكتبة llama_index للغة APL"
+  },
+  {
+    "name": "pycrdt_store",
+    "repo": "AmmarBasha2011/apl-pycrdt_store",
+    "title": "مكتبة pycrdt للغة APL"
+  },
+  {
+    "name": "psycopg2_pool",
+    "repo": "AmmarBasha2011/apl-psycopg2_pool",
+    "title": "مكتبة psycopg2_pool للغة APL"
+  },
+  {
+    "name": "axiom_py",
+    "repo": "AmmarBasha2011/apl-axiom_py",
+    "title": "مكتبة axiom_py للغة APL"
+  },
+  {
+    "name": "pyecharts",
+    "repo": "AmmarBasha2011/apl-pyecharts",
+    "title": "مكتبة pyecharts للغة APL"
+  },
+  {
+    "name": "bashkit",
+    "repo": "AmmarBasha2011/apl-bashkit",
+    "title": "مكتبة bashkit للغة APL"
+  },
+  {
+    "name": "python_mimeparse",
+    "repo": "AmmarBasha2011/apl-python_mimeparse",
+    "title": "مكتبة mimeparse للغة APL"
+  },
+  {
+    "name": "pandas_flavor",
+    "repo": "AmmarBasha2011/apl-pandas_flavor",
+    "title": "مكتبة pandas_flavor للغة APL"
+  },
+  {
+    "name": "wikipedia",
+    "repo": "AmmarBasha2011/apl-wikipedia",
+    "title": "مكتبة wikipedia للغة APL"
+  },
+  {
+    "name": "empy",
+    "repo": "AmmarBasha2011/apl-empy",
+    "title": "مكتبة em للغة APL"
+  },
+  {
+    "name": "pyjsparser",
+    "repo": "AmmarBasha2011/apl-pyjsparser",
+    "title": "مكتبة pyjsparser للغة APL"
+  },
+  {
+    "name": "logzio_python_handler",
+    "repo": "AmmarBasha2011/apl-logzio_python_handler",
+    "title": "مكتبة logzio للغة APL"
+  },
+  {
+    "name": "git_remote_s3",
+    "repo": "AmmarBasha2011/apl-git_remote_s3",
+    "title": "مكتبة git_remote_s3 للغة APL"
+  },
+  {
+    "name": "adrf",
+    "repo": "AmmarBasha2011/apl-adrf",
+    "title": "مكتبة adrf للغة APL"
+  },
+  {
+    "name": "amqpstorm",
+    "repo": "AmmarBasha2011/apl-amqpstorm",
+    "title": "مكتبة amqpstorm للغة APL"
+  },
+  {
+    "name": "ipaddr",
+    "repo": "AmmarBasha2011/apl-ipaddr",
+    "title": "مكتبة ipaddr للغة APL"
+  },
+  {
+    "name": "betterproto2",
+    "repo": "AmmarBasha2011/apl-betterproto2",
+    "title": "مكتبة betterproto2 للغة APL"
+  },
+  {
+    "name": "markdown_graphviz_inline",
+    "repo": "AmmarBasha2011/apl-markdown_graphviz_inline",
+    "title": "مكتبة markdown_inline_graphviz للغة APL"
+  },
+  {
+    "name": "structlog_gcp",
+    "repo": "AmmarBasha2011/apl-structlog_gcp",
+    "title": "مكتبة structlog_gcp للغة APL"
+  },
+  {
+    "name": "djangorestframework_camel_case",
+    "repo": "AmmarBasha2011/apl-djangorestframework_camel_case",
+    "title": "مكتبة djangorestframework_camel_case للغة APL"
+  },
+  {
+    "name": "pygelf",
+    "repo": "AmmarBasha2011/apl-pygelf",
+    "title": "مكتبة pygelf للغة APL"
+  },
+  {
+    "name": "countryinfo",
+    "repo": "AmmarBasha2011/apl-countryinfo",
+    "title": "مكتبة countryinfo للغة APL"
+  },
+  {
+    "name": "reverse_geocode",
+    "repo": "AmmarBasha2011/apl-reverse_geocode",
+    "title": "مكتبة reverse_geocode للغة APL"
+  },
+  {
+    "name": "pytype",
+    "repo": "AmmarBasha2011/apl-pytype",
+    "title": "مكتبة pytype للغة APL"
+  },
+  {
+    "name": "scikit_rf",
+    "repo": "AmmarBasha2011/apl-scikit_rf",
+    "title": "مكتبة skrf للغة APL"
+  },
+  {
+    "name": "pyenchant",
+    "repo": "AmmarBasha2011/apl-pyenchant",
+    "title": "مكتبة enchant للغة APL"
+  },
+  {
+    "name": "rangehttpserver",
+    "repo": "AmmarBasha2011/apl-rangehttpserver",
+    "title": "مكتبة RangeHTTPServer للغة APL"
+  },
+  {
+    "name": "tailscale",
+    "repo": "AmmarBasha2011/apl-tailscale",
+    "title": "مكتبة tailscale للغة APL"
+  },
+  {
+    "name": "django_multiselectfield",
+    "repo": "AmmarBasha2011/apl-django_multiselectfield",
+    "title": "مكتبة multiselectfield للغة APL"
+  },
+  {
+    "name": "cosmic_ray",
+    "repo": "AmmarBasha2011/apl-cosmic_ray",
+    "title": "مكتبة cosmic_ray للغة APL"
+  },
+  {
+    "name": "pyserial_asyncio",
+    "repo": "AmmarBasha2011/apl-pyserial_asyncio",
+    "title": "مكتبة serial_asyncio للغة APL"
+  },
+  {
+    "name": "microsoft_teams_apps",
+    "repo": "AmmarBasha2011/apl-microsoft_teams_apps",
+    "title": "مكتبة microsoft_teams للغة APL"
+  },
+  {
+    "name": "daytona_sdk",
+    "repo": "AmmarBasha2011/apl-daytona_sdk",
+    "title": "مكتبة daytona_sdk للغة APL"
+  },
+  {
+    "name": "postgres",
+    "repo": "AmmarBasha2011/apl-postgres",
+    "title": "مكتبة postgres للغة APL"
+  },
+  {
+    "name": "importlab",
+    "repo": "AmmarBasha2011/apl-importlab",
+    "title": "مكتبة importlab للغة APL"
+  },
+  {
+    "name": "univers",
+    "repo": "AmmarBasha2011/apl-univers",
+    "title": "مكتبة univers للغة APL"
+  },
+  {
+    "name": "tls_client",
+    "repo": "AmmarBasha2011/apl-tls_client",
+    "title": "مكتبة tls_client للغة APL"
+  },
+  {
+    "name": "py_openapi_schema_to_json_schema",
+    "repo": "AmmarBasha2011/apl-py_openapi_schema_to_json_schema",
+    "title": "مكتبة openapi_schema_to_json_schema للغة APL"
+  },
+  {
+    "name": "fickling",
+    "repo": "AmmarBasha2011/apl-fickling",
+    "title": "مكتبة fickling للغة APL"
+  },
+  {
+    "name": "streamlit_aggrid",
+    "repo": "AmmarBasha2011/apl-streamlit_aggrid",
+    "title": "مكتبة st_aggrid للغة APL"
+  },
+  {
+    "name": "fvcore",
+    "repo": "AmmarBasha2011/apl-fvcore",
+    "title": "مكتبة fvcore للغة APL"
+  },
+  {
+    "name": "keyrings_cryptfile",
+    "repo": "AmmarBasha2011/apl-keyrings_cryptfile",
+    "title": "مكتبة keyrings للغة APL"
+  },
+  {
+    "name": "pyrepl",
+    "repo": "AmmarBasha2011/apl-pyrepl",
+    "title": "مكتبة pyrepl للغة APL"
+  },
+  {
+    "name": "patch",
+    "repo": "AmmarBasha2011/apl-patch",
+    "title": "مكتبة patch للغة APL"
+  },
+  {
+    "name": "jupyter_server_fileid",
+    "repo": "AmmarBasha2011/apl-jupyter_server_fileid",
+    "title": "مكتبة jupyter_server_fileid للغة APL"
+  },
+  {
+    "name": "taskcluster_taskgraph",
+    "repo": "AmmarBasha2011/apl-taskcluster_taskgraph",
+    "title": "مكتبة taskgraph للغة APL"
+  },
+  {
+    "name": "pypac",
+    "repo": "AmmarBasha2011/apl-pypac",
+    "title": "مكتبة pypac للغة APL"
+  },
+  {
+    "name": "restate_sdk",
+    "repo": "AmmarBasha2011/apl-restate_sdk",
+    "title": "مكتبة restate للغة APL"
+  },
+  {
+    "name": "minijinja",
+    "repo": "AmmarBasha2011/apl-minijinja",
+    "title": "مكتبة minijinja للغة APL"
+  },
+  {
+    "name": "faktory",
+    "repo": "AmmarBasha2011/apl-faktory",
+    "title": "مكتبة faktory للغة APL"
+  },
+  {
+    "name": "jupyter_cache",
+    "repo": "AmmarBasha2011/apl-jupyter_cache",
+    "title": "مكتبة jupyter_cache للغة APL"
+  },
+  {
+    "name": "spark_nlp",
+    "repo": "AmmarBasha2011/apl-spark_nlp",
+    "title": "مكتبة com للغة APL"
+  },
+  {
+    "name": "pymacaroons",
+    "repo": "AmmarBasha2011/apl-pymacaroons",
+    "title": "مكتبة pymacaroons للغة APL"
+  },
+  {
+    "name": "arviz_base",
+    "repo": "AmmarBasha2011/apl-arviz_base",
+    "title": "مكتبة arviz_base للغة APL"
+  },
+  {
+    "name": "eradicate",
+    "repo": "AmmarBasha2011/apl-eradicate",
+    "title": "مكتبة eradicate للغة APL"
+  },
+  {
+    "name": "htmldocx",
+    "repo": "AmmarBasha2011/apl-htmldocx",
+    "title": "مكتبة htmldocx للغة APL"
+  },
+  {
+    "name": "flash_attn_4",
+    "repo": "AmmarBasha2011/apl-flash_attn_4",
+    "title": "مكتبة flash_attn للغة APL"
+  },
+  {
+    "name": "prefab_ui",
+    "repo": "AmmarBasha2011/apl-prefab_ui",
+    "title": "مكتبة prefab_ui للغة APL"
+  },
+  {
+    "name": "argbind",
+    "repo": "AmmarBasha2011/apl-argbind",
+    "title": "مكتبة argbind للغة APL"
+  },
+  {
+    "name": "pycnite",
+    "repo": "AmmarBasha2011/apl-pycnite",
+    "title": "مكتبة pycnite للغة APL"
+  },
+  {
+    "name": "torch_einops_utils",
+    "repo": "AmmarBasha2011/apl-torch_einops_utils",
+    "title": "مكتبة torch_einops_utils للغة APL"
+  },
+  {
+    "name": "number_parser",
+    "repo": "AmmarBasha2011/apl-number_parser",
+    "title": "مكتبة number_parser للغة APL"
+  },
+  {
+    "name": "aiopg",
+    "repo": "AmmarBasha2011/apl-aiopg",
+    "title": "مكتبة aiopg للغة APL"
+  },
+  {
+    "name": "optuna_integration",
+    "repo": "AmmarBasha2011/apl-optuna_integration",
+    "title": "مكتبة optuna_integration للغة APL"
+  },
+  {
+    "name": "jupyter_server_ydoc",
+    "repo": "AmmarBasha2011/apl-jupyter_server_ydoc",
+    "title": "مكتبة jupyter_server_ydoc للغة APL"
+  },
+  {
+    "name": "gpiod",
+    "repo": "AmmarBasha2011/apl-gpiod",
+    "title": "مكتبة gpiod للغة APL"
+  },
+  {
+    "name": "bigquery_schema_generator",
+    "repo": "AmmarBasha2011/apl-bigquery_schema_generator",
+    "title": "مكتبة bigquery_schema_generator للغة APL"
+  },
+  {
+    "name": "metakernel",
+    "repo": "AmmarBasha2011/apl-metakernel",
+    "title": "مكتبة metakernel للغة APL"
+  },
+  {
+    "name": "izulu",
+    "repo": "AmmarBasha2011/apl-izulu",
+    "title": "مكتبة izulu للغة APL"
+  },
+  {
+    "name": "splunk_handler",
+    "repo": "AmmarBasha2011/apl-splunk_handler",
+    "title": "مكتبة splunk_handler للغة APL"
+  },
+  {
+    "name": "requests_pkcs12",
+    "repo": "AmmarBasha2011/apl-requests_pkcs12",
+    "title": "مكتبة requests_pkcs12 للغة APL"
   }
 ]
