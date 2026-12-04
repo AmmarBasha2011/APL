@@ -22,11 +22,11 @@ def _wants_interpolation(literal_prefix, literal):
     return bool(_INTERPOLATION.search(body))
 
 
-# Escapes a string literal may use. Anything else keeps its backslash, so a
-# Windows path the user pasted works as written: Python would otherwise read
-# the backslash before "U" as the start of an 8-hex escape and refuse the
-# program with "truncated" unicodeescape error.
-_SIMPLE_ESCAPES = set("\\'\"abfnrtv0")
+# Escapes a string literal may use: \n \t \\ \" \' \0, and \x \u \U \N{...}.
+# Anything else keeps its backslash, so a Windows path the user pasted works as
+# written: "C:\Users\me\AppData" stays a path instead of turning \a into a bell,
+# and \U before "sers" is no longer a "truncated" unicodeescape error.
+_SIMPLE_ESCAPES = set("\\'\"nt0")
 _HEX_ESCAPES = {"x": 2, "u": 4, "U": 8}
 
 

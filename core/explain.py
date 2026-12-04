@@ -160,7 +160,7 @@ TOPICS = {
         ],
         "fix": "اقفل الملف في البرنامج التاني، أو اكتب في مجلد المشروع بدل مجلدات النظام.",
         "fix_en": "Close the file in the other program, or write inside the project folder instead of system folders.",
-        "example": 'اكتب("/ملف_محمي.txt", "مرحبا")',
+        "example": 'اكتب("/etc/ملف_محمي.txt", "مرحبا")',
         "good": 'اطبع "اكتب في مجلد المشروع، واقفل الملف في البرنامج التاني الأول"',
     },
     "ModuleNotFoundError": {

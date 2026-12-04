@@ -82,6 +82,8 @@ A `{name}` inside **any** string literal is replaced by the variable's value, wi
 
 Careful: a `{name}` where `name` is a plain identifier is replaced, so `"{abc}"` raises a NameError when `abc` is not defined. Anything else in braces is left as it is (`"{1, 2}"`, `"{}"`, `"{x:>5}"`, `"{f(x)}"`, JSON text like `'{"a": 1}'`). That means format specs and calls are NOT evaluated in plain strings: use `f"..."` or `.format()` for them. If you need a literal `{name}`, build it with `+`, for example `chr(123) + "name}"`.
 
+**Backslashes.** `\n`, `\t`, `\\`, `\"`, `\'` and `\0` are escapes, and `\x`, `\u`, `\U` and `\N{...}` are read when the right number of hex digits or a valid name follows. Every other backslash is just a backslash, so a Windows path works as typed: `"C:\Users\me\AppData\Local"` keeps its text, and `\a`, `\b`, `\f`, `\v` are letters, not control characters. Write `\x07` if you want the bell.
+
 ### Conditions and loops
 
 ```apl
