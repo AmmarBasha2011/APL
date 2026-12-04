@@ -35,6 +35,7 @@ _INLINE_FUNC_PATTERN = re.compile(r"(?<!\w)(" + "|".join(_INLINE_FUNCS.keys()) +
 
 # Method aliases - أسماء الدوال البديلة
 _METHOD_ALIASES = {
+    "عدد": "count",
     "تقسيم": "split", "أضف": "append", "ضم": "join",
     "عكس": "reverse", "فرز": "sort", "حذف": "pop",
     "نسخ": "copy", "عد": "count", "بحث": "index",
