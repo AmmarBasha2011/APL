@@ -34,7 +34,7 @@ def home():
 
 
 def cache_path():
-    return _user_home() / "library-quality.json"
+    return home() / "library-quality.json"
 
 
 def _fixtures():
