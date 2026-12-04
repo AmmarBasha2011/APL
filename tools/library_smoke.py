@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import os
 import shutil
 import subprocess
@@ -139,6 +140,8 @@ def main(argv=None):
     parser.add_argument("--report", action="store_true", help="الأرقام بس")
     parser.add_argument("--retry-failed", action="store_true", help="جرّب الفاشلة تاني")
     parser.add_argument("--parallel", type=int, default=1, help="كام مكتبة تتفحص في نفس الوقت")
+    parser.add_argument("--sample", type=int, default=0, help="عيّنة عشوائية بالحجم ده من اللي لسه")
+    parser.add_argument("--seed", type=int, default=0, help="بذرة العيّنة: نفس البذرة = نفس المكتبات")
     args = parser.parse_args(argv)
 
     items = catalogue()
@@ -153,6 +156,10 @@ def main(argv=None):
                 state.pop(name, None)
 
     wanted = args.only or [item["name"] for item in items if item["name"] not in state]
+    if args.sample:
+        # عيّنة عشوائية ثابتة: نفس البذرة بتختار نفس المكتبات، عشان فشل في CI
+        # يبقى قابل لإعادة الإنتاج بالظبط.
+        wanted = random.Random(args.seed).sample(wanted, min(args.sample, len(wanted)))
     if args.limit:
         wanted = wanted[: args.limit]
     if not wanted:
@@ -185,6 +192,13 @@ def main(argv=None):
         for home in homes:
             shutil.rmtree(home, ignore_errors=True)
     tally(state, items)
+    # كود الخروج للـCI: فشل حقيقي = 1. المهلة مش فشل، فمابتكسّرش البناء.
+    failed = [name for name in wanted if (state.get(name, {}).get("status") == "fail"
+                                          or (state.get(name, {}).get("ok") is False
+                                              and not state.get(name, {}).get("status")))]
+    if failed:
+        print("فشلت: " + "، ".join(failed[:20]))
+        return 1
     return 0
 
 

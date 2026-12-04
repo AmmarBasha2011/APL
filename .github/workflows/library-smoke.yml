@@ -1,0 +1,43 @@
+name: المكتبات شغالة
+
+# عيّنة من المكتبات بتتفحص من التسطيب للتشغيل كل أسبوع: الريبو بيتنزّل،
+# الحزم بتتسطّب، وملف المكتبة بيتستورد بـPython بتاع APL. الهدف إن مكتبة
+# بتتكسر بعدين (حزمة اتشالت، ريبو اتغيّر، Python اتحدّث) تبان لوحدها.
+on:
+  schedule:
+    - cron: "0 4 * * 3"
+  workflow_dispatch:
+    inputs:
+      sample:
+        description: "عدد المكتبات في العيّنة"
+        default: "40"
+      seed:
+        description: "بذرة العيّنة (نفس البذرة = نفس المكتبات)"
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: عيّنة مكتبات من التسطيب للتشغيل
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: فحص العيّنة
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
+          APL_SMOKE_INSTALL_TIMEOUT: "300"
+          APL_SMOKE_STATE: ${{ runner.temp }}/library-smoke-state.json
+        run: |
+          python tools/library_smoke.py \
+            --sample "${{ inputs.sample || 40 }}" \
+            --seed "${{ inputs.seed || 1 }}" \
+            --parallel 4
