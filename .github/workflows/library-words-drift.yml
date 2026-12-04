@@ -1,0 +1,27 @@
+name: Library word map drift
+
+# data/library_words.json is what tells a user which library provides a word.
+# If a library changes its words, the map drifts and the hints start pointing at
+# libraries that no longer have the word. This job compares the committed map
+# with the libraries as they are published today and fails loudly with the diff.
+# It never rewrites anything: the fix is a reviewed pull request.
+on:
+  schedule:
+    - cron: "0 4 * * 1"   # every Monday, 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    name: مقارنة خريطة الكلمات بالمكتبات
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: قارن الخريطة بالمكتبات المنشورة
+        run: python tools/refresh_library_words.py --check

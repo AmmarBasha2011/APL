@@ -105,6 +105,7 @@ def main() -> int:
     _catalog = _json.loads((_Path(__file__).resolve().parent.parent / "data" / "library_words.json")
                            .read_text(encoding="utf-8"))
     _language = (set(_KEYWORDS) | set(_pat._INLINE_FUNCS) | set(_pat._LANGUAGE_LOGIC_WORDS)
+                 | set(_pat._METHOD_ALIASES) | set(_pat._ATTRIBUTE_ALIASES)
                  | {"صحيح", "نص", "عشري", "منطق"})
     _clash = sorted(set(_catalog) & _language)
     check("no library word is a language keyword", not _clash, _clash)
