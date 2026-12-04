@@ -101,14 +101,15 @@ def main() -> int:
     import json as _json
     from pathlib import Path as _Path
     from core.runner import patterns as _pat
-    from core.runner.interactive import KEYWORDS as _KEYWORDS
+    from core.runner.interactive import KEYWORDS as _RESERVED
     _catalog = _json.loads((_Path(__file__).resolve().parent.parent / "data" / "library_words.json")
                            .read_text(encoding="utf-8"))
-    _language = (set(_KEYWORDS) | set(_pat._INLINE_FUNCS) | set(_pat._LANGUAGE_LOGIC_WORDS)
+    _language = (set(_RESERVED) | set(_pat._INLINE_FUNCS) | set(_pat._LANGUAGE_LOGIC_WORDS)
                  | set(_pat._METHOD_ALIASES) | set(_pat._ATTRIBUTE_ALIASES)
                  | {"صحيح", "نص", "عشري", "منطق"})
     _clash = sorted(set(_catalog) & _language)
-    check("no library word is a language keyword", not _clash, _clash)
+    check("no library word is a language keyword", not _clash,
+          f"{len(_clash)} clashing words" if _clash else "")
 
     print()
     total = len(CHECKS)

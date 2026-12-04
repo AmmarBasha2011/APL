@@ -30,6 +30,13 @@ SUFFIXES = ("FUNCS", "CONSTANTS", "CONSTS", "METHODS", "PROPS")
 ARABIC_WORD = re.compile(r"^[\u0600-\u06FF][\u0600-\u06FF\s]*$")
 
 
+# The filter below decides which words get ADDED to the map. It never decides
+# what gets taken away: a word the map already carries stays as long as its
+# library really provides it, even if it would not be added today (older entries
+# include Arabic words with underscores, like «طلب_نص» and «رسم_أعمدة», which
+# users do type). Applying the filter to existing entries once deleted 28 words
+# that libraries still provide; tools/refresh_library_words.py keeps the same
+# rule and is the tool that actually rebuilds the map.
 def core_words() -> set[str]:
     """Words the language itself owns. A library word equal to one of them breaks
     the language word, so it never goes into the map."""
