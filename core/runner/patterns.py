@@ -86,9 +86,33 @@ _CONSTANTS = {
 _CONSTANT_PATTERN = re.compile(r"(?<!\w)(" + "|".join(_CONSTANTS.keys()) + r")(?!\w)")
 
 # Logical patterns - العوامل المنطقية
+# كلمات عربية بتبدأ بـ و ومش معناها "and" - الكلمة بتسيب زي ما هي
+_WAW_WORDS = ("وإلا", "والا", "والا_لو", "وإلا_لو", "ولد", "ولّد", "ولد_من", "ولّد_من")
+
+
+def _known_waw_word(word: str) -> bool:
+    """هل الكلمة اللي بتبدأ بـ و كلمة معروفة (مش "و" + كلمة)؟"""
+    if word in _WAW_WORDS:
+        return True
+    try:
+        from core.library_words import table
+    except ImportError:  # pragma: no cover - standalone use
+        return False
+    return word in table()
+
+
+def _attached_and(match: "re.Match") -> str:
+    """و الملتصقة بكلمة = "and" إلا لو الكلمة نفسها معروفة (زي وسيط أو وقت)."""
+    word = match.group(0)
+    if _known_waw_word(word):
+        return word
+    return " and " + word[1:]
+
+
 _LOGICAL_PATTERNS = [
     # Attached form: و ملتصقة بالكلمة التالية تعني "and" (مثل: حرف >= "a" وحرف <= "z")
-    (re.compile(r"(?<=\s)و(?=[\w\u0600-\u06FF])(?!الا)"), " and "),
+    # بشرط إن اللي قبلها قيمة خلصت، والكلمة نفسها مش كلمة معروفة بتبدأ بـ و.
+    (re.compile(r"(?<=[^\s=+\-*/%<>!&|,(\[]\s)و[\w\u0600-\u06FF]+"), _attached_and),
     # Spaced / standalone form
     (re.compile(r"(?<![\w\u0600-\u06FF])و(?![\w\u0600-\u06FF])"), "and"),
     (re.compile(r"(?<![\w\u0600-\u06FF])أو(?![\w\u0600-\u06FF])"), "or"),

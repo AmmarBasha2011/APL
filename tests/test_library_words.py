@@ -88,6 +88,14 @@ def main() -> int:
     check("a plain typo still suggests the nearby name", "هل تقصد" in text, text)
     check("a plain typo claims no library", "مكتبة apl" not in text, text)
 
+    # و في أول كلمة معروفة مش "and": الكلمة بتسيب حروفها زي ما هي
+    from core.runner.compiler import transpile as _transpile
+    for _word in ("وسيط", "وقت", "وحدة"):
+        _code = _transpile(f"س = {_word}\n")
+        check(f"«{_word}» keeps its letters", _word in _code and " and " not in _code, _code)
+    _attached = _transpile('حرف >= "a" وحرف <= "z"\n')
+    check("attached و still means and", " and " in _attached, _attached)
+
     print()
     total = len(CHECKS)
     print(f"{total - len(FAILURES)}/{total} library word checks passed")
