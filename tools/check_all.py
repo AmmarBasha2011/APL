@@ -21,10 +21,11 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-STATE = Path("/tmp/apl-check-all.json")
+STATE = Path(tempfile.gettempdir()) / "apl-check-all.json"
 PY_EXE = sys.executable
 
 
