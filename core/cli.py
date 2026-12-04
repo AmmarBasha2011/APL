@@ -1986,6 +1986,13 @@ def _library(rest):
     if action == 'quality':
         from core import library_quality
         return library_quality.main(args)
+    if action is None:
+        # An unknown word after `عمار مكتبة`: say which one was meant.
+        import difflib
+        close = difflib.get_close_matches(rest[0], list(LIBRARY_ALIASES), n=1, cutoff=.6)
+        if close:
+            print(f'أمر غير معروف: {rest[0]}.')
+            print(f'هل تقصد: {close[0]}؟')
     return _library_usage()
 
 

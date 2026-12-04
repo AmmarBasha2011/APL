@@ -119,6 +119,15 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         except Exception:
             # مقصود: الخطأ هنا مش مؤثر، فبنكمّل من غير ما نوقف البرنامج.
             pass
+        # The language's own builtin words (طول, نطاق, صواب, the type words ...),
+        # which become Python names only after translation and so are in no source.
+        try:
+            from core.runner import patterns as _P
+            for table in (_P._INLINE_FUNCS, _P._IO_ALIASES, _P.TYPE_ALIASES, _P._CONSTANTS):
+                names |= {w for w in table if isinstance(w, str) and w.isidentifier()}
+        except Exception:
+            # مقصود: الاقتراح بس، ومش لازم يوقف عرض الخطأ.
+            pass
         names -= {error.name}
         matches = difflib.get_close_matches(error.name, names, n=1, cutoff=.65)
         if matches:
@@ -149,9 +158,24 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
                     [p.name for p in here.iterdir() if p.is_dir() and (p / '__init__.apl').is_file()]
         except (OSError, ValueError):
             local = []
-        found = difflib.get_close_matches(error.name.split('.')[0], local, n=1, cutoff=.6)
+        # Also the standard library, so a misspelled `import jsn` finds json.
+        import sys as _sys
+        stdlib = [m for m in getattr(_sys, 'stdlib_module_names', ()) if not m.startswith('_')]
+        found = difflib.get_close_matches(error.name.split('.')[0], local, n=1, cutoff=.6) \
+            or difflib.get_close_matches(error.name.split('.')[0], stdlib, n=1, cutoff=.75)
         if found:
             text += '\nهل تقصد: ' + found[0] + '؟'
+    # `from json import dupms`: suggest a name the module really has.
+    if type(error) is ImportError and getattr(error, 'name', None):
+        import re as _re
+        import sys as _sys
+        wanted = _re.search(r"cannot import name '([^']+)'", str(error))
+        module = _sys.modules.get(error.name)
+        if wanted and module is not None:
+            found = difflib.get_close_matches(
+                wanted.group(1), [n for n in dir(module) if not n.startswith('_')], n=1, cutoff=.6)
+            if found:
+                text += '\nهل تقصد: ' + found[0] + '؟'
     # A word that belongs to a library says which one, so the fix is an install
     # rather than a rewrite. The language itself ships no vocabulary.
     from core.library_words import hint as _library_hint
