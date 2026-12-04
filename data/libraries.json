@@ -908,6 +908,11 @@
     "title": "مكتبة crispy_forms للغة APL"
   },
   {
+    "name": "cron_descriptor",
+    "repo": "AmmarBasha2011/apl-cron_descriptor",
+    "title": "مكتبة cron_descriptor للغة APL"
+  },
+  {
     "name": "crypto_ext",
     "repo": "AmmarBasha2011/apl-crypto_ext",
     "title": "مكتبة crypto_ext للغة APL"
@@ -1171,6 +1176,11 @@
     "name": "docker",
     "repo": "AmmarBasha2011/apl-docker",
     "title": "مكتبة docker: إدارة دوكر"
+  },
+  {
+    "name": "dockerfile_parse",
+    "repo": "AmmarBasha2011/apl-dockerfile_parse",
+    "title": "مكتبة dockerfile_parse للغة APL"
   },
   {
     "name": "docopt",
@@ -1681,6 +1691,11 @@
     "name": "gevent",
     "repo": "AmmarBasha2011/apl-gevent",
     "title": "مكتبة gevent: التزامن بـ greenlets"
+  },
+  {
+    "name": "ghapi",
+    "repo": "AmmarBasha2011/apl-ghapi",
+    "title": "مكتبة ghapi للغة APL"
   },
   {
     "name": "github",
@@ -2222,6 +2237,11 @@
     "title": "مكتبة json للغة APL"
   },
   {
+    "name": "jsonlines",
+    "repo": "AmmarBasha2011/apl-jsonlines",
+    "title": "مكتبة jsonlines للغة APL"
+  },
+  {
     "name": "jsonpatch",
     "repo": "AmmarBasha2011/apl-jsonpatch",
     "title": "مكتبة jsonpatch: ترقيع JSON"
@@ -2507,6 +2527,11 @@
     "title": "مكتبة luigi للغة APL"
   },
   {
+    "name": "lupa",
+    "repo": "AmmarBasha2011/apl-lupa",
+    "title": "مكتبة lupa للغة APL"
+  },
+  {
     "name": "lxml",
     "repo": "AmmarBasha2011/apl-lxml",
     "title": "مكتبة lxml: معالجة XML و HTML"
@@ -2540,6 +2565,11 @@
     "name": "markdownify",
     "repo": "AmmarBasha2011/apl-markdownify",
     "title": "مكتبة markdownify للغة APL"
+  },
+  {
+    "name": "markitdown",
+    "repo": "AmmarBasha2011/apl-markitdown",
+    "title": "مكتبة markitdown للغة APL"
   },
   {
     "name": "markupsafe",
@@ -3221,6 +3251,11 @@
     "title": "مكتبة pathlib للغة APL"
   },
   {
+    "name": "pathvalidate",
+    "repo": "AmmarBasha2011/apl-pathvalidate",
+    "title": "مكتبة pathvalidate للغة APL"
+  },
+  {
     "name": "patool",
     "repo": "AmmarBasha2011/apl-patool",
     "title": "مكتبة patool للغة APL"
@@ -3229,6 +3264,11 @@
     "name": "patsy",
     "repo": "AmmarBasha2011/apl-patsy",
     "title": "مكتبة patsy للغة APL"
+  },
+  {
+    "name": "pdf2image",
+    "repo": "AmmarBasha2011/apl-pdf2image",
+    "title": "مكتبة pdf2image للغة APL"
   },
   {
     "name": "pdfminer_six",
@@ -4109,6 +4149,11 @@
     "title": "مكتبة python_fasthtml للغة APL"
   },
   {
+    "name": "python_hcl2",
+    "repo": "AmmarBasha2011/apl-python_hcl2",
+    "title": "مكتبة python_hcl2 للغة APL"
+  },
+  {
     "name": "python_magic",
     "repo": "AmmarBasha2011/apl-python_magic",
     "title": "مكتبة python_magic للغة APL"
@@ -4332,6 +4377,11 @@
     "name": "requests_cache",
     "repo": "AmmarBasha2011/apl-requests_cache",
     "title": "مكتبة requests_cache للغة APL"
+  },
+  {
+    "name": "requests_mock",
+    "repo": "AmmarBasha2011/apl-requests_mock",
+    "title": "مكتبة requests_mock للغة APL"
   },
   {
     "name": "responses",
@@ -4783,6 +4833,11 @@
     "title": "مكتبة sqlparse للغة APL"
   },
   {
+    "name": "sshtunnel",
+    "repo": "AmmarBasha2011/apl-sshtunnel",
+    "title": "مكتبة sshtunnel للغة APL"
+  },
+  {
     "name": "stablebl",
     "repo": "AmmarBasha2011/apl-stablebl",
     "title": "مكتبة stablebl للغة APL"
@@ -5076,6 +5131,11 @@
     "title": "مكتبة time للغة APL"
   },
   {
+    "name": "time_machine",
+    "repo": "AmmarBasha2011/apl-time_machine",
+    "title": "مكتبة time_machine للغة APL"
+  },
+  {
     "name": "timm",
     "repo": "AmmarBasha2011/apl-timm",
     "title": "مكتبة timm للغة APL"
@@ -5084,6 +5144,11 @@
     "name": "tinydb",
     "repo": "AmmarBasha2011/apl-tinydb",
     "title": "مكتبة tinydb: قاعدة بيانات وثائق صغيرة"
+  },
+  {
+    "name": "tld",
+    "repo": "AmmarBasha2011/apl-tld",
+    "title": "مكتبة tld للغة APL"
   },
   {
     "name": "together",
