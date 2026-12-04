@@ -28,7 +28,7 @@ def home():
 
 
 def stars_path():
-    return _user_home() / 'store-stars.json'
+    return home() / 'store-stars.json'
 
 
 def load_stars():

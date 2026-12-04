@@ -155,7 +155,7 @@
     },
     {
       "path": "core/library_quality.py",
-      "bytes": 19141
+      "bytes": 19135
     },
     {
       "path": "core/library_words.py",
@@ -291,7 +291,7 @@
     },
     {
       "path": "core/store_page.py",
-      "bytes": 7462
+      "bytes": 7456
     },
     {
       "path": "core/testing.py",
@@ -310,6 +310,6 @@
       "bytes": 48990
     }
   ],
-  "total_bytes": 880446,
-  "sha256": "a5a337096e3761e34989e55522f5126d3cd0094217e460ea5854d54c98c1146b"
+  "total_bytes": 880434,
+  "sha256": "4d8fe34ac9135c338dd3f2d16c2566c25c45f59dcee153d1e21d7cca2deedf6c"
 }

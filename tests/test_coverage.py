@@ -86,7 +86,7 @@ done = run_cli("تغطية", "--أمر", "python3 apl.py نسخة", "--خرج", 
 text = clean(done.stdout)
 check("تغطية على أمر صغير = 0", done.returncode == 0, text + clean(done.stderr))
 check("بيطلع جدول ونسبة", "الإجمالي" in text and "%" in text, text[-500:])
-check("بيقيس ملفات core", "core/" in text, text[-500:])
+check("بيقيس ملفات core", ("core/" in text or "core\\" in text), text[-500:])
 check("--خرج بيكتب ملف", done.returncode == 0 and report_file.is_file(), text[-300:])
 if report_file.is_file():
     page = report_file.read_text(encoding="utf-8")
