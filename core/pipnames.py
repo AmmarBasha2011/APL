@@ -31,7 +31,9 @@ _SPEC = re.compile(r'^([A-Za-z0-9][A-Za-z0-9._-]*)(\[[A-Za-z0-9,._-]+\])?(.*)$')
 # Dotted names that are real pip packages, not submodule import paths:
 # pip_requirements(["ruamel.yaml"]) must install ruamel.yaml, not "ruamel".
 DOTTED_PIP = {'ruamel.yaml', 'ruamel.yaml.cmdline', 'discord.py',
-              'backports.zoneinfo', 'backports.cached-property'}
+              'backports.zoneinfo', 'backports.cached-property',
+              'stomp.py', 'svg.path', 'oslo.utils', 'oslo.config',
+              'oslo.serialization'}
 
 
 def _stdlib():

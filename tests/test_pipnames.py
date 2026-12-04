@@ -33,4 +33,7 @@ check("dotted names that are real pip packages are kept",
       ["ruamel.yaml", "discord.py", "ruamel.yaml.cmdline"])
 check("a pinned dotted pip package keeps its pin",
       pip_requirements(["ruamel.yaml>=0.18"]), ["ruamel.yaml>=0.18"])
+check("dotted names of newer catalog libraries are kept",
+      pip_requirements(["stomp.py", "svg.path", "oslo.utils", "oslo.config", "oslo.serialization"]),
+      ["stomp.py", "svg.path", "oslo.utils", "oslo.config", "oslo.serialization"])
 sys.exit(1 if failures else 0)
