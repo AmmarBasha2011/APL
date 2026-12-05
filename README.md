@@ -9,6 +9,12 @@
 
 **التوثيق الرسمي الكامل: [APL-Docs](https://github.com/AmmarBasha2011/APL-Docs)**
 
+![مكتبات](https://img.shields.io/endpoint?url=https://ammarbasha2011.github.io/APL-Docs/badge-libs.json)
+![آخر اختبار ليلي](https://img.shields.io/endpoint?url=https://ammarbasha2011.github.io/APL-Docs/badge-tested.json)
+![مكتبات مكسورة](https://img.shields.io/endpoint?url=https://ammarbasha2011.github.io/APL-Docs/badge-broken.json)
+
+**دوّر على مكتبة بالعربي: <https://ammarbasha2011.github.io/APL-Docs/libraries.html>**، وكل مكتبة أمر تثبيتها واحد: `عمار ثبت <اسم>`.
+
 ## التثبيت
 
 **الأسهل: المثبّتات الجاهزة** من [صفحة الإصدارات](https://github.com/AmmarBasha2011/APL/releases):
@@ -161,6 +167,10 @@ python apl.py نسخة
 ## المكتبات
 
 اللغة مابتشحنش أي مكتبة. المكتبات ريبوهات GitHub مستقلة، ومدير الحزم بيجيبها.
+
+الأمر الأقصر لتثبيت أي مكتبة: `عمار ثبت <اسم>` (ونفس الشيء لكذا مكتبة: `عمار ثبت اسم1 اسم2`). مشروع جديد بمكتباته:
+`عمار مشروع جديد <اسم> --مكتبات requests tabulate`. أشهر 57 مكتبة ليها صفحات بأمثلة شغالة في
+[APL-Docs](https://ammarbasha2011.github.io/APL-Docs/%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%B4%D9%87%D8%B1.html).
 
 ```
 عمار مكتبة تحميل <اسم>        # من AmmarBasha2011/apl-<اسم>
