@@ -443,6 +443,7 @@ def _project_from_description(rest):
 def _project_usage():
     print('الاستخدام: عمار مشروع [جديد|من-وصف|تشغيل|بيئة]')
     print('  عمار مشروع جديد <اسم>   اعمل مجلد مشروع فيه main.apl و README')
+    print('  عمار مشروع جديد <اسم> --مكتبات requests tabulate   وسطّب مكتبات معاه')
     print('  عمار مشروع من-وصف "بوت بيرد على أسئلة العملاء"   مشروع من وصف بالعربي')
     print('  عمار مشروع تشغيل        شغّل المشروع اللي في المجلد الحالي')
     print('  عمار مشروع بيئة         بيئة مكتبات خاصة بالمشروع (.apl/libraries)')
@@ -455,7 +456,7 @@ def _starter_kinds():
     return ['ويب', 'لعبة', 'بوت', 'أداة', 'بيانات', 'فاضي']
 
 
-def _project_new(name, kind=None):
+def _project_new(name, kind=None, libs=None):
     """عمار مشروع جديد <اسم> - a folder that runs with one command."""
     name = name.strip().rstrip('/')
     if not name or name in ('.', '..'):
@@ -476,8 +477,13 @@ def _project_new(name, kind=None):
             (folder / rel).write_text(text, encoding='utf-8')
     else:
         (folder / 'main.apl').write_text(PROJECT_PROGRAM, encoding='utf-8')
-    (folder / 'README.md').write_text(
-        PROJECT_README.format(name=name, lang='APL'), encoding='utf-8')
+    readme = PROJECT_README.format(name=name, lang='APL')
+    if libs:
+        readme += ('\n## مكتبات المشروع\n\n'
+                   + ''.join(f'- `{lib}`\n' for lib in libs)
+                   + '\nلو بتشتغل على جهاز تاني، سطّبهم بأمر واحد:\n\n```\n'
+                   + 'عمار ثبت ' + ' '.join(libs) + '\n```\n')
+    (folder / 'README.md').write_text(readme, encoding='utf-8')
     (folder / '.gitignore').write_text(PROJECT_GITIGNORE, encoding='utf-8')
     write_toml(folder / PROJECT_TOML, name)
     if canonical not in starters.FILES:
@@ -499,6 +505,11 @@ def _project_new(name, kind=None):
         print('واختبره بـ: عمار اختبار')
     else:
         print(f'ابدأ بـ: cd {folder} ثم عمار مشروع تشغيل')
+    if libs:
+        print()
+        print('بنسطّب المكتبات اللي طلبتها (بتتسطب للجهاز كله، مش للمشروع بس):')
+        if _library_install_many(libs) != 0:
+            print('بعض المكتبات ماتسطّبتش. المشروع اتعمل عادي، وتقدر تعيد: عمار ثبت ' + ' '.join(libs))
     return 0
 
 
@@ -536,6 +547,17 @@ def _project(rest):
             return _error('حدد اسم المشروع. مثال: عمار مشروع جديد تجريبي')
         kind = None
         rest_args = list(args)
+        libs = []
+        for flag in ('--مكتبات', '--libs'):
+            if flag in rest_args:
+                at = rest_args.index(flag)
+                end = at + 1
+                while end < len(rest_args) and not rest_args[end].startswith('--'):
+                    end += 1
+                libs = rest_args[at + 1:end]
+                if not libs:
+                    return _error('حدد اسم مكتبة واحدة على الأقل بعد --مكتبات. مثال: --مكتبات requests tabulate')
+                del rest_args[at:end]
         for flag in ('--نوع', '--type'):
             if flag in rest_args:
                 at = rest_args.index(flag)
@@ -545,7 +567,7 @@ def _project(rest):
                 del rest_args[at:at + 2]
         if not rest_args:
             return _error('حدد اسم المشروع. مثال: عمار مشروع جديد تجريبي --نوع بوت')
-        return _project_new(rest_args[0], kind)
+        return _project_new(rest_args[0], kind, libs)
     if action == 'from-description':
         return _project_from_description(args)
     if action == 'run':

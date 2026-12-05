@@ -43,6 +43,18 @@ class Starters(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertIn("0 فشل", result.stdout)
 
+    def test_libs_flag_records_libraries_and_survives_failed_install(self):
+        done = apl(["مشروع", "جديد", "p", "--مكتبات", "zz-no-such-lib"], self.root)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        readme = (self.root / "p" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("عمار ثبت zz-no-such-lib", readme)
+        self.assertTrue((self.root / "p" / "main.apl").is_file())
+
+    def test_libs_flag_needs_a_name(self):
+        done = apl(["مشروع", "جديد", "p", "--مكتبات"], self.root)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertFalse((self.root / "p").exists())
+
     def test_programs_run(self):
         for kind, args, stdin, expect in (
                 ("game", ["--آلي"], None, "محاولات"),
