@@ -10923,5 +10923,30 @@
     "name": "docx2pdf",
     "repo": "AmmarBasha2011/apl-docx2pdf",
     "title": "مكتبة docx2pdf للغة APL"
+  },
+  {
+    "name": "openenv",
+    "repo": "AmmarBasha2011/apl-openenv",
+    "title": "مكتبة openenv للغة APL"
+  },
+  {
+    "name": "hassil",
+    "repo": "AmmarBasha2011/apl-hassil",
+    "title": "مكتبة hassil للغة APL"
+  },
+  {
+    "name": "python_barbicanclient",
+    "repo": "AmmarBasha2011/apl-python_barbicanclient",
+    "title": "مكتبة barbicanclient للغة APL"
+  },
+  {
+    "name": "substrate_interface",
+    "repo": "AmmarBasha2011/apl-substrate_interface",
+    "title": "مكتبة substrateinterface للغة APL"
+  },
+  {
+    "name": "sgfmill",
+    "repo": "AmmarBasha2011/apl-sgfmill",
+    "title": "مكتبة sgfmill للغة APL"
   }
 ]
