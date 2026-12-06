@@ -1,0 +1,28 @@
+name: Docker
+
+# يبني الصورة ويجرّبها على كل تغيير فيها. مفيش نشر: النشر على GHCR قرار صاحب الحساب
+# وبيتضاف بعدين كخطوة منفصلة.
+on:
+  pull_request:
+    paths: [Dockerfile, .dockerignore, apl.py, core/**, data/**, .github/workflows/docker.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: بناء الصورة
+        run: docker build -t apl:ci .
+      - name: النسخة
+        run: docker run --rm apl:ci نسخة
+      - name: تشغيل برنامج عربي من مجلد خارجي
+        run: |
+          mkdir work && printf 'اطبع "أهلاً من Docker"\n' > work/hello.apl
+          # المخرجات بتيجي بعلامات اتجاه (RLE/PDF)، فبنشيلها قبل المقارنة
+          out=$(docker run --rm -v "$PWD/work":/work apl:ci شغل hello.apl | python3 -c "import re,sys;print(re.sub('[\u202a-\u202e\u2066-\u2069]','',sys.stdin.read()).strip())")
+          test "$out" = "أهلاً من Docker"
