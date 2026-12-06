@@ -1,9 +1,23 @@
-# APL additions: state (Dec 6 2026, ~20:17 Cairo)
-Branch apl-additions in a local clone of AmmarBasha2011/APL (base 56c367f). Nothing pushed, no PR, catalog files untouched.
-Done (3 of 20): 15 name validator, 9 install by Arabic name, 12 glossary.
-Next, cheapest first: 13 health page (add per-library word count + last smoke date, per main), 17 starter pack, 20 Dockerfile (build local, no push), 14 weekly report, then Group A (index: 1, 8, 10, 4).
-Resume:
-  git clone --depth 1 https://github.com/AmmarBasha2011/APL.git APL && cd APL
-  git fetch /path/to/this/bundle apl-additions   # or: git clone apl-additions.bundle
-  python3 tests/test_check_libraries.py; python3 tests/test_library_names.py; python3 tests/test_glossary.py
-Limits: no pushes, no PRs, no edits to data/ while wave 3 publishes; account/domain/hosting/money items go to main.
+# APL additions: state (Dec 6 2026, ~20:57 Cairo)
+Local clone of AmmarBasha2011/APL, base 56c367f, branch apl-additions. Nothing pushed, no PR, data/ untouched (wave 3 is publishing).
+Environment: Python 3.10 (repo targets 3.11), standard library only, no pip packages. Network needed only for tools/build_health.py --fetch and the live-catalog test. No docker on the box.
+
+## Done (6 of 20). "Done" = this test passes
+- 15 name validator (tools/check_libraries.py): python3 tests/test_check_libraries.py
+- 9 install by Arabic name (core/arabic.py, core/cli.py _index_match): python3 tests/test_library_names.py
+- 12 glossary (tools/build_glossary.py): python3 tests/test_glossary.py
+- 13 health page (tools/build_health.py, library_smoke.py now records a date): python3 tests/test_health.py
+- 17 starter pack (core/starterpack.py, command عمار حزمة-بداية): python3 tests/test_starterpack.py
+- 20 Dockerfile + .github/workflows/docker.yml: python3 tests/test_dockerfile.py (static + replay only; real `docker build` happens in CI, never run here; NO registry push, GHCR needs his decision)
+Existing already (no work): 2 playground, 6 python->apl converter, 19 contributor guide.
+
+## Next, cheapest first
+14 weekly health report (workflow using build_health), 16 pre-publish check, then Group A index (1, 8, 10, 4), then 5, 7, 18, 3, 11.
+
+## Resume
+git clone apl-additions.bundle APL && cd APL && git checkout apl-additions
+for t in check_libraries library_names glossary health starterpack dockerfile; do python3 tests/test_$t.py; done
+Health page data: python3 tools/fetch (see tools/build_health.py --fetch --counts counts.json --status status.json --out health.md). status.json: https://raw.githubusercontent.com/AmmarBasha2011/APL-Docs/status/status.json
+Facts measured: 4,076 libs, 2,532,335 word rows, median 108, 247 libs under 10 words (2 with zero: hijri, httpkit).
+Quirk: APL output is wrapped in RLE/PDF bidi marks even when piped; strip U+202A-202E before comparing.
+Limits: no pushes, no PRs, no data/ edits until main says wave done; accounts/domain/hosting/money go to main.
