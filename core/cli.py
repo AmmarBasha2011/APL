@@ -582,6 +582,7 @@ def _project(rest):
 def _library_usage():
     print('الاستخدام: عمار مكتبة [تحميل|قائمة|بحث|حذف]')
     print('  عمار مكتبة تحميل <اسم>            تحميل مكتبة من GitHub')
+    print('  عمار مكتبة تحميل <اسم عربي>       عنوان المكتبة أو كلمة من كلماتها، زي «ملفات غير متزامنة»')
     print('  عمار مكتبة تحميل <مالك/ريبو>      تحميل من ريبو معيّن')
     print('  عمار مكتبة تحميل <رابط>           تحميل من رابط GitHub كامل')
     print('  عمار مكتبة قائمة                  المكتبات المثبتة')
@@ -1077,18 +1078,82 @@ def _library_index():
     return library_catalog.load()
 
 
+#: العنوان العربي للمكتبة بيتكتب بشكلين: «مكتبة requests للغة APL» و
+#: «مكتبة aiofiles: ملفات غير متزامنة». الاتنين بيتحوّلوا لاسم المكتبة.
+_TITLE_WRAPPER = re.compile(r'^\s*مكتبة\s+(.+?)\s*(?:للغة\s+APL)?\s*$')
+
+
+def _title_forms(title):
+    """الأشكال اللي المستخدم ممكن يكتب بيها اسم المكتبة من عنوانها العربي.
+
+    «مكتبة requests للغة APL» بترجّع العنوان زي ما هو، والاسم اللي جواه
+    (requests)، والوصف بعد النقطتين لو موجود.
+    """
+    if not title:
+        return []
+    text = str(title).strip()
+    forms = [text]
+    head, _, tail = text.partition(':')
+    if tail.strip():
+        forms.append(tail.strip())
+    match = _TITLE_WRAPPER.match(head)
+    inner = (match.group(1) if match else head).strip()
+    if inner.startswith('مكتبة '):
+        inner = inner[len('مكتبة '):].strip()
+    forms.append(inner)
+    return [form for form in forms if form]
+
+
+def _name_keys(word):
+    """الأشكال اللي بنقارن بيها الاسم اللي المستخدم كتبه.
+
+    «مكتبة aiofiles» و«aiofiles: ملفات غير متزامنة» و«aiofiles» كلهم بيقارنوا
+    بالاسم نفسه، فالكلمة الزايدة «مكتبة» أو الوصف بعد النقطتين مش بيمنعوا المطابقة.
+    """
+    from core.arabic import normalize
+    text = str(word or '').strip()
+    keys = set()
+    for form in (text, text.partition(':')[0]):
+        normalized = normalize(form)
+        if not normalized:
+            continue
+        keys.add(normalized)
+        for prefix in ('مكتبه ', 'مكتبة '):
+            if normalized.startswith(prefix):
+                keys.add(normalized[len(prefix):].strip())
+    keys.discard('')
+    return keys
+
+
 def _index_match(word):
     """The published library a name refers to.
 
-    A library answers to its own name and to the real Python package it wraps,
-    so a user who knows the Python package can install the Arabic wrapper by
-    that name.
+    A library answers to its own name, to the real Python package it wraps, to
+    its Arabic title (with or without the «للغة APL» wrapper), and to any Arabic
+    word one of its tables provides, so `عمار ثبت «ملفات غير متزامنة»` works the
+    same as `عمار ثبت aiofiles`.
     """
-    needle = word.lower()
-    for item in _library_index():
-        names = [str(item.get('name') or '').lower(), str(item.get('package') or '').lower()]
-        if needle in names:
+    from core.arabic import normalize
+    keys = _name_keys(word)
+    if not keys:
+        return None
+    items = _library_index()
+    for item in items:
+        names = {normalize(item.get('name')), normalize(item.get('package'))}
+        if names & keys:
             return item
+    for item in items:
+        forms = {normalize(form) for form in _title_forms(item.get('title'))}
+        if forms & keys:
+            return item
+    # كلمة من جداول المكتبة: «قراءة» بتودّي لمكتبة json، و«ملفات غير متزامنة» لعنوانها.
+    from core import library_words
+    library = library_words.library_for(str(word).strip())
+    if library:
+        wanted = normalize(library)
+        for item in items:
+            if normalize(item.get('name')) == wanted:
+                return item
     return None
 
 
