@@ -22,6 +22,13 @@ for p in lessons:
     check(f"{p.name}: has code and output blocks", t.count("```apl") >= 1 and t.count("```apl") == t.count("```text"))
 links = re.findall(r"\]\(([0-9]{2}\.md)\)", "".join(p.read_text(encoding="utf-8") for p in lessons) + (docs / "README.md").read_text(encoding="utf-8"))
 check("every lesson link points at a real file", all((docs / l).is_file() for l in links), links)
+import base64
+links = re.findall(r"\]\((https://ammarbasha2011\.github\.io/APL/playground/#code=([A-Za-z0-9_-]+)&run=1)\)", "".join(p.read_text(encoding="utf-8") for p in lessons))
+def dec(b): return base64.urlsafe_b64decode(b + "=" * (-len(b) % 4)).decode("utf-8")
+codes = re.findall(r"```apl\n(.*?)\n```", "".join(p.read_text(encoding="utf-8") for p in lessons), re.S)
+check("playground links exist for language-only blocks", len(links) >= 10, len(links))
+check("every playground link decodes to a code block of the lessons", all(dec(b).rstrip("\n") in codes for _u, b in links))
+check("blocks that import a library have no playground link (browser has no libraries)", not any("استورد" in dec(b) for _u, b in links))
 print()
 if F: print(f"{len(F)} فشل"); sys.exit(1)
 print("كل فحوص الدروس نجحت")

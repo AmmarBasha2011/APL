@@ -12,6 +12,8 @@ import os, re, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "tutorials"
+sys.path.insert(0, str(ROOT))
+from core.apps.playground import share_link  # noqa: E402
 MARKS = re.compile("[\u202a-\u202e]")
 
 LESSONS = [
@@ -67,6 +69,10 @@ def render():
             if rc != 0:
                 raise SystemExit(f"الدرس {i} فشل:\n{code}\n{out}\n{err[-300:]}")
             parts += [text + "\n", "```apl\n" + code + "\n```\n", "الناتج:\n", "```text\n" + out + "\n```\n"]
+            if not code.lstrip().startswith("استورد") and "\nاستورد" not in code:  # الملعب مفيهوش مكتبات
+                link = share_link(code + "\n")
+                if link:
+                    parts.append(f"[جرّبه في الملعب]({link})\n")
         files[f"{i:02d}.md"] = "\n".join(parts).rstrip("\n") + nxt + "\n"
     idx = ["# سلسلة دروس APL\n", "تسع دروس قصيرة من أول برنامج لحد الأصناف والمكتبات. كل كود اتشغّل فعلاً والناتج تحته حقيقي.\n"]
     idx += [f"{i}. [{t}]({i:02d}.md)" for i, (t, _a, _b) in enumerate(LESSONS, 1)]
