@@ -12,7 +12,7 @@ from __future__ import annotations
 import ast
 import difflib
 
-from core import library_collisions, library_words, wordowner
+from core import library_collisions, library_words, word_counts, wordowner
 
 TABLES = ("FUNCS", "CONSTS", "CONSTANTS", "METHODS", "PROPS")
 
@@ -148,10 +148,16 @@ def explain(word, out=print):
         out('  التوقيع مش متاح (الحزمة اللي بتلفها المكتبة مش مسطبة، أو الهدف مش دالة).')
         out(f'  مثال: {word}()')
     out(f'  كود المكتبة: https://github.com/AmmarBasha2011/apl-{library}')
+    # العدّ قبل السؤال الحالي: صفر معناه إن دي أول مرة، وغير كده بنحسبها معاهم.
+    previous = word_counts.count(word)
+    word_counts.bump(word)
+    out(word_counts.line(word, previous))
     return 0
 
 
 def main(argv):
+    if any(item in ('--الأكثر', '--الاكثر', '--top') for item in argv):
+        return word_counts.report()
     words = [item for item in argv if not item.startswith('-')]
     if not words:
         print('الاستخدام: عمار كلمة <كلمة>')

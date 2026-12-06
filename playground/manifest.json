@@ -99,7 +99,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 106396
+      "bytes": 106516
     },
     {
       "path": "core/console_bidi.py",
@@ -267,7 +267,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 18635
+      "bytes": 18794
     },
     {
       "path": "core/runner/patterns.py",
@@ -334,8 +334,12 @@
       "bytes": 6195
     },
     {
+      "path": "core/word_counts.py",
+      "bytes": 3794
+    },
+    {
       "path": "core/wordhelp.py",
-      "bytes": 6978
+      "bytes": 7357
     },
     {
       "path": "core/wordowner.py",
@@ -350,6 +354,6 @@
       "bytes": 50764
     }
   ],
-  "total_bytes": 951158,
-  "sha256": "020a344a96c7506eb3a713bdec6b8a7605665660e8a61150a86f15500b08c2dc"
+  "total_bytes": 955610,
+  "sha256": "388afd33c299752844904c61b8d96fe7609e54afb07235523ba4b8f4f865e2a6"
 }
