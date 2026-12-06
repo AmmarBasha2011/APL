@@ -221,6 +221,30 @@ def _vocabulary(mod, prefix):
             yield pattern, table, opens_call
 
 
+_CORE_VOCABULARY = None
+
+
+def _core_vocabulary():
+    """Words the language itself already defines (core/runner/patterns.py).
+
+    A library word must not take a spelling the core already gives a meaning:
+    `x.اجلب(k)` is core's `dict.get`, and a library that also spells its own
+    fetch as `اجلب` used to rewrite it to `x.fetch(k)` — which broke every
+    dict lookup in every program that had that library installed.
+    """
+    global _CORE_VOCABULARY
+    if _CORE_VOCABULARY is None:
+        from core.runner import patterns as _patterns
+        words = set()
+        for name in ('TYPE_ALIASES', '_INLINE_FUNCS', '_METHOD_ALIASES',
+                     '_ATTRIBUTE_ALIASES', '_IO_ALIASES', '_KW_ALIASES'):
+            table = getattr(_patterns, name, None)
+            if isinstance(table, dict):
+                words.update(table)
+        _CORE_VOCABULARY = words
+    return _CORE_VOCABULARY
+
+
 def _apply_vocabulary(text, mod, prefix):
     import re as _re
     for pattern, table, opens_call in _vocabulary(mod, prefix):
@@ -240,6 +264,10 @@ def _apply_vocabulary(text, mod, prefix):
                     word = word[:-1].strip()
             target = table.get(word)
             if target is None:
+                return match.group(0)
+            # A member spelling the core already defines stays core: a library
+            # word must never shadow a core builtin (see _core_vocabulary).
+            if match.group(0).startswith('.') and word in _core_vocabulary():
                 return match.group(0)
             # A member pattern such as r"\.(word)\(" matches the dot too: keep it.
             lead = '.' if match.group(0).startswith('.') and not str(target).startswith('.') else ''
