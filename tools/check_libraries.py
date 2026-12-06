@@ -6,12 +6,15 @@
     python tools/check_libraries.py            # فحص كامل
     python tools/check_libraries.py --quiet    # الأخطاء بس
     python tools/check_libraries.py --json     # للبرامج
+    python tools/check_libraries.py --base f   # قارن بأساس معيّن (افتراضيًا نسخة git)
 
 بيفحص:
   1. شكل الكتالوج: كل مكتبة ليها اسم وعنوان ومستودع، والأسماء مش مكررة.
   2. خريطة الكلمات: كل كلمة بتشاور على مكتبة موجودة في الكتالوج، والكلمات عربية.
   3. تعارض مع كلمات اللغة نفسها: كلمة مكتبة بنفس كلمة في اللغة بتتكسر.
   4. تجربة حقيقية: برنامج بيستخدم كلمة من مكتبة مش مسطبة لازم الخطأ يقول اسم المكتبة.
+  5. أسماء جديدة: مفيش شرطة، مفيش قوس، ومفيش مقطع بيبدأ برقم. الأسماء اللي كانت
+     في الكتالوج قبل التغيير مش بتتفحص، عشان تغييرها بيكسر روابط منشورة.
 """
 from __future__ import annotations
 
@@ -30,6 +33,11 @@ ARABIC_WORD = re.compile(r"^[\u0600-\u06FF][\u0600-\u06FF\s_0-9]*$")
 HAS_ARABIC = re.compile(r"[\u0600-\u06FF]")
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 REPO = re.compile(r"^[A-Za-z0-9_.-]+/apl-[A-Za-z0-9_.-]+$")
+#: الأسماء الجديدة بتحكمها قواعد أضيق من NAME، والقديمة بتفضل زي ما هي.
+#: السبب: الاسم بيدخل في أمر التثبيت `عمار ثبت <اسم>`، وفي اسم الريبو، وفي مسار
+#: `~/.apl/libraries/<الاسم>/`، فشرطة أو قوس أو مقطع بيبدأ برقم بيتعبوا المستخدم.
+BRACKETS = "()[]{}"
+STRICT_HINT = "من غير شرطة (-)، من غير أقواس ( ) [ ] { }، ومفيش مقطع بيبدأ برقم"
 
 
 def core_words():
@@ -52,7 +60,58 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def check(quiet=False):
+def name_problems(name):
+    """عيوب الاسم الجديد، بالعربي، وقائمة فاضية معناه الاسم سليم.
+
+    المقاطع بتتقسم على النقطة والشرطة السفلية، وكل مقطع لازم يبدأ بحرف.
+    """
+    if not isinstance(name, str) or not name:
+        return ["الاسم فاضي"]
+    problems = []
+    if "-" in name:
+        problems.append("فيه شرطة (-)")
+    found = [ch for ch in BRACKETS if ch in name]
+    if found:
+        problems.append("فيه قوس (" + " ".join(found) + ")")
+    for segment in re.split(r"[._]", name):
+        if segment and segment[0].isdigit():
+            problems.append(f"المقطع «{segment}» بيبدأ برقم")
+            break
+    if not NAME.match(name):
+        problems.append("فيه حرف مش مسموح")
+    return problems
+
+
+def baseline_names(path=None):
+    """أسماء الكتالوج اللي قبل التغيير: دول مش بيتفحصوا بالقواعد الجديدة.
+
+    المصدر إما ملف معيّن (--base) أو نسخة git من data/libraries.json.
+    لو معرفناش نجيبها، بنرجّع None والفحص الجديد بيتخطّى بدل ما يفشل غلط.
+    """
+    if path:
+        try:
+            data = load(Path(path))
+        except (OSError, ValueError):
+            return None
+    else:
+        try:
+            shown = subprocess.run(
+                ["git", "-C", str(ROOT), "show", "HEAD:data/libraries.json"],
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        if shown.returncode != 0 or not shown.stdout.strip():
+            return None
+        try:
+            data = json.loads(shown.stdout)
+        except ValueError:
+            return None
+    if not isinstance(data, list):
+        return None
+    return {str(item.get("name", "")).lower() for item in data if isinstance(item, dict)}
+
+
+def check(quiet=False, base=None, strict=True):
     """كل الفحوص. بيرجّع (errors, warnings, facts) وكلها قوائم نص."""
     errors, warnings, facts = [], [], []
 
@@ -86,6 +145,26 @@ def check(quiet=False):
         if repo and not REPO.match(str(repo)):
             errors.append(f"{where}: مستودع غلط {repo!r}")
     facts.append(f"الكتالوج: {len(catalog)} مكتبة، {len(names)} اسم مختلف")
+
+    # قواعد الأسماء الجديدة: بتتطبّق على الأسماء اللي اتضافت بعد الأساس بس،
+    # لأن الكتالوج فيه أسماء قديمة فيها شرطة أو نقطة، وتغييرها بيكسر روابط منشورة.
+    if strict:
+        before = baseline_names(base)
+        if before is None:
+            warnings.append("معرفتش أقرا نسخة الأساس من data/libraries.json، "
+                            "فالأسماء الجديدة مش اتفحصت (استخدم --base ملف)")
+        else:
+            added = sorted(name for name in names if name.lower() not in before)
+            bad = []
+            for name in added:
+                problems = name_problems(name)
+                if problems:
+                    bad.append(f"اسم جديد «{name}»: " + "، ".join(problems) + " — " + STRICT_HINT)
+            errors.extend(bad)
+            if added:
+                facts.append(f"أسماء جديدة: {len(added)}، سليمة: {len(added) - len(bad)}")
+            else:
+                facts.append("مفيش أسماء جديدة في الكتالوج")
 
     # كل كلمة في الكتالوج لازم تكون موجودة فعلاً في المكتبة اللي الكتالوج بينسبها لها.
     # data/library_word_sources.json هي الدليل: بيتولّد من المكتبات نفسها
@@ -163,7 +242,12 @@ def check(quiet=False):
 def main(argv):
     quiet = "--quiet" in argv
     as_json = "--json" in argv
-    errors, warnings, facts = check(quiet)
+    base = None
+    if "--base" in argv:
+        index = argv.index("--base")
+        if index + 1 < len(argv):
+            base = argv[index + 1]
+    errors, warnings, facts = check(quiet, base=base, strict="--no-strict" not in argv)
     if as_json:
         print(json.dumps({"errors": errors, "warnings": warnings, "facts": facts}, ensure_ascii=False, indent=2))
         return 1 if errors else 0
