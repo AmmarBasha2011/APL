@@ -42,7 +42,7 @@ a{color:var(--acc)}.dim{color:var(--dim)}
 <div id="out"></div>
 <script>
 const SYN=__SYN__, DOMAIN=__DOMAIN__;
-let META=null; const SHARDS={};
+let META=null; const SHARDS={}; const WORDS=__WORDS__;
 const DIAC=/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]/g;
 const FORMS={'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ئ':'ي','ؤ':'و','ة':'ه'};
 function norm(t){if(!t)return '';t=String(t).normalize('NFKC').replace(DIAC,'').replace(/\u0640/g,'');
@@ -67,8 +67,17 @@ async function search(q,limit){const toks=tokens(q);const n=META.libs.length;con
   const hit=new Set([...seg,...dom,...ttl]);if(!hit.size)continue;const rar=Math.log(1+n/hit.size);
   hit.forEach(i=>{sc[i]=(sc[i]||0)+rar*(dom.has(i)?3:ttl.has(i)?2:1);(why[i]=why[i]||[]).push(tok)});}
  for(const i in sc)sc[i]/=Math.sqrt(Math.log(3+META.libs[i].w));
- return Object.keys(sc).sort((a,b)=>sc[b]-sc[a]||(META.libs[a].n<META.libs[b].n?-1:1)).slice(0,limit)
-  .map(i=>({lib:META.libs[i],why:why[i],score:sc[i]}));}
+ const cmp=(a,b)=>sc[b]-sc[a]||(META.libs[a].n<META.libs[b].n?-1:1);
+ let ranked=Object.keys(sc).sort(cmp);
+ if(WORDS){const groups=toks.map(variants);const pool=await Promise.all(ranked.slice(0,40).map(async i=>{
+   let words=[];try{const r=await fetch('index/words/'+META.libs[i].n+'.txt');if(r.ok){const t=await r.text();words=t?t.split('\n'):[];}}catch(e){}
+   let cover=0;for(const w of words){const segs=new Set(w.split(/[_\s]+/).map(norm));
+    const c=groups.filter(g=>g.some(x=>segs.has(x))).length;if(c>cover)cover=c;}
+   return [sc[i]+2*cover,i];}));
+  pool.forEach(([s,i])=>{sc[i]=s});
+  pool.sort((a,b)=>sc[b[1]]-sc[a[1]]||(META.libs[a[1]].n<META.libs[b[1]].n?-1:1));
+  ranked=pool.map(x=>x[1]).concat(ranked.slice(40));}
+ return ranked.slice(0,limit).map(i=>({lib:META.libs[i],why:why[i],score:sc[i]}));}
 const out=document.getElementById('out');let timer=null;
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 async function run(){const q=document.getElementById('q').value.trim();if(!q){out.innerHTML='';return;}
@@ -91,9 +100,14 @@ def build(index_dir, out_dir):
     shutil.copy(index_dir / "meta.json", target / "meta.json")
     for fn in meta["shards"].values():
         shutil.copy(index_dir / fn, target / fn)
+    words = index_dir / "words"
+    has_words = words.is_dir()
+    if has_words:  # the word re-rank reads one small file per candidate library
+        shutil.copytree(words, target / "words", dirs_exist_ok=True)
     syn = [[arabic.normalize(w) for w in group] for group in wordsearch.SYNONYMS]
     page = (TEMPLATE.replace("__SYN__", json.dumps([list(g) for g in wordsearch.SYNONYMS], ensure_ascii=False))
             .replace("__DOMAIN__", json.dumps(wordsearch.DOMAIN, ensure_ascii=False))
+            .replace("__WORDS__", "true" if has_words else "false")
             .replace("__LIBS__", str(len(meta["libs"]))))
     (out_dir / "index.html").write_text(page, encoding="utf-8")
     return len(syn), len(meta["libs"])

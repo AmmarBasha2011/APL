@@ -8,7 +8,12 @@ const el = { value: '', innerHTML: '', addEventListener() {} };
 global.location = { search: '' };
 global.URLSearchParams = URLSearchParams;
 global.document = { getElementById: () => el };
-global.fetch = async (u) => ({ json: async () => JSON.parse(fs.readFileSync(path.join(dir, u), 'utf8')) });
+global.fetch = async (u) => {
+  const f = path.join(dir, u);
+  if (!fs.existsSync(f)) return { ok: false };
+  const read = () => fs.readFileSync(f, 'utf8');
+  return { ok: true, json: async () => JSON.parse(read()), text: async () => read() };
+};
 global.setTimeout = setTimeout;
 const fn = new Function(script + '\nreturn {run, search, tokens, variants, norm, setMeta:(m)=>{META=m}, out};');
 (async () => {
