@@ -94,8 +94,12 @@
       "bytes": 7607
     },
     {
+      "path": "core/arabic.py",
+      "bytes": 1780
+    },
+    {
       "path": "core/cli.py",
-      "bytes": 100762
+      "bytes": 104024
     },
     {
       "path": "core/console_bidi.py",
@@ -127,7 +131,7 @@
     },
     {
       "path": "core/explain.py",
-      "bytes": 23967
+      "bytes": 27261
     },
     {
       "path": "core/frompython.py",
@@ -199,7 +203,7 @@
     },
     {
       "path": "core/runner/cache.py",
-      "bytes": 10498
+      "bytes": 10502
     },
     {
       "path": "core/runner/compiler.py",
@@ -286,6 +290,10 @@
       "bytes": 7296
     },
     {
+      "path": "core/starterpack.py",
+      "bytes": 1917
+    },
+    {
       "path": "core/starters.py",
       "bytes": 13506
     },
@@ -306,10 +314,14 @@
       "bytes": 6195
     },
     {
+      "path": "core/wordsearch.py",
+      "bytes": 11086
+    },
+    {
       "path": "data/library_words.json",
       "bytes": 49054
     }
   ],
-  "total_bytes": 888107,
-  "sha256": "93ff590e092d2b6c9e72f88f1d65e1576d33d10e0f72d04a7329b10e571a1300"
+  "total_bytes": 909450,
+  "sha256": "a31f1853cc1c3e610c4b2ddbd1e597e7468f10cc04ee3de7da3d0ca5ad6998cd"
 }

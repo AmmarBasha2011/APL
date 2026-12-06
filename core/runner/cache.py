@@ -128,8 +128,8 @@ def load_cached(source_path: Path, source: str) -> str | None:
     """Return the cached Python translation, or None on a miss."""
     if not enabled():
         return None
-    p = cache_path(source_path, source)
     try:
+        p = cache_path(source_path, source)
         if p.is_file():
             return p.read_text(encoding="utf-8")
     except OSError:

@@ -87,7 +87,7 @@ def build(libs=None, per_lib=2, say=print):
         for w, p in cands:
             code = f"استورد {name}\nاطبع({w}())\n"
             rc1, o1 = run_apl(code, env, cwd); rc2, o2 = run_apl(code, env, cwd)
-            if rc1 == 0 and rc2 == 0 and o1 and o1 == o2 and "0x" not in o1 and "/tmp" not in o1 and o1 != "None" and len(o1) <= 200:
+            if rc1 == 0 and rc2 == 0 and o1 and o1 == o2 and "0x" not in o1 and tempfile.gettempdir() not in o1 and o1 != "None" and len(o1) <= 200:
                 kept.append({"code": code, "expect": o1, "python": p})
             if len(kept) >= per_lib:
                 break
