@@ -12,7 +12,7 @@ from __future__ import annotations
 import ast
 import difflib
 
-from core import library_collisions, library_words
+from core import library_collisions, library_words, wordowner
 
 TABLES = ("FUNCS", "CONSTS", "CONSTANTS", "METHODS", "PROPS")
 
@@ -111,6 +111,11 @@ def explain(word, out=print):
         out('اكتب كلمة. مثال: عمار كلمة اقرأ_ملف')
         return 2
     library = library_words.library_for(word)
+    installed_owners = wordowner.owners(word)
+    if not library and installed_owners:
+        # الكلمة مش في الخريطة المنشورة، بس مكتبة مسطبة بتعرّفها: نبدأ منها.
+        library = installed_owners[0]['library']
+        out(f'«{word}» مش في خريطة المكتبات المنشورة، بس مكتبة {library} المسطبة بتعرّفها.')
     if not library:
         close = difflib.get_close_matches(word, list(library_words.table()), n=3, cutoff=0.75)
         out(f'«{word}» مش كلمة معروفة في أي مكتبة منشورة.')
@@ -134,6 +139,7 @@ def explain(word, out=print):
     dead, _warn = library_collisions.collisions(source) if source else ([], [])
     if word in dead:
         out('  تحذير: اللغة نفسها فيها الكلمة دي، فاللغة بتكسب ونداء المكتبة مش بيوصل.')
+    wordowner.explain(word, out)
     sig = signature_of(entry, target)
     if sig:
         out(f'  التوقيع: {word}{sig}')

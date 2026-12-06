@@ -331,7 +331,11 @@
     },
     {
       "path": "core/wordhelp.py",
-      "bytes": 6524
+      "bytes": 6978
+    },
+    {
+      "path": "core/wordowner.py",
+      "bytes": 2144
     },
     {
       "path": "core/wordsearch.py",
@@ -342,6 +346,6 @@
       "bytes": 50764
     }
   ],
-  "total_bytes": 942503,
-  "sha256": "73f55f365c1a7d228833d4f20b9740f506a08080ad4bd66de2d3410a1dd48087"
+  "total_bytes": 945101,
+  "sha256": "3c06609537fa67415f841b4203e3ee26034352c43cb16a341366fd601747ac7b"
 }
