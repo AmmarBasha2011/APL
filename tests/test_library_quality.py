@@ -40,6 +40,8 @@ work = Path(tempfile.mkdtemp(prefix="apl-quality-test-"))
 # الاختبارات لازم تكون معزولة: مكتبات مثبتة عند المستخدم بتغيّر الافتراضي.
 os.environ["APL_HOME"] = str(work / "home")
 os.environ["HOME"] = str(work / "home")
+# ويندوز: بيت بايثون هو USERPROFILE، ومن غيره مكتبة مثبتة على الجهاز بتظهر هنا.
+os.environ["USERPROFILE"] = str(work / "home")
 
 # ---------- التقييم ----------
 meta = {"stargazers_count": 40, "license": {"spdx_id": "MIT"}, "pushed_at": "2026-11-01T09:00:00Z"}
