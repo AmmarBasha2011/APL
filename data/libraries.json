@@ -8950,11 +8950,6 @@
     "title": "مكتبة mleap للغة APL"
   },
   {
-    "name": "django_rest_knox",
-    "repo": "AmmarBasha2011/apl-django_rest_knox",
-    "title": "مكتبة knox للغة APL"
-  },
-  {
     "name": "frictionless",
     "repo": "AmmarBasha2011/apl-frictionless",
     "title": "مكتبة frictionless للغة APL"
