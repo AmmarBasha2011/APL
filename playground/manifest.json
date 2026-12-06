@@ -99,7 +99,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 104441
+      "bytes": 104870
     },
     {
       "path": "core/console_bidi.py",
@@ -156,6 +156,10 @@
     {
       "path": "core/library_catalog.py",
       "bytes": 3225
+    },
+    {
+      "path": "core/library_collisions.py",
+      "bytes": 4871
     },
     {
       "path": "core/library_quality.py",
@@ -322,6 +326,6 @@
       "bytes": 50764
     }
   ],
-  "total_bytes": 911866,
-  "sha256": "9730eecb39892a9253f3953ce704f533eeb44a70cb0cd0c4dece00e8a9c07c59"
+  "total_bytes": 917166,
+  "sha256": "104c74feda3921918cb31bb25ef15ab9049e0404366567138782c5a1a851e36c"
 }
