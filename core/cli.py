@@ -102,6 +102,7 @@ ALIASES = {
     'وثّق': 'docgen', 'وثق': 'docgen', 'توليد-التوثيق': 'docgen',
     'توثيق-الكود': 'docgen', 'docgen': 'docgen', 'api-docs': 'docgen',
     'شرح-خطأ': 'explain', 'اشرح-خطأ': 'explain', 'شرح': 'explain', 'explain': 'explain',
+    'حزمة-بداية': 'starter-pack', 'starter-pack': 'starter-pack',
     'درس': 'lesson', 'دروس': 'lesson', 'تعلم': 'lesson', 'تعلّم': 'lesson', 'lesson': 'lesson', 'learn': 'lesson',
     # English spellings
     'run': 'run', 'check': 'check', 'transpile': 'transpile', 'repl': 'repl',
@@ -2193,6 +2194,9 @@ def main(argv=None):
         from core.runner.main import run_repl
         run_repl()
         return 0
+    if command == 'starter-pack':
+        from core import starterpack
+        return starterpack.main(argv)
     if command == 'recipes':
         from core import cookbook
         return cookbook.main(argv)
