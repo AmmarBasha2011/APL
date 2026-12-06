@@ -91,6 +91,9 @@ fixtures = {
 fixture_file = work / "fixtures.json"
 fixture_file.write_text(json.dumps(fixtures, ensure_ascii=False), encoding="utf-8")
 env = {**os.environ, "APL_HOME": str(work / "home"), "HOME": str(work / "home"),
+           # Windows: Python's home is USERPROFILE, and without it a library installed
+           # by another test leaks into this one.
+           "USERPROFILE": str(work / "home"),
        "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PATH": "/usr/bin:/bin",
        "APL_QUALITY_FIXTURES": str(fixture_file)}
 

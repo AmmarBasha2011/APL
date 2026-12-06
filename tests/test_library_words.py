@@ -43,6 +43,9 @@ def run(program: str):
     # مجلد معزول: مكتبة مثبتة على الجهاز بتغيّر الرسالة (لو مثبتة مفيش داعي
     # نقول سطّبها)، والاختبار لازم يشوف حالة "مش متسطبة".
     env = {**os.environ, "APL_HOME": str(work / "home"), "HOME": str(work / "home"),
+           # Windows: Python's home is USERPROFILE, and without it a library installed
+           # by another test leaks into this one.
+           "USERPROFILE": str(work / "home"),
            "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
     result = subprocess.run([sys.executable, str(APL), "شغل", str(path)], env=env,
                             capture_output=True, text=True, encoding="utf-8", timeout=60)
