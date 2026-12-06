@@ -104,6 +104,7 @@ ALIASES = {
     'شرح-خطأ': 'explain', 'اشرح-خطأ': 'explain', 'شرح': 'explain', 'explain': 'explain',
     'بحث-كلمة': 'word-search', 'word-search': 'word-search',
     'كلمة': 'word-help', 'word-help': 'word-help',
+    'متطلبات': 'requirements', 'requirements': 'requirements',
     'حزمة-بداية': 'starter-pack', 'starter-pack': 'starter-pack',
     'درس': 'lesson', 'دروس': 'lesson', 'تعلم': 'lesson', 'تعلّم': 'lesson', 'lesson': 'lesson', 'learn': 'lesson',
     # English spellings
@@ -2132,6 +2133,7 @@ _SIMPLE_HELP = {
                 "  عمار مثال                 نافذة الأمثلة\n"
                 "  عمار مثال --ويب           نفس الحاجة في المتصفح\n"
                 "  عمار مثال --ويب --خرج examples.html   صفحة واحدة فيها كل الأمثلة"),
+    'requirements': "عمار متطلبات <ملف.apl> — المكتبات اللي البرنامج محتاجها وأوامر تسطيبها",
     'word-help': "عمار كلمة <كلمة> — شرح كلمة واحدة: مكتبتها، الدالة البايثون، توقيعها، ومثال نداء",
     'word-search': ("عمار بحث-كلمة <كلمة أو جملة> — يدوّر في كلمات كل المكتبات\n"
                     "  --عدد N       عدد النتايج (8)\n"
@@ -2214,6 +2216,9 @@ def main(argv=None):
     if command == 'word-help':
         from core import wordhelp
         return wordhelp.main(argv)
+    if command == 'requirements':
+        from core import requirements
+        return requirements.main(argv)
     if command == 'starter-pack':
         from core import starterpack
         return starterpack.main(argv)
