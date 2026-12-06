@@ -1,0 +1,69 @@
+{
+ "collections": [
+  {
+   "code": "استورد collections\nاطبع(عداد())\n",
+   "expect": "Counter()",
+   "python": "collections.Counter"
+  },
+  {
+   "code": "استورد collections\nاطبع(عد_عناصر())\n",
+   "expect": "Counter()",
+   "python": "collections.Counter"
+  }
+ ],
+ "decimal": [
+  {
+   "code": "استورد decimal\nاطبع(عشري_دقيق())\n",
+   "expect": "0",
+   "python": "decimal.Decimal"
+  },
+  {
+   "code": "استورد decimal\nاطبع(سياق_العشري())\n",
+   "expect": "Context(prec=28, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999, capitals=1, clamp=0, flags=[], traps=[InvalidOperation, DivisionByZero, Overflow])",
+   "python": "decimal.getcontext"
+  }
+ ],
+ "fractions": [
+  {
+   "code": "استورد fractions\nاطبع(كسر())\n",
+   "expect": "0",
+   "python": "fractions.Fraction"
+  },
+  {
+   "code": "استورد fractions\nاطبع(من_عددين())\n",
+   "expect": "0",
+   "python": "fractions.Fraction"
+  }
+ ],
+ "itertools": [
+  {
+   "code": "استورد itertools\nاطبع(عد_لا_نهائي())\n",
+   "expect": "count(0)",
+   "python": "itertools.count"
+  }
+ ],
+ "math": [
+  {
+   "code": "استورد math\nاطبع(قاسم_مشترك())\n",
+   "expect": "0",
+   "python": "math.gcd"
+  },
+  {
+   "code": "استورد math\nاطبع(مضاعف_مشترك())\n",
+   "expect": "1",
+   "python": "math.lcm"
+  }
+ ],
+ "pathlib": [
+  {
+   "code": "استورد pathlib\nاطبع(مسار_جديد())\n",
+   "expect": ".",
+   "python": "pathlib.Path"
+  },
+  {
+   "code": "استورد pathlib\nاطبع(المسار_المنزل())\n",
+   "expect": "/home/sandbox",
+   "python": "pathlib.Path.home"
+  }
+ ]
+}

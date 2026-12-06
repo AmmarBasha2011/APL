@@ -17,6 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install the extension's dependencies
+        working-directory: editors/vscode
+        run: npm ci --omit=dev
       - name: Package the extension
         working-directory: editors/vscode
         run: npx --yes @vscode/vsce package -o apl-ammar.vsix
@@ -36,6 +39,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install the extension's dependencies
+        working-directory: editors/vscode
+        run: npm ci --omit=dev
       - name: Publish
         working-directory: editors/vscode
         run: npx --yes @vscode/vsce publish --oidc

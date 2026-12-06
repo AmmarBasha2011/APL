@@ -6,12 +6,16 @@
     python tools/check_libraries.py            # فحص كامل
     python tools/check_libraries.py --quiet    # الأخطاء بس
     python tools/check_libraries.py --json     # للبرامج
+    python tools/check_libraries.py --base f   # قارن بأساس معيّن (افتراضيًا نسخة git)
+    python tools/check_libraries.py --rows     # كل صفوف جداول كل المكتبات مقابل كلمات اللغة (بيحتاج نت)
 
 بيفحص:
   1. شكل الكتالوج: كل مكتبة ليها اسم وعنوان ومستودع، والأسماء مش مكررة.
   2. خريطة الكلمات: كل كلمة بتشاور على مكتبة موجودة في الكتالوج، والكلمات عربية.
   3. تعارض مع كلمات اللغة نفسها: كلمة مكتبة بنفس كلمة في اللغة بتتكسر.
   4. تجربة حقيقية: برنامج بيستخدم كلمة من مكتبة مش مسطبة لازم الخطأ يقول اسم المكتبة.
+  5. أسماء جديدة: مفيش شرطة، مفيش قوس، ومفيش مقطع بيبدأ برقم. الأسماء اللي كانت
+     في الكتالوج قبل التغيير مش بتتفحص، عشان تغييرها بيكسر روابط منشورة.
 """
 from __future__ import annotations
 
@@ -30,6 +34,11 @@ ARABIC_WORD = re.compile(r"^[\u0600-\u06FF][\u0600-\u06FF\s_0-9]*$")
 HAS_ARABIC = re.compile(r"[\u0600-\u06FF]")
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 REPO = re.compile(r"^[A-Za-z0-9_.-]+/apl-[A-Za-z0-9_.-]+$")
+#: الأسماء الجديدة بتحكمها قواعد أضيق من NAME، والقديمة بتفضل زي ما هي.
+#: السبب: الاسم بيدخل في أمر التثبيت `عمار ثبت <اسم>`، وفي اسم الريبو، وفي مسار
+#: `~/.apl/libraries/<الاسم>/`، فشرطة أو قوس أو مقطع بيبدأ برقم بيتعبوا المستخدم.
+BRACKETS = "()[]{}"
+STRICT_HINT = "من غير شرطة (-)، من غير أقواس ( ) [ ] { }، ومفيش مقطع بيبدأ برقم"
 
 
 def core_words():
@@ -48,11 +57,127 @@ def core_words():
     return words
 
 
+BARE_TABLES = ("FUNCS", "CONSTANTS", "CONSTS")
+DOT_TABLES = ("METHODS", "PROPS")
+
+
+def language_words():
+    """(bare, dot): the language's own words as the transpiler sees them.
+
+    bare = words typed on their own: statement keywords, built-in functions, types,
+    constants and I/O words. dot = words typed after a dot (method and attribute
+    aliases). Everything is read from the transpiler's own tables; the statement
+    keywords are the ones transpiler.py tests for, collected from its source, so
+    there is no hand-copied list to drift.
+    """
+    sys.path.insert(0, str(ROOT))
+    from core.runner import patterns
+    dot = set(getattr(patterns, "_METHOD_ALIASES", {}) or {}) | set(getattr(patterns, "_ATTRIBUTE_ALIASES", {}) or {})
+    # core_words() also holds the dot aliases; a bare call of one of those is not a clash
+    bare = set(core_words()) - dot
+    for table in ("TYPE_ALIASES", "_CONSTANTS", "_IO_ALIASES", "_TYPE_NAMES"):
+        bare |= set(getattr(patterns, table, {}) or {})
+    source = (ROOT / "core" / "runner" / "transpiler.py").read_text(encoding="utf-8")
+    word = r"([\u0600-\u06FF][\u0600-\u06FF_]*[\u0600-\u06FF])"
+    for pattern in (r'_kw\(stripped, "' + word + r'"\)', r'startswith\("' + word + r'"\)',
+                    r'stripped == "' + word + r'"'):
+        bare |= set(re.findall(pattern, source))
+    return bare, dot
+
+
+def table_rows(source):
+    """{table name: [keys]} for the word tables of a funcs file; None if it does not parse."""
+    import ast
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return None
+    out = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Dict):
+            for target in node.targets:
+                if isinstance(target, ast.Name) and target.id.endswith(BARE_TABLES + DOT_TABLES):
+                    out[target.id] = [k.value for k in node.value.keys
+                                      if isinstance(k, ast.Constant) and isinstance(k.value, str)]
+    return out
+
+
+def row_clashes(source, words=None):
+    """(errors, warnings): table words that equal a language word of the same kind.
+
+    A bare word in FUNCS/CONSTS equal to a language bare word can never be reached
+    (the language word wins), so it is an error. A dot word in METHODS/PROPS equal to
+    a language dot alias is only a warning until it is classified at runtime.
+    """
+    bare, dot = words or language_words()
+    rows = table_rows(source)
+    if rows is None:
+        return [], []
+    errors, warnings = set(), set()
+    for table, keys in rows.items():
+        if table.endswith(BARE_TABLES):
+            errors |= {k for k in keys if k in bare}
+        else:
+            warnings |= {k for k in keys if k in dot}
+    return sorted(errors), sorted(warnings)
+
+
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def check(quiet=False):
+def name_problems(name):
+    """عيوب الاسم الجديد، بالعربي، وقائمة فاضية معناه الاسم سليم.
+
+    المقاطع بتتقسم على النقطة والشرطة السفلية، وكل مقطع لازم يبدأ بحرف.
+    """
+    if not isinstance(name, str) or not name:
+        return ["الاسم فاضي"]
+    problems = []
+    if "-" in name:
+        problems.append("فيه شرطة (-)")
+    found = [ch for ch in BRACKETS if ch in name]
+    if found:
+        problems.append("فيه قوس (" + " ".join(found) + ")")
+    for segment in re.split(r"[._]", name):
+        if segment and segment[0].isdigit():
+            problems.append(f"المقطع «{segment}» بيبدأ برقم")
+            break
+    if not NAME.match(name):
+        problems.append("فيه حرف مش مسموح")
+    return problems
+
+
+def baseline_names(path=None):
+    """أسماء الكتالوج اللي قبل التغيير: دول مش بيتفحصوا بالقواعد الجديدة.
+
+    المصدر إما ملف معيّن (--base) أو نسخة git من data/libraries.json.
+    لو معرفناش نجيبها، بنرجّع None والفحص الجديد بيتخطّى بدل ما يفشل غلط.
+    """
+    if path:
+        try:
+            data = load(Path(path))
+        except (OSError, ValueError):
+            return None
+    else:
+        try:
+            shown = subprocess.run(
+                ["git", "-C", str(ROOT), "show", "HEAD:data/libraries.json"],
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        if shown.returncode != 0 or not shown.stdout.strip():
+            return None
+        try:
+            data = json.loads(shown.stdout)
+        except ValueError:
+            return None
+    if not isinstance(data, list):
+        return None
+    return {str(item.get("name", "")).lower() for item in data if isinstance(item, dict)}
+
+
+def check(quiet=False, base=None, strict=True):
     """كل الفحوص. بيرجّع (errors, warnings, facts) وكلها قوائم نص."""
     errors, warnings, facts = [], [], []
 
@@ -86,6 +211,26 @@ def check(quiet=False):
         if repo and not REPO.match(str(repo)):
             errors.append(f"{where}: مستودع غلط {repo!r}")
     facts.append(f"الكتالوج: {len(catalog)} مكتبة، {len(names)} اسم مختلف")
+
+    # قواعد الأسماء الجديدة: بتتطبّق على الأسماء اللي اتضافت بعد الأساس بس،
+    # لأن الكتالوج فيه أسماء قديمة فيها شرطة أو نقطة، وتغييرها بيكسر روابط منشورة.
+    if strict:
+        before = baseline_names(base)
+        if before is None:
+            warnings.append("معرفتش أقرا نسخة الأساس من data/libraries.json، "
+                            "فالأسماء الجديدة مش اتفحصت (استخدم --base ملف)")
+        else:
+            added = sorted(name for name in names if name.lower() not in before)
+            bad = []
+            for name in added:
+                problems = name_problems(name)
+                if problems:
+                    bad.append(f"اسم جديد «{name}»: " + "، ".join(problems) + " — " + STRICT_HINT)
+            errors.extend(bad)
+            if added:
+                facts.append(f"أسماء جديدة: {len(added)}، سليمة: {len(added) - len(bad)}")
+            else:
+                facts.append("مفيش أسماء جديدة في الكتالوج")
 
     # كل كلمة في الكتالوج لازم تكون موجودة فعلاً في المكتبة اللي الكتالوج بينسبها لها.
     # data/library_word_sources.json هي الدليل: بيتولّد من المكتبات نفسها
@@ -160,10 +305,77 @@ def check(quiet=False):
     return errors, warnings, facts
 
 
+def scan_rows(catalog, workers=24):
+    """Every table row of every published library against the language words.
+
+    Needs the network (reads <name>_funcs.py of each library, writes nothing).
+    Returns ({library: [bare clashes]}, {library: [dot clashes]}, [unreadable]).
+    """
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+    words = language_words()
+
+    def one(item):
+        url = f"https://raw.githubusercontent.com/{item['repo']}/main/{item['name']}_funcs.py"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "apl-check"}), timeout=40) as r:
+                source = r.read().decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001 - reported as unreadable
+            return item["name"], None
+        return item["name"], row_clashes(source, words)
+
+    hard, soft, bad = {}, {}, []
+    with ThreadPoolExecutor(workers) as pool:
+        for name, found in pool.map(one, catalog):
+            if found is None:
+                bad.append(name)
+                continue
+            if found[0]:
+                hard[name] = found[0]
+            if found[1]:
+                soft[name] = found[1]
+    return hard, soft, bad
+
+
+KNOWN = ROOT / "tools" / "known_clashes.json"
+
+
+def apply_known(hard, known):
+    """Split hard clashes into (new, known). `known` is {library: [words]}: clashes the owner has
+    seen and not renamed yet. A word not in that list, or a library not in it, is new."""
+    new, old = {}, {}
+    for name, words in hard.items():
+        listed = set(known.get(name, ()))
+        fresh = [w for w in words if w not in listed]
+        if fresh:
+            new[name] = fresh
+        if len(fresh) != len(words):
+            old[name] = [w for w in words if w in listed]
+    return new, old
+
+
 def main(argv):
+    if "--rows" in argv:
+        hard, soft, bad = scan_rows(load(CATALOG))
+        if "--known" in argv:
+            known = json.loads(Path(argv[argv.index("--known") + 1] if argv.index("--known") + 1 < len(argv) and not argv[argv.index("--known") + 1].startswith("--") else KNOWN).read_text(encoding="utf-8"))
+            hard, old = apply_known(hard, known)
+            for name, found in sorted(old.items()):
+                print(f"معروف (مش هيفشل): {name}: " + "، ".join(found))
+        for name, found in sorted(hard.items()):
+            print(f"خطأ: {name}: كلمات بتطابق كلمات اللغة: " + "، ".join(found))
+        for name, found in sorted(soft.items()):
+            print(f"تحذير: {name}: دوال بعد النقطة بنفس اسم في اللغة: " + "، ".join(found))
+        print(f"\n{len(hard)} مكتبة فيها تعارض، {len(soft)} تحذير، {len(bad)} مكتبة مش مقروءة")
+        return 1 if hard else 0
     quiet = "--quiet" in argv
     as_json = "--json" in argv
-    errors, warnings, facts = check(quiet)
+    base = None
+    if "--base" in argv:
+        index = argv.index("--base")
+        if index + 1 < len(argv):
+            base = argv[index + 1]
+    errors, warnings, facts = check(quiet, base=base, strict="--no-strict" not in argv)
     if as_json:
         print(json.dumps({"errors": errors, "warnings": warnings, "facts": facts}, ensure_ascii=False, indent=2))
         return 1 if errors else 0

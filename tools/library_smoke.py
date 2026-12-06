@@ -178,7 +178,8 @@ def main(argv=None):
         index, name = index_name
         status, detail, seconds = smoke_one(name, homes[index % workers])
         with lock:
-            state[name] = {"ok": status == "ok", "status": status, "detail": detail, "seconds": seconds}
+            state[name] = {"ok": status == "ok", "status": status, "detail": detail, "seconds": seconds,
+                            "at": time.strftime("%Y-%m-%d", time.gmtime())}
             save_state(state)
             done["n"] += 1
             mark = {"ok": "✓", "timeout": "…"}.get(status, "✗")

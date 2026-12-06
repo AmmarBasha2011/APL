@@ -312,6 +312,58 @@ TOPICS = {
         "example": 'استورد urllib.request\nاطبع urllib.request.urlopen("https://example.invalid").read()',
         "good": 'اطبع "اتأكد من الإنترنت والعنوان، وجرّب تاني بعد شوية"',
     },
+    "FileExistsError": {
+        "name": "الملف أو المجلد موجود بالفعل",
+        "aliases": ("file exists", "fileexistserror"),
+        "what": "بتحاول تعمل مجلد أو ملف باسم موجود قبل كده، والعملية دي ماتقبلش الاستبدال.",
+        "causes": [
+            "شغلت البرنامج مرتين وهو بيعمل نفس المجلد",
+            "اسم المجلد متكرر في المسار",
+        ],
+        "fix": "استخدم exist_ok=True مع makedirs، أو اتأكد الأول إن المسار مش موجود.",
+        "fix_en": "Pass exist_ok=True to makedirs, or check the path does not exist first.",
+        "example": 'استورد os\nos.mkdir(".")',
+        "good": 'استورد os\nos.makedirs(".", exist_ok=True)\nاطبع "تمام"',
+    },
+    "TimeoutError": {
+        "name": "انتهت المهلة",
+        "aliases": ("timed out", "timeouterror"),
+        "what": "العملية استنت أكتر من الوقت المسموح ومالقتش رد.",
+        "causes": [
+            "الخدمة بطيئة أو واقفة",
+            "المهلة المحددة قصيرة قوي",
+        ],
+        "fix": "زوّد المهلة لو الخدمة بطيئة، ولف المحاولة بـ حاول/امسك مع إعادة محاولة.",
+        "fix_en": "Raise the timeout if the service is slow, and wrap the call in حاول/امسك with a retry.",
+        "example": 'ارفع TimeoutError("انتهت المهلة")',
+        "good": 'حاول:\n    ارفع TimeoutError("انتهت المهلة")\nامسك مثل خطأ:\n    اطبع "هجرب تاني بعد شوية"',
+    },
+    "NotImplementedError": {
+        "name": "الدالة دي لسه ماتكتبتش",
+        "aliases": ("notimplementederror", "not implemented"),
+        "what": "استدعيت دالة أو ميزة متعلّم عليها إنها لسه ما اتنفذتش.",
+        "causes": [
+            "كلاس أب سايب دالة فاضية وإنت ما كتبتهاش في الكلاس الابن",
+            "الميزة مش مدعومة على نظامك",
+        ],
+        "fix": "اكتب الدالة في الكلاس الابن، أو استخدم بديل مدعوم.",
+        "fix_en": "Implement the method in the subclass, or use a supported alternative.",
+        "example": 'ارفع NotImplementedError()',
+        "good": 'حاول:\n    ارفع NotImplementedError()\nامسك مثل خطأ:\n    اطبع "الميزة دي مش متاحة"',
+    },
+    "StopIteration": {
+        "name": "مفيش عناصر تانية",
+        "aliases": ("stopiteration",),
+        "what": "طلبت العنصر اللي بعده من مكرر خلص كل عناصره.",
+        "causes": [
+            "next على قائمة أو مكرر فاضي",
+            "نداء next أكتر من عدد العناصر",
+        ],
+        "fix": "مرر قيمة افتراضية: next(مكرر, None)، أو استخدم حلقة لكل بدل next.",
+        "fix_en": "Pass a default, next(it, None), or use a for loop instead of next.",
+        "example": 'اطبع next(iter([]))',
+        "good": 'اطبع next(iter([]), "فاضي")',
+    },
 }
 
 #: ترتيب العرض في القائمة.

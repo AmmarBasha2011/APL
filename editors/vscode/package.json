@@ -66,6 +66,26 @@
       "files.associations": {
         "*.apl": "apl"
       }
+    },
+    "configuration": {
+      "title": "APL",
+      "properties": {
+        "apl.server.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "شغّل سيرفر اللغة (أخطاء المترجم والاقتراحات)."
+        },
+        "apl.home": {
+          "type": "string",
+          "default": "",
+          "description": "مسار نسخة APL (المجلد اللي فيه apl.py). لو فاضي بندوّر في مجلد المشروع و APL_HOME و ~/APL."
+        },
+        "apl.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "أمر بايثون (3.11 أو أحدث). الافتراضي python3 (python على ويندوز)."
+        }
+      }
     }
   },
   "icon": "icon.png",
@@ -80,5 +100,12 @@
   "scripts": {
     "package": "vsce package",
     "publish": "vsce publish"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:apl"
+  ],
+  "dependencies": {
+    "vscode-languageclient": "^8.1.0"
   }
 }

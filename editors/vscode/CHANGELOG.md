@@ -1,3 +1,7 @@
+# غير منشور
+
+- بتشغّل سيرفر اللغة (editors/lsp/apl_lsp.py) لو لقت نسخة APL: أخطاء المترجم بالعربي، اقتراحات، شرح، فهرس، تنسيق. إعدادات جديدة: apl.server.enabled و apl.home و apl.pythonPath.
+
 # Changelog
 
 ## 1.3.0

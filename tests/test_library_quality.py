@@ -40,6 +40,8 @@ work = Path(tempfile.mkdtemp(prefix="apl-quality-test-"))
 # الاختبارات لازم تكون معزولة: مكتبات مثبتة عند المستخدم بتغيّر الافتراضي.
 os.environ["APL_HOME"] = str(work / "home")
 os.environ["HOME"] = str(work / "home")
+# ويندوز: بيت بايثون هو USERPROFILE، ومن غيره مكتبة مثبتة على الجهاز بتظهر هنا.
+os.environ["USERPROFILE"] = str(work / "home")
 
 # ---------- التقييم ----------
 meta = {"stargazers_count": 40, "license": {"spdx_id": "MIT"}, "pushed_at": "2026-11-01T09:00:00Z"}
@@ -91,6 +93,9 @@ fixtures = {
 fixture_file = work / "fixtures.json"
 fixture_file.write_text(json.dumps(fixtures, ensure_ascii=False), encoding="utf-8")
 env = {**os.environ, "APL_HOME": str(work / "home"), "HOME": str(work / "home"),
+           # Windows: Python's home is USERPROFILE, and without it a library installed
+           # by another test leaks into this one.
+           "USERPROFILE": str(work / "home"),
        "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PATH": "/usr/bin:/bin",
        "APL_QUALITY_FIXTURES": str(fixture_file)}
 

@@ -1,0 +1,37 @@
+name: تقرير صحة الكتالوج
+
+# كل أسبوع: يقرا كلمات كل المكتبات (قراءة بس) ويبني صفحة الصحة، ويحطها في ملخص الـrun
+# وكملف artifact. مابيكتبش في أي ريبو ومابينشرش على Pages؛ النشر قرار منفصل.
+on:
+  schedule:
+    - cron: "0 6 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: حالة الفحص الليلي
+        run: curl -fsS https://raw.githubusercontent.com/AmmarBasha2011/APL-Docs/status/status.json -o status.json || echo '{}' > status.json
+      - name: بناء الصفحة
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python tools/build_health.py --fetch --counts counts.json --status status.json --out health.md
+          python tools/build_health.py --counts counts.json --status status.json --json > health.json
+      - name: الملخص
+        run: head -n 40 health.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-health
+          path: |
+            health.md
+            health.json

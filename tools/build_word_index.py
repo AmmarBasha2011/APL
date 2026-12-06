@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Build the word search index over every library's word tables.
+
+Reads <name>_funcs.py of each library in data/libraries.json (read only, nothing
+is written to the library repos) and writes a sharded index to --out:
+
+  meta.json            {"libs": [{"n": name, "t": title, "w": word rows}], "shards": {...}}
+  shard-<x>.json       {segment: [lib index, ...]} for segments starting with letter x
+
+A word like «قراءة_ملف_إكسل» is split on "_" into segments. A search term is
+normalised (core/arabic.py: أ/ا, ة/ه, ى/ي, diacritics) and looked up by segment,
+so the index holds one entry per distinct segment, not one per full word. To list
+the actual words of a library, read its funcs file (the index gives you which).
+
+    python tools/build_word_index.py --out /tmp/index --cache /tmp/wordcache
+    python tools/build_word_index.py --out /tmp/index --cache /tmp/wordcache --offline
+"""
+from __future__ import annotations
+
+import ast
+import gzip
+import json
+import re
+import sys
+import urllib.request
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from core.arabic import normalize  # noqa: E402
+
+CATALOG = ROOT / "data" / "libraries.json"
+SUFFIXES = ("FUNCS", "CONSTANTS", "CONSTS", "METHODS", "PROPS")
+HAS_ARABIC = re.compile(r"[\u0600-\u06FF]")
+RAW = "https://raw.githubusercontent.com/{repo}/main/{name}_funcs.py"
+
+
+def words_of(source):
+    """Word keys of the word tables in a funcs file, or None when it does not parse."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return None
+    out = []
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Dict):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id.endswith(SUFFIXES):
+                    out += [k.value for k in node.value.keys
+                            if isinstance(k, ast.Constant) and isinstance(k.value, str)]
+    return out
+
+
+def segments(word):
+    """Normalised Arabic segments of a word (split on _ and spaces), no duplicates."""
+    seen, out = set(), []
+    for part in re.split(r"[_\s]+", word):
+        if HAS_ARABIC.search(part):
+            s = normalize(part)
+            if s and s not in seen:
+                seen.add(s)
+                out.append(s)
+    return out
+
+
+def load_words(item, cache, offline):
+    f = cache / f"{item['name']}.txt" if cache else None
+    if f and f.is_file():
+        return item["name"], f.read_text(encoding="utf-8").split("\n") if f.stat().st_size else []
+    if offline:
+        return item["name"], None
+    try:
+        req = urllib.request.Request(RAW.format(repo=item["repo"], name=item["name"]), headers={"User-Agent": "apl-index"})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            words = words_of(r.read().decode("utf-8", "replace"))
+    except Exception:  # noqa: BLE001 - unreadable library is reported, not fatal
+        return item["name"], None
+    if words is None:
+        return item["name"], None
+    if f:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("\n".join(words), encoding="utf-8")
+    return item["name"], words
+
+
+def build(catalog, cache=None, offline=False, workers=24):
+    cache = Path(cache) if cache else None
+    with ThreadPoolExecutor(workers) as pool:
+        loaded = dict(pool.map(lambda i: load_words(i, cache, offline), catalog))
+    libs, index, unreadable = [], defaultdict(set), []
+    for item in catalog:
+        words = loaded.get(item["name"])
+        if words is None:
+            unreadable.append(item["name"])
+            words = []
+        pos = len(libs)
+        libs.append({"n": item["name"], "t": item.get("title") or "", "w": len(words)})
+        for w in words:
+            for s in segments(w):
+                index[s].add(pos)
+    return libs, index, unreadable
+
+
+def write(out, libs, index, unreadable):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    shards = defaultdict(dict)
+    for seg, ids in index.items():
+        shards[seg[0]][seg] = sorted(ids)
+    names = {}
+    for letter, table in shards.items():
+        fn = f"shard-{ord(letter):04x}.json"
+        (out / fn).write_text(json.dumps(table, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        names[letter] = fn
+    meta = {"libs": libs, "shards": names, "segments": len(index), "unreadable": unreadable}
+    (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return meta
+
+
+def main(argv):
+    def opt(flag):
+        return argv[argv.index(flag) + 1] if flag in argv and argv.index(flag) + 1 < len(argv) else None
+    out = opt("--out")
+    if not out:
+        print("--out مطلوب", file=sys.stderr)
+        return 2
+    catalog = json.loads(Path(opt("--catalog") or CATALOG).read_text(encoding="utf-8"))
+    libs, index, unreadable = build(catalog, opt("--cache"), "--offline" in argv)
+    meta = write(out, libs, index, unreadable)
+    size = sum(f.stat().st_size for f in Path(out).iterdir())
+    gz = sum(len(gzip.compress(f.read_bytes())) for f in Path(out).iterdir())
+    print(f"{len(libs)} مكتبة، {meta['segments']} مقطع عربي، {len(meta['shards'])} ملف، "
+          f"{size / 1e6:.1f} MB ({gz / 1e6:.1f} MB gzip)، {len(unreadable)} مكتبة مش مقروءة")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

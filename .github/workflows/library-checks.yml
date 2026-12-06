@@ -1,0 +1,34 @@
+name: فحوص المكتبات
+
+# على كل PR: أسماء المكتبات، وتعارض كلمات الجداول مع كلمات اللغة، واختبارات الأدوات.
+# التعارضات المعروفة (tools/known_clashes.json) مابتفشلش الفحص؛ أي تعارض جديد بيفشله.
+# مابيكتبش في أي ريبو ومابيحتاجش أي سر.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: أسماء وتعارض كلمات
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: أسماء الكتالوج
+        run: python tools/check_libraries.py
+      - name: تعارض كل صفوف الجداول مع كلمات اللغة
+        run: python tools/check_libraries.py --rows --known
+      - name: اختبارات أدوات الفحص
+        run: |
+          python tests/test_check_libraries.py
+          python tests/test_prepublish.py
+          python tests/test_library_names.py

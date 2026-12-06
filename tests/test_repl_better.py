@@ -38,7 +38,11 @@ out = repl("دالة ج(س):\n    ارجع س+1\n\nاطبع(ج(1))\n")
 check("a block still ends at a blank line", "2" in out and "Error" not in out, out)
 
 ns = {"مجموع_كلي": 1, "_hidden": 2}
-check("Tab completes session names", completions("مج", ns) == ["مجموع_كلي"], completions("مج", ns))
+# Tab offers the session's own names, the language words and the installed library words
+# (core/runner/interactive.py:HELP says so), so the check is that the session name is there
+# and nothing private or unrelated slips in.
+got = completions("مج", ns)
+check("Tab completes session names", "مجموع_كلي" in got and not any(n.startswith("_") for n in got), got)
 check("Tab completes language words", "طالما" in completions("ط", ns))
 check("private names are not offered", completions("_h", ns) == [])
 check("dotted names are left to rlcompleter", completions("os.pa", ns) is None)

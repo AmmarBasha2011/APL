@@ -116,6 +116,70 @@ check("اقرأ() is still read", "_apl_read(" in transpile_line('س = اقرأ(
 check("ادخل() is still input", "input(" in transpile_line('س = ادخل("؟ ")'),
       transpile_line('س = ادخل("؟ ")'))
 
+# 9. أسماء جديدة: شرطة أو قوس أو مقطع بيبدأ برقم = خطأ.
+check("a hyphen is refused in a new name", any("شرطة" in p for p in tool.name_problems("foo-bar")),
+      tool.name_problems("foo-bar"))
+check("a bracket is refused in a new name", any("قوس" in p for p in tool.name_problems("foo(bar)")),
+      tool.name_problems("foo(bar)"))
+check("a segment starting with a digit is refused",
+      any("برقم" in p for p in tool.name_problems("lib_2go")), tool.name_problems("lib_2go"))
+check("a plain name passes", tool.name_problems("django_rest_knox") == [],
+      tool.name_problems("django_rest_knox"))
+check("a name with a dotted module passes", tool.name_problems("zope.interface") == [],
+      tool.name_problems("zope.interface"))
+
+# 10. القواعد الجديدة بتمسك المضاف بس، والاسم القديم بيفضل زي ما هو.
+base_file = Path(tempfile.mkdtemp(prefix="aplcheck-base")) / "base.json"
+base_file.write_text(json.dumps([{"name": "old-lib", "repo": "AmmarBasha2011/apl-old-lib",
+                                 "title": "مكتبة قديمة"}], ensure_ascii=False), encoding="utf-8")
+new_catalog = Path(tempfile.mkdtemp(prefix="aplcheck-cli")) / "libraries.json"
+new_catalog.write_text(json.dumps(
+    [{"name": "old-lib", "repo": "AmmarBasha2011/apl-old-lib", "title": "مكتبة قديمة"},
+     {"name": "new-lib", "repo": "AmmarBasha2011/apl-new-lib", "title": "مكتبة جديدة"}],
+    ensure_ascii=False), encoding="utf-8")
+saved = tool.CATALOG
+saved_words = tool.WORDS
+tool.CATALOG, tool.WORDS = new_catalog, Path(tempfile.mkdtemp()) / "none.json"
+try:
+    errors, _warnings, _facts = tool.check(quiet=True, base=str(base_file))
+finally:
+    tool.CATALOG, tool.WORDS = saved, saved_words
+errors = [e for e in errors if "اسم جديد" in e]
+check("an old name with a hyphen is grandfathered", not any("old-lib" in e for e in errors), errors)
+check("a new name with a hyphen is an error", any("new-lib" in e for e in errors), errors)
+
+# 11. --base ملف بيشتغل، و--no-strict بيطفي الفحص.
+saved = tool.CATALOG
+saved_words = tool.WORDS
+tool.CATALOG, tool.WORDS = new_catalog, Path(tempfile.mkdtemp()) / "none.json"
+try:
+    errors, _warnings, _facts = tool.check(quiet=True, base=str(base_file))
+    check("--base reads the baseline from a file", any("new-lib" in e for e in errors), errors)
+    errors, _warnings, _facts = tool.check(quiet=True, base=str(base_file), strict=False)
+    check("--no-strict skips the name rules", not any("اسم جديد" in e for e in errors), errors)
+finally:
+    tool.CATALOG, tool.WORDS = saved, saved_words
+
+# 12. كلمات الجداول مقابل كلمات اللغة: بنفس النوع بس (عارية مع عارية، بعد النقطة مع بعد النقطة).
+bare, dot = tool.language_words()
+check("language bare words come from the transpiler tables",
+      {"ادخل", "قاموس", "فتح", "طلب", "ارفع", "تأكد", "دالة", "صواب"} <= bare, sorted(bare)[:10])
+check("a dot alias is not a bare word", "استبدال" not in bare and "استبدال" in dot, "استبدال" in bare)
+hard, soft = tool.row_clashes('R_FUNCS = {"ادخل": "requests.post", "قراءة_ملف": "x"}\n')
+check("a bare table word equal to a language word is an error", hard == ["ادخل"] and soft == [], (hard, soft))
+hard, soft = tool.row_clashes('R_FUNCS = {"استبدال": "dataclasses.replace"}\n')
+check("a bare call of a method alias is not a clash", hard == [] and soft == [], (hard, soft))
+hard, soft = tool.row_clashes('R_METHODS = {"استبدال": "replace", "x": "y"}\n')
+check("a dot table word equal to a method alias is only a warning", hard == [] and soft == ["استبدال"], (hard, soft))
+check("a clean table has no clash", tool.row_clashes('R_FUNCS = {"قراءة_ملف": "x"}\nR_CONSTS = {}\n') == ([], []))
+check("an unparsable file gives no clash", tool.row_clashes("def (") == ([], []))
+
+new, old = tool.apply_known({"flask": ["خطأ"], "unittest": ["صحيح", "ليس"], "fresh": ["دالة"]}, {"flask": ["خطأ"], "unittest": ["صحيح"]})
+check("known clashes are split from new ones", new == {"unittest": ["ليس"], "fresh": ["دالة"]} and old == {"flask": ["خطأ"], "unittest": ["صحيح"]}, (new, old))
+check("with only known clashes nothing is new", tool.apply_known({"flask": ["خطأ"]}, {"flask": ["خطأ"]})[0] == {})
+known_file = json.loads((ROOT / "tools" / "known_clashes.json").read_text(encoding="utf-8"))
+check("known_clashes.json no longer lists the four renamed words", not ({"حاول", "أخيرا", "دالة", "ليس"} & {w for ws in known_file.values() for w in ws}))
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} فشل: " + ", ".join(FAILURES))

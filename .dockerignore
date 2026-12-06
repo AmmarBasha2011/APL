@@ -1,0 +1,7 @@
+.git
+tests
+packaging
+editors
+playground
+__pycache__
+*.pyc
