@@ -176,6 +176,14 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
                 wanted.group(1), [n for n in dir(module) if not n.startswith('_')], n=1, cutoff=.6)
             if found:
                 text += '\nهل تقصد: ' + found[0] + '؟'
+    # مكتبة مش عارفة تستورد الحزمة اللي بتلفها: نقول نسخة بايثون المطلوبة واللي شغال.
+    try:
+        from core import importerrors
+        library_reason = importerrors.explain(error)
+    except Exception:  # noqa: BLE001 - شرح إضافي، ومش لازم يوقف عرض الخطأ
+        library_reason = ''
+    if library_reason:
+        text += '\n' + library_reason
     # A word that belongs to a library says which one, so the fix is an install
     # rather than a rewrite. The language itself ships no vocabulary.
     from core.library_words import hint as _library_hint

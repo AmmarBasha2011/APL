@@ -142,6 +142,10 @@
       "bytes": 1129
     },
     {
+      "path": "core/importerrors.py",
+      "bytes": 3201
+    },
+    {
       "path": "core/libraries/__init__.py",
       "bytes": 1519
     },
@@ -231,7 +235,7 @@
     },
     {
       "path": "core/runner/execution.py",
-      "bytes": 12876
+      "bytes": 13319
     },
     {
       "path": "core/runner/fastpath.py",
@@ -334,6 +338,6 @@
       "bytes": 50764
     }
   ],
-  "total_bytes": 930694,
-  "sha256": "ba67fd984d8661c877907aed11f47656e7242761bcc1653917b0a1e4dd0c511b"
+  "total_bytes": 934338,
+  "sha256": "48d5e82e0f4076f16f556fa2a34d2f0ba6f66e00ad8412c7b052f0fd4065ffe1"
 }
