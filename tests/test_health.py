@@ -45,6 +45,7 @@ check("last ok date only for a passing smoke", by["big"]["last_ok"] == "2026-12-
 md = h.as_markdown(t)
 check("the thin section lists thin libraries only", "`tiny` | 3" in md.split("## كل المكتبات")[0]
       and "`big`" not in md.split("## كل المكتبات")[0], md[:400])
+check("an empty date says there is no record, not a dash", "لسه مفيش سجل" in md and "| — |" not in md, md[:900])
 
 d = Path(tempfile.mkdtemp())
 (d / "c.json").write_text(json.dumps(catalog), encoding="utf-8")

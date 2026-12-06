@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data" / "libraries.json"
 SUFFIXES = ("FUNCS", "CONSTANTS", "CONSTS", "METHODS", "PROPS")
 THIN = 10
+NO_RECORD = "لسه مفيش سجل"
 RAW = "https://raw.githubusercontent.com/{repo}/main/{name}_funcs.py"
 
 
@@ -101,14 +102,16 @@ def as_markdown(table, nightly=None):
              f"**{s['thin']}** مكتبة رفيعة (أقل من {THIN} كلمات)، منهم {s['zero']} من غير ولا كلمة.",
              f"الفحص: {s['smoke_ok']} شغالة، {s['smoke_failed']} فاشلة، {s['not_tested']} لسه ما اتفحصتش.", "",
              "العدد = صفوف جداول الكلمات في ملف المكتبة (دوال، ثوابت، دوال بعد النقطة، خصائص).", "",
+             ("آخر فحص ناجح: «لسه مفيش سجل» معناها إن فحص المكتبات (library_smoke) ما سجّلش المكتبة دي "
+              "لسه. مش معناها إنها فاشلة. التاريخ بيظهر أول ما الفحص يعدّيها."), "",
              "## المكتبات الرفيعة", "", "| المكتبة | الكلمات | آخر فحص ناجح |", "|---|---|---|"]
     for r in table:
         if r["thin"]:
-            lines.append(f"| `{r['name']}` | {r['words']} | {r['last_ok'] or '—'} |")
+            lines.append(f"| `{r['name']}` | {r['words']} | {r['last_ok'] or NO_RECORD} |")
     lines += ["", "## كل المكتبات", "", "| المكتبة | الكلمات | الفحص | آخر فحص ناجح |", "|---|---|---|---|"]
     for r in table:
         w = "؟" if r["words"] is None else r["words"]
-        lines.append(f"| `{r['name']}` | {w} | {r['smoke']} | {r['last_ok'] or '—'} |")
+        lines.append(f"| `{r['name']}` | {w} | {r['smoke']} | {r['last_ok'] or NO_RECORD} |")
     return "\n".join(lines) + "\n"
 
 
