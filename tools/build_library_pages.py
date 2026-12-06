@@ -29,6 +29,12 @@ def page(title, body):
             f'<style>{CSS}</style></head><body><main>{body}</main></body></html>')
 
 
+try:
+    EXAMPLES = json.loads((Path(__file__).with_name("library_examples.json")).read_text(encoding="utf-8"))
+except OSError:
+    EXAMPLES = {}
+
+
 def library_page(item, words, health=None):
     name = item["name"]
     e = html.escape
@@ -45,6 +51,10 @@ def library_page(item, words, health=None):
             f"<p>التثبيت:</p><pre>عمار ثبت {e(name)}</pre>"
             f"<p><b>{len(words)}</b> كلمة في الجداول. <a href='https://github.com/{e(item['repo'])}'>الريبو على GitHub</a></p>"
             f"{thin}{smoke}")
+    example = EXAMPLES.get(name)
+    if example:
+        body += ("<h2>مثال شغّال</h2><pre>" + e(example["code"]) + "</pre><p>الناتج:</p><pre>"
+                 + e(example["expect"]) + "</pre><p class='dim'>المثال ده اتشغّل فعلاً (tools/check_library_examples.py).</p>")
     if sample:
         body += (f"<h2>أمثلة من الكلمات ({len(sample)} من {len(words)})</h2><ul>"
                  + "".join(f"<li>{e(w)}</li>" for w in sample) + "</ul>")
