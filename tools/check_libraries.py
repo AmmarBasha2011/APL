@@ -337,9 +337,31 @@ def scan_rows(catalog, workers=24):
     return hard, soft, bad
 
 
+KNOWN = ROOT / "tools" / "known_clashes.json"
+
+
+def apply_known(hard, known):
+    """Split hard clashes into (new, known). `known` is {library: [words]}: clashes the owner has
+    seen and not renamed yet. A word not in that list, or a library not in it, is new."""
+    new, old = {}, {}
+    for name, words in hard.items():
+        listed = set(known.get(name, ()))
+        fresh = [w for w in words if w not in listed]
+        if fresh:
+            new[name] = fresh
+        if len(fresh) != len(words):
+            old[name] = [w for w in words if w in listed]
+    return new, old
+
+
 def main(argv):
     if "--rows" in argv:
         hard, soft, bad = scan_rows(load(CATALOG))
+        if "--known" in argv:
+            known = json.loads(Path(argv[argv.index("--known") + 1] if argv.index("--known") + 1 < len(argv) and not argv[argv.index("--known") + 1].startswith("--") else KNOWN).read_text(encoding="utf-8"))
+            hard, old = apply_known(hard, known)
+            for name, found in sorted(old.items()):
+                print(f"معروف (مش هيفشل): {name}: " + "، ".join(found))
         for name, found in sorted(hard.items()):
             print(f"خطأ: {name}: كلمات بتطابق كلمات اللغة: " + "، ".join(found))
         for name, found in sorted(soft.items()):

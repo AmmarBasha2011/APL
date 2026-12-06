@@ -174,6 +174,12 @@ check("a dot table word equal to a method alias is only a warning", hard == [] a
 check("a clean table has no clash", tool.row_clashes('R_FUNCS = {"قراءة_ملف": "x"}\nR_CONSTS = {}\n') == ([], []))
 check("an unparsable file gives no clash", tool.row_clashes("def (") == ([], []))
 
+new, old = tool.apply_known({"flask": ["خطأ"], "unittest": ["صحيح", "ليس"], "fresh": ["دالة"]}, {"flask": ["خطأ"], "unittest": ["صحيح"]})
+check("known clashes are split from new ones", new == {"unittest": ["ليس"], "fresh": ["دالة"]} and old == {"flask": ["خطأ"], "unittest": ["صحيح"]}, (new, old))
+check("with only known clashes nothing is new", tool.apply_known({"flask": ["خطأ"]}, {"flask": ["خطأ"]})[0] == {})
+known_file = json.loads((ROOT / "tools" / "known_clashes.json").read_text(encoding="utf-8"))
+check("known_clashes.json no longer lists the four renamed words", not ({"حاول", "أخيرا", "دالة", "ليس"} & {w for ws in known_file.values() for w in ws}))
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} فشل: " + ", ".join(FAILURES))
