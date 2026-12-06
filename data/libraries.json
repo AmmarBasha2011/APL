@@ -20388,5 +20388,40 @@
     "name": "seahorse",
     "repo": "AmmarBasha2011/apl-seahorse",
     "title": "مكتبة seahorse للغة APL"
+  },
+  {
+    "name": "polars_ds",
+    "repo": "AmmarBasha2011/apl-polars_ds",
+    "title": "مكتبة polars_ds للغة APL"
+  },
+  {
+    "name": "pynesys_pynecore",
+    "repo": "AmmarBasha2011/apl-pynesys_pynecore",
+    "title": "مكتبة pynesys_pynecore للغة APL"
+  },
+  {
+    "name": "prettydiff",
+    "repo": "AmmarBasha2011/apl-prettydiff",
+    "title": "مكتبة prettydiff للغة APL"
+  },
+  {
+    "name": "morphcloud",
+    "repo": "AmmarBasha2011/apl-morphcloud",
+    "title": "مكتبة morphcloud للغة APL"
+  },
+  {
+    "name": "metatensor_torch",
+    "repo": "AmmarBasha2011/apl-metatensor_torch",
+    "title": "مكتبة metatensor_torch للغة APL"
+  },
+  {
+    "name": "deflate_dict",
+    "repo": "AmmarBasha2011/apl-deflate_dict",
+    "title": "مكتبة deflate_dict للغة APL"
+  },
+  {
+    "name": "twython",
+    "repo": "AmmarBasha2011/apl-twython",
+    "title": "مكتبة twython للغة APL"
   }
 ]
