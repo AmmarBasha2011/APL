@@ -68,15 +68,9 @@ vim.api.nvim_create_autocmd("FileType", {
 
 ## VS Code
 
-الـ VS Code مابيشغّلش سيرفرات LSP لوحده؛ استخدم إضافة عامة زي *GLSP* أو
-*vscode-languageclient*-based generic client، وحطّ الأمر:
-
-```
-python3 /path/to/APL/editors/lsp/apl_lsp.py
-```
-
-وفي نفس المجلد `editors/vscode/` فيه إضافة التلوين والاقتراحات الجاهزة، وبتشتغل
-من غير أي سيرفر.
+إضافة `editors/vscode` بتشغّل السيرفر ده لوحدها لو لقت نسخة APL: بتدوّر على الإعداد
+`apl.home`، ثم متغير `APL_HOME`، ثم مجلد المشروع المفتوح، ثم `~/APL`. لو ما لقتش حاجة
+بتفضل تلوين واقتراحات بس. إعداد `apl.pythonPath` بيحدد أمر بايثون (الافتراضي python3).
 
 ## الاختبار
 
