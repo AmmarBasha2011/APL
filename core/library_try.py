@@ -56,6 +56,20 @@ def constant(entry):
     return None
 
 
+def working_call(name):
+    """(entry، النداء) لأول كلمة تنفع تتجرّب، أو (None، None).
+
+    بتستخدمها `عمار حزمة-بداية` كمان، عشان البرنامج اللي بيتولّد يبقى نداء
+    حقيقي مش مثال متخيّل.
+    """
+    entry = _entry(name)
+    if entry is None:
+        return None, None
+    for candidate in candidates(entry):
+        return entry, candidate
+    return entry, constant(entry)
+
+
 def program(pick):
     """برنامج APL صغير بيسأل عن القيمة بس."""
     if pick.get('signature'):
@@ -93,16 +107,10 @@ def explain(name, out=print):
     if not name:
         out('اكتب اسم مكتبة. مثال: عمار مكتبة جرّب tabulate')
         return 2
-    entry = _entry(name)
+    entry, pick = working_call(name)
     if entry is None:
         out(f'المكتبة {name} مش مسطبة. سطّبها بـ: عمار مكتبة تحميل {name}')
         return 1
-    pick = None
-    for candidate in candidates(entry):
-        pick = candidate
-        break
-    if pick is None:
-        pick = constant(entry)
     if pick is None:
         out(f'مفيش كلمة في مكتبة {name} تنفع تتجرّب لوحدها: كل الدوال محتاجة وسايط.')
         out(f'  شوف كلمة بعينها: عمار كلمة <كلمة>، أو كود المكتبة: '
