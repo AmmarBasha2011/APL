@@ -160,6 +160,20 @@ try:
 finally:
     tool.CATALOG, tool.WORDS = saved, saved_words
 
+# 12. كلمات الجداول مقابل كلمات اللغة: بنفس النوع بس (عارية مع عارية، بعد النقطة مع بعد النقطة).
+bare, dot = tool.language_words()
+check("language bare words come from the transpiler tables",
+      {"ادخل", "قاموس", "فتح", "طلب", "ارفع", "تأكد", "دالة", "صواب"} <= bare, sorted(bare)[:10])
+check("a dot alias is not a bare word", "استبدال" not in bare and "استبدال" in dot, "استبدال" in bare)
+hard, soft = tool.row_clashes('R_FUNCS = {"ادخل": "requests.post", "قراءة_ملف": "x"}\n')
+check("a bare table word equal to a language word is an error", hard == ["ادخل"] and soft == [], (hard, soft))
+hard, soft = tool.row_clashes('R_FUNCS = {"استبدال": "dataclasses.replace"}\n')
+check("a bare call of a method alias is not a clash", hard == [] and soft == [], (hard, soft))
+hard, soft = tool.row_clashes('R_METHODS = {"استبدال": "replace", "x": "y"}\n')
+check("a dot table word equal to a method alias is only a warning", hard == [] and soft == ["استبدال"], (hard, soft))
+check("a clean table has no clash", tool.row_clashes('R_FUNCS = {"قراءة_ملف": "x"}\nR_CONSTS = {}\n') == ([], []))
+check("an unparsable file gives no clash", tool.row_clashes("def (") == ([], []))
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} فشل: " + ", ".join(FAILURES))

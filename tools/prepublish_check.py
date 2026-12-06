@@ -65,9 +65,12 @@ def check(folder):
         else:
             if not words:
                 errors.append("مفيش ولا جدول كلمات (FUNCS/CONSTS/METHODS/PROPS) في ملف الكود")
-            clash = sorted(set(words) & cl.core_words())
-            if clash:
-                errors.append("كلمات بتطابق كلمات اللغة: " + "، ".join(clash[:10]))
+            hard, soft = cl.row_clashes(entry.read_text(encoding="utf-8"))
+            if hard:
+                errors.append("كلمات في الجداول بتطابق كلمات اللغة (كلمة اللغة بتكسب، فكلمة المكتبة مش هتتنفذ): "
+                              + "، ".join(hard[:10]))
+            if soft:
+                warnings.append("دوال بعد النقطة بتطابق اسم في اللغة (راجعها): " + "، ".join(soft[:10]))
             dup = len(words) - len(set(words))
             if dup:
                 warnings.append(f"{dup} كلمة مكررة في الجداول")

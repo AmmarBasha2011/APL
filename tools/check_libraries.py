@@ -7,6 +7,7 @@
     python tools/check_libraries.py --quiet    # الأخطاء بس
     python tools/check_libraries.py --json     # للبرامج
     python tools/check_libraries.py --base f   # قارن بأساس معيّن (افتراضيًا نسخة git)
+    python tools/check_libraries.py --rows     # كل صفوف جداول كل المكتبات مقابل كلمات اللغة (بيحتاج نت)
 
 بيفحص:
   1. شكل الكتالوج: كل مكتبة ليها اسم وعنوان ومستودع، والأسماء مش مكررة.
@@ -54,6 +55,71 @@ def core_words():
     words |= set(getattr(patterns, "_ATTRIBUTE_ALIASES", {}) or {})
     words |= {"صحيح", "نص", "عشري", "منطق", "طول", "نطاق"}
     return words
+
+
+BARE_TABLES = ("FUNCS", "CONSTANTS", "CONSTS")
+DOT_TABLES = ("METHODS", "PROPS")
+
+
+def language_words():
+    """(bare, dot): the language's own words as the transpiler sees them.
+
+    bare = words typed on their own: statement keywords, built-in functions, types,
+    constants and I/O words. dot = words typed after a dot (method and attribute
+    aliases). Everything is read from the transpiler's own tables; the statement
+    keywords are the ones transpiler.py tests for, collected from its source, so
+    there is no hand-copied list to drift.
+    """
+    sys.path.insert(0, str(ROOT))
+    from core.runner import patterns
+    dot = set(getattr(patterns, "_METHOD_ALIASES", {}) or {}) | set(getattr(patterns, "_ATTRIBUTE_ALIASES", {}) or {})
+    # core_words() also holds the dot aliases; a bare call of one of those is not a clash
+    bare = set(core_words()) - dot
+    for table in ("TYPE_ALIASES", "_CONSTANTS", "_IO_ALIASES", "_TYPE_NAMES"):
+        bare |= set(getattr(patterns, table, {}) or {})
+    source = (ROOT / "core" / "runner" / "transpiler.py").read_text(encoding="utf-8")
+    word = r"([\u0600-\u06FF][\u0600-\u06FF_]*[\u0600-\u06FF])"
+    for pattern in (r'_kw\(stripped, "' + word + r'"\)', r'startswith\("' + word + r'"\)',
+                    r'stripped == "' + word + r'"'):
+        bare |= set(re.findall(pattern, source))
+    return bare, dot
+
+
+def table_rows(source):
+    """{table name: [keys]} for the word tables of a funcs file; None if it does not parse."""
+    import ast
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return None
+    out = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Dict):
+            for target in node.targets:
+                if isinstance(target, ast.Name) and target.id.endswith(BARE_TABLES + DOT_TABLES):
+                    out[target.id] = [k.value for k in node.value.keys
+                                      if isinstance(k, ast.Constant) and isinstance(k.value, str)]
+    return out
+
+
+def row_clashes(source, words=None):
+    """(errors, warnings): table words that equal a language word of the same kind.
+
+    A bare word in FUNCS/CONSTS equal to a language bare word can never be reached
+    (the language word wins), so it is an error. A dot word in METHODS/PROPS equal to
+    a language dot alias is only a warning until it is classified at runtime.
+    """
+    bare, dot = words or language_words()
+    rows = table_rows(source)
+    if rows is None:
+        return [], []
+    errors, warnings = set(), set()
+    for table, keys in rows.items():
+        if table.endswith(BARE_TABLES):
+            errors |= {k for k in keys if k in bare}
+        else:
+            warnings |= {k for k in keys if k in dot}
+    return sorted(errors), sorted(warnings)
 
 
 def load(path):
@@ -239,7 +305,47 @@ def check(quiet=False, base=None, strict=True):
     return errors, warnings, facts
 
 
+def scan_rows(catalog, workers=24):
+    """Every table row of every published library against the language words.
+
+    Needs the network (reads <name>_funcs.py of each library, writes nothing).
+    Returns ({library: [bare clashes]}, {library: [dot clashes]}, [unreadable]).
+    """
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+    words = language_words()
+
+    def one(item):
+        url = f"https://raw.githubusercontent.com/{item['repo']}/main/{item['name']}_funcs.py"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "apl-check"}), timeout=40) as r:
+                source = r.read().decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001 - reported as unreadable
+            return item["name"], None
+        return item["name"], row_clashes(source, words)
+
+    hard, soft, bad = {}, {}, []
+    with ThreadPoolExecutor(workers) as pool:
+        for name, found in pool.map(one, catalog):
+            if found is None:
+                bad.append(name)
+                continue
+            if found[0]:
+                hard[name] = found[0]
+            if found[1]:
+                soft[name] = found[1]
+    return hard, soft, bad
+
+
 def main(argv):
+    if "--rows" in argv:
+        hard, soft, bad = scan_rows(load(CATALOG))
+        for name, found in sorted(hard.items()):
+            print(f"خطأ: {name}: كلمات بتطابق كلمات اللغة: " + "، ".join(found))
+        for name, found in sorted(soft.items()):
+            print(f"تحذير: {name}: دوال بعد النقطة بنفس اسم في اللغة: " + "، ".join(found))
+        print(f"\n{len(hard)} مكتبة فيها تعارض، {len(soft)} تحذير، {len(bad)} مكتبة مش مقروءة")
+        return 1 if hard else 0
     quiet = "--quiet" in argv
     as_json = "--json" in argv
     base = None

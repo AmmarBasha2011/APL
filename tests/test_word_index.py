@@ -1,0 +1,34 @@
+"""tools/build_word_index.py: segments, sharding and lookup, offline.
+
+Usage:  python tests/test_word_index.py
+"""
+import json, sys, tempfile
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools")); sys.path.insert(0, str(ROOT))
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"): _s.reconfigure(encoding="utf-8", errors="replace")
+import build_word_index as ix
+from core.arabic import normalize
+F = []
+def check(n, ok, d=""):
+    print(("PASS  " if ok else "FAIL  ") + n + ("" if ok else "\n" + str(d)[:400]))
+    if not ok: F.append(n)
+check("words come from word tables only", ix.words_of('A_FUNCS={"قراءة":1}\nB={"x":2}\nA_METHODS={"كتابة":3}') == ["قراءة", "كتابة"])
+check("a broken file is None", ix.words_of("def (") is None)
+check("a word splits into normalised segments", ix.segments("قراءة_ملف_إكسل") == [normalize("قراءة"), normalize("ملف"), normalize("إكسل")], ix.segments("قراءة_ملف_إكسل"))
+check("latin and digit segments are skipped", ix.segments("طلب_json_2") == [normalize("طلب")], ix.segments("طلب_json_2"))
+cache = Path(tempfile.mkdtemp())
+(cache / "a.txt").write_text("قراءة_ملف\nكتابة_ملف", encoding="utf-8")
+(cache / "b.txt").write_text("قراءة_صورة", encoding="utf-8")
+cat = [{"name": "a", "repo": "o/apl-a", "title": "مكتبة a"}, {"name": "b", "repo": "o/apl-b", "title": "مكتبة b"}, {"name": "c", "repo": "o/apl-c", "title": "c"}]
+libs, index, bad = ix.build(cat, cache, offline=True)
+check("segment maps to the libraries that have it", sorted(index[normalize("قراءة")]) == [0, 1] and sorted(index[normalize("ملف")]) == [0], dict(index))
+check("an unreadable library is reported and counted as 0 words", bad == ["c"] and libs[2]["w"] == 0, (bad, libs))
+out = Path(tempfile.mkdtemp()); meta = ix.write(out, libs, index, bad)
+seg = normalize("قراءة"); shard = json.loads((out / meta["shards"][seg[0]]).read_text(encoding="utf-8"))
+check("the shard for the first letter holds the segment", shard[seg] == [0, 1], shard)
+check("meta lists libraries and counts", json.loads((out / "meta.json").read_text(encoding="utf-8"))["libs"][0] == {"n": "a", "t": "مكتبة a", "w": 2})
+print()
+if F: print(f"{len(F)} فشل: " + ", ".join(F)); sys.exit(1)
+print("كل فحوص الفهرس نجحت")
