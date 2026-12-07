@@ -22013,5 +22013,305 @@
     "name": "llama_index_llms_openrouter",
     "repo": "AmmarBasha2011/apl-llama_index_llms_openrouter",
     "title": "مكتبة llama_index_llms_openrouter للغة APL"
+  },
+  {
+    "name": "mock_alchemy",
+    "repo": "AmmarBasha2011/apl-mock_alchemy",
+    "title": "مكتبة mock_alchemy للغة APL"
+  },
+  {
+    "name": "clusterscope",
+    "repo": "AmmarBasha2011/apl-clusterscope",
+    "title": "مكتبة clusterscope للغة APL"
+  },
+  {
+    "name": "globmatch",
+    "repo": "AmmarBasha2011/apl-globmatch",
+    "title": "مكتبة globmatch للغة APL"
+  },
+  {
+    "name": "temporalio_langgraph",
+    "repo": "AmmarBasha2011/apl-temporalio_langgraph",
+    "title": "مكتبة temporalio_langgraph للغة APL"
+  },
+  {
+    "name": "somacore",
+    "repo": "AmmarBasha2011/apl-somacore",
+    "title": "مكتبة somacore للغة APL"
+  },
+  {
+    "name": "dstack",
+    "repo": "AmmarBasha2011/apl-dstack",
+    "title": "مكتبة dstack للغة APL"
+  },
+  {
+    "name": "pronouncing",
+    "repo": "AmmarBasha2011/apl-pronouncing",
+    "title": "مكتبة pronouncing للغة APL"
+  },
+  {
+    "name": "indic_nlp_library",
+    "repo": "AmmarBasha2011/apl-indic_nlp_library",
+    "title": "مكتبة indic_nlp_library للغة APL"
+  },
+  {
+    "name": "psims",
+    "repo": "AmmarBasha2011/apl-psims",
+    "title": "مكتبة psims للغة APL"
+  },
+  {
+    "name": "signalrcore",
+    "repo": "AmmarBasha2011/apl-signalrcore",
+    "title": "مكتبة signalrcore للغة APL"
+  },
+  {
+    "name": "inputs",
+    "repo": "AmmarBasha2011/apl-inputs",
+    "title": "مكتبة inputs للغة APL"
+  },
+  {
+    "name": "anls_star",
+    "repo": "AmmarBasha2011/apl-anls_star",
+    "title": "مكتبة anls_star للغة APL"
+  },
+  {
+    "name": "fair_esm",
+    "repo": "AmmarBasha2011/apl-fair_esm",
+    "title": "مكتبة fair_esm للغة APL"
+  },
+  {
+    "name": "scheduler",
+    "repo": "AmmarBasha2011/apl-scheduler",
+    "title": "مكتبة scheduler للغة APL"
+  },
+  {
+    "name": "marketorestpython",
+    "repo": "AmmarBasha2011/apl-marketorestpython",
+    "title": "مكتبة marketorestpython للغة APL"
+  },
+  {
+    "name": "aiohttp_session",
+    "repo": "AmmarBasha2011/apl-aiohttp_session",
+    "title": "مكتبة aiohttp_session للغة APL"
+  },
+  {
+    "name": "mixpanel_headless",
+    "repo": "AmmarBasha2011/apl-mixpanel_headless",
+    "title": "مكتبة mixpanel_headless للغة APL"
+  },
+  {
+    "name": "uipath_llm_client",
+    "repo": "AmmarBasha2011/apl-uipath_llm_client",
+    "title": "مكتبة uipath_llm_client للغة APL"
+  },
+  {
+    "name": "best_driver",
+    "repo": "AmmarBasha2011/apl-best_driver",
+    "title": "مكتبة best_driver للغة APL"
+  },
+  {
+    "name": "os_client_config",
+    "repo": "AmmarBasha2011/apl-os_client_config",
+    "title": "مكتبة os_client_config للغة APL"
+  },
+  {
+    "name": "pypi_simple",
+    "repo": "AmmarBasha2011/apl-pypi_simple",
+    "title": "مكتبة pypi_simple للغة APL"
+  },
+  {
+    "name": "vanna",
+    "repo": "AmmarBasha2011/apl-vanna",
+    "title": "مكتبة vanna للغة APL"
+  },
+  {
+    "name": "django_simple_captcha",
+    "repo": "AmmarBasha2011/apl-django_simple_captcha",
+    "title": "مكتبة django_simple_captcha للغة APL"
+  },
+  {
+    "name": "dex_retargeting",
+    "repo": "AmmarBasha2011/apl-dex_retargeting",
+    "title": "مكتبة dex_retargeting للغة APL"
+  },
+  {
+    "name": "duplocloud_client",
+    "repo": "AmmarBasha2011/apl-duplocloud_client",
+    "title": "مكتبة duplocloud_client للغة APL"
+  },
+  {
+    "name": "trec_car_tools",
+    "repo": "AmmarBasha2011/apl-trec_car_tools",
+    "title": "مكتبة trec_car_tools للغة APL"
+  },
+  {
+    "name": "surrealdb",
+    "repo": "AmmarBasha2011/apl-surrealdb",
+    "title": "مكتبة surrealdb للغة APL"
+  },
+  {
+    "name": "iteration_utilities",
+    "repo": "AmmarBasha2011/apl-iteration_utilities",
+    "title": "مكتبة iteration_utilities للغة APL"
+  },
+  {
+    "name": "scan_build",
+    "repo": "AmmarBasha2011/apl-scan_build",
+    "title": "مكتبة scan_build للغة APL"
+  },
+  {
+    "name": "gofeatureflag_python_provider",
+    "repo": "AmmarBasha2011/apl-gofeatureflag_python_provider",
+    "title": "مكتبة gofeatureflag_python_provider للغة APL"
+  },
+  {
+    "name": "slip10",
+    "repo": "AmmarBasha2011/apl-slip10",
+    "title": "مكتبة slip10 للغة APL"
+  },
+  {
+    "name": "abxbus",
+    "repo": "AmmarBasha2011/apl-abxbus",
+    "title": "مكتبة abxbus للغة APL"
+  },
+  {
+    "name": "property_manager",
+    "repo": "AmmarBasha2011/apl-property_manager",
+    "title": "مكتبة property_manager للغة APL"
+  },
+  {
+    "name": "chunkr_ai",
+    "repo": "AmmarBasha2011/apl-chunkr_ai",
+    "title": "مكتبة chunkr_ai للغة APL"
+  },
+  {
+    "name": "amazon_braket_default_simulator",
+    "repo": "AmmarBasha2011/apl-amazon_braket_default_simulator",
+    "title": "مكتبة amazon_braket_default_simulator للغة APL"
+  },
+  {
+    "name": "fireblocks_sdk",
+    "repo": "AmmarBasha2011/apl-fireblocks_sdk",
+    "title": "مكتبة fireblocks_sdk للغة APL"
+  },
+  {
+    "name": "pytorch_optimizer",
+    "repo": "AmmarBasha2011/apl-pytorch_optimizer",
+    "title": "مكتبة pytorch_optimizer للغة APL"
+  },
+  {
+    "name": "salt",
+    "repo": "AmmarBasha2011/apl-salt",
+    "title": "مكتبة salt للغة APL"
+  },
+  {
+    "name": "empyrical_reloaded",
+    "repo": "AmmarBasha2011/apl-empyrical_reloaded",
+    "title": "مكتبة empyrical_reloaded للغة APL"
+  },
+  {
+    "name": "xy",
+    "repo": "AmmarBasha2011/apl-xy",
+    "title": "مكتبة xy للغة APL"
+  },
+  {
+    "name": "cachier",
+    "repo": "AmmarBasha2011/apl-cachier",
+    "title": "مكتبة cachier للغة APL"
+  },
+  {
+    "name": "ipyfilechooser",
+    "repo": "AmmarBasha2011/apl-ipyfilechooser",
+    "title": "مكتبة ipyfilechooser للغة APL"
+  },
+  {
+    "name": "contentful_management",
+    "repo": "AmmarBasha2011/apl-contentful_management",
+    "title": "مكتبة contentful_management للغة APL"
+  },
+  {
+    "name": "parameter_decorators",
+    "repo": "AmmarBasha2011/apl-parameter_decorators",
+    "title": "مكتبة parameter_decorators للغة APL"
+  },
+  {
+    "name": "aiven_client",
+    "repo": "AmmarBasha2011/apl-aiven_client",
+    "title": "مكتبة aiven_client للغة APL"
+  },
+  {
+    "name": "packvers",
+    "repo": "AmmarBasha2011/apl-packvers",
+    "title": "مكتبة packvers للغة APL"
+  },
+  {
+    "name": "aiohttp_asgi_connector",
+    "repo": "AmmarBasha2011/apl-aiohttp_asgi_connector",
+    "title": "مكتبة aiohttp_asgi_connector للغة APL"
+  },
+  {
+    "name": "pyorc",
+    "repo": "AmmarBasha2011/apl-pyorc",
+    "title": "مكتبة pyorc للغة APL"
+  },
+  {
+    "name": "jigsawstack",
+    "repo": "AmmarBasha2011/apl-jigsawstack",
+    "title": "مكتبة jigsawstack للغة APL"
+  },
+  {
+    "name": "minfraud",
+    "repo": "AmmarBasha2011/apl-minfraud",
+    "title": "مكتبة minfraud للغة APL"
+  },
+  {
+    "name": "aiomisc",
+    "repo": "AmmarBasha2011/apl-aiomisc",
+    "title": "مكتبة aiomisc للغة APL"
+  },
+  {
+    "name": "setupmeta",
+    "repo": "AmmarBasha2011/apl-setupmeta",
+    "title": "مكتبة setupmeta للغة APL"
+  },
+  {
+    "name": "timecode",
+    "repo": "AmmarBasha2011/apl-timecode",
+    "title": "مكتبة timecode للغة APL"
+  },
+  {
+    "name": "eth_tester",
+    "repo": "AmmarBasha2011/apl-eth_tester",
+    "title": "مكتبة eth_tester للغة APL"
+  },
+  {
+    "name": "amazon_braket_schemas",
+    "repo": "AmmarBasha2011/apl-amazon_braket_schemas",
+    "title": "مكتبة amazon_braket_schemas للغة APL"
+  },
+  {
+    "name": "eventsourcing",
+    "repo": "AmmarBasha2011/apl-eventsourcing",
+    "title": "مكتبة eventsourcing للغة APL"
+  },
+  {
+    "name": "compress_json",
+    "repo": "AmmarBasha2011/apl-compress_json",
+    "title": "مكتبة compress_json للغة APL"
+  },
+  {
+    "name": "threadloop",
+    "repo": "AmmarBasha2011/apl-threadloop",
+    "title": "مكتبة threadloop للغة APL"
+  },
+  {
+    "name": "nutter",
+    "repo": "AmmarBasha2011/apl-nutter",
+    "title": "مكتبة nutter للغة APL"
+  },
+  {
+    "name": "apache_flink_libraries",
+    "repo": "AmmarBasha2011/apl-apache_flink_libraries",
+    "title": "مكتبة apache_flink_libraries للغة APL"
   }
 ]
