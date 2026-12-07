@@ -117,6 +117,34 @@ def package_module(folder):
     return f'{name}_funcs'
 
 
+TITLE_SUFFIX = 'للغة APL'
+
+
+def tidy_title(name, title):
+    """A manifest title as it should be shown.
+
+    A batch of manifests shipped "مكتبة aenum — مكتبة aenum للغة APL للغة APL":
+    a template was wrapped around a title that already ended in "للغة APL".
+    Collapsing here fixes every surface at once - the installed list, the search
+    results, the line printed after an install - and it keeps working for a bad
+    manifest that arrives later.
+
+    Only the doubled pattern is collapsed. A descriptive title such as
+    "مكتبة prettytable — جداول نصية جميلة للغة APL" comes back untouched, and so
+    does a description that merely starts with the word مكتبة.
+    """
+    if not title:
+        return title
+    text = ' '.join(str(title).split())
+    head, dash, tail = text.partition('—')
+    tail = tail.strip()
+    doubled = text.count(TITLE_SUFFIX) > 1 or (
+        bool(dash) and tail.startswith('مكتبة ') and tail.endswith(TITLE_SUFFIX))
+    if not doubled:
+        return text
+    return 'مكتبة %s %s' % (name, TITLE_SUFFIX)
+
+
 def library_path(entry):
     """Where one installed library's Python file actually lives."""
     home = library_home()
@@ -149,7 +177,7 @@ def entries():
             if meta:
                 entry.setdefault('name', meta.get('name') or entry['name'])
                 entry['version'] = meta.get('version')
-                entry['title'] = meta.get('title')
+                entry['title'] = tidy_title(entry['name'], meta.get('title'))
                 entry['requires'] = meta.get('requires') or []
                 entry['folder'] = str(folder)
                 break
