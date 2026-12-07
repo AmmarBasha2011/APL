@@ -20403,5 +20403,30 @@
     "name": "twython",
     "repo": "AmmarBasha2011/apl-twython",
     "title": "مكتبة twython للغة APL"
+  },
+  {
+    "name": "odxtools",
+    "repo": "AmmarBasha2011/apl-odxtools",
+    "title": "مكتبة odxtools للغة APL"
+  },
+  {
+    "name": "aniso8601",
+    "repo": "AmmarBasha2011/apl-aniso8601",
+    "title": "مكتبة aniso8601 للغة APL"
+  },
+  {
+    "name": "xlsx2html",
+    "repo": "AmmarBasha2011/apl-xlsx2html",
+    "title": "مكتبة xlsx2html للغة APL"
+  },
+  {
+    "name": "runstats",
+    "repo": "AmmarBasha2011/apl-runstats",
+    "title": "مكتبة runstats للغة APL"
+  },
+  {
+    "name": "evtx",
+    "repo": "AmmarBasha2011/apl-evtx",
+    "title": "مكتبة evtx للغة APL"
   }
 ]
