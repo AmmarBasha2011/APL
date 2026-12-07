@@ -10,6 +10,7 @@ import os
 import queue
 import sys
 import threading
+import time
 import unicodedata
 import webbrowser
 
@@ -1030,6 +1031,7 @@ class Shell:
         self.body.pack(fill="both", expand=True)
         self.retexts += [self.title, self.sub, self.status]
         self._queue = queue.Queue()
+        self._workers = []
         self._pump()
 
     def register(self, *widgets):
@@ -1057,7 +1059,25 @@ class Shell:
                 self._queue.put((done, work(), None))
             except Exception as error:  # reported to the window
                 self._queue.put((done, None, error))
-        threading.Thread(target=go, daemon=True).start()
+        thread = threading.Thread(target=go, daemon=True)
+        self._workers = [t for t in self._workers if t.is_alive()]
+        self._workers.append(thread)
+        thread.start()
+
+    def wait_workers(self, timeout=1.0):
+        """استنى شغل الخلفية شوية، وبيرجع عدد المهام اللي لسه شغالة.
+
+        النداء من النت ممكن ياخد ثواني، والنافذة بتتقفل قبل ما يخلص، فالبرنامج
+        كان بيموت من غير أي كلام. بنستنى وقت قصير (ثانية واحدة افتراضيًا) عشان
+        المستخدم ما يستناش على الشبكة، وبعدها بنقول كام مهمة كانت لسه شغالة.
+        """
+        deadline = time.monotonic() + timeout
+        for thread in list(self._workers):
+            left = deadline - time.monotonic()
+            if left <= 0:
+                break
+            thread.join(left)
+        return len([t for t in self._workers if t.is_alive()])
 
     def post(self, fn):
         """Run fn() on the window thread, from any thread."""
@@ -1086,6 +1106,14 @@ class Shell:
         except KeyboardInterrupt:
             # Ctrl+C in the console is a normal way to close the window.
             pass
+        # النافذة اتقفلت وفي مهمة في الخلفية لسه بتجيب حاجة من النت: بنستناها
+        # وقت قصير، ولو لسه شغالة بنقول كده. الخروج بالسكوت وقتها كان بيموّت
+        # البرنامج على ماك من غير أي رسالة.
+        running = self.wait_workers(1.0)
+        if running:
+            print('في %d مهمة في الخلفية كانت لسه شغالة وقت ما النافذة اتقفلت، '
+                  'وقفلنا قبل ما تخلص.' % running, flush=True)
+            os._exit(0)
         return 0
 
 

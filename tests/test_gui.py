@@ -3,6 +3,9 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
+import time
+import types
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -125,6 +128,22 @@ if gui.tk is not None and (os.environ.get("DISPLAY") or sys.platform in ("win32"
         _root.destroy()
     del os.environ["APL_SCALE"]
     gui.SCALE["s"] = 1.0
+
+# A background task still running when the window closes used to kill the process
+# silently on macOS. The shell now waits a moment and says so, and the wait is
+# short enough that closing the window never sits on the network.
+check("no background work to wait for", gui.Shell.wait_workers(types.SimpleNamespace(_workers=[]), 0.05) == 0)
+_busy = threading.Thread(target=lambda: time.sleep(0.6), daemon=True)
+_busy.start()
+_started = time.monotonic()
+_left = gui.Shell.wait_workers(types.SimpleNamespace(_workers=[_busy]), 0.1)
+_took = time.monotonic() - _started
+check("a background task still running is reported", _left == 1, _left)
+check("the wait for it is short", _took < 0.5, _took)
+_quick = threading.Thread(target=lambda: time.sleep(0.02), daemon=True)
+_quick.start()
+check("a background task that finishes inside the wait is not reported",
+      gui.Shell.wait_workers(types.SimpleNamespace(_workers=[_quick]), 1.0) == 0)
 
 # A real window, when this machine has a display.
 if gui.tk is not None and (os.environ.get("DISPLAY") or sys.platform in ("win32", "darwin")):

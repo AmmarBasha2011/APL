@@ -39,7 +39,7 @@
     },
     {
       "path": "core/apps/gui.py",
-      "bytes": 42877
+      "bytes": 44521
     },
     {
       "path": "core/apps/learn.py",
@@ -354,6 +354,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 961615,
-  "sha256": "52230dc173e7aecf287e19ef1223fd4d2c16d70d38dbca02189fc0ace1fc907f"
+  "total_bytes": 963259,
+  "sha256": "a03bb3f2d1abdfb8525cd1a0d9a3d07d12da116840d53e2b3e2eef7f124296ae"
 }
