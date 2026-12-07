@@ -5,7 +5,6 @@ Rows: [{"name","repo","title"}]. Needs GH_TOKEN, clone at $APL_DIR (default ~/ap
 import json, os, re, subprocess, sys, urllib.request, urllib.error
 A = os.environ.get('APL_DIR', os.path.expanduser('~/apl')); T = os.environ['GH_TOKEN']; BATCH = 100
 def sh(c, t=110):
-# runs fixed git/gh commands for the integrator
     r = subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t, cwd=A); return (r.stdout + r.stderr).replace(T, '***')  # nosec B602
 def api(path, method='GET', data=None):
     req = urllib.request.Request('https://api.github.com/repos/AmmarBasha2011/APL' + path, method=method,
@@ -19,13 +18,11 @@ if sys.argv[1] == 'open':
     seen = set(); add = []
     for r in rows:
         if r['name'] not in names and r['name'] not in seen: add.append(r); seen.add(r['name'])
-# invariant check on the integrator input, not a security check
     add = add[:BATCH]; assert add, 'nothing new to add'  # nosec B101
     br = f'wave3-{old + 1}'; sh(f'git checkout -q -B {br} origin/main')
     for r in add: d.append({'name': r['name'], 'repo': r['repo'], 'title': r['title']})
     json.dump(d, open(A + '/data/libraries.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2); open(A + '/data/libraries.json', 'a').write('\n')
     oldc = re.search(r'مكتباتنا المنشورة: (\d+) مكتبة', open(A + '/README.md', encoding='utf-8').read()).group(1)
-# invariant check on the integrator input, not a security check
     assert int(oldc) == old, (oldc, old)  # nosec B101
     sh(f"sed -i 's/{oldc}/{len(d)}/g' core/library_quality.py core/store_page.py README.md editors/lsp/README.md")
     for f in ('refresh_library_words', 'build_grammar', 'check_libraries', 'build_playground'): print(f, sh(f'python3 tools/{f}.py', 110).splitlines()[-1:])

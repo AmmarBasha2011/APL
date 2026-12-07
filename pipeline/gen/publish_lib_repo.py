@@ -50,7 +50,6 @@ def main():
     top, title = meta["top"], meta["title"]
     funcs, consts = meta["func_items"], meta["const_items"]
 
-# fixed scratch dir /tmp/pub/<lib>, single writer
     work = f"/tmp/pub/{lib}"  # nosec B108
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)

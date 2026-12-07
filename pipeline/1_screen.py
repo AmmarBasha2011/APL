@@ -16,7 +16,6 @@ from concurrent.futures import ThreadPoolExecutor
 
 H = os.environ['W3_HOME']; PY = os.environ['W3_PY']
 if os.path.exists(PY) and os.path.realpath(sys.prefix) != os.path.realpath(os.environ['W3_VENV']):
-# fixed local tool calls (uv, pip), no shell builtins needed
     os.execv(PY, [PY] + sys.argv)          # metadata lookups must see the venv's installed packages  # nosec B606
 GEN = os.environ['GEN']; NEW = os.environ['W3_NEW']
 OWNER = os.environ['W3_OWNER']; TOK = os.environ.get('GH_TOKEN', '')
@@ -34,13 +33,11 @@ def L(kind, name, why=''):
     decided[name] = kind
     open(LOG, 'a').write(f'{kind}\t{name}\t{why}\n')
 def sh(c, t=100):
-# runs fixed local commands built from package names
     try: return subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t)  # nosec B602
     except subprocess.TimeoutExpired: return subprocess.CompletedProcess(c, 124, '', 'timeout')
 
 if not os.path.exists(PY):
     sh(f'uv venv --python 3.11 {os.environ["W3_VENV"]}', 110)
-# worker-private venv under /tmp/w3/<id>
     pins = '/tmp/pipe/apl-wave3/venv-pins.txt'   # shared across workers, see pipeline-notes.md  # nosec B108
     if not os.path.exists(pins):
         pins = H + '/venv-pins.txt'
@@ -105,7 +102,6 @@ for pip in ok:
     d = md.distribution(dist); root = d.locate_file('')
     for fp in [str(x) for x in (d.files or []) if str(x).endswith('.py')][:250]:
         try: t = open(os.path.join(root, fp), errors='ignore').read(6000)
-# a package without the metadata is an expected outcome
         except Exception: continue  # nosec B112
         tot += 1; hits += bool(GEN_SRC.search(t))
     if tot and hits / tot >= 0.15: L('drop-genclient-src', pip, f'{hits}/{tot}'); continue

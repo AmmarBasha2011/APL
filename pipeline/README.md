@@ -85,3 +85,18 @@ All state lives under `/tmp/w3/<W3_ID>/`, so workers never collide.
     9300-9952     block 07 tail, unassigned
 
 Ranges are disjoint. Never screen a line another lane holds.
+
+## Bandit annotations
+
+The scripts carry `# nosec` markers for the rules that this tooling trips by design, and the
+reason for each rule:
+
+- `B602` / `B606` - the stage helpers run fixed local commands (`uv`, `pip`, `git`, `gh`) with
+  `shell=True`. No argument comes from an untrusted source; package names are validated as PyPI
+  names before they reach a command.
+- `B108` - scratch directories under `/tmp` (`/tmp/w3/<id>`, `/tmp/pub/<lib>`), one writer per
+  worker, never shared.
+- `B112` - try/except/continue around optional metadata and per-repo reads, where a failure is an
+  expected outcome rather than an error.
+- `B101` - asserts in the integrator check its own input, not a security boundary.
+- `B311` - the star-band sampler in `build_candidates.py`, not used for anything secret.

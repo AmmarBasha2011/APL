@@ -4,7 +4,6 @@ def resolve(path):
     for cut in range(len(parts), 0, -1):
         try:
             obj = importlib.import_module(".".join(parts[:cut]))
-# attribute walk, a missing attribute is expected
         except Exception:  # nosec B112
             continue
         chain = [obj]
@@ -12,7 +11,6 @@ def resolve(path):
             for p in parts[cut:]:
                 obj = getattr(obj, p)
                 chain.append(obj)
-# attribute walk, a missing attribute is expected
         except Exception:  # nosec B112
             continue
         return chain, parts[cut:]

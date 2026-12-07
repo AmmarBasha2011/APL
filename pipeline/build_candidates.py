@@ -91,12 +91,10 @@ def excluded_sets():
     """Everything a candidate must not be: catalog, wave-3 published, exclusions, old file."""
     cat = {norm(x['name']) for x in json.load(open(os.path.join(STATE, 'catalog_main.json')))}
     old = set()
-# build scratch dir under /tmp, single writer
     p = '/tmp/pipe/apl-wave3/candidates.txt'  # nosec B108
     if os.path.exists(p):
         old = {norm(l) for l in open(p) if l.strip()}
     pub = set()
-# build scratch dir under /tmp, single writer
     for q in ('/tmp/w3/w3d/catalog_rows.json', '/downloads/catalog_rows-b40a0ce3.json',  # nosec B108
               '/downloads/w3f_catalog_rows-1bcf7491.json'):
         if os.path.exists(q):
@@ -212,7 +210,6 @@ def dist_name(repo):
         import base64
         try:
             text = base64.b64decode(js['content']).decode('utf-8', 'replace')
-# a repo that cannot be read is expected and skipped
         except Exception:  # nosec B112
             continue
         m = re.search(r'^\s*name\s*=\s*["\']([A-Za-z0-9._-]+)["\']', text, re.M)
@@ -286,7 +283,6 @@ def cmd_tier3(limit=5000, workers=10):
     done = {norm(r['name']) for r in jsonl('tier3.jsonl')}
     pool = [n for n in names if norm(n) not in cat and norm(n) not in old
             and norm(n) not in pub and norm(n) not in exc and norm(n) not in done]
-# star-band sampling for breadth, not security
     random.Random(2026).shuffle(pool)  # nosec B311
     pool = pool[:limit]
     cutoff = time.strftime('%Y-%m-%dT00:00:00', time.gmtime(time.time() - RECENT_DAYS * 86400))
