@@ -49,6 +49,56 @@ env["APL_INDEX"] = str(Path(tempfile.mkdtemp()))
 run = subprocess.run([sys.executable, str(ROOT / "apl.py"), "بحث-كلمة", "اقرأ"], capture_output=True, text=True, encoding="utf-8", env=env)
 check("a missing index says how to build it", run.returncode == 1 and "build_word_index" in run.stdout, run.stdout + run.stderr)
 
+# بحث من بايثون: find() بيرجع قواميس، والهدف البايثون بيوصل مع الكلمة.
+found = ws.find("اقرأ اكسل", 3, cache, online=False)
+check("find() returns one dict per library", found and found[0]["library"] == "readxl", found)
+check("find() carries the best word for the sentence",
+      found and found[0]["best"] and found[0]["best"][0]["word"] == "قراءة_اكسل", found)
+check("find() says nothing about a target for a library that is not installed",
+      found and found[0]["best"][0]["target"] is None, found)
+check("find() with no index gives an empty list", ws.find("اقرأ", 3, Path(tempfile.mkdtemp())) == [])
+
+run = subprocess.run([sys.executable, str(ROOT / "apl.py"), "بحث-كلمة", "اقرأ", "اكسل", "--json", "--بدون-نت"],
+                     capture_output=True, text=True, encoding="utf-8", env=dict(env, APL_INDEX=str(cache)))
+try:
+    payload = json.loads(run.stdout)
+except ValueError:
+    payload = None
+check("--json prints a JSON list a script can read",
+      run.returncode == 0 and isinstance(payload, list) and payload and payload[0]["library"] == "readxl",
+      run.stdout + run.stderr)
+
+# المكتبة المسطبة بتقول الهدف البايثون للكلمة، والبحث بيعرضه.
+lib = Path(tempfile.mkdtemp()) / "apl-readxl"
+lib.mkdir()
+(lib / "apl-library.json").write_text(
+    '{"name":"readxl","version":"1.0.0","title":"مكتبة اختبار","entry":"readxl_funcs.py",'
+    '"license":"MIT","python":">=3.9","requires":[]}', encoding="utf-8")
+(lib / "readxl_funcs.py").write_text(
+    'READXL_FUNCS = {"قراءة_اكسل": "openpyxl.load_workbook"}\n', encoding="utf-8")
+home = Path(tempfile.mkdtemp())
+inst_env = dict(env, APL_HOME=str(home), HOME=str(home), USERPROFILE=str(home), APL_INDEX=str(cache))
+subprocess.run([sys.executable, str(ROOT / "apl.py"), "مكتبة", "تحميل", str(lib)],
+               capture_output=True, text=True, encoding="utf-8", env=inst_env, timeout=100)
+probe = (
+    "import json, sys\n"
+    "sys.path.insert(0, r'%s')\n"
+    "from core import wordsearch as ws\n"
+    "print(json.dumps(ws.find('اقرأ اكسل', 3, r'%s', online=False), ensure_ascii=False))\n"
+    % (ROOT, cache)
+)
+done = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True,
+                      encoding="utf-8", env=inst_env, timeout=100)
+try:
+    installed = json.loads(done.stdout)
+except ValueError:
+    installed = None
+target = None
+if installed:
+    target = (installed[0]["best"] or [{}])[0].get("target")
+check("the installed library gives the python target for the word",
+      target == "openpyxl.load_workbook", done.stdout + done.stderr)
+
 live = os.environ.get("APL_TEST_INDEX")
 if live and (Path(live) / "meta.json").is_file():
     big = ws.Index(live)

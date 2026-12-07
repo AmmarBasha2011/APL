@@ -223,6 +223,81 @@ def best_words(words, toks, limit=5):
     return [w for _h, _l, w in scored[:limit]]
 
 
+def fetch_table(lib, repo_owner="AmmarBasha2011"):
+    """{الكلمة: الهدف البايثون} من ملف المكتبة على GitHub، أو None لو مش متاح."""
+    import ast
+    url = RAW.format(repo=f"{repo_owner}/apl-{lib['n']}", name=lib["n"])
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "apl-search"}), timeout=30) as r:
+            tree = ast.parse(r.read().decode("utf-8", "replace"))
+    except Exception:  # noqa: BLE001 - library not reachable: no word list
+        return None
+    out = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Dict):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id.endswith(SUFFIXES):
+                    for key, value in zip(node.value.keys, node.value.values):
+                        if isinstance(key, ast.Constant) and isinstance(key.value, str) \
+                                and isinstance(value, ast.Constant) and isinstance(value.value, str):
+                            out.setdefault(key.value, value.value)
+    return out
+
+
+def fetch_words(lib, repo_owner="AmmarBasha2011"):
+    """كلمات المكتبة بس، من نفس الملف اللي بيقرا منه fetch_table."""
+    table = fetch_table(lib, repo_owner)
+    return list(table) if table is not None else None
+
+
+def installed_targets(library):
+    """{الكلمة: الهدف} من المكتبة المسطبة على الجهاز، أو {} لو مش مسطبة."""
+    from core.libraries import registry
+    from core import wordhelp
+    entry = None
+    for candidate in getattr(registry, "ENTRIES", ()):
+        if candidate.get("name") == library or candidate.get("module") == library:
+            entry = candidate
+            break
+    if entry is None:
+        return {}
+    out = {}
+    for pairs in wordhelp.rows(entry).values():
+        out.update(pairs)
+    return out
+
+
+def find(query, limit=8, folder=None, online=False):
+    """بحث من بايثون: نتيجة لكل مكتبة، كقواميس جاهزة (من غير ما تبني فهرس بإيدك).
+
+    كل نتيجة: {"library"، "words" (عدد كلمات المكتبة)، "score"، "matched"
+    (الكلمات اللي طابقت اللي انت كتبتها)، "best" [{"word"، "target"}]}.
+    الهدف البايثون بيجي من المكتبة المسطبة، أو من ملفها على GitHub لو online=True.
+    لو مفيش فهرس في المجلد، بيرجع قائمة فاضية.
+    """
+    folder = Path(folder) if folder else index_dir()
+    if not (folder / "meta.json").is_file():
+        return []
+    cache = folder / "words"
+    index = Index(folder)
+    toks = tokens_of(query)
+    out = []
+    for score, lib, matched in search(index, query, limit, cache):
+        words = library_words(lib, cache, fetch_words if online else None)
+        best = best_words(words, toks, 3)
+        targets = installed_targets(lib["n"])
+        if not targets and online:
+            targets = fetch_table(lib) or {}
+        out.append({
+            "library": lib["n"],
+            "words": lib["w"],
+            "score": score,
+            "matched": matched,
+            "best": [{"word": w, "target": targets.get(w)} for w in best],
+        })
+    return out
+
+
 def main(argv):
     args = [a for a in argv if not a.startswith("--")]
     limit = 8
@@ -232,7 +307,7 @@ def main(argv):
             limit = int(argv[i + 1])
             args = [a for a in args if a != argv[i + 1]]
     if not args:
-        print("الاستخدام: عمار بحث-كلمة <كلمة أو جملة> [--عدد 8] [--بدون-نت]")
+        print("الاستخدام: عمار بحث-كلمة <كلمة أو جملة> [--عدد 8] [--بدون-نت] [--json]")
         print("مثال: عمار بحث-كلمة اقرأ ملف اكسل")
         return 2
     folder = index_dir()
@@ -241,20 +316,21 @@ def main(argv):
         print("ابنيه من نسخة المصدر: python tools/build_word_index.py --out <مجلد> --cache <مجلد>")
         print("وبعدين: APL_INDEX=<المجلد> عمار بحث-كلمة ...")
         return 1
-    index = Index(folder)
     query = " ".join(args)
-    found = search(index, query, limit, folder / "words")
+    found = find(query, limit, folder, online=("--بدون-نت" not in argv))
+    if "--json" in argv:
+        print(json.dumps(found, ensure_ascii=False, indent=2))
+        return 0 if found else 1
     if not found:
         print(f"مفيش نتيجة لـ «{query}». جرّب كلمة أبسط أو مرادف.")
         return 1
-    cache = folder / "words"
-    online = "--بدون-نت" not in argv
-    toks = tokens_of(query)
-    for score, lib, matched in found:
-        print(f"{lib['n']}  ({lib['w']} كلمة)  طابق: {'، '.join(matched)}")
-        words = library_words(lib, cache, fetch_words if online else None)
-        for word in best_words(words, toks, 3):
-            print(f"    {word}")
+    for item in found:
+        print(f"{item['library']}  ({item['words']} كلمة)  طابق: {'، '.join(item['matched'])}")
+        for best in item["best"]:
+            if best["target"]:
+                print(f"    {best['word']} ← {best['target']}")
+            else:
+                print(f"    {best['word']}")
     print(f"\nثبّت واحدة: عمار ثبت <اسم المكتبة>")
     return 0
 
