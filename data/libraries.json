@@ -27543,5 +27543,100 @@
     "name": "opengeode_core",
     "repo": "AmmarBasha2011/apl-opengeode_core",
     "title": "مكتبة opengeode_core للغة APL"
+  },
+  {
+    "name": "couchbase_infrastructure",
+    "repo": "AmmarBasha2011/apl-couchbase_infrastructure",
+    "title": "مكتبة couchbase_infrastructure للغة APL"
+  },
+  {
+    "name": "sanwa_sf_devtools",
+    "repo": "AmmarBasha2011/apl-sanwa_sf_devtools",
+    "title": "مكتبة sanwa_sf_devtools للغة APL"
+  },
+  {
+    "name": "django_blog_package",
+    "repo": "AmmarBasha2011/apl-django_blog_package",
+    "title": "مكتبة django_blog_package للغة APL"
+  },
+  {
+    "name": "minchin_text",
+    "repo": "AmmarBasha2011/apl-minchin_text",
+    "title": "مكتبة minchin_text للغة APL"
+  },
+  {
+    "name": "claudy",
+    "repo": "AmmarBasha2011/apl-claudy",
+    "title": "مكتبة claudy للغة APL"
+  },
+  {
+    "name": "thinkspace",
+    "repo": "AmmarBasha2011/apl-thinkspace",
+    "title": "مكتبة thinkspace للغة APL"
+  },
+  {
+    "name": "shopee_afflib",
+    "repo": "AmmarBasha2011/apl-shopee_afflib",
+    "title": "مكتبة shopee_afflib للغة APL"
+  },
+  {
+    "name": "antchain",
+    "repo": "AmmarBasha2011/apl-antchain",
+    "title": "مكتبة antchain للغة APL"
+  },
+  {
+    "name": "ctf_term",
+    "repo": "AmmarBasha2011/apl-ctf_term",
+    "title": "مكتبة ctf_term للغة APL"
+  },
+  {
+    "name": "diwcalcmc_pkg",
+    "repo": "AmmarBasha2011/apl-diwcalcmc_pkg",
+    "title": "مكتبة diwcalcmc_pkg للغة APL"
+  },
+  {
+    "name": "halo_mcp_server",
+    "repo": "AmmarBasha2011/apl-halo_mcp_server",
+    "title": "مكتبة halo_mcp_server للغة APL"
+  },
+  {
+    "name": "ndop",
+    "repo": "AmmarBasha2011/apl-ndop",
+    "title": "مكتبة ndop للغة APL"
+  },
+  {
+    "name": "beeflow_ai_toolkit",
+    "repo": "AmmarBasha2011/apl-beeflow_ai_toolkit",
+    "title": "مكتبة beeflow_ai_toolkit للغة APL"
+  },
+  {
+    "name": "diff2commit",
+    "repo": "AmmarBasha2011/apl-diff2commit",
+    "title": "مكتبة diff2commit للغة APL"
+  },
+  {
+    "name": "classifai_sdk",
+    "repo": "AmmarBasha2011/apl-classifai_sdk",
+    "title": "مكتبة classifai_sdk للغة APL"
+  },
+  {
+    "name": "pydantic_shapely",
+    "repo": "AmmarBasha2011/apl-pydantic_shapely",
+    "title": "مكتبة pydantic_shapely للغة APL"
+  },
+  {
+    "name": "pyexcel_handsontable",
+    "repo": "AmmarBasha2011/apl-pyexcel_handsontable",
+    "title": "مكتبة pyexcel_handsontable للغة APL"
+  },
+  {
+    "name": "rocket_amjebenamjed",
+    "repo": "AmmarBasha2011/apl-rocket_amjebenamjed",
+    "title": "مكتبة rocket_amjebenamjed للغة APL"
+  },
+  {
+    "name": "requests_load_balancer",
+    "repo": "AmmarBasha2011/apl-requests_load_balancer",
+    "title": "مكتبة requests_load_balancer للغة APL"
   }
 ]
