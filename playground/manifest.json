@@ -143,7 +143,7 @@
     },
     {
       "path": "core/importerrors.py",
-      "bytes": 3201
+      "bytes": 4476
     },
     {
       "path": "core/libraries/__init__.py",
@@ -347,9 +347,9 @@
     },
     {
       "path": "data/library_words.json",
-      "bytes": 50764
+      "bytes": 48699
     }
   ],
-  "total_bytes": 951158,
-  "sha256": "020a344a96c7506eb3a713bdec6b8a7605665660e8a61150a86f15500b08c2dc"
+  "total_bytes": 950368,
+  "sha256": "5a4cd1e0014c98ef1da0df5230cdde791016e6f4f25a51cc849323bb35765b9e"
 }
