@@ -1,0 +1,4 @@
+# Permanent wave 3 exclusions: libraries that can never be published. One per line: name | reason.
+# Not the same as the repair hold list (repair.txt): these are not waiting on anything.
+
+async | PyPI async 0.6.2 ships a top-level module literally named `async`, which is a Python keyword, so no word path from it can be valid Python. gen_lib3 refuses it with "no path survived". Verified 2026-12-07 19:57. Do not re-propose it for any wave.
