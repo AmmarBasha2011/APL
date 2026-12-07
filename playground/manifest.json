@@ -251,7 +251,7 @@
     },
     {
       "path": "core/runner/inline_replacer.py",
-      "bytes": 26081
+      "bytes": 27283
     },
     {
       "path": "core/runner/interactive.py",
@@ -291,7 +291,7 @@
     },
     {
       "path": "core/runner/transpiler.py",
-      "bytes": 21828
+      "bytes": 22232
     },
     {
       "path": "core/runner/typecheck.py",
@@ -354,6 +354,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 969625,
-  "sha256": "a96f168fe1791d0620ec4b49011ece0dbdb9a1a61172f27fc24bdf639eab3d05"
+  "total_bytes": 971231,
+  "sha256": "494559ebc22b9cc1b0b79cc2b05c1319167d92b91bd761181caeacea1c6392f0"
 }

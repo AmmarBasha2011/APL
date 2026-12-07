@@ -430,3 +430,30 @@ def _inline_replace(text: str) -> str:
     for _token, _name in _name_tokens.items():
         text = text.replace(_token, _name)
     return text
+
+
+def replace_bare_word(word: str) -> str:
+    """Translate one library word used as a bare name, with no call parens.
+
+    A class base is the common case: `صنف اختبار(حالة_اختبار):` should become
+    `class اختبار(unittest.TestCase):`, but a library's call pattern only
+    matches `word(`, so the base name was left in Arabic and the program died
+    with "unknown name". Only a whole word is looked up, so a base that is a
+    dotted name or a subscripted type is left exactly as written, and a name
+    the program itself defines is never rewritten.
+    """
+    if not word or word in USER_NAMES:
+        return word
+    from core.libraries import registry as _registry
+    for entry in _registry.ENTRIES:
+        try:
+            mod = _registry.module(entry)
+        except Exception:
+            continue
+        full = entry['name'].upper() + '_'
+        for prefix in [full] + _registry._short_prefixes(mod, full):
+            for suffix in ('CONSTANTS', 'PROPS', 'FUNCS', 'METHODS'):
+                table = getattr(mod, prefix + suffix, None)
+                if isinstance(table, dict) and word in table:
+                    return str(table[word])
+    return word
