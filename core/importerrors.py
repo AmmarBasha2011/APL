@@ -8,8 +8,10 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import traceback
+from pathlib import Path
 
 
 def _home():
@@ -23,18 +25,54 @@ def _home():
 def library_from_traceback(error):
     """اسم المكتبة من مسار الملف اللي وقع فيه الخطأ، أو None."""
     home = _home()
-    if home is None:
-        return None
-    try:
-        home = str(home.resolve())
-    except OSError:
-        return None
     for frame in traceback.extract_tb(error.__traceback__):
         filename = frame.filename or ''
-        if not filename.startswith(home):
+        if not filename:
             continue
-        tail = filename[len(home):].lstrip('/\\').split('/')[0].split('\\')[0]
-        return tail[:-3] if tail.endswith('.py') else (tail or None)
+        name = _library_of(filename, home)
+        if name:
+            return name
+    return None
+
+
+def _real(path):
+    """المسار الحقيقي: ماك بيحوّل /var لـ /private/var، وويندوز بيفرّق في حالة الحروف."""
+    try:
+        return os.path.realpath(str(path))
+    except (OSError, ValueError):
+        return str(path)
+
+
+def _same(first, second):
+    try:
+        return os.path.normcase(_real(first)) == os.path.normcase(_real(second))
+    except (OSError, ValueError):
+        return False
+
+
+def _library_of(filename, home):
+    """المكتبة اللي فيها الملف ده، من غير ما نعتمد على شكل المسار نفسه."""
+    folder = Path(filename).parent
+    # المكتبة المسطبة فيها apl-library.json، فالفولدر اللي فيه الملف بيقول اسمه.
+    try:
+        if (folder / 'apl-library.json').is_file():
+            return folder.name or None
+    except OSError:
+        pass
+    if home is None:
+        return None
+    return _under(filename, home)
+
+
+def _under(filename, home):
+    """أول فولدر تحت مجلد المكتبات فيه الملف، باسمه الحقيقي، أو None."""
+    folder = Path(filename).parent
+    for _ in range(4):
+        if _same(folder, home):
+            return None  # الملف نفسه جوه مجلد المكتبات، مش جوه مكتبة
+        if _same(folder.parent, home):
+            return folder.name or None
+        folder = folder.parent
     return None
 
 
