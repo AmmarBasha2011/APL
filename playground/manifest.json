@@ -99,7 +99,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 106516
+      "bytes": 106842
     },
     {
       "path": "core/console_bidi.py",
@@ -175,7 +175,7 @@
     },
     {
       "path": "core/library_try.py",
-      "bytes": 5519
+      "bytes": 5866
     },
     {
       "path": "core/library_words.py",
@@ -267,7 +267,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 18794
+      "bytes": 18968
     },
     {
       "path": "core/runner/patterns.py",
@@ -311,7 +311,7 @@
     },
     {
       "path": "core/starterpack.py",
-      "bytes": 1917
+      "bytes": 7865
     },
     {
       "path": "core/starters.py",
@@ -354,6 +354,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 954820,
-  "sha256": "3909bbdbc5d04015cf2024f359ec11667ab676d491b61222cbc07b3f0913f3f1"
+  "total_bytes": 961615,
+  "sha256": "52230dc173e7aecf287e19ef1223fd4d2c16d70d38dbca02189fc0ace1fc907f"
 }
