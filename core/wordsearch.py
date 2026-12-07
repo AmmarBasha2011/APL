@@ -193,23 +193,6 @@ def library_words(lib, cache, fetch=None):
     return words or []
 
 
-def fetch_words(lib, repo_owner="AmmarBasha2011"):
-    import ast
-    url = RAW.format(repo=f"{repo_owner}/apl-{lib['n']}", name=lib["n"])
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "apl-search"}), timeout=30) as r:
-            tree = ast.parse(r.read().decode("utf-8", "replace"))
-    except Exception:  # noqa: BLE001 - library not reachable: no word list
-        return None
-    out = []
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Dict):
-            for t in node.targets:
-                if isinstance(t, ast.Name) and t.id.endswith(SUFFIXES):
-                    out += [k.value for k in node.value.keys if isinstance(k, ast.Constant) and isinstance(k.value, str)]
-    return out
-
-
 def best_words(words, toks, limit=5):
     """Words of one library that cover the most typed tokens (by segment)."""
     groups = [variants(t) for t in toks]
@@ -223,15 +206,27 @@ def best_words(words, toks, limit=5):
     return [w for _h, _l, w in scored[:limit]]
 
 
-def fetch_table(lib, repo_owner="AmmarBasha2011"):
-    """{الكلمة: الهدف البايثون} من ملف المكتبة على GitHub، أو None لو مش متاح."""
-    import ast
+def fetch_source(lib, repo_owner="AmmarBasha2011"):
+    """نص ملف المكتبة (`<name>_funcs.py`) من GitHub، أو None لو مش متاح."""
     url = RAW.format(repo=f"{repo_owner}/apl-{lib['n']}", name=lib["n"])
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "apl-search"}), timeout=30) as r:
-            tree = ast.parse(r.read().decode("utf-8", "replace"))
+            return r.read().decode("utf-8", "replace")
     except Exception:  # noqa: BLE001 - library not reachable: no word list
         return None
+
+
+def parse_table(source):
+    """{الكلمة: الهدف البايثون} من نص ملف مكتبة، من غير أي شبكة.
+
+    نفس التحليل اللي `fetch_table` بيعمله، بس على نص جاهز، عشان اللي عنده
+    الملف أصلاً (الصفحة في المتصفح) يفكّه بنفس الكود بدل ما يفتح الشبكة.
+    """
+    import ast
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError):
+        return {}
     out = {}
     for node in tree.body:
         if isinstance(node, ast.Assign) and isinstance(node.value, ast.Dict):
@@ -242,6 +237,12 @@ def fetch_table(lib, repo_owner="AmmarBasha2011"):
                                 and isinstance(value, ast.Constant) and isinstance(value.value, str):
                             out.setdefault(key.value, value.value)
     return out
+
+
+def fetch_table(lib, repo_owner="AmmarBasha2011"):
+    """{الكلمة: الهدف البايثون} من ملف المكتبة على GitHub، أو None لو مش متاح."""
+    source = fetch_source(lib, repo_owner)
+    return None if source is None else parse_table(source)
 
 
 def fetch_words(lib, repo_owner="AmmarBasha2011"):
