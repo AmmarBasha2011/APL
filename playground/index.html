@@ -473,6 +473,7 @@ const wordStatus = document.getElementById("wstatus");
 let wordMeta = null;
 let wordBase = null;
 let lastWordQuery = "";
+const tablesHere = new Set();   // مكتبات نزّلنا ملف كلماتها خلاص
 const shardsHere = new Set();
 
 function setWordStatus(text, kind) {
@@ -524,6 +525,7 @@ async function loadTables(libraries) {
     try {
       const text = await fetchText(TABLE_BASE + name + "/main/" + name + "_funcs.py");
       writeToBrowser(TABLE_DIR + "/" + name + ".py", text);
+      tablesHere.add(name);
       const words = callPython("apl_table_words", name);
       if (words) {
         writeToBrowser(INDEX_DIR + "/words/" + name + ".txt", words);
@@ -554,6 +556,7 @@ function showWords(rows) {
       escapeHtml((row.matched || []).join("، ")) + ")</span>" +
       '<div class="dim"><code>عمار ثبت ' + escapeHtml(row.library) + "</code></div>" +
       (best ? "<ul>" + best + "</ul>"
+            : tablesHere.has(row.library) ? ""
             : '<button data-lib="' + escapeHtml(row.library) + '">اعرض الهدف البايثون</button>') + "</div>";
   }).join("");
 }
