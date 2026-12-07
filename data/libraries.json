@@ -23678,5 +23678,310 @@
     "name": "chembl_structure_pipeline",
     "repo": "AmmarBasha2011/apl-chembl_structure_pipeline",
     "title": "مكتبة chembl_structure_pipeline للغة APL"
+  },
+  {
+    "name": "typing_extensions",
+    "repo": "AmmarBasha2011/apl-typing_extensions",
+    "title": "مكتبة typing_extensions للغة APL"
+  },
+  {
+    "name": "typing_inspection",
+    "repo": "AmmarBasha2011/apl-typing_inspection",
+    "title": "مكتبة typing_inspection للغة APL"
+  },
+  {
+    "name": "pytest_asyncio",
+    "repo": "AmmarBasha2011/apl-pytest_asyncio",
+    "title": "مكتبة pytest_asyncio للغة APL"
+  },
+  {
+    "name": "pytest_cov",
+    "repo": "AmmarBasha2011/apl-pytest_cov",
+    "title": "مكتبة pytest_cov للغة APL"
+  },
+  {
+    "name": "google_crc32c",
+    "repo": "AmmarBasha2011/apl-google_crc32c",
+    "title": "مكتبة google_crc32c للغة APL"
+  },
+  {
+    "name": "pytest_timeout",
+    "repo": "AmmarBasha2011/apl-pytest_timeout",
+    "title": "مكتبة pytest_timeout للغة APL"
+  },
+  {
+    "name": "google_auth_httplib2",
+    "repo": "AmmarBasha2011/apl-google_auth_httplib2",
+    "title": "مكتبة google_auth_httplib2 للغة APL"
+  },
+  {
+    "name": "pytest_json_ctrf",
+    "repo": "AmmarBasha2011/apl-pytest_json_ctrf",
+    "title": "مكتبة pytest_json_ctrf للغة APL"
+  },
+  {
+    "name": "google_auth_oauthlib",
+    "repo": "AmmarBasha2011/apl-google_auth_oauthlib",
+    "title": "مكتبة google_auth_oauthlib للغة APL"
+  },
+  {
+    "name": "snowflake_connector_python",
+    "repo": "AmmarBasha2011/apl-snowflake_connector_python",
+    "title": "مكتبة snowflake_connector_python للغة APL"
+  },
+  {
+    "name": "awswrangler",
+    "repo": "AmmarBasha2011/apl-awswrangler",
+    "title": "مكتبة awswrangler للغة APL"
+  },
+  {
+    "name": "setuptools_scm",
+    "repo": "AmmarBasha2011/apl-setuptools_scm",
+    "title": "مكتبة setuptools_scm للغة APL"
+  },
+  {
+    "name": "pytest_rerunfailures",
+    "repo": "AmmarBasha2011/apl-pytest_rerunfailures",
+    "title": "مكتبة pytest_rerunfailures للغة APL"
+  },
+  {
+    "name": "langchain_openai",
+    "repo": "AmmarBasha2011/apl-langchain_openai",
+    "title": "مكتبة langchain_openai للغة APL"
+  },
+  {
+    "name": "langchain_text_splitters",
+    "repo": "AmmarBasha2011/apl-langchain_text_splitters",
+    "title": "مكتبة langchain_text_splitters للغة APL"
+  },
+  {
+    "name": "pytest_split",
+    "repo": "AmmarBasha2011/apl-pytest_split",
+    "title": "مكتبة pytest_split للغة APL"
+  },
+  {
+    "name": "databricks_sql_connector",
+    "repo": "AmmarBasha2011/apl-databricks_sql_connector",
+    "title": "مكتبة databricks_sql_connector للغة APL"
+  },
+  {
+    "name": "langchain_community",
+    "repo": "AmmarBasha2011/apl-langchain_community",
+    "title": "مكتبة langchain_community للغة APL"
+  },
+  {
+    "name": "awscrt",
+    "repo": "AmmarBasha2011/apl-awscrt",
+    "title": "مكتبة awscrt للغة APL"
+  },
+  {
+    "name": "pytest_django",
+    "repo": "AmmarBasha2011/apl-pytest_django",
+    "title": "مكتبة pytest_django للغة APL"
+  },
+  {
+    "name": "google_re2",
+    "repo": "AmmarBasha2011/apl-google_re2",
+    "title": "مكتبة google_re2 للغة APL"
+  },
+  {
+    "name": "langchain_anthropic",
+    "repo": "AmmarBasha2011/apl-langchain_anthropic",
+    "title": "مكتبة langchain_anthropic للغة APL"
+  },
+  {
+    "name": "snowflake_sqlalchemy",
+    "repo": "AmmarBasha2011/apl-snowflake_sqlalchemy",
+    "title": "مكتبة snowflake_sqlalchemy للغة APL"
+  },
+  {
+    "name": "sphinx",
+    "repo": "AmmarBasha2011/apl-sphinx",
+    "title": "مكتبة sphinx للغة APL"
+  },
+  {
+    "name": "hatch_vcs",
+    "repo": "AmmarBasha2011/apl-hatch_vcs",
+    "title": "مكتبة hatch_vcs للغة APL"
+  },
+  {
+    "name": "pytest_html",
+    "repo": "AmmarBasha2011/apl-pytest_html",
+    "title": "مكتبة pytest_html للغة APL"
+  },
+  {
+    "name": "pytest_playwright",
+    "repo": "AmmarBasha2011/apl-pytest_playwright",
+    "title": "مكتبة pytest_playwright للغة APL"
+  },
+  {
+    "name": "pytest_randomly",
+    "repo": "AmmarBasha2011/apl-pytest_randomly",
+    "title": "مكتبة pytest_randomly للغة APL"
+  },
+  {
+    "name": "langchain_google_community",
+    "repo": "AmmarBasha2011/apl-langchain_google_community",
+    "title": "مكتبة langchain_google_community للغة APL"
+  },
+  {
+    "name": "google_ads",
+    "repo": "AmmarBasha2011/apl-google_ads",
+    "title": "مكتبة google_ads للغة APL"
+  },
+  {
+    "name": "pytest_socket",
+    "repo": "AmmarBasha2011/apl-pytest_socket",
+    "title": "مكتبة pytest_socket للغة APL"
+  },
+  {
+    "name": "langchain_aws",
+    "repo": "AmmarBasha2011/apl-langchain_aws",
+    "title": "مكتبة langchain_aws للغة APL"
+  },
+  {
+    "name": "pytest_sugar",
+    "repo": "AmmarBasha2011/apl-pytest_sugar",
+    "title": "مكتبة pytest_sugar للغة APL"
+  },
+  {
+    "name": "pytest_testmon",
+    "repo": "AmmarBasha2011/apl-pytest_testmon",
+    "title": "مكتبة pytest_testmon للغة APL"
+  },
+  {
+    "name": "langchain_mcp_adapters",
+    "repo": "AmmarBasha2011/apl-langchain_mcp_adapters",
+    "title": "مكتبة langchain_mcp_adapters للغة APL"
+  },
+  {
+    "name": "ansible_compat",
+    "repo": "AmmarBasha2011/apl-ansible_compat",
+    "title": "مكتبة ansible_compat للغة APL"
+  },
+  {
+    "name": "litellm_proxy_extras",
+    "repo": "AmmarBasha2011/apl-litellm_proxy_extras",
+    "title": "مكتبة litellm_proxy_extras للغة APL"
+  },
+  {
+    "name": "bc_detect_secrets",
+    "repo": "AmmarBasha2011/apl-bc_detect_secrets",
+    "title": "مكتبة bc_detect_secrets للغة APL"
+  },
+  {
+    "name": "pytest_postgresql",
+    "repo": "AmmarBasha2011/apl-pytest_postgresql",
+    "title": "مكتبة pytest_postgresql للغة APL"
+  },
+  {
+    "name": "aws_encryption_sdk",
+    "repo": "AmmarBasha2011/apl-aws_encryption_sdk",
+    "title": "مكتبة aws_encryption_sdk للغة APL"
+  },
+  {
+    "name": "pytest_forked",
+    "repo": "AmmarBasha2011/apl-pytest_forked",
+    "title": "مكتبة pytest_forked للغة APL"
+  },
+  {
+    "name": "pytest_order",
+    "repo": "AmmarBasha2011/apl-pytest_order",
+    "title": "مكتبة pytest_order للغة APL"
+  },
+  {
+    "name": "sherpa_onnx",
+    "repo": "AmmarBasha2011/apl-sherpa_onnx",
+    "title": "مكتبة sherpa_onnx للغة APL"
+  },
+  {
+    "name": "bc_python_hcl2",
+    "repo": "AmmarBasha2011/apl-bc_python_hcl2",
+    "title": "مكتبة bc_python_hcl2 للغة APL"
+  },
+  {
+    "name": "sherpa_onnx_core",
+    "repo": "AmmarBasha2011/apl-sherpa_onnx_core",
+    "title": "مكتبة sherpa_onnx_core للغة APL"
+  },
+  {
+    "name": "setuptools_rust",
+    "repo": "AmmarBasha2011/apl-setuptools_rust",
+    "title": "مكتبة setuptools_rust للغة APL"
+  },
+  {
+    "name": "docling_ibm_models",
+    "repo": "AmmarBasha2011/apl-docling_ibm_models",
+    "title": "مكتبة docling_ibm_models للغة APL"
+  },
+  {
+    "name": "pytest_recording",
+    "repo": "AmmarBasha2011/apl-pytest_recording",
+    "title": "مكتبة pytest_recording للغة APL"
+  },
+  {
+    "name": "pytest_subtests",
+    "repo": "AmmarBasha2011/apl-pytest_subtests",
+    "title": "مكتبة pytest_subtests للغة APL"
+  },
+  {
+    "name": "pytest_httpserver",
+    "repo": "AmmarBasha2011/apl-pytest_httpserver",
+    "title": "مكتبة pytest_httpserver للغة APL"
+  },
+  {
+    "name": "awslambdaric",
+    "repo": "AmmarBasha2011/apl-awslambdaric",
+    "title": "مكتبة awslambdaric للغة APL"
+  },
+  {
+    "name": "prime_sandboxes",
+    "repo": "AmmarBasha2011/apl-prime_sandboxes",
+    "title": "مكتبة prime_sandboxes للغة APL"
+  },
+  {
+    "name": "pytest_dependency",
+    "repo": "AmmarBasha2011/apl-pytest_dependency",
+    "title": "مكتبة pytest_dependency للغة APL"
+  },
+  {
+    "name": "prime_tunnel",
+    "repo": "AmmarBasha2011/apl-prime_tunnel",
+    "title": "مكتبة prime_tunnel للغة APL"
+  },
+  {
+    "name": "pytest_random_order",
+    "repo": "AmmarBasha2011/apl-pytest_random_order",
+    "title": "مكتبة pytest_random_order للغة APL"
+  },
+  {
+    "name": "pytest_check",
+    "repo": "AmmarBasha2011/apl-pytest_check",
+    "title": "مكتبة pytest_check للغة APL"
+  },
+  {
+    "name": "pytest_factoryboy",
+    "repo": "AmmarBasha2011/apl-pytest_factoryboy",
+    "title": "مكتبة pytest_factoryboy للغة APL"
+  },
+  {
+    "name": "sphinx_design",
+    "repo": "AmmarBasha2011/apl-sphinx_design",
+    "title": "مكتبة sphinx_design للغة APL"
+  },
+  {
+    "name": "databricks_sqlalchemy",
+    "repo": "AmmarBasha2011/apl-databricks_sqlalchemy",
+    "title": "مكتبة databricks_sqlalchemy للغة APL"
+  },
+  {
+    "name": "flake8_bugbear",
+    "repo": "AmmarBasha2011/apl-flake8_bugbear",
+    "title": "مكتبة flake8_bugbear للغة APL"
+  },
+  {
+    "name": "pystac_ext_version",
+    "repo": "AmmarBasha2011/apl-pystac_ext_version",
+    "title": "مكتبة pystac_ext_version للغة APL"
   }
 ]
