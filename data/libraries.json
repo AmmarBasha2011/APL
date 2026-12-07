@@ -25133,5 +25133,850 @@
     "name": "flashoptim",
     "repo": "AmmarBasha2011/apl-flashoptim",
     "title": "مكتبة flashoptim للغة APL"
+  },
+  {
+    "name": "flask_alembic",
+    "repo": "AmmarBasha2011/apl-flask_alembic",
+    "title": "مكتبة flask_alembic للغة APL"
+  },
+  {
+    "name": "flask_injector",
+    "repo": "AmmarBasha2011/apl-flask_injector",
+    "title": "مكتبة flask_injector للغة APL"
+  },
+  {
+    "name": "flask_weasyprint",
+    "repo": "AmmarBasha2011/apl-flask_weasyprint",
+    "title": "مكتبة flask_weasyprint للغة APL"
+  },
+  {
+    "name": "flexbuild",
+    "repo": "AmmarBasha2011/apl-flexbuild",
+    "title": "مكتبة flexbuild للغة APL"
+  },
+  {
+    "name": "flipt",
+    "repo": "AmmarBasha2011/apl-flipt",
+    "title": "مكتبة flipt للغة APL"
+  },
+  {
+    "name": "flopy",
+    "repo": "AmmarBasha2011/apl-flopy",
+    "title": "مكتبة flopy للغة APL"
+  },
+  {
+    "name": "flynt",
+    "repo": "AmmarBasha2011/apl-flynt",
+    "title": "مكتبة flynt للغة APL"
+  },
+  {
+    "name": "forestci",
+    "repo": "AmmarBasha2011/apl-forestci",
+    "title": "مكتبة forestci للغة APL"
+  },
+  {
+    "name": "foundationdb",
+    "repo": "AmmarBasha2011/apl-foundationdb",
+    "title": "مكتبة foundationdb للغة APL"
+  },
+  {
+    "name": "fparser",
+    "repo": "AmmarBasha2011/apl-fparser",
+    "title": "مكتبة fparser للغة APL"
+  },
+  {
+    "name": "ft4222",
+    "repo": "AmmarBasha2011/apl-ft4222",
+    "title": "مكتبة ft4222 للغة APL"
+  },
+  {
+    "name": "funlog",
+    "repo": "AmmarBasha2011/apl-funlog",
+    "title": "مكتبة funlog للغة APL"
+  },
+  {
+    "name": "fuzzfetch",
+    "repo": "AmmarBasha2011/apl-fuzzfetch",
+    "title": "مكتبة fuzzfetch للغة APL"
+  },
+  {
+    "name": "fxpmath",
+    "repo": "AmmarBasha2011/apl-fxpmath",
+    "title": "مكتبة fxpmath للغة APL"
+  },
+  {
+    "name": "gcache",
+    "repo": "AmmarBasha2011/apl-gcache",
+    "title": "مكتبة gcache للغة APL"
+  },
+  {
+    "name": "generic_connection_pool",
+    "repo": "AmmarBasha2011/apl-generic_connection_pool",
+    "title": "مكتبة generic_connection_pool للغة APL"
+  },
+  {
+    "name": "geomdl",
+    "repo": "AmmarBasha2011/apl-geomdl",
+    "title": "مكتبة geomdl للغة APL"
+  },
+  {
+    "name": "gitingest",
+    "repo": "AmmarBasha2011/apl-gitingest",
+    "title": "مكتبة gitingest للغة APL"
+  },
+  {
+    "name": "gitman",
+    "repo": "AmmarBasha2011/apl-gitman",
+    "title": "مكتبة gitman للغة APL"
+  },
+  {
+    "name": "glovebox_hosts",
+    "repo": "AmmarBasha2011/apl-glovebox_hosts",
+    "title": "مكتبة glovebox_hosts للغة APL"
+  },
+  {
+    "name": "gnucleus_freecad_validator",
+    "repo": "AmmarBasha2011/apl-gnucleus_freecad_validator",
+    "title": "مكتبة gnucleus_freecad_validator للغة APL"
+  },
+  {
+    "name": "granular",
+    "repo": "AmmarBasha2011/apl-granular",
+    "title": "مكتبة granular للغة APL"
+  },
+  {
+    "name": "gravity",
+    "repo": "AmmarBasha2011/apl-gravity",
+    "title": "مكتبة gravity للغة APL"
+  },
+  {
+    "name": "gspread_asyncio",
+    "repo": "AmmarBasha2011/apl-gspread_asyncio",
+    "title": "مكتبة gspread_asyncio للغة APL"
+  },
+  {
+    "name": "gstools",
+    "repo": "AmmarBasha2011/apl-gstools",
+    "title": "مكتبة gstools للغة APL"
+  },
+  {
+    "name": "gtin_validator",
+    "repo": "AmmarBasha2011/apl-gtin_validator",
+    "title": "مكتبة gtin_validator للغة APL"
+  },
+  {
+    "name": "gtrending",
+    "repo": "AmmarBasha2011/apl-gtrending",
+    "title": "مكتبة gtrending للغة APL"
+  },
+  {
+    "name": "gtsam",
+    "repo": "AmmarBasha2011/apl-gtsam",
+    "title": "مكتبة gtsam للغة APL"
+  },
+  {
+    "name": "guardianhub",
+    "repo": "AmmarBasha2011/apl-guardianhub",
+    "title": "مكتبة guardianhub للغة APL"
+  },
+  {
+    "name": "guardrails_ai_types",
+    "repo": "AmmarBasha2011/apl-guardrails_ai_types",
+    "title": "مكتبة guardrails_ai_types للغة APL"
+  },
+  {
+    "name": "guard_core",
+    "repo": "AmmarBasha2011/apl-guard_core",
+    "title": "مكتبة guard_core للغة APL"
+  },
+  {
+    "name": "gwdatafind",
+    "repo": "AmmarBasha2011/apl-gwdatafind",
+    "title": "مكتبة gwdatafind للغة APL"
+  },
+  {
+    "name": "gym_aloha",
+    "repo": "AmmarBasha2011/apl-gym_aloha",
+    "title": "مكتبة gym_aloha للغة APL"
+  },
+  {
+    "name": "h5grove",
+    "repo": "AmmarBasha2011/apl-h5grove",
+    "title": "مكتبة h5grove للغة APL"
+  },
+  {
+    "name": "hankel",
+    "repo": "AmmarBasha2011/apl-hankel",
+    "title": "مكتبة hankel للغة APL"
+  },
+  {
+    "name": "hdf5storage",
+    "repo": "AmmarBasha2011/apl-hdf5storage",
+    "title": "مكتبة hdf5storage للغة APL"
+  },
+  {
+    "name": "hdrpy",
+    "repo": "AmmarBasha2011/apl-hdrpy",
+    "title": "مكتبة hdrpy للغة APL"
+  },
+  {
+    "name": "hecdss",
+    "repo": "AmmarBasha2011/apl-hecdss",
+    "title": "مكتبة hecdss للغة APL"
+  },
+  {
+    "name": "hexrec",
+    "repo": "AmmarBasha2011/apl-hexrec",
+    "title": "مكتبة hexrec للغة APL"
+  },
+  {
+    "name": "html2pdf4doc",
+    "repo": "AmmarBasha2011/apl-html2pdf4doc",
+    "title": "مكتبة html2pdf4doc للغة APL"
+  },
+  {
+    "name": "httpx_curl_cffi",
+    "repo": "AmmarBasha2011/apl-httpx_curl_cffi",
+    "title": "مكتبة httpx_curl_cffi للغة APL"
+  },
+  {
+    "name": "http_exceptions",
+    "repo": "AmmarBasha2011/apl-http_exceptions",
+    "title": "مكتبة http_exceptions للغة APL"
+  },
+  {
+    "name": "hyundai_kia_connect_api",
+    "repo": "AmmarBasha2011/apl-hyundai_kia_connect_api",
+    "title": "مكتبة hyundai_kia_connect_api للغة APL"
+  },
+  {
+    "name": "iab_tcf",
+    "repo": "AmmarBasha2011/apl-iab_tcf",
+    "title": "مكتبة iab_tcf للغة APL"
+  },
+  {
+    "name": "iamdata",
+    "repo": "AmmarBasha2011/apl-iamdata",
+    "title": "مكتبة iamdata للغة APL"
+  },
+  {
+    "name": "iden",
+    "repo": "AmmarBasha2011/apl-iden",
+    "title": "مكتبة iden للغة APL"
+  },
+  {
+    "name": "ifctester",
+    "repo": "AmmarBasha2011/apl-ifctester",
+    "title": "مكتبة ifctester للغة APL"
+  },
+  {
+    "name": "ijd",
+    "repo": "AmmarBasha2011/apl-ijd",
+    "title": "مكتبة ijd للغة APL"
+  },
+  {
+    "name": "imgdiff",
+    "repo": "AmmarBasha2011/apl-imgdiff",
+    "title": "مكتبة imgdiff للغة APL"
+  },
+  {
+    "name": "indra_ocr",
+    "repo": "AmmarBasha2011/apl-indra_ocr",
+    "title": "مكتبة indra_ocr للغة APL"
+  },
+  {
+    "name": "inex",
+    "repo": "AmmarBasha2011/apl-inex",
+    "title": "مكتبة inex للغة APL"
+  },
+  {
+    "name": "infi_exceptools",
+    "repo": "AmmarBasha2011/apl-infi_exceptools",
+    "title": "مكتبة infi_exceptools للغة APL"
+  },
+  {
+    "name": "infi_pyutils",
+    "repo": "AmmarBasha2011/apl-infi_pyutils",
+    "title": "مكتبة infi_pyutils للغة APL"
+  },
+  {
+    "name": "inspect2",
+    "repo": "AmmarBasha2011/apl-inspect2",
+    "title": "مكتبة inspect2 للغة APL"
+  },
+  {
+    "name": "intbitset",
+    "repo": "AmmarBasha2011/apl-intbitset",
+    "title": "مكتبة intbitset للغة APL"
+  },
+  {
+    "name": "intervals",
+    "repo": "AmmarBasha2011/apl-intervals",
+    "title": "مكتبة intervals للغة APL"
+  },
+  {
+    "name": "ipyaggrid",
+    "repo": "AmmarBasha2011/apl-ipyaggrid",
+    "title": "مكتبة ipyaggrid للغة APL"
+  },
+  {
+    "name": "ipycanvas",
+    "repo": "AmmarBasha2011/apl-ipycanvas",
+    "title": "مكتبة ipycanvas للغة APL"
+  },
+  {
+    "name": "ipymarkup",
+    "repo": "AmmarBasha2011/apl-ipymarkup",
+    "title": "مكتبة ipymarkup للغة APL"
+  },
+  {
+    "name": "ipysigma",
+    "repo": "AmmarBasha2011/apl-ipysigma",
+    "title": "مكتبة ipysigma للغة APL"
+  },
+  {
+    "name": "ipytree",
+    "repo": "AmmarBasha2011/apl-ipytree",
+    "title": "مكتبة ipytree للغة APL"
+  },
+  {
+    "name": "isbnlib",
+    "repo": "AmmarBasha2011/apl-isbnlib",
+    "title": "مكتبة isbnlib للغة APL"
+  },
+  {
+    "name": "ixnetwork",
+    "repo": "AmmarBasha2011/apl-ixnetwork",
+    "title": "مكتبة ixnetwork للغة APL"
+  },
+  {
+    "name": "jinja2_fragments",
+    "repo": "AmmarBasha2011/apl-jinja2_fragments",
+    "title": "مكتبة jinja2_fragments للغة APL"
+  },
+  {
+    "name": "jsonable",
+    "repo": "AmmarBasha2011/apl-jsonable",
+    "title": "مكتبة jsonable للغة APL"
+  },
+  {
+    "name": "json_five",
+    "repo": "AmmarBasha2011/apl-json_five",
+    "title": "مكتبة json_five للغة APL"
+  },
+  {
+    "name": "jsql",
+    "repo": "AmmarBasha2011/apl-jsql",
+    "title": "مكتبة jsql للغة APL"
+  },
+  {
+    "name": "jupyterlite_core",
+    "repo": "AmmarBasha2011/apl-jupyterlite_core",
+    "title": "مكتبة jupyterlite_core للغة APL"
+  },
+  {
+    "name": "jupyter_server_mathjax",
+    "repo": "AmmarBasha2011/apl-jupyter_server_mathjax",
+    "title": "مكتبة jupyter_server_mathjax للغة APL"
+  },
+  {
+    "name": "kadet",
+    "repo": "AmmarBasha2011/apl-kadet",
+    "title": "مكتبة kadet للغة APL"
+  },
+  {
+    "name": "kanaries_track",
+    "repo": "AmmarBasha2011/apl-kanaries_track",
+    "title": "مكتبة kanaries_track للغة APL"
+  },
+  {
+    "name": "kapicorp_reclass",
+    "repo": "AmmarBasha2011/apl-kapicorp_reclass",
+    "title": "مكتبة kapicorp_reclass للغة APL"
+  },
+  {
+    "name": "kibana_ql",
+    "repo": "AmmarBasha2011/apl-kibana_ql",
+    "title": "مكتبة kibana_ql للغة APL"
+  },
+  {
+    "name": "kink",
+    "repo": "AmmarBasha2011/apl-kink",
+    "title": "مكتبة kink للغة APL"
+  },
+  {
+    "name": "konoha",
+    "repo": "AmmarBasha2011/apl-konoha",
+    "title": "مكتبة konoha للغة APL"
+  },
+  {
+    "name": "kornia_moons",
+    "repo": "AmmarBasha2011/apl-kornia_moons",
+    "title": "مكتبة kornia_moons للغة APL"
+  },
+  {
+    "name": "krakenex",
+    "repo": "AmmarBasha2011/apl-krakenex",
+    "title": "مكتبة krakenex للغة APL"
+  },
+  {
+    "name": "kthread",
+    "repo": "AmmarBasha2011/apl-kthread",
+    "title": "مكتبة kthread للغة APL"
+  },
+  {
+    "name": "kubernetes_validate",
+    "repo": "AmmarBasha2011/apl-kubernetes_validate",
+    "title": "مكتبة kubernetes_validate للغة APL"
+  },
+  {
+    "name": "kurigram",
+    "repo": "AmmarBasha2011/apl-kurigram",
+    "title": "مكتبة kurigram للغة APL"
+  },
+  {
+    "name": "labgrid",
+    "repo": "AmmarBasha2011/apl-labgrid",
+    "title": "مكتبة labgrid للغة APL"
+  },
+  {
+    "name": "large_image_converter",
+    "repo": "AmmarBasha2011/apl-large_image_converter",
+    "title": "مكتبة large_image_converter للغة APL"
+  },
+  {
+    "name": "large_image_source_nd2",
+    "repo": "AmmarBasha2011/apl-large_image_source_nd2",
+    "title": "مكتبة large_image_source_nd2 للغة APL"
+  },
+  {
+    "name": "large_image_source_ometiff",
+    "repo": "AmmarBasha2011/apl-large_image_source_ometiff",
+    "title": "مكتبة large_image_source_ometiff للغة APL"
+  },
+  {
+    "name": "large_image_source_openjpeg",
+    "repo": "AmmarBasha2011/apl-large_image_source_openjpeg",
+    "title": "مكتبة large_image_source_openjpeg للغة APL"
+  },
+  {
+    "name": "large_image_source_openslide",
+    "repo": "AmmarBasha2011/apl-large_image_source_openslide",
+    "title": "مكتبة large_image_source_openslide للغة APL"
+  },
+  {
+    "name": "large_image_source_pil",
+    "repo": "AmmarBasha2011/apl-large_image_source_pil",
+    "title": "مكتبة large_image_source_pil للغة APL"
+  },
+  {
+    "name": "large_image_source_test",
+    "repo": "AmmarBasha2011/apl-large_image_source_test",
+    "title": "مكتبة large_image_source_test للغة APL"
+  },
+  {
+    "name": "large_image_source_tiff",
+    "repo": "AmmarBasha2011/apl-large_image_source_tiff",
+    "title": "مكتبة large_image_source_tiff للغة APL"
+  },
+  {
+    "name": "lazyasd",
+    "repo": "AmmarBasha2011/apl-lazyasd",
+    "title": "مكتبة lazyasd للغة APL"
+  },
+  {
+    "name": "liac_arff",
+    "repo": "AmmarBasha2011/apl-liac_arff",
+    "title": "مكتبة liac_arff للغة APL"
+  },
+  {
+    "name": "libnacl",
+    "repo": "AmmarBasha2011/apl-libnacl",
+    "title": "مكتبة libnacl للغة APL"
+  },
+  {
+    "name": "libpci",
+    "repo": "AmmarBasha2011/apl-libpci",
+    "title": "مكتبة libpci للغة APL"
+  },
+  {
+    "name": "libthumbor",
+    "repo": "AmmarBasha2011/apl-libthumbor",
+    "title": "مكتبة libthumbor للغة APL"
+  },
+  {
+    "name": "libtorrent",
+    "repo": "AmmarBasha2011/apl-libtorrent",
+    "title": "مكتبة libtorrent للغة APL"
+  },
+  {
+    "name": "licenseheaders",
+    "repo": "AmmarBasha2011/apl-licenseheaders",
+    "title": "مكتبة licenseheaders للغة APL"
+  },
+  {
+    "name": "livekit_plugins_minimax_ai",
+    "repo": "AmmarBasha2011/apl-livekit_plugins_minimax_ai",
+    "title": "مكتبة livekit_plugins_minimax_ai للغة APL"
+  },
+  {
+    "name": "llama_index_vector_stores_pinecone",
+    "repo": "AmmarBasha2011/apl-llama_index_vector_stores_pinecone",
+    "title": "مكتبة llama_index_vector_stores_pinecone للغة APL"
+  },
+  {
+    "name": "loadimg",
+    "repo": "AmmarBasha2011/apl-loadimg",
+    "title": "مكتبة loadimg للغة APL"
+  },
+  {
+    "name": "lsst_sphgeom",
+    "repo": "AmmarBasha2011/apl-lsst_sphgeom",
+    "title": "مكتبة lsst_sphgeom للغة APL"
+  },
+  {
+    "name": "luaparser",
+    "repo": "AmmarBasha2011/apl-luaparser",
+    "title": "مكتبة luaparser للغة APL"
+  },
+  {
+    "name": "lycoris_lora",
+    "repo": "AmmarBasha2011/apl-lycoris_lora",
+    "title": "مكتبة lycoris_lora للغة APL"
+  },
+  {
+    "name": "mac_vendor_lookup",
+    "repo": "AmmarBasha2011/apl-mac_vendor_lookup",
+    "title": "مكتبة mac_vendor_lookup للغة APL"
+  },
+  {
+    "name": "mahotas",
+    "repo": "AmmarBasha2011/apl-mahotas",
+    "title": "مكتبة mahotas للغة APL"
+  },
+  {
+    "name": "mailchecker",
+    "repo": "AmmarBasha2011/apl-mailchecker",
+    "title": "مكتبة mailchecker للغة APL"
+  },
+  {
+    "name": "mailsuite",
+    "repo": "AmmarBasha2011/apl-mailsuite",
+    "title": "مكتبة mailsuite للغة APL"
+  },
+  {
+    "name": "markdown_gfm_admonition",
+    "repo": "AmmarBasha2011/apl-markdown_gfm_admonition",
+    "title": "مكتبة markdown_gfm_admonition للغة APL"
+  },
+  {
+    "name": "materialx",
+    "repo": "AmmarBasha2011/apl-materialx",
+    "title": "مكتبة materialx للغة APL"
+  },
+  {
+    "name": "mavsdk",
+    "repo": "AmmarBasha2011/apl-mavsdk",
+    "title": "مكتبة mavsdk للغة APL"
+  },
+  {
+    "name": "maya",
+    "repo": "AmmarBasha2011/apl-maya",
+    "title": "مكتبة maya للغة APL"
+  },
+  {
+    "name": "mcap_ros1_support",
+    "repo": "AmmarBasha2011/apl-mcap_ros1_support",
+    "title": "مكتبة mcap_ros1_support للغة APL"
+  },
+  {
+    "name": "mcstatus",
+    "repo": "AmmarBasha2011/apl-mcstatus",
+    "title": "مكتبة mcstatus للغة APL"
+  },
+  {
+    "name": "mdx_include",
+    "repo": "AmmarBasha2011/apl-mdx_include",
+    "title": "مكتبة mdx_include للغة APL"
+  },
+  {
+    "name": "meeteval",
+    "repo": "AmmarBasha2011/apl-meeteval",
+    "title": "مكتبة meeteval للغة APL"
+  },
+  {
+    "name": "megatron_fsdp",
+    "repo": "AmmarBasha2011/apl-megatron_fsdp",
+    "title": "مكتبة megatron_fsdp للغة APL"
+  },
+  {
+    "name": "meld3",
+    "repo": "AmmarBasha2011/apl-meld3",
+    "title": "مكتبة meld3 للغة APL"
+  },
+  {
+    "name": "mempalace",
+    "repo": "AmmarBasha2011/apl-mempalace",
+    "title": "مكتبة mempalace للغة APL"
+  },
+  {
+    "name": "mermaid_py",
+    "repo": "AmmarBasha2011/apl-mermaid_py",
+    "title": "مكتبة mermaid_py للغة APL"
+  },
+  {
+    "name": "microversion_parse",
+    "repo": "AmmarBasha2011/apl-microversion_parse",
+    "title": "مكتبة microversion_parse للغة APL"
+  },
+  {
+    "name": "minilog",
+    "repo": "AmmarBasha2011/apl-minilog",
+    "title": "مكتبة minilog للغة APL"
+  },
+  {
+    "name": "minisaml",
+    "repo": "AmmarBasha2011/apl-minisaml",
+    "title": "مكتبة minisaml للغة APL"
+  },
+  {
+    "name": "minisom",
+    "repo": "AmmarBasha2011/apl-minisom",
+    "title": "مكتبة minisom للغة APL"
+  },
+  {
+    "name": "mkdocs_minify_html_plugin",
+    "repo": "AmmarBasha2011/apl-mkdocs_minify_html_plugin",
+    "title": "مكتبة mkdocs_minify_html_plugin للغة APL"
+  },
+  {
+    "name": "mkdocs_open_in_new_tab",
+    "repo": "AmmarBasha2011/apl-mkdocs_open_in_new_tab",
+    "title": "مكتبة mkdocs_open_in_new_tab للغة APL"
+  },
+  {
+    "name": "mkdocs_panzoom_plugin",
+    "repo": "AmmarBasha2011/apl-mkdocs_panzoom_plugin",
+    "title": "مكتبة mkdocs_panzoom_plugin للغة APL"
+  },
+  {
+    "name": "mkdocs_table_reader_plugin",
+    "repo": "AmmarBasha2011/apl-mkdocs_table_reader_plugin",
+    "title": "مكتبة mkdocs_table_reader_plugin للغة APL"
+  },
+  {
+    "name": "mlx_cpu",
+    "repo": "AmmarBasha2011/apl-mlx_cpu",
+    "title": "مكتبة mlx_cpu للغة APL"
+  },
+  {
+    "name": "mmcif_pdbx",
+    "repo": "AmmarBasha2011/apl-mmcif_pdbx",
+    "title": "مكتبة mmcif_pdbx للغة APL"
+  },
+  {
+    "name": "mockredispy",
+    "repo": "AmmarBasha2011/apl-mockredispy",
+    "title": "مكتبة mockredispy للغة APL"
+  },
+  {
+    "name": "mock_firestore",
+    "repo": "AmmarBasha2011/apl-mock_firestore",
+    "title": "مكتبة mock_firestore للغة APL"
+  },
+  {
+    "name": "model_archiver",
+    "repo": "AmmarBasha2011/apl-model_archiver",
+    "title": "مكتبة model_archiver للغة APL"
+  },
+  {
+    "name": "modulegraph",
+    "repo": "AmmarBasha2011/apl-modulegraph",
+    "title": "مكتبة modulegraph للغة APL"
+  },
+  {
+    "name": "molbloom",
+    "repo": "AmmarBasha2011/apl-molbloom",
+    "title": "مكتبة molbloom للغة APL"
+  },
+  {
+    "name": "momepy",
+    "repo": "AmmarBasha2011/apl-momepy",
+    "title": "مكتبة momepy للغة APL"
+  },
+  {
+    "name": "money",
+    "repo": "AmmarBasha2011/apl-money",
+    "title": "مكتبة money للغة APL"
+  },
+  {
+    "name": "monosmith",
+    "repo": "AmmarBasha2011/apl-monosmith",
+    "title": "مكتبة monosmith للغة APL"
+  },
+  {
+    "name": "moonshine_voice",
+    "repo": "AmmarBasha2011/apl-moonshine_voice",
+    "title": "مكتبة moonshine_voice للغة APL"
+  },
+  {
+    "name": "motmetrics",
+    "repo": "AmmarBasha2011/apl-motmetrics",
+    "title": "مكتبة motmetrics للغة APL"
+  },
+  {
+    "name": "mozrunner",
+    "repo": "AmmarBasha2011/apl-mozrunner",
+    "title": "مكتبة mozrunner للغة APL"
+  },
+  {
+    "name": "mplhep",
+    "repo": "AmmarBasha2011/apl-mplhep",
+    "title": "مكتبة mplhep للغة APL"
+  },
+  {
+    "name": "msgpack_numpy_opentensor",
+    "repo": "AmmarBasha2011/apl-msgpack_numpy_opentensor",
+    "title": "مكتبة msgpack_numpy_opentensor للغة APL"
+  },
+  {
+    "name": "mtools",
+    "repo": "AmmarBasha2011/apl-mtools",
+    "title": "مكتبة mtools للغة APL"
+  },
+  {
+    "name": "mujoco_mjx",
+    "repo": "AmmarBasha2011/apl-mujoco_mjx",
+    "title": "مكتبة mujoco_mjx للغة APL"
+  },
+  {
+    "name": "mwcli",
+    "repo": "AmmarBasha2011/apl-mwcli",
+    "title": "مكتبة mwcli للغة APL"
+  },
+  {
+    "name": "mwtypes",
+    "repo": "AmmarBasha2011/apl-mwtypes",
+    "title": "مكتبة mwtypes للغة APL"
+  },
+  {
+    "name": "mwxml",
+    "repo": "AmmarBasha2011/apl-mwxml",
+    "title": "مكتبة mwxml للغة APL"
+  },
+  {
+    "name": "napari",
+    "repo": "AmmarBasha2011/apl-napari",
+    "title": "مكتبة napari للغة APL"
+  },
+  {
+    "name": "napari_svg",
+    "repo": "AmmarBasha2011/apl-napari_svg",
+    "title": "مكتبة napari_svg للغة APL"
+  },
+  {
+    "name": "nbdev",
+    "repo": "AmmarBasha2011/apl-nbdev",
+    "title": "مكتبة nbdev للغة APL"
+  },
+  {
+    "name": "negspacy",
+    "repo": "AmmarBasha2011/apl-negspacy",
+    "title": "مكتبة negspacy للغة APL"
+  },
+  {
+    "name": "nemo_fabric_adapters_common",
+    "repo": "AmmarBasha2011/apl-nemo_fabric_adapters_common",
+    "title": "مكتبة nemo_fabric_adapters_common للغة APL"
+  },
+  {
+    "name": "nemo_fabric_adapter_contract",
+    "repo": "AmmarBasha2011/apl-nemo_fabric_adapter_contract",
+    "title": "مكتبة nemo_fabric_adapter_contract للغة APL"
+  },
+  {
+    "name": "nemo_fabric_runtime",
+    "repo": "AmmarBasha2011/apl-nemo_fabric_runtime",
+    "title": "مكتبة nemo_fabric_runtime للغة APL"
+  },
+  {
+    "name": "nestedtext",
+    "repo": "AmmarBasha2011/apl-nestedtext",
+    "title": "مكتبة nestedtext للغة APL"
+  },
+  {
+    "name": "newsapi_python",
+    "repo": "AmmarBasha2011/apl-newsapi_python",
+    "title": "مكتبة newsapi_python للغة APL"
+  },
+  {
+    "name": "nodejs_bin",
+    "repo": "AmmarBasha2011/apl-nodejs_bin",
+    "title": "مكتبة nodejs_bin للغة APL"
+  },
+  {
+    "name": "nominal_streaming",
+    "repo": "AmmarBasha2011/apl-nominal_streaming",
+    "title": "مكتبة nominal_streaming للغة APL"
+  },
+  {
+    "name": "notebooklm_mcp_cli",
+    "repo": "AmmarBasha2011/apl-notebooklm_mcp_cli",
+    "title": "مكتبة notebooklm_mcp_cli للغة APL"
+  },
+  {
+    "name": "nox_poetry",
+    "repo": "AmmarBasha2011/apl-nox_poetry",
+    "title": "مكتبة nox_poetry للغة APL"
+  },
+  {
+    "name": "npe2",
+    "repo": "AmmarBasha2011/apl-npe2",
+    "title": "مكتبة npe2 للغة APL"
+  },
+  {
+    "name": "nr_util",
+    "repo": "AmmarBasha2011/apl-nr_util",
+    "title": "مكتبة nr_util للغة APL"
+  },
+  {
+    "name": "ntropy_sdk",
+    "repo": "AmmarBasha2011/apl-ntropy_sdk",
+    "title": "مكتبة ntropy_sdk للغة APL"
+  },
+  {
+    "name": "numtag",
+    "repo": "AmmarBasha2011/apl-numtag",
+    "title": "مكتبة numtag للغة APL"
+  },
+  {
+    "name": "nunavut",
+    "repo": "AmmarBasha2011/apl-nunavut",
+    "title": "مكتبة nunavut للغة APL"
+  },
+  {
+    "name": "ogbench",
+    "repo": "AmmarBasha2011/apl-ogbench",
+    "title": "مكتبة ogbench للغة APL"
+  },
+  {
+    "name": "onvif_zeep_async",
+    "repo": "AmmarBasha2011/apl-onvif_zeep_async",
+    "title": "مكتبة onvif_zeep_async للغة APL"
+  },
+  {
+    "name": "openbb_derivatives",
+    "repo": "AmmarBasha2011/apl-openbb_derivatives",
+    "title": "مكتبة openbb_derivatives للغة APL"
+  },
+  {
+    "name": "openbb_economy",
+    "repo": "AmmarBasha2011/apl-openbb_economy",
+    "title": "مكتبة openbb_economy للغة APL"
+  },
+  {
+    "name": "openbb_equity",
+    "repo": "AmmarBasha2011/apl-openbb_equity",
+    "title": "مكتبة openbb_equity للغة APL"
   }
 ]
