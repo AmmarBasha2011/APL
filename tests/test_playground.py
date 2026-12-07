@@ -73,6 +73,14 @@ def main() -> int:
     check("it probes a file that really exists before trusting a base",
           'const PROBE = "core/__init__.py"' in page
           and (ROOT / "core" / "__init__.py").is_file())
+    # البحث في كلمات المكتبات جوه الصفحة: صندوق ونتايج، وفهرس منشور، وكود
+    # بايثون بيدوّر بنفس قطع core/wordsearch.py.
+    check("the page has the word-search box and results",
+          'id="wq"' in page and 'id="wout"' in page and 'id="wsearch"' in page)
+    check("it searches the published word index",
+          "ammarbasha2011.github.io/APL-Docs/search/index/" in page)
+    check("the page carries the browser word search",
+          "apl_words" in page and "apl_index_letters" in page and "apl_table_words" in page)
 
     check("manifest.json exists", MANIFEST.is_file())
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.is_file() else {"files": []}
@@ -110,7 +118,9 @@ def main() -> int:
         check("the bootstrap puts the downloaded sources on the path", '"/apl"' in code)
         # The browser writes the sources to /apl inside Pyodide's filesystem;
         # here they live in the temporary directory, so point the same line at it.
-        local_code = code.replace('"/apl"', json.dumps(str(work)))
+        local_code = code.replace('"/apl-index"', json.dumps(str(work / "apl-index")))
+        local_code = local_code.replace('"/apl-tables"', json.dumps(str(work / "apl-tables")))
+        local_code = local_code.replace('"/apl"', json.dumps(str(work)))
         namespace: dict = {}
         exec(compile(local_code, "<playground-bootstrap>", "exec"), namespace)
         run = namespace.get("apl_run")
@@ -146,6 +156,38 @@ def main() -> int:
                   repr(hint(good, "أهلاً")))
         check("the page shows the hint after a run",
               "apl_hint(apl_source_text, apl_output_text)" in page)
+
+        # البحث في كلمات المكتبات: نفس قطع core/wordsearch.py، على فهرس صغير
+        # بنبنيه هنا في مجلد مؤقت بدل ما الصفحة تنزّله من الشبكة.
+        index = work / "apl-index"
+        tables = work / "apl-tables"
+        (index / "words").mkdir(parents=True)
+        tables.mkdir()
+        (index / "meta.json").write_text(json.dumps({
+            "libs": [{"n": "demo", "t": "مكتبة تجربة", "w": 2}],
+            "shards": {"ق": "shard-0642.json"},
+            "segments": 1,
+            "unreadable": [],
+        }, ensure_ascii=False), encoding="utf-8")
+        (index / "shard-0642.json").write_text(
+            json.dumps({"قراءة": [0]}, ensure_ascii=False), encoding="utf-8")
+        (index / "words" / "demo.txt").write_text("قراءة_ملف", encoding="utf-8")
+        (tables / "demo.py").write_text(
+            'DEMO_FUNCS = {\n    "قراءة_ملف": "demo.read_file",\n}\n', encoding="utf-8")
+        words = namespace.get("apl_words")
+        letters = namespace.get("apl_index_letters")
+        check("the bootstrap defines apl_words", callable(words))
+        if callable(words):
+            rows = json.loads(words("قراءة ملف") or "[]")
+            check("a word search finds the library that has the word",
+                  bool(rows) and rows[0]["library"] == "demo", repr(rows))
+            check("it names the Python target the word maps to",
+                  bool(rows) and bool(rows[0]["best"])
+                  and rows[0]["best"][0]["target"] == "demo.read_file", repr(rows))
+        if callable(letters):
+            asked = letters("قراءة ملف")
+            check("it asks for the shards of the query's letters",
+                  "ق" in asked and "م" in asked, repr(asked))
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

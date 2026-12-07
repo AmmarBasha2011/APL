@@ -347,13 +347,13 @@
     },
     {
       "path": "core/wordsearch.py",
-      "bytes": 14504
+      "bytes": 14443
     },
     {
       "path": "data/library_words.json",
       "bytes": 48699
     }
   ],
-  "total_bytes": 974913,
-  "sha256": "0c36e6d372adf7417384632726f9fc748484f233316a8c2aafbab5f60931587a"
+  "total_bytes": 974852,
+  "sha256": "aa60ffea07c67db638b42c570259b485cd57062260e3ed1a42e5fe83df5ed313"
 }

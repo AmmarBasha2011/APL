@@ -63,6 +63,20 @@
   footer { margin-top: 22px; font-size: 13.5px; color: var(--muted); }
   footer a { color: var(--green); }
   code { background: var(--green-soft); padding: 1px 5px; border-radius: 5px; font-size: 13.5px; }
+  section.search { margin-top: 18px; min-height: 0; }
+  .search .note { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+  .search input[type=text] { width: 320px; }
+  #wstatus { font-size: 14px; color: var(--muted); margin-inline-start: auto; }
+  #wstatus.busy { color: var(--green); }
+  #wstatus.bad { color: var(--red); }
+  #wout { display: flex; flex-direction: column; gap: 10px; }
+  .wres { background: #0a1a13; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .wres .lib { font-weight: 700; }
+  .wres .dim { color: var(--muted); font-size: 13.5px; }
+  .wres ul { margin: 8px 0 0; padding-inline-start: 18px; }
+  .wres li { margin: 3px 0; }
+  .wres code { direction: ltr; display: inline-block; unicode-bidi: plaintext; }
+  .wres button { display: block; margin: 8px 0 0; padding: 5px 12px; font-size: 13.5px; }
 </style>
 </head>
 <body>
@@ -102,6 +116,20 @@
       <h2>النتيجة</h2>
       <pre id="output" aria-live="polite">جاهز أول ما المحرك يخلص تحميل.</pre>
     </div>
+  </section>
+
+  <section class="card search">
+    <h2>ابحث في كلمات المكتبات</h2>
+    <p class="note">اكتب كلمة عربية أو إنجليزية: البحث بيقولك أنهي مكتبة فيها الكلمة، والهدف البايثون
+    اللي الكلمة بتترجم له. الفهرس هو نفسه اللي <code>عمار بحث-كلمة</code> بيقراه، والتحليل بيحصل
+    هنا في المتصفح.</p>
+    <div class="controls">
+      <input id="wq" type="text" placeholder="قراءة ملف اكسل" size="26"
+             aria-label="كلمة أو جملة للبحث في كلمات المكتبات">
+      <button id="wsearch" class="primary">ابحث</button>
+      <span id="wstatus"></span>
+    </div>
+    <div id="wout" aria-live="polite"></div>
   </section>
 
   <footer>
@@ -225,6 +253,51 @@ def apl_run(source):
     finally:
         sys.stdout = saved
     return buffer.getvalue()
+
+# البحث في كلمات المكتبات: الفهرس اللي الصفحة نزّلته في /apl-index، وملفات
+# المكتبات اللي نزّلتها في /apl-tables. نفس قطع core/wordsearch.py، من غير شبكة.
+def apl_index_letters(query):
+    """حروف الشاردات اللي لازم تنزل عشان البحث يشوف كل صيغ الكلمة."""
+    from core import wordsearch
+    letters = set()
+    for token in wordsearch.tokens_of(query):
+        for form in wordsearch.variants(token):
+            letters.add(form[0])
+    return "".join(sorted(letters))
+
+def apl_table_words(library):
+    """كلمات مكتبة واحدة من ملفها اللي نزل، سطر لكل كلمة."""
+    from pathlib import Path
+    from core import wordsearch
+    path = Path("/apl-tables") / (str(library) + ".py")
+    if not path.is_file():
+        return ""
+    table = wordsearch.parse_table(path.read_text(encoding="utf-8", errors="replace"))
+    return "\\n".join(table)
+
+def apl_words(query, limit=8):
+    """نتيجة البحث كـJSON: مكتبة، عدد كلماتها، اللي طابق، وأفضل كلمة وهدفها."""
+    import json
+    from pathlib import Path
+    from core import wordsearch
+    folder = Path("/apl-index")
+    if not (folder / "meta.json").is_file():
+        return "[]"
+    cache = folder / "words"
+    index = wordsearch.Index(folder)
+    toks = wordsearch.tokens_of(query)
+    tables = Path("/apl-tables")
+    out = []
+    for score, lib, matched in wordsearch.search(index, query, limit, cache):
+        best = wordsearch.best_words(wordsearch.library_words(lib, cache), toks, 3)
+        table = {}
+        path = tables / (lib["n"] + ".py")
+        if path.is_file():
+            table = wordsearch.parse_table(path.read_text(encoding="utf-8", errors="replace"))
+        out.append({"library": lib["n"], "words": lib["w"], "score": score,
+                    "matched": matched,
+                    "best": [{"word": w, "target": table.get(w)} for w in best]})
+    return json.dumps(out, ensure_ascii=False)
 `;
 
 async function boot() {
@@ -238,6 +311,7 @@ async function boot() {
     runner = pyodide;
     runButton.disabled = false;
     setStatus("جاهز", "");
+    if (wordBox.value.trim()) searchWords(wordBox.value.trim());
     if (output.textContent.startsWith("جاهز أول")) show("", false);
     if (autoRun) { autoRun = false; run(); }
   } catch (error) {
@@ -377,6 +451,195 @@ let autoRun = false;
     // a broken link just leaves the editor as it was
   }
 })();
+
+// ---------------------------------------------------------------------------
+// البحث في كلمات المكتبات. الفهرس نفسه اللي `tools/build_word_index.py`
+// بيبنيه و`عمار بحث-كلمة` بيقراه: meta.json وشارد لكل حرف. الصفحة بتنزّل
+// الشاردات اللي الكلمة محتاجاها بس وتكتبها في ملفات المتصفح، والتحليل بيتعمل
+// بكود core/wordsearch.py اللي جوه Pyodide. الهدف البايثون بييجي من ملف
+// المكتبة نفسه على GitHub، وده نفس الملف اللي الأمر بيقراه.
+const WORD_INDEX_BASES = [
+  new URL("../words/", location.href).href,                    // لو الفهرس اتنشر مع المستودع
+  "https://ammarbasha2011.github.io/APL-Docs/search/index/",   // النسخة المنشورة مع التوثيق
+];
+const TABLE_BASE = "https://raw.githubusercontent.com/AmmarBasha2011/apl-";
+const INDEX_DIR = "/apl-index";
+const TABLE_DIR = "/apl-tables";
+
+const wordBox = document.getElementById("wq");
+const wordOut = document.getElementById("wout");
+const wordStatus = document.getElementById("wstatus");
+
+let wordMeta = null;
+let wordBase = null;
+let lastWordQuery = "";
+const shardsHere = new Set();
+
+function setWordStatus(text, kind) {
+  wordStatus.textContent = text || "";
+  wordStatus.className = kind || "";
+}
+
+function writeToBrowser(path, text) {
+  const slash = path.lastIndexOf("/");
+  if (slash > 0) runner.FS.mkdirTree(path.slice(0, slash));
+  runner.FS.writeFile(path, text, { encoding: "utf8" });
+}
+
+function callPython(name, value) {
+  runner.globals.set("apl_arg", value);
+  return runner.runPython(name + "(apl_arg)") || "";
+}
+
+async function ensureIndex() {
+  if (wordBase) return true;
+  for (const base of WORD_INDEX_BASES) {
+    try {
+      const meta = await (await fetch(new URL("meta.json", base), { cache: "no-store" })).json();
+      if (!meta || !meta.libs || !meta.shards) continue;
+      wordMeta = meta;
+      wordBase = base;
+      writeToBrowser(INDEX_DIR + "/meta.json", JSON.stringify(meta));
+      return true;
+    } catch (error) {
+      // جرّب المكان اللي بعده
+    }
+  }
+  return false;
+}
+
+async function ensureShard(letter) {
+  if (shardsHere.has(letter)) return;
+  shardsHere.add(letter);
+  const name = wordMeta.shards[letter];
+  if (!name) return;   // الحرف ده مالوش شارد: مفيش كلمة عنده
+  const response = await fetch(new URL(name, wordBase), { cache: "no-store" });
+  if (!response.ok) throw new Error(name + " ← " + response.status);
+  writeToBrowser(INDEX_DIR + "/" + name, await response.text());
+}
+
+async function loadTables(libraries) {
+  let loaded = false;
+  await Promise.all(libraries.map(async (name) => {
+    try {
+      const text = await fetchText(TABLE_BASE + name + "/main/" + name + "_funcs.py");
+      writeToBrowser(TABLE_DIR + "/" + name + ".py", text);
+      const words = callPython("apl_table_words", name);
+      if (words) {
+        writeToBrowser(INDEX_DIR + "/words/" + name + ".txt", words);
+        loaded = true;
+      }
+    } catch (error) {
+      // مكتبة مش متاحة دلوقتي: بنكمل من غير هدف بايثون
+    }
+  }));
+  return loaded;
+}
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function showWords(rows) {
+  if (!rows.length) {
+    wordOut.innerHTML = "";
+    return;
+  }
+  wordOut.innerHTML = rows.map((row) => {
+    const best = (row.best || []).map((pair) =>
+      "<li><code>" + escapeHtml(pair.word) + "</code>" +
+      (pair.target ? " ← <code>" + escapeHtml(pair.target) + "</code>" : "") + "</li>").join("");
+    return '<div class="wres"><span class="lib">' + escapeHtml(row.library) + "</span> " +
+      '<span class="dim">(' + row.words + " كلمة، طابق: " +
+      escapeHtml((row.matched || []).join("، ")) + ")</span>" +
+      '<div class="dim"><code>عمار ثبت ' + escapeHtml(row.library) + "</code></div>" +
+      (best ? "<ul>" + best + "</ul>"
+            : '<button data-lib="' + escapeHtml(row.library) + '">اعرض الهدف البايثون</button>') + "</div>";
+  }).join("");
+}
+
+async function searchWords(query) {
+  if (!query) {
+    wordOut.innerHTML = "";
+    setWordStatus("", "");
+    return;
+  }
+  if (!runner) {
+    setWordStatus("المحرك لسه بيحمّل…", "busy");
+    return;
+  }
+  setWordStatus("بيدوّر…", "busy");
+  rememberWord(query);
+  lastWordQuery = query;
+  try {
+    if (!(await ensureIndex())) {
+      setWordStatus("فهرس الكلمات مش متاح دلوقتي", "bad");
+      return;
+    }
+    for (const letter of callPython("apl_index_letters", query)) await ensureShard(letter);
+    let rows = JSON.parse(callPython("apl_words", query) || "[]");
+    showWords(rows);
+    if (!rows.length) {
+      setWordStatus("مفيش نتيجة، جرّب كلمة أبسط أو مرادف", "");
+      return;
+    }
+    setWordStatus("بيجيب الهدف البايثون…", "busy");
+    const top = rows.slice(0, 3).map((row) => row.library);
+    if (await loadTables(top)) {
+      rows = JSON.parse(callPython("apl_words", query) || "[]");
+      showWords(rows);
+    }
+    setWordStatus("", "");
+  } catch (error) {
+    setWordStatus("البحث مش شغال دلوقتي: " + (error && error.message ? error.message : error), "bad");
+  }
+}
+
+// المكتبات اللي بعد التلاتة الأولى مابننزّلش ملفها من الأول؛ الزرار ده بينزّله
+// ويكمّل الهدف البايثون للكلمة اللي كتبتها.
+wordOut.addEventListener("click", async (event) => {
+  const button = event.target.closest("button[data-lib]");
+  if (!button || !runner || !lastWordQuery) return;
+  button.disabled = true;
+  setWordStatus("بيجيب الهدف البايثون…", "busy");
+  try {
+    if (await loadTables([button.getAttribute("data-lib")])) {
+      showWords(JSON.parse(callPython("apl_words", lastWordQuery) || "[]"));
+    }
+    setWordStatus("", "");
+  } catch (error) {
+    setWordStatus("مش قادر أجيب ملف المكتبة دي", "bad");
+  }
+});
+
+document.getElementById("wsearch").addEventListener("click", () => searchWords(wordBox.value.trim()));
+wordBox.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    searchWords(wordBox.value.trim());
+  }
+});
+
+// لينك زي playground/#q=<كلمة> بيفتح الصفحة والبحث جاهز، والبحث بيكتب اللينك
+// في العنوان عشان اللي عايز يشاركه ينسخه من هناك.
+(function readWordFromLink() {
+  const match = /^#q=(.{1,300})$/.exec(location.hash);
+  if (!match) return;
+  try {
+    wordBox.value = decodeURIComponent(match[1]);
+  } catch (error) {
+    wordBox.value = "";
+  }
+})();
+
+function rememberWord(query) {
+  if (!query) return;
+  try {
+    history.replaceState(null, "", "#q=" + encodeURIComponent(query));
+  } catch (error) {
+    // بعض المتصفحات بتمنع تعديل العنوان من غير تفاعل: مش مشكلة
+  }
+}
 
 boot();
 loadExamples();
