@@ -319,9 +319,9 @@
     },
     {
       "path": "data/library_words.json",
-      "bytes": 50764
+      "bytes": 48699
     }
   ],
-  "total_bytes": 911866,
-  "sha256": "9730eecb39892a9253f3953ce704f533eeb44a70cb0cd0c4dece00e8a9c07c59"
+  "total_bytes": 909801,
+  "sha256": "b0aaa0a0233521f9fac7053918bbacab555eedc1e9e81c5148e875a10413cf82"
 }
