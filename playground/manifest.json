@@ -167,7 +167,7 @@
     },
     {
       "path": "core/library_words.py",
-      "bytes": 2201
+      "bytes": 4194
     },
     {
       "path": "core/notebook.py",
@@ -330,6 +330,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 922107,
-  "sha256": "bf10a3e71f95a85187c3054b782d017948a34c1c908ccb1a37e3d89a13fdd040"
+  "total_bytes": 924100,
+  "sha256": "2afb0caa947760ecf2f33836e9904943183ec7a16b94eb6b93a4b1d01bc0cd62"
 }

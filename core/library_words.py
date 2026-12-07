@@ -46,6 +46,34 @@ def installed(library: str) -> bool:
         return False
 
 
+def suggest(word: str, limit: int = 3) -> list:
+    """أقرب كلمات حقيقية من خريطة المكتبات لكلمة مش موجودة.
+
+    الغلطة الشائعة إن المستخدم يكتب كلمة مكتبة بحرف ناقص أو زيادة، فياخد
+    "متغير غير معروف" ومش عارف إن الكلمة موجودة أصلًا في مكتبة. بنرجّع أقرب
+    الكلمات من الخريطة (45 ألف كلمة)، وأول 3 بس عشان الرسالة تفضل مقروءة.
+    """
+    word = (word or '').strip()
+    if not word or len(word) < 2:
+        return []
+    words = table()
+    if not words:
+        return []
+    from core.arabic import normalize
+    key = normalize(word)
+    # اختلاف الهمزة والتاء المربوطة والتشكيل مش غلطة إملائية في نظر المستخدم،
+    # فالمقارنة بتحصل على الشكل المطبَّع الأول.
+    same = [candidate for candidate in words if normalize(candidate) == key]
+    if same:
+        return same[:limit]
+    import difflib
+    by_normal = {}
+    for candidate in words:
+        by_normal.setdefault(normalize(candidate), candidate)
+    close = difflib.get_close_matches(key, list(by_normal), n=limit, cutoff=0.75)
+    return [by_normal[item] for item in close]
+
+
 def hint(word: str) -> str:
     """One Arabic line naming the library that provides the word, or ''.
 
@@ -54,7 +82,18 @@ def hint(word: str) -> str:
     """
     library = library_for(word)
     if not library:
-        return ''
+        # مش كلمة معروفة: لو قريبة من كلمة حقيقية نقولها، وإلا مفيش حاجة نقولها.
+        lines = []
+        for candidate in suggest(word):
+            owner = library_for(candidate)
+            if not owner:
+                continue
+            if installed(owner):
+                lines.append(f'هل تقصد: {candidate}؟ (من مكتبة {owner}، متسطبة)')
+            else:
+                lines.append(f'هل تقصد: {candidate}؟ (من مكتبة {owner}، سطّبها بـ: '
+                             f'عمار مكتبة تحميل {owner})')
+        return '\n'.join(lines[:3])
     if installed(library):
         return ''
     return (f'الكلمة "{word}" من مكتبة apl-{library}. '
