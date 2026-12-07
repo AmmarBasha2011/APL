@@ -23428,5 +23428,40 @@
     "name": "guacamole",
     "repo": "AmmarBasha2011/apl-guacamole",
     "title": "مكتبة guacamole للغة APL"
+  },
+  {
+    "name": "rebulk",
+    "repo": "AmmarBasha2011/apl-rebulk",
+    "title": "مكتبة rebulk للغة APL"
+  },
+  {
+    "name": "asyncpg_trek",
+    "repo": "AmmarBasha2011/apl-asyncpg_trek",
+    "title": "مكتبة asyncpg_trek للغة APL"
+  },
+  {
+    "name": "mocket",
+    "repo": "AmmarBasha2011/apl-mocket",
+    "title": "مكتبة mocket للغة APL"
+  },
+  {
+    "name": "pdbfixer",
+    "repo": "AmmarBasha2011/apl-pdbfixer",
+    "title": "مكتبة pdbfixer للغة APL"
+  },
+  {
+    "name": "pymorphy2",
+    "repo": "AmmarBasha2011/apl-pymorphy2",
+    "title": "مكتبة pymorphy2 للغة APL"
+  },
+  {
+    "name": "django_netfields",
+    "repo": "AmmarBasha2011/apl-django_netfields",
+    "title": "مكتبة django_netfields للغة APL"
+  },
+  {
+    "name": "arcgis2geojson",
+    "repo": "AmmarBasha2011/apl-arcgis2geojson",
+    "title": "مكتبة arcgis2geojson للغة APL"
   }
 ]
