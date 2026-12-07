@@ -55,10 +55,11 @@ _IMPORT_NAMES = {
 
 
 def library_word_owner(name):
-    """(اسم المكتبة, الهدف في Python) لو الاسم ده كلمة في مكتبة مثبتة، وإلا None.
+    """(اسم المكتبة, الهدف في Python, اسم الجدول) لو الاسم ده كلمة في مكتبة
+    مثبتة، وإلا None.
 
     بتفرق في رسالة الخطأ: "متغير غير معروف" مش helpful لو الاسم كلمة مكتبة
-    اتنسى يناديها بأقواس.
+    اتنسى يناديها بأقواس، أو كلمة وسيط مسمّى بتتكتب صيغة="..." مش لوحدها.
     """
     try:
         from core.libraries import registry
@@ -75,7 +76,7 @@ def library_word_owner(name):
                 continue
             table = getattr(mod, attr, None)
             if isinstance(table, dict) and isinstance(table.get(name), str):
-                return entry.get('name', ''), table[name]
+                return entry.get('name', ''), table[name], attr
     return None
 
 
@@ -101,7 +102,10 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
     hint = fix_hint(error)
     if isinstance(error, NameError) and error.name:
         owner = library_word_owner(error.name)
-        if owner:
+        if owner and owner[2].endswith('_KWARGS'):
+            hint = (f"الحل: «{error.name}» كلمة وسيط مسمّى في مكتبة {owner[0]}، "
+                    f"بتتكتب {error.name}=\"...\" جوه نداء، مش لوحدها.")
+        elif owner:
             hint = (f"الحل: «{error.name}» كلمة من مكتبة {owner[0]}، وبتتنادى زي الدالة: "
                     f"{error.name}(...). الحل هنا إنك تناديها بأقواس أو تسند ناتج النداء لمتغير.")
     text = f'APL-{type(error).__name__}: {filename}:{line}:{column}\n{describe(error)}\n'
