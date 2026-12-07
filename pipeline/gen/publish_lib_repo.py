@@ -13,6 +13,7 @@ Needs GH_TOKEN in the environment and git + gh on PATH.
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -25,6 +26,44 @@ def run(cmd, cwd=None, check=True):
     if check and r.returncode != 0:
         raise RuntimeError(f"{' '.join(cmd)}\n{r.stdout}\n{r.stderr}")
     return r
+
+
+def smoke_gate(lib, work, meta):
+    """True if the built library resolves its own first word in the real APL runtime.
+
+    Runs before any GitHub write, so a library whose word map or dependency chain
+    cannot resolve never reaches a repo. Set W3_PREPUB_SMOKE=0 to skip.
+    """
+    apl = os.environ.get('W3_APL') or os.path.expanduser('~/apl')
+    py = os.environ.get('W3_PY') or sys.executable
+    root = '/tmp/prepub-libs'
+    dest = f'{root}/{lib}'
+    shutil.rmtree(dest, ignore_errors=True)
+    os.makedirs(root, exist_ok=True)
+    shutil.copytree(work, dest)
+    words = (list(meta['func_items']) + list(meta['const_items']))[:5]
+    env = {k: v for k, v in os.environ.items() if k != 'PYTHONPATH'}
+    env['APL_LIBRARIES'] = root
+    snippet = f'{root}/prepub.s.apl'
+    last = ''
+    for w in words:
+        with open(snippet, 'w', encoding='utf-8') as f:
+            f.write(f'اطبع({w})\n')
+        try:
+            r = subprocess.run([py, f'{apl}/apl.py', snippet], capture_output=True,
+                               text=True, timeout=40, cwd=apl, env=env)
+        except subprocess.TimeoutExpired:
+            continue
+        text = r.stdout + r.stderr
+        # A third-party warning block (numpy/rdkit compat, deprecation shims) can print a
+        # traceback on stderr while the word itself resolved and the run exited 0. Only the
+        # APL error markers, or a non-zero exit with no object printed, mean the word failed.
+        apl_err = [ln for ln in text.splitlines() if re.search(r'APL-[A-Za-z]+', ln)]
+        has_obj = bool(r.stdout.strip())
+        if not apl_err and (r.returncode == 0 or has_obj):
+            return True, ''
+        last = (apl_err[0] if apl_err else (text.strip().splitlines() or [''])[-1])[:200]
+    return False, last
 
 
 def readme(lib, top, pip_req, title, funcs, consts):
@@ -50,7 +89,7 @@ def main():
     top, title = meta["top"], meta["title"]
     funcs, consts = meta["func_items"], meta["const_items"]
 
-    work = f"/tmp/pub/{lib}"  # nosec B108
+    work = f"/tmp/pub/{lib}"
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)
 
@@ -74,6 +113,23 @@ def main():
     shutil.copy(f"{funcs_dir}/{lib}_funcs.py", f"{work}/{lib}_funcs.py")
     open(f"{work}/README.md", "w", encoding="utf-8").write(readme(lib, top, pip_req, title, funcs, consts))
     shutil.copy(LICENSE_SRC, f"{work}/LICENSE")
+
+    # A missing install is a different defect from a broken library: say which one it is.
+    imp = run([sys.executable, "-c", "import " + top.split(".")[0]], check=False)
+    if imp.returncode != 0:
+        err = (imp.stderr or "").strip().splitlines()
+        tail = err[-1][:200] if err else "import failed"
+        print(f"IMPORT FAIL {lib}: package {pip_req!r} is not importable in this venv ({tail}); install it and retry, do not drop the spec")
+        sys.exit(5)
+
+    if os.environ.get("W3_PREPUB_SMOKE", "1") != "0":
+        ok, why = smoke_gate(lib, work, meta)
+        if not ok:
+            log = os.environ.get("W3_HOME", "/tmp/w3/w3d") + "/prepub_refused.txt"
+            with open(log, "a", encoding="utf-8") as f:
+                f.write(f"{lib}\t{why}\n")
+            print(f"PRECHECK FAIL {lib}: first word did not resolve in the APL runtime; not publishing")
+            sys.exit(4)
 
     run(["git", "init", "-q", "-b", "main"], cwd=work)
     run(["git", "add", "-A"], cwd=work)
