@@ -1,0 +1,15 @@
+# Type-stub libraries published before the stub filter existed (2026-12-07 ~21:20-21:40).
+# The repos stay published (nothing gets deleted) but their catalog rows are excluded so
+# they do not count toward the 3,000. Do not re-publish or re-add them.
+mypy_boto3_s3
+mypy_boto3_sqs
+mypy_boto3_dynamodb
+mypy_boto3_lambda
+mypy_boto3_secretsmanager
+mypy_boto3_sts
+mypy_boto3_ec2
+mypy_boto3_cloudformation
+mypy_boto3_rds
+types_boto3_s3
+mypy_boto3_ssm
+mypy_boto3_glue

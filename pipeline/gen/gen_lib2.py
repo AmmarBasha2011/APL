@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Generate a standalone APL library file for one real Python package.
+
+New-repo-layout variant of gen_lib.py: writes only <lib>_funcs.py into an
+output directory (no registry.json, no docs), ready to publish as the entry
+file of an apl-<lib> repository. Returns the metadata the publisher needs.
+
+Usage:
+    python gen_lib2.py <pkg> <arabic_prefix> <libname> "<arabic title>" <outdir> [seen_keys.json]
+"""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.expanduser("~/gen"))
+import gen_lib  # noqa: E402  (reuses collect/ar_name/TEMPLATE_TAIL)
+
+
+def main():
+    top, prefix, lib, title, outdir = sys.argv[1:6]
+    seen_path = sys.argv[6] if len(sys.argv) > 6 else None
+    existing = set()
+    if seen_path and os.path.exists(seen_path):
+        existing = set(json.load(open(seen_path, encoding="utf-8")))
+
+    funcs, consts, mods = gen_lib.build(top, prefix, lib, title, existing)
+
+    # Keep only paths that resolve by walking attributes from the top module,
+    # which is how the APL runtime reaches them. Shadowed submodules (a package
+    # attribute rebound to a class) and annotation-only class fields are dropped.
+    import importlib
+    for _mod in mods:
+        try:
+            importlib.import_module(_mod)
+        except BaseException:
+            pass
+
+    def _resolves(path):
+        try:
+            parts = path.split(".")
+            obj = importlib.import_module(parts[0])
+            for part in parts[1:]:
+                obj = getattr(obj, part)
+            return True
+        except BaseException:
+            return False
+
+    funcs = {k: v for k, v in funcs.items() if _resolves(v)}
+    consts = {k: v for k, v in consts.items() if _resolves(v)}
+
+    U = lib.upper()
+    lines = ['"""مولّد تلقائياً — مكتبة %s لـ APL.' % lib, "", title + ".", "",
+             "كل الأسماء وُلّدت آلياً من معرّفات الحزمة الحقيقية %s، وتُرجم كل اسم إلى مسار" % top,
+             "Python كامل. كل عنصر يشير إلى كائن Python حقيقي في الحزمة.",
+             '"""', "", "import re", ""]
+
+    def dump(name, d):
+        lines.append(f"{U}_{name} = {{")
+        for k, v in d.items():
+            lines.append(f"    {json.dumps(k, ensure_ascii=False)}: {json.dumps(v)},")
+        lines.append("}")
+        lines.append("")
+
+    dump("FUNCS", funcs)
+    dump("CONSTS", consts)
+    text = "\n".join(lines) + gen_lib.TEMPLATE_TAIL.format(mods=mods, top=top, U=U, l=lib, lib=lib, title=title)
+
+    os.makedirs(outdir, exist_ok=True)
+    path = os.path.join(outdir, f"{lib}_funcs.py")
+    open(path, "w", encoding="utf-8").write(text)
+
+    if seen_path:
+        json.dump(sorted(existing), open(seen_path, "w", encoding="utf-8"), ensure_ascii=False)
+
+    meta = {"lib": lib, "top": top, "title": title,
+            "funcs": len(funcs), "consts": len(consts), "mods": mods,
+            "func_items": funcs, "const_items": consts}
+    json.dump(meta, open(os.path.join(outdir, f"{lib}.meta.json"), "w", encoding="utf-8"),
+              ensure_ascii=False)
+    print(lib, len(funcs), len(consts), len(mods))
+
+
+if __name__ == "__main__":
+    main()
