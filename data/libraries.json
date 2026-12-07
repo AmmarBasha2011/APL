@@ -21608,5 +21608,110 @@
     "name": "ogb",
     "repo": "AmmarBasha2011/apl-ogb",
     "title": "مكتبة ogb للغة APL"
+  },
+  {
+    "name": "livekit_plugins_speechmatics",
+    "repo": "AmmarBasha2011/apl-livekit_plugins_speechmatics",
+    "title": "مكتبة livekit_plugins_speechmatics للغة APL"
+  },
+  {
+    "name": "strawberry_sqlalchemy_mapper",
+    "repo": "AmmarBasha2011/apl-strawberry_sqlalchemy_mapper",
+    "title": "مكتبة strawberry_sqlalchemy_mapper للغة APL"
+  },
+  {
+    "name": "pyats_async",
+    "repo": "AmmarBasha2011/apl-pyats_async",
+    "title": "مكتبة pyats_async للغة APL"
+  },
+  {
+    "name": "pyats_tcl",
+    "repo": "AmmarBasha2011/apl-pyats_tcl",
+    "title": "مكتبة pyats_tcl للغة APL"
+  },
+  {
+    "name": "pyats_utils",
+    "repo": "AmmarBasha2011/apl-pyats_utils",
+    "title": "مكتبة pyats_utils للغة APL"
+  },
+  {
+    "name": "pyats_connections",
+    "repo": "AmmarBasha2011/apl-pyats_connections",
+    "title": "مكتبة pyats_connections للغة APL"
+  },
+  {
+    "name": "pyats_datastructures",
+    "repo": "AmmarBasha2011/apl-pyats_datastructures",
+    "title": "مكتبة pyats_datastructures للغة APL"
+  },
+  {
+    "name": "pyats_aetest",
+    "repo": "AmmarBasha2011/apl-pyats_aetest",
+    "title": "مكتبة pyats_aetest للغة APL"
+  },
+  {
+    "name": "pyats_log",
+    "repo": "AmmarBasha2011/apl-pyats_log",
+    "title": "مكتبة pyats_log للغة APL"
+  },
+  {
+    "name": "pyats_topology",
+    "repo": "AmmarBasha2011/apl-pyats_topology",
+    "title": "مكتبة pyats_topology للغة APL"
+  },
+  {
+    "name": "pyats_aereport",
+    "repo": "AmmarBasha2011/apl-pyats_aereport",
+    "title": "مكتبة pyats_aereport للغة APL"
+  },
+  {
+    "name": "swanlab",
+    "repo": "AmmarBasha2011/apl-swanlab",
+    "title": "مكتبة swanlab للغة APL"
+  },
+  {
+    "name": "pyats_results",
+    "repo": "AmmarBasha2011/apl-pyats_results",
+    "title": "مكتبة pyats_results للغة APL"
+  },
+  {
+    "name": "pyats_reporter",
+    "repo": "AmmarBasha2011/apl-pyats_reporter",
+    "title": "مكتبة pyats_reporter للغة APL"
+  },
+  {
+    "name": "hier_config",
+    "repo": "AmmarBasha2011/apl-hier_config",
+    "title": "مكتبة hier_config للغة APL"
+  },
+  {
+    "name": "keboola_component",
+    "repo": "AmmarBasha2011/apl-keboola_component",
+    "title": "مكتبة keboola_component للغة APL"
+  },
+  {
+    "name": "hsms",
+    "repo": "AmmarBasha2011/apl-hsms",
+    "title": "مكتبة hsms للغة APL"
+  },
+  {
+    "name": "keboola_vcr",
+    "repo": "AmmarBasha2011/apl-keboola_vcr",
+    "title": "مكتبة keboola_vcr للغة APL"
+  },
+  {
+    "name": "pyats_kleenex",
+    "repo": "AmmarBasha2011/apl-pyats_kleenex",
+    "title": "مكتبة pyats_kleenex للغة APL"
+  },
+  {
+    "name": "kantoku",
+    "repo": "AmmarBasha2011/apl-kantoku",
+    "title": "مكتبة kantoku للغة APL"
+  },
+  {
+    "name": "acryl_datahub_actions",
+    "repo": "AmmarBasha2011/apl-acryl_datahub_actions",
+    "title": "مكتبة acryl_datahub_actions للغة APL"
   }
 ]
