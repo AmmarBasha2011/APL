@@ -99,7 +99,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 106842
+      "bytes": 110536
     },
     {
       "path": "core/console_bidi.py",
@@ -155,7 +155,7 @@
     },
     {
       "path": "core/libraries/registry.py",
-      "bytes": 15741
+      "bytes": 16883
     },
     {
       "path": "core/library_catalog.py",
@@ -354,6 +354,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 963259,
-  "sha256": "a03bb3f2d1abdfb8525cd1a0d9a3d07d12da116840d53e2b3e2eef7f124296ae"
+  "total_bytes": 968095,
+  "sha256": "2bc773cfc8f950425197bd9366ba3c2cbe890f5708a3fe269ab4013e574487a4"
 }

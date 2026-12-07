@@ -115,8 +115,10 @@ def main() -> int:
 
     shutil.rmtree(work / "home", ignore_errors=True)
     result, text = install("--مع-الاعتمادات", pip_command=command(sys.executable, failing))
-    check("a failed pip run keeps the library", result.returncode == 0
-          and (work / "home" / "demo" / "apl-library.json").is_file(), text)
+    check("a failed pip run does not keep the library", result.returncode != 0
+          and not (work / "home" / "demo" / "apl-library.json").exists(), text)
+    check("a failed pip run names the package that did not install",
+          "فشل تثبيت مكتبة demo" in text and "tabulate" in text, text)
     check("a failed pip run says what to do", "فشل تثبيت حزم Python" in text, text)
 
     shutil.rmtree(work / "home", ignore_errors=True)
