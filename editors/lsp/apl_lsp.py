@@ -11,8 +11,11 @@ Emacs/eglot, VS Code, Kate, ...). It gives you:
   * the cheap lint notes `عمار فحص` prints (tabs, trailing spaces, `=` inside a
     condition, leftover TODOs) as warnings;
   * completion for language words, built-in function names, library names and
-    the functions/classes defined in the file you are editing;
-  * hover text for every word in that catalog;
+    the functions/classes defined in the file you are editing, plus the words
+    of the installed libraries (with their Python target) and the segments of
+    the search index, filtered by what you already typed;
+  * hover text for every word in that catalog, and for a library word the
+    library, the Python target and the signature when it is known;
   * a document outline of the functions and classes in the file.
 
 The server never executes a program. Compilation only.
@@ -294,6 +297,19 @@ def local_symbols(text: str):
     return found
 
 
+def _prefix_at(text: str, line: int, character: int) -> str:
+    """الحروف اللي اتكتبت قبل المؤشر في نفس الكلمة (بادئة الاقتراح)."""
+    lines = text.split("\n")
+    if not 0 <= line < len(lines):
+        return ""
+    current = lines[line]
+    end = min(character, len(current))
+    start = end
+    while start > 0 and (current[start - 1].isalnum() or current[start - 1] == "_"):
+        start -= 1
+    return current[start:end]
+
+
 def _word_at(text: str, line: int, character: int):
     lines = text.split("\n")
     if not 0 <= line < len(lines):
@@ -306,6 +322,220 @@ def _word_at(text: str, line: int, character: int):
     while end < len(current) and (current[end].isalnum() or current[end] == "_"):
         end += 1
     return current[start:end]
+
+
+# --------------------------------------------------------------------------
+# مكتبات: الكلمة وهدفها (للـhover)، وكلماتها (للاقتراحات)
+# --------------------------------------------------------------------------
+# كل حاجة هنا قراءة بس: بنقرا جداول المكتبات المسطبة وخريطة المكتبات المنشورة
+# وفهرس البحث لو موجود. مفيش أي شبكة ومفيش أي تسطيب، وكل نتيجة متكاشة على وقت
+# تعديل الملف اللي جت منه عشان تعديل مكتبة يبان على طول.
+
+_TABLES = {}          # اسم المكتبة -> (وقت التعديل, {كلمة: هدف})
+_TABLES_STAMP = ()    # بصمة المكتبات المسطبة
+_ALL_WORDS = None     # [(كلمة مطبّعة, كلمة, مكتبة, هدف)]
+_ALL_WORDS_STAMP = ()
+_PUBLISHED = None     # [(كلمة مطبّعة, كلمة, مكتبة)]
+_SEGMENTS = {}        # حرف -> {مقطع: [أسماء مكتبات]}
+_INDEX = None         # {"libs": [...], "shards": {...}, "folder": Path}
+
+
+def _registry_entry(library):
+    """بيان المكتبة في السجل، أو None."""
+    from core.libraries import registry
+    for entry in getattr(registry, "ENTRIES", ()):
+        if entry.get("name") == library or entry.get("module") == library:
+            return entry
+    return None
+
+
+def installed_tables():
+    """{المكتبة: {كلمة: الهدف}} للمكتبات المسطبة، بكاش على وقت تعديل كل ملف."""
+    from core import wordhelp
+    from core.libraries import registry
+    global _TABLES_STAMP
+    stamp, out = [], {}
+    with _quiet():
+        for entry in getattr(registry, "ENTRIES", ()):
+            name = entry.get("name") or entry.get("module") or ""
+            try:
+                mtime = registry.library_path(entry).stat().st_mtime
+            except Exception:  # noqa: BLE001 - مكتبة مش مقروءة: بنسيبها
+                continue
+            stamp.append((name, mtime))
+            cached = _TABLES.get(name)
+            if cached and cached[0] == mtime:
+                out[name] = cached[1]
+                continue
+            pairs = {}
+            try:
+                for table in wordhelp.rows(entry).values():
+                    pairs.update(table)
+            except Exception:  # noqa: BLE001 - ملف مكسور: بنسيب المكتبة
+                pairs = {}
+            _TABLES[name] = (mtime, pairs)
+            out[name] = pairs
+    _TABLES_STAMP = tuple(stamp)
+    return out
+
+
+def all_words():
+    """[(كلمة مطبّعة, كلمة, مكتبة, هدف)] من كل الجداول المسطبة."""
+    global _ALL_WORDS, _ALL_WORDS_STAMP
+    tables = installed_tables()
+    if _ALL_WORDS is not None and _ALL_WORDS_STAMP == _TABLES_STAMP:
+        return _ALL_WORDS
+    from core.arabic import normalize
+    rows = []
+    for library, pairs in tables.items():
+        for word, target in pairs.items():
+            rows.append((normalize(word), word, library, target))
+    _ALL_WORDS, _ALL_WORDS_STAMP = rows, _TABLES_STAMP
+    return rows
+
+
+def published_words():
+    """[(كلمة مطبّعة, كلمة, مكتبة)] من خريطة المكتبات المنشورة (كلمة -> مكتبة)."""
+    global _PUBLISHED
+    if _PUBLISHED is None:
+        from core import library_words
+        from core.arabic import normalize
+        try:
+            table = library_words.table()
+        except Exception:  # noqa: BLE001
+            table = {}
+        _PUBLISHED = [(normalize(word), word, library) for word, library in table.items()]
+    return _PUBLISHED
+
+
+def index_meta():
+    """{"libs": [...], "shards": {...}, "folder": Path} من فهرس البحث، أو {}."""
+    global _INDEX
+    if _INDEX is None:
+        _INDEX = {}
+        try:
+            from core import wordsearch
+            folder = wordsearch.index_dir()
+            meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+            _INDEX = {"libs": meta.get("libs") or [], "shards": meta.get("shards") or {},
+                      "folder": folder}
+        except Exception:  # noqa: BLE001 - مفيش فهرس: بنكمل من غيره
+            _INDEX = {}
+    return _INDEX
+
+
+def index_segments(letter):
+    """{مقطع: [أسماء مكتبات]} من شارد الحرف ده، أو {}."""
+    if letter in _SEGMENTS:
+        return _SEGMENTS[letter]
+    table = {}
+    meta = index_meta()
+    name = (meta.get("shards") or {}).get(letter)
+    if name:
+        try:
+            raw = json.loads((meta["folder"] / name).read_text(encoding="utf-8"))
+            libs = meta.get("libs") or []
+            for segment, ids in raw.items():
+                table[segment] = [libs[i]["n"] for i in ids if 0 <= i < len(libs)]
+        except Exception:  # noqa: BLE001 - شارد مكسور: بنسيب الحرف
+            table = {}
+    _SEGMENTS[letter] = table
+    return table
+
+
+def word_info(word):
+    """مين بيعرّف الكلمة: المكتبات المسطبة، أو مكتبة منشورة، أو None."""
+    word = (word or "").strip()
+    if not word:
+        return None
+    tables = installed_tables()
+    hits = [{"library": library, "target": pairs[word]}
+            for library, pairs in tables.items() if word in pairs]
+    if hits:
+        signature = None
+        try:
+            from core import wordhelp
+            entry = _registry_entry(hits[0]["library"])
+            if entry is not None:
+                with _quiet():
+                    signature = wordhelp.signature_of(entry, hits[0]["target"])
+        except Exception:  # noqa: BLE001 - التوقيع زيادة، مش شرط
+            signature = None
+        return {"word": word, "installed": True, "hits": hits, "signature": signature}
+    try:
+        from core import library_words
+        library = library_words.library_for(word)
+    except Exception:  # noqa: BLE001
+        library = None
+    if library:
+        return {"word": word, "installed": False, "library": library, "hits": [],
+                "signature": None}
+    return None
+
+
+def word_hover(info):
+    """نص الـhover لكلمة مكتبة، markdown."""
+    if not info:
+        return ""
+    lines = []
+    if info["installed"]:
+        first = info["hits"][0]
+        lines.append(f"مكتبة **{first['library']}** · الهدف `{first['target']}`")
+        if info.get("signature"):
+            lines.append("")
+            lines.append(f"التوقيع `{info['word']}{info['signature']}`")
+        others = info["hits"][1:]
+        if others:
+            lines.append("")
+            lines.append("كمان في: " + "، ".join(
+                f"**{item['library']}** (`{item['target']}`)" for item in others))
+    else:
+        lines.append(f"من مكتبة **{info['library']}**، وهي مش مسطبة.")
+        lines.append("")
+        lines.append(f"`عمار مكتبة تحميل {info['library']}`")
+    lines.append("")
+    lines.append(f"`عمار كلمة {info['word']}`")
+    return "\n".join(lines)
+
+
+def word_completions(prefix, limit=200):
+    """كلمات المكتبات اللي بتبدأ بالبادئة دي: المسطبة الأول، وبعدها المنشورة، وبعدها الفهرس."""
+    prefix = (prefix or "").strip()
+    if len(prefix) < 2:
+        return []
+    from core.arabic import normalize
+    want = normalize(prefix)
+    items, seen = [], set()
+
+    def add(normalized, word, library, target):
+        if len(items) >= limit or word in seen or not normalized.startswith(want):
+            return
+        seen.add(word)
+        if target:
+            detail = f"{library} · {target}"
+            value = f"`{target}`\n\nمن مكتبة {library}\n\n`عمار كلمة {word}`"
+            sort = "0"
+        else:
+            detail = f"{library} (من الفهرس)"
+            value = f"من مكتبة {library}\n\n`عمار كلمة {word}`"
+            sort = "1"
+        items.append({
+            "label": word,
+            "kind": 3,  # Function
+            "detail": detail,
+            "documentation": {"kind": "markdown", "value": value},
+            "sortText": sort + word,
+        })
+
+    with _quiet():
+        for normalized, word, library, target in all_words():
+            add(normalized, word, library, target)
+        for normalized, word, library in published_words():
+            add(normalized, word, library, None)
+        if len(items) < limit:
+            for segment, libraries in index_segments(want[0]).items():
+                add(normalize(segment), segment, libraries[0] if libraries else "", None)
+    return items
 
 
 # --------------------------------------------------------------------------
@@ -386,6 +616,8 @@ class Server:
                 "detail": "مكتبة",
                 "documentation": (title or name) + f"\nعمار مكتبة تحميل {name}",
             })
+        items.extend(word_completions(_prefix_at(text, params["position"]["line"],
+                                                 params["position"]["character"])))
         return {"isIncomplete": False, "items": items}
 
     def hover(self, params):
@@ -403,6 +635,9 @@ class Server:
                 if name == word:
                     body = "معرّف في الملف\n\n    " + source.strip()
                     break
+            if not body:
+                # مش كلمة في اللغة ولا معرّف في الملف: يمكن تكون كلمة مكتبة.
+                body = word_hover(word_info(word))
         if not body:
             return None
         return {

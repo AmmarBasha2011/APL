@@ -12,6 +12,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,8 +24,9 @@ for _stream in (sys.stdout, sys.stderr):
 
 
 class Client:
-    def __init__(self):
+    def __init__(self, env_extra=None):
         env = dict(os.environ, PYTHONIOENCODING="utf-8", APL_HOME=str(ROOT))
+        env.update(env_extra or {})
         self.proc = subprocess.Popen(
             [sys.executable, str(SERVER)],
             cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -155,6 +157,85 @@ def main() -> int:
         })
         value = ((hover.get("result") or {}).get("contents") or {}).get("value", "")
         check("hover explains اطبع", "اطبع" in value, value)
+
+
+        # كلمات المكتبات: شرح واقتراحات. الفحص بيبني مكتبة fixture في مجلد
+        # مؤقت وبيوجّه السيرفر ليه بـ APL_LIBRARIES، عشان النتيجة تبقى واحدة على
+        # أي جهاز (مش معتمدة على مكتبات مسطبة قبل كده) ومن غير شبكة.
+        fixture = Path(tempfile.mkdtemp(prefix="apl-lsp-libs-"))
+        (fixture / "csv_funcs.py").write_text(
+            'CSV_FUNCS = {"اقرأ_csv": "csv.reader", "سجل_خطأ": "logging.getLogger"}\n',
+            encoding="utf-8")
+        empty_index = Path(tempfile.mkdtemp(prefix="apl-lsp-index-"))
+        words_client = Client({"APL_LIBRARIES": str(fixture), "APL_INDEX": str(empty_index)})
+        try:
+            words_client.send("initialize", {"rootUri": "file://" + str(ROOT)})
+            words_client.send("initialized", {}, request=False)
+            words_uri = "file:///tmp/words.apl"
+            words_text = "اقرأ_csv\nسجل_خطأ\n"
+            words_client.notify_and_diagnostics(words_uri, words_text)
+
+            hover = words_client.send("textDocument/hover", {
+                "textDocument": {"uri": words_uri}, "position": {"line": 0, "character": 3},
+            })
+            value = ((hover.get("result") or {}).get("contents") or {}).get("value", "")
+            check("hover on a library word names its library", "csv" in value, value)
+            check("hover on a library word gives the Python target", "csv.reader" in value, value)
+
+            hover = words_client.send("textDocument/hover", {
+                "textDocument": {"uri": words_uri}, "position": {"line": 1, "character": 3},
+            })
+            value = ((hover.get("result") or {}).get("contents") or {}).get("value", "")
+            check("hover shows the signature when the package is importable",
+                  "التوقيع" in value and "getLogger" in value, value)
+
+            completion = words_client.send("textDocument/completion", {
+                "textDocument": {"uri": words_uri}, "position": {"line": 0, "character": 4},
+            })
+            items = (completion.get("result") or {}).get("items", [])
+            found = [item for item in items if item.get("kind") == 3]
+            check("completion offers library words for the typed prefix",
+                  len(found) == 1 and found[0]["label"] == "اقرأ_csv",
+                  str([item["label"] for item in found]))
+            check("an offered word carries its library and Python target",
+                  bool(found) and "csv.reader" in found[0].get("detail", ""),
+                  str(found[:2]))
+
+            completion = words_client.send("textDocument/completion", {
+                "textDocument": {"uri": words_uri}, "position": {"line": 0, "character": 1},
+            })
+            items = (completion.get("result") or {}).get("items", [])
+            check("one letter does not dump the whole vocabulary",
+                  not [item for item in items if item.get("kind") == 3], str(len(items)))
+        finally:
+            words_client.close()
+
+        # كلمة من خريطة المكتبات المنشورة ومكتبتها مش مسطبة: الـhover بيقول
+        # إزاي تسطّبها بدل ما يسكت. (على السيرفر اللي من غير fixture، فمفيش
+        # مكتبة مسطبة أصلاً.)
+        published = None
+        try:
+            from core import library_words
+            from core.libraries import registry
+            installed = {entry.get("name") for entry in registry.ENTRIES}
+            for word, library in library_words.table().items():
+                if library not in installed and "_" not in word and len(word) > 2:
+                    published = word
+                    break
+        except Exception:  # noqa: BLE001 - الخريطة مش موجودة: الفحص بيتشال
+            published = None
+        if published:
+            client.notify_and_diagnostics("file:///tmp/pub.apl", published + "\n")
+            hover = client.send("textDocument/hover", {
+                "textDocument": {"uri": "file:///tmp/pub.apl"},
+                "position": {"line": 0, "character": 2},
+            })
+            value = ((hover.get("result") or {}).get("contents") or {}).get("value", "")
+            check("hover on a word from an uninstalled library says how to install it",
+                  "مكتبة تحميل" in value, value)
+        else:
+            check("hover on a word from an uninstalled library says how to install it",
+                  True, "skipped: every published word belongs to an installed library")
 
         symbols = client.send("textDocument/documentSymbol", {"textDocument": {"uri": uri}})
         names = [item["name"] for item in (symbols.get("result") or [])]

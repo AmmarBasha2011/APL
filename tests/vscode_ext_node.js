@@ -12,6 +12,17 @@ ok("a workspace folder with APL is used", ext.findHome({}, ["/x", "/h"], {}, has
 ok("nothing found gives null (syntax-only mode)", ext.serverCommand({}, ["/x"], {}, has(new Set()), "/nohome") === null);
 const cmd = ext.serverCommand({}, [repo], {});
 ok("real repo: command points at apl_lsp.py", cmd && cmd.args[0].endsWith(path.join("editors", "lsp", "apl_lsp.py")), JSON.stringify(cmd));
+// الأوامر: نفس الـCLI اللي المستخدم بيعرفه، ومسار المشروع، ولينك المختبر.
+const run = ext.runCommand({}, [repo], {}, path.join(repo, "programs", "أهلاً.apl"));
+ok("run command uses apl.py and the file", run && run.line.includes("apl.py") && run.line.includes("أهلاً.apl"), JSON.stringify(run));
+ok("run command starts in the file's folder", run && run.cwd === path.join(repo, "programs"), JSON.stringify(run));
+const spaced = ext.runCommand({}, [repo], {}, path.join(repo, "my programs", "أهلاً.apl"));
+ok("a path with a space is quoted", spaced && spaced.line.includes('"'), JSON.stringify(spaced));
+ok("run command carries APL_HOME", run && run.env.APL_HOME === path.normalize(repo), JSON.stringify(run));
+const search = ext.searchCommand({}, [repo], {}, "اقرأ_ملف_csv");
+ok("search command asks the CLI for بحث-كلمة", search && search.line.includes("بحث-كلمة") && search.line.includes("اقرأ_ملف_csv"), JSON.stringify(search));
+ok("both commands give null when APL is missing", ext.runCommand({}, [], {}, "/x/a.apl", has(new Set()), "/nohome") === null && ext.searchCommand({}, [], {}, "كلمة", has(new Set()), "/nohome") === null);
+ok("the playground link carries the word", ext.playgroundUrl("اقرأ ملف") === "https://ammarbasha2011.github.io/APL/playground/#q=" + encodeURIComponent("اقرأ ملف"), ext.playgroundUrl("اقرأ ملف"));
 function frame(o) { const b = Buffer.from(JSON.stringify(o)); return Buffer.concat([Buffer.from(`Content-Length: ${b.length}\r\n\r\n`), b]); }
 const p = spawn(cmd.command, cmd.args, cmd.options);
 let buf = Buffer.alloc(0); const msgs = [];
