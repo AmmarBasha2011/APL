@@ -934,7 +934,7 @@ def _install_from_folder(source, name_hint=None, origin=None, deps=True, collect
         library_collisions.report(name, (target / entry).read_text(encoding='utf-8'))
     except (OSError, ValueError, SyntaxError):
         pass
-    title = meta.get('title')
+    title = registry.tidy_title(name, meta.get('title'))
     if title:
         print(f'  {title}')
     requires = meta.get('requires') or []
