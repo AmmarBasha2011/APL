@@ -776,7 +776,13 @@ _PIP_SPEC = re.compile(
 
 
 def _install_python_deps(requires):
-    """Install a library's Python packages; True when they are in place."""
+    """Install a library's Python packages.
+
+    Returns the requirements that are still missing: an empty list means every
+    package is in place. A library whose packages did not install is not
+    installed, so the caller has to say which one failed instead of reporting
+    success and letting the user find out at import time.
+    """
     import subprocess
     from core.pipnames import pip_requirements
     requires = pip_requirements(requires)
@@ -787,7 +793,7 @@ def _install_python_deps(requires):
         print('  مش هسطّب حزم من مواصفات مش عادية: ' + '، '.join(bad), file=sys.stderr)
         requires = [item for item in requires if item not in bad]
     if not requires:
-        return not bad
+        return bad
     print('  بنسطّب حزم Python: ' + '، '.join(requires))
     try:
         from core import pyenv
@@ -797,7 +803,7 @@ def _install_python_deps(requires):
     except OSError as error:
         print(f'  تعذر تشغيل pip: {error}', file=sys.stderr)
         print('  سطّبها بنفسك: pip install ' + ' '.join(requires), file=sys.stderr)
-        return False
+        return list(requires)
     if result.returncode != 0 and len(requires) > 1:
         # One package with no build for this Python must not block the rest:
         # retry them one by one and name the ones that failed.
@@ -812,19 +818,18 @@ def _install_python_deps(requires):
         if failed and len(failed) < len(requires):
             print('  اتسطّبت الحزم، ما عدا: ' + '، '.join(failed), file=sys.stderr)
             print('  الحزم دي مش متاحة لـ Python بتاع APL (' + pyenv.DEFAULT_PYTHON
-                  + ') أو فيها مشكلة. المكتبة اتسطبت وباقي حزمها شغالة.', file=sys.stderr)
+                  + ') أو فيها مشكلة.', file=sys.stderr)
             for line in (result.stderr or result.stdout or '').strip().splitlines()[-2:]:
                 print('  ' + line, file=sys.stderr)
-            return False
+            return list(failed)
         requires = failed or requires
     if result.returncode != 0:
-        print('  فشل تثبيت حزم Python. المكتبة اتسطبت، بس محتاجة الحزم دي: '
-              + ' '.join(requires), file=sys.stderr)
+        print('  فشل تثبيت حزم Python: ' + ' '.join(requires), file=sys.stderr)
         for line in (result.stderr or result.stdout or '').strip().splitlines()[-3:]:
             print('  ' + line, file=sys.stderr)
-        return False
+        return list(requires)
     print('  تم تثبيت حزم Python.')
-    return True
+    return []
 
 
 def _pip_modules(requires):
@@ -867,7 +872,57 @@ def _is_inside(path, root):
     return resolved != base and base in resolved.parents
 
 
-def _install_from_folder(source, name_hint=None, origin=None, deps=True, collect=None, force=False):
+def _report_library_collisions(name, folder, entry=None):
+    """Say when a library word can never work because the language owns the name."""
+    try:
+        from core import library_collisions
+        path = Path(folder) / (entry or f'{name}_funcs.py')
+        library_collisions.report(name, path.read_text(encoding='utf-8'))
+    except (OSError, ValueError, SyntaxError):
+        pass
+
+
+def _rollback_install(name):
+    """Undo a library install that landed without its Python packages.
+
+    A library that cannot import its dependencies is not installed: the folder
+    and its lock entry go, so nothing is left half-installed and the library is
+    not counted as installed.
+    """
+    import shutil
+    from core.libraries import registry
+    home = _library_folder()
+    target = home / name
+    if _is_inside(target, home) and not target.is_symlink():
+        shutil.rmtree(target, ignore_errors=True)
+    _write_lock(name, None)
+    registry.refresh()
+
+
+def _fail_libraries_missing_deps(names, missing):
+    """Roll back the libraries whose own packages are among the ones that failed.
+
+    Used after a shared pip run: a library that landed without a package it
+    needs is not installed, and it says which package failed.
+    """
+    from core.pipnames import pip_requirements
+    missing_set = set(missing)
+    home = _library_folder()
+    rolled = []
+    for name in sorted(names):
+        meta = _read_package(home / name) or {}
+        gone = missing_set & set(pip_requirements(meta.get('requires') or []))
+        if not gone:
+            continue
+        _rollback_install(name)
+        print(f'فشل تثبيت مكتبة {name}: الحزم دي مش اتسطبت: ' + '، '.join(sorted(gone)),
+              file=sys.stderr)
+        rolled.append(name)
+    return rolled
+
+
+def _install_from_folder(source, name_hint=None, origin=None, deps=True, collect=None, force=False,
+                         pending=None):
     """Copy one library folder into the library home, without running it."""
     import shutil
     from core.libraries import registry
@@ -926,18 +981,9 @@ def _install_from_folder(source, name_hint=None, origin=None, deps=True, collect
         'requires': meta.get('requires') or [],
         'libraries': meta.get('libraries') or [],
     })
-    print(f'تم تثبيت مكتبة {name} ({version}) في {target}')
-    # كلمة المكتبة اللي اللغة واخداها مابتشتغلش أبدًا: نقولها هنا، مش بعد ما يكتب
-    # برنامج ويتحير ليه النداء بيروح لكلمة اللغة.
-    try:
-        from core import library_collisions
-        library_collisions.report(name, (target / entry).read_text(encoding='utf-8'))
-    except (OSError, ValueError, SyntaxError):
-        pass
     title = registry.tidy_title(name, meta.get('title'))
-    if title:
-        print(f'  {title}')
     requires = meta.get('requires') or []
+    missing_deps = []
     if requires:
         from core.pipnames import pip_requirements
         print('  محتاجة من Python: ' + '، '.join(pip_requirements(requires)))
@@ -945,13 +991,30 @@ def _install_from_folder(source, name_hint=None, origin=None, deps=True, collect
             # Several libraries in one command share one pip run at the end.
             collect.extend(requires)
         elif deps:
-            _install_python_deps(requires)
+            missing_deps = _install_python_deps(requires)
         else:
             # Installing packages is the user's decision, not a side effect of
             # installing a library: say the command, or offer the flag.
             from core.pipnames import pip_requirements
             print('  اتخطّى تسطيب الحزم (--بدون-اعتمادات). لو مش متسطبة: pip install ' + ' '.join(
                 requirement.split('>')[0].split('=')[0] for requirement in pip_requirements(requires)))
+    if missing_deps:
+        _rollback_install(name)
+        print(f'فشل تثبيت مكتبة {name}: الحزم دي مش اتسطبت: '
+              + '، '.join(missing_deps), file=sys.stderr)
+        print(f'  المكتبة اتشالت ومش متسطبة. بعد ما الحزم تتظبط: عمار مكتبة تحميل {name}',
+              file=sys.stderr)
+        return 1
+    if collect is not None and requires and pending is not None:
+        # The packages go in one pip run at the end of the command, so this
+        # library is not installed yet: say what happened, not that it landed.
+        pending.append(name)
+        print(f'تنزيل مكتبة {name} ({version}) تم في {target} — حزم Python هتتسطّب في الآخر')
+    else:
+        print(f'تم تثبيت مكتبة {name} ({version}) في {target}')
+        _report_library_collisions(name, target, entry)
+    if title:
+        print(f'  {title}')
     libraries = [name for name in (meta.get('libraries') or []) if isinstance(name, str)]
     if libraries:
         from core.libraries.registry import ENTRIES
@@ -987,13 +1050,14 @@ def _is_local_library(spec):
     return (path / 'apl-library.json').is_file() or any(c in text for c in '/\\') or text.startswith(('.', '~'))
 
 
-def _library_install(spec, deps=True, force=False, collect=None):
+def _library_install(spec, deps=True, force=False, collect=None, pending=None):
     """عمار مكتبة تحميل <اسم|مالك/ريبو|رابط|مسار>"""
     import shutil
     import tempfile
     local = Path(spec).expanduser()
     if _is_local_library(spec):
-        return _install_from_folder(local, deps=deps, collect=collect, force=force)
+        return _install_from_folder(local, deps=deps, collect=collect, force=force,
+                                    pending=pending)
     # A plain name that is already installed at its version needs no download
     # and no pip run: that was five seconds for a library with packages.
     if not force and '/' not in spec and '@' not in spec and '==' not in spec:
@@ -1041,7 +1105,8 @@ def _library_install(spec, deps=True, force=False, collect=None):
     try:
         folder = _unpack(data, workdir)
         hint = repo[len(DEFAULT_PREFIX):] if repo.startswith(DEFAULT_PREFIX) else repo
-        return _install_from_folder(folder, hint, origin, deps=deps, collect=collect, force=force)
+        return _install_from_folder(folder, hint, origin, deps=deps, collect=collect, force=force,
+                                    pending=pending)
     except ValueError as error:
         return _error(str(error))
     finally:
@@ -1054,15 +1119,25 @@ def _library_install_many(specs, deps=True, force=False):
     started = time.time()
     collect = [] if deps else None
     failed = []
+    pending = []
     for spec in specs:
         if len(specs) > 1:
             print(f'— {spec}')
-        if _library_install(spec, deps=deps, force=force, collect=collect) != 0:
+        if _library_install(spec, deps=deps, force=force, collect=collect,
+                            pending=pending) != 0:
             failed.append(spec)
     if collect:
         unique = sorted({item for item in collect})
         print(f'بنسطّب حزم Python للكل مرة واحدة ({len(unique)}): ' + '، '.join(unique))
-        _install_python_deps(unique)
+        missing = _install_python_deps(unique)
+        rolled = set(_fail_libraries_missing_deps(pending, missing)) if missing else set()
+        failed.extend(sorted(rolled))
+        for installed in pending:
+            if installed in rolled:
+                continue
+            meta = _read_package(_library_folder() / installed) or {}
+            print(f'تم تثبيت مكتبة {installed} ({meta.get("version") or "؟"})')
+            _report_library_collisions(installed, _library_folder() / installed, meta.get('entry'))
     seconds = time.time() - started
     print(f'خلصنا: {len(specs) - len(failed)} من {len(specs)} مكتبة في {seconds:.1f} ثانية'
           + ('، فشل: ' + '، '.join(failed) if failed else ''))
@@ -1272,6 +1347,7 @@ def _library_sync():
     status = 0
     done, ok, skipped = 0, 0, 0
     collect = []
+    pending = []
     for name in sorted(data):
         entry = data[name] or {}
         version = entry.get('version')
@@ -1282,7 +1358,7 @@ def _library_sync():
             continue
         spec = f'{name}@{version}' if version else name
         print(f'  بننزّل {spec}…')
-        code = _library_install(spec, collect=collect)
+        code = _library_install(spec, collect=collect, pending=pending)
         done += 1
         if code == 0:
             ok += 1
@@ -1291,7 +1367,17 @@ def _library_sync():
     if collect:
         unique = sorted({item for item in collect})
         print(f'بنسطّب حزم Python للكل مرة واحدة ({len(unique)}): ' + '، '.join(unique))
-        _install_python_deps(unique)
+        missing = _install_python_deps(unique)
+        rolled = _fail_libraries_missing_deps(pending, missing) if missing else []
+        if rolled:
+            status = 1
+            ok = max(0, ok - len(rolled))
+        for restored in pending:
+            if restored in rolled:
+                continue
+            meta = _read_package(_library_folder() / restored) or {}
+            print(f'تم تثبيت مكتبة {restored} ({meta.get("version") or "؟"})')
+            _report_library_collisions(restored, _library_folder() / restored, meta.get('entry'))
     print(f'خلصنا: {ok} نزلت، {skipped} كانت موجودة'
           + (f'، {done - ok} فشلت' if done - ok else ''))
     return status
