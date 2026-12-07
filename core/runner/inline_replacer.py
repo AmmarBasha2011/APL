@@ -9,16 +9,6 @@ from core.runner.patterns import (
     _METHOD_ALIASES, _METHOD_PATTERN, _ATTRIBUTE_ALIASES, _ATTRIBUTE_PATTERN, _TYPE_NAMES, _CONSTANTS, _CONSTANT_PATTERN,
     _LOGICAL_PATTERNS, _KW_ALIASES, _IO_ALIASES, _IO_PATTERN
 )
-try:  # APL ships no libraries: these keyword tables are optional.
-    from core.libraries.datetime_funcs import DATETIME_KWARGS
-    from core.libraries.pathlib_funcs import PATHLIB_KWARGS
-    from core.libraries.xml_funcs import XML_KWARGS
-    from core.libraries.argparse_funcs import ARGPARSE_KWARGS
-    from core.libraries.archive_funcs import ARCHIVE_KWARGS
-    from core.libraries.net_funcs import NET_KWARGS
-except ImportError:
-    DATETIME_KWARGS = PATHLIB_KWARGS = XML_KWARGS = {}
-    ARGPARSE_KWARGS = ARCHIVE_KWARGS = NET_KWARGS = {}
 from core.libraries.registry import ENTRIES, module, substitute_all
 
 
@@ -29,6 +19,48 @@ _NEVER_MATCH = re.compile(r'(?!)')
 #: a table's keys into a pattern, so an empty table would build an empty
 #: alternative that matches every "(" and then fails the lookup with KeyError.
 _NO_MATCH_TABLE = {'_apl_library_missing_': '_apl_library_missing_'}
+
+
+#: Keyword-argument spellings from every installed library, built once per
+#: library set: (compiled pattern, Arabic word -> Python keyword).
+_KWARGS_CACHE = {'entries': None, 'pattern': None, 'words': {}}
+
+
+def _library_kwargs():
+    """Arabic keyword-argument words the installed libraries declare.
+
+    A library exposes <PREFIX>KWARGS = {"صيغة": "fmt"}: the word translates
+    only when it is followed by "=", so a word that names a keyword argument
+    can never be read as a call of a Python name that does not exist.
+
+    The tables are read from the installed libraries themselves. They used to
+    be imported from core.libraries.*_funcs, which the language does not ship,
+    so an installed library's keyword words silently stopped translating:
+    datetime's أيام= stayed Arabic and reached Python as a bad keyword.
+    """
+    from core.libraries import registry as _registry
+    entries = _registry.ENTRIES
+    if _KWARGS_CACHE['entries'] is not entries:
+        words = {}
+        for entry in entries:
+            try:
+                mod = _registry.module(entry)
+            except Exception:
+                continue
+            for attr in dir(mod):
+                if not (attr.isupper() and attr.endswith('_KWARGS')):
+                    continue
+                table = getattr(mod, attr, None)
+                if isinstance(table, dict):
+                    words.update({k: v for k, v in table.items() if k and v})
+        pattern = None
+        if words:
+            pattern = re.compile(
+                r"(?<![\w\u0600-\u06FF])(" +
+                "|".join(re.escape(w) for w in sorted(words, key=len, reverse=True)) +
+                r")(?=\s*=)")
+        _KWARGS_CACHE.update(entries=entries, pattern=pattern, words=words)
+    return _KWARGS_CACHE['pattern'], _KWARGS_CACHE['words']
 
 
 class _MissingLibrary:
@@ -324,10 +356,10 @@ def _inline_replace(text: str) -> str:
 
     text = _APL_FSTR_RE.sub(_apl_fstr_sub, text)
 
-    # Library-specific keyword arguments (e.g. timedelta(days=3))
-    for _kmap in (DATETIME_KWARGS, PATHLIB_KWARGS, XML_KWARGS, ARCHIVE_KWARGS, NET_KWARGS, ARGPARSE_KWARGS, _library_modules['devtools'].DEVTOOLS_KWARGS):
-        for _ar, _en in _kmap.items():
-            text = re.sub(rf"(?<![\w\u0600-\u06FF]){_ar}(?=\s*=)", _en, text)
+    # Library-specific keyword arguments (e.g. timedelta(أيام=3))
+    _kw_pattern, _kw_words = _library_kwargs()
+    if _kw_pattern is not None:
+        text = _kw_pattern.sub(lambda m: _kw_words[m.group(1)], text)
 
 
     # Standalone form of method aliases: علوي("x") -> "x".upper()
