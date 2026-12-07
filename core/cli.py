@@ -27,6 +27,7 @@
     عمار مكتبة قفل            إصدارات المكتبات المثبتة (lockfile)
     عمار مكتبة استعادة        تنزيل المكتبات المسجّلة في القفل بإصداراتها
     عمار مكتبة تحقق <اسم>     المكتبة اللي عندك قديمة ولا لأ، وأمر التحديث
+    عمار مكتبة جرّب <اسم>     نداء حقيقي واحد من المكتبة في مجلد مؤقت
 
 تثبيت المكتبة بيسطّب حزم Python اللي هي محتاجاها، وبيقولك بالظبط إيه
 اللي هيتسطّب قبل ما يبدأ. لو مش عايز استخدم --بدون-اعتمادات.
@@ -142,6 +143,7 @@ LIBRARY_ALIASES = {
     'lock': 'lock', 'lockfile': 'lock', 'sync': 'sync', 'restore': 'sync',
     'جودة': 'quality', 'quality': 'quality',
     'تحقق': 'stale', 'قديمة': 'stale', 'stale': 'stale', 'verify': 'stale',
+    'جرّب': 'try', 'جرب': 'try', 'try': 'try',
 }
 
 #: `عمار ثبت <اسم>` (and `apl install <name>`) is `عمار مكتبة ...` without the middle word.
@@ -597,6 +599,7 @@ def _library_usage():
     print('  عمار مكتبة قفل                    إصدارات المكتبات المثبتة')
     print('  عمار مكتبة استعادة                تنزيل المكتبات المسجّلة في القفل')
     print('  عمار مكتبة تحقق <اسم>             المكتبة اللي عندك قديمة ولا لأ، وأمر التحديث')
+    print('  عمار مكتبة جرّب <اسم>             نداء حقيقي واحد من المكتبة في مجلد مؤقت')
     print('  عمار مكتبة جودة [--الكل|--خرج]     جودة كل مكتبة: ترخيص، README، اختبارات، CI')
     print('  عمار مكتبة تحميل <اسم> --بدون-اعتمادات  من غير تسطيب حزم Python')
     return 0
@@ -2090,6 +2093,9 @@ def _library(rest):
     if action == 'stale':
         from core import library_stale
         return library_stale.main(args)
+    if action == 'try':
+        from core import library_try
+        return library_try.main(args)
     if action is None:
         # An unknown word after `عمار مكتبة`: say which one was meant.
         import difflib
