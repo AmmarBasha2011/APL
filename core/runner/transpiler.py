@@ -4,7 +4,7 @@ APL - Transpile Dispatch
 
 import re
 from core.runner.patterns import _TYPE_NAMES
-from core.runner.inline_replacer import _inline_replace, decorator_target
+from core.runner.inline_replacer import _inline_replace, decorator_target, replace_bare_word
 
 # Arabic decorator names -> Python decorators
 # Bare "@اسم" (no call parens) on a function is a pass-through decorator.
@@ -443,8 +443,13 @@ def transpile_line(line: str) -> str:
         raise SyntaxError("'=' expected after المتغير")
 
     # class definitions: "صنف اسم:" or "قاعدة اسم:" (a class database helper)
-    _m = re.match(r"^(صنف|قاعدة)\s+([^\s:(]+(?:\([^)]*\))?)\s*:\s*$", stripped)
+    # The base name is a bare word, so a library's call pattern never reaches it:
+    # "صنف اختبار(حالة_اختبار):" must still become class اختبار(unittest.TestCase).
+    _m = re.match(r"^(صنف|قاعدة)\s+([^\s:(]+)(?:\(([^)]*)\))?\s*:\s*$", stripped)
     if _m:
+        _bases = [replace_bare_word(b.strip()) for b in (_m.group(3) or "").split(",") if b.strip()]
+        if _bases:
+            return f"{indent}class {_m.group(2)}({', '.join(_bases)}):"
         return f"{indent}class {_m.group(2)}:"
     if stripped.startswith("تمرير"):
         return f"{indent}pass"
