@@ -19,6 +19,11 @@ pk = json.loads((ext / "package.json").read_text(encoding="utf-8"))
 check("manifest: main, activation and the client dependency", pk.get("main") == "./extension.js" and "onLanguage:apl" in pk.get("activationEvents", []) and "vscode-languageclient" in pk.get("dependencies", {}), pk)
 props = pk["contributes"].get("configuration", {}).get("properties", {})
 check("manifest: three settings", {"apl.server.enabled", "apl.home", "apl.pythonPath"} <= set(props), props)
+commands = {c.get("command") for c in pk["contributes"].get("commands", [])}
+check("manifest: the two commands", {"apl.runFile", "apl.wordSearch"} <= commands, commands)
+check("manifest: both commands activate the extension",
+      {"onCommand:apl.runFile", "onCommand:apl.wordSearch"} <= set(pk.get("activationEvents", [])),
+      pk.get("activationEvents"))
 wf = (ROOT / ".github" / "workflows" / "publish-vscode.yml").read_text(encoding="utf-8")
 check("publish workflow installs dependencies in both jobs", wf.count("npm ci --omit=dev") == 2, wf)
 if not shutil.which("node"):
