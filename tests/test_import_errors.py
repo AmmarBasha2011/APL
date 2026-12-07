@@ -57,6 +57,23 @@ check("an import error from outside the library folder gets no library line",
       importerrors.explain(ModuleNotFoundError("No module named 'zzz'")) == "",
       importerrors.explain(ModuleNotFoundError("No module named 'zzz'")))
 
+# على ماك مجلد المؤقت /var بيبقى لينك لـ /private/var، فمسار الملف في التتبع
+# مش بيبدأ بمسار المكتبات زي ما اتكتب. الشرح لازم يشتغل برضه.
+linked_home = base / "linked-home"
+try:
+    linked_home.symlink_to(home, target_is_directory=True)
+except (OSError, NotImplementedError):
+    linked_home = None
+if linked_home is not None:
+    link_env = {**env, "APL_HOME": str(linked_home), "HOME": str(linked_home),
+                "USERPROFILE": str(linked_home)}
+    linked_program = base / "linked.apl"
+    linked_program.write_text("استورد brokendep\nاطبع(1)\n", encoding="utf-8")
+    linked = subprocess.run([sys.executable, str(ROOT / "apl.py"), "شغل", str(linked_program)],
+                            capture_output=True, text=True, encoding="utf-8", env=link_env, timeout=100)
+    linked_text = clean(linked.stdout + linked.stderr)
+    check("a symlinked home still names the library", "مش عارفة تستورد" in linked_text, linked_text)
+
 if FAILS:
     print("\nFAILED: " + ", ".join(FAILS))
     raise SystemExit(1)
