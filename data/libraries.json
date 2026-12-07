@@ -23463,5 +23463,220 @@
     "name": "arcgis2geojson",
     "repo": "AmmarBasha2011/apl-arcgis2geojson",
     "title": "مكتبة arcgis2geojson للغة APL"
+  },
+  {
+    "name": "python_incidentio_client",
+    "repo": "AmmarBasha2011/apl-python_incidentio_client",
+    "title": "مكتبة python_incidentio_client للغة APL"
+  },
+  {
+    "name": "pytorch_frame",
+    "repo": "AmmarBasha2011/apl-pytorch_frame",
+    "title": "مكتبة pytorch_frame للغة APL"
+  },
+  {
+    "name": "globus_sdk",
+    "repo": "AmmarBasha2011/apl-globus_sdk",
+    "title": "مكتبة globus_sdk للغة APL"
+  },
+  {
+    "name": "lorem_text",
+    "repo": "AmmarBasha2011/apl-lorem_text",
+    "title": "مكتبة lorem_text للغة APL"
+  },
+  {
+    "name": "deepfriedmarshmallow",
+    "repo": "AmmarBasha2011/apl-deepfriedmarshmallow",
+    "title": "مكتبة deepfriedmarshmallow للغة APL"
+  },
+  {
+    "name": "drissionrecord",
+    "repo": "AmmarBasha2011/apl-drissionrecord",
+    "title": "مكتبة drissionrecord للغة APL"
+  },
+  {
+    "name": "dnstwist",
+    "repo": "AmmarBasha2011/apl-dnstwist",
+    "title": "مكتبة dnstwist للغة APL"
+  },
+  {
+    "name": "pytorch_ranger",
+    "repo": "AmmarBasha2011/apl-pytorch_ranger",
+    "title": "مكتبة pytorch_ranger للغة APL"
+  },
+  {
+    "name": "multimodars",
+    "repo": "AmmarBasha2011/apl-multimodars",
+    "title": "مكتبة multimodars للغة APL"
+  },
+  {
+    "name": "orjsonl",
+    "repo": "AmmarBasha2011/apl-orjsonl",
+    "title": "مكتبة orjsonl للغة APL"
+  },
+  {
+    "name": "owlready2",
+    "repo": "AmmarBasha2011/apl-owlready2",
+    "title": "مكتبة owlready2 للغة APL"
+  },
+  {
+    "name": "invisible_watermark",
+    "repo": "AmmarBasha2011/apl-invisible_watermark",
+    "title": "مكتبة invisible_watermark للغة APL"
+  },
+  {
+    "name": "hunter",
+    "repo": "AmmarBasha2011/apl-hunter",
+    "title": "مكتبة hunter للغة APL"
+  },
+  {
+    "name": "marshmallow_fastoneofschema",
+    "repo": "AmmarBasha2011/apl-marshmallow_fastoneofschema",
+    "title": "مكتبة marshmallow_fastoneofschema للغة APL"
+  },
+  {
+    "name": "mock_ssh_server",
+    "repo": "AmmarBasha2011/apl-mock_ssh_server",
+    "title": "مكتبة mock_ssh_server للغة APL"
+  },
+  {
+    "name": "pubcontrol",
+    "repo": "AmmarBasha2011/apl-pubcontrol",
+    "title": "مكتبة pubcontrol للغة APL"
+  },
+  {
+    "name": "open_spiel",
+    "repo": "AmmarBasha2011/apl-open_spiel",
+    "title": "مكتبة open_spiel للغة APL"
+  },
+  {
+    "name": "gripcontrol",
+    "repo": "AmmarBasha2011/apl-gripcontrol",
+    "title": "مكتبة gripcontrol للغة APL"
+  },
+  {
+    "name": "box2d",
+    "repo": "AmmarBasha2011/apl-box2d",
+    "title": "مكتبة box2d للغة APL"
+  },
+  {
+    "name": "trx_python",
+    "repo": "AmmarBasha2011/apl-trx_python",
+    "title": "مكتبة trx_python للغة APL"
+  },
+  {
+    "name": "iceoryx2",
+    "repo": "AmmarBasha2011/apl-iceoryx2",
+    "title": "مكتبة iceoryx2 للغة APL"
+  },
+  {
+    "name": "oslo_versionedobjects",
+    "repo": "AmmarBasha2011/apl-oslo_versionedobjects",
+    "title": "مكتبة oslo_versionedobjects للغة APL"
+  },
+  {
+    "name": "pyhdfs",
+    "repo": "AmmarBasha2011/apl-pyhdfs",
+    "title": "مكتبة pyhdfs للغة APL"
+  },
+  {
+    "name": "timeout_sampler",
+    "repo": "AmmarBasha2011/apl-timeout_sampler",
+    "title": "مكتبة timeout_sampler للغة APL"
+  },
+  {
+    "name": "youtube_dl",
+    "repo": "AmmarBasha2011/apl-youtube_dl",
+    "title": "مكتبة youtube_dl للغة APL"
+  },
+  {
+    "name": "drissionget",
+    "repo": "AmmarBasha2011/apl-drissionget",
+    "title": "مكتبة drissionget للغة APL"
+  },
+  {
+    "name": "executor",
+    "repo": "AmmarBasha2011/apl-executor",
+    "title": "مكتبة executor للغة APL"
+  },
+  {
+    "name": "ruff_lsp",
+    "repo": "AmmarBasha2011/apl-ruff_lsp",
+    "title": "مكتبة ruff_lsp للغة APL"
+  },
+  {
+    "name": "p4p",
+    "repo": "AmmarBasha2011/apl-p4p",
+    "title": "مكتبة p4p للغة APL"
+  },
+  {
+    "name": "ttp_templates",
+    "repo": "AmmarBasha2011/apl-ttp_templates",
+    "title": "مكتبة ttp_templates للغة APL"
+  },
+  {
+    "name": "multi_model_server",
+    "repo": "AmmarBasha2011/apl-multi_model_server",
+    "title": "مكتبة multi_model_server للغة APL"
+  },
+  {
+    "name": "pysigma_backend_opensearch",
+    "repo": "AmmarBasha2011/apl-pysigma_backend_opensearch",
+    "title": "مكتبة pysigma_backend_opensearch للغة APL"
+  },
+  {
+    "name": "datarobot_genai",
+    "repo": "AmmarBasha2011/apl-datarobot_genai",
+    "title": "مكتبة datarobot_genai للغة APL"
+  },
+  {
+    "name": "python_redmine",
+    "repo": "AmmarBasha2011/apl-python_redmine",
+    "title": "مكتبة python_redmine للغة APL"
+  },
+  {
+    "name": "gcp_storage_emulator",
+    "repo": "AmmarBasha2011/apl-gcp_storage_emulator",
+    "title": "مكتبة gcp_storage_emulator للغة APL"
+  },
+  {
+    "name": "crayons",
+    "repo": "AmmarBasha2011/apl-crayons",
+    "title": "مكتبة crayons للغة APL"
+  },
+  {
+    "name": "git_credentials",
+    "repo": "AmmarBasha2011/apl-git_credentials",
+    "title": "مكتبة git_credentials للغة APL"
+  },
+  {
+    "name": "brazilfiscalreport",
+    "repo": "AmmarBasha2011/apl-brazilfiscalreport",
+    "title": "مكتبة brazilfiscalreport للغة APL"
+  },
+  {
+    "name": "whool",
+    "repo": "AmmarBasha2011/apl-whool",
+    "title": "مكتبة whool للغة APL"
+  },
+  {
+    "name": "spm_calculator",
+    "repo": "AmmarBasha2011/apl-spm_calculator",
+    "title": "مكتبة spm_calculator للغة APL"
+  },
+  {
+    "name": "antlr4_tools",
+    "repo": "AmmarBasha2011/apl-antlr4_tools",
+    "title": "مكتبة antlr4_tools للغة APL"
+  },
+  {
+    "name": "isaacteleop",
+    "repo": "AmmarBasha2011/apl-isaacteleop",
+    "title": "مكتبة isaacteleop للغة APL"
+  },
+  {
+    "name": "chembl_structure_pipeline",
+    "repo": "AmmarBasha2011/apl-chembl_structure_pipeline",
+    "title": "مكتبة chembl_structure_pipeline للغة APL"
   }
 ]
