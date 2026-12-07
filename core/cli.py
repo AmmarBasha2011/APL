@@ -917,6 +917,13 @@ def _install_from_folder(source, name_hint=None, origin=None, deps=True, collect
         'libraries': meta.get('libraries') or [],
     })
     print(f'تم تثبيت مكتبة {name} ({version}) في {target}')
+    # كلمة المكتبة اللي اللغة واخداها مابتشتغلش أبدًا: نقولها هنا، مش بعد ما يكتب
+    # برنامج ويتحير ليه النداء بيروح لكلمة اللغة.
+    try:
+        from core import library_collisions
+        library_collisions.report(name, (target / entry).read_text(encoding='utf-8'))
+    except (OSError, ValueError, SyntaxError):
+        pass
     title = meta.get('title')
     if title:
         print(f'  {title}')
