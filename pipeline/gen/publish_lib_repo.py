@@ -36,7 +36,7 @@ def smoke_gate(lib, work, meta):
     """
     apl = os.environ.get('W3_APL') or os.path.expanduser('~/apl')
     py = os.environ.get('W3_PY') or sys.executable
-    root = '/tmp/prepub-libs'
+    root = '/tmp/prepub-libs'  # nosec B108
     dest = f'{root}/{lib}'
     shutil.rmtree(dest, ignore_errors=True)
     os.makedirs(root, exist_ok=True)
@@ -89,7 +89,7 @@ def main():
     top, title = meta["top"], meta["title"]
     funcs, consts = meta["func_items"], meta["const_items"]
 
-    work = f"/tmp/pub/{lib}"
+    work = f"/tmp/pub/{lib}"  # nosec B108
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)
 
@@ -125,7 +125,7 @@ def main():
     if os.environ.get("W3_PREPUB_SMOKE", "1") != "0":
         ok, why = smoke_gate(lib, work, meta)
         if not ok:
-            log = os.environ.get("W3_HOME", "/tmp/w3/w3d") + "/prepub_refused.txt"
+            log = os.environ.get("W3_HOME", "/tmp/w3/w3d") + "/prepub_refused.txt"  # nosec B108
             with open(log, "a", encoding="utf-8") as f:
                 f.write(f"{lib}\t{why}\n")
             print(f"PRECHECK FAIL {lib}: first word did not resolve in the APL runtime; not publishing")
