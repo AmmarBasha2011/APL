@@ -858,9 +858,16 @@ def _deps_present(requires):
 
 
 def _valid_library_name(name):
-    """A library name is one plain identifier: it becomes a folder name."""
-    return (isinstance(name, str) and name.isidentifier() and len(name) <= 64
-            and not name.startswith('__'))
+    """A library name is one plain word: it becomes a folder name.
+
+    A leading digit is allowed (2captcha_python): the loader imports a library
+    from its file path under a synthetic module name, so the name never has to
+    be a Python identifier. Anything that could escape the folder, or that
+    collides with the reserved dunder names, stays rejected.
+    """
+    return (isinstance(name, str) and 0 < len(name) <= 64
+            and not name.startswith('__')
+            and all(ch.isalnum() or ch == '_' for ch in name))
 
 
 def _is_inside(path, root):
