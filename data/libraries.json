@@ -28555,11 +28555,6 @@
     "title": "مكتبة basemap_data للغة APL"
   },
   {
-    "name": "beaglemind_cli",
-    "repo": "AmmarBasha2011/apl-beaglemind_cli",
-    "title": "مكتبة beaglemind_cli للغة APL"
-  },
-  {
     "name": "beancron",
     "repo": "AmmarBasha2011/apl-beancron",
     "title": "مكتبة beancron للغة APL"
@@ -29178,11 +29173,6 @@
     "name": "idf_build_apps",
     "repo": "AmmarBasha2011/apl-idf_build_apps",
     "title": "مكتبة idf_build_apps للغة APL"
-  },
-  {
-    "name": "iflow_mcp_aws_pricing_mcp",
-    "repo": "AmmarBasha2011/apl-iflow_mcp_aws_pricing_mcp",
-    "title": "مكتبة iflow_mcp_aws_pricing_mcp للغة APL"
   },
   {
     "name": "iflow_mcp_mcp_server_duckdb",
