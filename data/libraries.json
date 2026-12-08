@@ -27888,5 +27888,255 @@
     "name": "prefix_safe_json_langchain",
     "repo": "AmmarBasha2011/apl-prefix_safe_json_langchain",
     "title": "مكتبة prefix_safe_json_langchain للغة APL"
+  },
+  {
+    "name": "maptasker",
+    "repo": "AmmarBasha2011/apl-maptasker",
+    "title": "مكتبة maptasker للغة APL"
+  },
+  {
+    "name": "talonic",
+    "repo": "AmmarBasha2011/apl-talonic",
+    "title": "مكتبة talonic للغة APL"
+  },
+  {
+    "name": "rzd_api",
+    "repo": "AmmarBasha2011/apl-rzd_api",
+    "title": "مكتبة rzd_api للغة APL"
+  },
+  {
+    "name": "counterfix",
+    "repo": "AmmarBasha2011/apl-counterfix",
+    "title": "مكتبة counterfix للغة APL"
+  },
+  {
+    "name": "edgecut",
+    "repo": "AmmarBasha2011/apl-edgecut",
+    "title": "مكتبة edgecut للغة APL"
+  },
+  {
+    "name": "skill_lens_cli",
+    "repo": "AmmarBasha2011/apl-skill_lens_cli",
+    "title": "مكتبة skill_lens_cli للغة APL"
+  },
+  {
+    "name": "claritynet",
+    "repo": "AmmarBasha2011/apl-claritynet",
+    "title": "مكتبة claritynet للغة APL"
+  },
+  {
+    "name": "smriprep",
+    "repo": "AmmarBasha2011/apl-smriprep",
+    "title": "مكتبة smriprep للغة APL"
+  },
+  {
+    "name": "calorie_api",
+    "repo": "AmmarBasha2011/apl-calorie_api",
+    "title": "مكتبة calorie_api للغة APL"
+  },
+  {
+    "name": "isolines",
+    "repo": "AmmarBasha2011/apl-isolines",
+    "title": "مكتبة isolines للغة APL"
+  },
+  {
+    "name": "uma_sdk",
+    "repo": "AmmarBasha2011/apl-uma_sdk",
+    "title": "مكتبة uma_sdk للغة APL"
+  },
+  {
+    "name": "costream",
+    "repo": "AmmarBasha2011/apl-costream",
+    "title": "مكتبة costream للغة APL"
+  },
+  {
+    "name": "gehomesdk",
+    "repo": "AmmarBasha2011/apl-gehomesdk",
+    "title": "مكتبة gehomesdk للغة APL"
+  },
+  {
+    "name": "mcpywrap_core",
+    "repo": "AmmarBasha2011/apl-mcpywrap_core",
+    "title": "مكتبة mcpywrap_core للغة APL"
+  },
+  {
+    "name": "epluribus",
+    "repo": "AmmarBasha2011/apl-epluribus",
+    "title": "مكتبة epluribus للغة APL"
+  },
+  {
+    "name": "epicsdev",
+    "repo": "AmmarBasha2011/apl-epicsdev",
+    "title": "مكتبة epicsdev للغة APL"
+  },
+  {
+    "name": "aicf_core",
+    "repo": "AmmarBasha2011/apl-aicf_core",
+    "title": "مكتبة aicf_core للغة APL"
+  },
+  {
+    "name": "kuchka",
+    "repo": "AmmarBasha2011/apl-kuchka",
+    "title": "مكتبة kuchka للغة APL"
+  },
+  {
+    "name": "leapp",
+    "repo": "AmmarBasha2011/apl-leapp",
+    "title": "مكتبة leapp للغة APL"
+  },
+  {
+    "name": "uzmorph_segtok",
+    "repo": "AmmarBasha2011/apl-uzmorph_segtok",
+    "title": "مكتبة uzmorph_segtok للغة APL"
+  },
+  {
+    "name": "tallyline",
+    "repo": "AmmarBasha2011/apl-tallyline",
+    "title": "مكتبة tallyline للغة APL"
+  },
+  {
+    "name": "departure_server_pygame",
+    "repo": "AmmarBasha2011/apl-departure_server_pygame",
+    "title": "مكتبة departure_server_pygame للغة APL"
+  },
+  {
+    "name": "structuredca",
+    "repo": "AmmarBasha2011/apl-structuredca",
+    "title": "مكتبة structuredca للغة APL"
+  },
+  {
+    "name": "astroariadne",
+    "repo": "AmmarBasha2011/apl-astroariadne",
+    "title": "مكتبة astroariadne للغة APL"
+  },
+  {
+    "name": "nn3d",
+    "repo": "AmmarBasha2011/apl-nn3d",
+    "title": "مكتبة nn3d للغة APL"
+  },
+  {
+    "name": "optika",
+    "repo": "AmmarBasha2011/apl-optika",
+    "title": "مكتبة optika للغة APL"
+  },
+  {
+    "name": "composeready",
+    "repo": "AmmarBasha2011/apl-composeready",
+    "title": "مكتبة composeready للغة APL"
+  },
+  {
+    "name": "ewoksorange",
+    "repo": "AmmarBasha2011/apl-ewoksorange",
+    "title": "مكتبة ewoksorange للغة APL"
+  },
+  {
+    "name": "lanzakit_tester",
+    "repo": "AmmarBasha2011/apl-lanzakit_tester",
+    "title": "مكتبة lanzakit_tester للغة APL"
+  },
+  {
+    "name": "amorphgen",
+    "repo": "AmmarBasha2011/apl-amorphgen",
+    "title": "مكتبة amorphgen للغة APL"
+  },
+  {
+    "name": "capo_route53resolver",
+    "repo": "AmmarBasha2011/apl-capo_route53resolver",
+    "title": "مكتبة capo_route53resolver للغة APL"
+  },
+  {
+    "name": "relseed",
+    "repo": "AmmarBasha2011/apl-relseed",
+    "title": "مكتبة relseed للغة APL"
+  },
+  {
+    "name": "valora_sdk",
+    "repo": "AmmarBasha2011/apl-valora_sdk",
+    "title": "مكتبة valora_sdk للغة APL"
+  },
+  {
+    "name": "capo_cloudfront",
+    "repo": "AmmarBasha2011/apl-capo_cloudfront",
+    "title": "مكتبة capo_cloudfront للغة APL"
+  },
+  {
+    "name": "py_runner_base",
+    "repo": "AmmarBasha2011/apl-py_runner_base",
+    "title": "مكتبة py_runner_base للغة APL"
+  },
+  {
+    "name": "whitecircle",
+    "repo": "AmmarBasha2011/apl-whitecircle",
+    "title": "مكتبة whitecircle للغة APL"
+  },
+  {
+    "name": "asebind",
+    "repo": "AmmarBasha2011/apl-asebind",
+    "title": "مكتبة asebind للغة APL"
+  },
+  {
+    "name": "piyapi_memory",
+    "repo": "AmmarBasha2011/apl-piyapi_memory",
+    "title": "مكتبة piyapi_memory للغة APL"
+  },
+  {
+    "name": "hermes_memory_vault",
+    "repo": "AmmarBasha2011/apl-hermes_memory_vault",
+    "title": "مكتبة hermes_memory_vault للغة APL"
+  },
+  {
+    "name": "cleanframe_engine",
+    "repo": "AmmarBasha2011/apl-cleanframe_engine",
+    "title": "مكتبة cleanframe_engine للغة APL"
+  },
+  {
+    "name": "aioelectricitymaps",
+    "repo": "AmmarBasha2011/apl-aioelectricitymaps",
+    "title": "مكتبة aioelectricitymaps للغة APL"
+  },
+  {
+    "name": "odoo_workspaces",
+    "repo": "AmmarBasha2011/apl-odoo_workspaces",
+    "title": "مكتبة odoo_workspaces للغة APL"
+  },
+  {
+    "name": "rez_next",
+    "repo": "AmmarBasha2011/apl-rez_next",
+    "title": "مكتبة rez_next للغة APL"
+  },
+  {
+    "name": "lionguard",
+    "repo": "AmmarBasha2011/apl-lionguard",
+    "title": "مكتبة lionguard للغة APL"
+  },
+  {
+    "name": "pauliengine",
+    "repo": "AmmarBasha2011/apl-pauliengine",
+    "title": "مكتبة pauliengine للغة APL"
+  },
+  {
+    "name": "python_fitparse",
+    "repo": "AmmarBasha2011/apl-python_fitparse",
+    "title": "مكتبة python_fitparse للغة APL"
+  },
+  {
+    "name": "tencentcloud_sdk_python_mqtt",
+    "repo": "AmmarBasha2011/apl-tencentcloud_sdk_python_mqtt",
+    "title": "مكتبة tencentcloud_sdk_python_mqtt للغة APL"
+  },
+  {
+    "name": "servediff",
+    "repo": "AmmarBasha2011/apl-servediff",
+    "title": "مكتبة servediff للغة APL"
+  },
+  {
+    "name": "miniinfer_engine",
+    "repo": "AmmarBasha2011/apl-miniinfer_engine",
+    "title": "مكتبة miniinfer_engine للغة APL"
+  },
+  {
+    "name": "mem_mesh",
+    "repo": "AmmarBasha2011/apl-mem_mesh",
+    "title": "مكتبة mem_mesh للغة APL"
   }
 ]
