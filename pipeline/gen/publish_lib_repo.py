@@ -97,7 +97,7 @@ def main():
         "name": lib,
         "package": pip_req,
         "version": "1.0.0",
-        "title": f"مكتبة {lib} — {title} للغة APL",
+        "title": f"مكتبة {lib} للغة APL",
         "description": f"{title}. كلمات عربية للغة APL تلف حزمة {top}.",
         "entry": f"{lib}_funcs.py",
         "license": "PSF-2.0",
