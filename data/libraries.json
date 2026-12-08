@@ -37965,5 +37965,185 @@
     "requires": [
       "xianyu-mcp"
     ]
+  },
+  {
+    "name": "boto3_dataclass_apptest",
+    "repo": "AmmarBasha2011/apl-boto3_dataclass_apptest",
+    "title": "مكتبة boto3_dataclass_apptest للغة APL",
+    "package": "boto3_dataclass_apptest",
+    "requires": [
+      "boto3_dataclass_apptest"
+    ]
+  },
+  {
+    "name": "boto3_dataclass_networkmonitor",
+    "repo": "AmmarBasha2011/apl-boto3_dataclass_networkmonitor",
+    "title": "مكتبة boto3_dataclass_networkmonitor للغة APL",
+    "package": "boto3_dataclass_networkmonitor",
+    "requires": [
+      "boto3_dataclass_networkmonitor"
+    ]
+  },
+  {
+    "name": "boto3_dataclass_repostspace",
+    "repo": "AmmarBasha2011/apl-boto3_dataclass_repostspace",
+    "title": "مكتبة boto3_dataclass_repostspace للغة APL",
+    "package": "boto3_dataclass_repostspace",
+    "requires": [
+      "boto3_dataclass_repostspace"
+    ]
+  },
+  {
+    "name": "boto3_dataclass_savingsplans",
+    "repo": "AmmarBasha2011/apl-boto3_dataclass_savingsplans",
+    "title": "مكتبة boto3_dataclass_savingsplans للغة APL",
+    "package": "boto3_dataclass_savingsplans",
+    "requires": [
+      "boto3_dataclass_savingsplans"
+    ]
+  },
+  {
+    "name": "boto3_dataclass_serverlessrepo",
+    "repo": "AmmarBasha2011/apl-boto3_dataclass_serverlessrepo",
+    "title": "مكتبة boto3_dataclass_serverlessrepo للغة APL",
+    "package": "boto3_dataclass_serverlessrepo",
+    "requires": [
+      "boto3_dataclass_serverlessrepo"
+    ]
+  },
+  {
+    "name": "capture_hc",
+    "repo": "AmmarBasha2011/apl-capture_hc",
+    "title": "مكتبة capture_hc للغة APL",
+    "package": "capture_hc",
+    "requires": [
+      "capture_hc"
+    ]
+  },
+  {
+    "name": "codeeval_adjudication_engine",
+    "repo": "AmmarBasha2011/apl-codeeval_adjudication_engine",
+    "title": "مكتبة codeeval_adjudication_engine للغة APL",
+    "package": "codeeval_adjudication_engine",
+    "requires": [
+      "codeeval_adjudication_engine"
+    ]
+  },
+  {
+    "name": "currency_rates_cbr",
+    "repo": "AmmarBasha2011/apl-currency_rates_cbr",
+    "title": "مكتبة currency_rates_cbr للغة APL",
+    "package": "currency-rates-cbr",
+    "requires": [
+      "currency-rates-cbr"
+    ]
+  },
+  {
+    "name": "event_journal",
+    "repo": "AmmarBasha2011/apl-event_journal",
+    "title": "مكتبة event_journal للغة APL",
+    "package": "event-journal",
+    "requires": [
+      "event-journal"
+    ]
+  },
+  {
+    "name": "felicidad",
+    "repo": "AmmarBasha2011/apl-felicidad",
+    "title": "مكتبة felicidad للغة APL",
+    "package": "felicidad",
+    "requires": [
+      "felicidad"
+    ]
+  },
+  {
+    "name": "inscrape",
+    "repo": "AmmarBasha2011/apl-inscrape",
+    "title": "مكتبة inscrape للغة APL",
+    "package": "inscrape",
+    "requires": [
+      "inscrape"
+    ]
+  },
+  {
+    "name": "nats_tui",
+    "repo": "AmmarBasha2011/apl-nats_tui",
+    "title": "مكتبة nats_tui للغة APL",
+    "package": "nats-tui",
+    "requires": [
+      "nats-tui"
+    ]
+  },
+  {
+    "name": "omnisec",
+    "repo": "AmmarBasha2011/apl-omnisec",
+    "title": "مكتبة omnisec للغة APL",
+    "package": "omnisec",
+    "requires": [
+      "omnisec"
+    ]
+  },
+  {
+    "name": "open_agent_trust",
+    "repo": "AmmarBasha2011/apl-open_agent_trust",
+    "title": "مكتبة open_agent_trust للغة APL",
+    "package": "open-agent-trust",
+    "requires": [
+      "open-agent-trust"
+    ]
+  },
+  {
+    "name": "otelize",
+    "repo": "AmmarBasha2011/apl-otelize",
+    "title": "مكتبة otelize للغة APL",
+    "package": "otelize",
+    "requires": [
+      "otelize"
+    ]
+  },
+  {
+    "name": "psychro_table",
+    "repo": "AmmarBasha2011/apl-psychro_table",
+    "title": "مكتبة psychro_table للغة APL",
+    "package": "psychro-table",
+    "requires": [
+      "psychro-table"
+    ]
+  },
+  {
+    "name": "pyvalidx",
+    "repo": "AmmarBasha2011/apl-pyvalidx",
+    "title": "مكتبة pyvalidx للغة APL",
+    "package": "pyvalidx",
+    "requires": [
+      "pyvalidx"
+    ]
+  },
+  {
+    "name": "repo_context_packager",
+    "repo": "AmmarBasha2011/apl-repo_context_packager",
+    "title": "مكتبة repo_context_packager للغة APL",
+    "package": "repo_context_packager",
+    "requires": [
+      "repo_context_packager"
+    ]
+  },
+  {
+    "name": "sane_figs",
+    "repo": "AmmarBasha2011/apl-sane_figs",
+    "title": "مكتبة sane_figs للغة APL",
+    "package": "sane-figs",
+    "requires": [
+      "sane-figs"
+    ]
+  },
+  {
+    "name": "xurls",
+    "repo": "AmmarBasha2011/apl-xurls",
+    "title": "مكتبة xurls للغة APL",
+    "package": "xurls",
+    "requires": [
+      "xurls"
+    ]
   }
 ]
