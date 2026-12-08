@@ -775,6 +775,86 @@ _PIP_SPEC = re.compile(
     r'((==|>=|<=|~=|!=|>|<)[A-Za-z0-9.*+!_-]+(,(==|>=|<=|~=|!=|>|<)[A-Za-z0-9.*+!_-]+)*)?$')
 
 
+_DIST_METADATA = re.compile(r'^(?P<name>.+?)-(?P<version>\d[^-]*)\.(?:dist-info|egg-info)$')
+
+
+def _normalize_dist(name):
+    """The name pip and importlib compare distributions by (PEP 503)."""
+    return re.sub(r'[-_.]+', '-', name).lower()
+
+
+def _version_key(text):
+    """Sort key for versions without pulling in packaging: 1.10 beats 1.9."""
+    key = []
+    for part in re.split(r'[._-]', text):
+        if part.isdigit():
+            key.append((1, int(part), ''))
+        elif part:
+            key.append((0, 0, part))
+    return key
+
+
+def _metadata_owns_files(meta):
+    """Whether a metadata folder still has the files its RECORD lists."""
+    try:
+        lines = (meta / 'RECORD').read_text(encoding='utf-8', errors='replace').splitlines()
+    except OSError:
+        return True
+    checked = 0
+    present = 0
+    for line in lines:
+        path = line.split(',')[0].strip()
+        if not path or path.endswith('/'):
+            continue
+        checked += 1
+        if (meta.parent / path).exists():
+            present += 1
+    return checked == 0 or present * 2 > checked
+
+
+def _prune_stale_dist_infos(folder=None):
+    """Drop the metadata an older version left behind in the target folder.
+
+    pip installs into a target directory with --upgrade, so a new version lands
+    next to the old dist-info instead of replacing it. The leftover folder then
+    claims files the newer version owns, and anything that asks which version is
+    installed reads the stale one. A folder whose files are really still on disk
+    is left alone: that is a second install, not a leftover, and it is reported
+    instead of deleted.
+
+    Returns the names of the folders it removed.
+    """
+    import shutil
+    if folder is None:
+        from core import pyenv
+        root = pyenv.site_dir()
+    else:
+        root = Path(folder)
+    if not root.is_dir():
+        return []
+    found = {}
+    for entry in root.iterdir():
+        if not entry.is_dir():
+            continue
+        match = _DIST_METADATA.match(entry.name)
+        if not match:
+            continue
+        found.setdefault(_normalize_dist(match.group('name')), []).append(
+            (match.group('version'), entry))
+    removed = []
+    for versions in found.values():
+        if len(versions) < 2:
+            continue
+        versions.sort(key=lambda pair: _version_key(pair[0]), reverse=True)
+        newest = versions[0][0]
+        for version, meta in versions[1:]:
+            if version == newest or _metadata_owns_files(meta):
+                continue
+            shutil.rmtree(meta, ignore_errors=True)
+            removed.append(meta.name)
+    return sorted(removed)
+
+
 def _install_python_deps(requires):
     """Install a library's Python packages.
 
@@ -829,6 +909,9 @@ def _install_python_deps(requires):
             print('  ' + line, file=sys.stderr)
         return list(requires)
     print('  تم تثبيت حزم Python.')
+    stale = _prune_stale_dist_infos()
+    if stale:
+        print('  شلت بيانات نسخة قديمة: ' + '، '.join(stale))
     return []
 
 
