@@ -28278,5 +28278,95 @@
     "name": "pyagent_harness",
     "repo": "AmmarBasha2011/apl-pyagent_harness",
     "title": "مكتبة pyagent_harness للغة APL"
+  },
+  {
+    "name": "cek_host",
+    "repo": "AmmarBasha2011/apl-cek_host",
+    "title": "مكتبة cek_host للغة APL"
+  },
+  {
+    "name": "pygkit",
+    "repo": "AmmarBasha2011/apl-pygkit",
+    "title": "مكتبة pygkit للغة APL"
+  },
+  {
+    "name": "gupt_mcp",
+    "repo": "AmmarBasha2011/apl-gupt_mcp",
+    "title": "مكتبة gupt_mcp للغة APL"
+  },
+  {
+    "name": "deity_informant",
+    "repo": "AmmarBasha2011/apl-deity_informant",
+    "title": "مكتبة deity_informant للغة APL"
+  },
+  {
+    "name": "flatiron_cleaner",
+    "repo": "AmmarBasha2011/apl-flatiron_cleaner",
+    "title": "مكتبة flatiron_cleaner للغة APL"
+  },
+  {
+    "name": "sudomimus_device",
+    "repo": "AmmarBasha2011/apl-sudomimus_device",
+    "title": "مكتبة sudomimus_device للغة APL"
+  },
+  {
+    "name": "robotdatapy",
+    "repo": "AmmarBasha2011/apl-robotdatapy",
+    "title": "مكتبة robotdatapy للغة APL"
+  },
+  {
+    "name": "probixi",
+    "repo": "AmmarBasha2011/apl-probixi",
+    "title": "مكتبة probixi للغة APL"
+  },
+  {
+    "name": "firm_ui",
+    "repo": "AmmarBasha2011/apl-firm_ui",
+    "title": "مكتبة firm_ui للغة APL"
+  },
+  {
+    "name": "rebill",
+    "repo": "AmmarBasha2011/apl-rebill",
+    "title": "مكتبة rebill للغة APL"
+  },
+  {
+    "name": "booktrans",
+    "repo": "AmmarBasha2011/apl-booktrans",
+    "title": "مكتبة booktrans للغة APL"
+  },
+  {
+    "name": "langchain_getabrain",
+    "repo": "AmmarBasha2011/apl-langchain_getabrain",
+    "title": "مكتبة langchain_getabrain للغة APL"
+  },
+  {
+    "name": "b3_prosaic_runtime",
+    "repo": "AmmarBasha2011/apl-b3_prosaic_runtime",
+    "title": "مكتبة b3_prosaic_runtime للغة APL"
+  },
+  {
+    "name": "tap_specstream",
+    "repo": "AmmarBasha2011/apl-tap_specstream",
+    "title": "مكتبة tap_specstream للغة APL"
+  },
+  {
+    "name": "grintools",
+    "repo": "AmmarBasha2011/apl-grintools",
+    "title": "مكتبة grintools للغة APL"
+  },
+  {
+    "name": "purser_client",
+    "repo": "AmmarBasha2011/apl-purser_client",
+    "title": "مكتبة purser_client للغة APL"
+  },
+  {
+    "name": "elemctl",
+    "repo": "AmmarBasha2011/apl-elemctl",
+    "title": "مكتبة elemctl للغة APL"
+  },
+  {
+    "name": "job2apply",
+    "repo": "AmmarBasha2011/apl-job2apply",
+    "title": "مكتبة job2apply للغة APL"
   }
 ]
