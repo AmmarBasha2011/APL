@@ -36642,5 +36642,140 @@
     "requires": [
       "yantrix"
     ]
+  },
+  {
+    "name": "airpilot_blackbox",
+    "repo": "AmmarBasha2011/apl-airpilot_blackbox",
+    "title": "مكتبة airpilot_blackbox للغة APL",
+    "package": "airpilot-blackbox",
+    "requires": [
+      "airpilot-blackbox"
+    ]
+  },
+  {
+    "name": "bitbot_primitives",
+    "repo": "AmmarBasha2011/apl-bitbot_primitives",
+    "title": "مكتبة bitbot_primitives للغة APL",
+    "package": "bitbot-primitives",
+    "requires": [
+      "bitbot-primitives"
+    ]
+  },
+  {
+    "name": "boto3_dataclass_bedrock_agentcore",
+    "repo": "AmmarBasha2011/apl-boto3_dataclass_bedrock_agentcore",
+    "title": "مكتبة boto3_dataclass_bedrock_agentcore للغة APL",
+    "package": "boto3_dataclass_bedrock_agentcore",
+    "requires": [
+      "boto3_dataclass_bedrock_agentcore"
+    ]
+  },
+  {
+    "name": "boto3_dataclass_inspector",
+    "repo": "AmmarBasha2011/apl-boto3_dataclass_inspector",
+    "title": "مكتبة boto3_dataclass_inspector للغة APL",
+    "package": "boto3_dataclass_inspector",
+    "requires": [
+      "boto3_dataclass_inspector"
+    ]
+  },
+  {
+    "name": "boto3_dataclass_ivs_realtime",
+    "repo": "AmmarBasha2011/apl-boto3_dataclass_ivs_realtime",
+    "title": "مكتبة boto3_dataclass_ivs_realtime للغة APL",
+    "package": "boto3_dataclass_ivs_realtime",
+    "requires": [
+      "boto3_dataclass_ivs_realtime"
+    ]
+  },
+  {
+    "name": "botweb",
+    "repo": "AmmarBasha2011/apl-botweb",
+    "title": "مكتبة botweb للغة APL",
+    "package": "botweb",
+    "requires": [
+      "botweb"
+    ]
+  },
+  {
+    "name": "eda_sdf_parser",
+    "repo": "AmmarBasha2011/apl-eda_sdf_parser",
+    "title": "مكتبة eda_sdf_parser للغة APL",
+    "package": "eda-sdf-parser",
+    "requires": [
+      "eda-sdf-parser"
+    ]
+  },
+  {
+    "name": "khx_colory",
+    "repo": "AmmarBasha2011/apl-khx_colory",
+    "title": "مكتبة khx_colory للغة APL",
+    "package": "khx-colory",
+    "requires": [
+      "khx-colory"
+    ]
+  },
+  {
+    "name": "langchain_modexia",
+    "repo": "AmmarBasha2011/apl-langchain_modexia",
+    "title": "مكتبة langchain_modexia للغة APL",
+    "package": "langchain-modexia",
+    "requires": [
+      "langchain-modexia"
+    ]
+  },
+  {
+    "name": "promptsmithv2",
+    "repo": "AmmarBasha2011/apl-promptsmithv2",
+    "title": "مكتبة promptsmithv2 للغة APL",
+    "package": "promptsmithv2",
+    "requires": [
+      "promptsmithv2"
+    ]
+  },
+  {
+    "name": "pygithub_mate",
+    "repo": "AmmarBasha2011/apl-pygithub_mate",
+    "title": "مكتبة pygithub_mate للغة APL",
+    "package": "pygithub_mate",
+    "requires": [
+      "pygithub_mate"
+    ]
+  },
+  {
+    "name": "relppy",
+    "repo": "AmmarBasha2011/apl-relppy",
+    "title": "مكتبة relppy للغة APL",
+    "package": "relppy",
+    "requires": [
+      "relppy"
+    ]
+  },
+  {
+    "name": "s3lib",
+    "repo": "AmmarBasha2011/apl-s3lib",
+    "title": "مكتبة s3lib للغة APL",
+    "package": "s3lib",
+    "requires": [
+      "s3lib"
+    ]
+  },
+  {
+    "name": "ssh_docs",
+    "repo": "AmmarBasha2011/apl-ssh_docs",
+    "title": "مكتبة ssh_docs للغة APL",
+    "package": "ssh-docs",
+    "requires": [
+      "ssh-docs"
+    ]
+  },
+  {
+    "name": "tableau_parser",
+    "repo": "AmmarBasha2011/apl-tableau_parser",
+    "title": "مكتبة tableau_parser للغة APL",
+    "package": "tableau-parser",
+    "requires": [
+      "tableau-parser"
+    ]
   }
 ]
