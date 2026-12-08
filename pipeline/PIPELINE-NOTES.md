@@ -80,3 +80,35 @@ reads like a failure:
 Measured on block 2: 8 candidates per 30-second slice, 12 to 18 a minute depending on how
 heavy the packages are. A 1,600-line block is therefore about two hours of clock, not one
 long run.
+
+## Four ways a lane reports a number that is not the number
+
+These all bit us on the same night, in different lanes, and each one made a healthy-looking
+report while the work underneath was different from what the report said.
+
+**1. The rebuild lag.** `spec_ok.txt` is rewritten only at the end of a `1_screen.py` run.
+A slice cut by its own timeout still logs its decisions and never reaches the rebuild, so the
+file silently lags the log. Measured three times: the file showed 94, 90 and 90 fewer specs
+than the log already held. Guard: before quoting a pool or starting a publish batch, run one
+1-line slice on an already-decided line (2-3 seconds) to force the rebuild.
+
+**2. Subset reclassification.** If a report tracks a subset of names, a completed refresh can
+change which names belong to it, and a published count appears to fall. Guard: re-derive
+subset membership from the fresh `spec_ok` at the same moment you quote the count, and say in
+the report that the subset was reclassified rather than letting a number drop unexplained.
+
+**3. Queue drift.** A lane must state which queue file it reads, by name, in every report, and
+must never put two counts that mean different things into one sentence. One lane's publish step
+read the wider `spec_ok` while its report tracked a curated sublist, so 23 of 360 published
+names were target names and the rest came from the general queue: nothing was broken, the
+report just measured a different thing than the work. A curated sublist is only worth chasing
+if it earns more per minute of rate budget than the general queue; when it does not, retire it
+as a metric rather than keeping it in the report.
+
+**4. Generator bug is not a blocked library.** When a probe raises a parser syntax error before
+any API call, with the caret under a hyphenated top module, the package is fine and the
+generator is wrong: a direct `importlib` import of the same name succeeds. Two lanes hit this
+independently. Rule: blocked means the package genuinely fails to import or run, with the
+exception recorded. Anything that dies at the probe or parse stage is a generator bug, it is
+excluded from the catalog, and it must never sit in the blocked count, because a false blocked
+entry hides a tooling problem behind what looks like a library problem.
