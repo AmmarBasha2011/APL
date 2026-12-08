@@ -99,7 +99,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 111127
+      "bytes": 113917
     },
     {
       "path": "core/console_bidi.py",
@@ -354,6 +354,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 975188,
-  "sha256": "340062b098c8a4752639daf3bf170ecf0d5230ecfb0a1e230d161bcafef7c5f0"
+  "total_bytes": 977978,
+  "sha256": "d4b64b7d2a92280c974c2373b01b897d6503b656417e8efe983e6d990f21c6a5"
 }
