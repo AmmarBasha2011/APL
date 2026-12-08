@@ -64,3 +64,19 @@ Open items for the next wave:
    (list saved at `/tmp/w3/catalog_gap_repos.json`). Only a few are deliberate repair
    holds, so most were published and never cataloged. A reconcile pass should fold them in
    instead of the publish step silently skipping them as EXISTS.
+
+## Running a screening loop inside one shell call
+
+`1_screen.py` is resumable by candidate name, so a slice that gets cut loses nothing: the
+next call starts at the first candidate in the range with no decision in `screen.log`. Size
+the loop so the shell call itself is never cut, because a killed call prints nothing and
+reads like a failure:
+
+- keep `deadline + one slice timeout` under about 110 seconds; the shell call is killed at 120
+- working shape: `deadline=$((SECONDS+60..75))` around `timeout 30 python3 1_screen.py N N+8`
+- pick the next slice with `next_line.py A B` (first line in the range whose name has no
+  decision), never with a stored cursor, so a killed call cannot skip or repeat work
+
+Measured on block 2: 8 candidates per 30-second slice, 12 to 18 a minute depending on how
+heavy the packages are. A 1,600-line block is therefore about two hours of clock, not one
+long run.
