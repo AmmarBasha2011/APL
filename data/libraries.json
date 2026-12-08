@@ -28138,5 +28138,145 @@
     "name": "mem_mesh",
     "repo": "AmmarBasha2011/apl-mem_mesh",
     "title": "مكتبة mem_mesh للغة APL"
+  },
+  {
+    "name": "metergraph",
+    "repo": "AmmarBasha2011/apl-metergraph",
+    "title": "مكتبة metergraph للغة APL"
+  },
+  {
+    "name": "gqlparser",
+    "repo": "AmmarBasha2011/apl-gqlparser",
+    "title": "مكتبة gqlparser للغة APL"
+  },
+  {
+    "name": "ecocost",
+    "repo": "AmmarBasha2011/apl-ecocost",
+    "title": "مكتبة ecocost للغة APL"
+  },
+  {
+    "name": "youtubetranscript_net",
+    "repo": "AmmarBasha2011/apl-youtubetranscript_net",
+    "title": "مكتبة youtubetranscript_net للغة APL"
+  },
+  {
+    "name": "mdla",
+    "repo": "AmmarBasha2011/apl-mdla",
+    "title": "مكتبة mdla للغة APL"
+  },
+  {
+    "name": "superbot2",
+    "repo": "AmmarBasha2011/apl-superbot2",
+    "title": "مكتبة superbot2 للغة APL"
+  },
+  {
+    "name": "huaweicloudsdkcampusgo",
+    "repo": "AmmarBasha2011/apl-huaweicloudsdkcampusgo",
+    "title": "مكتبة huaweicloudsdkcampusgo للغة APL"
+  },
+  {
+    "name": "huaweicloudsdkcbs",
+    "repo": "AmmarBasha2011/apl-huaweicloudsdkcbs",
+    "title": "مكتبة huaweicloudsdkcbs للغة APL"
+  },
+  {
+    "name": "huaweicloudsdker",
+    "repo": "AmmarBasha2011/apl-huaweicloudsdker",
+    "title": "مكتبة huaweicloudsdker للغة APL"
+  },
+  {
+    "name": "huaweicloudsdkgeip",
+    "repo": "AmmarBasha2011/apl-huaweicloudsdkgeip",
+    "title": "مكتبة huaweicloudsdkgeip للغة APL"
+  },
+  {
+    "name": "huaweicloudsdkimage",
+    "repo": "AmmarBasha2011/apl-huaweicloudsdkimage",
+    "title": "مكتبة huaweicloudsdkimage للغة APL"
+  },
+  {
+    "name": "huaweicloudsdkrfs",
+    "repo": "AmmarBasha2011/apl-huaweicloudsdkrfs",
+    "title": "مكتبة huaweicloudsdkrfs للغة APL"
+  },
+  {
+    "name": "huaweicloudsdksdrs",
+    "repo": "AmmarBasha2011/apl-huaweicloudsdksdrs",
+    "title": "مكتبة huaweicloudsdksdrs للغة APL"
+  },
+  {
+    "name": "huaweicloudsdkvpn",
+    "repo": "AmmarBasha2011/apl-huaweicloudsdkvpn",
+    "title": "مكتبة huaweicloudsdkvpn للغة APL"
+  },
+  {
+    "name": "qig_warp",
+    "repo": "AmmarBasha2011/apl-qig_warp",
+    "title": "مكتبة qig_warp للغة APL"
+  },
+  {
+    "name": "django_party",
+    "repo": "AmmarBasha2011/apl-django_party",
+    "title": "مكتبة django_party للغة APL"
+  },
+  {
+    "name": "emailalias",
+    "repo": "AmmarBasha2011/apl-emailalias",
+    "title": "مكتبة emailalias للغة APL"
+  },
+  {
+    "name": "remgu",
+    "repo": "AmmarBasha2011/apl-remgu",
+    "title": "مكتبة remgu للغة APL"
+  },
+  {
+    "name": "valohai_llm",
+    "repo": "AmmarBasha2011/apl-valohai_llm",
+    "title": "مكتبة valohai_llm للغة APL"
+  },
+  {
+    "name": "dsoxlab",
+    "repo": "AmmarBasha2011/apl-dsoxlab",
+    "title": "مكتبة dsoxlab للغة APL"
+  },
+  {
+    "name": "evalarc",
+    "repo": "AmmarBasha2011/apl-evalarc",
+    "title": "مكتبة evalarc للغة APL"
+  },
+  {
+    "name": "pinginstaller",
+    "repo": "AmmarBasha2011/apl-pinginstaller",
+    "title": "مكتبة pinginstaller للغة APL"
+  },
+  {
+    "name": "open_data_philly_downloader",
+    "repo": "AmmarBasha2011/apl-open_data_philly_downloader",
+    "title": "مكتبة open_data_philly_downloader للغة APL"
+  },
+  {
+    "name": "langchain_llama_cpp",
+    "repo": "AmmarBasha2011/apl-langchain_llama_cpp",
+    "title": "مكتبة langchain_llama_cpp للغة APL"
+  },
+  {
+    "name": "grc_utils",
+    "repo": "AmmarBasha2011/apl-grc_utils",
+    "title": "مكتبة grc_utils للغة APL"
+  },
+  {
+    "name": "ovos_media",
+    "repo": "AmmarBasha2011/apl-ovos_media",
+    "title": "مكتبة ovos_media للغة APL"
+  },
+  {
+    "name": "algotradekit",
+    "repo": "AmmarBasha2011/apl-algotradekit",
+    "title": "مكتبة algotradekit للغة APL"
+  },
+  {
+    "name": "pyagent_harness",
+    "repo": "AmmarBasha2011/apl-pyagent_harness",
+    "title": "مكتبة pyagent_harness للغة APL"
   }
 ]
