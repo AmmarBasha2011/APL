@@ -121,6 +121,14 @@ for _ln in open(LOG):
     if len(_p) >= 3:
         _seen[_p[1]] = (_p[0], _p[2])
 oks = [v[1] for k, v in _seen.items() if v[0] == 'ok' and not STUB_DIST.match(k)]
+# Record the exclusion durably: an ok line for a type-stub that predates the filter gets a
+# drop-stub line (keyed by the PyPI name, which is what this rebuild reads), so the decision
+# is visible in the log and survives every later rebuild instead of living only in this filter.
+_stub_oks = sorted(k for k, v in _seen.items() if v[0] == 'ok' and STUB_DIST.match(k))
+if _stub_oks:
+    with open(LOG, 'a') as _lf:
+        for _k in _stub_oks:
+            _lf.write('drop-stub\t%s\ttype-stub distribution: ships no runtime API\n' % _k)
 open(H + '/spec_ok.txt', 'w').write('\n'.join(oks) + ('\n' if oks else ''))
 from collections import Counter
 st = Counter(ln.split('\t')[0] for ln in open(LOG))

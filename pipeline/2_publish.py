@@ -11,6 +11,7 @@ Needs GH_TOKEN. One lib = `gh repo create` + one push (count 2 writes).
 Exit 0 = done or MAX_LIBS reached; 75 = halted by rate limit.
 """
 import os, sys, time, subprocess, urllib.request, urllib.error
+import re
 H = os.environ['W3_HOME']; PY = os.environ['W3_PY']; GEN = os.environ['GEN']
 NEW = os.environ['W3_NEW']; OWNER = os.environ['W3_OWNER']; TOK = os.environ['GH_TOKEN']
 pace = float(sys.argv[1]); maxn = int(sys.argv[2]) if len(sys.argv) > 2 else 10**9
@@ -21,7 +22,12 @@ done = set(open(H + '/pub_done.txt').read().split()) if os.path.exists(H + '/pub
 specs = [l.rstrip('\n').split('|') for l in open(H + '/spec_ok.txt') if l.strip()]
 RL = ('rate limit', 'secondary', 'abuse', 'too many', '403', '429', 'try again later')
 n = 0
+STUB_DIST = re.compile(r'^(types[-_]|mypy[-_]boto3[-_]|boto3[-_]stubs$|.*[-_]stubs$)', re.I)
 for top, pfx, lib, title, pip in specs:
+    # Second gate: even if a type-stub distribution reaches spec_ok, it is never published.
+    if STUB_DIST.match(pip):
+        open(H + '/screen.log', 'a').write('drop-stub\t%s\ttype-stub distribution: ships no runtime API\n' % pip)
+        continue
     if lib in done: continue
     if n >= maxn: break
     req = urllib.request.Request(f'https://api.github.com/repos/{OWNER}/apl-{lib}', headers={'Authorization': 'token ' + TOK})
