@@ -6,6 +6,7 @@ never be turned into a call.
 
 Usage:  python tests/test_library_keywords.py
 """
+import json
 import os
 import sys
 import tempfile
@@ -53,6 +54,27 @@ error.name = "وحدة"
 hint = diagnostic(error, source="س = وحدة")
 ok("وحدة=" in hint, "the hint shows the keyword form")
 ok("تناديها بأقواس" not in hint, "the hint does not ask for a call")
+
+# --- أسماء حجج عربية شائعة جوه نداء المكتبة -------------------------------------
+check('س = طلبات.جلب(رؤوس={"أ": 1})', 'س = طلبات.جلب(headers={"أ": 1})',
+      "a common library keyword argument translates inside a call")
+check("س = نادي( مهلة=30)", "س = نادي( timeout=30)", "a space after the paren is fine")
+check("س = نادي(أ=1, حد=2)", "س = نادي(أ=1, limit=2)", "it works after a comma too")
+check("س = نادي(\n    عمق=2\n)", "س = نادي(\n    depth=2\n)", "a keyword on its own line in a call")
+check("حد = 5", "حد = 5", "the same word as a variable is left alone")
+check("س = حد + 1", "س = حد + 1", "and in an expression")
+check("س = ترميز == 5", "س = ترميز == 5", "a comparison is not a keyword argument")
+check("دالة نادي(مهلة=1):", "def نادي(مهلة=1):", "a parameter name is not rewritten")
+
+from core.runner import patterns as _pats
+from core.libraries import registry as _registry
+_library_words = set(json.loads((Path(__file__).resolve().parent.parent / "data" / "library_words.json")
+                                 .read_text(encoding="utf-8")))
+call_kwargs = getattr(_pats, "_KW_ALIASES_CALL", {})
+ok(len(call_kwargs) >= 10, "the table covers more than the eight original names")
+_core = _registry._core_vocabulary() - set(call_kwargs)
+clash = sorted(w for w in call_kwargs if w in _library_words or w in _core)
+ok(not clash, "no call keyword takes a word a library or the language already owns: " + ", ".join(clash))
 
 for line in fails:
     print("FAIL  " + line)
