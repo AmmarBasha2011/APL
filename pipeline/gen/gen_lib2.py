@@ -21,7 +21,8 @@ def main():
     seen_path = sys.argv[6] if len(sys.argv) > 6 else None
     existing = set()
     if seen_path and os.path.exists(seen_path):
-        existing = set(json.load(open(seen_path, encoding="utf-8")))
+        with open(seen_path, encoding="utf-8") as f:
+            existing = set(json.load(f))
 
     funcs, consts, mods = gen_lib.build(top, prefix, lib, title, existing)
 
@@ -32,7 +33,9 @@ def main():
     for _mod in mods:
         try:
             importlib.import_module(_mod)
-        except BaseException:
+        except (Exception, SystemExit):
+            # A module that does not import only drops its own names; SystemExit is caught
+            # because some packages exit at import time and that must not end the run.
             pass
 
     def _resolves(path):
@@ -42,7 +45,7 @@ def main():
             for part in parts[1:]:
                 obj = getattr(obj, part)
             return True
-        except BaseException:
+        except (Exception, SystemExit):
             return False
 
     funcs = {k: v for k, v in funcs.items() if _resolves(v)}
@@ -67,16 +70,18 @@ def main():
 
     os.makedirs(outdir, exist_ok=True)
     path = os.path.join(outdir, f"{lib}_funcs.py")
-    open(path, "w", encoding="utf-8").write(text)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
 
     if seen_path:
-        json.dump(sorted(existing), open(seen_path, "w", encoding="utf-8"), ensure_ascii=False)
+        with open(seen_path, "w", encoding="utf-8") as f:
+            json.dump(sorted(existing), f, ensure_ascii=False)
 
     meta = {"lib": lib, "top": top, "title": title,
             "funcs": len(funcs), "consts": len(consts), "mods": mods,
             "func_items": funcs, "const_items": consts}
-    json.dump(meta, open(os.path.join(outdir, f"{lib}.meta.json"), "w", encoding="utf-8"),
-              ensure_ascii=False)
+    with open(os.path.join(outdir, f"{lib}.meta.json"), "w", encoding="utf-8") as f:
+        json.dump(meta, f, ensure_ascii=False)
     print(lib, len(funcs), len(consts), len(mods))
 
 

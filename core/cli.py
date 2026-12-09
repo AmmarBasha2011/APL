@@ -1042,6 +1042,8 @@ def _report_library_collisions(name, folder, entry=None):
         path = Path(folder) / (entry or f'{name}_funcs.py')
         library_collisions.report(name, path.read_text(encoding='utf-8'))
     except (OSError, ValueError, SyntaxError):
+        # The report is a warning only: an entry file that cannot be read here is still
+        # installed, and the same check runs again when the library's words are loaded.
         pass
 
 

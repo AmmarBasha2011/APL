@@ -3,7 +3,7 @@ and the library page shows it. Needs the network (installs from GitHub).
 
 Usage:  python tests/test_library_examples.py
 """
-import sys, tempfile
+import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools")); sys.path.insert(0, str(ROOT))

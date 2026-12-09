@@ -5,7 +5,7 @@
 
 Needs `pip install ipykernel`. After it, Jupyter lists "APL (عمار)".
 """
-import json, os, sys, tempfile
+import json, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent

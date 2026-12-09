@@ -12,7 +12,7 @@ Writes under --out:
 It reads each library's <name>_funcs.py once (read only; nothing is written to the
 library repos) and derives the word counts from that same read.
 """
-import json, subprocess, sys, tempfile
+import json, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
