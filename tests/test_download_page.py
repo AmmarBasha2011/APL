@@ -46,9 +46,13 @@ check("التحذير بيقول إن التحذير مش معناه فيروس"
 
 # --- إزاي يتأكد من الملف -----------------------------------------------------
 check("التحذير بيوجّه لملف البصمات", "SHA256SUMS.txt" in section, section[:600])
-check("فيه أمر ويندوز للبصمة", "Get-FileHash" in section and "SHA256" in section)
-check("فيه أمر لينكس للبصمة", "sha256sum" in section)
-check("فيه أمر ماك للبصمة", "shasum -a 256" in section)
+check("فيه أمر ويندوز للبصمة", "Get-FileHash" in section and "-Algorithm SHA256" in section)
+check("فيه أمر لينكس للبصمة", "sha256sum APL-*" in section)
+check("فيه أمر ماك للبصمة", "shasum -a 256 APL-*" in section)
+check("أوامر البصمة إنجليزي خالص، مفيش عربي جوه الأمر نفسه",
+      all(line.isascii() for block in re.findall(r"<pre>(.*?)</pre>", section, re.S)
+          for line in block.splitlines() if line.strip()),
+      re.findall(r"<pre>(.*?)</pre>", section, re.S))
 check("التحذير بيقول يعمل إيه لو البصمة مختلفة", "لو مختلفة" in section, section[:600])
 
 # --- رابط البصمات بيتولّد من نفس الإصدار بتاع روابط التنزيل -----------------

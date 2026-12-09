@@ -67,6 +67,14 @@ h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:8px}
 .steps div{counter-increment:s;padding:16px 20px 16px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);display:flex;gap:16px;align-items:center}
 .steps div::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--g1);color:#04150e;font-weight:800}
 code{direction:ltr;unicode-bidi:embed;background:rgba(255,255,255,.08);padding:2px 8px;border-radius:7px;font-family:Consolas,monospace}
+.warn{margin:0 0 26px;padding:22px 24px;border-radius:18px;border:1px solid rgba(242,193,78,.45);background:rgba(242,193,78,.07)}
+.warn h3{margin:0 0 10px;font-size:1.15rem;color:var(--gold)}
+.warn p{margin:10px 0}
+.warn ul{margin:8px 22px 8px 0;padding:0;color:var(--muted)}
+.warn li{margin:6px 0}
+.warn p.cmd{margin:14px 0 0}
+.warn pre{direction:ltr;text-align:left;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font:13px/1.8 Consolas,monospace;margin:10px 0}
+.warn a{color:var(--gold)}
 footer{padding:40px 0 60px;color:var(--muted);text-align:center;border-top:1px solid var(--line);margin-top:30px}
 footer a{color:var(--g1);text-decoration:none;margin:0 10px}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
@@ -111,6 +119,23 @@ footer a{color:var(--g1);text-decoration:none;margin:0 10px}
 
   <section id="download">
     <h2 class="rv">نزّل APL <span class="tag">Alpha</span></h2><p class="sub rv" id="dlSub">اختار نظامك. دي نسخة Alpha، أكيد فيها أخطاء.</p>
+    <div class="warn rv" id="unsigned">
+      <h3>⚠️ المثبّتات مش موقّعة، وده اللي هيحصلك</h3>
+      <p>APL مالهاش شهادة توقيع كود. يعني ويندوز وماك مش بيقدروا يتأكدوا مين اللي عمل الملف، فهيطلعلك تحذير. التحذير ده طبيعي، ومش معناه إن الملف فيه فيروس.</p>
+      <ul>
+        <li><b>ويندوز:</b> ممكن يطلع "Windows protected your PC" أو "Unknown publisher". دوس <b>More info</b> وبعد كده <b>Run anyway</b>.</li>
+        <li><b>ماك:</b> كليك يمين على الملف واختار <b>Open</b>. ولو لسه مرفوض: <code>xattr -dr com.apple.quarantine ~/Downloads/APL-*.pkg</code> وبعد كده شغّله تاني.</li>
+        <li><b>لينكس:</b> مفيش تحذير توقيع، بس <code>apt</code> ممكن يسألك على كلمة السر بتاعتك.</li>
+      </ul>
+      <p><b>اتأكد إن الملف اللي نزّلته هو اللي احنا بنيناه:</b> كل إصدار معاه ملف <a id="sumsLink" href="https://github.com/AmmarBasha2011/APL/releases">SHA256SUMS.txt</a> فيه بصمة كل ملف في الإصدار. نزّله من نفس صفحة الإصدار، وقارن البصمة من مجلد التنزيلات:</p>
+      <p class="cmd"><b>ويندوز (PowerShell):</b></p>
+      <pre>Get-FileHash .\APL-Setup-*.exe -Algorithm SHA256</pre>
+      <p class="cmd"><b>لينكس:</b></p>
+      <pre>sha256sum APL-*-linux-amd64.deb</pre>
+      <p class="cmd"><b>ماك:</b></p>
+      <pre>shasum -a 256 APL-*-macos-arm64.pkg</pre>
+      <p>البصمة لازم تطلع زي اللي في <code>SHA256SUMS.txt</code> بالحرف. لو مختلفة، الملف ناقص أو اتغيّر: امسحه ونزّله تاني من صفحة الإصدار الرسمية، ومتاخدش مثبّت من أي مكان تاني.</p>
+    </div>
     <div class="dl">
       <div class="os rv" id="os-windows"><div class="big">🪟</div><h3>ويندوز</h3><p>مثبّت بيضيف APL للـ PATH وبيعمل أيقونات للبرامج في قائمة ابدأ. ويندوز 10 وما فوق. غير موقّع، فممكن SmartScreen يحذّرك.</p><a class="btn" data-os="windows" href="#">نزّل لويندوز</a></div>
       <div class="os rv" id="os-linux"><div class="big">🐧</div><h3>لينكس</h3><p>حزمة deb: <code>sudo apt install ./الملف.deb</code>. بتضيف الأمر <code>apl</code> وأيقونات البرامج. Ubuntu 22.04 أو أحدث.</p><a class="btn" data-os="linux" href="#">نزّل للينكس</a></div>
@@ -169,6 +194,8 @@ footer a{color:var(--g1);text-decoration:none;margin:0 10px}
   }
   var os = detect(), native = os === "windows" || os === "linux" || os === "mac";
   document.querySelectorAll("a[data-os]").forEach(function (a) { a.href = LINKS[a.dataset.os]; });
+  var sums = document.getElementById("sumsLink");
+  if (sums) sums.href = DL + "SHA256SUMS.txt";
   var rec = document.getElementById(native ? "os-" + os : "os-web");
   rec.classList.add("rec");
   var d = document.getElementById("detect"), b = document.getElementById("mainBtn");
