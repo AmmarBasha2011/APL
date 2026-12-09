@@ -78,6 +78,13 @@ def _transpile(source: str) -> str:
     # rewritten before literals are protected, because the path is a literal.
     # A trailing comment is allowed: without it the line fell through to
     # "import "ملف.apl"", which Python rejected as invalid syntax.
+    # "استورد "ملف.apl" مثل اسم" بيدخّل الملف تحت اسم: الأسماء بتوصل
+    # "اسم.دالة" بدل ما تتناثر في مساحة البرنامج.
+    for pattern in (
+        r"(?m)^([ \t]*)استورد[ \t]+[\"']([^\"']+\.apl)[\"'][ \t]+(?:مثل|كـ)[ \t]+([^\s#]+)[ \t]*(?:#.*)?$",
+        r"(?m)^([ \t]*)استورد[ \t]+([^\s\"']+\.apl)[ \t]+(?:مثل|كـ)[ \t]+([^\s#]+)[ \t]*(?:#.*)?$",
+    ):
+        source = re.sub(pattern, r'\1_apl_import_file_as("\2", "\3", globals())', source)
     source = re.sub(
         r"(?m)^([ \t]*)استورد[ \t]+[\"']([^\"']+\.apl)[\"'][ \t]*(?:#.*)?$",
         r'\1_apl_import_file("\2", globals())',

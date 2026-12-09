@@ -200,14 +200,20 @@ def _apl_input(prompt=""):
         return ""
 
 
-def _apl_import_file(path, target=None):
-    # شغّل ملف APL تاني جوه نفس النطاق
+def _apl_import_path(path, target=None):
+    # مكان الملف المستورد: نسبي لمكان البرنامج اللي بيستورد.
     import pathlib
     candidate = pathlib.Path(path)
     if not candidate.is_absolute() and target is not None:
         base = pathlib.Path(target.get("__file__") or ".").parent
         if (base / candidate).is_file():
             candidate = base / candidate
+    return candidate
+
+
+def _apl_import_file(path, target=None):
+    # شغّل ملف APL تاني جوه نفس النطاق
+    candidate = _apl_import_path(path, target)
     if not candidate.is_file():
         raise FileNotFoundError(path)
     from core.runner.execution import Compilation
@@ -218,6 +224,21 @@ def _apl_import_file(path, target=None):
     compilation = Compilation(read_source(candidate), str(candidate))
     exec(compilation.code, namespace)
     return namespace
+
+
+def _apl_import_file_as(path, alias, target=None):
+    # استورد "ملف.apl" مثل اسم: الملف بيتنفّذ في نطاقه هو، والأسماء بتوصل
+    # بالبادئة بس (اسم.دالة)، فمفيش اسم بيدخل مساحة البرنامج من غير ما تقصد.
+    import types
+    candidate = _apl_import_path(path, target)
+    if not candidate.is_file():
+        raise FileNotFoundError(path)
+    module = types.ModuleType(candidate.stem)
+    module.__file__ = str(candidate)
+    _apl_import_file(str(candidate), module.__dict__)
+    if target is not None:
+        target[alias] = module
+    return module
 
 
 def _apl_ar_message(error):
