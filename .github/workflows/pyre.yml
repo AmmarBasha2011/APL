@@ -15,12 +15,22 @@
 
 name: Pyre
 
+# Pyre checks Python, which this repo is written in, but it needs a
+# .pyre_configuration at the repo root and annotations to check; there is none here,
+# so every run died on setup. The job stays for the day a config exists and now only
+# triggers when one does, instead of failing on every push and every PR.
 on:
   workflow_dispatch:
   push:
     branches: [ "main" ]
+    paths:
+      - ".pyre_configuration"
+      - ".pyre_configuration.local"
   pull_request:
     branches: [ "main" ]
+    paths:
+      - ".pyre_configuration"
+      - ".pyre_configuration.local"
 
 permissions:
     contents: read

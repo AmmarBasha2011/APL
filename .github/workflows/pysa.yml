@@ -14,14 +14,26 @@
 
 name: Pysa
 
+# Pysa is Python taint analysis: it needs a .pyre_configuration with taint settings
+# and a taint model directory. Neither exists here, so every run failed on setup. The
+# job stays for the day that config exists and only triggers when one does; the weekly
+# schedule is gone because it could only ever fail.
 on:
   workflow_dispatch:
   push:
     branches: [ "main" ]
+    paths:
+      - ".pyre_configuration"
+      - ".pyre_configuration.local"
+      - "taint/**"
+      - "stubs/**"
   pull_request:
     branches: [ "main" ]
-  schedule:
-    - cron: '28 8 * * 5'
+    paths:
+      - ".pyre_configuration"
+      - ".pyre_configuration.local"
+      - "taint/**"
+      - "stubs/**"
 
 permissions:
     contents: read
