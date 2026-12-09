@@ -312,6 +312,10 @@ def _short_prefixes(mod, full):
     SYS_FUNCS and SYS_SUBSTITUTE, not SYSLIB_FUNCS). The full prefix is tried
     first; then every prefix found on a *_SUBSTITUTE or *_FUNCS attribute.
     """
+    cache = mod.__dict__.setdefault('_apl_short_prefix_cache', {})
+    hit = cache.get(full)
+    if hit is not None:
+        return hit
     found = []
     for attr in dir(mod):
         for tail in ('_SUBSTITUTE', '_FUNCS', '_METHODS', '_PROPS', '_CONSTANTS'):
@@ -319,6 +323,7 @@ def _short_prefixes(mod, full):
                 prefix = attr[:-len(tail)] + '_'
                 if prefix != full and prefix not in found:
                     found.append(prefix)
+    cache[full] = found
     return found
 
 
