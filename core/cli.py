@@ -2056,10 +2056,32 @@ def _types_command(rest):
 
 
 def _explain(rest):
-    """عمار شرح-خطأ [اسم]: يشرح خطأ شائع بالعربي. بدون اسم يعرض القائمة."""
+    """عمار شرح-خطأ [اسم|رسالة كاملة] [--ملف ملف]: يشرح خطأ شائع بالعربي.
+
+    بيقبل اسم الخطأ (ZeroDivisionError)، أو رسالته، أو رسالة APL كاملة زي اللي
+    الطرفية بتطبعها (فيها اسم الخطأ والمكان والسطر) فيشرحها هي كمان.
+    """
     from core import explain
-    words = [item for item in rest if not item.startswith('-')]
-    if not words:
+    words, pasted = [], None
+    index = 0
+    while index < len(rest):
+        item = rest[index]
+        if item == '--ملف' and index + 1 < len(rest):
+            pasted = rest[index + 1]
+            index += 2
+            continue
+        if not item.startswith('-'):
+            words.append(item)
+        index += 1
+    text = ''
+    if pasted:
+        try:
+            text = Path(pasted).read_text(encoding='utf-8')
+        except OSError as error:
+            return _error(f'مش قادر أقرا الملف: {error}')
+    else:
+        text = ' '.join(words)
+    if not text.strip():
         print('شرح الأخطاء الشائعة. اكتب: عمار شرح-خطأ <اسم الخطأ أو رسالته>')
         print()
         for key in explain.keys():
@@ -2067,11 +2089,22 @@ def _explain(rest):
         print()
         print('مثال: عمار شرح-خطأ ZeroDivisionError')
         print('      عمار شرح-خطأ "list index out of range"')
+        print('      عمار شرح-خطأ --ملف رسالة-الخطأ.txt')
+        print('      الصق رسالة الخطأ كاملة بين علامتي تنصيص، وهو يطلّع المكان والسطر والشرح.')
         return 0
-    query = ' '.join(words)
-    key = explain.resolve(query)
+    # رسالة APL كاملة فيها اسم الخطأ والمكان: بتتقري وتتشرح زي الاسم بالظبط.
+    if 'APL-' in text:
+        trace = explain.parse_trace(text)
+        if trace['key'] or trace['file']:
+            for line in explain.render_trace(trace):
+                print(line)
+            if not trace['key']:
+                print()
+                print('نوع الخطأ ده مش في جدول الشروح. جرّب: عمار شرح-خطأ')
+            return 0
+    key = explain.resolve(text)
     if not key:
-        return _error(f'مش عارف الخطأ: {query}. جرّب: عمار شرح-خطأ')
+        return _error(f'مش عارف الخطأ: {text}. جرّب: عمار شرح-خطأ')
     for line in explain.render(key):
         print(line)
     return 0

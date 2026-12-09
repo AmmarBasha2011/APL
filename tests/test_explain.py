@@ -88,7 +88,42 @@ repl = subprocess.run([sys.executable, str(ROOT / "apl.py"), "طرفية"], inpu
                       capture_output=True, text=True, encoding="utf-8", env=env, timeout=60)
 check("REPL shows the hint", "الحل:" in repl.stdout + repl.stderr, repl.stdout + repl.stderr)
 
-# 5. The help line mentions the command.
+# 5. A pasted full APL message explains itself, with the place and the line.
+BIDI = "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069\u200e\u200f"
+
+
+def plain(text):
+    for mark in BIDI:
+        text = text.replace(mark, "")
+    return text
+
+
+crash = run_source('المتغير س = 0\nاطبع(10 / س)\n')
+message = plain(crash.stderr)
+check("رسالة الخطأ فيها اسم الخطأ والمكان", "APL-ZeroDivisionError" in message and "case.apl:2:1" in message, message[:300])
+
+pasted = run(["شرح-خطأ", message])
+by_name = run(["شرح-خطأ", "ZeroDivisionError"])
+check("الرسالة الكاملة بتدي نفس شرح الاسم",
+      plain(by_name.stdout).strip() and plain(by_name.stdout).strip() in plain(pasted.stdout),
+      plain(pasted.stdout)[:400])
+check("الشرح بيقول المكان", "المكان:" in plain(pasted.stdout) and "case.apl:2:1" in plain(pasted.stdout),
+      plain(pasted.stdout)[-300:])
+check("الشرح بيقول السطر اللي وقع فيه", "السطر: اطبع(10 / س)" in plain(pasted.stdout), plain(pasted.stdout)[-300:])
+
+trace_file = work / "رسالة-الخطأ.txt"
+trace_file.write_text(message, encoding="utf-8")
+from_file = run(["شرح-خطأ", "--ملف", str(trace_file)])
+check("--ملف بيقرا الرسالة من ملف",
+      plain(from_file.stdout).strip() == plain(pasted.stdout).strip() and "المكان:" in plain(from_file.stdout),
+      plain(from_file.stdout)[:300])
+
+unknown = ' APL-RuntimeError: برنامج.apl:3:7\nخطأ: حاجة غريبة\nالحل: مفيش\nاطبع(1)\n^'
+other = run(["شرح-خطأ", unknown])
+check("خطأ مش في الجدول بيقول المكان من غير ما يفشل",
+      other.returncode == 0 and "برنامج.apl:3:7" in plain(other.stdout), plain(other.stdout) + plain(other.stderr))
+
+# 6. The help line mentions the command.
 help_out = run(["مساعدة"])
 check("help lists شرح-خطأ", "شرح-خطأ" in help_out.stdout, help_out.stdout[:300])
 
