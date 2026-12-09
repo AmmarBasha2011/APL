@@ -50,8 +50,12 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, 'state')
 os.makedirs(STATE, exist_ok=True)
-with open('/home/sandbox/.vault/github-token-ammarbasha2011-3a3e9d/password') as _token_file:
-    TOKEN = _token_file.read().strip()
+# A token from the environment first, so the builder runs anywhere; the vault file is the
+# fallback for the machine the pipeline was written on.
+TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN') or ''
+if not TOKEN:
+    with open('/home/sandbox/.vault/github-token-ammarbasha2011-3a3e9d/password') as _token_file:
+        TOKEN = _token_file.read().strip()
 UA = {'User-Agent': 'apl-wave4-candidate-builder/1.0'}
 RECENT_DAYS = 730
 REPO_HOSTS = ('github.com', 'gitlab.com', 'bitbucket.org', 'codeberg.org')
