@@ -330,6 +330,8 @@ Example with `tabulate` (first run `عمار مكتبة تحميل tabulate`). T
 جدول_نصي([[1, 2], [3, 4]], headers=["أ", "ب"], tablefmt=نمط_شبكة)
 ```
 
+Common keyword-argument names also have Arabic spellings, in any call and any library: `رؤوس` is `headers`, `مهلة` is `timeout`, `جدول_تنسيق` is `tablefmt`, `ترميز_خط` is `charset`, `بيانات` is `data`, `مصدر` is `source`, `هدف` is `target`, `ملف` is `file`, `حد` is `limit`, `عمق` is `depth`, `ارتفاع` is `height`, `لون` is `color`, `بادئة` is `prefix`, `لاحقة` is `suffix`. They translate only in argument position, after `(` or `,`: `جدول_نصي(صفوف, رؤوس=["أ"])` is `tabulate(صفوف, headers=["أ"])`, while `رؤوس = 3` keeps the name `رؤوس`. A library that needs a name outside this list declares it in its own `KWARGS` table.
+
 Installing code from a library runs with the user's permissions when used, like any program. Only install libraries the user asked for or that come from `AmmarBasha2011/apl-*`. Installing does not run the library code; using it does.
 
 Make your own library: a public repo with an `apl-library.json` (`name`, `version`, `entry`, `requires`, `license`) and a Python file with tables like `MYLIB_FUNCS = {"قراءة": "json.loads"}` plus `MYLIB_PATTERN`. Full steps are in the APL README (section "إنشاء مكتبة بنفسك").

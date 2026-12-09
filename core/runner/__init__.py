@@ -6,7 +6,7 @@
 _EXPORTS = {
     "patterns": ("TYPE_ALIASES", "_TYPE_PATTERN", "_INLINE_FUNCS", "_INLINE_FUNC_PATTERN",
                  "_METHOD_ALIASES", "_METHOD_PATTERN", "_TYPE_NAMES", "_CONSTANTS",
-                 "_CONSTANT_PATTERN", "_LOGICAL_PATTERNS", "_KW_ALIASES", "_IO_ALIASES", "_IO_PATTERN"),
+                 "_CONSTANT_PATTERN", "_LOGICAL_PATTERNS", "_KW_ALIASES", "_KW_ALIASES_CALL", "_IO_ALIASES", "_IO_PATTERN"),
     "inline_replacer": ("_inline_replace", "_replace_type_names"),
     "transpiler": ("transpile_line",),
     "main": ("run_file", "transpile_to_code", "run_repl", "print_help"),

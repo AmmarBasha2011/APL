@@ -11,7 +11,7 @@ __all__ = [
     "_METHOD_ALIASES", "_METHOD_PATTERN",
     "_ATTRIBUTE_ALIASES", "_ATTRIBUTE_PATTERN",
     "_TYPE_NAMES", "_CONSTANTS", "_CONSTANT_PATTERN",
-    "_LOGICAL_PATTERNS", "_LANGUAGE_LOGIC_WORDS", "_KW_ALIASES",
+    "_LOGICAL_PATTERNS", "_LANGUAGE_LOGIC_WORDS", "_KW_ALIASES", "_KW_ALIASES_CALL",
     "_IO_ALIASES", "_IO_PATTERN",
     "_UDF_NAMES",
 ]
@@ -143,6 +143,26 @@ _KW_ALIASES = {
     "نهاية_الفهرس": "end",
     "تأكد_من_ascii": "ensure_ascii",
     "مسافة_بادئة": "indent",
+}
+
+# أسماء الحجج الشائعة في نداءات المكتبات. دي بتترجم جوه نداء بس (بعد ( أو ,)،
+# مش في أي مكان: عشان متغير اسمه «عرض» يفضل زي ما هو، والترجمة تحصل في f(عرض=3).
+# أي كلمة هنا ممنوعة على أي مكتبة، زي أي كلمة في الجدول اللي فوق.
+_KW_ALIASES_CALL = {
+    "رؤوس": "headers",
+    "مهلة": "timeout",
+    "جدول_تنسيق": "tablefmt",
+    "ترميز_خط": "charset",
+    "بيانات": "data",
+    "مصدر": "source",
+    "هدف": "target",
+    "ملف": "file",
+    "حد": "limit",
+    "عمق": "depth",
+    "ارتفاع": "height",
+    "لون": "color",
+    "بادئة": "prefix",
+    "لاحقة": "suffix",
 }
 
 # I/O aliases - إدخال/إخراج

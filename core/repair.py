@@ -180,7 +180,7 @@ def core_words():
     from core.runner import patterns
     words = set(patterns.TYPE_ALIASES) | set(patterns._INLINE_FUNCS) | set(patterns._METHOD_ALIASES)
     words |= set(patterns._ATTRIBUTE_ALIASES) | set(patterns._CONSTANTS) | set(patterns._IO_ALIASES)
-    words |= set(patterns._KW_ALIASES)
+    words |= set(patterns._KW_ALIASES) | set(patterns._KW_ALIASES_CALL)
     return words
 
 

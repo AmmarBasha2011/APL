@@ -265,7 +265,7 @@ def _core_vocabulary():
         from core.runner import patterns as _patterns
         words = set()
         for name in ('TYPE_ALIASES', '_INLINE_FUNCS', '_METHOD_ALIASES',
-                     '_ATTRIBUTE_ALIASES', '_IO_ALIASES', '_KW_ALIASES'):
+                     '_ATTRIBUTE_ALIASES', '_IO_ALIASES', '_KW_ALIASES', '_KW_ALIASES_CALL'):
             table = getattr(_patterns, name, None)
             if isinstance(table, dict):
                 words.update(table)
