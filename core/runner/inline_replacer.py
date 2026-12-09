@@ -377,6 +377,15 @@ def _inline_replace(text: str) -> str:
     text = re.sub(r"(?<![\w\u0600-\u06FF])من\s*\(([^()]+)\)",
                   lambda m: f"isinstance({_replace_type_names(m.group(1))})", text)
     text = _CONSTANT_PATTERN.sub(lambda m: _safe(_CONSTANTS, m.group(1)), text)
+    # الشرط كتعبير بالعربي زي بايثون: "أ لو شرط والا ب" -> "a if cond else b".
+    # بنقبل "لو" و"إذا" و"if" لأن التحويل بيعدّي على النص أكتر من مرة، وبنكرر
+    # عشان المتداخل: "أ لو س والا ب لو ص والا ج". السطر اللي بيبدأ بـ"لو" وبينتهي
+    # بنقطتين بيبقى جملة شرط عادية، ومفيش فيه "والا" فمش بيتمس.
+    for _ in range(5):
+        replaced = re.sub(r"(.+?)\s(?:لو|إذا|if)\s(.+?)\s(?:والا|وإلا)\s(.+)", r"\1 if \2 else \3", text)
+        if replaced == text:
+            break
+        text = replaced
     for pat, repl in _LOGICAL_PATTERNS:
         text = pat.sub(repl, text)
 
