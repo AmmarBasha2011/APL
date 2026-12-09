@@ -55,6 +55,12 @@ check("أوامر البصمة إنجليزي خالص، مفيش عربي جو�
       re.findall(r"<pre>(.*?)</pre>", section, re.S))
 check("التحذير بيقول يعمل إيه لو البصمة مختلفة", "لو مختلفة" in section, section[:600])
 
+# --- أيقونات الأنظمة SVG، مش حروف بتعتمد على خط مثبّت على الجهاز --------------
+bigs = re.findall(r'<div class="big">(.*?)</div>', page, re.S)
+check("أربع أيقونات للأنظمة", len(bigs) == 4, bigs)
+check("الأيقونات SVG جوه الصفحة نفسها", all(b.strip().startswith("<svg") and b.strip().endswith("</svg>") for b in bigs), bigs)
+check("كل أيقونة ليها aria-label", all("aria-label" in b for b in bigs), bigs)
+
 # --- رابط البصمات بيتولّد من نفس الإصدار بتاع روابط التنزيل -----------------
 js = page[page.find("<script>"):]
 check("رابط البصمات من نفس مجلد الإصدار",
