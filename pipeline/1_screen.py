@@ -14,24 +14,39 @@ No GitHub writes; at most one repo-exists GET per surviving candidate (skipped w
 import json, os, re, subprocess, sys, urllib.request, urllib.error, importlib.metadata as md
 from concurrent.futures import ThreadPoolExecutor
 
+
+def read(path):
+    with open(path) as f:
+        return f.read()
+
+
+def write(path, text):
+    with open(path, 'w') as f:
+        f.write(text)
+
+
+def append(path, text):
+    with open(path, 'a') as f:
+        f.write(text)
+
 H = os.environ['W3_HOME']; PY = os.environ['W3_PY']
 if os.path.exists(PY) and os.path.realpath(sys.prefix) != os.path.realpath(os.environ['W3_VENV']):
     os.execv(PY, [PY] + sys.argv)          # metadata lookups must see the venv's installed packages  # nosec B606
 GEN = os.environ['GEN']; NEW = os.environ['W3_NEW']
 OWNER = os.environ['W3_OWNER']; TOK = os.environ.get('GH_TOKEN', '')
 start, end = int(sys.argv[1]), int(sys.argv[2])
-cands = [l.strip() for l in open(os.environ['W3_CAND']) if l.strip()][start - 1:end - 1]
+cands = [l.strip() for l in read(os.environ['W3_CAND']).splitlines() if l.strip()][start - 1:end - 1]
 norm = lambda s: re.sub(r'[-_.]+', '_', s.lower())
-exclude = {norm(l.strip()) for l in open(os.environ['W3_EXCLUDE']) if l.strip()}
+exclude = {norm(l.strip()) for l in read(os.environ['W3_EXCLUDE']).splitlines() if l.strip()}
 LOG = H + '/screen.log'
 decided = {}
 if os.path.exists(LOG):
-    for ln in open(LOG):
+    for ln in read(LOG).splitlines():
         p = ln.rstrip('\n').split('\t')
         if len(p) >= 3: decided[p[1]] = p[0]
 def L(kind, name, why=''):
     decided[name] = kind
-    open(LOG, 'a').write(f'{kind}\t{name}\t{why}\n')
+    append(LOG, f'{kind}\t{name}\t{why}\n')
 def sh(c, t=100):
     try: return subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t)  # nosec B602
     except subprocess.TimeoutExpired: return subprocess.CompletedProcess(c, 124, '', 'timeout')
@@ -87,7 +102,9 @@ for pip in ok:
     if not os.path.exists(p):
         sh(f'cd {GEN} && PYTHONPATH={GEN}:. MPLBACKEND=Agg timeout 30 {PY} gen_lib2.py "{top}" "{pfx}" "{lib}" "{title}" "{NEW}/{lib}" {seen} </dev/null 2>&1 | tail -1', 40)
     if not os.path.exists(p): L('drop-nogen', pip, lib); continue
-    m = json.load(open(p)); f, c = m['funcs'], m['consts']
+    with open(p) as fh:
+        m = json.load(fh)
+    f, c = m['funcs'], m['consts']
     if f < 5: L('drop-funcs', pip, f'funcs={f}'); continue
     if c > f: L('drop-consts', pip, f'{f}/{c}'); continue
     try:
@@ -101,22 +118,29 @@ for pip in ok:
     hits = tot = 0
     d = md.distribution(dist); root = d.locate_file('')
     for fp in [str(x) for x in (d.files or []) if str(x).endswith('.py')][:250]:
-        try: t = open(os.path.join(root, fp), errors='ignore').read(6000)
+        try:
+            with open(os.path.join(root, fp), errors='ignore') as fh:
+                t = fh.read(6000)
         except Exception: continue  # nosec B112
         tot += 1; hits += bool(GEN_SRC.search(t))
     if tot and hits / tot >= 0.15: L('drop-genclient-src', pip, f'{hits}/{tot}'); continue
     if TOK:
         req = urllib.request.Request(f'https://api.github.com/repos/{OWNER}/apl-{lib}', headers={'Authorization': 'token ' + TOK})
         try:
-            urllib.request.urlopen(req, timeout=20); L('drop-exists', pip, lib); continue
+            with urllib.request.urlopen(req, timeout=20):
+                pass
+            L('drop-exists', pip, lib); continue
         except urllib.error.HTTPError as e:
             if e.code != 404: L('retry-later', pip, f'http {e.code}'); continue
-        except Exception: pass
+        except Exception:
+            # A network error here is not a decision: the name goes on and the publish
+            # stage re-checks whether apl-<lib> exists before it writes anything.
+            pass
     L('ok', pip, '|'.join([top, pfx, lib, title, dist]))
 # Last decision wins, and a type-stub distribution never counts as ok even if an earlier
 # run logged it before the stub filter existed.
 _seen = {}
-for _ln in open(LOG):
+for _ln in read(LOG).splitlines():
     _p = _ln.rstrip('\n').split('\t')
     if len(_p) >= 3:
         _seen[_p[1]] = (_p[0], _p[2])
@@ -129,8 +153,9 @@ if _stub_oks:
     with open(LOG, 'a') as _lf:
         for _k in _stub_oks:
             _lf.write('drop-stub\t%s\ttype-stub distribution: ships no runtime API\n' % _k)
-open(H + '/spec_ok.txt', 'w').write('\n'.join(oks) + ('\n' if oks else ''))
+write(H + '/spec_ok.txt', '\n'.join(oks) + ('\n' if oks else ''))
 from collections import Counter
-st = Counter(ln.split('\t')[0] for ln in open(LOG))
-json.dump({'range': [start, end], 'lines': len(cands), 'decided': dict(st), 'eligible': st.get('ok', 0)}, open(H + '/screen_stats.json', 'w'), indent=1)
+st = Counter(ln.split('\t')[0] for ln in read(LOG).splitlines())
+with open(H + '/screen_stats.json', 'w') as fh:
+    json.dump({'range': [start, end], 'lines': len(cands), 'decided': dict(st), 'eligible': st.get('ok', 0)}, fh, indent=1)
 print(dict(st), 'eligible', st.get('ok', 0), 'of', len(cands))

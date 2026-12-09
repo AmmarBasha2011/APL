@@ -85,7 +85,8 @@ def readme(lib, top, pip_req, title, funcs, consts):
 
 def main():
     lib, pip_req, meta_path, funcs_dir = sys.argv[1:5]
-    meta = json.load(open(meta_path, encoding="utf-8"))
+    with open(meta_path, encoding="utf-8") as f:
+        meta = json.load(f)
     top, title = meta["top"], meta["title"]
     funcs, consts = meta["func_items"], meta["const_items"]
 
@@ -111,7 +112,8 @@ def main():
         json.dump(config, f, ensure_ascii=False, indent=2)
         f.write("\n")
     shutil.copy(f"{funcs_dir}/{lib}_funcs.py", f"{work}/{lib}_funcs.py")
-    open(f"{work}/README.md", "w", encoding="utf-8").write(readme(lib, top, pip_req, title, funcs, consts))
+    with open(f"{work}/README.md", "w", encoding="utf-8") as f:
+        f.write(readme(lib, top, pip_req, title, funcs, consts))
     shutil.copy(LICENSE_SRC, f"{work}/LICENSE")
 
     # A missing install is a different defect from a broken library: say which one it is.

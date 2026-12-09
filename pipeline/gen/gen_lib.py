@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate an APL library for one real Python package (daily-5 job)."""
-import sys, os, re, json, inspect, pkgutil, importlib, types, warnings
+import sys, os, re, json, inspect, pkgutil, importlib, warnings
 warnings.filterwarnings("ignore")
 ROOT = os.path.expanduser("~/apl")
 sys.path.insert(0, ROOT)
@@ -134,7 +134,9 @@ def walk_modules(top):
                 continue
             try:
                 mods.append(importlib.import_module(mi.name))
-            except BaseException:
+            except (Exception, SystemExit):
+                # A module that raises while importing is skipped, not fatal: some packages
+                # call sys.exit() at import time, so SystemExit is caught here too.
                 pass
     return mods
 
@@ -253,7 +255,8 @@ def write(top, prefix, lib, title, desc, funcs, consts, mods):
     dump("FUNCS", funcs)
     dump("CONSTS", consts)
     text = "\n".join(lines) + TEMPLATE_TAIL.format(mods=mods, top=top, U=U, l=lib, lib=lib, title=title)
-    open(f"{ROOT}/core/libraries/{lib}_funcs.py", "w", encoding="utf-8").write(text)
+    with open(f"{ROOT}/core/libraries/{lib}_funcs.py", "w", encoding="utf-8") as f:
+        f.write(text)
     # docs
     d = [f"# مكتبة {title} — `{lib}`", "",
          f"**{len(funcs)+len(consts)} عنصراً عربياً** (الدوال: {len(funcs)}، الثوابت: {len(consts)}).", ""]
@@ -262,15 +265,18 @@ def write(top, prefix, lib, title, desc, funcs, consts, mods):
         d += [f"## {label} ({len(dd)}) — `{U}_{name}`", "", "| العربي | Python |", "|--------|--------|"]
         d += [f"| `{k}` | `{v}` |" for k, v in dd.items()]
         d.append("")
-    open(f"{ROOT}/docs/{lib}-library.md", "w", encoding="utf-8").write("\n".join(d))
+    with open(f"{ROOT}/docs/{lib}-library.md", "w", encoding="utf-8") as f:
+        f.write("\n".join(d))
     # registry
     p = f"{ROOT}/core/libraries/registry.json"
-    reg = json.load(open(p, encoding="utf-8"))
+    with open(p, encoding="utf-8") as f:
+        reg = json.load(f)
     reg = [e for e in reg if e["name"] != lib]
     reg.append({"name": lib, "module": f"{lib}_funcs", "substitute": f"{U}_SUBSTITUTE",
                 "import_check": f"(?<![\\w.])(?:{top})\\.", "import_statement": None,
                 "import_modules": mods, "docs": f"docs/{lib}-library.md"})
-    open(p, "w", encoding="utf-8").write(json.dumps(reg, ensure_ascii=False, indent=2) + "\n")
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(json.dumps(reg, ensure_ascii=False, indent=2) + "\n")
 
 if __name__ == "__main__":
     top, prefix, lib, title = sys.argv[1:5]

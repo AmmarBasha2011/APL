@@ -4,14 +4,12 @@ Not run in JupyterLab/Notebook itself; PyPI packaging is not done.
 
 Usage:  python tests/test_jupyter_kernel.py        (needs ipykernel + jupyter_client)
 """
-import os, sys, tempfile
+import importlib.util, os, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 for _s in (sys.stdout, sys.stderr):
     if hasattr(_s, "reconfigure"): _s.reconfigure(encoding="utf-8", errors="replace")
-try:
-    import ipykernel, jupyter_client  # noqa: F401
-except ImportError:
+if any(importlib.util.find_spec(name) is None for name in ("ipykernel", "jupyter_client")):
     print("SKIP  ipykernel / jupyter_client not installed"); sys.exit(0)
 F = []
 def check(n, ok, d=""):

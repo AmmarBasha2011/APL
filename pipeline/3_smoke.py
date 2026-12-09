@@ -12,14 +12,23 @@ and an unreadable PYTHONPATH entry makes them raise PermissionError on unrelated
 import json, os, re, shutil, subprocess, sys
 H = os.environ['W3_HOME']; PY = os.environ['W3_PY']; NEW = os.environ['W3_NEW']; PUB = os.environ['W3_PUB']
 APL = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/apl')
-S = H + '/smoke.json'; st = json.load(open(S)) if os.path.exists(S) else {}
+S = H + '/smoke.json'
+if os.path.exists(S):
+    with open(S) as f:
+        st = json.load(f)
+else:
+    st = {}
 LIBS = H + '/libs'; os.makedirs(LIBS, exist_ok=True)
-libs = open(H + '/pub_done.txt').read().split() if os.path.exists(H + '/pub_done.txt') else []
+libs = []
+if os.path.exists(H + '/pub_done.txt'):
+    with open(H + '/pub_done.txt') as f:
+        libs = f.read().split()
 for l in libs:
     if l in st: continue
     d = f'{LIBS}/{l}'
     if not os.path.isdir(d): shutil.copytree(f'{PUB}/{l}', d, ignore=shutil.ignore_patterns('.git'))
-    m = json.load(open(f'{NEW}/{l}/{l}.meta.json'))
+    with open(f'{NEW}/{l}/{l}.meta.json') as f:
+        m = json.load(f)
     words = (list(m['func_items']) + list(m['const_items']))[:5]
     # PYTHONPATH is dropped on purpose: a package that installs a global import hook (pynecore does)
     # stats every sys.path entry on every import, so an unreadable PYTHONPATH entry (/root) breaks it.
@@ -27,7 +36,8 @@ for l in libs:
     env['APL_LIBRARIES'] = LIBS
     st[l] = 'FAIL no words'
     for k in words:
-        open(H + '/s.apl', 'w').write(f'اطبع({k})\n')
+        with open(H + '/s.apl', 'w') as f:
+            f.write(f'اطبع({k})\n')
         try:
             r = subprocess.run([PY, f'{APL}/apl.py', f'{H}/s.apl'], capture_output=True, text=True, timeout=40, cwd=APL, env=env)
         except subprocess.TimeoutExpired:
@@ -53,8 +63,11 @@ for l in libs:
             imp = subprocess.run([PY, '-c', f'import {top}'], capture_output=True, text=True, timeout=40, env=env)
             if imp.returncode == 0:
                 st[l] = 'OK-IMPORT-ONLY ' + top + ' (missing: ' + missing + ')'
-    json.dump(st, open(S, 'w'), ensure_ascii=False)
+    with open(S, 'w') as f:
+        json.dump(st, f, ensure_ascii=False)
 rows = [{'name': l, 'repo': f"{os.environ['W3_OWNER']}/apl-{l}", 'title': f'مكتبة {l} للغة APL'} for l in libs if st.get(l, '').startswith('OK ')]
-json.dump([{'name': l} for l in libs if st.get(l, '').startswith('OK-IMPORT-ONLY')], open(H + '/ok_import_only.json', 'w'), ensure_ascii=False, indent=1)
-json.dump(rows, open(H + '/catalog_rows.json', 'w'), ensure_ascii=False, indent=1)
+with open(H + '/ok_import_only.json', 'w') as f:
+    json.dump([{'name': l} for l in libs if st.get(l, '').startswith('OK-IMPORT-ONLY')], f, ensure_ascii=False, indent=1)
+with open(H + '/catalog_rows.json', 'w') as f:
+    json.dump(rows, f, ensure_ascii=False, indent=1)
 print(len(st), 'smoked,', len(rows), 'ok, fails:', [k for k, v in st.items() if v.startswith('FAIL')])

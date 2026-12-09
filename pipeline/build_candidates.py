@@ -50,7 +50,8 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, 'state')
 os.makedirs(STATE, exist_ok=True)
-TOKEN = open('/home/sandbox/.vault/github-token-ammarbasha2011-3a3e9d/password').read().strip()
+with open('/home/sandbox/.vault/github-token-ammarbasha2011-3a3e9d/password') as _token_file:
+    TOKEN = _token_file.read().strip()
 UA = {'User-Agent': 'apl-wave4-candidate-builder/1.0'}
 RECENT_DAYS = 730
 REPO_HOSTS = ('github.com', 'gitlab.com', 'bitbucket.org', 'codeberg.org')
@@ -79,7 +80,8 @@ def jsonl(name):
     p = os.path.join(STATE, name)
     if not os.path.exists(p):
         return []
-    return [json.loads(l) for l in open(p, encoding='utf-8') if l.strip()]
+    with open(p, encoding='utf-8') as f:
+        return [json.loads(l) for l in f if l.strip()]
 
 
 def append(name, row):
@@ -89,23 +91,27 @@ def append(name, row):
 
 def excluded_sets():
     """Everything a candidate must not be: catalog, wave-3 published, exclusions, old file."""
-    cat = {norm(x['name']) for x in json.load(open(os.path.join(STATE, 'catalog_main.json')))}
+    with open(os.path.join(STATE, 'catalog_main.json')) as f:
+        cat = {norm(x['name']) for x in json.load(f)}
     old = set()
     p = '/tmp/pipe/apl-wave3/candidates.txt'  # nosec B108
     if os.path.exists(p):
-        old = {norm(l) for l in open(p) if l.strip()}
+        with open(p) as f:
+            old = {norm(l) for l in f if l.strip()}
     pub = set()
     for q in ('/tmp/w3/w3d/catalog_rows.json', '/downloads/catalog_rows-b40a0ce3.json',  # nosec B108
               '/downloads/w3f_catalog_rows-1bcf7491.json'):
         if os.path.exists(q):
-            for r in json.load(open(q)):
-                pub.add(norm(r['name']))
+            with open(q) as f:
+                for r in json.load(f):
+                    pub.add(norm(r['name']))
     exc = set()
     p = '/downloads/oss-scaleup/exclusions.txt'
     if os.path.exists(p):
-        for line in open(p, encoding='utf-8'):
-            if line.strip() and not line.startswith('#'):
-                exc.add(norm(line.split('|')[0]))
+        with open(p, encoding='utf-8') as f:
+            for line in f:
+                if line.strip() and not line.startswith('#'):
+                    exc.add(norm(line.split('|')[0]))
     return cat, old, pub, exc
 
 
@@ -154,7 +160,8 @@ def fresh(meta, cutoff):
 
 
 def cmd_tier1(limit=None):
-    top = json.load(open(os.path.join(STATE, 'top15k.json')))['rows']
+    with open(os.path.join(STATE, 'top15k.json')) as f:
+        top = json.load(f)['rows']
     cat, old, pub, exc = excluded_sets()
     done = {norm(r['name']) for r in jsonl('tier1.jsonl')}
     pool = [r['project'] for r in top
@@ -265,10 +272,12 @@ def simple_index():
     """All PyPI project names, cached. Used by tier 3 (breadth, ranked by recency)."""
     p = os.path.join(STATE, 'simple_index.txt')
     if os.path.exists(p):
-        return [l.strip() for l in open(p, encoding='utf-8') if l.strip()]
+        with open(p, encoding='utf-8') as f:
+            return [l.strip() for l in f if l.strip()]
     st, body = get('https://pypi.org/simple/', timeout=90)
     names = sorted(set(re.findall(r'/simple/([^/"]+)/', body.decode('utf-8', 'replace'))))
-    open(p, 'w', encoding='utf-8').write('\n'.join(names) + '\n')
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(names) + '\n')
     print('simple index: %d names' % len(names))
     return names
 
@@ -321,12 +330,14 @@ def cmd_emit(cap=10000):
         if len(out) >= cap:
             break
     lines = [r['name'] for r in out]
-    open(os.path.join(HERE, 'candidates.txt'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    with open(os.path.join(HERE, 'candidates.txt'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
     for i in range(0, len(lines), 1600):
-        open(os.path.join(HERE, 'candidates-block-%02d.txt' % (i // 1600 + 1)), 'w',
-             encoding='utf-8').write('\n'.join(lines[i:i + 1600]) + '\n')
-    json.dump(out, open(os.path.join(HERE, 'candidates_meta.json'), 'w', encoding='utf-8'),
-              ensure_ascii=False, indent=1)
+        block = os.path.join(HERE, 'candidates-block-%02d.txt' % (i // 1600 + 1))
+        with open(block, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(lines[i:i + 1600]) + '\n')
+    with open(os.path.join(HERE, 'candidates_meta.json'), 'w', encoding='utf-8') as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
     print('emitted %d candidates in %d blocks of 1600' % (len(lines), (len(lines) + 1599) // 1600))
 
 

@@ -58,6 +58,8 @@ def _library_of(filename, home):
         if (folder / 'apl-library.json').is_file():
             return folder.name or None
     except OSError:
+        # An unreadable folder says nothing about which library this file belongs to,
+        # so fall through to the path check below instead of failing the error report.
         pass
     if home is None:
         return None

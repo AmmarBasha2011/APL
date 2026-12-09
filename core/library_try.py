@@ -116,7 +116,6 @@ def explain(name, out=print):
         out(f'  شوف كلمة بعينها: عمار كلمة <كلمة>، أو كود المكتبة: '
             f'https://github.com/AmmarBasha2011/apl-{name}')
         return 1
-    call = pick['word'] + '()' if pick.get('signature') else pick['word']
     out(f'جرّبنا مكتبة {name}: «{pick["word"]}» بتنادي {pick["target"]}.')
     out(f'  البرنامج اللي اتشغّل: {program(pick).strip()}')
     home = Path(tempfile.mkdtemp(prefix='apl-try-home-'))

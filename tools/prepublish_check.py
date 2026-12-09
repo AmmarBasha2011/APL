@@ -61,7 +61,6 @@ def check(folder):
             words = table_words(entry.read_text(encoding="utf-8"))
         except (SyntaxError, UnicodeDecodeError) as e:
             errors.append(f"{cfg['entry']} مش بيترجم: {e}")
-            words = []
         else:
             if not words:
                 errors.append("مفيش ولا جدول كلمات (FUNCS/CONSTS/METHODS/PROPS) في ملف الكود")

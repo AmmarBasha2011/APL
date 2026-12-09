@@ -99,7 +99,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 117352
+      "bytes": 117528
     },
     {
       "path": "core/console_bidi.py",
@@ -143,7 +143,7 @@
     },
     {
       "path": "core/importerrors.py",
-      "bytes": 4476
+      "bytes": 4649
     },
     {
       "path": "core/libraries/__init__.py",
@@ -175,7 +175,7 @@
     },
     {
       "path": "core/library_try.py",
-      "bytes": 5866
+      "bytes": 5792
     },
     {
       "path": "core/library_words.py",
@@ -354,6 +354,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 981573,
-  "sha256": "12e8cd3b520fa35ba90cf55011a5d2db961d84ec112e9a618d540911da9272eb"
+  "total_bytes": 981848,
+  "sha256": "fb2daac13c89a27e1da3ebfc47a1226a4517be35c9ea414a059054052f5206dc"
 }
