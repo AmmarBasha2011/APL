@@ -38145,5 +38145,50 @@
     "requires": [
       "xurls"
     ]
+  },
+  {
+    "name": "qoptlib",
+    "repo": "AmmarBasha2011/apl-qoptlib",
+    "title": "مكتبة qoptlib للغة APL",
+    "package": "qoptlib",
+    "requires": [
+      "qoptlib"
+    ]
+  },
+  {
+    "name": "clayers",
+    "repo": "AmmarBasha2011/apl-clayers",
+    "title": "مكتبة clayers للغة APL",
+    "package": "clayers",
+    "requires": [
+      "clayers"
+    ]
+  },
+  {
+    "name": "ossmate_mcp",
+    "repo": "AmmarBasha2011/apl-ossmate_mcp",
+    "title": "مكتبة ossmate_mcp للغة APL",
+    "package": "ossmate-mcp",
+    "requires": [
+      "ossmate-mcp"
+    ]
+  },
+  {
+    "name": "veo_mcp_server",
+    "repo": "AmmarBasha2011/apl-veo_mcp_server",
+    "title": "مكتبة veo_mcp_server للغة APL",
+    "package": "veo-mcp-server",
+    "requires": [
+      "veo-mcp-server"
+    ]
+  },
+  {
+    "name": "failscope",
+    "repo": "AmmarBasha2011/apl-failscope",
+    "title": "مكتبة failscope للغة APL",
+    "package": "failscope",
+    "requires": [
+      "failscope"
+    ]
   }
 ]
