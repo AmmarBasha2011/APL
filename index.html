@@ -61,12 +61,21 @@ h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:8px}
 .os.rec{border-color:var(--g1);box-shadow:0 0 0 1px var(--g1),0 0 60px rgba(61,220,151,.28);transform:translateY(-6px)}
 .os.rec::before{content:"الأنسب لجهازك";position:absolute;top:-14px;inset-inline-start:50%;transform:translateX(50%);background:var(--g1);color:#04150e;font-weight:800;font-size:.8rem;padding:4px 14px;border-radius:99px;white-space:nowrap}
 .os .big{font-size:3rem}
+.os .big svg{display:inline-block;vertical-align:middle}
 .os h3{margin:8px 0}
 .os p{color:var(--muted);margin-bottom:18px;font-size:.95rem}
 .steps{counter-reset:s;display:grid;gap:14px;max-width:700px}
 .steps div{counter-increment:s;padding:16px 20px 16px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);display:flex;gap:16px;align-items:center}
 .steps div::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--g1);color:#04150e;font-weight:800}
 code{direction:ltr;unicode-bidi:embed;background:rgba(255,255,255,.08);padding:2px 8px;border-radius:7px;font-family:Consolas,monospace}
+.warn{margin:0 0 26px;padding:22px 24px;border-radius:18px;border:1px solid rgba(242,193,78,.45);background:rgba(242,193,78,.07)}
+.warn h3{margin:0 0 10px;font-size:1.15rem;color:var(--gold)}
+.warn p{margin:10px 0}
+.warn ul{margin:8px 22px 8px 0;padding:0;color:var(--muted)}
+.warn li{margin:6px 0}
+.warn p.cmd{margin:14px 0 0}
+.warn pre{direction:ltr;text-align:left;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font:13px/1.8 Consolas,monospace;margin:10px 0}
+.warn a{color:var(--gold)}
 footer{padding:40px 0 60px;color:var(--muted);text-align:center;border-top:1px solid var(--line);margin-top:30px}
 footer a{color:var(--g1);text-decoration:none;margin:0 10px}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
@@ -111,11 +120,28 @@ footer a{color:var(--g1);text-decoration:none;margin:0 10px}
 
   <section id="download">
     <h2 class="rv">نزّل APL <span class="tag">Alpha</span></h2><p class="sub rv" id="dlSub">اختار نظامك. دي نسخة Alpha، أكيد فيها أخطاء.</p>
+    <div class="warn rv" id="unsigned">
+      <h3>⚠️ المثبّتات مش موقّعة، وده اللي هيحصلك</h3>
+      <p>APL مالهاش شهادة توقيع كود. يعني ويندوز وماك مش بيقدروا يتأكدوا مين اللي عمل الملف، فهيطلعلك تحذير. التحذير ده طبيعي، ومش معناه إن الملف فيه فيروس.</p>
+      <ul>
+        <li><b>ويندوز:</b> ممكن يطلع "Windows protected your PC" أو "Unknown publisher". دوس <b>More info</b> وبعد كده <b>Run anyway</b>.</li>
+        <li><b>ماك:</b> كليك يمين على الملف واختار <b>Open</b>. ولو لسه مرفوض: <code>xattr -dr com.apple.quarantine ~/Downloads/APL-*.pkg</code> وبعد كده شغّله تاني.</li>
+        <li><b>لينكس:</b> مفيش تحذير توقيع، بس <code>apt</code> ممكن يسألك على كلمة السر بتاعتك.</li>
+      </ul>
+      <p><b>اتأكد إن الملف اللي نزّلته هو اللي احنا بنيناه:</b> كل إصدار معاه ملف <a id="sumsLink" href="https://github.com/AmmarBasha2011/APL/releases">SHA256SUMS.txt</a> فيه بصمة كل ملف في الإصدار. نزّله من نفس صفحة الإصدار، وقارن البصمة من مجلد التنزيلات:</p>
+      <p class="cmd"><b>ويندوز (PowerShell):</b></p>
+      <pre>Get-FileHash .\APL-Setup-*.exe -Algorithm SHA256</pre>
+      <p class="cmd"><b>لينكس:</b></p>
+      <pre>sha256sum APL-*-linux-amd64.deb</pre>
+      <p class="cmd"><b>ماك:</b></p>
+      <pre>shasum -a 256 APL-*-macos-arm64.pkg</pre>
+      <p>البصمة لازم تطلع زي اللي في <code>SHA256SUMS.txt</code> بالحرف. لو مختلفة، الملف ناقص أو اتغيّر: امسحه ونزّله تاني من صفحة الإصدار الرسمية، ومتاخدش مثبّت من أي مكان تاني.</p>
+    </div>
     <div class="dl">
-      <div class="os rv" id="os-windows"><div class="big">🪟</div><h3>ويندوز</h3><p>مثبّت بيضيف APL للـ PATH وبيعمل أيقونات للبرامج في قائمة ابدأ. ويندوز 10 وما فوق. غير موقّع، فممكن SmartScreen يحذّرك.</p><a class="btn" data-os="windows" href="#">نزّل لويندوز</a></div>
-      <div class="os rv" id="os-linux"><div class="big">🐧</div><h3>لينكس</h3><p>حزمة deb: <code>sudo apt install ./الملف.deb</code>. بتضيف الأمر <code>apl</code> وأيقونات البرامج. Ubuntu 22.04 أو أحدث.</p><a class="btn" data-os="linux" href="#">نزّل للينكس</a></div>
-      <div class="os rv" id="os-mac"><div class="big">🍎</div><h3>ماك</h3><p>مثبّت pkg بيضيف <code>apl</code> للـ PATH وبيحط البرامج في Applications. غير موقّع، واتجرب في CI بس ومحدش جربه بإيده. ممكن ماك يحذّرك.</p><a class="btn" data-os="mac" href="#">Apple Silicon (M1 وأحدث)</a><br><br><a class="btn ghost" data-os="macIntel" href="#">Intel</a></div>
-      <div class="os rv" id="os-web"><div class="big">🌐</div><h3>من المتصفح</h3><p>موبايل؟ استخدم الملعب، بيشتغل في أي متصفح.</p><a class="btn ghost" href="playground/">افتح الملعب</a></div>
+      <div class="os rv" id="os-windows"><div class="big"><svg viewBox="0 0 24 24" width="52" height="52" role="img" aria-label="ويندوز"><path fill="#4cc2ff" d="M3 5.6 10.1 4.5v6.9H3zM11.2 4.3 21 3v8.4h-9.8zM3 12.7h7.1v6.8L3 18.4zM11.2 12.7H21V21l-9.8-1.3z"/></svg></div><h3>ويندوز</h3><p>مثبّت بيضيف APL للـ PATH وبيعمل أيقونات للبرامج في قائمة ابدأ. ويندوز 10 وما فوق. غير موقّع، فممكن SmartScreen يحذّرك.</p><a class="btn" data-os="windows" href="#">نزّل لويندوز</a></div>
+      <div class="os rv" id="os-linux"><div class="big"><svg viewBox="0 0 24 24" width="52" height="52" role="img" aria-label="لينكس"><ellipse cx="12" cy="13.4" rx="5.6" ry="7.4" fill="#dfe9e4"/><path d="M12 2.6c-2.2 0-3.4 1.9-3.4 4.1 0 1.3.3 2 .3 2.9 0 .9-1.7 2.4-1.7 4.7 0 3.1 2.2 5.2 4.8 5.2s4.8-2.1 4.8-5.2c0-2.3-1.7-3.8-1.7-4.7 0-.9.3-1.6.3-2.9 0-2.2-1.2-4.1-3.4-4.1z" fill="#1b2a24"/><circle cx="10.7" cy="7.1" r=".9" fill="#fff"/><circle cx="13.3" cy="7.1" r=".9" fill="#fff"/><path d="M11.1 8.7h1.8L12 10.2z" fill="#f2c14e"/><ellipse cx="12" cy="14.6" rx="3.2" ry="4" fill="#dfe9e4"/></svg></div><h3>لينكس</h3><p>حزمة deb: <code>sudo apt install ./الملف.deb</code>. بتضيف الأمر <code>apl</code> وأيقونات البرامج. Ubuntu 22.04 أو أحدث.</p><a class="btn" data-os="linux" href="#">نزّل للينكس</a></div>
+      <div class="os rv" id="os-mac"><div class="big"><svg viewBox="0 0 24 24" width="52" height="52" role="img" aria-label="ماك"><path fill="#eaf6f0" d="M15.4 8.3c-1 0-1.8.5-2.5.5-.8 0-1.6-.5-2.6-.5-1.9 0-3.5 1.6-3.5 4.2 0 2.7 1.9 6 3.3 6 .7 0 1.6-.5 2.6-.5s1.8.5 2.5.5c1.3 0 2.9-3.1 2.9-5.6 0-2.7-1.5-4.6-2.7-4.6z"/><path fill="#eaf6f0" d="M13.3 7.6c.8-.9.7-2.2.6-2.7-.9.1-1.8.6-2.3 1.2-.5.6-.8 1.5-.7 2.4.9.1 1.8-.4 2.4-.9z"/></svg></div><h3>ماك</h3><p>مثبّت pkg بيضيف <code>apl</code> للـ PATH وبيحط البرامج في Applications. غير موقّع، واتجرب في CI بس ومحدش جربه بإيده. ممكن ماك يحذّرك.</p><a class="btn" data-os="mac" href="#">Apple Silicon (M1 وأحدث)</a><br><br><a class="btn ghost" data-os="macIntel" href="#">Intel</a></div>
+      <div class="os rv" id="os-web"><div class="big"><svg viewBox="0 0 24 24" width="52" height="52" role="img" aria-label="متصفح" fill="none" stroke="#3ddc97" stroke-width="1.5"><circle cx="12" cy="12" r="8.6"/><ellipse cx="12" cy="12" rx="4" ry="8.6"/><path d="M3.4 12h17.2"/></svg></div><h3>من المتصفح</h3><p>موبايل؟ استخدم الملعب، بيشتغل في أي متصفح.</p><a class="btn ghost" href="playground/">افتح الملعب</a></div>
     </div>
   </section>
 
@@ -169,6 +195,8 @@ footer a{color:var(--g1);text-decoration:none;margin:0 10px}
   }
   var os = detect(), native = os === "windows" || os === "linux" || os === "mac";
   document.querySelectorAll("a[data-os]").forEach(function (a) { a.href = LINKS[a.dataset.os]; });
+  var sums = document.getElementById("sumsLink");
+  if (sums) sums.href = DL + "SHA256SUMS.txt";
   var rec = document.getElementById(native ? "os-" + os : "os-web");
   rec.classList.add("rec");
   var d = document.getElementById("detect"), b = document.getElementById("mainBtn");
