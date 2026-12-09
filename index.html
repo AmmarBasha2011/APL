@@ -55,6 +55,9 @@ h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:8px}
 .card p{color:var(--muted);transform:translateZ(18px)}
 .ic{font-size:2rem;display:inline-block;transform:translateZ(45px);animation:fl 4s ease-in-out infinite}
 .card:nth-child(2n) .ic{animation-delay:-1.5s}.card:nth-child(3n) .ic{animation-delay:-2.7s}
+.ic svg{width:2.15rem;height:2.15rem;display:block;margin:0 auto}
+.warnh svg{vertical-align:-4px;margin-inline-end:.3em}
+.btn svg{vertical-align:-3px;margin-inline-end:.3em}
 @keyframes fl{50%{transform:translateZ(45px) translateY(-8px)}}
 .dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
 .os{position:relative;border-radius:20px;padding:30px;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.3s;text-align:center}
@@ -96,7 +99,7 @@ footer a{color:var(--g1);text-decoration:none;margin:0 10px}
       <h1>اكتب <span>بالعربي</span>،<br>وخلّي الكمبيوتر يفهمك</h1>
       <p class="lead">APL لغة برمجة عربية مبنية على Python. الكود بيتكتب بالعربي، وبيتحوّل لـ Python نظيف ويشتغل. من غير تثبيت حاجة.</p>
       <div class="cta">
-        <a class="btn" id="mainBtn" href="#download">⬇ نزّل APL</a>
+        <a class="btn" id="mainBtn" href="#download"><svg viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="نزّل"><path d="M12 3.6v10.2M7.6 9.8 12 14.2l4.4-4.4M4.4 17.4v2.2h15.2v-2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>نزّل APL</a>
         <a class="btn ghost" href="playground/">جرّب في المتصفح</a>
       </div>
       <p class="detect" id="detect"></p>
@@ -109,19 +112,19 @@ footer a{color:var(--g1);text-decoration:none;margin:0 10px}
   <section id="features">
     <h2 class="rv">ليه APL؟</h2><p class="sub rv">لغة كاملة، بس بلسانك.</p>
     <div class="grid">
-      <div class="card rv"><span class="ic">✍️</span><h3>كود عربي حقيقي</h3><p>شروط وحلقات ودوال وأصناف، وحتى أسماء دوال النصوص والقوائم بالعربي.</p></div>
-      <div class="card rv"><span class="ic">🐍</span><h3>فوق Python</h3><p>بيتحوّل لـ Python نظيف، فتستفيد من سرعته ومكتبته القياسية.</p></div>
-      <div class="card rv"><span class="ic">📦</span><h3>مكتبات معرّبة</h3><p>ثبّت مكتبة بأمر واحد، وهتجيب معاها اعتمادياتها تلقائيًا.</p></div>
-      <div class="card rv"><span class="ic">🧪</span><h3>ملعب في المتصفح</h3><p>جرّب الكود فورًا من غير ما تحمّل أي حاجة.</p></div>
-      <div class="card rv"><span class="ic">🖥️</span><h3>ويندوز ولينكس وماك</h3><p>ملف تنفيذي واحد جاهز، لا يحتاج Python. (ماك: تجريبي وغير موقّع.)</p></div>
-      <div class="card rv"><span class="ic">🛡️</span><h3>أخطاء مفهومة</h3><p>رسائل الأخطاء بالعربي ومعاها رقم السطر.</p></div>
+      <div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="قلم"><path d="M4.2 20.2 9 19 19.2 8.8a2.15 2.15 0 0 0-3-3L6 16z" fill="none" stroke="#3ddc97" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.6 7.4l1.9 1.9" stroke="#3ddc97" stroke-width="1.7"/></svg></span><h3>كود عربي حقيقي</h3><p>شروط وحلقات ودوال وأصناف، وحتى أسماء دوال النصوص والقوائم بالعربي.</p></div>
+      <div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="بايثون"><path d="M7 8.2c0-2.1 1.9-3.4 5-3.4s5 1.3 5 3.4-1.9 3-5 3-5 1-5 3.1 1.9 3.4 5 3.4 5-1.3 5-3.4" fill="none" stroke="#3ddc97" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.2" cy="8.1" r="1.05" fill="#3ddc97"/></svg></span><h3>فوق Python</h3><p>بيتحوّل لـ Python نظيف، فتستفيد من سرعته ومكتبته القياسية.</p></div>
+      <div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="صندوق"><path d="M12 3.4 20.4 7.6v8.8L12 20.6 3.6 16.4V7.6z" fill="none" stroke="#3ddc97" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.6 7.6 12 11.8l8.4-4.2M12 11.8v8.8" fill="none" stroke="#3ddc97" stroke-width="1.6" stroke-linejoin="round"/></svg></span><h3>مكتبات معرّبة</h3><p>ثبّت مكتبة بأمر واحد، وهتجيب معاها اعتمادياتها تلقائيًا.</p></div>
+      <div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="دورق اختبار"><path d="M9.5 3.4h5v4.9l4 8.2a2.3 2.3 0 0 1-2.1 3.3H7.6a2.3 2.3 0 0 1-2.1-3.3l4-8.2z" fill="none" stroke="#3ddc97" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.9 14.1h10.2M9.5 3.4h5" fill="none" stroke="#3ddc97" stroke-width="1.6" stroke-linecap="round"/></svg></span><h3>ملعب في المتصفح</h3><p>جرّب الكود فورًا من غير ما تحمّل أي حاجة.</p></div>
+      <div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="شاشة"><rect x="3" y="4.6" width="18" height="11.6" rx="1.8" fill="none" stroke="#3ddc97" stroke-width="1.6"/><path d="M9 19.8h6M12 16.2v3.6" fill="none" stroke="#3ddc97" stroke-width="1.6" stroke-linecap="round"/></svg></span><h3>ويندوز ولينكس وماك</h3><p>ملف تنفيذي واحد جاهز، لا يحتاج Python. (ماك: تجريبي وغير موقّع.)</p></div>
+      <div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="درع"><path d="M12 3.2 19.4 6v5.6c0 4.3-3 7.4-7.4 9.2-4.4-1.8-7.4-4.9-7.4-9.2V6z" fill="none" stroke="#3ddc97" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.8 11.9l2.3 2.3 4.1-4.3" fill="none" stroke="#3ddc97" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>أخطاء مفهومة</h3><p>رسائل الأخطاء بالعربي ومعاها رقم السطر.</p></div>
     </div>
   </section>
 
   <section id="download">
     <h2 class="rv">نزّل APL <span class="tag">Alpha</span></h2><p class="sub rv" id="dlSub">اختار نظامك. دي نسخة Alpha، أكيد فيها أخطاء.</p>
     <div class="warn rv" id="unsigned">
-      <h3>⚠️ المثبّتات مش موقّعة، وده اللي هيحصلك</h3>
+      <h3 class="warnh"><svg viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="تحذير"><path d="M12 3.4 22 20.2H2z" fill="none" stroke="#f2c14e" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.2v5.4" fill="none" stroke="#f2c14e" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.15" fill="#f2c14e"/></svg>المثبّتات مش موقّعة، وده اللي هيحصلك</h3>
       <p>APL مالهاش شهادة توقيع كود. يعني ويندوز وماك مش بيقدروا يتأكدوا مين اللي عمل الملف، فهيطلعلك تحذير. التحذير ده طبيعي، ومش معناه إن الملف فيه فيروس.</p>
       <ul>
         <li><b>ويندوز:</b> ممكن يطلع "Windows protected your PC" أو "Unknown publisher". دوس <b>More info</b> وبعد كده <b>Run anyway</b>.</li>
@@ -148,12 +151,12 @@ footer a{color:var(--g1);text-decoration:none;margin:0 10px}
   <section id="apps">
     <h2 class="rv">برامج جاية معاك في الحزمة</h2><p class="sub rv">كل واحد بملف تدوس عليه مرتين.</p>
     <div class="grid">
-      <div class="card rv"><span class="ic">⌨️</span><h3>APL Terminal</h3><p>طرفية عادية بتقرأ وتكتب العربي صح، من غير ما تدخل على اللغة.</p></div>
-      <div class="card rv"><span class="ic">⚡</span><h3>APL REPL</h3><p>جرب الأوامر مباشرة وشوف النتيجة بسرعة.</p></div>
-      <div class="card rv"><span class="ic">📦</span><h3>APL Libraries</h3><p>المكتبات المعتمدة في المتصفح، واعتمادياتها تتنزل معاها.</p></div>
-      <div class="card rv"><span class="ic">📖</span><h3>APL Docs</h3><p>التوثيق بدون نت. ولما فيه نت بيحمّل الملفات اللي اتغيرت بس.</p></div>
-      <div class="card rv"><span class="ic">🧩</span><h3>APL Examples</h3><p>تصفح 2008 مثال، انسخها، وشغّلها من مكانها.</p></div>
-      <div class="card rv"><span class="ic">⏱️</span><h3>APL Benchmark</h3><p>قِس سرعة APL مقارنة بـ Python على جهازك.</p></div>
+      <div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="كيبورد"><rect x="2.6" y="6.4" width="18.8" height="11.2" rx="2" fill="none" stroke="#3ddc97" stroke-width="1.6"/><path d="M6 10h.01M9.4 10h.01M12.8 10h.01M16.2 10h.01M6 13.2h.01M9.4 13.2h.01M12.8 13.2h.01M16.2 13.2h.01M8.2 16.2h7.6" fill="none" stroke="#3ddc97" stroke-width="1.7" stroke-linecap="round"/></svg></span><h3>APL Terminal</h3><p>طرفية عادية بتقرأ وتكتب العربي صح، من غير ما تدخل على اللغة.</p></div>
+      <div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="برق"><path d="M13.6 2.8 6.4 13.4h4.9L10.2 21.2 17.6 10.4h-5z" fill="#3ddc97"/></svg></span><h3>APL REPL</h3><p>جرب الأوامر مباشرة وشوف النتيجة بسرعة.</p></div>
+      <div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="مكتبات"><path d="M12 3.2 20.2 7.2 12 11.2 3.8 7.2z" fill="none" stroke="#3ddc97" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.8 11.4 12 15.4l8.2-4M3.8 15.6 12 19.6l8.2-4" fill="none" stroke="#3ddc97" stroke-width="1.6" stroke-linejoin="round"/></svg></span><h3>APL Libraries</h3><p>المكتبات المعتمدة في المتصفح، واعتمادياتها تتنزل معاها.</p></div>
+      <div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="كتاب"><path d="M12 6.6C10 5.2 7.4 4.6 4 4.6v12.6c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2V4.6c-3.4 0-6 .6-8 2z" fill="none" stroke="#3ddc97" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.6v12.6" fill="none" stroke="#3ddc97" stroke-width="1.6"/></svg></span><h3>APL Docs</h3><p>التوثيق بدون نت. ولما فيه نت بيحمّل الملفات اللي اتغيرت بس.</p></div>
+      <div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="أمثلة"><rect x="3.4" y="3.4" width="7.2" height="7.2" rx="1.4" fill="none" stroke="#3ddc97" stroke-width="1.6"/><rect x="13.4" y="3.4" width="7.2" height="7.2" rx="1.4" fill="none" stroke="#3ddc97" stroke-width="1.6"/><rect x="3.4" y="13.4" width="7.2" height="7.2" rx="1.4" fill="none" stroke="#3ddc97" stroke-width="1.6"/><path d="M17 13.6v6.4M13.8 16.8h6.4" fill="none" stroke="#3ddc97" stroke-width="1.6" stroke-linecap="round"/></svg></span><h3>APL Examples</h3><p>تصفح 2008 مثال، انسخها، وشغّلها من مكانها.</p></div>
+      <div class="card rv"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="ساعة إيقاف"><circle cx="12" cy="13.4" r="7.3" fill="none" stroke="#3ddc97" stroke-width="1.6"/><path d="M12 9.6v3.9l2.6 1.8M9.4 3.4h5.2M12 3.4v2.7" fill="none" stroke="#3ddc97" stroke-width="1.6" stroke-linecap="round"/></svg></span><h3>APL Benchmark</h3><p>قِس سرعة APL مقارنة بـ Python على جهازك.</p></div>
     </div>
   </section>
 
@@ -181,6 +184,8 @@ footer a{color:var(--g1);text-decoration:none;margin:0 10px}
   var LINKS = { windows: DL + "APL-Setup-" + VER + ".exe", linux: DL + "APL-" + VER + "-linux-amd64.deb",
                 mac: DL + "APL-" + VER + "-macos-arm64.pkg", macIntel: DL + "APL-" + VER + "-macos-intel.pkg" };
   var NAMES = { windows: "ويندوز", linux: "لينكس", mac: "ماك", android: "أندرويد", ios: "iPhone / iPad", other: "جهازك" };
+  var ICO_DOWN = '<svg viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="نزّل"><path d="M12 3.6v10.2M7.6 9.8 12 14.2l4.4-4.4M4.4 17.4v2.2h15.2v-2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICO_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="افتح"><path d="M8 4.8 19 12 8 19.2z" fill="currentColor"/></svg>';
 
   function detect() {
     var ua = navigator.userAgent || "", p = "";
@@ -202,12 +207,12 @@ footer a{color:var(--g1);text-decoration:none;margin:0 10px}
   var d = document.getElementById("detect"), b = document.getElementById("mainBtn");
   if (native) {
     d.innerHTML = "اكتشفنا إنك على <b>" + NAMES[os] + "</b>. نزّل النسخة دي." + (os === "mac" ? " (اختار Apple Silicon أو Intel تحت. نسخة الماك تجريبية.)" : "");
-    b.textContent = "⬇ نزّل APL لـ " + NAMES[os];
+    b.innerHTML = ICO_DOWN + " نزّل APL لـ " + NAMES[os];
     b.href = os === "mac" ? "#download" : LINKS[os];
     document.getElementById("dlSub").textContent = "نسخة " + NAMES[os] + " هي الأنسب لجهازك.";
   } else {
     d.innerHTML = "إنت على <b>" + NAMES[os] + "</b>، ومفيش ملف تنفيذي له. جرّب الملعب من المتصفح.";
-    b.textContent = "▶ افتح الملعب";
+    b.innerHTML = ICO_PLAY + " افتح الملعب";
     b.href = "playground/";
   }
 

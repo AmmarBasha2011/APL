@@ -76,6 +76,25 @@ check("README فيه تحذير التوقيع", "مش موقّعة" in readme, 
 check("README فيه خطوات التأكد من البصمة",
       "SHA256SUMS.txt" in readme and "Get-FileHash" in readme and "sha256sum" in readme and "shasum -a 256" in readme)
 
+# --- كل أيقونة في الصفحة SVG، مفيش حرف إيموجي بيعتمد على خط مش موجود -------------
+EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2300-\u23FF\u2B00-\u2BFF\u25A0-\u25FF\uFE0F]")
+leftovers = sorted(set(EMOJI.findall(page)))
+check("مفيش إيموجي في الصفحة كلها", not leftovers, [(c, hex(ord(c))) for c in leftovers])
+
+ics = re.findall(r'<span class="ic">(.*?)</span>', page, re.S)
+check("كل كروت المميزات ليها أيقونة", len(ics) == 12, len(ics))
+check("أيقونات الكروت SVG جوه الصفحة",
+      all(b.strip().startswith("<svg") and b.strip().endswith("</svg>") for b in ics), ics)
+check("كل أيقونة كارت ليها aria-label", all("aria-label" in b for b in ics), ics)
+
+head = re.search(r'<h3[^>]*>(.*?)</h3>', section, re.S)
+check("عنوان التحذير ليه أيقونة SVG", head is not None and "<svg" in head.group(1) and "aria-label" in head.group(1),
+      head.group(1) if head else "مفيش عنوان")
+
+js = page[page.find("<script>"):]
+check("زراير التنزيل والملعب بتستخدم SVG مش حرف", "⬇" not in js and "▶" not in js and js.count("ICO_") >= 2, js[:400])
+
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} فشل: " + ", ".join(FAILURES))
