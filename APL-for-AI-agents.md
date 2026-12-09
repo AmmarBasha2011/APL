@@ -375,7 +375,9 @@ Run with `عمار شغل main.apl`.
 
 ## 9. Tests
 
-Test files are named `اختبار_*.apl` (or `test_*.apl`, `*_اختبار.apl`, `*_test.apl`). Each function named `اختبار_*` (or `test_*`) is a test. It passes if it finishes without an error. Helpers are available in the file with no import: `تأكد`, `تأكد_يساوي(الفعلي, المتوقع)`, `تأكد_مختلف(أ, ب)`, `تأكد_خطأ(دالة, نوع)`, `تأكد_قريب(أ, ب)`, `تأكد_فيه(عنصر, مجموعة)`.
+Test files are named `اختبار_*.apl` (or `test_*.apl`, `*_اختبار.apl`, `*_test.apl`). Each function named `اختبار_*` (or `test_*`) is a test. It passes if it finishes without an error. Helpers are available in the file with no import: `تأكد`, `تأكد_يساوي(الفعلي, المتوقع)`, `تأكد_مختلف(أ, ب)`, `تأكد_خطأ(دالة, نوع)`, `تأكد_قريب(أ, ب)`, `تأكد_فيه(عنصر, مجموعة)`, `تأكد_يرفع(دالة, نص)`, `تخطى(السبب)`, `متوقع_يفشل(دالة, السبب)`.
+
+`تخطى("السبب")` marks the test skipped instead of failing it, and the run reports it as `اتخطى`. `متوقع_يفشل(دالة)` runs a callable whose failure is expected: the test counts as an expected failure (`فشل متوقع`) when it raises, and fails when it does not. Neither one changes the exit code of the run; a real failure still does.
 
 `اختبار_حساب.apl`:
 
