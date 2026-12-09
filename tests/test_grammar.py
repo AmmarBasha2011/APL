@@ -43,7 +43,7 @@ for r in rx:
     except re.error as e:
         check("regex compiles: " + r[:40] + " " + str(e), False)
 words = " ".join(rx)
-for w in ["دالة", "لو", "طالما", "استورد", "صواب", "اطبع", "ذات", "دالة_إنشاء", "تقسيم"]:
+for w in ["دالة", "لو", "طالما", "استورد", "صواب", "اطبع", "ذات", "دالة_إنشاء", "تقسيم", "ارفع"]:
     check("covers " + w, w in words)
 before = GRAMMAR.read_text(encoding="utf-8")
 subprocess.run([sys.executable, str(ROOT / "tools/build_grammar.py")], check=True, stdout=subprocess.DEVNULL)

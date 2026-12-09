@@ -24,6 +24,8 @@ CASES = [
     ("wrong argument count", 'دالة ف(أ):\n  ارجع أ\nاطبع(ف(1,2))\n', ["بتاخد 1 قيمة بس"]),
     ("typo in a language builtin word", 'اطبع(طولل([1]))\n', ["هل تقصد: طول"]),
     ("typo in a standard module", 'استورد jsn\n', ["هل تقصد: json"]),
+    ("ارفع بيطلع نفس خطأ raise", 'ارفع ValueError("س")\n', ["APL-ValueError", "خطأ في القيمة: س"]),
+    ("ارفع من غير وسيط بيعيد نفس الخطأ", 'حاول:\n    ارفع ValueError("الأول")\nامسك مثل خطأ_ما:\n    ارفع\n', ["APL-ValueError", "خطأ في القيمة: الأول"]),
     ("typo in a name imported from a module", 'من json استورد dupms\n', ["هل تقصد: dumps"]),
 ]
 

@@ -205,12 +205,14 @@ Constants: `ط` pi, `ه` e, `تاو` tau, `لانهائي_موجب` inf.
     اطبع("خلصنا")
 
 حاول:
-    raise ValueError("قيمة غلط")
+    ارفع ValueError("قيمة غلط")
 امسك (ValueError, KeyError) مثل e:
     اطبع("ممسوك:", e)
 ```
 
-`حاول` = try, `امسك X مثل e` = except X as e, `أخيراً` = finally. To raise an error write the Python `raise` (there is no Arabic word). Do not use a bare name like `خطأ` as the exception variable name: `خطأ` means False. Pick another name (`e`, `ع`, `خطأ_ما`).
+`ارفع` is `raise`, with or without an exception: `ارفع ValueError("قيمة غلط")` raises one, and a bare `ارفع` inside `امسك` re-raises the error that was caught. The Python `raise` works as well.
+
+`حاول` = try, `امسك X مثل e` = except X as e, `أخيراً` = finally, `ارفع` = raise. Do not use a bare name like `خطأ` as the exception variable name: `خطأ` means False. Pick another name (`e`, `ع`, `خطأ_ما`).
 
 Uncaught errors stop the program, go to **stderr**, are in Arabic and give the file, line and column plus a hint. Exit code is 1.
 
@@ -272,7 +274,7 @@ Another APL file in the same project: `استورد "مساعد.apl"`. This brin
 
 ## 4. Mistakes agents make (read this list)
 
-1. **Inventing Arabic words.** If you are not sure a word exists, use the Python word. `ارفع`, `اطلق`, `نوع(x)` do NOT exist. Raise with `raise`; type with `type(x)`; sort with `sorted`, sum with `sum`.
+1. **Inventing Arabic words.** If you are not sure a word exists, use the Python word. `اطلق` and `نوع(x)` do NOT exist. Type with `type(x)`; sort with `sorted`, sum with `sum`. (`ارفع` does exist: it is `raise`.)
 2. **Ternary and dict comprehensions.** Use `a if c else b` and `{k: v for k, v in ...}` with Python's `for` and `if`. The Arabic comprehension form (`لكل ... لو`) works for lists only.
 3. **`مجموعة` is a tuple.** A set is `مصفوفة(...)` or `set(...)`.
 4. **Reusing `خطأ`** as a variable (it is False). Reusing `ط`, `ه` (pi, e) as variable names also breaks math.
