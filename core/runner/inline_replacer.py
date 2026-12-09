@@ -7,7 +7,7 @@ from core.runner import regex_cache as re
 from core.runner.patterns import (
     TYPE_ALIASES, _TYPE_PATTERN, _INLINE_FUNCS, _INLINE_FUNC_PATTERN,
     _METHOD_ALIASES, _METHOD_PATTERN, _ATTRIBUTE_ALIASES, _ATTRIBUTE_PATTERN, _TYPE_NAMES, _CONSTANTS, _CONSTANT_PATTERN,
-    _LOGICAL_PATTERNS, _KW_ALIASES, _IO_ALIASES, _IO_PATTERN
+    _LOGICAL_PATTERNS, _KW_ALIASES, _KW_ALIASES_CALL, _IO_ALIASES, _IO_PATTERN
 )
 from core.libraries.registry import ENTRIES, module, substitute_all
 
@@ -381,7 +381,11 @@ def _inline_replace(text: str) -> str:
         text = pat.sub(repl, text)
 
     for ar, en in _KW_ALIASES.items():
-        text = re.sub(rf"(?<!\w){ar}(?=\s*=)", en, text)
+        text = re.sub(rf"(?<!\w){ar}(?=\s*=(?!=))", en, text)
+    # حجج النداءات الشائعة: بتترجم بس بعد ( أو , عشان متغيّر بنفس الاسم يفضل سليم.
+    for ar, en in _KW_ALIASES_CALL.items():
+        text = re.sub(rf"(?<=[,(])(\s*){ar}(?=\s*=(?!=))",
+                      lambda m, en=en: m.group(1) + en, text)
 
     text = re.sub(r"(?<!\w)سهم\s+(.+?):\s*(.+)", lambda m: f"lambda {m.group(1)}: {m.group(2)}", text)
     text = re.sub(r"(.+?)\sإذا\s(.+?)\sوالا\s(.+)", r"\1 if \2 else \3", text)
