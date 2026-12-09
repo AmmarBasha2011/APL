@@ -855,7 +855,79 @@ def _prune_stale_dist_infos(folder=None):
     return sorted(removed)
 
 
-def _install_python_deps(requires):
+_SHADOW_IGNORED = {'test'}   # many packages ship a stray top-level "test": not a shadow worth a skip
+
+
+def _dist_top_levels(meta):
+    """Top-level import names a dist-info says it installs."""
+    tops = set()
+    top_file = meta / 'top_level.txt'
+    if top_file.is_file():
+        tops |= {line.strip() for line in top_file.read_text(errors='ignore').splitlines() if line.strip()}
+    if not tops:
+        record = meta / 'RECORD'
+        if record.is_file():
+            for line in record.read_text(errors='ignore').splitlines():
+                path = line.split(',', 1)[0].strip()
+                head = path.split('/', 1)[0]
+                if not head or head.startswith(('.', '..')) or head.endswith(('.dist-info', '.egg-info')):
+                    continue
+                tops.add(head[:-3] if head.endswith('.py') else head)
+    return tops
+
+
+def _quarantine_stdlib_shadows(folder=None, owner=None):
+    """Move aside a dist whose top-level module has a standard-library name.
+
+    A package named like a stdlib module (enum34 ships `enum`, argparse ships
+    `argparse`) wins on sys.path and breaks Python itself, not only the
+    library that wanted it. It is a dependency pip pulled in, so it can only
+    be found after pip ran: the files and the dist-info move to a `quarantine`
+    folder beside the packages folder, and one warning names the dist and the
+    module it would have shadowed. The install itself carries on.
+
+    A folder without __init__.py is a namespace portion and never beats the
+    stdlib package, so it is left alone. Returns [(dist, module), ...].
+    """
+    import shutil
+    if folder is None:
+        from core import pyenv
+        root = pyenv.site_dir()
+    else:
+        root = Path(folder)
+    if not root.is_dir():
+        return []
+    stdlib = set(getattr(sys, 'stdlib_module_names', ())) - _SHADOW_IGNORED
+    moved = []
+    for meta in sorted(root.iterdir()):
+        if not meta.is_dir() or not _DIST_METADATA.match(meta.name) or not meta.name.endswith('.dist-info'):
+            continue
+        hits = []
+        for top in sorted(_dist_top_levels(meta) & stdlib):
+            as_dir, as_file = root / top, root / (top + '.py')
+            if (as_dir.is_dir() and (as_dir / '__init__.py').is_file()) or as_file.is_file():
+                hits.append(top)
+        if not hits:
+            continue
+        target = root.parent / 'quarantine'
+        target.mkdir(exist_ok=True)
+        for top in hits:
+            for source in (root / top, root / (top + '.py')):
+                if source.exists():
+                    destination = target / (source.name + '-' + meta.name.rsplit('.', 1)[0])
+                    shutil.rmtree(destination, ignore_errors=True) if destination.is_dir() else None
+                    shutil.move(str(source), str(destination))
+            moved.append((meta.name.rsplit('.', 1)[0], top))
+        destination = target / meta.name
+        shutil.rmtree(destination, ignore_errors=True)
+        shutil.move(str(meta), str(destination))
+        where = f'مكتبة {owner}: ' if owner else ''
+        print(f'  تحذير: {where}الحزمة {meta.name.rsplit(".", 1)[0]} اسمها زي وحدة من مكتبة Python القياسية '
+              f'({"، ".join(hits)}) فاتشالت من الطريق عشان ما تكسرش Python', file=sys.stderr)
+    return moved
+
+
+def _install_python_deps(requires, owner=None):
     """Install a library's Python packages.
 
     Returns the requirements that are still missing: an empty list means every
@@ -912,6 +984,7 @@ def _install_python_deps(requires):
     stale = _prune_stale_dist_infos()
     if stale:
         print('  شلت بيانات نسخة قديمة: ' + '، '.join(stale))
+    _quarantine_stdlib_shadows(owner=owner)
     return []
 
 
@@ -1081,7 +1154,7 @@ def _install_from_folder(source, name_hint=None, origin=None, deps=True, collect
             # Several libraries in one command share one pip run at the end.
             collect.extend(requires)
         elif deps:
-            missing_deps = _install_python_deps(requires)
+            missing_deps = _install_python_deps(requires, owner=name)
         else:
             # Installing packages is the user's decision, not a side effect of
             # installing a library: say the command, or offer the flag.
