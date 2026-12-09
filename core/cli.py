@@ -194,8 +194,10 @@ def _configure_console():
             pass
     # The Windows console draws Arabic reversed and unjoined: lay it out
     # ourselves when stdout is a console (files and pipes are left alone).
-    from core.console_bidi import install
+    from core.console_bidi import install, install_digits
     install()
+    # الأرقام الهندية في الخرج لو المستخدم طلبها بـ APL_DIGITS=ar.
+    install_digits()
 
 
 #: الأسماء الرسمية للأوامر (app-store، docgen، ...) بتشتغل مكتوبة زي ما هي،
