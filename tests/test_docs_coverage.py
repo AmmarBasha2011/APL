@@ -7,7 +7,9 @@ Usage:  python tests/test_docs_coverage.py
 """
 from __future__ import annotations
 
+import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -64,6 +66,31 @@ missing_windows = [command for command in windows
                    if not any(alias in help_text for alias in by_command[command])]
 check(f"كل النوافذ ({len(windows)}) في قسم النوافذ", not missing_windows, missing_windows)
 check("في قسم اسمه النوافذ", "النوافذ" in help_text, help_text[-600:])
+
+# --- أرقام المكتبات بتتولّد من الكتالوج، مش بتتكتب بالإيد -----------------------
+catalog = json.loads((ROOT / "data" / "libraries.json").read_text(encoding="utf-8"))
+count = len(catalog)
+marked = re.compile(r"<!--[^>]+-->.*?<!--/[^>]+-->", re.S)
+
+generated = subprocess.run([sys.executable, str(ROOT / "tools" / "build_doc_facts.py"), "--check"],
+                           capture_output=True, text=True, encoding="utf-8", env=env)
+check("أرقام التوثيق مطابقة للكتالوج", generated.returncode == 0,
+      (generated.stdout or "") + (generated.stderr or ""))
+
+for rel in ("README.md", "APL-for-AI-agents.md", "editors/lsp/README.md"):
+    text = (ROOT / rel).read_text(encoding="utf-8")
+    spans = re.findall(r"<!--عدد_المكتبات-->(.*?)<!--/عدد_المكتبات-->", text, re.S)
+    check(f"{rel}: عدد المكتبات جاي من الكتالوج", bool(spans) and all(s.strip() == str(count) for s in spans), spans)
+
+hand = [ROOT / "README.md", ROOT / "APL-for-AI-agents.md", ROOT / "editors/lsp/README.md"]
+hand += sorted((ROOT / "docs").glob("*.md")) + sorted((ROOT / "docs" / "tutorials").glob("*.md"))
+written_by_hand = []
+for doc in hand:
+    if not doc.exists():
+        continue
+    for hit in re.finditer(r"\d{3,}\s*(?:مكتبة|ريبو)|\(\d+\s+of them", marked.sub("", doc.read_text(encoding="utf-8"))):
+        written_by_hand.append(f"{doc.name}: {hit.group(0)}")
+check("مفيش عدد مكتبات مكتوب بالإيد في التوثيق", not written_by_hand, written_by_hand)
 
 print()
 print(f"{len(FAILURES)} فشل" if FAILURES else "كله نجح")
