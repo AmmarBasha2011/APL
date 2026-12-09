@@ -115,6 +115,60 @@ check("البرنامج مش بيكسر حاجة", "Traceback" not in clean(done
 done = run_cli("مساعدة")
 check("ارفع مذكور في المساعدة", "ارفع" in clean(done.stdout), clean(done.stdout)[-600:])
 
+# تخطي وفشل متوقع
+skip_folder = work / "تخطي"
+skip_folder.mkdir()
+(skip_folder / "اختبار_تخطي.apl").write_text('''دالة تفشل():
+    ارفع ValueError("باظت")
+
+دالة سليمة():
+    ارجع 1
+
+دالة اختبار_متخطى():
+    تخطى("لسه مش جاهز")
+
+دالة اختبار_فشل_متوقع():
+    متوقع_يفشل(تفشل)
+
+دالة اختبار_نجح_بدل_ما_يفشل():
+    متوقع_يفشل(سليمة)
+
+دالة اختبار_عادي():
+    تأكد_يساوي(1 + 1, 2)
+''', encoding="utf-8")
+
+done = run_cli("اختبار", str(skip_folder))
+text = clean(done.stdout)
+check("تخطى بيتخطى من غير فشل وبيتحسب في التقرير",
+      "اتخطى — لسه مش جاهز" in text and "نجح 1، فشل 1، اتخطى 1، فشل متوقع 1" in text, text[-700:])
+check("متوقع_يفشل بيفشل لو الاختبار نجح", "نجح_بدل_ما_يفشل" in text, text[-700:])
+check("التشغيل بيرجع 1 لما فيه فشل حقيقي", done.returncode == 1, done.returncode)
+
+done = run_cli("اختبار", str(skip_folder), "--مرشح", "فشل_متوقع")
+check("اختبار فشل متوقع لوحده بيعدي بكود صفر",
+      done.returncode == 0 and "فشل متوقع 1" in clean(done.stdout), clean(done.stdout)[-400:])
+
+done = run_cli("اختبار", str(skip_folder), "--مرشح", "متخطى")
+check("اختبار متخطى لوحده بيعدي بكود صفر",
+      done.returncode == 0 and "اتخطى 1" in clean(done.stdout), clean(done.stdout)[-400:])
+
+done = run_cli("اختبار", str(skip_folder), "--json")
+try:
+    data = json.loads(done.stdout)
+except json.JSONDecodeError:
+    data = None
+check("--json فيه عدّ المتخطى والفشل المتوقع",
+      isinstance(data, dict) and data.get("skipped") == 1 and data.get("xfailed") == 1, done.stdout[:400])
+if isinstance(data, dict):
+    status = {t["name"]: t["status"] for t in data["files"][0]["tests"]}
+    check("--json بيقول حالة كل اختبار", status.get("اختبار_متخطى") == "skipped"
+          and status.get("اختبار_فشل_متوقع") == "xfail"
+          and status.get("اختبار_نجح_بدل_ما_يفشل") == "failed", status)
+
+from core.cli import _SIMPLE_HELP
+check("مساعدة الأمر بتقول تخطى ومتوقع_يفشل",
+      "تخطى" in _SIMPLE_HELP["test"] and "متوقع_يفشل" in _SIMPLE_HELP["test"], _SIMPLE_HELP["test"])
+
 print()
 print(f"{len(FAILURES)} فشل" if FAILURES else "كله نجح")
 raise SystemExit(1 if FAILURES else 0)

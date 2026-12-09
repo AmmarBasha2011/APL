@@ -99,7 +99,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 117528
+      "bytes": 117683
     },
     {
       "path": "core/console_bidi.py",
@@ -323,7 +323,7 @@
     },
     {
       "path": "core/testing.py",
-      "bytes": 9015
+      "bytes": 11633
     },
     {
       "path": "core/watch.py",
@@ -354,6 +354,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 981848,
-  "sha256": "fb2daac13c89a27e1da3ebfc47a1226a4517be35c9ea414a059054052f5206dc"
+  "total_bytes": 984621,
+  "sha256": "0c3ca1d75842dfa2d01cb58ebc5c9d4f6d755f861ce6c43d3f211eb522f91726"
 }

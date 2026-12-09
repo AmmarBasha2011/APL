@@ -8,6 +8,8 @@
     تأكد_يساوي(الفعلي, المتوقع)   تأكد_مختلف(أ, ب)   تأكد_خطأ(دالة)
     تأكد_قريب(أ, ب, فرق=1e-9)    تأكد_فيه(عنصر, مجموعة)
     تأكد_يرفع(دالة, نص=None, نوع=Exception)   لازم ترفع خطأ، ولو النص اتحدد لازم يكون جواه
+    تخطى(السبب='')                الاختبار بيتخطى من غير فشل، وبيتحسب في التقرير
+    متوقع_يفشل(دالة, السبب=None)   الفشل متوقع: لو دالة فشلت الاختبار يعدي، ولو نجحت يبقى فشل
 """
 import json
 import sys
@@ -19,6 +21,14 @@ from core.runner.source import read_source
 PREFIXES = ('اختبار_', 'test_')
 FILE_PREFIXES = ('اختبار_', 'test_')
 FILE_SUFFIXES = ('_اختبار', '_test')
+
+
+class SkipTest(Exception):
+    """اتخطى: الاختبار اتخطى عن قصد، وبيتحسب في التقرير على إنه متخطى."""
+
+
+class ExpectedFailure(Exception):
+    """متوقع_يفشل: الاختبار فشل زي ما كان متوقع، فمش فشل حقيقي."""
 
 
 def is_test_file(path: Path) -> bool:
@@ -74,7 +84,20 @@ def _helpers():
         if عنصر not in مجموعة:
             raise AssertionError(f'{عنصر!r} مش موجود في {مجموعة!r}')
 
-    return {k: v for k, v in locals().items() if k.startswith('تأكد_')}
+    def تخطى(السبب=''):
+        raise SkipTest(السبب or 'اتخطى')
+
+    def متوقع_يفشل(دالة, السبب=None):
+        try:
+            دالة()
+        except SkipTest:
+            raise
+        except Exception as خطأ:
+            raise ExpectedFailure(السبب or str(خطأ) or type(خطأ).__name__) from None
+        raise AssertionError('الاختبار ده كان متوقع يفشل لكنه نجح')
+
+    return {k: v for k, v in locals().items()
+            if k.startswith('تأكد_') or k in ('تخطى', 'متوقع_يفشل')}
 
 
 def _line_of(error, compilation, filename):
@@ -126,6 +149,18 @@ def run_file(path: Path, verbose=False, out=print, pattern=None):
         start = time.perf_counter()
         try:
             func()
+        except SkipTest as خطأ:
+            ms = (time.perf_counter() - start) * 1000
+            msg = str(خطأ) or 'اتخطى'
+            out(f'  - {name}: اتخطى — {msg}')
+            records.append({'name': name, 'ok': True, 'status': 'skipped', 'ms': round(ms, 1),
+                            'message': msg})
+        except ExpectedFailure as خطأ:
+            ms = (time.perf_counter() - start) * 1000
+            msg = str(خطأ) or 'فشل متوقع'
+            out(f'  ~ {name}: فشل متوقع — {msg}')
+            records.append({'name': name, 'ok': True, 'status': 'xfail', 'ms': round(ms, 1),
+                            'message': msg})
         except Exception as error:
             failed += 1
             ms = (time.perf_counter() - start) * 1000
@@ -133,19 +168,26 @@ def run_file(path: Path, verbose=False, out=print, pattern=None):
             where = f' (سطر {line})' if line else ''
             msg = str(error) or ('التأكد فشل' if isinstance(error, AssertionError) else type(error).__name__)
             out(f'  ✗ {name}{where}: {msg}')
-            records.append({'name': name, 'ok': False, 'ms': round(ms, 1), 'message': msg,
-                            'line': line})
+            records.append({'name': name, 'ok': False, 'status': 'failed', 'ms': round(ms, 1),
+                            'message': msg, 'line': line})
             if verbose:
                 traceback.print_exc()
         else:
             passed += 1
             ms = (time.perf_counter() - start) * 1000
-            records.append({'name': name, 'ok': True, 'ms': round(ms, 1), 'message': ''})
+            records.append({'name': name, 'ok': True, 'status': 'ok', 'ms': round(ms, 1), 'message': ''})
             if verbose:
                 out(f'  ✓ {name} ({ms:.1f} ms)')
     if not tests:
         out(f'  تنبيه: مفيش دوال اختبار في {path} (اسمها لازم يبدأ بـ اختبار_ أو test_)')
-    out(f'{"✓" if not failed else "✗"} {path}: نجح {passed}، فشل {failed}')
+    counts = ''
+    skipped = sum(1 for r in records if r['status'] == 'skipped')
+    xfailed = sum(1 for r in records if r['status'] == 'xfail')
+    if skipped:
+        counts += f'، اتخطى {skipped}'
+    if xfailed:
+        counts += f'، فشل متوقع {xfailed}'
+    out(f'{"✓" if not failed else "✗"} {path}: نجح {passed}، فشل {failed}{counts}')
     sys.path[:] = old_path
     return passed, failed, records
 
@@ -173,7 +215,7 @@ def main(args):
         else:
             print(message, file=sys.stderr)
         return 1
-    total_pass = total_fail = 0
+    total_pass = total_fail = total_skip = total_xfail = 0
     report = []
     slowest = (-1.0, '')
     # في وضع --json المخرَج لازم يفضل JSON صافي، فالتفاصيل بتتكتب على stderr.
@@ -182,7 +224,12 @@ def main(args):
         p, f, records = run_file(file, verbose=verbose, pattern=pattern, out=sink)
         total_pass += p
         total_fail += f
-        report.append({'path': str(file), 'passed': p, 'failed': f, 'tests': records})
+        skipped = sum(1 for r in records if r['status'] == 'skipped')
+        xfailed = sum(1 for r in records if r['status'] == 'xfail')
+        total_skip += skipped
+        total_xfail += xfailed
+        report.append({'path': str(file), 'passed': p, 'failed': f,
+                       'skipped': skipped, 'xfailed': xfailed, 'tests': records})
         for record in records:
             if record['ms'] > slowest[0]:
                 slowest = (record['ms'], record['name'])
@@ -191,10 +238,16 @@ def main(args):
         # عربي، وده بيكسر JSON لأي أداة بتقراه. القيم نفسها بتفضل عربية لما
         # الأداة تفك الترميز.
         print(json.dumps({'files': report, 'passed': total_pass, 'failed': total_fail,
+                          'skipped': total_skip, 'xfailed': total_xfail,
                           'slowest': {'name': slowest[1], 'ms': slowest[0]}},
                          ensure_ascii=True, indent=2), file=sys.__stdout__)
         return 1 if total_fail else 0
-    print(f'\nالنتيجة: {total_pass} نجح، {total_fail} فشل، في {len(files)} ملف')
+    counts = ''
+    if total_skip:
+        counts += f'، اتخطى {total_skip}'
+    if total_xfail:
+        counts += f'، فشل متوقع {total_xfail}'
+    print(f'\nالنتيجة: {total_pass} نجح، {total_fail} فشل{counts}، في {len(files)} ملف')
     if slowest[1]:
         print(f'أبطأ اختبار: {slowest[1]} ({slowest[0]:.1f} ms)')
     return 1 if total_fail else 0
