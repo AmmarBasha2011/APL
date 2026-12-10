@@ -107,9 +107,15 @@ check("AUR: المصدر هو أرشيف الإصدار من GitHub",
       f"https://github.com/AmmarBasha2011/APL/archive/refs/tags/v$pkgver.tar.gz" in pkg_text,
       pkg_text)
 check("AUR: البصمة هي بصمة أرشيف المصدر", f"sha256sums=('{source_sha}')" in pkg_text, pkg_text)
-check("AUR: بيبني الملف التنفيذي من المصدر", "python tools/build_exe.py" in pkg_text, pkg_text)
+check("AUR: بيثبّت الشجرة وبيشغّلها على بايثون النظام",
+      'cp -a apl.py core data assets "$pkgdir/usr/lib/apl/"' in pkg_text
+      and 'exec python /usr/lib/apl/apl.py' in pkg_text, pkg_text)
+check("AUR: depends على python ومفيش PyInstaller",
+      "depends=('python')" in pkg_text and "pyinstaller" not in pkg_text.lower(), pkg_text)
 check("AUR: بينصّب apl و عمار",
       '"$pkgdir/usr/bin/apl"' in pkg_text and '"$pkgdir/usr/bin/عمار"' in pkg_text, pkg_text)
+check("AUR: بيكتب رقم الإصدار في الشجرة المثبّتة",
+      '"$pkgdir/usr/lib/apl/core/release_tag.py"' in pkg_text, pkg_text)
 check("AUR: الترخيص والترخيص المرفق",
       "custom:PSF-2.0" in pkg_text and "/usr/share/licenses/$pkgname/LICENSE" in pkg_text,
       pkg_text)

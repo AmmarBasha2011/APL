@@ -24,19 +24,24 @@ python3 tools/make_package_manifests.py --إصدار 1.2.3 --بصمات SHA256SU
 |---|---|---|
 | `winget/AmmarBasha.APL.yaml` | ويندوز | ملف singleton: مثبّت Inno، لمستخدم واحد، ببصمة `APL-Setup-<إصدار>.exe` |
 | `homebrew/Casks/apl.rb` | ماك | cask بيختار حزمة `arm64` أو `intel` ببصمتها، وبيتشال بـ`pkgutil` |
-| `aur/PKGBUILD` و`.SRCINFO` | Arch | اسم الحزمة `apl-lang` (الاسم `apl` محجوز على AUR لـGNU APL)، بيبني من أرشيف المصدر بـ`tools/build_exe.py` وبينصّب `apl` و`عمار`، وبيقول `conflicts=('apl')` لأن الاتنين بيملكوا `/usr/bin/apl` |
+| `aur/PKGBUILD` و`.SRCINFO` | Arch | اسم الحزمة `apl-lang` (الاسم `apl` محجوز على AUR لـGNU APL)، بينصّب الشجرة في `/usr/lib/apl` وأمرين `apl` و`عمار` بيشغّلوا بايثون النظام، وبيقول `conflicts=('apl')` لأن الاتنين بيملكوا `/usr/bin/apl` |
 
 الأداة بترفض إصدار مش مفهوم، وبترفض لو البصمات ناقصة (وبتقول اسم الملف الناقص).
 ملف AUR مش بيتولّد لو بصمة أرشيف المصدر مش معروفة، لأن `PKGBUILD` ببصمة مزيفة
 أسوأ من مفيش ملف.
+
+حزمة Arch بتشتغل على بايثون النظام (`depends=('python')`) ومش بتجمّد مفسّر جواها:
+PyInstaller مش في مستودعات Arch، وبناء بيحتاج نت جوه `build()` بيفشل في chroot نضيف،
+وتجميد المفسّر جوه حزمة Arch عكس عرف التوزيعة. ملفات winget وHomebrew لسه بتشاور على
+المثبّتات المجمّدة (exe وpkg) زي ما هي.
 
 ## التجربة في CI
 
 `.github/workflows/manifests.yml` بيولّد الملفات التلاتة من نفس الأداة وبيجرّبهم:
 
 - **Arch**: بينصّب الحزمة بـ`makepkg` جوه حاوية `archlinux`، وبعدين بيشغّل `apl نسخة`.
-  الأرشيف اللي بيتجرّب هو نفس الشجرة اللي في الـcheckout (مش وسم منشور)، فـ`build()` و
-  `package()` والملف التنفيذي اللي بينصّب بيتجرّبوا فعلاً.
+  الأرشيف اللي بيتجرّب هو نفس الشجرة اللي في الـcheckout (مش وسم منشور)، فـ`package()`
+  والأمرين اللي بينصّبوا بيتجرّبوا فعلاً.
 - **ويندوز**: `winget validate` على ملف winget.
 - **ماك**: الـcask بيتحط في tap محلي و`brew audit --cask` بيفحصه.
 

@@ -136,35 +136,35 @@ end
 
 
 def aur_pkgbuild(version, source_sha, base):
+    # الحزمة بتشتغل على بايثون النظام زي أي حزمة Arch، مش ملف تنفيذي مجمّد:
+    # PyInstaller مش في مستودعات Arch، وبناء بيحتاج نت جوه build() بيفشل في
+    # chroot نضيف، وتجميد المفسّر جوه حزمة Arch عكس عرف التوزيعة.
     return f"""# تم توليده بـtools/make_package_manifests.py — متعدّلش بالإيد
 pkgname=apl-lang
 pkgver={version}
 pkgrel=1
 pkgdesc="{SHORT_DESC}"
-arch=('x86_64' 'aarch64')
+arch=('any')
 url="{HOME}"
 license=('custom:{LICENSE_ID}')
 # الاسم على AUR «apl» محجوز لحزمة GNU APL، فالحزمة هنا «apl-lang». والأمرين
 # apl و عمار اللي جوه الحزمة بيتعارضوا مع /usr/bin/apl بتاع GNU APL، فبنقولها صريح.
 conflicts=('apl')
-depends=('glibc')
-makedepends=('python' 'python-pyinstaller')
+depends=('python')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/{REPO}/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('{source_sha}')
 
-build() {{
-  cd "APL-$pkgver"
-  printf 'TAG = "v%s"\\n' "$pkgver" > core/release_tag.py
-  python tools/build_exe.py
-}}
-
 package() {{
   cd "APL-$pkgver"
-  install -Dm755 dist/apl "$pkgdir/usr/lib/apl/apl"
-  ln -s /usr/lib/apl/apl "$pkgdir/usr/bin/apl"
-  ln -s /usr/lib/apl/apl "$pkgdir/usr/bin/عمار"
+  install -d "$pkgdir/usr/lib/apl"
+  cp -a apl.py core data assets "$pkgdir/usr/lib/apl/"
+  printf 'TAG = "v%s"\\n' "$pkgver" > "$pkgdir/usr/lib/apl/core/release_tag.py"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 NOTICE "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+  install -d "$pkgdir/usr/bin"
+  printf '#!/bin/sh\\nexec python /usr/lib/apl/apl.py "$@"\\n' > "$pkgdir/usr/bin/apl"
+  chmod 755 "$pkgdir/usr/bin/apl"
+  ln -s apl "$pkgdir/usr/bin/عمار"
 }}
 """
 
@@ -175,13 +175,11 @@ def aur_srcinfo(version, source_sha):
 	pkgver = {version}
 	pkgrel = 1
 	url = {HOME}
-	arch = x86_64
-	arch = aarch64
+	arch = any
 	license = custom:{LICENSE_ID}
-	makedepends = python
-	makedepends = python-pyinstaller
-	depends = glibc
-	source = apl-{version}.tar.gz::https://github.com/{REPO}/archive/refs/tags/v{version}.tar.gz
+	conflicts = apl
+	depends = python
+	source = apl-lang-{version}.tar.gz::https://github.com/{REPO}/archive/refs/tags/v{version}.tar.gz
 	sha256sums = {source_sha}
 
 pkgname = apl-lang

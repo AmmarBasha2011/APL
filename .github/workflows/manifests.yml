@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: تجهيز الأدوات
         run: |
-          pacman -Syu --noconfirm --needed python git base-devel tk python-pyinstaller
+          pacman -Syu --noconfirm --needed python git base-devel
       - name: توليد ملف AUR من نفس الشجرة
         run: |
           set -eu
@@ -79,17 +79,15 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: توليد ملف winget
-        shell: pwsh
+        shell: bash
         run: |
-          $ver = $env:VERSION
-          $lines = @(
-            ("0" * 64) + "  APL-Setup-$ver.exe",
-            ("0" * 64) + "  APL-$ver-macos-arm64.pkg",
-            ("0" * 64) + "  APL-$ver-macos-intel.pkg"
-          )
-          Set-Content -Path sums.txt -Value $lines -Encoding utf8
-          python tools/make_package_manifests.py --version $ver --sums sums.txt --out out
-          Get-Content out/winget/AmmarBasha.APL.yaml -Encoding utf8 | Select-Object -First 8
+          set -eu
+          ver="$VERSION"
+          for name in "APL-Setup-$ver.exe" "APL-$ver-macos-arm64.pkg" "APL-$ver-macos-intel.pkg"; do
+            printf '%064d  %s\n' 0 "$name" >> sums.txt
+          done
+          python tools/make_package_manifests.py --version "$ver" --sums sums.txt --out out
+          head -8 out/winget/AmmarBasha.APL.yaml
       - name: winget validate
         shell: pwsh
         run: |
@@ -120,4 +118,6 @@ jobs:
           tapdir="$(brew --repository)/Library/Taps/ammarbasha2011/homebrew-apl"
           mkdir -p "$tapdir/Casks"
           cp out/homebrew/Casks/apl.rb "$tapdir/Casks/apl.rb"
+          # tap محلي جديد مش موثوق عند brew، وaudit بيرفض يقرا منه قبل trust
+          brew trust --cask ammarbasha2011/apl/apl
           brew audit --cask ammarbasha2011/apl/apl
