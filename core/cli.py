@@ -64,6 +64,7 @@ ALIASES = {
     'تنسيق': 'format', 'نسّق': 'format', 'format': 'format',
     'مسار': 'path', 'المسار': 'path', 'path': 'path',
     'بلاغ': 'report', 'report': 'report',
+    'افحص-العطل': 'dissect', 'تشريح': 'dissect', 'dissect': 'dissect',
     'بناء': 'build', 'ابن': 'build', 'ابنِ': 'build', 'حزّم': 'build',
     'build': 'build', 'exe': 'build',
     'مشروع': 'project', 'مشاريع': 'project', 'project': 'project',
@@ -2264,6 +2265,31 @@ def _lesson(rest):
     return code or 0
 
 
+def _dissect(rest):
+    """عمار افحص-العطل: جلسة على آخر حالة وقت العطل."""
+    from core import crash
+    from core.runner.main import run_repl
+    from core.runner.runtime import _RUNTIME
+    from core.runner.cache import runtime_code
+    data = crash.load()
+    if not data:
+        return _error('مفيش عطل متسجّل. افحص-العطل بيفتح آخر حالة وقت عطل، والبلاغ بيسجّلها.')
+    print('العطل: %s: %s' % (data.get('type', '?'), data.get('message', '')))
+    print()
+    print(crash.state_text(data))
+    values, shown = crash.restore(data)
+    namespace = {'__name__': '__console__'}
+    exec(runtime_code(_RUNTIME), namespace)
+    namespace.update(values)
+    print()
+    if values:
+        print('رجعت بالجلسة: ' + '، '.join(sorted(values)))
+    if shown:
+        print('اتعرضت كنص بس (مش قيمة بترجع): ' + '، '.join(str(row.get('name')) for row in shown))
+    print('اكتب خروج للخروج.')
+    return run_repl(namespace)
+
+
 def _profile(rest):
     """عمار بروفايل ملف.apl [--أعلى 10] [--ذاكرة]"""
     from core.runner.execution import Compilation
@@ -2596,6 +2622,8 @@ _SIMPLE_HELP = {
                     "عمار حزمة-بداية --مكتبة <اسم> [مجلد] — مكتبة مسطّبة، برنامج شغال من كلماتها، واختبار",
     'report': ("عمار بلاغ — بلاغ عن خطأ في APL\n"
                "  عمار بلاغ                 يوري آخر خطأ ويسألك تبعت بلاغ ولا لأ"),
+    'dissect': ("عمار افحص-العطل — جلسة على آخر حالة وقت العطل\n"
+                "  عمار افحص-العطل           يوري المتغيرات وقت آخر عطل ويفتح طرفية فيها اللي يرجع منها"),
 }
 
 
@@ -2657,6 +2685,8 @@ def main(argv=None):
     if command == 'report':
         from core import crash
         return crash.run(argv)
+    if command == 'dissect':
+        return _dissect(argv)
     if command == 'check':
         return _check(argv)
     if command == 'transpile':

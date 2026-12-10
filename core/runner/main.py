@@ -93,6 +93,7 @@ def print_help():
     print("  عمار تنسيق مسار            تنسيق الكود (--كتابة يحفظ، --تحقق للـ CI، --فرق يعرض الفرق)")
     print("  عمار شغل ملف.apl --راقب    يعيد التشغيل كل ما الملف يتغير")
     print("  عمار بلاغ                  بلاغ عن آخر عطل (بيسألك قبل ما يفتح GitHub)")
+    print("  عمار افحص-العطل            طرفية على متغيرات آخر عطل")
     print("  عمار مسار ثبت              إضافة عمار للـ PATH")
     print("  عمار مشروع جديد <اسم>      مجلد مشروع جديد")
     print("  عمار مشروع من-وصف \"بوت بيرد على أسئلة\"   مشروع من وصف بالعربي (قواعد كلمات، مش نموذج لغوي)")
@@ -283,16 +284,20 @@ def _repl_learn(line):
         lines.append(chunk)
 
 
-def run_repl():
-    """Run interactive REPL"""
-    print("APL - لغة عمار البرمجية")
-    print("الطرفية التفاعلية — اكتب خروج (أو Ctrl+D) للخروج")
-    print("سطر بينتهي بـ ':' بيكمّل على أسطر لحد سطر فاضي.")
-    print()
+def run_repl(namespace=None):
+    """Run interactive REPL, optionally on a namespace that already has values."""
+    if namespace is None:
+        print("APL - لغة عمار البرمجية")
+        print("الطرفية التفاعلية — اكتب خروج (أو Ctrl+D) للخروج")
+        print("سطر بينتهي بـ ':' بيكمّل على أسطر لحد سطر فاضي.")
+        print()
+        namespace = {"__name__": "__console__"}
 
     # One shared namespace for the whole session, so variables survive between
     # lines (and the runtime prologue is executed only once).
-    _namespace = {"__name__": "__console__"}
+    _namespace = namespace
+    if "__name__" not in _namespace:
+        _namespace["__name__"] = "__console__"
     exec(_RUNTIME, _namespace)
     from core.runner.interactive import configure, evaluate
     configure(_namespace)
