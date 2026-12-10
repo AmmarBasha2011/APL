@@ -8,7 +8,7 @@ name: Anchore Grype vulnerability scan
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "ci/grype-gate" ]
   workflow_dispatch:
 
 permissions:
