@@ -351,7 +351,7 @@
     },
     {
       "path": "core/safety.py",
-      "bytes": 9606
+      "bytes": 9942
     },
     {
       "path": "core/sandbox.py",
@@ -418,6 +418,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1262480,
-  "sha256": "e586386f3ffbde04a89f8945cfea9be5b5c724c3613563f0c209a764f4d6b395"
+  "total_bytes": 1262816,
+  "sha256": "d4d31d18380746de8dbdfc0e4846a617fd363d9706f8866656dc3bed197a32a9"
 }
