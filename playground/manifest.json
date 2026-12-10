@@ -99,7 +99,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 129248
+      "bytes": 129779
     },
     {
       "path": "core/console_bidi.py",
@@ -168,6 +168,10 @@
     {
       "path": "core/library_collisions.py",
       "bytes": 4871
+    },
+    {
+      "path": "core/library_gaps.py",
+      "bytes": 9244
     },
     {
       "path": "core/library_meta.py",
@@ -279,7 +283,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 20069
+      "bytes": 20228
     },
     {
       "path": "core/runner/patterns.py",
@@ -374,6 +378,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1105554,
-  "sha256": "253e845433aaa913ebdd753f2e39bd374d3fc111019edd8b7e8a81e3bbda6d9a"
+  "total_bytes": 1115488,
+  "sha256": "25cce6e6c5dbbf5295c11c2939e268b1d0c2cf3407965dc1aa8f71a54dfffe0c"
 }
