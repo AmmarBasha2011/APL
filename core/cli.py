@@ -501,8 +501,12 @@ def _project_lock():
         # No project environment: the libraries the project actually uses are
         # the machine-wide ones, so pin what is installed there and say so.
         data = project_lock.pin(_read_lock())
-        source_note = ('مفيش بيئة للمشروع لسه، فالقفل اتكتب من مكتبات الجهاز. '
-                       'لو المشروع له مكتباته: عمار مشروع بيئة')
+        source_note = (
+            'تحذير: المشروع ده مالوش بيئة مكتبات، فالقفل ده اتكتب من مكتبات الجهاز كلها مش من '
+            'مكتبات المشروع.\n'
+            '  يعني ممكن تلاقي فيه مكتبات المشروع مابيستخدمهاش، وممكن تكون ناقصة مكتبات هو محتاجها '
+            'ومش متسطبة على الجهاز.\n'
+            '  قفل مضبوط: عمار مشروع بيئة، وسطّب اللي المشروع محتاجه، واكتب القفل تاني.')
     if not data:
         return _error('مفيش مكتبات تتقفل. نزّل مكتبة الأول: عمار مكتبة تحميل <اسم>')
     path = project_lock.write(project_lock.lock_path(root), data)
@@ -525,13 +529,31 @@ def _env_is_ignored(root):
 
 
 def _ignore_env(root):
-    """اكتب .apl/ في .gitignore، ولو الملف مش موجود اعمله."""
-    gitignore = Path(root) / '.gitignore'
-    if gitignore.is_file():
-        text = gitignore.read_text(encoding='utf-8')
-        gitignore.write_text(text.rstrip('\n') + '\n.apl/\n', encoding='utf-8')
-    else:
-        gitignore.write_text('.apl/\n', encoding='utf-8')
+    """اعمل .gitignore فيه .apl/، للمشروع اللي مفيش عنده .gitignore خالص.
+
+    ملف الـ .gitignore اللي المستخدم كاتبه مااتلمسش: لو موجود ومفيهوش .apl/
+    بنقول له يضيفه، مش بنكتب فيه بالنيابة عنه.
+    """
+    (Path(root) / '.gitignore').write_text('.apl/\n', encoding='utf-8')
+
+
+def _make_project_env(root):
+    """بيئة مشروع بتحترم .gitignore اللي المستخدم كاتبه.
+
+    عكس `عمار مشروع بيئة`، ده مابيكتبش في .gitignore موجود: لو الملف فيه
+    .apl/ خلاص ساكت، ولو مش فيه بيقول للمستخدم يضيفه. بيكتب الملف بنفسه
+    بس لما مايكونش موجود خالص.
+    """
+    from core.project import env_dir
+    target = env_dir(root)
+    target.mkdir(parents=True, exist_ok=True)
+    print(f'  عملت بيئة للمشروع: {target}')
+    if not (Path(root) / '.gitignore').is_file():
+        _ignore_env(root)
+        print('  عملت .gitignore وفيه .apl/ عشان بيئة المشروع ماتتكمّتش.')
+    elif not _env_is_ignored(root):
+        print('  .apl/ مش متجاهَل في .gitignore بتاعك — ضيفه بنفسك عشان بيئة المشروع ماتتكمّتش.')
+    return target
 
 
 def _project_restore(args):
@@ -562,12 +584,7 @@ def _project_restore(args):
         return _error('القفل مش جوه مشروع. شغّل الأمر من جوه مجلد المشروع.')
     if not env_dir(root).is_dir():
         print('مفيش بيئة للمشروع، فبنعملها عشان النسخ تتثبت جوه المشروع:')
-        _project_env()
-        # A clone can arrive without a .gitignore. The environment this just
-        # made is machine-local, so make sure git does not offer to commit it.
-        if not _env_is_ignored(root):
-            _ignore_env(root)
-            print('  ضفت .apl/ للـ .gitignore عشان بيئة المشروع ماتتكمّتش.')
+        _make_project_env(root)
     print(f'بنستعيد {len(data)} مكتبة من: {path}')
     return _restore_lock(data)
 

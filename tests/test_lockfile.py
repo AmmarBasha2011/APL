@@ -103,7 +103,28 @@ def project_checks():
         check("قفل refuses when there is nothing to pin",
               code == 1 and "مفيش مكتبات تتقفل" in err.getvalue(), err.getvalue())
 
+        # No project environment yet: the lock is built from the device-wide
+        # libraries, and has to say so loudly rather than quietly record them.
         cli._download_tarball = fake_download
+        with redirect_stdout(io.StringIO()):
+            cli._library_install("demo@2.1.0")
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = cli._project_lock()
+        text = out.getvalue()
+        check("a lock built from device-wide libraries warns loudly",
+              code == 0 and "تحذير" in text and "مكتبات الجهاز كلها" in text, text)
+        check("the warning says the lock may list what the project never uses",
+              "مابيستخدمهاش" in text, text)
+        check("the warning names the command for a cleaner lock",
+              "عمار مشروع بيئة" in text, text)
+
+        # Clear the machine-wide install the warning case just made, so the
+        # next checks see a clean device folder.
+        shutil.rmtree(home / ".apl" / "libraries" / "demo", ignore_errors=True)
+        if (home / ".apl" / "lock.json").is_file():
+            (home / ".apl" / "lock.json").unlink()
+
         with redirect_stdout(io.StringIO()):
             cli._project_env()
             code = cli._library_install("demo@2.1.0")
@@ -140,14 +161,39 @@ def project_checks():
         check("restore asks for the locked version", refs.get("last") == ("v2.1.0", "2.1.0"),
               repr(refs.get("last")))
         check("restore says it made the project environment", "بنعملها" in text, text)
-        check("restore puts .apl/ in .gitignore", ".apl/" in (other / ".gitignore").read_text(encoding="utf-8")
-              if (other / ".gitignore").is_file() else False)
+        check("restore writes .apl/ into a .gitignore it had to create",
+              (other / ".gitignore").is_file()
+              and ".apl/" in (other / ".gitignore").read_text(encoding="utf-8"),
+              (other / ".gitignore").read_text(encoding="utf-8") if (other / ".gitignore").is_file() else "no file")
 
         out = io.StringIO()
         with redirect_stdout(out):
             code = cli._project_restore([])
         check("restore skips what is already at the pinned version",
               code == 0 and "متسطبة بالفعل" in out.getvalue(), out.getvalue())
+
+        # A .gitignore the user wrote is theirs: restore must not edit it.
+        shutil.rmtree(other / ".apl")
+        (other / ".gitignore").write_text("__pycache__/\n", encoding="utf-8")
+        before_gitignore = (other / ".gitignore").read_text(encoding="utf-8")
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = cli._project_restore([])
+        text = out.getvalue()
+        check("restore leaves an existing .gitignore alone",
+              (other / ".gitignore").read_text(encoding="utf-8") == before_gitignore,
+              (other / ".gitignore").read_text(encoding="utf-8"))
+        check("restore tells the user to add .apl/ themselves",
+              code == 0 and "ضيفه بنفسك" in text, text)
+
+        # ...and says nothing when it is already ignored.
+        (other / ".gitignore").write_text("__pycache__/\n.apl/\n", encoding="utf-8")
+        shutil.rmtree(other / ".apl")
+        out = io.StringIO()
+        with redirect_stdout(out):
+            cli._project_restore([])
+        check("no .gitignore nag when .apl/ is already ignored",
+              "ضيفه بنفسك" not in out.getvalue(), out.getvalue())
 
         # A lock naming a version that does not exist fails and names it.
         (other / "apl.lock").write_text(json.dumps({"demo": {"version": "9.9.9"}}), encoding="utf-8")
