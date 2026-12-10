@@ -3,12 +3,18 @@
 Usage:  python tests/test_arabic_errors.py
 """
 import os
+import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 work = Path(tempfile.mkdtemp(prefix="aplerr"))
 env = dict(os.environ, APL_HOME=str(work / "home"))
 failures = 0
@@ -27,6 +33,9 @@ CASES = [
     ("ارفع بيطلع نفس خطأ raise", 'ارفع ValueError("س")\n', ["APL-ValueError", "خطأ في القيمة: س"]),
     ("ارفع من غير وسيط بيعيد نفس الخطأ", 'حاول:\n    ارفع ValueError("الأول")\nامسك مثل خطأ_ما:\n    ارفع\n', ["APL-ValueError", "خطأ في القيمة: الأول"]),
     ("typo in a name imported from a module", 'من json استورد dupms\n', ["هل تقصد: dumps"]),
+    ("قسمة على صفر ليها كود", 'المتغير س = 0\nاطبع(10 / س)\n', ["APL-E001"]),
+    ("فهرس خارج النطاق ليه كود", 'المتغير ل = [1, 2]\nاطبع(ل[5])\n', ["APL-E002"]),
+    ("جمع نص مع رقم ليه كود", 'اطبع("أ" + 1)\n', ["APL-E011"]),
 ]
 
 
@@ -43,6 +52,51 @@ for i, (name, src, needles) in enumerate(CASES):
                        encoding="utf-8", env=env, timeout=60)
     out = r.stdout + r.stderr
     check(name, r.returncode != 0 and all(n in out for n in needles) and "Traceback" not in out, out)
+# --- كود الخطأ الثابت (feature 10) ---
+from core.runner import errors as aerrors  # noqa: E402
+from core import explain as aexplain  # noqa: E402
+
+CODE_RE = re.compile(r"^APL-E\d{3}$")
+texts = {}
+bad_shape = []
+for code, pattern, replacement in aerrors._AR_MESSAGES:
+    if not CODE_RE.match(code):
+        bad_shape.append((code, pattern))
+    texts.setdefault(replacement, set()).add(code)
+check("كل نمط في errors.py ليه كود بالشكل APL-Exxx", not bad_shape, str(bad_shape[:5]))
+shared = {text: sorted(codes) for text, codes in texts.items() if len(codes) > 1}
+check("مفيش كودين لنفس نص الرسالة", not shared, str(shared))
+text_codes = {code: text for code, text in aerrors.codes()}
+reused = [code for code in text_codes if list(text_codes.values()).count(text_codes[code]) > 1]
+check("مفيش كود واحد لتاني نصوص مختلفة", not reused, str(reused))
+every_code = list(text_codes)  # errors.codes() بيضم أكواد الأنواع كمان
+check("الأكواد نفسها مش متكررة", len(every_code) == len(set(every_code)),
+      str([c for c in set(every_code) if every_code.count(c) > 1]))
+check("كل كود بيشاور على نوع خطأ معروف",
+      all(aerrors.code_topic(code) for code in every_code),
+      str([code for code in every_code if not aerrors.code_topic(code)])[:200])
+check("شرح-خطأ بيفهم الكود", aexplain.resolve("APL-E001") == aexplain.resolve("ZeroDivisionError"),
+      str(aexplain.resolve("APL-E001")))
+check("شرح-خطأ بيرفض كود مش موجود", aexplain.resolve("APL-E999") is None)
+check("الكود بيظهر في الرسالة الإنجليزية كمان",
+      "APL-E001" in aerrors.describe(ZeroDivisionError("division by zero"), "en"),
+      aerrors.describe(ZeroDivisionError("division by zero"), "en"))
+check("الخطأ اللي مالوش نمط بياخد كود نوعه",
+      aerrors.code_for(KeyError("k")) == aerrors._CLASS_CODES["KeyError"],
+      aerrors.code_for(KeyError("k")))
+
+codes_run = subprocess.run([sys.executable, str(ROOT / "apl.py"), "شرح-خطأ", "--الأكواد", "APL-E002"],
+                           capture_output=True, text=True, encoding="utf-8", env=env, timeout=60)
+listed = codes_run.stdout + codes_run.stderr
+check("عمار شرح-خطأ --الأكواد بيفلتر بالكود",
+      "APL-E002" in listed and "APL-E003" not in listed and "Traceback" not in listed, listed[:300])
+explained = subprocess.run([sys.executable, str(ROOT / "apl.py"), "شرح-خطأ", "APL-E002"],
+                           capture_output=True, text=True, encoding="utf-8", env=env, timeout=60)
+explained_out = explained.stdout + explained.stderr
+check("عمار شرح-خطأ <كود> بيرجّع نفس شرح اسم الخطأ",
+      explained.returncode == 0 and "الفهرس خارج حدود القائمة" in explained_out
+      and "APL-E002" in explained_out and "Traceback" not in explained_out, explained_out[:300])
+
 done = subprocess.run([sys.executable, str(ROOT / "apl.py"), "مكتبة", "نزلل", "x"], capture_output=True,
                       text=True, encoding="utf-8", env=env, timeout=60)
 check("typo in a library subcommand", "هل تقصد: " in done.stdout and "Traceback" not in done.stdout + done.stderr,

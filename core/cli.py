@@ -2137,9 +2137,14 @@ def _explain(rest):
     """
     from core import explain
     words, pasted = [], None
+    listing = False
     index = 0
     while index < len(rest):
         item = rest[index]
+        if item in ('--الأكواد', '--الاكواد', '--codes'):
+            listing = True
+            index += 1
+            continue
         if item == '--ملف' and index + 1 < len(rest):
             pasted = rest[index + 1]
             index += 2
@@ -2155,14 +2160,20 @@ def _explain(rest):
             return _error(f'مش قادر أقرا الملف: {error}')
     else:
         text = ' '.join(words)
+    if listing:
+        return _error_codes(text)
     if not text.strip():
-        print('شرح الأخطاء الشائعة. اكتب: عمار شرح-خطأ <اسم الخطأ أو رسالته>')
+        print('شرح الأخطاء الشائعة. اكتب: عمار شرح-خطأ <اسم الخطأ أو رسالته أو كوده>')
         print()
         for key in explain.keys():
-            print(f'  {key:<22} {explain.TOPICS[key]["name"]}')
+            codes = explain.codes_for(key)
+            tag = f'  [{codes[0]}]' if codes else ''
+            print(f'  {key:<22} {explain.TOPICS[key]["name"]}{tag}')
         print()
         print('مثال: عمار شرح-خطأ ZeroDivisionError')
         print('      عمار شرح-خطأ "list index out of range"')
+        print('      عمار شرح-خطأ APL-E001')
+        print('      عمار شرح-خطأ --الأكواد [APL-E0]  كل الأكواد الثابتة، وتقدر تفلتر بجزء من الكود')
         print('      عمار شرح-خطأ --ملف رسالة-الخطأ.txt')
         print('      الصق رسالة الخطأ كاملة بين علامتي تنصيص، وهو يطلّع المكان والسطر والشرح.')
         return 0
@@ -2179,8 +2190,31 @@ def _explain(rest):
     key = explain.resolve(text)
     if not key:
         return _error(f'مش عارف الخطأ: {text}. جرّب: عمار شرح-خطأ')
+    if explain._CODE_RE.match(text):
+        print(f'الكود: {text.upper()}')
+        print()
     for line in explain.render(key):
         print(line)
+    return 0
+
+
+def _error_codes(filter_text=''):
+    """عمار شرح-خطأ --الأكواد [جزء من الكود]: كل الأكواد الثابتة اللي بتتكتب في رسايل الأخطاء."""
+    from core import explain
+    from core.runner import errors
+    wanted = (filter_text or '').strip().upper()
+    import re as _re
+    rows = [(code, errors.code_topic(code) or '', _re.sub(r'\\\d', '…', text))
+            for code, text in errors.codes()]
+    if wanted:
+        rows = [row for row in rows if wanted in row[0]]
+    if not rows:
+        return _error(f'مفيش كود فيه: {filter_text}. جرّب: عمار شرح-خطأ --الأكواد')
+    print(f'{"الكود":<12}{"الخطأ":<20}الرسالة')
+    for code, topic, text in rows:
+        print(f'{code:<12}{topic:<20}{text}')
+    print()
+    print('الفلترة: عمار شرح-خطأ --الأكواد APL-E01، والشرح: عمار شرح-خطأ APL-E001')
     return 0
 
 

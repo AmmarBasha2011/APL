@@ -214,7 +214,7 @@ Constants: `ط` pi, `ه` e, `تاو` tau, `لانهائي_موجب` inf.
 
 `حاول` = try, `امسك X مثل e` = except X as e, `أخيراً` = finally, `ارفع` = raise. Do not use a bare name like `خطأ` as the exception variable name: `خطأ` means False. Pick another name (`e`, `ع`, `خطأ_ما`).
 
-Uncaught errors stop the program, go to **stderr**, are in Arabic and give the file, line and column plus a hint. Exit code is 1.
+Uncaught errors stop the program, go to **stderr**, are in Arabic and give the file, line and column plus a hint. Exit code is 1. Every message starts with a stable code such as `[APL-E002]`, so CI can filter on it: `grep -o "APL-E[0-9]\{3\}" log`. `عمار شرح-خطأ APL-E002` explains a code, and `عمار شرح-خطأ --الأكواد` lists them all.
 
 ### Match
 
@@ -502,7 +502,7 @@ from collections import Counter
 اطبع(قسمة(1, 0))
 ```
 
-The error shows `APL-ZeroDivisionError`, the file, line and column, the source line with a caret, and exit code 1.
+The error shows `APL-ZeroDivisionError`, the file, line and column, the source line with a caret, the stable code (`[APL-E001]`) and exit code 1.
 
 ## 11. Workflow for an AI agent building an APL project
 

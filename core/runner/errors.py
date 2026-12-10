@@ -5,65 +5,167 @@ APL_LANG picks the language of the error body: ar (default), en, or both.
 import os
 
 _AR_MESSAGES = (
-    (r"^division by zero$", "قسمة على صفر"),
-    (r"^integer division or modulo by zero$", "قسمة على صفر"),
-    (r"^list index out of range$", "الفهرس خارج حدود القائمة"),
-    (r"^tuple index out of range$", "الفهرس خارج حدود المجموعة"),
-    (r"^string index out of range$", "الفهرس خارج حدود النص"),
-    (r"^'([^']+)' object is not subscriptable$", r"'\1' مش ممكن يتفهرس بالأقواس"),
-    (r"^'([^']+)' object is not iterable$", r"'\1' مش ممكن نلف عليه"),
-    (r"^'([^']+)' object is not callable$", r"'\1' مش دالة"),
-    (r"^'([^']+)' object has no attribute '([^']+)'$",
-     r"'\1' ماعندوش الخاصية '\2'"),
-    (r"^name '([^']+)' is not defined$", r"الاسم '\1' مش معرّف"),
-    (r"^unsupported operand type\(s\) for (.+?): '([^']+)' and '([^']+)'$",
-     r"عملية \1 مش مسموحة بين '\2' و'\3'"),
-    (r'^can only concatenate str \(not "(.+?)"\) to str$',
-     r"مش ممكن نجمع نص مع \1"),
-    (r"^invalid literal for int\(\) with base 10: '(.+)'$", r"'\1' مش رقم صحيح"),
-    (r"^could not convert string to float: '(.+)'$", r"'\1' مش رقم"),
-    (r"^math domain error$", "القيمة خارج نطاق العملية الرياضية"),
-    (r"^math range error$", "الناتج أكبر من نطاق العملية الرياضية"),
-    (r"^EOF when reading a line$", "البرنامج طلب إدخال ومفيش إدخال موجود"),
-    (r"^<urlopen error \[Errno -2\] Name or service not known>$", "مفيش اتصال: اسم العنوان مش معروف"),
-    (r"^<urlopen error (.+)>$", r"فشل الاتصال: \1"),
-    (r"^\[Errno 2\] No such file or directory: '(.+)'$", r"الملف مش موجود: '\1'"),
-    (r"^\[Errno 13\] Permission denied: '(.+)'$", r"مفيش صلاحية للوصول: '\1'"),
-    (r"^not enough values to unpack.*$", "عدد القيم أقل من المطلوب"),
-    (r"^too many values to unpack.*$", "عدد القيم أكبر من المطلوب"),
-    (r"^maximum recursion depth exceeded.*$", "الاستدعاء المتكرر أعمق من المسموح"),
-    (r"^object of type '(.+?)' has no len\(\)$", r"'\1' ماعندهاش طول"),
-    (r"^empty separator$", "الفاصل فاضي"),
-    # Syntax errors: the beginner sees these first.
-    (r"^invalid syntax$", "الصياغة مش مفهومة هنا. راجع السطر: قوس ناقص، علامة ناقصة، أو كلمة مكتوبة غلط"),
-    (r"^invalid syntax\. Perhaps you forgot a comma\?$", "الصياغة مش مفهومة. يمكن نسيت فاصلة (،) بين العناصر"),
-    (r"^'([\(\[\{])' was never closed$", r"القوس '\1' اتفتح ومااتقفلش"),
-    (r"^unmatched '(.)'$", r"القوس '\1' زيادة ومعاهوش قوس فتح"),
-    (r"^closing parenthesis '(.)' does not match opening parenthesis '(.)'.*$", r"القوس '\1' مش بيقفل القوس '\2'"),
-    (r"^unterminated string literal.*$", "النص اتفتح بعلامة تنصيص ومااتقفلش"),
-    (r"^unterminated triple-quoted string literal.*$", "النص المتعدد الأسطر اتفتح ومااتقفلش"),
-    (r"^expected ':'$", "ناقص نقطتين (:) في آخر السطر"),
-    (r"^expected an indented block.*$", "ناقص مسافة بادئة (إزاحة) تحت السطر ده"),
-    (r"^unexpected indent$", "مسافة بادئة زيادة في السطر ده"),
-    (r"^unindent does not match any outer indentation level$", "المسافة البادئة مش مطابقة لأي مستوى قبلها"),
-    (r"^cannot assign to (.+?) here\. Maybe you meant '==' instead of '='\?$", r"مش ممكن نسند قيمة لـ \1 هنا. لو قصدك المقارنة استخدم =="),
-    (r"^'=' expected after المتغير$", "بعد كلمة المتغير لازم اسم ثم علامة ="),
-    (r"^'(.+?)' object has no attribute '(.+?)'$", r"'\1' ماعندوش الخاصية '\2'"),
-    (r"^unsupported operand type\(s\) for (.+?): '(.+?)' and '(.+?)'$", r"عملية \1 مش مسموحة بين '\2' و'\3'"),
-    (r"^can't multiply sequence by non-int of type '(.+?)'$", r"مش ممكن نضرب نص أو قائمة في '\1'"),
-    (r"^can only concatenate (?:str|list|tuple) \(not \"(.+?)\"\) to (str|list|tuple)$", r"مش ممكن نجمع \2 مع \1"),
-    (r"^(\w+)\(\) takes (\d+) positional arguments? but (\d+) (?:was|were) given$", r"الدالة \1 بتاخد \2 قيمة بس، وإنت مدخل \3"),
-    (r"^(\w+)\(\) missing (\d+) required positional arguments?: (.+)$", r"الدالة \1 ناقصها قيمة: \3"),
-    (r"^unhashable type: '(.+?)'$", r"'\1' مش ممكن يبقى مفتاح أو عنصر في مجموعة"),
-    (r"^(list|tuple|str) indices must be integers or slices, not (.+)$", r"فهرس \1 لازم يبقى رقم صحيح، مش \2"),
-    (r"^'(.+?)' object cannot be interpreted as an integer$", r"'\1' مش رقم صحيح"),
-    (r"^'(.+?)' not supported between instances of '(.+?)' and '(.+?)'$", r"مش ممكن نقارن بـ \1 بين '\2' و'\3'"),
-    (r"^local variable '(.+?)' referenced before assignment$", r"المتغير '\1' اتستخدم قبل ما ياخد قيمة"),
-    (r"^cannot access local variable '(.+?)' where it is not associated with a value$", r"المتغير '\1' اتستخدم قبل ما ياخد قيمة"),
-    (r"^No module named '(.+?)'$", r"مفيش وحدة باسم '\1'"),
+    # (code, Python pattern, Arabic text). The code belongs to the message text,
+    # so two patterns that produce the same text share it, and an existing code
+    # never moves: a new message gets the next free number at the end.
+    ('APL-E001', '^division by zero$', 'قسمة على صفر'),
+    ('APL-E001', '^integer division or modulo by zero$', 'قسمة على صفر'),
+    ('APL-E002', '^list index out of range$', 'الفهرس خارج حدود القائمة'),
+    ('APL-E003', '^tuple index out of range$', 'الفهرس خارج حدود المجموعة'),
+    ('APL-E004', '^string index out of range$', 'الفهرس خارج حدود النص'),
+    ('APL-E005', "^'([^']+)' object is not subscriptable$", "'\\1' مش ممكن يتفهرس بالأقواس"),
+    ('APL-E006', "^'([^']+)' object is not iterable$", "'\\1' مش ممكن نلف عليه"),
+    ('APL-E007', "^'([^']+)' object is not callable$", "'\\1' مش دالة"),
+    ('APL-E008', "^'([^']+)' object has no attribute '([^']+)'$", "'\\1' ماعندوش الخاصية '\\2'"),
+    ('APL-E009', "^name '([^']+)' is not defined$", "الاسم '\\1' مش معرّف"),
+    ('APL-E010', "^unsupported operand type\\(s\\) for (.+?): '([^']+)' and '([^']+)'$", "عملية \\1 مش مسموحة بين '\\2' و'\\3'"),
+    ('APL-E011', '^can only concatenate str \\(not "(.+?)"\\) to str$', 'مش ممكن نجمع نص مع \\1'),
+    ('APL-E012', "^invalid literal for int\\(\\) with base 10: '(.+)'$", "'\\1' مش رقم صحيح"),
+    ('APL-E013', "^could not convert string to float: '(.+)'$", "'\\1' مش رقم"),
+    ('APL-E014', '^math domain error$', 'القيمة خارج نطاق العملية الرياضية'),
+    ('APL-E015', '^math range error$', 'الناتج أكبر من نطاق العملية الرياضية'),
+    ('APL-E016', '^EOF when reading a line$', 'البرنامج طلب إدخال ومفيش إدخال موجود'),
+    ('APL-E017', '^<urlopen error \\[Errno -2\\] Name or service not known>$', 'مفيش اتصال: اسم العنوان مش معروف'),
+    ('APL-E018', '^<urlopen error (.+)>$', 'فشل الاتصال: \\1'),
+    ('APL-E019', "^\\[Errno 2\\] No such file or directory: '(.+)'$", "الملف مش موجود: '\\1'"),
+    ('APL-E020', "^\\[Errno 13\\] Permission denied: '(.+)'$", "مفيش صلاحية للوصول: '\\1'"),
+    ('APL-E021', '^not enough values to unpack.*$', 'عدد القيم أقل من المطلوب'),
+    ('APL-E022', '^too many values to unpack.*$', 'عدد القيم أكبر من المطلوب'),
+    ('APL-E023', '^maximum recursion depth exceeded.*$', 'الاستدعاء المتكرر أعمق من المسموح'),
+    ('APL-E024', "^object of type '(.+?)' has no len\\(\\)$", "'\\1' ماعندهاش طول"),
+    ('APL-E025', '^empty separator$', 'الفاصل فاضي'),
+    ('APL-E026', '^invalid syntax$', 'الصياغة مش مفهومة هنا. راجع السطر: قوس ناقص، علامة ناقصة، أو كلمة مكتوبة غلط'),
+    ('APL-E027', '^invalid syntax\\. Perhaps you forgot a comma\\?$', 'الصياغة مش مفهومة. يمكن نسيت فاصلة (،) بين العناصر'),
+    ('APL-E028', "^'([\\(\\[\\{])' was never closed$", "القوس '\\1' اتفتح ومااتقفلش"),
+    ('APL-E029', "^unmatched '(.)'$", "القوس '\\1' زيادة ومعاهوش قوس فتح"),
+    ('APL-E030', "^closing parenthesis '(.)' does not match opening parenthesis '(.)'.*$", "القوس '\\1' مش بيقفل القوس '\\2'"),
+    ('APL-E031', '^unterminated string literal.*$', 'النص اتفتح بعلامة تنصيص ومااتقفلش'),
+    ('APL-E032', '^unterminated triple-quoted string literal.*$', 'النص المتعدد الأسطر اتفتح ومااتقفلش'),
+    ('APL-E033', "^expected ':'$", 'ناقص نقطتين (:) في آخر السطر'),
+    ('APL-E034', '^expected an indented block.*$', 'ناقص مسافة بادئة (إزاحة) تحت السطر ده'),
+    ('APL-E035', '^unexpected indent$', 'مسافة بادئة زيادة في السطر ده'),
+    ('APL-E036', '^unindent does not match any outer indentation level$', 'المسافة البادئة مش مطابقة لأي مستوى قبلها'),
+    ('APL-E037', "^cannot assign to (.+?) here\\. Maybe you meant '==' instead of '='\\?$", 'مش ممكن نسند قيمة لـ \\1 هنا. لو قصدك المقارنة استخدم =='),
+    ('APL-E038', "^'=' expected after المتغير$", 'بعد كلمة المتغير لازم اسم ثم علامة ='),
+    ('APL-E008', "^'(.+?)' object has no attribute '(.+?)'$", "'\\1' ماعندوش الخاصية '\\2'"),
+    ('APL-E010', "^unsupported operand type\\(s\\) for (.+?): '(.+?)' and '(.+?)'$", "عملية \\1 مش مسموحة بين '\\2' و'\\3'"),
+    ('APL-E039', "^can't multiply sequence by non-int of type '(.+?)'$", "مش ممكن نضرب نص أو قائمة في '\\1'"),
+    ('APL-E040', '^can only concatenate (?:str|list|tuple) \\(not \\"(.+?)\\"\\) to (str|list|tuple)$', 'مش ممكن نجمع \\2 مع \\1'),
+    ('APL-E041', '^(\\w+)\\(\\) takes (\\d+) positional arguments? but (\\d+) (?:was|were) given$', 'الدالة \\1 بتاخد \\2 قيمة بس، وإنت مدخل \\3'),
+    ('APL-E042', '^(\\w+)\\(\\) missing (\\d+) required positional arguments?: (.+)$', 'الدالة \\1 ناقصها قيمة: \\3'),
+    ('APL-E043', "^unhashable type: '(.+?)'$", "'\\1' مش ممكن يبقى مفتاح أو عنصر في مجموعة"),
+    ('APL-E044', '^(list|tuple|str) indices must be integers or slices, not (.+)$', 'فهرس \\1 لازم يبقى رقم صحيح، مش \\2'),
+    ('APL-E012', "^'(.+?)' object cannot be interpreted as an integer$", "'\\1' مش رقم صحيح"),
+    ('APL-E045', "^'(.+?)' not supported between instances of '(.+?)' and '(.+?)'$", "مش ممكن نقارن بـ \\1 بين '\\2' و'\\3'"),
+    ('APL-E046', "^local variable '(.+?)' referenced before assignment$", "المتغير '\\1' اتستخدم قبل ما ياخد قيمة"),
+    ('APL-E046', "^cannot access local variable '(.+?)' where it is not associated with a value$", "المتغير '\\1' اتستخدم قبل ما ياخد قيمة"),
+    ('APL-E047', "^No module named '(.+?)'$", "مفيش وحدة باسم '\\1'"),
 )
 
 #: Python type names in the Arabic words a beginner knows.
+# كود ثابت لكل نوع خطأ، لما الرسالة نفسها مش في الجدول فوق
+_CLASS_CODES = {
+    "SyntaxError": "APL-E101",
+    "NameError": "APL-E102",
+    "TypeError": "APL-E103",
+    "ValueError": "APL-E104",
+    "IndexError": "APL-E105",
+    "KeyError": "APL-E106",
+    "ZeroDivisionError": "APL-E107",
+    "FileNotFoundError": "APL-E108",
+    "ImportError": "APL-E109",
+    "AttributeError": "APL-E110",
+    "EOFError": "APL-E111",
+    "IndentationError": "APL-E112",
+    "RuntimeError": "APL-E113",
+    "PermissionError": "APL-E114",
+    "OSError": "APL-E115",
+    "ConnectionError": "APL-E116",
+    "ModuleNotFoundError": "APL-E117",
+    "OverflowError": "APL-E118",
+    "JSONDecodeError": "APL-E119",
+    "UnicodeDecodeError": "APL-E120",
+    "FileExistsError": "APL-E121",
+    "IsADirectoryError": "APL-E122",
+    "NotADirectoryError": "APL-E123",
+}
+
+
+# كود الخطأ بيشاور على نوع الخطأ اللي بيشرحه core/explain.py
+_CODE_TOPICS = {
+    "APL-E001": "ZeroDivisionError",
+    "APL-E002": "IndexError",
+    "APL-E003": "IndexError",
+    "APL-E004": "IndexError",
+    "APL-E005": "TypeError",
+    "APL-E006": "TypeError",
+    "APL-E007": "TypeError",
+    "APL-E008": "AttributeError",
+    "APL-E009": "NameError",
+    "APL-E010": "TypeError",
+    "APL-E011": "TypeError",
+    "APL-E012": "ValueError",
+    "APL-E013": "ValueError",
+    "APL-E014": "ValueError",
+    "APL-E015": "OverflowError",
+    "APL-E016": "EOFError",
+    "APL-E017": "ConnectionError",
+    "APL-E018": "ConnectionError",
+    "APL-E019": "FileNotFoundError",
+    "APL-E020": "PermissionError",
+    "APL-E021": "ValueError",
+    "APL-E022": "ValueError",
+    "APL-E023": "RecursionError",
+    "APL-E024": "TypeError",
+    "APL-E025": "ValueError",
+    "APL-E026": "SyntaxError",
+    "APL-E027": "SyntaxError",
+    "APL-E028": "SyntaxError",
+    "APL-E029": "SyntaxError",
+    "APL-E030": "SyntaxError",
+    "APL-E031": "SyntaxError",
+    "APL-E032": "SyntaxError",
+    "APL-E033": "SyntaxError",
+    "APL-E034": "IndentationError",
+    "APL-E035": "IndentationError",
+    "APL-E036": "IndentationError",
+    "APL-E037": "SyntaxError",
+    "APL-E038": "SyntaxError",
+    "APL-E039": "TypeError",
+    "APL-E040": "TypeError",
+    "APL-E041": "TypeError",
+    "APL-E042": "TypeError",
+    "APL-E043": "TypeError",
+    "APL-E044": "TypeError",
+    "APL-E045": "TypeError",
+    "APL-E046": "UnboundLocalError",
+    "APL-E047": "ModuleNotFoundError",
+    "APL-E101": "SyntaxError",
+    "APL-E102": "NameError",
+    "APL-E103": "TypeError",
+    "APL-E104": "ValueError",
+    "APL-E105": "IndexError",
+    "APL-E106": "KeyError",
+    "APL-E107": "ZeroDivisionError",
+    "APL-E108": "FileNotFoundError",
+    "APL-E109": "ImportError",
+    "APL-E110": "AttributeError",
+    "APL-E111": "EOFError",
+    "APL-E112": "IndentationError",
+    "APL-E113": "RuntimeError",
+    "APL-E114": "PermissionError",
+    "APL-E115": "OSError",
+    "APL-E116": "ConnectionError",
+    "APL-E117": "ModuleNotFoundError",
+    "APL-E118": "OverflowError",
+    "APL-E119": "JSONDecodeError",
+    "APL-E120": "UnicodeDecodeError",
+    "APL-E121": "FileExistsError",
+    "APL-E122": "IsADirectoryError",
+    "APL-E123": "NotADirectoryError",
+}
+
+
 _TYPE_NAMES = {
     "int": "رقم_صحيح", "float": "رقم_عشري", "str": "نص", "list": "قائمة", "dict": "قاموس",
     "tuple": "مجموعة_ثابتة", "set": "مجموعة", "bool": "منطقي", "NoneType": "لا_شيء",
@@ -77,14 +179,42 @@ def _arabic_types(text):
                    lambda m: _TYPE_NAMES[m.group(1)], text)
 
 
-def _ar_message(error):
-    # ترجم أشهر رسائل بايثون، وغير المعروف يفضل زي ما هو
+UNKNOWN_CODE = "APL-E000"
+
+
+def code_for(error):
+    """الكود الثابت لرسالة الخطأ، عشان تقدر تفلتر بيه وتدوّر عليه."""
+    return message_for(error)[0]
+
+
+def message_for(error):
+    """(الكود، النص العربي) لأول نمط بيطابق رسالة بايثون، وإلا كود مجهول والنص زي ما هو."""
     import re as _re
     text = error.args[0] if error.args and isinstance(error.args[0], str) else str(error)
-    for pattern, replacement in _AR_MESSAGES:
+    for code, pattern, replacement in _AR_MESSAGES:
         if _re.match(pattern, text):
-            return _arabic_types(_re.sub(pattern, replacement, text))
-    return text
+            return code, _arabic_types(_re.sub(pattern, replacement, text))
+    return _CLASS_CODES.get(type(error).__name__, UNKNOWN_CODE), text
+
+
+def code_topic(code):
+    """نوع الخطأ اللي الكود بيشاور عليه، أو None لو الكود مش معروف."""
+    return _CODE_TOPICS.get((code or "").strip().upper())
+
+
+def codes():
+    """كل الأكواد الثابتة ونص الرسالة العربي بتاعها، مرتبة."""
+    seen = {}
+    for code, _pattern, replacement in _AR_MESSAGES:
+        seen.setdefault(code, replacement)
+    for name, code in _CLASS_CODES.items():
+        seen.setdefault(code, name)
+    return sorted(seen.items())
+
+
+def _ar_message(error):
+    # ترجم أشهر رسائل بايثون، وغير المعروف يفضل زي ما هو
+    return message_for(error)[1]
 
 
 def _get_error_ar(e: Exception) -> str:
@@ -114,7 +244,8 @@ def _get_error_ar(e: Exception) -> str:
         "IsADirectoryError": "خطأ: ده مجلد مش ملف",
         "NotADirectoryError": "خطأ: ده ملف مش مجلد",
     }.get(name, name)
-    return f"{ar_name}: {_ar_message(e)}"
+    code, message = message_for(e)
+    return f"[{code}] {ar_name}: {message}"
 
 
 _LANGUAGES = ("ar", "en", "both")
@@ -127,10 +258,11 @@ def language():
 
 
 def english_message(error):
-    """رسالة الخطأ كما كتبها بايثون، بنوعها."""
+    """رسالة الخطأ كما كتبها بايثون، بنوعها، ومعه الكود الثابت."""
     text = error.args[0] if error.args and isinstance(error.args[0], str) else str(error)
     name = type(error).__name__
-    return f"{name}: {text}" if text else name
+    body = f"{name}: {text}" if text else name
+    return f"[{code_for(error)}] {body}"
 
 
 def describe(error, lang=None):
