@@ -107,7 +107,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 141087
+      "bytes": 142283
     },
     {
       "path": "core/completion.py",
@@ -418,6 +418,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1247797,
-  "sha256": "916b4f4bbbd90a10883094ff24f67f2257daea0dc5581c79f51693ea4d0341ec"
+  "total_bytes": 1248993,
+  "sha256": "4d7043d1736e9552cb01336566a83717bd110165e8495dd96218eff2fcf8c21c"
 }

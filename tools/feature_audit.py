@@ -72,7 +72,7 @@ PROBES = {
  46:("code","tools/build_glossary.py",r"صفحة"),
  47:("code","packaging/README.md",r"winget|homebrew|AUR"),
  48:("file","core/verify_download.py",None),
- 49:("code","core/sandbox.py",r"بدون-رمل|no-sandbox|sandboxed"),
+ 49:("code","core/cli.py",r"بدون-رمل"),
  50:("code","core/sandbox.py",r"blocked[-_]attempts|attempts\.log|سجل_الممنوع"),
 }
 parser = argparse.ArgumentParser()

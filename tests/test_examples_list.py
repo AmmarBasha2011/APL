@@ -9,7 +9,9 @@ Usage:  python tests/test_examples_list.py
 from __future__ import annotations
 
 import io
+import os
 import sys
+import tempfile
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
@@ -101,6 +103,59 @@ def main() -> int:
     finally:
         cli._examples_index, cli._fetch_example_file = real_index, real_fetch
     check("a 404 from a stale index refreshes it and retries", code == 0 and calls == ["155-old.apl", "155-new.apl"], str(calls))
+
+    # الميزة 49: المثال اللي جاي من النت بيتشغّل في الرمل افتراضيًا، والكلمة
+    # اللي بترفعه مكتوبة في الخرج. السلوك بيتأكد بتشغيل فعلي: مثال بيحاول
+    # يشغّل برنامج خارجي لازم يتمنع، مش بس نص في الرسالة.
+    programs = {
+        "001-hello.apl": 'اطبع("أهلاً من المثال")\n',
+        "002-escape.apl": 'استورد os\nos.system("echo هاي")\n',
+    }
+    sandbox_items = [{"number": "001", "name": "hello", "file": "001-hello.apl", "summary": "s"},
+                     {"number": "002", "name": "escape", "file": "002-escape.apl", "summary": "s"}]
+    cli._examples_index = lambda force=False: sandbox_items
+    cli._fetch_example_file = lambda item: (programs[item["file"]].encode("utf-8"), None)
+    def run_with_child_output(*args):
+        """زي run()، وكمان بيمسك خرج العملية المنفصلة: الرمل بيشغّل البرنامج في
+        عملية تانية بتكتب على fd 1 و2 الحقيقيين، مش على sys.stdout."""
+        text, errors = io.StringIO(), io.StringIO()
+        handle, log = tempfile.mkstemp(prefix="apl-sandbox-child-")
+        saved = os.dup(1), os.dup(2)
+        try:
+            os.dup2(handle, 1)
+            os.dup2(handle, 2)
+            with redirect_stdout(text), redirect_stderr(errors):
+                code = cli._example(list(args))
+            os.fsync(handle)
+        finally:
+            os.dup2(saved[0], 1)
+            os.dup2(saved[1], 2)
+            os.close(saved[0])
+            os.close(saved[1])
+            os.close(handle)
+        child = Path(log).read_text(encoding="utf-8", errors="replace")
+        Path(log).unlink()
+        return code, text.getvalue() + child, errors.getvalue()
+
+    here = os.getcwd()
+    folder = tempfile.mkdtemp(prefix="apl-example-sandbox-")
+    os.chdir(folder)
+    try:
+        code, out, err = run_with_child_output("جرب", "1")
+        check("جرب بيشتغل في الرمل افتراضيًا وبيطبع ناتج البرنامج",
+              code == 0 and "الرمل:" in out and "أهلاً من المثال" in out, out + err)
+        check("الخرج بيقول الكلمة اللي بترفع الرمل", "--بدون-رمل" in out, out)
+        check("المثال بيتنزّل في المجلد الحالي زي الأول",
+              (Path(folder) / "001-hello.apl").is_file())
+        code, out, err = run_with_child_output("جرب", "1", "--بدون-رمل")
+        check("--بدون-رمل بيشغّله على الجهاز وبيقوال كده",
+              code == 0 and "بلا رمل" in out and "الرمل:" not in out, out + err)
+        code, out, err = run_with_child_output("جرب", "2")
+        check("مثال بيحاول يشغّل برنامج خارجي بيتمنع في الرمل",
+              code == 7 and "الرمل منع" in out + err, f"code={code}\n{out}\n{err}")
+    finally:
+        os.chdir(here)
+        cli._examples_index, cli._fetch_example_file = real_index, real_fetch
 
     # functools cache info has Arabic names; the English ones keep working.
     import subprocess, sys, tempfile, os
