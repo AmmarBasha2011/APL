@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مختبر APL — جرّب لغة عمار في المتصفح</title>
 <meta name="description" content="اكتب كود APL عربي وشغّله في المتصفح من غير أي تثبيت.">
+<link rel="manifest" href="app.webmanifest">
+<meta name="theme-color" content="#06110d">
 <style>
   :root {
     color-scheme: dark;
@@ -646,6 +648,15 @@ function rememberWord(query) {
 
 boot();
 loadExamples();
+</script>
+<script>
+  // تسجيل خدمة العمل هو اللي بيخلي المختبر يفتح تاني بلا نت. لو المتصفح مش
+  // داعم أو الصفحة مفتوحة من ملف محلي، بنسيبها تشتغل عادي من غير تسجيل.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
+    });
+  }
 </script>
 </body>
 </html>

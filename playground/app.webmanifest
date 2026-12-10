@@ -1,0 +1,16 @@
+{
+  "name": "مختبر APL — لغة عمار",
+  "short_name": "مختبر APL",
+  "description": "اكتب كود APL عربي وشغّله في المتصفح من غير تثبيت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06110d",
+  "theme_color": "#06110d",
+  "icons": [
+    { "src": "../assets/icons/apl/128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+    { "src": "../assets/icons/apl/256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+  ]
+}
