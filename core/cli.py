@@ -243,9 +243,21 @@ def _run(rest):
     if not rest:
         return _error('حدد الملف. مثال: عمار شغل برنامج.apl')
     file, args = rest[0], list(rest[1:])
+    strict = any(flag in args for flag in ('--أمان-صارم', '--strict-safety'))
+    args = [a for a in args if a not in ('--أمان-صارم', '--strict-safety')]
     if any(flag in args for flag in ('--رمل', '--sandbox')):
         from core import sandbox
-        return sandbox.main([file, *[a for a in args if a not in ('--رمل', '--sandbox')]])
+        extra = ['--أمان-صارم'] if strict else []
+        return sandbox.main([file, *[a for a in args if a not in ('--رمل', '--sandbox')], *extra])
+    # قبل التشغيل: فحص أمان ثابت بيقرا الكود ويحذّر من eval/os.system/الشبكة.
+    from core import safety
+    try:
+        source = read_source(file)
+    except OSError:
+        source = ''
+    blocked = safety.gate(source, file, strict=strict)
+    if blocked:
+        return blocked
     debug = '--debug' in args
     if debug:
         args.remove('--debug')
@@ -2579,6 +2591,7 @@ _HELP_SELF_HANDLED = frozenset({
 _SIMPLE_HELP = {
     'run': ("عمار شغل ملف.apl [وسايط] — يشغّل برنامج\n"
             "  عمار شغل ملف.apl --رمل     في صندوق مقفول (من غير كتابة بره مجلد مؤقت ولا شبكة)\n"
+            "  عمار شغل ملف.apl --أمان-صارم   يمنع التشغيل لو الكود فيه eval أو os.system أو شبكة\n"
             "  عمار شغل ملف.apl --debug   مع المصحح\n"
             "  عمار شغل ملف.apl --راقب   يعيد التشغيل مع كل تعديل"),
     'check': "عمار فحص ملف.apl — يفحص الصياغة من غير تشغيل",

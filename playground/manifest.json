@@ -99,7 +99,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 128535
+      "bytes": 129248
     },
     {
       "path": "core/console_bidi.py",
@@ -279,7 +279,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 19924
+      "bytes": 20069
     },
     {
       "path": "core/runner/patterns.py",
@@ -310,8 +310,12 @@
       "bytes": 12043
     },
     {
+      "path": "core/safety.py",
+      "bytes": 8724
+    },
+    {
       "path": "core/sandbox.py",
-      "bytes": 12408
+      "bytes": 13291
     },
     {
       "path": "core/selfupdate.py",
@@ -370,6 +374,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1095089,
-  "sha256": "13869fbe86693c8edea839a1797bbf5be33afd6c6af66d72f7f0e775e25c442c"
+  "total_bytes": 1105554,
+  "sha256": "253e845433aaa913ebdd753f2e39bd374d3fc111019edd8b7e8a81e3bbda6d9a"
 }
