@@ -2265,16 +2265,20 @@ def _lesson(rest):
 
 
 def _profile(rest):
-    """عمار بروفايل ملف.apl [--أعلى 10]"""
+    """عمار بروفايل ملف.apl [--أعلى 10] [--ذاكرة]"""
     from core.runner.execution import Compilation
     from core.runner.runtime import _RUNTIME
     from core.runner import profiler
-    args, top, index = [], 10, 0
+    args, top, index, memory = [], 10, 0, False
     while index < len(rest):
         item = rest[index]
         if item in ('--أعلى', '--top') and index + 1 < len(rest) and rest[index + 1].isdigit():
             top = max(1, int(rest[index + 1]))
             index += 2
+            continue
+        if item in ('--ذاكرة', '--memory'):
+            memory = True
+            index += 1
             continue
         if not item.startswith('-'):
             args.append(item)
@@ -2295,6 +2299,18 @@ def _profile(rest):
     namespace = {'__name__': '__main__'}
     from core.runner.cache import runtime_code as _runtime_code
     exec(_runtime_code(_RUNTIME), namespace)
+    if memory:
+        try:
+            objects, sites, peak = profiler.measure_memory(compilation, namespace, top)
+        except SystemExit:
+            return 1
+        except Exception as error:
+            from core.runner.execution import diagnostic
+            print(diagnostic(error, compilation, source, file), file=sys.stderr)
+            return 1
+        print()
+        print(profiler.memory_report(objects, sites, peak, source.split('\n'), top))
+        return 0
     try:
         seconds, hits, total = profiler.measure(compilation, namespace)
     except SystemExit:
@@ -2545,7 +2561,7 @@ _SIMPLE_HELP = {
               "  --خرج      مكان الملف"),
     'format': "عمار تنسيق ملف.apl [--اكتب] — ينسّق الكود (بيفضل يطبع لو مش --اكتب)",
     'lint': "عمار فحص-الجودة ملف.apl — تحذيرات الأسلوب والأخطاء الشائعة",
-    'profile': "عمار بروفايل ملف.apl — الأجزاء الأبطأ في البرنامج",
+    'profile': "عمار بروفايل ملف.apl — الأجزاء الأبطأ في البرنامج (--ذاكرة لأكبر الكائنات وأكتر سطر بياكل ذاكرة)",
     'debug': "عمار مصحح ملف.apl — مصحح خطوة بخطوة",
     'trace': "عمار تتبع ملف.apl — تتبع التنفيذ من غير توقف",
     'share': "عمار شارك ملف.apl — لينك متصفح للكود + صفحة HTML محلية",

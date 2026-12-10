@@ -9,15 +9,25 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
 work = Path(tempfile.mkdtemp(prefix="aplprof"))
 env = dict(os.environ, APL_HOME=str(work / "home"))
 failures = 0
 
 
+def clean(text):
+    """Drop the bidi marks the console adds, so a substring check sees the words."""
+    for mark in "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069\u200e\u200f":
+        text = text.replace(mark, "")
+    return text
+
+
 def apl(*args):
     r = subprocess.run([sys.executable, str(ROOT / "apl.py"), *args], capture_output=True, text=True,
                        encoding="utf-8", env=env, cwd=str(work), timeout=120)
-    return r.returncode, r.stdout + r.stderr
+    return r.returncode, clean(r.stdout + r.stderr)
 
 
 def check(name, ok, detail=""):
@@ -59,6 +69,28 @@ check("--top limits the rows", len(__import__("re").findall(r"(?m)^\s*\d+\s+\d+\
 (work / "bad.apl").write_text("اطبع(غير_معرف)\n", encoding="utf-8")
 code, text = apl("profile", "bad.apl")
 check("an error is reported in Arabic, no traceback", code == 1 and "Traceback" not in text, text)
+(work / "big.apl").write_text(
+    "المتغير م = {}\n"
+    "لكل س في نطاق(20000):\n"
+    "    م[س] = س * 2\n"
+    "المتغير نص = \"\"\n"
+    "لكل س في نطاق(3000):\n"
+    "    نص = نص + \"ابجد\"\n"
+    "اطبع(طول(م))\n", encoding="utf-8")
+code, text = apl("profile", "big.apl", "--ذاكرة")
+check("memory mode runs the program", code == 0 and "20000" in text, text)
+big = [line for line in text.splitlines() if line.strip().startswith("1 ") and "dict" in line]
+check("the big dict is the biggest live object", bool(big) and "20000" in big[0], text)
+check("the report names the variable that holds it", bool(big) and "م" in big[0], text)
+check("the line that ate the memory is blamed", "م[س] = س * 2" in text, text)
+check("peak memory is reported", "أعلى ذاكرة وقت التشغيل" in text, text)
+code, text = apl("profile", "big.apl", "--memory", "--top", "2")
+check("--memory is the same as --ذاكرة", code == 0 and "أكبر الكائنات الحية (أعلى 2)" in text, text)
+
+(work / "plain.apl").write_text("اطبع(1 + 1)\n", encoding="utf-8")
+code, text = apl("profile", "plain.apl", "--ذاكرة")
+check("a program with no variables still reports", code == 0 and "أكبر الكائنات الحية (أعلى 0)" in text, text)
+
 code, text = apl("profile")
 check("no file is an error", code != 0 and "حدد الملف" in text, text)
 sys.exit(1 if failures else 0)
