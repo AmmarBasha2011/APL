@@ -10,6 +10,12 @@ import json, os, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from support import utf8_streams  # noqa: E402
+
+# أسماء الفحوص الجديدة عربي، وstdout على ويندوز cp1252 افتراضيًا.
+utf8_streams()
+
 failures = 0
 
 
@@ -120,7 +126,6 @@ check("removing a symlinked entry does not delete what it points to", untouched(
       result.stdout + result.stderr)
 
 # --- أذونات المكتبة (31) --------------------------------------------------------
-sys.path.insert(0, str(ROOT))
 from core import library_permissions  # noqa: E402
 from core import library_scaffold  # noqa: E402
 
