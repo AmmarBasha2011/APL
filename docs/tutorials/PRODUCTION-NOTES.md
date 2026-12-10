@@ -3,6 +3,12 @@
 Production notes for the video series, written so episode 9 can be made without working
 anything out again.
 
+**القاعدة الأولى: أي قيمة في Studio مش متأكدة لحد ما تقراها من مصدر غير العنصر اللي استخدمته
+عشان تحطها.** اتقالت ثلاث مرات في يوم واحد (10 ديسمبر): نص الفوتر اللي بيتحول من «Schedule»
+لـ«Publish»، ونافذة بتقيس 0×0 وهي شغالة، وخانة الوقت اللي بتعرض «12:00 PM» وبيتسجل «12:00 AM».
+القيمة الظاهرة على الشاشة مش دليل؛ الدليل هو قراءة القيمة من مكان تاني (بيانات الفيديو نفسه، أو
+نص نافذة التأكيد).
+
 ## What exists
 
 - Builder: `build.py` next to this file (one file, episodes defined in an `EPS` list at the
@@ -67,7 +73,44 @@ Synthesis occasionally drops a connection and has to be retried; run two at a ti
 ## Read-back that was actually done
 
 After a reload on `/video/<id>/edit`: the title, "not made for kids", and AI use = Yes.
-The Content list shows the scheduled date, and the confirmation dialog gives the exact time.
+The Content list shows the scheduled date only. The exact committed time has to be read from the
+video's own stored data, not from the date and time controls (see "Reading the committed publish
+time" below).
+
+## Reading the committed publish time (10 December, episodes 5-17)
+
+The edit page ships the video's own scheduling data in its HTML, so it can be read without
+touching the date and time controls. From the Studio tab:
+
+```js
+const r = await fetch("https://studio.youtube.com/video/<ID>/edit", {credentials: "include"});
+const t = await r.text();
+const a = t.match(/scheduledPublishings[^\]]{0,200}/);
+// a[0] holds {"scheduledTimeSeconds":"<epoch>","action":"SCHEDULED_PUBLISHING_ACTION_SET_PUBLIC",
+//            "status":"SCHEDULED_PUBLISHING_STATUS_SCHEDULED"}
+```
+
+`scheduledTimeSeconds` is UTC; Cairo is UTC+2 in December. Every episode read this way on
+10 December, all at 12:00 Cairo, one per day:
+
+| Ep | Video id | Committed publish time |
+| --- | --- | --- |
+| 5 | b5TorK5QwIg | 11 Dec 2026 12:00 |
+| 6 | ZOK7g1G-SNI | 12 Dec 2026 12:00 |
+| 7 | ol9d_z7P1pA | 13 Dec 2026 12:00 |
+| 8 | fYOlKSc42aw | 14 Dec 2026 12:00 |
+| 9 | TLdbqk2ynHA | 15 Dec 2026 12:00 |
+| 10 | i_KeL80c6Rs | 16 Dec 2026 12:00 |
+| 11 | w3ocN0cAjNY | 17 Dec 2026 12:00 |
+| 12 | vYVbId4zOmA | 18 Dec 2026 12:00 |
+| 13 | F0pWw5z8yhg | 19 Dec 2026 12:00 |
+| 14 | -88NZIIzfvs | 20 Dec 2026 12:00 |
+| 15 | 2so7aF6KcHE | 21 Dec 2026 12:00 |
+| 16 | G0g9w3kE4sU | 22 Dec 2026 12:00 |
+| 17 | j0vhKEBeJvc | 23 Dec 2026 12:00 |
+
+Ep5's id is `b5TorK5QwIg` (with the 5); `b5TorKQwIg` opens a page that says "Oops, something
+went wrong" and its HTML carries no schedule data, which is how the typo was found.
 
 ## Episode map
 
