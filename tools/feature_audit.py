@@ -63,7 +63,7 @@ PROBES = {
  37:("code","core/webexport.py",r'<textarea id="src"'),
  38:("code","core/apps/playground.py",r"serviceWorker|sw\.js"),
  39:("code","core/apps/playground.py",r"micropip"),
- 40:("code","core/notebook.py",r"matplotlib"),
+ 40:("file","core/figures.py",None),
  41:("file","editors/jupyter/apl_kernel/kernel.py",None),
  42:("code","core/exercises.py",r"تلميح"),
  43:("code","core/apps/playground.py",r"دروس|lessons"),

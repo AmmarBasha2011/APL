@@ -150,6 +150,10 @@
       "bytes": 31913
     },
     {
+      "path": "core/figures.py",
+      "bytes": 11621
+    },
+    {
       "path": "core/frompython.py",
       "bytes": 17654
     },
@@ -219,7 +223,7 @@
     },
     {
       "path": "core/notebook.py",
-      "bytes": 12285
+      "bytes": 15492
     },
     {
       "path": "core/offline_bundle.py",
@@ -414,6 +418,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1232969,
-  "sha256": "2b842782806a071a8f1e4095acceb1a141dfcfa16664c7de6a267890326ea425"
+  "total_bytes": 1247797,
+  "sha256": "17dba0151e83bda0844c65b5d47512833a3d324b664589d0cce55eca93c09731"
 }
