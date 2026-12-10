@@ -35,7 +35,7 @@ Install: download the installer from <https://github.com/AmmarBasha2011/APL/rele
 عمار تتبع ملف.apl              print every executed line
 عمار مصحح ملف.apl              step debugger (--توقف 3,7 sets breakpoints)
 عمار مصحح ملف.apl --راقب س    same, printing س before every step
-عمار بروفايل ملف.apl           slowest lines
+عمار بروفايل ملف.apl           slowest lines (--ذاكرة for memory)
 عمار بناء ملف.apl [--اسم x] [--ضم مسار]   standalone executable (installed APL only)
 عمار مشروع جديد <اسم>          new project folder
 عمار مشروع تشغيل               run the project in the current folder
@@ -43,6 +43,19 @@ Install: download the installer from <https://github.com/AmmarBasha2011/APL/rele
 عمار مكتبة تحميل <اسم>         install a library
 عمار مكتبة قائمة               installed libraries
 عمار بلاغ                      prepare a crash report (asks the user before opening a browser)
+
+### Memory, not just time
+
+`عمار بروفايل ملف.apl --ذاكرة` (or `--memory`) runs the program with `tracemalloc` on and prints two tables:
+
+- the biggest objects the program still holds at the end, each with its variable name, type and shallow size
+  (`sys.getsizeof`: a list of lists counts the list itself, not what is inside it);
+- the APL lines holding the most bytes, so the blame lands on a line rather than on the whole program,
+  plus the peak memory of the run.
+
+Only the program's own variables are listed, never the runtime's modules and helpers, and the line table
+comes from the allocator, so a line that builds a big structure shows up even when the structure is stored
+in a variable declared elsewhere.
 عمار مساعدة                    full help
 ```
 

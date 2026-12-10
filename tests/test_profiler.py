@@ -59,6 +59,28 @@ check("--top limits the rows", len(__import__("re").findall(r"(?m)^\s*\d+\s+\d+\
 (work / "bad.apl").write_text("اطبع(غير_معرف)\n", encoding="utf-8")
 code, text = apl("profile", "bad.apl")
 check("an error is reported in Arabic, no traceback", code == 1 and "Traceback" not in text, text)
+(work / "big.apl").write_text(
+    "المتغير م = {}\n"
+    "لكل س في نطاق(20000):\n"
+    "    م[س] = س * 2\n"
+    "المتغير نص = \"\"\n"
+    "لكل س في نطاق(3000):\n"
+    "    نص = نص + \"ابجد\"\n"
+    "اطبع(طول(م))\n", encoding="utf-8")
+code, text = apl("profile", "big.apl", "--ذاكرة")
+check("memory mode runs the program", code == 0 and "20000" in text, text)
+big = [line for line in text.splitlines() if line.strip().startswith("1 ") and "dict" in line]
+check("the big dict is the biggest live object", bool(big) and "20000" in big[0], text)
+check("the report names the variable that holds it", bool(big) and "م" in big[0], text)
+check("the line that ate the memory is blamed", "م[س] = س * 2" in text, text)
+check("peak memory is reported", "أعلى ذاكرة وقت التشغيل" in text, text)
+code, text = apl("profile", "big.apl", "--memory", "--top", "2")
+check("--memory is the same as --ذاكرة", code == 0 and "أكبر الكائنات الحية (أعلى 2)" in text, text)
+
+(work / "plain.apl").write_text("اطبع(1 + 1)\n", encoding="utf-8")
+code, text = apl("profile", "plain.apl", "--ذاكرة")
+check("a program with no variables still reports", code == 0 and "أكبر الكائنات الحية (أعلى 0)" in text, text)
+
 code, text = apl("profile")
 check("no file is an error", code != 0 and "حدد الملف" in text, text)
 sys.exit(1 if failures else 0)
