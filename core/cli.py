@@ -2929,7 +2929,17 @@ def main(argv=None):
         return selfupdate.main(argv)
     if command == 'version':
         from core.runner.main import __version__
-        print(f'APL v{__version__} - لغة عمار البرمجية')
+        from core import release_tag
+        # رقمين مختلفين وقصتين مختلفتين: إصدار اللغة اللي في الكود، والإصدار اللي
+        # المستخدم نزّله. البناء بيكتب التاني في core/release_tag.py، وعلى نسخة
+        # المصدر بيفضل فاضي فبنطبع إصدار اللغة بس.
+        release = (getattr(release_tag, "TAG", "") or "").strip()
+        if release[:1] in ("v", "V"):
+            release = release[1:]
+        line = f'APL v{__version__} - لغة عمار البرمجية'
+        if release:
+            line += f' (إصدار {release})'
+        print(line)
         return 0
     if command == 'help':
         from core.runner.main import print_help, print_library_help
