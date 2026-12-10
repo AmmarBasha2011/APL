@@ -72,8 +72,33 @@ for _group in SYNONYMS:
         _SYN.setdefault(_w, set()).update(_norm)
 
 
+def bundled_dirs():
+    """الفهرس اللي بيتشحن مع البناء: جوه الحزمة، وبعدين جنب نسخة المصدر."""
+    found = []
+    bundle = getattr(sys, "_MEIPASS", None)
+    if bundle:
+        found.append(Path(bundle) / "data" / "word_index")
+    found.append(Path(__file__).resolve().parent.parent / "data" / "word_index")
+    return found
+
+
 def index_dir():
-    return Path(os.environ.get("APL_INDEX") or (Path.home() / ".apl" / "index"))
+    """مكان الفهرس: APL_INDEX، وبعده ~/.apl/index، وبعده اللي بيتشحن مع البناء.
+
+    اللي نزّل APL وخلاص مش عنده نسخة مصدر يبني منها فهرس، فالفهرس لازم يبقى
+    جوه الملف التنفيذي نفسه. الترتيب ده بيخلّي فهرسك اللي بنيته بنفسك يغلب
+    المشحون، من غير ما تحتاج تحدد مسار.
+    """
+    given = os.environ.get("APL_INDEX")
+    if given:
+        return Path(given)
+    home = Path.home() / ".apl" / "index"
+    if (home / "meta.json").is_file():
+        return home
+    for candidate in bundled_dirs():
+        if (candidate / "meta.json").is_file():
+            return candidate
+    return home
 
 
 class Index:

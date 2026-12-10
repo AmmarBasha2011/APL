@@ -80,6 +80,42 @@ jobs:
           printf 'TAG = "%s"\n' "${{ inputs.release_tag }}" > core/release_tag.py
           cat core/release_tag.py
 
+      # فهرس البحث في الكلمات بيتشحن جوه الملف التنفيذي، لأن اللي نزّل APL مش
+      # عنده نسخة مصدر يبني منها الفهرس بأمر `tools/build_word_index.py`.
+      # البناء العادي (كل PR) مابيبنيش الفهرس عشان مايبطّأش؛ بناء الإصدار هو اللي
+      # بيعمله، والكاش بيخلّي المرة اللي بعده سريعة.
+      - name: كاش كلمات المكتبات
+        if: inputs.release_tag != ''
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .wordcache
+          key: wordcache-${{ hashFiles('data/libraries.json') }}
+          restore-keys: wordcache-
+
+      - name: فهرس البحث في الكلمات
+        if: inputs.release_tag != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          # --strict: أي مكتبة مااتقريتش بتفشّل البناء. فهرس ناقص بيتشحن أسوأ من
+          # مفيش فهرس، لأن البحث بيجاوب بناقص من غير ما المستخدم ياخد باله.
+          python tools/build_word_index.py --out data/word_index --cache .wordcache --strict
+          test -f data/word_index/meta.json
+          # عدّاد الفهرس في لوج الإصدار، يتقارن بالإصدار اللي بعده بدل التخمين.
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          meta = json.loads(Path("data/word_index/meta.json").read_text(encoding="utf-8"))
+          catalog = json.loads(Path("data/libraries.json").read_text(encoding="utf-8"))
+          libs = meta["libs"]
+          empty = [lib["n"] for lib in libs if not lib["w"]]
+          print("الفهرس: %d مكتبة من %d في الكتالوج، %d مقطع، %d شارد، %d مكتبة من غير كلمات"
+                % (len(libs), len(catalog), meta["segments"], len(meta["shards"]), len(empty)))
+          assert len(libs) == len(catalog), "عدد المكتبات في الفهرس مش زي الكتالوج"
+          assert not empty, "مكتبات من غير كلمات: " + "، ".join(empty[:20])
+          assert meta["segments"] > 0, "الفهرس فاضي"
+          PY
+
       - name: بناء الملف التنفيذي
         run: python tools/build_exe.py
 
@@ -141,6 +177,14 @@ jobs:
           ext="${{ matrix.ext }}"
           printf 'اطبع "أهلاً من الملف التنفيذي"\n' > hello.apl
           "./package/apl$ext" نسخة
+          if [ -n "${{ inputs.release_tag }}" ]; then
+            # الفهرس المشحون: الأمر لازم يلاقي فهرس جوه الحزمة، من غير APL_INDEX
+            # ومن غير ما المستخدم يبني حاجة.
+            word_out=$(env -u APL_INDEX HOME="$PWD/clean-home" "./package/apl$ext" بحث-كلمة اقرأ ملف --بدون-نت 2>&1 || true)
+            case "$word_out" in
+              *"مفيش فهرس"*) echo "الفهرس المشحون مش موجود في الحزمة"; echo "$word_out"; exit 1;;
+            esac
+          fi
           "./package/apl$ext" شغل hello.apl
           "./package/apl$ext" مكتبة قائمة | head -n 1
           "./package/apl$ext" فحص hello.apl

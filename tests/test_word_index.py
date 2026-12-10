@@ -29,6 +29,16 @@ out = Path(tempfile.mkdtemp()); meta = ix.write(out, libs, index, bad)
 seg = normalize("قراءة"); shard = json.loads((out / meta["shards"][seg[0]]).read_text(encoding="utf-8"))
 check("the shard for the first letter holds the segment", shard[seg] == [0, 1], shard)
 check("meta lists libraries and counts", json.loads((out / "meta.json").read_text(encoding="utf-8"))["libs"][0] == {"n": "a", "t": "مكتبة a", "w": 2})
+# --strict: الفهرس الناقص مايتشحنش. البناء العادي بيكمّل وبيسجّل، والبناء اللي
+# بيشحن لازم يفشل، عشان المستخدم مايلاقيش بحث بيجاوب بناقص من غير ما ياخد باله.
+cat_file = Path(tempfile.mkdtemp()) / "cat.json"
+cat_file.write_text(json.dumps(cat), encoding="utf-8")
+loose_out = Path(tempfile.mkdtemp()) / "out"
+strict_out = Path(tempfile.mkdtemp()) / "out"
+loose = ix.main(["--out", str(loose_out), "--cache", str(Path(tempfile.mkdtemp())), "--catalog", str(cat_file), "--offline"])
+strict = ix.main(["--out", str(strict_out), "--cache", str(Path(tempfile.mkdtemp())), "--catalog", str(cat_file), "--offline", "--strict"])
+check("a build with an unreadable library still writes an index", loose == 0, loose)
+check("--strict fails instead of shipping a partial index", strict == 1, strict)
 print()
 if F: print(f"{len(F)} فشل: " + ", ".join(F)); sys.exit(1)
 print("كل فحوص الفهرس نجحت")
