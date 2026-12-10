@@ -22,7 +22,7 @@
 المكتبات:
     عمار مكتبة تحميل <اسم>    تحميل مكتبة إلى مجلد المكتبات
     عمار مكتبة قائمة          المكتبات المثبتة
-    عمار مكتبة بحث <كلمة>     البحث في مكتبات APL
+    عمار مكتبة بحث <كلمة> [فلتر]  البحث في مكتبات APL: --فئة --رخصة --كلمات --حديث --اختبارات
     عمار مكتبة حذف <اسم>      حذف مكتبة محمّلة
     عمار مكتبة قفل            إصدارات المكتبات المثبتة (lockfile)
     عمار مكتبة استعادة        تنزيل المكتبات المسجّلة في القفل بإصداراتها
@@ -598,7 +598,8 @@ def _library_usage():
     print('  عمار مكتبة تحميل <مالك/ريبو>      تحميل من ريبو معيّن')
     print('  عمار مكتبة تحميل <رابط>           تحميل من رابط GitHub كامل')
     print('  عمار مكتبة قائمة                  المكتبات المثبتة')
-    print('  عمار مكتبة بحث <كلمة>             البحث في المثبتة وعلى GitHub')
+    print('  عمار مكتبة بحث <كلمة> [فلتر]       البحث في المثبتة وعلى GitHub')
+    print('      فلاتر: --فئة ويب، --رخصة MIT، --كلمات 100، --حديث 6 (شهور)، --اختبارات')
     print('  عمار مكتبة حذف <اسم>              حذف مكتبة مثبتة')
     print('  عمار مكتبة قفل                    إصدارات المكتبات المثبتة')
     print('  عمار مكتبة استعادة                تنزيل المكتبات المسجّلة في القفل')
@@ -1418,27 +1419,98 @@ def _index_match(word):
     return None
 
 
-def _library_search(word):
-    """Search the shipped index and the installed packages, then GitHub."""
+_SEARCH_FILTERS = {
+    '--فئة': 'category', '--فئةة': 'category', '--category': 'category', '--تصنيف': 'category',
+    '--رخصة': 'license', '--license': 'license', '--ترخيص': 'license',
+    '--كلمات': 'words', '--words': 'words',
+    '--حديث': 'newer_than', '--newer': 'newer_than', '--آخر-تحديث': 'newer_than',
+}
+_SEARCH_FLAGS = {'--اختبارات': 'tests_only', '--tests': 'tests_only'}
+
+
+def _library_search_args(args):
+    """Split a library search into the words and the filters.
+
+    The value of a filter belongs to the filter, not to the search words, so
+    `--فئة ويب` must not also search for "ويب".
+    """
+    filters, words = {}, []
+    items = list(args)
+    index = 0
+    while index < len(items):
+        item = items[index]
+        key = _SEARCH_FILTERS.get(item) or _SEARCH_FILTERS.get(item.lower())
+        if key:
+            value = items[index + 1] if index + 1 < len(items) else ''
+            if not value or value.startswith('-'):
+                _error(f'{item} محتاج قيمة. مثال: عمار مكتبة بحث --فئة ويب')
+                return None, None
+            if key in ('words', 'newer_than'):
+                try:
+                    value = int(value)
+                except ValueError:
+                    _error(f'{item} محتاج رقم. مثال: عمار مكتبة بحث --كلمات 50')
+                    return None, None
+            filters[key] = value
+            index += 2
+            continue
+        flag = _SEARCH_FLAGS.get(item) or _SEARCH_FLAGS.get(item.lower())
+        if flag:
+            filters[flag] = True
+            index += 1
+            continue
+        if not item.startswith('-'):
+            words.append(item)
+        index += 1
+    return words, filters
+
+
+def _library_search(word, filters=None):
+    """Search the shipped index and the installed packages, then GitHub.
+
+    Filters read the catalog's metadata: category, licence, last update, word
+    count and whether the repo carries tests. A filter alone is a valid search
+    ("show me the web libraries updated this year").
+    """
     import urllib.error
     import urllib.request
+    from core import library_meta
     from core.libraries.registry import ENTRIES
-    needle = word.lower()
+    filters = filters or {}
+    needle = (word or '').lower()
+    if not needle and not filters:
+        return _error('اكتب كلمة تدوّر عليها، أو فلتر زي --فئة ويب. '
+                      'مثال: عمار مكتبة بحث --فئة ويب --حديث 6')
     hits = [entry for entry in ENTRIES
-            if needle in ' '.join((entry['name'], entry.get('title') or '')).lower()]
+            if needle and needle in ' '.join((entry['name'], entry.get('title') or '')).lower()]
     if hits:
         print(f'مثبتة عندك ({len(hits)}):')
         for entry in hits:
             print(f'  {entry["name"]} — {entry.get("title") or ""}')
-    catalogue = [item for item in _library_index()
-                 if needle in ' '.join((item.get('name', ''), item.get('title', ''),
-                                        item.get('package') or '')).lower()]
+    meta = library_meta.load()
+    catalogue = []
+    for item in _library_index():
+        if needle and needle not in ' '.join((item.get('name', ''), item.get('title', ''),
+                                              item.get('package') or '')).lower():
+            continue
+        info = library_meta.row(meta, item['name'])
+        if not library_meta.matches(info, **filters):
+            continue
+        catalogue.append((item, info))
     if catalogue:
         print(f'متاحة للتحميل ({len(catalogue)}):')
-        for item in catalogue:
+        shown = catalogue[:50] if filters else catalogue
+        for item, info in shown:
             print(f'  {item["name"]} — {item["repo"]}')
+            if filters:
+                print(f'      {library_meta.describe(info)}')
+        if len(catalogue) > len(shown):
+            print(f'  ... و{len(catalogue) - len(shown)} مكتبة كمان. ضيّق الفلتر.')
         print('نزّل واحدة بـ: عمار مكتبة تحميل <الاسم>')
         return 0
+    if filters:
+        print('مفيش مكتبة مطابقة للفلتر ده.')
+        return 1
     url = ('https://api.github.com/search/repositories?q=' + word
            + f'+user:{DEFAULT_OWNER}+in:name&per_page=10')
     request = urllib.request.Request(url, headers={'User-Agent': 'APL-package-manager',
@@ -2364,11 +2436,16 @@ def _library(rest):
                 force = True
             elif not item.startswith('-'):
                 plain.append(item)
+        if action == 'search':
+            words, filters = _library_search_args(args)
+            if words is None:
+                return 1
+            return _library_search(' '.join(words), filters)
         if not plain:
             return _error(f'حدد اسم المكتبة. مثال: عمار مكتبة {rest[0]} numpy')
         if action == 'install':
             return _library_install_many(plain, deps=deps, force=force)
-        return {'remove': _library_remove, 'search': _library_search}[action](plain[0])
+        return _library_remove(plain[0])
     if action in ('list', 'list-all'):
         return _library_list(action == 'list-all')
     if action == 'lock':
