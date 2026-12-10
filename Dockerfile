@@ -9,12 +9,15 @@ ENV PYTHONIOENCODING=utf-8 \
     APL_HOME=/home/apl/.apl
 
 # تحديث حزم الـbase اللي فيها ثغرات قابلة للإصلاح (grype --only-fixed):
-# libc6/libc-bin 2.41-12+deb13u5 → +deb13u6، وwheel 0.45.1 → 0.46.2.
-# من غير السطرين دول البوابة بتفضل حمراء على نفس الحزم في كل بناء.
+# libc6/libc-bin 2.41-12+deb13u5 → +deb13u6 و openssl 3.5.9 → 3.5.10.
+# من غير السطر ده البوابة بتفضل حمراء على نفس الحزم في كل بناء.
+# مفيش pip install هنا بقصد: test_dockerfile بيتأكد إن الصورة مفيهاش pip install،
+# واللغة قائمة على المكتبة القياسية بس. حزم python (wheel/pip/setuptools) بتتسجل
+# في code scanning ومش بتوقف البوابة.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libc6 libc-bin openssl libssl3t64 \
     && rm -rf /var/lib/apt/lists/* \
-    && pip install --no-cache-dir -U "wheel>=0.46.2" "pip>=26.2.0" "setuptools>=84.1.0"
+
 
 RUN useradd --create-home --uid 1000 apl
 WORKDIR /opt/apl
