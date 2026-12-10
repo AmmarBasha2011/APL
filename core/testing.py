@@ -173,7 +173,8 @@ def run_file(path: Path, verbose=False, out=print, pattern=None, timeout=DEFAULT
     except Exception as error:
         out(f'✗ {path}: الملف فيه خطأ')
         out(diagnostic(error, None, source, str(path)))
-        return 0, 1, [{'name': str(path), 'ok': False, 'ms': 0.0, 'message': 'الملف فيه خطأ'}]
+        return 0, 1, [{'name': str(path), 'ok': False, 'status': 'failed', 'ms': 0.0,
+                       'message': 'الملف فيه خطأ'}]
     namespace = {'__name__': '__apl_test__', '__file__': str(path.resolve())}
     namespace.update(_helpers())
     old_path = sys.path[:]
@@ -196,7 +197,8 @@ def run_file(path: Path, verbose=False, out=print, pattern=None, timeout=DEFAULT
         out(f'✗ {path}: فشل تحميل الملف')
         out(diagnostic(error, compilation, source, str(path.resolve())))
         sys.path[:] = old_path
-        return 0, 1, [{'name': str(path), 'ok': False, 'ms': 0.0, 'message': 'فشل تحميل الملف'}]
+        return 0, 1, [{'name': str(path), 'ok': False, 'status': 'failed', 'ms': 0.0,
+                       'message': 'فشل تحميل الملف'}]
     tests = [(n, f) for n, f in namespace.items()
              if n.startswith(PREFIXES) and callable(f)]
     if pattern:
@@ -261,6 +263,24 @@ def main(args):
     """عمار اختبار [مسار] [--تفصيل] [--json] [--مرشح نص] [--مهلة ثواني]"""
     verbose = any(a in ('-v', '--تفصيل', '--verbose') for a in args)
     as_json = any(a in ('--json', '--جيسون') for a in args)
+    junit_path = None
+    html_path = None
+    if '--junit' in args or '--junit-خرج' in args:
+        junit_path = 'test-results.xml'
+        if '--junit-خرج' in args:
+            index = args.index('--junit-خرج')
+            if index + 1 < len(args) and not args[index + 1].startswith('-'):
+                junit_path = args[index + 1]
+                args = [a for at, a in enumerate(args) if at != index + 1]
+        args = [a for a in args if a not in ('--junit', '--junit-خرج')]
+    if '--html' in args or '--html-خرج' in args:
+        html_path = 'test-report.html'
+        if '--html-خرج' in args:
+            index = args.index('--html-خرج')
+            if index + 1 < len(args) and not args[index + 1].startswith('-'):
+                html_path = args[index + 1]
+                args = [a for a in args if at != index + 1]
+        args = [a for a in args if a not in ('--html', '--html-خرج')]
     timeout = DEFAULT_TIMEOUT
     for flag in ('--مهلة', '--timeout'):
         if flag in args:
@@ -292,6 +312,7 @@ def main(args):
         else:
             print(message, file=sys.stderr)
         return 1
+    started_at = time.perf_counter()
     total_pass = total_fail = total_skip = total_xfail = 0
     report = []
     slowest = (-1.0, '')
@@ -312,6 +333,20 @@ def main(args):
         for record in records:
             if record['ms'] > slowest[0]:
                 slowest = (record['ms'], record['name'])
+    elapsed = time.perf_counter() - started_at
+    if junit_path or html_path:
+        from core import testreports
+        for target, render in ((junit_path, testreports.junit_xml),
+                               (html_path, testreports.html_report)):
+            if not target:
+                continue
+            try:
+                Path(target).write_text(
+                    render(report, total_pass, total_fail, total_skip, total_xfail, elapsed),
+                    encoding='utf-8')
+                print(f'{target}: اتكتب', file=sys.stderr if as_json else sys.stdout)
+            except OSError as error:
+                print(f'مش قادر أكتب {target}: {error}', file=sys.stderr)
     if as_json:
         # JSON بحروف ASCII: طبقة اتجاه العربي بتحط علامات حوالين أي سطر فيه
         # عربي، وده بيكسر JSON لأي أداة بتقراه. القيم نفسها بتفضل عربية لما

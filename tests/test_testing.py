@@ -220,6 +220,62 @@ check("the default cap is 30 seconds", testing_module.DEFAULT_TIMEOUT == 30.0,
 check("the cap shows up in the JSON report", isinstance(data, dict)
       and data["files"][0].get("timeout") == 1.0, data and data["files"][0].get("timeout"))
 
+# --- تقارير JUnit و HTML (feature 14) ---
+import xml.etree.ElementTree as ET  # noqa: E402
+
+reports = work / "تقارير"
+reports.mkdir()
+(reports / "اختبار_تقرير.apl").write_text(
+    'دالة اختبار_سليم():\n'
+    '    تأكد_يساوي(1, 1)\n'
+    '\n'
+    'دالة اختبار_فاشل():\n'
+    '    تأكد_يساوي(1, 2)\n'
+    '\n'
+    'دالة اختبار_متخطى():\n'
+    '    تخطى("مش دلوقتي")\n', encoding="utf-8")
+done = run_cli("اختبار", str(reports), "--junit", "--html", cwd=reports)
+xml_path = reports / "test-results.xml"
+html_path = reports / "test-report.html"
+out = clean(done.stdout + done.stderr)
+check("--junit and --html write their files", xml_path.is_file() and html_path.is_file(), out)
+try:
+    root = ET.parse(xml_path).getroot()
+except Exception as error:                      # noqa: BLE001 - the parse failure is the finding
+    root = None
+    out += f"\n{error}"
+check("the JUnit file is valid XML with a testsuites root",
+      root is not None and root.tag == "testsuites", out)
+check("the JUnit counts match the run",
+      root is not None and root.get("tests") == "3" and root.get("failures") == "1"
+      and root.get("skipped") == "1", root is not None and dict(root.attrib))
+cases = {case.get("name"): case for case in root.iter("testcase")} if root is not None else {}
+check("every test has a testcase", set(cases) == {"اختبار_سليم", "اختبار_فاشل", "اختبار_متخطى"},
+      list(cases))
+check("a failure carries its message",
+      "اختبار_فاشل" in cases and cases["اختبار_فاشل"].find("failure") is not None
+      and "المتوقع 2" in (cases["اختبار_فاشل"].find("failure").get("message") or ""), out)
+check("a skipped test is marked skipped",
+      "اختبار_متخطى" in cases and cases["اختبار_متخطى"].find("skipped") is not None, out)
+page = html_path.read_text(encoding="utf-8") if html_path.is_file() else ""
+check("the HTML page has every test", all(name in page for name in
+      ("اختبار_سليم", "اختبار_فاشل", "اختبار_متخطى")), page[:300])
+check("the HTML page is RTL Arabic", 'dir="rtl"' in page and "تقرير اختبارات APL" in page, page[:200])
+check("the HTML page has no external assets", "<script" not in page and "http" not in page.split("<body")[0], page[:300])
+custom = reports / "نتيجة.xml"
+done = run_cli("اختبار", str(reports), "--junit-خرج", str(custom), cwd=reports)
+check("--junit-خرج writes to the path it is given", custom.is_file(), clean(done.stdout + done.stderr)[:300])
+
+broken = work / "مكسور"
+broken.mkdir()
+(broken / "اختبار_مكسور.apl").write_text("اطبع(\n", encoding="utf-8")
+done = run_cli("اختبار", str(broken), "--junit", cwd=broken)
+out = clean(done.stdout + done.stderr)
+check("a file that does not compile is reported, not a crash",
+      done.returncode == 1 and "Traceback" not in out and "الملف فيه خطأ" in out, out[:400])
+check("and its JUnit file is still written",
+      (broken / "test-results.xml").is_file(), out[:200])
+
 from core.cli import _SIMPLE_HELP
 check("مساعدة الأمر بتقول تخطى ومتوقع_يفشل",
       "تخطى" in _SIMPLE_HELP["test"] and "متوقع_يفشل" in _SIMPLE_HELP["test"], _SIMPLE_HELP["test"])
