@@ -64,7 +64,7 @@ PROBES = {
  39:("code","playground/index.html",r"micropip"),
  40:("file","core/figures.py",None),
  41:("file","editors/jupyter/apl_kernel/kernel.py",None),
- 42:("code","core/exercises.py",r"تلميح"),
+ 42:("code","core/exercises.py",r"(?s)def hints\(.*--تلميح"),
  43:("file","playground/lessons.json",None),
  44:("file","core/classroom.py",None),
  45:("code","tools/build_doc_facts.py",r"def rewrite\("),
