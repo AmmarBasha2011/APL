@@ -132,3 +132,38 @@ Visibility، ومابترجعش تاني: استنيت 20 ثانية، وجرب�
   anything is built.
 - The series is 25 lessons, one per day at 12:00 Cairo, so lesson 25 lands 31 Dec 2026.
 - Budget 6-8 minutes per episode for the upload and the read-back.
+## النافذة بتنهار لصفر حجم: القياس الصح (10 ديسمبر، حلقة 14)
+
+- على نافذة كانت خلاص بايظة: `#done-button` كان `display: none`، و`ytcp-uploads-dialog` نفسه
+  الـbounding box بتاعه 0×0 وtop = 0، والشباك 1280×720. ونص النافذة كان نزل من حوالي 4350 حرف
+  لـ933 حرف قبل ما الفوتر يختفي. يعني راقب عدد الحروف: نافذة بتقصر = بتنهار.
+- زر `display: none` مش ممكن يوصله focus، فاختبار Tab من آخر خانة مش بيثبت حاجة. وتكبير الشاشة
+  أو zoom out أو scroll جوّه حاوية النافذة مش بيرجّع الفوتر.
+- تصحيح مهم: نفس الـ0×0 بيظهر على نافذة سليمة تمامًا (اتقاس على 1600×1000 و1280×720 في جلسة
+  جديدة قبل أي رفع). العنصر بيقول 0×0 وهو شغال وبيتعرض عادي، فماتحكمش على صحة النافذة من
+  `getBoundingClientRect()`؛ الحكم من screenshot ومن `display` بتاع `#done-button`.
+
+## الطريق اللي اشتغل فعلاً في رفع حلقة 14 (10 ديسمبر)
+
+1. lease جديد على config-h (الجلسة اللي فيها تسجيل الدخول)، viewport desktop.
+2. صفحة المحتوى ← Create ← Upload videos. زرار Create مالهوش id ثابت: دوس على العنصر نصه
+   «Create» بالظبط، وبعده على العنصر النص بتاعه «Upload videos».
+3. `upload-file` على ref «Select files». المرة دي أول محاولة اتقبلت (مفيش «File unreadable»)،
+   فجرّب مرة واحدة واتأكد من الفورم قبل ما تعيد.
+4. العنوان والوصف بـ`form-input` على الـrefs اللي `find` بيرجعها (`#title-textarea` و
+   `#description-textarea` موجودين جوّه النافذة).
+5. راديو الجمهور `VIDEO_MADE_FOR_KIDS_NOT_MFK` بـDOM click، وبعدين «Show more» (ytcp-button نصه
+   «Show more») وراديو `VIDEO_HAS_ALTERED_CONTENT_YES`.
+6. الفوتر «Next» تلات مرات لحد Visibility، وبعدين راديو `PUBLIC`، وده اللي بيطلّع كارت Schedule.
+7. خانة التاريخ هي `ytcp-text-dropdown-trigger#datepicker-trigger`. الـJS `.click()` عليها مابتعملش
+   حاجة؛ لازم click حقيقي على زرار «Dec 11, 2026» علشان التقويم يفتح. واختيار اليوم بـ
+   `document.elementFromPoint(x,y).click()` على خلية اليوم، لأن الـAX tree مابيشوفش الـoverlay.
+8. خانة الوقت input عادي: ركّز عليها، `form-input --value "12:00 PM"`، وبعدين Enter علشان تثبّت
+   وتقفل القايمة.
+9. نص زرار الفوتر بيتغير مع القسم: «Schedule» لما كارت Schedule مفتوح، و«Publish» لما يكون مقفول.
+   اقراه قبل ما تدوس.
+10. نافذة التأكيد بتقول الوقت اللي اتسجل فعلًا («will be set to public on December 20, 2026 at
+    12:00PM») وبتدي لينك /shorts/.
+11. الإثبات النهائي من صفحة الفيديو نفسها بعد reload: الشريط اليمين بيقول «Scheduled»، والجمهور
+    «set to not made for kids»، ولوحة الـvisibility بتوري «Schedule as public، Dec 20, 2026، 12:00 PM».
+
