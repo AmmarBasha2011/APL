@@ -382,9 +382,11 @@ Run with `عمار شغل main.apl`.
 
 ## 9. Tests
 
-Test files are named `اختبار_*.apl` (or `test_*.apl`, `*_اختبار.apl`, `*_test.apl`). Each function named `اختبار_*` (or `test_*`) is a test. It passes if it finishes without an error. A test that needs a table of cases takes parameters and registers them with `حالات(اختبار_س, [(1, 1, 2), (2, 3, 5)])`: the runner calls it once per row and counts each row as its own test (`اختبار_س[1]`, `اختبار_س[2]`, or your own names via `أسماء=["صغير", "كبير"]`). Helpers are available in the file with no import: `تأكد`, `تأكد_يساوي(الفعلي, المتوقع)`, `تأكد_مختلف(أ, ب)`, `تأكد_خطأ(دالة, نوع)`, `تأكد_قريب(أ, ب)`, `تأكد_فيه(عنصر, مجموعة)`, `تأكد_يرفع(دالة, نص)`, `تخطى(السبب)`, `متوقع_يفشل(دالة, السبب)`.
+Test files are named `اختبار_*.apl` (or `test_*.apl`, `*_اختبار.apl`, `*_test.apl`). Each function named `اختبار_*` (or `test_*`) is a test. It passes if it finishes without an error. A test that needs a table of cases takes parameters and registers them with `حالات(اختبار_س, [(1, 1, 2), (2, 3, 5)])`: the runner calls it once per row and counts each row as its own test (`اختبار_س[1]`, `اختبار_س[2]`, or your own names via `أسماء=["صغير", "كبير"]`). Helpers are available in the file with no import: `تأكد`, `تأكد_يساوي(الفعلي, المتوقع)`, `تأكد_مختلف(أ, ب)`, `تأكد_خطأ(دالة, نوع)`, `تأكد_قريب(أ, ب)`, `تأكد_فيه(عنصر, مجموعة)`, `تأكد_يرفع(دالة, نص)`, `تخطى(السبب)`, `متوقع_يفشل(دالة, السبب)`, `بديل_وهمي(دالة, بيرجع=None, بيرفع=None)`, `بديل_مكتبة(مكتبة, "اسم", بيرجع=None)`, `نداءات_البديل`, `عدد_النداءات`, `آخر_نداء`, `استرجع_الأصل`.
 
 `تخطى("السبب")` marks the test skipped instead of failing it, and the run reports it as `اتخطى`. `متوقع_يفشل(دالة)` runs a callable whose failure is expected: the test counts as an expected failure (`فشل متوقع`) when it raises, and fails when it does not. Neither one changes the exit code of the run; a real failure still does.
+
+`بديل_وهمي(دالة, بيرجع=قيمة)` returns a stand-in that records every call and returns the value you give instead of running the original: `البديل.نداءات` holds one dict per call (`وسائط`, `مسمّاة`), and `عدد_النداءات`/`آخر_نداء` read it. `بديل_مكتبة(مكتبة, "اسم", بيرجع=قيمة)` swaps a library function for one of those stand-ins and puts the original back after the test, so a patch cannot leak into the next test; `استرجع_الأصل` puts it back early. Pass `بيرفع=خطأ` to make the stand-in raise, or a function as `بيرجع` to compute the answer.
 
 `اختبار_حساب.apl`:
 

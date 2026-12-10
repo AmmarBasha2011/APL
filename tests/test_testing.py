@@ -320,9 +320,64 @@ out = clean(done.stdout + done.stderr)
 check("an empty table is skipped with a reason, not run with no arguments",
       done.returncode == 0 and "اتخطى 1" in out and "مفيش حالات" in out, out)
 
+# --- بدائل وهمية: بديل على دالة مكتبة بيسجّل النداءات ويرجّع قيمة محددة --------
+mocks = work / "بدائل"
+mocks.mkdir()
+(mocks / "اختبار_بدائل.apl").write_text("""استورد json
+
+دالة اختبار_بديل_مكتبة():
+    المتغير د = بديل_مكتبة(json, "dumps", بيرجع="أهلاً")
+    تأكد_يساوي(json.dumps({"أ": 1}), "أهلاً")
+    تأكد_يساوي(عدد_النداءات(د), 1)
+    تأكد_يساوي(آخر_نداء(د)["وسائط"][0], {"أ": 1})
+
+دالة اختبار_الأصل_رجع():
+    # الاختبار اللي قبله غيّر json.dumps، ولازم يكون رجع لأصله هنا
+    تأكد_يساوي(json.dumps([1]), "[1]")
+
+دالة اختبار_بديل_بيرفع():
+    المتغير د = بديل_وهمي(بيرفع=ValueError("مش موجود"))
+    تأكد_يرفع(د, "مش موجود", ValueError)
+    تأكد_يساوي(عدد_النداءات(د), 1)
+
+دالة ضعف(x):
+    ارجع x * 2
+
+دالة اختبار_بديل_بينفّذ():
+    المتغير د = بديل_وهمي(بيرجع=ضعف)
+    تأكد_يساوي(د(4), 8)
+""", encoding="utf-8")
+done = run_cli("اختبار", str(mocks), cwd=mocks)
+out = clean(done.stdout + done.stderr)
+check("بديل وهمي بيسجّل النداءات ويرجّع القيمة", "نجح 4، فشل 0" in out, out)
+
+(mocks / "اختبار_بديل_غلط.apl").write_text("""استورد json
+
+دالة اختبار_بديل_بيسجّل():
+    المتغير د = بديل_مكتبة(json, "dumps", بيرجع="س")
+    json.dumps(1)
+    تأكد_يساوي(عدد_النداءات(د), 5)
+""", encoding="utf-8")
+done = run_cli("اختبار", str(mocks / "اختبار_بديل_غلط.apl"), cwd=mocks)
+out = clean(done.stdout + done.stderr)
+check("عدّ النداءات الغلط بيفشل الاختبار", done.returncode == 1 and "فشل 1" in out, out)
+
+(mocks / "اختبار_استرجع_الأصل.apl").write_text("""استورد json
+
+دالة اختبار_ارجع():
+    المتغير د = بديل_مكتبة(json, "dumps", بيرجع="س")
+    تأكد_يساوي(json.dumps(1), "س")
+    استرجع_الأصل(د)
+    تأكد_يساوي(json.dumps(1), "1")
+""", encoding="utf-8")
+done = run_cli("اختبار", str(mocks / "اختبار_استرجع_الأصل.apl"), cwd=mocks)
+out = clean(done.stdout + done.stderr)
+check("استرجع_الأصل بيرجّع الدالة على طول", "نجح 1، فشل 0" in out, out)
+
 from core.cli import _SIMPLE_HELP
 check("مساعدة الأمر بتقول تخطى ومتوقع_يفشل",
       "تخطى" in _SIMPLE_HELP["test"] and "متوقع_يفشل" in _SIMPLE_HELP["test"], _SIMPLE_HELP["test"])
+check("مساعدة الأمر بتقول بديل_وهمي", "بديل_وهمي" in _SIMPLE_HELP["test"], _SIMPLE_HELP["test"])
 
 print()
 print(f"{len(FAILURES)} فشل" if FAILURES else "كله نجح")
