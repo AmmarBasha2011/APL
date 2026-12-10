@@ -2122,6 +2122,12 @@ def _types_command(rest):
         for line, message in typecheck.check(compilation, source):
             print(f'{file}:{line}: {message}')
             total += 1
+        mypy_findings, mypy_status = typecheck.run_mypy(compilation)
+        for line, message in mypy_findings:
+            print(f'{file}:{line}: {message}')
+            total += 1
+        if mypy_status:
+            print(f'  {mypy_status}')
     if total:
         print(f'\n{total} تعارض في الأنواع')
         return 1

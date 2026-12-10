@@ -26,7 +26,7 @@ Install: download the installer from <https://github.com/AmmarBasha2011/APL/rele
 عمار شغل ملف.apl --راقب        rerun whenever the file or a neighbouring .apl changes
 عمار فحص ملف.apl               check syntax only (does not run)
 عمار فحص-الجودة ملف.apl        lint: unused import/variable, dead code
-عمار فحص-أنواع ملف.apl         check type hints (optional)
+عمار فحص-أنواع ملف.apl         check type hints (optional; follows variables and simple expressions, and runs mypy too when it is installed)
 عمار ترجمة ملف.apl             print the generated Python
 عمار -c 'اطبع("hi")'           run a snippet
 عمار طرفية                     interactive prompt (REPL)
