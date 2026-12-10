@@ -9,6 +9,12 @@ import json
 import sys
 from pathlib import Path
 
+# Windows consoles default to a legacy code page, and every check name here is
+# Arabic: without this the reporter crashes before it can report.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
