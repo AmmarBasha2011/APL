@@ -31,6 +31,7 @@
     عمار مكتبة تحقق <اسم>     المكتبة اللي عندك قديمة ولا لأ، وأمر التحديث
     عمار مكتبة جرّب <اسم>     نداء حقيقي واحد من المكتبة في مجلد مؤقت
     عمار مكتبة ناقص <اسم>     أسماء في الحزمة اللي المكتبة بتلفها ومفيش كلمة بتوصلها
+    عمار مكتبة ثغرات [اسم]    ثغرات معروفة في حزم Python اللي جت مع المكتبات
     عمار كلمة <كلمة> --الأكثر  الكلمات اللي بتسأل عنها كتير (عدّ محلي)
     عمار حزمة-بداية --مكتبة <اسم>  مجلد بداية حوالين مكتبة: تسطيب، برنامج شغال، اختبار
 
@@ -154,6 +155,7 @@ LIBRARY_ALIASES = {
     'تحقق': 'stale', 'قديمة': 'stale', 'stale': 'stale', 'verify': 'stale',
     'جرّب': 'try', 'جرب': 'try', 'try': 'try',
     'ناقص': 'gaps', 'ناقصة': 'gaps', 'الناقص': 'gaps', 'gaps': 'gaps', 'missing': 'gaps',
+    'ثغرات': 'audit', 'ثغرة': 'audit', 'تدقيق': 'audit', 'audit': 'audit', 'vulns': 'audit',
 }
 
 #: `عمار ثبت <اسم>` (and `apl install <name>`) is `عمار مكتبة ...` without the middle word.
@@ -755,6 +757,7 @@ def _library_usage():
     print('  عمار مكتبة تحقق <اسم>             المكتبة اللي عندك قديمة ولا لأ، وأمر التحديث')
     print('  عمار مكتبة جرّب <اسم>             نداء حقيقي واحد من المكتبة في مجلد مؤقت')
     print('  عمار مكتبة ناقص <اسم>             أسماء في الحزمة اللي المكتبة بتلفها ومفيش كلمة عربية بتوصلها')
+    print('  عمار مكتبة ثغرات [اسم]            ثغرات معروفة في حزم Python اللي جت مع المكتبات (قاعدة OSV)')
     print('  عمار مكتبة جودة [--الكل|--خرج]     جودة كل مكتبة: ترخيص، README، اختبارات، CI')
     print('  عمار مكتبة تحميل <اسم> --بدون-اعتمادات  من غير تسطيب حزم Python')
     return 0
@@ -2716,6 +2719,9 @@ def _library(rest):
     if action == 'gaps':
         from core import library_gaps
         return library_gaps.main(args)
+    if action == 'audit':
+        from core import library_audit
+        return library_audit.main(args)
     if action is None:
         # An unknown word after `عمار مكتبة`: say which one was meant.
         import difflib
