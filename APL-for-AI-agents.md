@@ -39,12 +39,26 @@ Install: download the installer from <https://github.com/AmmarBasha2011/APL/rele
 عمار بناء ملف.apl [--اسم x] [--ضم مسار]   standalone executable (installed APL only)
 عمار مشروع جديد <اسم>          new project folder
 عمار مشروع تشغيل               run the project in the current folder
+عمار واجب اعمل <اسم> --تمارين 1 3   homework set over the built-in exercises (teacher mode)
+عمار واجب سلّم <اسم> --طالب س --حل مجلد   collect one student's solutions and grade them
+عمار واجب تقرير <اسم>          class score table
 عمار مكتبة بحث <كلمة> [فلتر]   search libraries, filtered by catalog metadata
 عمار مكتبة تحميل <اسم>         install a library
 عمار مكتبة قائمة               installed libraries
 عمار بلاغ                      prepare a crash report (asks the user before opening a browser)
 عمار افحص-العطل                open a session on the last crash's variables
 عمار شغل ملف.apl --أمان-صارم   refuse to run when the code uses eval, os.system or the network
+
+### Classroom mode (`عمار واجب`)
+
+Teacher mode is files in a folder, offline: no accounts, no network, no server.
+`عمار واجب اعمل واجب1 --تمارين 1 3` writes `واجبات/واجب1/واجب.json` naming the
+exercises from `عمار تمارين`. A student submits a folder holding one file per
+exercise, named `<number>.apl`; `عمار واجب سلّم واجب1 --طالب سارة --حل حل-سارة/`
+grades it with the same line-by-line comparison the exercises use, and stores
+`تسليمات/سارة.json`. `عمار واجب تقرير واجب1` prints the class table and the
+average. Grading runs the student's code locally in the same sandbox the
+exercises use.
 
 ### Debugging from an editor
 

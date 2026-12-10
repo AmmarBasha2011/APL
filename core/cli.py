@@ -37,6 +37,7 @@
     عمار حزمة-بداية --مكتبة <اسم>  مجلد بداية حوالين مكتبة: تسطيب، برنامج شغال، اختبار
     عمار أوفلاين اعمل|ركّب|عرض  حزمة مكتبات وحزمها تتركب في فصل من غير نت
     عمار إكمال bash|zsh|fish|powershell  سكربت إكمال لأوامر عمار في صدفة
+    عمار واجب اعمل|سلّم|تقرير  وضع مدرّس: واجب، تسليم، تصحيح، وتقرير (ملفات في مجلد)
 
 تثبيت المكتبة بيسطّب حزم Python اللي هي محتاجاها، وبيقولك بالظبط إيه
 اللي هيتسطّب قبل ما يبدأ. لو مش عايز استخدم --بدون-اعتمادات.
@@ -121,6 +122,7 @@ ALIASES = {
     'حزمة-بداية': 'starter-pack', 'starter-pack': 'starter-pack',
     'أوفلاين': 'offline', 'اوفلاين': 'offline', 'حزمة-أوفلاين': 'offline', 'offline': 'offline',
     'إكمال': 'completion', 'اكمال': 'completion', 'completion': 'completion',
+    'واجب': 'homework', 'واجبات': 'homework', 'homework': 'homework',
     'درس': 'lesson', 'دروس': 'lesson', 'تعلم': 'lesson', 'تعلّم': 'lesson', 'lesson': 'lesson', 'learn': 'lesson',
     # English spellings
     'run': 'run', 'check': 'check', 'transpile': 'transpile', 'repl': 'repl',
@@ -2796,6 +2798,9 @@ _SIMPLE_HELP = {
                     "  --بدون-نت     من الفهرس المحلي بس\n"
                     "  --json        النتايج JSON للسكربتات (مكتبة، كلمات مطابقة، وهدف كل كلمة)\n"
                     "من بايثون: core.wordsearch.find(\"اقرأ ملف\", 8) بيرجع قواميس"),
+    'homework': ("عمار واجب اعمل <اسم> --تمارين 1 3 5 — واجب من تمارين اللغة (وضع مدرّس)\n"
+                 "عمار واجب سلّم <اسم> --طالب اسم --حل ملف.apl — الطالب بيسلّم حله\n"
+                 "عمار واجب تقرير <اسم> — جدول درجات الفصل"),
     'completion': ("عمار إكمال <صدفة> [--خرج ملف] — سكربت إكمال لـbash وzsh وfish وPowerShell\n"
                    "عمار إكمال bash        اطبعه، أو اكتبه في ملف بـ--خرج"),
     'offline': ("عمار أوفلاين اعمل <مكتبات...> [--خرج ملف] — حزمة مكتبات بلا نت للفصول\n"
@@ -2901,6 +2906,9 @@ def main(argv=None):
     if command == 'completion':
         from core import completion
         return completion.main(argv)
+    if command == 'homework':
+        from core import classroom
+        return classroom.main(argv)
     if command == 'recipes':
         from core import cookbook
         return cookbook.main(argv)
