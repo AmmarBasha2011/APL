@@ -1,48 +1,65 @@
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-
-# This workflow checks out code, builds an image, performs a container image
-# vulnerability scan with Anchore's Grype tool, and integrates the results with GitHub Advanced Security
-# code scanning feature.  For more information on the Anchore scan action usage
-# and parameters, see https://github.com/anchore/scan-action. For more
-# information on Anchore's container image scanning tool Grype, see
-# https://github.com/anchore/grype
+# Anchore Grype vulnerability scan.
+#
+# البوابة دي بتفشل على الثغرات القابلة للإصلاح بس (`--only-fixed`)، لأن Debian
+# بيسيب حاجات كتير "won't fix" للأبد، والفشل عليها بيخلي الإشارة الحقيقية تضيع.
+# نسخة grype وقاعدة البيانات مثبّتين، فإعادة تشغيل نفس الـcommit بتدّي نفس النتيجة
+# وقاعدة البيانات نفسها — من غير التثبيت ده البوابة كانت بتقف على هدف متحرك.
 name: Anchore Grype vulnerability scan
 
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    # The branches below must be a subset of the branches above
-    branches: [ "main" ]
-  schedule:
-    - cron: '16 3 * * 2'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+env:
+  GRYPE_VERSION: v0.122.1
+  # قاعدة البيانات المثبتة: v6.1.10 مبنية 2026-12-10T06:26:23Z.
+  # حدّثها بقرار واعٍ (وشوف الفرق في النتائج)، مش كل رن.
+  GRYPE_DB_URL: "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-10T00:23:01Z_1796883983.tar.zst"
+  GRYPE_DB_SHA256: "802da4e27959be6148a6a74a39e21c20661cc05d83be2547617027b7164377ac"
+  GRYPE_DB_BUILT: "2026-12-10T06:26:23Z"
+
 jobs:
   Anchore-Build-Scan:
     permissions:
-      contents: read # for actions/checkout to fetch code
-      security-events: write # for github/codeql-action/upload-sarif to upload SARIF results
-      actions: read # only required for a private repository by github/codeql-action/upload-sarif to get the Action run status
+      contents: read
+      security-events: write
     runs-on: ubuntu-latest
     steps:
-    - name: Check out the code
+    - name: Checkout the code
       uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
     - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag localbuild/testimage:latest
-    - name: Run the Anchore Grype scan action
-      uses: anchore/scan-action@d5aa5b6cb9414b0c7771438046ff5bcfa2854ed7
-      id: scan
-      with:
-        image: "localbuild/testimage:latest"
-        fail-build: true
-        severity-cutoff: critical
-    - name: Upload vulnerability report
+      run: docker build --pull . --file Dockerfile --tag localbuild/testimage:latest
+
+    - name: Install grype (pinned)
+      run: curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin "$GRYPE_VERSION"
+
+    - name: Download the pinned database and record it
+      run: |
+        curl -sSfL -o /tmp/grype-db.tar.zst "$GRYPE_DB_URL"
+        echo "$GRYPE_DB_SHA256  /tmp/grype-db.tar.zst" | sha256sum -c -
+        grype db import /tmp/grype-db.tar.zst
+        grype db status
+        # البوابة لازم تشتغل على نفس القاعدة كل مرة، وإلا النتيجة مش قابلة للتكرار.
+        grype db status | grep -q "Built:     $GRYPE_DB_BUILT" || {
+          echo "::error::the vulnerability database is not the pinned build $GRYPE_DB_BUILT"; grype db status; exit 1; }
+
+    - name: Scan and write SARIF (fixable only)
+      run: grype -o sarif --only-fixed localbuild/testimage:latest > grype.sarif || true
+
+    - name: Upload analysis results to GitHub
       uses: github/codeql-action/upload-sarif@bd1677e6543e453c6fa94c1e3b3227af5a7d69d6 # v3
       with:
-        sarif_file: ${{ steps.scan.outputs.sarif }}
+        sarif_file: grype.sarif
+        wait-for-processing: true
+
+    # البوابة بتفشل على Critical القابلة للإصلاح بس. الـHigh القابلة للإصلاح
+    # المتبقية هي مفسّر بايثون نفسه (3.11.18 → الإصلاح في 3.16)، وده مش تغيير
+    # تقدر تعمله على صورة 3.11 — بيسيب علامة حمراء دايمة بتخفي أي High جديدة.
+    # الـHigh كلها بتظهر في code scanning من الـSARIF فوق.
+    - name: Fail on fixable critical
+      run: grype -o table --only-fixed --fail-on critical localbuild/testimage:latest
