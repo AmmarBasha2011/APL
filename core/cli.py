@@ -2309,13 +2309,14 @@ def _profile(rest):
 
 
 def _debug(rest, interactive):
-    """عمار تتبع ملف.apl / عمار مصحح ملف.apl [--توقف 3,7]"""
+    """عمار تتبع ملف.apl / عمار مصحح ملف.apl [--توقف 3,7] [--راقب "س, ص"]"""
     from core.runner.execution import Compilation
     from core.runner.runtime import _RUNTIME
     from core.runner.debugger import run as trace_run
     args = [item for item in rest if not item.startswith('-')]
     breakpoints = []
     name_stops = []
+    watches = []
     index = 0
     while index < len(rest):
         item = rest[index]
@@ -2326,6 +2327,13 @@ def _debug(rest, interactive):
                     breakpoints.append(int(piece))
                 elif piece:
                     name_stops.append(piece)   # a function name: stop inside it
+            index += 2
+            continue
+        if item in ('--راقب', '--watch') and index + 1 < len(rest):
+            for piece in rest[index + 1].replace('،', ',').split(','):
+                piece = piece.strip()
+                if piece:
+                    watches.append(piece)
             index += 2
             continue
         index += 1
@@ -2351,7 +2359,7 @@ def _debug(rest, interactive):
     try:
         return trace_run(compilation, namespace, interactive=interactive,
                          breakpoints=breakpoints, source=source, hidden=hidden,
-                         name_stops=name_stops)
+                         name_stops=name_stops, watch=watches)
     except SystemExit:
         print('اتوقف المصحح.')
         return 0
