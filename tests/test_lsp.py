@@ -152,6 +152,65 @@ def main() -> int:
         check("completion offers the file's own function", "ضعف" in labels, str(labels[:10]))
         check("completion offers library names", "numpy" in labels, str([l for l in labels if l.isascii()][:10]))
 
+        # 35: الإصلاح السريع. التشخيص اللي بيقول «هل تقصد» لازم يبقى معاه إجراء
+        # بيطبّق الاقتراح في مكانه، مش نص بس.
+        caps = (response.get("result") or {}).get("capabilities") or {}
+        check("initialize advertises quick fixes", bool(caps.get("codeActionProvider")), json.dumps(caps, ensure_ascii=False))
+
+        def apply_edit(text, uri, action):
+            """طبّق تعديل الإجراء السريع على النص، زي ما محرّر بيعمل."""
+            edits = ((action.get("edit") or {}).get("changes") or {}).get(uri) or []
+            for edit in sorted(edits, key=lambda e: (e["range"]["start"]["line"], e["range"]["start"]["character"]),
+                               reverse=True):
+                lines = text.split("\n")
+                start, end = edit["range"]["start"], edit["range"]["end"]
+                line = lines[start["line"]]
+                lines[start["line"]] = line[:start["character"]] + edit["newText"] + line[end["character"]:]
+                text = "\n".join(lines)
+            return text
+
+        eq_uri = "file:///tmp/eq.apl"
+        eq_text = 'لو س = 5:\n    اطبع(س)\n'
+        eq_diagnostics = client.notify_and_diagnostics(eq_uri, eq_text)
+        actions = client.send("textDocument/codeAction", {
+            "textDocument": {"uri": eq_uri},
+            "range": {"start": {"line": 0, "character": 0}, "end": {"line": 1, "character": 0}},
+            "context": {"diagnostics": eq_diagnostics},
+        }).get("result") or []
+        check("the = note comes with a quick fix", len(actions) == 1, json.dumps(actions, ensure_ascii=False))
+        if actions:
+            check("the fix is a quickfix that is preferred",
+                  actions[0]["kind"] == "quickfix" and actions[0].get("isPreferred") is True,
+                  json.dumps(actions[0], ensure_ascii=False))
+            check("the fix names what it does", "==" in actions[0]["title"], actions[0]["title"])
+            check("applying the fix writes ==", apply_edit(eq_text, eq_uri, actions[0]) == 'لو س == 5:\n    اطبع(س)\n',
+                  apply_edit(eq_text, eq_uri, actions[0]))
+
+        typo_uri = "file:///tmp/typo.apl"
+        typo_text = "دالو جمع(أ, ب):\n    ارجع أ + ب\n"
+        typo_diagnostics = client.notify_and_diagnostics(typo_uri, typo_text)
+        typo_message = " ".join(d["message"] for d in typo_diagnostics)
+        check("a misspelled keyword says what you probably meant", "هل تقصد" in typo_message, typo_message)
+        typo_actions = client.send("textDocument/codeAction", {
+            "textDocument": {"uri": typo_uri},
+            "range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 4}},
+            "context": {"diagnostics": typo_diagnostics},
+        }).get("result") or []
+        check("the misspelling comes with a quick fix", len(typo_actions) == 1, json.dumps(typo_actions, ensure_ascii=False))
+        if typo_actions:
+            fixed = apply_edit(typo_text, typo_uri, typo_actions[0])
+            check("applying the misspelling fix rewrites the word", fixed.startswith("دالة جمع"),
+                  fixed.split("\n")[0])
+
+        clean_uri = "file:///tmp/cleanfix.apl"
+        clean_diagnostics = client.notify_and_diagnostics(clean_uri, 'اطبع("تمام")\n')
+        clean_actions = client.send("textDocument/codeAction", {
+            "textDocument": {"uri": clean_uri},
+            "range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 3}},
+            "context": {"diagnostics": clean_diagnostics},
+        }).get("result") or []
+        check("a clean file offers no quick fixes", clean_actions == [], json.dumps(clean_actions, ensure_ascii=False))
+
         hover = client.send("textDocument/hover", {
             "textDocument": {"uri": uri}, "position": {"line": 3, "character": 2},
         })

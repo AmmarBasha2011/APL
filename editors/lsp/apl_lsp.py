@@ -146,18 +146,50 @@ _LINT_TODO = re.compile(r"TODO", re.IGNORECASE)
 
 def lint_notes(text: str):
     """Same checks as `عمار فحص`, as (line_index, message) with 0-based lines."""
+    return [(line, message) for line, message, _fix in lint_fixes(text)]
+
+
+def lint_fixes(text: str):
+    """The lint notes that come with a fix, as (line, message, (word, suggestion)).
+
+    The third item is what turns «يمكن تقصد» into a button in the editor: the
+    text to replace and what to replace it with. It is None for a note that
+    only needs a human to look at it.
+    """
     notes = []
     for number, line in enumerate(text.split("\n")):
         if "\t" in line:
-            notes.append((number, "فيه تاب، استخدم مسافات"))
+            notes.append((number, "فيه تاب، استخدم مسافات", None))
         if line.rstrip() != line:
-            notes.append((number, "مسافات زيادة في آخر السطر"))
+            notes.append((number, "مسافات زيادة في آخر السطر", None))
         stripped = line.strip()
         if stripped.startswith("لو ") and re.search(r"(?<![=!<>])=(?!=)", stripped):
-            notes.append((number, '"=" جوه شرط، يمكن تقصد "=="'))
+            notes.append((number, '"=" جوه شرط، يمكن تقصد "=="', ("=", "==")))
         if stripped.startswith("#") and _LINT_TODO.search(stripped):
-            notes.append((number, "TODO لسه موجود"))
+            notes.append((number, "TODO لسه موجود", None))
     return notes
+
+
+def _did_you_mean(text: str, error):
+    """The word a compiler error looks like a misspelling of: (word, suggestion).
+
+    Only a word in the place a keyword belongs, so a real name is never
+    "corrected" into a keyword.
+    """
+    lines = text.split("\n")
+    line = max(0, (getattr(error, "lineno", 1) or 1) - 1)
+    if line >= len(lines):
+        return None
+    found = re.match(r"\s*([^\W\d]\w*)", lines[line])
+    if not found:
+        return None
+    word = found.group(1)
+    if word in KEYWORDS:
+        return None
+    names = (set(KEYWORDS) | set(re.findall(r"[^\W\d]\w*", text))) - {word}
+    import difflib
+    close = difflib.get_close_matches(word, names, n=1, cutoff=0.75)
+    return (word, close[0]) if close else None
 
 
 def diagnose(text: str, path: str):
@@ -165,16 +197,24 @@ def diagnose(text: str, path: str):
     diagnostics = []
     line_count = max(1, len(text.split("\n")))
 
-    for line, message in lint_notes(text):
-        diagnostics.append({
+    for line, message, fix in lint_fixes(text):
+        start, end = 0, 0
+        if fix:
+            where = text.split("\n")[line].find(fix[0])
+            if where >= 0:
+                start, end = where, where + len(fix[0])
+        entry = {
             "range": {
-                "start": {"line": line, "character": 0},
-                "end": {"line": line, "character": 0},
+                "start": {"line": line, "character": start},
+                "end": {"line": line, "character": end},
             },
             "severity": 2,  # Warning
             "source": "عمار",
             "message": message,
-        })
+        }
+        if fix:
+            entry["data"] = {"word": fix[0], "suggest": fix[1]}
+        diagnostics.append(entry)
 
     with _quiet():
         try:
@@ -183,15 +223,29 @@ def diagnose(text: str, path: str):
         except SyntaxError as error:
             line = max(0, (error.lineno or 1) - 1)
             column = max(0, (error.offset or 1) - 1)
-            diagnostics.append({
+            message = _error_text(error)
+            entry = {
                 "range": {
                     "start": {"line": line, "character": column},
                     "end": {"line": line, "character": column + 1},
                 },
                 "severity": 1,  # Error
                 "source": "عمار",
-                "message": _error_text(error),
-            })
+                "message": message,
+            }
+            guessed = _did_you_mean(text, error)
+            if guessed:
+                word, suggestion = guessed
+                # The fix replaces the word itself, so the range covers it.
+                start = text.split("\n")[line].find(word)
+                if start >= 0:
+                    entry["range"] = {
+                        "start": {"line": line, "character": start},
+                        "end": {"line": line, "character": start + len(word)},
+                    }
+                entry["message"] = message + "\nهل تقصد: %s؟" % suggestion
+                entry["data"] = {"word": word, "suggest": suggestion}
+            diagnostics.append(entry)
         except Exception as error:  # the transpiler itself blew up
             diagnostics.append({
                 "range": {
@@ -559,6 +613,7 @@ def word_completions(prefix, limit=200):
 class Server:
     def __init__(self):
         self.documents = {}  # uri -> text
+        self.published = {}  # uri -> last diagnostics sent, so a fix can find its word
         self.root_uri = None
         self.shutdown = False
 
@@ -569,9 +624,11 @@ class Server:
             return
         path = uri[len("file://"):] if uri.startswith("file://") else uri
         path = path.replace("%20", " ")
+        found = diagnose(text, path)
+        self.published[uri] = found
         _notify("textDocument/publishDiagnostics", {
             "uri": uri,
-            "diagnostics": diagnose(text, path),
+            "diagnostics": found,
         })
 
     # -- requests ----------------------------------------------------------
@@ -588,9 +645,33 @@ class Server:
                 "definitionProvider": True,
                 "referencesProvider": True,
                 "renameProvider": {"prepareProvider": True},
+                "codeActionProvider": {"codeActionKinds": ["quickfix"]},
             },
             "serverInfo": {"name": "apl-lsp", "version": "1.0"},
         }
+
+    def code_action(self, params):
+        """Quick fixes for the «هل تقصد» diagnostics: one click rewrites the word."""
+        uri = params["textDocument"]["uri"]
+        asked = (params.get("context") or {}).get("diagnostics")
+        wanted = asked if asked else self.published.get(uri, [])
+        actions = []
+        for diagnostic in wanted:
+            data = diagnostic.get("data") or {}
+            word, suggestion = data.get("word"), data.get("suggest")
+            if not word or not suggestion:
+                continue
+            actions.append({
+                "title": 'بدّل "%s" بـ"%s"' % (word, suggestion),
+                "kind": "quickfix",
+                "diagnostics": [diagnostic],
+                "isPreferred": True,
+                "edit": {"changes": {uri: [{
+                    "range": diagnostic["range"],
+                    "newText": suggestion,
+                }]}},
+            })
+        return actions
 
     def formatting(self, params):
         """Same reindent as `عمار تنسيق`, so format-on-save works in any LSP editor."""
@@ -809,11 +890,14 @@ class Server:
         elif method == "textDocument/didClose":
             uri = params["textDocument"]["uri"]
             self.documents.pop(uri, None)
+            self.published.pop(uri, None)
             _notify("textDocument/publishDiagnostics", {"uri": uri, "diagnostics": []})
         elif method == "textDocument/completion":
             _result(request_id, self.completion(params))
         elif method == "textDocument/hover":
             _result(request_id, self.hover(params))
+        elif method == "textDocument/codeAction":
+            _result(request_id, self.code_action(params))
         elif method == "textDocument/formatting":
             _result(request_id, self.formatting(params))
         elif method == "textDocument/documentSymbol":
