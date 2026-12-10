@@ -66,6 +66,8 @@ Use `عمار فحص` after every edit. It is fast and catches syntax errors wit
 
 Arabic-Indic digits (`٣`) are numbers, equal to `3`. Digits inside strings are left alone.
 
+**Numbers and counted nouns.** `عدد_ومعدود(3, "كتاب")` gives «3 كتب», `عدد_ومعدود(1, "كتاب")` gives «كتاب واحد», `عدد_ومعدود(2, "كتاب")` gives «كتابين», `عدد_ومعدود(11, "كتاب")` gives «11 كتابًا», and `عدد_ومعدود(100, "كتاب")` gives «100 كتاب». Pass `مؤنث=True` for a feminine noun (`مكتبة واحدة`), and a third argument when you know the plural (`عدد_ومعدود(3, "كتاب", "أسفار")`). The built-in table covers common words; anything else takes its sound plural (`زجاجة` → `زجاجات`) or keeps its own shape rather than inventing one, so pass the plural for an unusual noun.
+
 ### Strings and interpolation
 
 A `{name}` inside **any** string literal is replaced by the variable's value, with no `f` needed. `f"..."` also works.
