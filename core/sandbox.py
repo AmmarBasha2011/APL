@@ -16,14 +16,23 @@ namespace). بيوقف الكود العادي اللي بيحاول يكتب أ
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
 VIOLATION = 7
 TIMEOUT = 124
+
+#: كل محاولة منعها الرمل بتتكتب هنا، والمدرّس يقدر يقراها بعد الحصة.
+LOG_NAME = "sandbox-blocked.jsonl"
+
+#: الكتابة في السجل نفسها بتفتح ملف، والفتح ده بيمر على نفس الـ audit hook.
+#: من غير العلامة دي، تسجيل محاولة بيفجّر محاولة تانية… لحد ما الاستدعاء المتكرر يقع.
+_RECORDING = False
 
 DEFAULT_SECONDS = 10
 DEFAULT_MEMORY_MB = 512
@@ -40,6 +49,9 @@ HELP = """عمار شغل ملف.apl --رمل — تشغيل كود مش موث�
   --مجلد مسار                              مجلد التشغيل (الافتراضي مجلد مؤقت بيتمسح)
 
 رموز الخروج: 0 تمام، 1 خطأ في البرنامج، 7 محاولة اتمنعت، 8 فحص الأمان منع التشغيل، 124 الوقت خلص.
+
+كل محاولة اتمنعت بتتكتب في سجل على القرص مع وقتها والملف اللي حاول، وملخصها
+بيطلع في آخر التشغيل. تشوف السجل كله بـ: عمار رمل السجل [--الكل] [--json]
 
 أذونات المكتبة: مكتبة مسطّبة فيها apl-library.json بتعلن اللي محتاجاه، زي
 {"أذونات": ["شبكة"]}. لو البرنامج بيستورد مكتبة معلنة شبكة، الشبكة بتتفتح
@@ -106,6 +118,55 @@ class Policy:
         return any(target == root or root in target.parents for root in self.write_roots)
 
 
+def log_file() -> Path:
+    """مكان سجل المحاولات الممنوعة: جوه مجلد APL، زي عدّاد الأخطاء."""
+    from core.homedir import apl_home
+    return apl_home() / LOG_NAME
+
+
+def record(path, program, what, detail=""):
+    """بتضيف محاولة ممنوعة للسجل على القرص. لو الكتابة فشلت، التشغيل بيكمل."""
+    global _RECORDING
+    entry = {"الوقت": datetime.now().astimezone().isoformat(timespec="seconds"),
+             "الملف": str(program or ""),
+             "العملية": str(what),
+             "التفصيل": str(detail or "")}
+    if _RECORDING:
+        return entry
+    _RECORDING = True
+    try:
+        target = Path(path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+    finally:
+        _RECORDING = False
+    return entry
+
+
+def attempts(path=None, limit=None):
+    """المحاولات المسجلة، الأقدم الأول. limit بياخد آخر كام واحدة."""
+    target = Path(path) if path else log_file()
+    if not target.is_file():
+        return []
+    rows = []
+    try:
+        text = target.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            continue
+    return rows[-limit:] if limit else rows
+
+
 def _write_intent(mode, flags):
     if isinstance(mode, str) and any(ch in mode for ch in "wax+"):
         return True
@@ -114,13 +175,22 @@ def _write_intent(mode, flags):
     return False
 
 
-def install(policy, stderr=None):
+def _readable(value):
+    """تفصيل المحاولة كنص مقروء: os.system بيوصل بايتات، والتقرير مش مكان لـ repr."""
+    if isinstance(value, bytes):
+        return value.decode("utf-8", "replace")
+    return str(value or "")
+
+
+def install(policy, stderr=None, log=None, program=""):
     """يحط الـ audit hook. بيرجع عدد المحاولات الممنوعة (قايمة بتتحدث)."""
     blocked = []
     stream = stderr or sys.stderr
 
     def refuse(what, detail=""):
         blocked.append(what)
+        if log:
+            record(log, program, what, _readable(detail))
         try:
             stream.write("الرمل منع: %s%s\n" % (what, (" — " + str(detail)) if detail else ""))
             stream.flush()
@@ -128,6 +198,8 @@ def install(policy, stderr=None):
             os._exit(VIOLATION)
 
     def hook(event, args):
+        if _RECORDING:   # سطر السجل نفسه مش محاولة من البرنامج
+            return
         if event == "open":
             path, mode, flags = (list(args) + [None, None, None])[:3]
             if _write_intent(mode, flags) and not policy.may_write(path):
@@ -173,6 +245,7 @@ def child(argv):
     parser.add_argument("--allow-network", action="store_true")
     parser.add_argument("--allow-any-write", action="store_true")
     parser.add_argument("--memory", type=int, default=DEFAULT_MEMORY_MB)
+    parser.add_argument("--log", default="")
     parser.add_argument("rest", nargs="*")
     options = parser.parse_args(argv)
     program, program_args = _split(options.rest)
@@ -182,7 +255,7 @@ def child(argv):
     _limit_memory(options.memory)
     policy = Policy(write_roots=[options.work, options.home, *options.allow_write],
                     allow_network=options.allow_network, allow_write=options.allow_any_write)
-    install(policy)
+    install(policy, log=options.log or None, program=program)
     from core.runner.execution import execute_file
     try:
         execute_file(program, program_args)
@@ -235,8 +308,10 @@ def run(program, program_args=(), seconds=DEFAULT_SECONDS, memory=DEFAULT_MEMORY
     # مكتبة مستوردة، وبنمرّره عشان أذونات المكتبة تتنفّذ.
     if libraries:
         env["APL_LIBRARIES"] = str(libraries)
+    log = log_file()
+    before = len(attempts(log))
     command = [sys.executable, "-m", "core.sandbox", "--child", "--work", str(work),
-               "--home", str(home), "--memory", str(memory)]
+               "--home", str(home), "--memory", str(memory), "--log", str(log)]
     if allow_network:
         command.append("--allow-network")
     if allow_write:
@@ -251,8 +326,46 @@ def run(program, program_args=(), seconds=DEFAULT_SECONDS, memory=DEFAULT_MEMORY
         print(f"الوقت خلص ({seconds} ثانية) — البرنامج اتوقف.", file=sys.stderr)
         return TIMEOUT, work
     if done.returncode == VIOLATION:
+        print_blocked(log, before)
         return VIOLATION, work
     return done.returncode, work
+
+
+def print_blocked(log, before):
+    """ملخص اللي اتمنع في التشغيل ده: العملية والملف والوقت."""
+    fresh = attempts(log)[before:]
+    if not fresh:
+        return
+    word = "محاولة" if len(fresh) == 1 else "محاولات"
+    print(f"الرمل منع {len(fresh)} {word} — السجل: {log}")
+    for entry in fresh[:5]:
+        detail = f" ({entry['التفصيل']})" if entry.get("التفصيل") else ""
+        print(f"  {entry.get('الوقت', '')} — {entry.get('العملية', '')}{detail}")
+    if len(fresh) > 5:
+        print(f"  … وفيه {len(fresh) - 5} كمان في السجل.")
+
+
+def report(rest):
+    """`عمار رمل السجل`: تقرير بكل محاولة منعها الرمل."""
+    as_json = any(word in ("--json", "--جيسون") for word in rest)
+    everything = any(word in ("--الكل", "--all") for word in rest)
+    path = log_file()
+    rows = attempts(path, None if everything else 20)
+    if as_json:
+        print(json.dumps({"السجل": str(path), "المحاولات": rows, "العدد": len(rows)},
+                         ensure_ascii=False, indent=2))
+        return 0
+    if not rows:
+        print(f"مفيش محاولات ممنوعة في السجل ({path}).")
+        return 0
+    print(f"آخر {len(rows)} محاولة منعها الرمل ({path}):")
+    for entry in rows:
+        detail = f" — {entry.get('التفصيل')}" if entry.get("التفصيل") else ""
+        print(f"  {entry.get('الوقت', '')}  {entry.get('العملية', '')}{detail}")
+        print(f"     الملف: {entry.get('الملف', '')}")
+    if not everything:
+        print("السجل كله بـ: عمار رمل السجل --الكل")
+    return 0
 
 
 def main(argv):
@@ -260,6 +373,8 @@ def main(argv):
     if any(a in ("-h", "--help", "مساعدة") for a in args):
         print(HELP)
         return 0
+    if args and args[0] in ("السجل", "سجل", "log", "history"):
+        return report(args[1:])
     seconds = DEFAULT_SECONDS
     memory = DEFAULT_MEMORY_MB
     strict = any(a in ("--أمان-صارم", "--strict-safety") for a in args)

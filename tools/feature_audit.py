@@ -73,12 +73,33 @@ PROBES = {
  47:("code","packaging/README.md",r"winget|homebrew|AUR"),
  48:("file","core/verify_download.py",None),
  49:("code","core/cli.py",r"بدون-رمل"),
- 50:("code","core/sandbox.py",r"blocked[-_]attempts|attempts\.log|سجل_الممنوع"),
+ 50:("code","core/sandbox.py",r"sandbox-blocked\.jsonl"),
 }
 parser = argparse.ArgumentParser()
 parser.add_argument("--ref", default="origin/main")
 parser.add_argument("--all", action="store_true")
-REF = parser.parse_args().ref
+parser.add_argument("--allow-any-ref", action="store_true",
+                    help="اسمح بالعدّ على فرع مش مدموج على main (بيتحسب كله ناقص تقريبًا)")
+args = parser.parse_args()
+REF = args.ref
+
+
+def _sha(ref):
+    r = subprocess.run(["git", "rev-parse", "--verify", f"{ref}^{{commit}}"],
+                       capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+SHA = _sha(REF)
+if not SHA:
+    sys.exit(f"المرجع «{REF}» مش موجود في الريبو، اكتب ref صحيح")
+MAIN = _sha("origin/main")
+ON_MAIN = bool(MAIN) and subprocess.run(
+    ["git", "merge-base", "--is-ancestor", SHA, MAIN]).returncode == 0
+print(f"المرجع {REF} ({SHA[:7]}) — على origin/main: {'أيوه' if ON_MAIN else 'لأ'}")
+if not ON_MAIN and not args.allow_any_ref:
+    sys.exit("المرجع ده مش مدموج على main، فالعدّ مش عدّ main. "
+             "لو قاصد تقيس فرع: زوّد --allow-any-ref")
 
 rows=[]
 for num,(kind,path,pattern) in sorted(PROBES.items()):

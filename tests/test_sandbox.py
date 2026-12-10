@@ -256,6 +256,49 @@ check("مكتبة مش معلنة: الشبكة بتفضل مقفولة = 7", do
 check("مكتبة مش معلنة: الرسالة بتقول للمؤلف يعلنها",
       "مش معلنة" in text and "أذونات" in text, text)
 
+# ---------- سجل المحاولات الممنوعة (الميزة 50) ----------
+from datetime import datetime  # noqa: E402
+
+blocked_program = program("ممنوع.apl", 'استورد os\nos.system("echo هاي")\n')
+done = run_cli("شغل", "ممنوع.apl", "--رمل")
+text = clean(done.stdout + done.stderr)
+check("الرمل منع المحاولة", done.returncode == 7, (done.returncode, text))
+check("الملخص بيطلع في آخر التشغيل وبيقول مكان السجل",
+      "الرمل منع" in text and "sandbox-blocked.jsonl" in text, text)
+
+log_path = work / "home" / "sandbox-blocked.jsonl"
+check("السجل مكتوب على القرص", log_path.is_file(), str(log_path))
+
+
+def logged():
+    if not log_path.is_file():
+        return []
+    return [json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()]
+
+
+# اختبارات الرمل اللي فوق منعوا محاولات هم كمان، فالقراءة هنا بتبص على محاولات
+# الملف ده بالاسم، مش على طول السجل.
+mine = [row for row in logged() if str(row.get("الملف", "")).endswith("ممنوع.apl")]
+check("السجل فيه المحاولة: العملية والملف والوقت",
+      len(mine) == 1 and mine[0].get("العملية") == "تشغيل أمر نظام"
+      and bool(datetime.fromisoformat(mine[0].get("الوقت", ""))), mine)
+check("تفصيل المحاولة نص مقروء مش repr بايتات",
+      "echo" in str(mine[0].get("التفصيل", "")) and "b'" not in str(mine[0].get("التفصيل", "")), mine)
+
+done = run_cli("رمل", "السجل")
+text = clean(done.stdout)
+check("عمار رمل السجل بيقرا التقرير",
+      done.returncode == 0 and "تشغيل أمر نظام" in text and "ممنوع.apl" in text, text)
+
+total_before = len(logged())
+run_cli("شغل", "ممنوع.apl", "--رمل")
+done = run_cli("رمل", "السجل", "--json")
+data = json.loads(clean(done.stdout))
+after = [row for row in logged() if str(row.get("الملف", "")).endswith("ممنوع.apl")]
+check("السجل بيجمّع المحاولات من كل التشغيلات",
+      len(after) == 2 and data.get("العدد") == len(logged()) == total_before + 1, data)
+
 print()
 print(f"{len(FAILURES)} فشل" if FAILURES else "كله نجح")
 raise SystemExit(1 if FAILURES else 0)

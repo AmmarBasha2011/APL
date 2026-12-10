@@ -355,7 +355,7 @@
     },
     {
       "path": "core/sandbox.py",
-      "bytes": 15212
+      "bytes": 20164
     },
     {
       "path": "core/selfupdate.py",
@@ -418,6 +418,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1248993,
-  "sha256": "4d7043d1736e9552cb01336566a83717bd110165e8495dd96218eff2fcf8c21c"
+  "total_bytes": 1253945,
+  "sha256": "1ee09a559538b01f641f3a36d7a9ae89296a6577917a699542aad0de0ba992c1"
 }
