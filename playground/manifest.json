@@ -11,7 +11,7 @@
     },
     {
       "path": "core/apps/bench.py",
-      "bytes": 33764
+      "bytes": 38628
     },
     {
       "path": "core/apps/bench_tests.py",
@@ -99,7 +99,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 125942
+      "bytes": 126001
     },
     {
       "path": "core/console_bidi.py",
@@ -366,6 +366,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1055725,
-  "sha256": "531f3a76285ba55ef594f792c8241b661609779d60bf1df40800e51059c74be1"
+  "total_bytes": 1060648,
+  "sha256": "b824c9da79e82a891a7eff1e854bc1e316c351215b698b04ca6bc52d893718a9"
 }

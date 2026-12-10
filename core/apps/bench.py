@@ -250,6 +250,54 @@ def report_text(info, results, summary, runs):
 
 # -------------------------------------------------------------------- CLI
 
+#: الأساس اللي بوابة الأداء بتقارن بيه. النسبة (APL ÷ Python) هي اللي بتتحفظ،
+#: مش الوقت الخام: النسبة بتتقاس على نفس الجهاز في نفس اللحظة، فمقارنتها عبر
+#: أجهزة مختلفة (رنر الـCI وجهاز المطوّر) معناها لسه موجود.
+BASELINE_VERSION = 1
+
+
+def baseline_from_results(results):
+    """ملف أساس من نتايج قياس: اختبار -> نسبته."""
+    rows = []
+    for row in results:
+        if not row.get("ok") or not row.get("ratio"):
+            continue
+        rows.append({"id": row["id"], "name": row["name"], "ratio": row["ratio"]})
+    return {"version": BASELINE_VERSION, "tests": rows}
+
+
+def load_baseline(path):
+    """يقرا ملف الأساس، وبيرجّع {id: ratio}. ملف مش موجود = {}."""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    rows = data.get("tests") if isinstance(data, dict) else data
+    baseline = {}
+    for row in rows or []:
+        if isinstance(row, dict) and row.get("id") and row.get("ratio"):
+            baseline[row["id"]] = float(row["ratio"])
+    return baseline
+
+
+def gate(results, baseline, limit=0.20):
+    """بوابة الأداء: (بطيء، جديد). البطيء = نسبة اتسوأت أكتر من `limit`."""
+    slow, fresh = [], []
+    for row in results:
+        if not row.get("ok") or not row.get("ratio"):
+            continue
+        before = baseline.get(row.get("id"))
+        if not before:
+            fresh.append(row["name"])
+            continue
+        change = (row["ratio"] - before) / before
+        if change > limit:
+            slow.append({"id": row["id"], "name": row["name"], "before": before,
+                         "now": row["ratio"], "change": change})
+    slow.sort(key=lambda item: item["change"], reverse=True)
+    return slow, fresh
+
+
 def compare_with_previous(results, previous):
     """Per test: how much slower or faster than the last saved run, on the same machine."""
     if not previous:
@@ -267,7 +315,8 @@ def compare_with_previous(results, previous):
     return changes
 
 
-def run_cli(runs, as_json=False, compare=False):
+def run_cli(runs, as_json=False, compare=False, baseline_path=None,
+            limit=0.20, write_baseline=None, only=None):
     info = machine_info()
     quiet = as_json
     say = (lambda *args, **kwargs: None) if quiet else print
@@ -284,7 +333,7 @@ def run_cli(runs, as_json=False, compare=False):
                       flush=True)
             else:
                 print("%-38s فشل: %s" % (payload["name"], payload.get("error")), flush=True)
-    results, summary = run_all(runs, emit)
+    results, summary = run_all(runs, emit, only=only)
     name, _ = tier(summary["overall"])
     history = load_history()
     previous = history[-1] if history else None
@@ -325,7 +374,35 @@ def run_cli(runs, as_json=False, compare=False):
                                                               item["change"] * 100))
             if not slower and not faster:
                 print("  مفيش فرق أكتر من 20% في أي اختبار.")
+    if write_baseline:
+        payload = baseline_from_results(results)
+        payload["when"] = time.strftime("%Y-%m-%d %H:%M")
+        payload["machine"] = {"cpu": info["cpu"], "cores": info["cores"], "os": info["os"]}
+        try:
+            Path(write_baseline).parent.mkdir(parents=True, exist_ok=True)
+            Path(write_baseline).write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+                                            encoding="utf-8")
+            print("الأساس اتكتب في %s (%d اختبار)" % (write_baseline, len(payload["tests"])))
+        except OSError as error:
+            print("مش قادر أكتب الأساس: %s" % error)
+            return 2
     save_run(info, results, summary, runs)
+    if baseline_path:
+        baseline = load_baseline(baseline_path)
+        if not baseline:
+            print("مفيش أساس في %s، فالبوابة مش هتقارن." % baseline_path)
+        else:
+            slow, fresh = gate(results, baseline, limit)
+            print("\nبوابة الأداء (أساس: %s، الحد %d%%):" % (baseline_path, round(limit * 100)))
+            for item in slow:
+                print("  أبطأ: %-30s %.2fx ← %.2fx (%+.0f%%)"
+                      % (item["name"], item["now"], item["before"], item["change"] * 100))
+            for name in fresh:
+                print("  جديد مش في الأساس: %s" % name)
+            if slow:
+                print("  فشلت: %d اختبار بطّأ أكتر من %d%%." % (len(slow), round(limit * 100)))
+                return 1
+            print("  عدّت: مفيش اختبار بطّأ أكتر من %d%%." % round(limit * 100))
     return 1 if summary["failed"] else 0
 
 
@@ -388,11 +465,33 @@ def run(argv):
         return run_worker(runs)
     as_json = "--json" in argv
     compare = "--قارن" in argv or "--compare" in argv
+    baseline_path = None
+    write_baseline = None
+    limit = 0.20
+    for flag in ("--أساس", "--baseline"):
+        if flag in argv and argv.index(flag) + 1 < len(argv):
+            baseline_path = argv[argv.index(flag) + 1]
+    for flag in ("--اكتب-الأساس", "--write-baseline"):
+        if flag in argv and argv.index(flag) + 1 < len(argv):
+            write_baseline = argv[argv.index(flag) + 1]
+    only = None
+    for flag in ("--فقط", "--only"):
+        if flag in argv and argv.index(flag) + 1 < len(argv):
+            only = {piece.strip() for piece in argv[argv.index(flag) + 1].replace("،", ",").split(",")
+                    if piece.strip()}
+    for flag in ("--حد", "--limit"):
+        if flag in argv and argv.index(flag) + 1 < len(argv):
+            try:
+                limit = max(0.0, float(argv[argv.index(flag) + 1]) / 100.0)
+            except ValueError:
+                print("الحد لازم يكون رقم بالنسبة المئوية. مثال: --حد 20")
+                return 2
     if not as_json and "--cli" not in argv and gui.available():
         code = run_gui(argv, runs)
         if code is not None:
             return code
-    return run_cli(runs, as_json=as_json, compare=compare)
+    return run_cli(runs, as_json=as_json, compare=compare, baseline_path=baseline_path,
+                   limit=limit, write_baseline=write_baseline, only=only)
 
 
 # -------------------------------------------------------------------- GUI
