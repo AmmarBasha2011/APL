@@ -5,10 +5,12 @@ Usage:  python tests/test_coverage.py
 from __future__ import annotations
 
 import json
+import re
 import os
 import subprocess
 import sys
 import tempfile
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,6 +72,38 @@ text = coverage.render_text(rows, root=work)
 check("التقرير النصي فيه النسبة", "75.0%" in text and "عينة.py" in text, text)
 page = coverage.render_html(rows, counts, root=work)
 check("HTML فيه الكود والسطور المغطاة", "<html" in page and 'class="hit"' in page and "عينة.py" in page, page[:200])
+
+# الصفحة دي بتتقري في متصفح، ومفيش فيها سكربت يتشغّل، فالتأكد إنها HTML سليم:
+# كل تاج بيتقفل، وكل class مستخدم في الصفحة معرّف في الـstyle، فمفيش سطر
+# بيتلوّن لوحده ولا تلوين بيضيع.
+class _Balance(HTMLParser):
+    VOID = {"br", "img", "meta", "link", "hr", "input"}
+
+    def __init__(self):
+        super().__init__()
+        self.stack = []
+        self.wrong = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.VOID:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if not self.stack or self.stack[-1] != tag:
+            self.wrong.append(tag)
+        else:
+            self.stack.pop()
+
+
+_parser = _Balance()
+_parser.feed(page)
+check("الصفحة HTML سليم: كل تاج بيتقفل", not _parser.wrong and not _parser.stack,
+      (_parser.wrong, _parser.stack[:5]))
+_style = page.split("<style>")[1].split("</style>")[0] if "<style>" in page else ""
+_used = {cls for found in re.findall(r'class="([^"]*)"', page) for cls in found.split()}
+check("كل class في الصفحة ليه تنسيق", all("." + cls in _style for cls in _used), sorted(_used))
+check("السطور المتغطية والمتخطية في الصفحة", page.count('class="hit"') >= 3
+      and 'class="miss"' in page, page.count('class="hit"'))
 
 # ---------- الفروع ----------
 branchy = work / "شرط.py"

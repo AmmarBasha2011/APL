@@ -50,6 +50,37 @@ check("رابط الريبو", 'https://github.com/AmmarBasha2011/apl-requests' 
 check("الاعتماديات معروضة", 'requests' in page and 'بايثون بس' in page, page[:800])
 check("مفيش نجوم مزيّفة", 'class="stars"' not in page, page[:800])
 
+# الصفحة مش نص بس: بنشغّل سكربتها في node على DOM مبني من نفس الماركب.
+import shutil  # noqa: E402
+
+if shutil.which("node"):
+    node_page = work / "store.html"
+    node_page.write_text(page, encoding="utf-8")
+    harness = ["node", str(ROOT / "tests" / "pages_dom_node.js"), "store", str(node_page)]
+
+    def run_page(*args):
+        ran = subprocess.run(harness + list(args), capture_output=True, text=True,
+                             encoding="utf-8", errors="replace")
+        try:
+            return ran.returncode, json.loads(ran.stdout)
+        except ValueError:
+            return ran.returncode, {"raw": ran.stdout + ran.stderr[-400:]}
+
+    code, plain = run_page()
+    check("سكربت المتجر بيشتغل في node", code == 0 and plain.get("total") == 2, plain)
+    check("الترتيب الافتراضي بالاسم", plain.get("order") == ["pygments مكتبة pygments للتلوين",
+                                                             "requests مكتبة requests"], plain)
+
+    code, found = run_page("pyg")
+    check("البحث بيفلتر البطاقات فعلاً", code == 0 and
+          found.get("visible") == ["pygments مكتبة pygments للتلوين"], found)
+
+    code, sorted_by_stars = run_page("", "stars")
+    check("الترتيب بالنجوم بيعيد الترتيب فعلاً", code == 0 and
+          sorted_by_stars.get("order", [None])[0] == "requests مكتبة requests", sorted_by_stars)
+else:
+    print("SKIP  node not installed")
+
 rated = build(ITEMS, installed=['requests'], stars={'AmmarBasha2011/apl-requests': 7})
 check("النجوم بتتعرض لما تكون موجودة", '★ 7' in rated, rated[:800])
 check("المكتبة المثبتة عليها علامة", 'مثبتة' in rated, rated[:800])
