@@ -227,7 +227,7 @@
     },
     {
       "path": "core/runner/compiler.py",
-      "bytes": 13556
+      "bytes": 14100
     },
     {
       "path": "core/runner/constfold.py",
@@ -283,7 +283,7 @@
     },
     {
       "path": "core/runner/runtime.py",
-      "bytes": 37949
+      "bytes": 38822
     },
     {
       "path": "core/runner/source.py",
@@ -354,6 +354,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 992642,
-  "sha256": "fb4a98a54d637d696ff02c7b66c4684a1fdc0e72ebea5fb4871615a05596f38b"
+  "total_bytes": 994059,
+  "sha256": "c247c69cb44811669ee66fcc14fd43eb39cbd61f97b9d8e22f2ed848ba9e4d15"
 }

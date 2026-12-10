@@ -270,7 +270,7 @@ asyncio.run(رئيسي())
 اطبع(math.sqrt(16), Counter("aab").most_common(1))
 ```
 
-Another APL file in the same project: `استورد "مساعد.apl"`. This brings that file's names straight into the current file (no prefix). See the project example in section 8.
+Another APL file in the same project: `استورد "مساعد.apl"`. This brings that file's names straight into the current file (no prefix). To keep them apart, name the file instead: `استورد "مساعد.apl" مثل مس` (or `كـ مس`), and call `مس.مربع(5)`; nothing enters the current file's namespace except the name `مس`. See the project example in section 8.
 
 ## 4. Mistakes agents make (read this list)
 
