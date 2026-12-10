@@ -267,6 +267,72 @@ def main() -> int:
     finally:
         fmt_client.close()
 
+    # Navigation: definition, references, prepareRename and rename (32).
+    nav = Client()
+    try:
+        init = nav.send("initialize", {"rootUri": None})
+        caps = (init or {}).get("result", {}).get("capabilities", {})
+        check("the server offers definition, references and rename",
+              caps.get("definitionProvider") is True
+              and caps.get("referencesProvider") is True
+              and (caps.get("renameProvider") or {}).get("prepareProvider") is True, str(caps))
+
+        uri = "file:///nav.apl"
+        text = ("دالة ضعف(س):\n"
+                "      ارجع س * 2\n"
+                "\n"
+                "ن = 3\n"
+                "اطبع ضعف(ن)\n"
+                "اطبع ن\n"
+                "اطبع مجهول\n")
+        nav.send("textDocument/didOpen", {"textDocument": {
+            "uri": uri, "languageId": "apl", "version": 1, "text": text}}, request=False)
+
+        def at(line, character):
+            return {"textDocument": {"uri": uri},
+                    "position": {"line": line, "character": character}}
+
+        found = nav.send("textDocument/definition", at(4, 9))  # ن في اطبع ضعف(ن)
+        result = (found or {}).get("result") or {}
+        check("definition jumps to where the variable is assigned",
+              (result.get("range") or {}).get("start", {}).get("line") == 3, str(found))
+
+        found = nav.send("textDocument/definition", at(4, 6))  # ضعف في النداء
+        result = (found or {}).get("result") or {}
+        check("definition jumps to the function",
+              (result.get("range") or {}).get("start", {}).get("line") == 0, str(found))
+
+        refs = nav.send("textDocument/references", at(3, 0))
+        locations = (refs or {}).get("result") or []
+        check("references lists every use of the name", len(locations) == 3,
+              json.dumps(refs, ensure_ascii=False)[:400])
+        check("references point at the same document",
+              all((item.get("uri") == uri) for item in locations), str(locations)[:300])
+
+        prepared = nav.send("textDocument/prepareRename", at(3, 0))
+        check("prepareRename accepts a name defined in the file",
+              ((prepared or {}).get("result") or {}).get("placeholder") == "ن", str(prepared))
+
+        prepared = nav.send("textDocument/prepareRename", at(6, 7))
+        check("prepareRename refuses a name the file does not define",
+              (prepared or {}).get("result") is None, str(prepared))
+
+        renamed = nav.send("textDocument/rename",
+                           {"textDocument": {"uri": uri}, "position": {"line": 3, "character": 0},
+                            "newName": "عدد"})
+        edits = ((renamed or {}).get("result") or {}).get("changes", {}).get(uri) or []
+        check("rename returns an edit for every occurrence", len(edits) == 3, str(renamed)[:400])
+        check("rename puts the new name in every edit",
+              all(edit.get("newText") == "عدد" for edit in edits), str(edits)[:300])
+
+        bad = nav.send("textDocument/rename",
+                       {"textDocument": {"uri": uri}, "position": {"line": 3, "character": 0},
+                        "newName": "1عدد"})
+        check("rename refuses a name that is not an identifier",
+              (bad or {}).get("result") is None, str(bad))
+    finally:
+        nav.close()
+
     print()
     total = len(CHECKS)
     print(f"{total - len(FAILURES)}/{total} lsp checks passed")
