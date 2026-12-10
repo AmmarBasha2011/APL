@@ -61,6 +61,17 @@ function searchCommand(settings, folders, env, word, exists = fs.existsSync, hom
   return cliCommand(settings, folders, env, ["بحث-كلمة", word], exists, home);
 }
 
+/** The debug adapter VS Code starts: `python apl.py dap`, or null when APL is missing. Pure. */
+function dapCommand(settings, folders, env, exists = fs.existsSync, home = os.homedir()) {
+  const dir = findHome(settings, folders, env, exists, home);
+  if (!dir) return null;
+  return {
+    command: settings.pythonPath || (process.platform === "win32" ? "python" : "python3"),
+    args: [path.join(dir, "apl.py"), "dap"],
+    options: { env: Object.assign({}, env, { APL_HOME: dir }), cwd: dir },
+  };
+}
+
 /** The published playground with a search already running. Pure. */
 function playgroundUrl(word) {
   return "https://ammarbasha2011.github.io/APL/playground/#q=" + encodeURIComponent(word || "");
@@ -123,6 +134,21 @@ async function activate(context) {
     terminal.sendText(run.line, true);
   }));
 
+  // المصحح: VS Code بيسأل عن محوّل التصحيح لما يشغّل إعداد نوعه apl،
+  // وإحنا بنرد بأمر الـCLI اللي بيفتح خادم DAP على stdio.
+  if (vscode.debug && vscode.debug.registerDebugAdapterDescriptorFactory) {
+    context.subscriptions.push(vscode.debug.registerDebugAdapterDescriptorFactory("apl", {
+      createDebugAdapterDescriptor: () => {
+        const dap = dapCommand(settingsOf(vscode), foldersOf(vscode), process.env);
+        if (!dap) {
+          noHome(vscode);
+          return undefined;
+        }
+        return new vscode.DebugAdapterExecutable(dap.command, dap.args, dap.options);
+      },
+    }));
+  }
+
   context.subscriptions.push(vscode.commands.registerCommand("apl.wordSearch", async () => {
     const editor = vscode.window.activeTextEditor;
     let word = "";
@@ -180,5 +206,5 @@ function deactivate() {
 
 module.exports = {
   activate, deactivate, findHome, serverCommand,
-  cliCommand, runCommand, searchCommand, playgroundUrl, shellWord,
+  cliCommand, runCommand, searchCommand, dapCommand, playgroundUrl, shellWord,
 };

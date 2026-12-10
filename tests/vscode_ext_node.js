@@ -23,6 +23,12 @@ const search = ext.searchCommand({}, [repo], {}, "اقرأ_ملف_csv");
 ok("search command asks the CLI for بحث-كلمة", search && search.line.includes("بحث-كلمة") && search.line.includes("اقرأ_ملف_csv"), JSON.stringify(search));
 ok("both commands give null when APL is missing", ext.runCommand({}, [], {}, "/x/a.apl", has(new Set()), "/nohome") === null && ext.searchCommand({}, [], {}, "كلمة", has(new Set()), "/nohome") === null);
 ok("the playground link carries the word", ext.playgroundUrl("اقرأ ملف") === "https://ammarbasha2011.github.io/APL/playground/#q=" + encodeURIComponent("اقرأ ملف"), ext.playgroundUrl("اقرأ ملف"));
+// المصحح: الأمر اللي VS Code هيشغّله، وبيتكلم DAP فعلًا.
+const dap = ext.dapCommand({}, [repo], {});
+ok("dap command runs apl.py dap", dap && dap.args[0].endsWith("apl.py") && dap.args[1] === "dap", JSON.stringify(dap));
+ok("dap command carries APL_HOME", dap && dap.options.env.APL_HOME === path.normalize(repo), JSON.stringify(dap));
+ok("dap command gives null when APL is missing", ext.dapCommand({}, [], {}, has(new Set()), "/nohome") === null);
+
 function frame(o) { const b = Buffer.from(JSON.stringify(o)); return Buffer.concat([Buffer.from(`Content-Length: ${b.length}\r\n\r\n`), b]); }
 const p = spawn(cmd.command, cmd.args, cmd.options);
 let buf = Buffer.alloc(0); const msgs = [];
@@ -37,6 +43,28 @@ setTimeout(() => {
   ok("server answers initialize with completion and hover", init && init.result.capabilities.completionProvider && init.result.capabilities.hoverProvider, JSON.stringify(init));
   ok("a broken file gets the compiler's Arabic error", diag && diag.params.diagnostics.length > 0 && /[\u0600-\u06FF]/.test(diag.params.diagnostics[0].message), JSON.stringify(diag));
   p.kill();
-  for (const r of out) console.log(JSON.stringify(r));
-  process.exit(out.every((r) => r.ok) ? 0 : 1);
+
+  // نفس الأمر اللي VS Code بيشغّله للمصحح، وبنسأله initialize على نفس البروتوكول.
+  const dp = spawn(dap.command, dap.args, dap.options);
+  let dbuf = Buffer.alloc(0);
+  const dmsgs = [];
+  dp.stdout.on("data", (d) => {
+    dbuf = Buffer.concat([dbuf, d]);
+    for (;;) {
+      const i = dbuf.indexOf("\r\n\r\n");
+      if (i < 0) break;
+      const n = +/Content-Length: (\d+)/.exec(dbuf.slice(0, i).toString())[1];
+      if (dbuf.length < i + 4 + n) break;
+      dmsgs.push(JSON.parse(dbuf.slice(i + 4, i + 4 + n).toString()));
+      dbuf = dbuf.slice(i + 4 + n);
+    }
+  });
+  dp.stdin.write(frame({ seq: 1, type: "request", command: "initialize", arguments: { adapterID: "apl" } }));
+  setTimeout(() => {
+    const hello = dmsgs.find((m) => m.type === "response" && m.command === "initialize");
+    ok("the debug adapter answers initialize", hello && hello.success && hello.body.supportsConfigurationDoneRequest, JSON.stringify(hello));
+    dp.kill();
+    for (const r of out) console.log(JSON.stringify(r));
+    process.exit(out.every((r) => r.ok) ? 0 : 1);
+  }, 3000);
 }, 4000);
