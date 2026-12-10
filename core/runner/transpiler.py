@@ -138,6 +138,10 @@ def _kw(line: str, kw: str) -> bool:
 def transpile_line(line: str) -> str:
     """Translate a single line of APL code to Python"""
     global _IN_MATCH
+    # «،» و«؛» زي الفاصلة والفاصلة المنقوطة: اللي بيكتب عربي بيكتبهم من غير تفكير.
+    # الاستبدال حرف بحرف، فعمود الخطأ بيفضل صح. اللي جوه النصوص بيتساب زي ما هو.
+    from core.arabic import ascii_separators
+    line = ascii_separators(line)
     indent = line[: len(line) - len(line.lstrip())]
     stripped = line.strip()
 
