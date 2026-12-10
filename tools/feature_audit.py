@@ -1,0 +1,101 @@
+"""كم ميزة من الخمسين اتبنت فعلاً على main، بالدليل مش بالملاحظات.
+
+كل ميزة ليها دليل واحد: ملف موجود أو رمز موجود في ملف، وده اللي بيحدد إن
+الميزة نفسها موجودة (مش مجرد ملف اختبار بيحمل اسمها). الشغل اللي اتعمل بره
+الريبو (ملفات winget/Homebrew/AUR، صفحات موقع التوثيق) بيتحسب ناقص لأنه مش
+على main.
+
+    python3 tools/feature_audit.py [--ref origin/main]
+"""
+import argparse, re, subprocess, sys
+def show(ref, path):
+    r = subprocess.run(["git","show",f"{ref}:{path}"],capture_output=True,text=True)
+    return r.stdout if r.returncode==0 else None
+def has(ref, path, pattern):
+    text = show(ref, path)
+    return bool(text and re.search(pattern, text))
+def exists(ref, path):
+    return subprocess.run(["git","cat-file","-e",f"{ref}:{path}"],capture_output=True).returncode==0
+
+PARTIAL = {
+    46: "فهرس الكلمات موجود، بس مفيش صفحة لكل كلمة ولا بحث في موقع التوثيق",
+    47: "winget PR مفتوح بره الريبو، وHomebrew tap في ريبو تاني، وAUR متعطّل على الاسم",
+    48: "التحقق والتحذير موجودين، بس المثبّتات مش موقّعة (قرار صاحب المشروع)",
+}
+REF = "origin/main"
+PROBES = {
+ 1:("code","core/runner/main.py",r"ارفع"),
+ 2:("code","core/runner/patterns.py",r"رؤوس"),
+ 3:("code","core/console_bidi.py",r"APL_DIGITS"),
+ 4:("code","core/runner/transpiler.py",r"استورد"),
+ 5:("code","core/runner/transpiler.py",r"شرط"),
+ 6:("code","core/runner/patterns.py",r"تنسيق"),
+ 7:("code","core/runner/runtime.py",r"عدد_ومعدود"),
+ 8:("file","core/error_counts.py",None),
+ 9:("file","core/explain.py",None),
+ 10:("code","core/runner/errors.py",r"APL-E001"),
+ 11:("file","core/runner/typecheck.py",None),
+ 12:("code","core/testing.py",r"تخطى"),
+ 13:("code","core/testing.py",r"مهلة"),
+ 14:("code","core/testing.py",r"junit"),
+ 15:("code","core/testing.py",r"حالات"),
+ 16:("code","core/testing.py",r"عمّال"),
+ 17:("code","core/testing.py",r"بديل_وهمي"),
+ 18:("code","core/runner/debugger.py",r"شرط"),
+ 19:("file",".github/workflows/performance.yml",None),
+ 20:("file","core/runner/profiler.py",None),
+ 21:("file","core/crash.py",None),
+ 22:("file","core/runner/dap.py",None),
+ 23:("code","core/coverage.py",r"partial"),
+ 24:("file","core/safety.py",None),
+ 25:("file","core/library_catalog.py",None),
+ 26:("file","core/library_words.py",None),
+ 27:("file","core/project_lock.py",None),
+ 28:("file","core/library_audit.py",None),
+ 29:("file","core/offline_bundle.py",None),
+ 30:("file","core/library_scaffold.py",None),
+ 31:("file","core/library_permissions.py",None),
+ 32:("code","editors/lsp/apl_lsp.py",r"rename"),
+ 33:("code","core/apps/studio.py",r"استبدال|بحث"),
+ 34:("file","core/completion.py",None),
+ 35:("code","editors/lsp/apl_lsp.py",r"codeAction"),
+ 36:("file","core/frompython.py",None),
+ 37:("code","core/webexport.py",r'<textarea id="src"'),
+ 38:("code","core/apps/playground.py",r"serviceWorker|sw\.js"),
+ 39:("code","core/apps/playground.py",r"micropip"),
+ 40:("code","core/notebook.py",r"matplotlib"),
+ 41:("file","editors/jupyter/apl_kernel/kernel.py",None),
+ 42:("code","core/exercises.py",r"تلميح"),
+ 43:("code","core/apps/playground.py",r"دروس|lessons"),
+ 44:("file","core/classroom.py",None),
+ 45:("code","README.md",r"<!--عدد_المكتبات-->"),
+ 46:("code","tools/build_glossary.py",r"صفحة"),
+ 47:("code","packaging/README.md",r"winget|homebrew|AUR"),
+ 48:("file","core/verify_download.py",None),
+ 49:("code","core/sandbox.py",r"بدون-رمل|no-sandbox|sandboxed"),
+ 50:("code","core/sandbox.py",r"blocked[-_]attempts|attempts\.log|سجل_الممنوع"),
+}
+parser = argparse.ArgumentParser()
+parser.add_argument("--ref", default="origin/main")
+parser.add_argument("--all", action="store_true")
+REF = parser.parse_args().ref
+
+rows=[]
+for num,(kind,path,pattern) in sorted(PROBES.items()):
+    if kind=="file":
+        ok = exists(REF,path)
+    else:
+        ok = has(REF,path,pattern)
+    if num in PARTIAL:
+        ok = False
+    rows.append((num,kind,path,ok))
+merged=[r[0] for r in rows if r[3]]
+missing=[r[0] for r in rows if not r[3]]
+partial = sorted(n for n in missing if n in PARTIAL)
+unbuilt = sorted(n for n in missing if n not in PARTIAL)
+print(f"complete {len(merged)} | partial {len(partial)} {partial} | not built {len(unbuilt)} {unbuilt}")
+for num in partial + unbuilt:
+    print(f"  {num:>2} {PARTIAL.get(num, 'مش موجود على main')}")
+if "--all" in sys.argv:
+    for num,kind,path,ok in rows:
+        print(f"{num:>2} {'yes' if ok else 'NO ':>3} {path}")
