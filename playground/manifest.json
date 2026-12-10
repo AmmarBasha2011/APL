@@ -107,7 +107,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 142283
+      "bytes": 141987
     },
     {
       "path": "core/completion.py",
@@ -295,7 +295,7 @@
     },
     {
       "path": "core/runner/execution.py",
-      "bytes": 14030
+      "bytes": 14406
     },
     {
       "path": "core/runner/fastpath.py",
@@ -351,7 +351,7 @@
     },
     {
       "path": "core/safety.py",
-      "bytes": 8724
+      "bytes": 9606
     },
     {
       "path": "core/sandbox.py",
@@ -418,6 +418,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1261518,
-  "sha256": "bb10771d99ea6e44025bf948a2127e59e815f7331c2c200b73e7057c7a11b6f9"
+  "total_bytes": 1262480,
+  "sha256": "e586386f3ffbde04a89f8945cfea9be5b5c724c3613563f0c209a764f4d6b395"
 }
