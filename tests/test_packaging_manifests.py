@@ -43,6 +43,27 @@ def write_sums(path, assets):
     return path
 
 
+def _yaml_ok(path):
+    """الملف لازم يتقرا كـYAML؛ الوصف فيه «:» فلو مش متلفّف بيتكسر."""
+    try:
+        import yaml
+    except ImportError:
+        # من غير PyYAML: أي سطر «مفتاح: قيمة» والقيمة فيه «: » لازم تكون بين
+        # علامتي تنصيص، وإلا الملف مش YAML سليم.
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line or line.startswith(("#", " ", "-")):
+                continue
+            _, sep, value = line.partition(": ")
+            if sep and ": " in value and value[0] not in "'\"":
+                return False
+        return True
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    return isinstance(data, dict) and data.get("PackageIdentifier") == "AmmarBasha.APL"
+
+
 def run(*args, cwd=None):
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1",
            "NO_PROXY": "*", "no_proxy": "*"}
@@ -80,6 +101,8 @@ check("winget: البصمة هي بصمة الملف اللي في SHA256SUMS.tx
       f"InstallerSha256: {ASSETS[f'APL-Setup-{VERSION}.exe'].upper()}" in text, text)
 check("winget: مثبّت Inno لمستخدم واحد",
       "InstallerType: inno" in text and "Scope: user" in text, text)
+check("winget: الملف YAML سليم (النقطتين في الوصف مش بتكسر الملف)",
+      _yaml_ok(winget), text)
 check("winget: الملف singleton صالح للنشر",
       "ManifestType: singleton" in text and "ManifestVersion:" in text, text)
 check("winget: الترخيص PSF-2.0", "License: PSF-2.0" in text, text)
@@ -87,6 +110,9 @@ check("winget: الترخيص PSF-2.0", "License: PSF-2.0" in text, text)
 # --- homebrew -------------------------------------------------------------------
 cask_text = cask.read_text(encoding="utf-8") if cask.is_file() else ""
 check("Homebrew: الإصدار في الـcask", f'version "{VERSION}"' in cask_text, cask_text)
+check("Homebrew: الرابط فيه #{version} (وإلا brew audit بيرفضه)",
+      'releases/download/v#{version}/APL-#{version}-macos-arm64.pkg' in cask_text
+      and 'releases/download/v#{version}/APL-#{version}-macos-intel.pkg' in cask_text, cask_text)
 check("Homebrew: بصمة ومسار لكل معمارية",
       ASSETS[f"APL-{VERSION}-macos-arm64.pkg"] in cask_text
       and ASSETS[f"APL-{VERSION}-macos-intel.pkg"] in cask_text

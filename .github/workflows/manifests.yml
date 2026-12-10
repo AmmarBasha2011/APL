@@ -31,14 +31,17 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: تجهيز الأدوات
         run: |
-          pacman -Syu --noconfirm --needed python git base-devel
+          pacman -Syu --noconfirm --needed python base-devel
       - name: توليد ملف AUR من نفس الشجرة
         run: |
           set -eu
           ver="$VERSION"
           # أرشيف المصدر هو الشجرة اللي في الـcheckout، مش وسم منشور، علشان
           # التجربة تشتغل قبل أول إصدار. بصمته هي اللي بتتحط في PKGBUILD.
-          git archive --format=tar.gz --prefix="APL-$ver/" -o /tmp/APL-src.tar.gz HEAD
+          # (مفيش .git جوه الحاوية، فالـcheckout بييجي أرشيف من الـAPI، فبنلفّ الشجرة بـtar.)
+          mkdir -p /tmp/src
+          cp -a . "/tmp/src/APL-$ver"
+          tar -czf /tmp/APL-src.tar.gz -C /tmp/src "APL-$ver"
           sha=$(sha256sum /tmp/APL-src.tar.gz | cut -d' ' -f1)
           : > /tmp/SHA256SUMS.txt
           for name in "APL-Setup-$ver.exe" "APL-$ver-macos-arm64.pkg" "APL-$ver-macos-intel.pkg"; do

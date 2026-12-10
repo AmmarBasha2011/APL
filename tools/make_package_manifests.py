@@ -81,7 +81,7 @@ PackageUrl: {HOME}
 License: {LICENSE_ID}
 LicenseUrl: {LICENSE_URL}
 ShortDescription: {SHORT_DESC}
-Description: {DESC}
+Description: '{DESC}'
 Moniker: apl
 Tags:
 - programming-language
@@ -108,11 +108,11 @@ cask "apl" do
 
   on_arm do
     sha256 "{sums[names['macos-arm64']]}"
-    url "{download_url(base, names['macos-arm64'])}"
+    url "https://github.com/{REPO}/releases/download/v#{{version}}/APL-#{{version}}-macos-arm64.pkg"
   end
   on_intel do
     sha256 "{sums[names['macos-intel']]}"
-    url "{download_url(base, names['macos-intel'])}"
+    url "https://github.com/{REPO}/releases/download/v#{{version}}/APL-#{{version}}-macos-intel.pkg"
   end
 
   name "APL"
