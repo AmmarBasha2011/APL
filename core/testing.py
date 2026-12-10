@@ -10,6 +10,7 @@
     تأكد_يرفع(دالة, نص=None, نوع=Exception)   لازم ترفع خطأ، ولو النص اتحدد لازم يكون جواه
     تخطى(السبب='')                الاختبار بيتخطى من غير فشل، وبيتحسب في التقرير
     متوقع_يفشل(دالة, السبب=None)   الفشل متوقع: لو دالة فشلت الاختبار يعدي، ولو نجحت يبقى فشل
+    حالات(دالة, صفوف, أسماء=None)  اختبار بمعاملات: الدالة بتتنادى مرة لكل صف، وكل صف بيتحسب اختبار
 """
 import json
 import signal
@@ -101,6 +102,21 @@ def discover(targets):
 
 
 def _helpers():
+    #: حالات الاختبارات اللي ليها معاملات: id(الدالة) -> الصفوف وأسماءها.
+    cases = {}
+
+    def حالات(الدالة, صفوف, أسماء=None):
+        """اختبار بمعاملات: الدالة بتتنادى مرة لكل صف في الجدول.
+
+        كل صف بيتحسب اختبار لوحده، فالنجاح والفشل بيتعدّوا لكل حالة. `أسماء`
+        اختياري: اسم لكل صف يظهر في التقرير بدل رقمه.
+        """
+        rows = [tuple(row) if isinstance(row, (list, tuple)) else (row,) for row in (صفوف or [])]
+        cases[id(الدالة)] = {'func': الدالة, 'rows': rows, 'names': list(أسماء or [])}
+        return الدالة
+
+    globals()['_PARAM_CASES'] = cases
+
     def تأكد_يساوي(الفعلي, المتوقع):
         if الفعلي != المتوقع:
             raise AssertionError(f'المتوقع {المتوقع!r} لكن الفعلي {الفعلي!r}')
@@ -146,7 +162,7 @@ def _helpers():
         raise AssertionError('الاختبار ده كان متوقع يفشل لكنه نجح')
 
     return {k: v for k, v in locals().items()
-            if k.startswith('تأكد_') or k in ('تخطى', 'متوقع_يفشل')}
+            if k.startswith('تأكد_') or k in ('تخطى', 'متوقع_يفشل', 'حالات')}
 
 
 def _line_of(error, compilation, filename):
@@ -203,6 +219,24 @@ def run_file(path: Path, verbose=False, out=print, pattern=None, timeout=DEFAULT
              if n.startswith(PREFIXES) and callable(f)]
     if pattern:
         tests = [(n, f) for n, f in tests if pattern in n]
+    # اختبار بمعاملات: كل صف في الجدول بيتحسب اختبار لوحده
+    from functools import partial
+    cases = globals().get('_PARAM_CASES') or {}
+    expanded = []
+    for name, func in tests:
+        entry = cases.get(id(func))
+        if not entry:
+            expanded.append((name, func))
+            continue
+        if not entry['rows']:
+            def _no_cases():
+                raise SkipTest('مفيش حالات للاختبار ده')
+            expanded.append((f'{name}[مفيش حالات]', _no_cases))
+            continue
+        for index, row in enumerate(entry['rows'], 1):
+            label = entry['names'][index - 1] if index - 1 < len(entry['names']) else str(index)
+            expanded.append((f'{name}[{label}]', partial(func, *row)))
+    tests = expanded
     passed = failed = 0
     records = []
     for name, func in tests:
