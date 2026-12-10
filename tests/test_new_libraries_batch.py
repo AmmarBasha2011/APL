@@ -36,7 +36,7 @@ def main():
     names = [r["name"] for r in rows]
     catalog_by_name = {norm(x["name"]): x for x in catalog}
 
-    check(len(rows) == 100, "batch holds exactly 100 rows (found %d)" % len(rows))
+    check(len(rows) == 96, "batch holds exactly 96 rows (found %d)" % len(rows))
     check(len(set(names)) == len(names), "no duplicate name inside the batch")
     for row in rows:
         check(bool(re.fullmatch(r"AmmarBasha2011/apl-[a-z0-9_]+", row["repo"])),

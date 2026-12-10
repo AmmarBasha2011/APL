@@ -57,7 +57,6 @@
 {"name": "hpack", "top": "hpack", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "htmldate", "top": "htmldate", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "httpcore2", "top": "httpcore2", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
-{"name": "httplib2", "top": "httplib2", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "httptools", "top": "httptools", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "httpx2", "top": "httpx2", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "hyperframe", "top": "hyperframe", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
@@ -87,18 +86,19 @@
 {"name": "markdown_it_py", "top": "markdown_it", "verdict": "dup", "reason": "top module already provided by an existing library", "matching_library": "apl-markdown_it", "field": "top"}
 {"name": "matplotlib_inline", "top": "matplotlib_inline", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "mcp", "top": "mcp", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
-{"name": "mdit_py_plugins", "top": "mdit_py_plugins", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "mini_swe_agent", "top": "minisweagent", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "mkdocs_get_deps", "top": "mkdocs_get_deps", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "mkdocs_material", "top": "material", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "mmh3", "top": "mmh3", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "msal_extensions", "top": "msal_extensions", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "multiprocess", "top": "multiprocess", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
-{"name": "mypy_extensions", "top": "mypy_extensions", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "nbclient", "top": "nbclient", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "orderly_set", "top": "orderly_set", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "pandas", "top": "pandas", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "pandas_gbq", "top": "pandas_gbq", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "pathable", "top": "pathable", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "pathlib_abc", "top": "pathlib_abc", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
-{"name": "pathspec", "top": "pathspec", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
+{"name": "httplib2", "top": "", "verdict": "dup", "reason": "repo already exists in the account (apl-httplib2), not in the catalog", "matching_library": "AmmarBasha2011/apl-httplib2", "field": "repo"}
+{"name": "mdit_py_plugins", "top": "", "verdict": "dup", "reason": "repo already exists in the account (apl-mdit_py_plugins), not in the catalog", "matching_library": "AmmarBasha2011/apl-mdit_py_plugins", "field": "repo"}
+{"name": "mypy_extensions", "top": "", "verdict": "dup", "reason": "repo already exists in the account (apl-mypy_extensions), not in the catalog", "matching_library": "AmmarBasha2011/apl-mypy_extensions", "field": "repo"}
+{"name": "pathspec", "top": "", "verdict": "dup", "reason": "repo already exists in the account (apl-pathspec), not in the catalog", "matching_library": "AmmarBasha2011/apl-pathspec", "field": "repo"}
