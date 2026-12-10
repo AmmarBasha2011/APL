@@ -16,6 +16,7 @@ Usage:  python tests/test_playground.py
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -78,10 +79,46 @@ def offline_checks(page: str) -> None:
         check("خدمة العمل بتخزّن الصفحة والمانيفست", ran.returncode == 0 and
               "index.html" in result.get("cached", []) and "manifest.json" in result.get("cached", []),
               ran.stdout + ran.stderr[-500:])
+        check("لما النت يرجع الصفحة بتتحدّث بدل المخزّن القديم", bool(result.get("updatesWhenOnline")), result)
         check("الصفحة بتفتح والشبكة مقطوعة", bool(result.get("offlinePageHasPlayground")), result)
         check("ملف مش متخزّن بيفشل بلا نت بدل ما يهنج", bool(result.get("unknownFailsOffline")), result)
     else:
         print("SKIP  node not installed")
+
+def package_checks(page: str) -> None:
+    """حزم بايثون في الملعب (micropip): واجهة، واسم محقوق، ونداء حقيقي."""
+    check("فيه خانة وزرار لتحميل حزمة بايثون",
+          'id="pkg"' in page and 'id="pkginstall"' in page and 'id="pkgstatus"' in page)
+    check("الصفحة بتستخدم micropip", 'loadPackage("micropip")' in page and "micropip.install" in page)
+    check("زرار الحزمة بيتفعّل بعد تحميل المحرك", "packageButton.disabled = false" in page)
+    check("الفوتر مابقاش بيقول إن مفيش حزم خارجية", "المكتبات الخارجية مش متسطّبة" not in page)
+    harness = ROOT / "tests" / "playground_packages_node.js"
+    if not shutil.which("node"):
+        print("SKIP  node not installed")
+        return
+    ran = subprocess.run(["node", str(harness), str(PAGE)], capture_output=True, text=True,
+                         encoding="utf-8", errors="replace")
+    try:
+        result = json.loads(ran.stdout)
+    except ValueError:
+        result = {}
+    check("installPackage بيحمّل micropip وبعدين بيسطّب الحزمة بالاسم",
+          result.get("calls") == ["load:micropip", "install:numpy", "destroy"], ran.stdout + ran.stderr[-400:])
+    check("اسم مش اسم حزمة (رابط أو مسار أو فراغ) بيترفض قبل أي تحميل",
+          result.get("rejected") == [True] * 6 and result.get("noExtraCalls") is True, result)
+    check("اسم==إصدار بيتقبل", result.get("pinned") is True, result)
+    # على Pyodide حقيقي: بيتعمل wheel صغير، يتقدّم من سيرفر محلي، ويتسطّب بـ
+    # micropip فعلاً. محتاج نت مرة لتحميل micropip نفسه، فبيشتغل بس لو
+    # APL_PYODIDE_DIR مضبوط على مجلد pyodide من npm.
+    real_dir = os.environ.get("APL_PYODIDE_DIR")
+    if real_dir:
+        ran = subprocess.run(["node", str(harness), str(PAGE), "--real", real_dir],
+                             capture_output=True, text=True, encoding="utf-8", errors="replace",
+                             timeout=300)
+        check("حزمة اتسطّبت بـ micropip على Pyodide حقيقي واتنادى منها",
+              '"result":42' in ran.stdout, ran.stdout + ran.stderr[-500:])
+    else:
+        print("SKIP  APL_PYODIDE_DIR not set: the real micropip install runs only on request")
 
 
 def bootstrap_source(page: str) -> str:
@@ -102,6 +139,8 @@ def main() -> int:
         check(f"the page has the #{element} element", f'id="{element}"' in page)
     check("it reads the generated manifest", "manifest.json" in page)
     offline_checks(page)
+
+    package_checks(page)
     check("it falls back to the raw sources when the page is hosted elsewhere",
           "raw.githubusercontent.com/AmmarBasha2011/APL/main/" in page)
     # The page is served from playground/, so the sources are one level up. A

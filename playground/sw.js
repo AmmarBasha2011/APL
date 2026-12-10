@@ -26,13 +26,14 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// الشبكة الأول والمخزّن احتياطي: لو كان المخزّن الأول، أي تعديل على الصفحة ما كانش
+// هيوصل لمين زار المختبر قبل كده أبداً. بالشكل ده الصفحة بتتحدّث لما فيه نت،
+// وبتفتح من المخزّن لما مفيش.
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
-    const hit = await cache.match(request);
-    if (hit) return hit;
     try {
       const response = await fetch(request);
       if (response && (response.ok || response.type === 'opaque')) {
@@ -40,6 +41,8 @@ self.addEventListener('fetch', (event) => {
       }
       return response;
     } catch (error) {
+      const hit = await cache.match(request);
+      if (hit) return hit;
       if (request.mode === 'navigate') {
         const shell = await cache.match('./index.html');
         if (shell) return shell;
