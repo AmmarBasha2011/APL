@@ -67,6 +67,12 @@ as_list = work / "list.json"
 as_list.write_text(json.dumps([{"id": "a", "ratio": 1.5}]), encoding="utf-8")
 check("أساس بصيغة قايمة بيتقرا", load_baseline(as_list) == {"a": 1.5}, load_baseline(as_list))
 
+ci_baseline = load_baseline(ROOT / "data" / "bench-baseline-ci.json")
+local_baseline = load_baseline(ROOT / "data" / "bench-baseline.json")
+check("أساس الـCI فيه نفس الاختبارات اللي في أساس جهاز المطوّر",
+      set(ci_baseline) == set(local_baseline) and len(ci_baseline) == 30,
+      (len(ci_baseline), sorted(set(local_baseline) - set(ci_baseline))))
+
 impossible = work / "impossible.json"
 real = json.loads((ROOT / "data" / "bench-baseline.json").read_text(encoding="utf-8"))
 for row in real["tests"]:

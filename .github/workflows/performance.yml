@@ -24,14 +24,16 @@ jobs:
         with:
           python-version: "3.11"
       - name: بوابة الأداء (الحد 20%)
-        run: python apl.py قياس --cli --أساس data/bench-baseline.json --حد 20
+        run: python apl.py قياس --cli --أساس data/bench-baseline-ci.json --حد 20
+      # الأساس اللي الـCI بيقارن بيه هو data/bench-baseline-ci.json، لأنه اتقاس على
+      # نفس الرنر بنفس نسخة بايثون، والنسبة بتتغير مع نسخة بايثون.
       # الخطوة دي بتجرّب البوابة نفسها على 3 اختبارات بس، لأن رنر الـCI
       # أبطأ من جهاز المطوّر بحوالي 8 مرات، والـ30 اختبار بياخدوا ~11 دقيقة.
       - name: البوابة بتفشل فعلًا لما يبطأ
         run: |
           python - <<'PY'
           import json
-          data = json.load(open("data/bench-baseline.json", encoding="utf-8"))
+          data = json.load(open("data/bench-baseline-ci.json", encoding="utf-8"))
           for row in data["tests"]:
               row["ratio"] = row["ratio"] / 2      # أساس مستحيل الوصول له
           json.dump(data, open("/tmp/impossible.json", "w", encoding="utf-8"), ensure_ascii=False)
