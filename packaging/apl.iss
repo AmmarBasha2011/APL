@@ -36,7 +36,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 
 [Messages]
 WelcomeLabel1=أهلاً بك في APL
-WelcomeLabel2=هيتثبّت لغة APL (لغة عمار البرمجية) ومعاها بايثون خاص بيها وستة برامج: Terminal وREPL وLibraries وDocs وExamples وBenchmark. وبتتضاف apl وعمار على PATH.
+WelcomeLabel2=هيتثبّت لغة APL (لغة عمار البرمجية) ومعاها بايثون خاص بيها وستة برامج: Terminal وREPL وLibraries وDocs وExamples وBenchmark. وبتتضاف apl وعمار على PATH.%n%nالمثبّت ده مش موقّع (مفيش شهادة توقيع كود)، فويندوز بيحذّرك. تقدر تتأكد من الملف اللي نزّلته قبل ما تكمّل: عمار تحقق-تنزيل <الملف> --بصمات SHA256SUMS.txt
 FinishedHeadingLabel=APL اتثبّتت
 FinishedLabelNoIcons=التثبيت خلص. افتح ترمنال جديد واكتب: عمار نسخة
 ConfirmUninstall=هتتمسح APL من الجهاز (برامجك وملفاتك مش هتتأثر). تكمّل؟

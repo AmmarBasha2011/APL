@@ -38,6 +38,7 @@
     عمار أوفلاين اعمل|ركّب|عرض  حزمة مكتبات وحزمها تتركب في فصل من غير نت
     عمار إكمال bash|zsh|fish|powershell  سكربت إكمال لأوامر عمار في صدفة
     عمار واجب اعمل|سلّم|تقرير  وضع مدرّس: واجب، تسليم، تصحيح، وتقرير (ملفات في مجلد)
+    عمار تحقق-تنزيل ملف        يتأكد إن ملف التنزيل مطابق لبصمته (SHA256SUMS.txt)
 
 تثبيت المكتبة بيسطّب حزم Python اللي هي محتاجاها، وبيقولك بالظبط إيه
 اللي هيتسطّب قبل ما يبدأ. لو مش عايز استخدم --بدون-اعتمادات.
@@ -123,6 +124,7 @@ ALIASES = {
     'أوفلاين': 'offline', 'اوفلاين': 'offline', 'حزمة-أوفلاين': 'offline', 'offline': 'offline',
     'إكمال': 'completion', 'اكمال': 'completion', 'completion': 'completion',
     'واجب': 'homework', 'واجبات': 'homework', 'homework': 'homework',
+    'تحقق-تنزيل': 'verify', 'تحقق_تنزيل': 'verify', 'verify': 'verify',
     'درس': 'lesson', 'دروس': 'lesson', 'تعلم': 'lesson', 'تعلّم': 'lesson', 'lesson': 'lesson', 'learn': 'lesson',
     # English spellings
     'run': 'run', 'check': 'check', 'transpile': 'transpile', 'repl': 'repl',
@@ -2798,6 +2800,7 @@ _SIMPLE_HELP = {
                     "  --بدون-نت     من الفهرس المحلي بس\n"
                     "  --json        النتايج JSON للسكربتات (مكتبة، كلمات مطابقة، وهدف كل كلمة)\n"
                     "من بايثون: core.wordsearch.find(\"اقرأ ملف\", 8) بيرجع قواميس"),
+    'verify': ("عمار تحقق-تنزيل <ملف> — يقارن بصمة SHA-256 للملف بـSHA256SUMS.txt"),
     'homework': ("عمار واجب اعمل <اسم> --تمارين 1 3 5 — واجب من تمارين اللغة (وضع مدرّس)\n"
                  "عمار واجب سلّم <اسم> --طالب اسم --حل ملف.apl — الطالب بيسلّم حله\n"
                  "عمار واجب تقرير <اسم> — جدول درجات الفصل"),
@@ -2906,6 +2909,9 @@ def main(argv=None):
     if command == 'completion':
         from core import completion
         return completion.main(argv)
+    if command == 'verify':
+        from core import verify_download
+        return verify_download.main(argv)
     if command == 'homework':
         from core import classroom
         return classroom.main(argv)

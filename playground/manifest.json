@@ -103,7 +103,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 140032
+      "bytes": 140478
     },
     {
       "path": "core/completion.py",
@@ -307,7 +307,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 21283
+      "bytes": 21418
     },
     {
       "path": "core/runner/patterns.py",
@@ -374,6 +374,10 @@
       "bytes": 5225
     },
     {
+      "path": "core/verify_download.py",
+      "bytes": 4949
+    },
+    {
       "path": "core/watch.py",
       "bytes": 2293
     },
@@ -402,6 +406,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1197581,
-  "sha256": "990be303fac97e424aaa97ec0c31b89f80ad757ac43caff83de1126e76228d65"
+  "total_bytes": 1203111,
+  "sha256": "3d0e352c13a9da41eafe3dcf4ea06af58f0e553d3ae26ece6a32475ede08e8db"
 }
