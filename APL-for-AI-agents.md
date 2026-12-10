@@ -112,7 +112,7 @@ Careful: a `{name}` where `name` is a plain identifier is replaced, so `"{abc}"`
 ```
 
 - `لو` = if, `والا لو` = elif, `والا` = else, `لكل ... في` = for, `طالما` = while, `توقف` = break, `اكمل` = continue.
-- Ternary is the Python form `a if cond else b`. There is no Arabic ternary.
+- Ternary: `أ لو شرط والا ب` is `a if cond else b`, and it nests (`أ لو س والا ب لو ص والا ج`). The Python form `a if cond else b` works too, as do `إذا` and `وإلا` in place of `لو` and `والا`.
 - Logical words: `و` (and), `أو` (or), `ليس` (not), `في` (in). `==`, `!=`, `<`, `>`, `<=`, `>=`, and `is` are as in Python.
 - Truth values: `صواب` True, `خطأ` False, `لا_شيء` None.
 
