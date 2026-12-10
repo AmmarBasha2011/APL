@@ -79,6 +79,26 @@
   .wres li { margin: 3px 0; }
   .wres code { direction: ltr; display: inline-block; unicode-bidi: plaintext; }
   .wres button { display: block; margin: 8px 0 0; padding: 5px 12px; font-size: 13.5px; }
+  section.lessons { margin-top: 18px; min-height: 0; }
+  .lessons .note { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+  #lessonprogress { font-size: 14px; color: var(--green); margin-inline-start: auto; }
+  #lessonlist {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px; margin: 0; padding: 0; list-style: none;
+  }
+  #lessonlist button {
+    width: 100%; text-align: right; padding: 8px 10px; font-size: 14px;
+    background: #0a1a13; border-radius: 10px;
+  }
+  #lessonlist button[aria-current="true"] { border-color: var(--green); color: var(--green); }
+  #lessonlist button.done::after { content: " ✓"; color: var(--green); }
+  #lessonbody { margin-top: 14px; background: #0a1a13; border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px; }
+  #lessonbody h3 { margin: 0 0 6px; font-size: 17px; }
+  #lessonbody p { margin: 0 0 8px; }
+  #lessonbody pre { min-height: 0; flex: none; }
+  #lessonexercise { color: var(--muted); font-size: 14px; }
+  #lessonbody .controls { margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -117,6 +137,26 @@
     <div class="card">
       <h2>النتيجة</h2>
       <pre id="output" aria-live="polite">جاهز أول ما المحرك يخلص تحميل.</pre>
+    </div>
+  </section>
+
+  <section class="card lessons">
+    <h2>دروس</h2>
+    <p class="note">نفس الدروس العشرة اللي <code>عمار درس</code> بيعلمها في الطرفية، بالترتيب.
+    الدرس اللي بتخلصه بيتحفظ في المتصفح، فتقدر تقفل وتكمّل بعدين.</p>
+    <div class="controls" style="margin:0 0 10px">
+      <span id="lessonprogress" aria-live="polite">0/10</span>
+    </div>
+    <ol id="lessonlist"></ol>
+    <div id="lessonbody" hidden>
+      <h3 id="lessontitle"></h3>
+      <p id="lessontext"></p>
+      <pre id="lessoncode" dir="rtl"></pre>
+      <p id="lessonexercise"></p>
+      <div class="controls">
+        <button id="lessonrun" class="primary">شغّل الدرس ▶</button>
+        <button id="lessondone">خلصت الدرس ✓</button>
+      </div>
     </div>
   </section>
 
@@ -708,8 +748,106 @@ function rememberWord(query) {
   }
 }
 
+// --- دروس المختبر: نفس العشرة اللي في core/runner/lessons.py ---
+// (tests/playground_lessons_node.js بياخد الجزء ده بالعلامتين اللي حواليه)
+const LESSONS_URL = "lessons.json";
+const LESSON_KEY = "apl.playground.lessons";
+const lessonList = document.getElementById("lessonlist");
+const lessonProgress = document.getElementById("lessonprogress");
+const lessonBody = document.getElementById("lessonbody");
+const lessonTitle = document.getElementById("lessontitle");
+const lessonText = document.getElementById("lessontext");
+const lessonCode = document.getElementById("lessoncode");
+const lessonExercise = document.getElementById("lessonexercise");
+let lessonData = [];
+let lessonCurrent = -1;
+
+function lessonEscape(text) {
+  return String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function lessonsDone() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LESSON_KEY) || "[]");
+    return Array.isArray(saved) ? saved.filter((item) => Number.isInteger(item)) : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveLessonsDone(list) {
+  try { localStorage.setItem(LESSON_KEY, JSON.stringify(list)); } catch (error) { /* مخزن مقفول: بنكمل */ }
+}
+
+function renderLessonList() {
+  const done = lessonsDone();
+  lessonProgress.textContent = done.length + "/" + lessonData.length;
+  lessonList.innerHTML = lessonData.map((lesson, index) =>
+    '<li><button data-lesson="' + index + '"' +
+    (index === lessonCurrent ? ' aria-current="true"' : '') +
+    (done.indexOf(index) !== -1 ? ' class="done"' : '') + '>' +
+    (index + 1) + ". " + lessonEscape(lesson.title) + '</button></li>').join("");
+}
+
+function openLesson(index) {
+  if (!lessonData[index]) return;
+  lessonCurrent = index;
+  const lesson = lessonData[index];
+  lessonTitle.textContent = (index + 1) + ". " + lesson.title;
+  lessonText.textContent = lesson.text;
+  lessonCode.textContent = lesson.code;
+  lessonExercise.textContent = "تمرين: " + lesson.exercise;
+  lessonBody.hidden = false;
+  renderLessonList();
+}
+
+function markLessonDone() {
+  if (lessonCurrent < 0) return;
+  const done = lessonsDone();
+  if (done.indexOf(lessonCurrent) === -1) done.push(lessonCurrent);
+  done.sort((a, b) => a - b);
+  saveLessonsDone(done);
+  const next = lessonData.findIndex((lesson, index) => done.indexOf(index) === -1);
+  renderLessonList();
+  if (next !== -1) openLesson(next);
+  else lessonBody.hidden = true;   // خلّص الكل
+}
+
+function runLesson() {
+  if (lessonCurrent < 0) return;
+  sourceBox.value = lessonData[lessonCurrent].code;
+  try { localStorage.setItem(STORAGE_KEY, sourceBox.value); } catch (error) { /* مش مشكلة */ }
+  run();
+}
+
+async function loadLessons() {
+  try {
+    const response = await fetch(LESSONS_URL, { cache: "no-store" });
+    if (!response.ok) throw new Error(LESSONS_URL + " → " + response.status);
+    const data = await response.json();
+    lessonData = Array.isArray(data.lessons) ? data.lessons : [];
+  } catch (error) {
+    lessonProgress.textContent = "الدروس مش متاحة دلوقتي";
+    return;
+  }
+  renderLessonList();
+  const done = lessonsDone();
+  const next = lessonData.findIndex((lesson, index) => done.indexOf(index) === -1);
+  if (next !== -1) openLesson(next);
+}
+
+lessonList.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-lesson]");
+  if (!button) return;
+  openLesson(Number(button.getAttribute("data-lesson")));
+});
+document.getElementById("lessonrun").addEventListener("click", runLesson);
+document.getElementById("lessondone").addEventListener("click", markLessonDone);
+// --- آخر دروس المختبر ---
+
 boot();
 loadExamples();
+loadLessons();
 </script>
 <script>
   // تسجيل خدمة العمل هو اللي بيخلي المختبر يفتح تاني بلا نت. لو المتصفح مش

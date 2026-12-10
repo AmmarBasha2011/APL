@@ -8,6 +8,10 @@ added or renamed, so the page reads this generated manifest instead.
 
     python tools/build_playground.py          # write the manifest
     python tools/build_playground.py --check  # fail if it is stale
+
+The same run writes `playground/lessons.json`: the lessons the terminal teaches
+(`core/runner/lessons.py`), so the playground shows exactly the same ten and a
+lesson can never be fixed in one place and stay broken in the other.
 """
 from __future__ import annotations
 
@@ -18,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "playground" / "manifest.json"
+LESSONS_FILE = ROOT / "playground" / "lessons.json"
 SOURCES = ROOT / "core"
 # Data the interpreter reads at run time. The browser gets the same file, so an
 # error there can name the library a missing word belongs to, exactly as the
@@ -50,20 +55,41 @@ def build() -> dict:
     }
 
 
+def lessons() -> dict:
+    """الدروس زي ما هي في core/runner/lessons.py، من غير أي نسخة تانية."""
+    sys.path.insert(0, str(ROOT))
+    from core.runner.lessons import LESSONS
+    return {'version': 1,
+            'lessons': [{'title': str(item['title']), 'text': str(item['text']),
+                         'code': str(item['code']), 'exercise': str(item['exercise'])}
+                        for item in LESSONS]}
+
+
 def main(argv: list[str]) -> int:
     manifest = build()
+    lessons_text = json.dumps(lessons(), ensure_ascii=False, indent=2) + "\n"
     text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
     if "--check" in argv:
+        stale = False
         current = MANIFEST.read_text(encoding="utf-8") if MANIFEST.is_file() else ""
         if current != text:
             print("playground/manifest.json is stale; run python tools/build_playground.py")
+            stale = True
+        current_lessons = LESSONS_FILE.read_text(encoding="utf-8") if LESSONS_FILE.is_file() else ""
+        if current_lessons != lessons_text:
+            print("playground/lessons.json is stale; run python tools/build_playground.py")
+            stale = True
+        if stale:
             return 1
-        print(f"playground/manifest.json is current ({len(manifest['files'])} files)")
+        print(f"playground/manifest.json is current ({len(manifest['files'])} files); "
+              f"playground/lessons.json is current")
         return 0
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(text, encoding="utf-8")
+    LESSONS_FILE.write_text(lessons_text, encoding="utf-8")
     print(f"wrote playground/manifest.json: {len(manifest['files'])} files, "
           f"{manifest['total_bytes']} bytes")
+    print(f"wrote playground/lessons.json: {len(json.loads(lessons_text)['lessons'])} دروس")
     return 0
 
 

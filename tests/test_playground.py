@@ -121,6 +121,54 @@ def package_checks(page: str) -> None:
         print("SKIP  APL_PYODIDE_DIR not set: the real micropip install runs only on request")
 
 
+def lesson_checks(page: str) -> None:
+    """دروس المختبر (الميزة 43): نفس دروس الطرفية، وبتشتغل في المتصفح، والتقدم بيتحفظ."""
+    check("فيه قسم دروس في الصفحة",
+          'id="lessonlist"' in page and 'id="lessonbody"' in page
+          and 'id="lessonrun"' in page and 'id="lessondone"' in page)
+    check("الصفحة بتقرا الدروس المولّدة", 'lessons.json' in page)
+    worker = (ROOT / "playground" / "sw.js").read_text(encoding="utf-8")
+    check("خدمة العمل بتخزّن الدروس كمان", "./lessons.json" in worker)
+    lessons_file = ROOT / "playground" / "lessons.json"
+    check("lessons.json موجود", lessons_file.is_file())
+    data = {}
+    if lessons_file.is_file():
+        data = json.loads(lessons_file.read_text(encoding="utf-8"))
+    listed = data.get("lessons") or []
+    sys.path.insert(0, str(ROOT))
+    from core.runner.lessons import LESSONS
+    check("الدروس في الملعب هي دروس الطرفية نفسها",
+          [item.get("title") for item in listed] == [item["title"] for item in LESSONS]
+          and [item.get("code") for item in listed] == [item["code"] for item in LESSONS],
+          f"ملعب={[item.get('title') for item in listed]}")
+    check("كل درس فيه نص وكود وتمرين",
+          bool(listed) and all(str(item.get("text", "")).strip() and str(item.get("code", "")).strip()
+                               and str(item.get("exercise", "")).strip() for item in listed))
+    harness = ROOT / "tests" / "playground_lessons_node.js"
+    if not shutil.which("node"):
+        print("SKIP  node not installed")
+        return
+    ran = subprocess.run(["node", str(harness), str(PAGE), str(lessons_file)],
+                         capture_output=True, text=True, encoding="utf-8", errors="replace")
+    try:
+        result = json.loads(ran.stdout)
+    except ValueError:
+        result = {}
+    check("العشرة بيتحمّلوا واللي بيتعرض نص الدرس وكوده",
+          result.get("loaded") == len(LESSONS) and result.get("listItems") == len(LESSONS)
+          and result.get("firstCodeMatches") is True and result.get("thirdCodeMatches") is True
+          and result.get("exerciseShown") is True, ran.stdout + ran.stderr[-400:])
+    check("زرار «شغّل الدرس» بيحط كود الدرس في المحرر ويشغّله",
+          result.get("ranCode") is True, result)
+    check("«خلصت الدرس» بيحفظ التقدم ويفتح اللي بعده",
+          result.get("savedAfterDone") == "[2]" and result.get("progressAfterDone") == "1/10"
+          and result.get("advancedTo") == 0 and result.get("doneMarked") is True, result)
+    check("التقدم بيفضل بعد ما الصفحة تتفتح تاني",
+          result.get("progressAfterReload") == "1/10" and result.get("reloadKeepsDone") is True, result)
+    check("من غير lessons.json الصفحة بتقول إن الدروس مش متاحة",
+          "مش متاحة" in str(result.get("offlineMessage", "")), result)
+
+
 def bootstrap_source(page: str) -> str:
     """Pull the page's BOOTSTRAP template literal out and unescape it."""
     match = re.search(r"const BOOTSTRAP = `(.*?)`;", page, re.S)
@@ -141,6 +189,7 @@ def main() -> int:
     offline_checks(page)
 
     package_checks(page)
+    lesson_checks(page)
     check("it falls back to the raw sources when the page is hosted elsewhere",
           "raw.githubusercontent.com/AmmarBasha2011/APL/main/" in page)
     # The page is served from playground/, so the sources are one level up. A
