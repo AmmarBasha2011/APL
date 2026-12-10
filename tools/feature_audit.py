@@ -18,7 +18,6 @@ def exists(ref, path):
     return subprocess.run(["git","cat-file","-e",f"{ref}:{path}"],capture_output=True).returncode==0
 
 PARTIAL = {
-    46: "فهرس الكلمات موجود، بس مفيش صفحة لكل كلمة ولا بحث في موقع التوثيق",
     47: "winget PR مفتوح بره الريبو، وHomebrew tap في ريبو تاني، وAUR متعطّل على الاسم",
     48: "التحقق والتحذير موجودين، بس المثبّتات مش موقّعة (قرار صاحب المشروع)",
 }
@@ -69,7 +68,7 @@ PROBES = {
  43:("file","playground/lessons.json",None),
  44:("file","core/classroom.py",None),
  45:("code","README.md",r"<!--عدد_المكتبات-->"),
- 46:("code","tools/build_glossary.py",r"صفحة"),
+ 46:("code","tools/build_pages_site.py",r"build_word_pages"),
  47:("code","packaging/README.md",r"winget|homebrew|AUR"),
  48:("file","core/verify_download.py",None),
  49:("code","core/cli.py",r"بدون-رمل"),

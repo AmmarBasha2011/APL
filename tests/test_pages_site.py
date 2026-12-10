@@ -26,6 +26,15 @@ check("library pages and index", (out / "lib" / "readxl.html").is_file() and (ou
 h = (out / "health" / "index.html").read_text(encoding="utf-8")
 check("health page lists the libraries and says no history yet", "readxl" in h and "لسه مفيش سجل" in h, h[:400])
 check("health page links to the other two", "../search/" in h and "../lib/" in h)
+check("health page links to the word pages", "../word/" in h, h[:400])
+w = out / "word"
+check("one page per language word plus the index",
+      (w / "index.html").is_file() and len(list(w.glob("*.html"))) == r["words"] + 1, r)
+check("the catalogue is bigger than a hundred words", r["words"] > 100, r["words"])
+page = (w / "اطبع.html")
+check("a word page carries the word and the Python it becomes",
+      page.is_file() and "اطبع" in page.read_text(encoding="utf-8") and "print" in page.read_text(encoding="utf-8"),
+      page if page.is_file() else "missing")
 print()
 if F: print(f"{len(F)} فشل"); sys.exit(1)
 print("كل فحوص بناء الصفحات نجحت")

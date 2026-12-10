@@ -6,6 +6,7 @@
 
 Writes under --out:
   search/   the word search page (index + words, loaded on demand)
+  word/     one page per language word plus an index that filters in the browser
   lib/      one page per library plus an index
   health/   the catalog health page (index.html)
 
@@ -32,12 +33,13 @@ def health_html(markdown_text):
             "<style>body{margin:0;background:#06110c;color:#e6f5ee;font:16px/1.8 system-ui,Tahoma,sans-serif}"
             "main{max-width:980px;margin:0 auto;padding:24px 18px 80px}a{color:#3ddc97}"
             "table{border-collapse:collapse;width:100%}td,th{border:1px solid #12301f;padding:4px 8px}"
-            "</style></head><body><main><p><a href='../search/'>بحث</a> · <a href='../lib/'>المكتبات</a></p>"
+            "</style></head><body><main><p><a href='../search/'>بحث</a> · <a href='../lib/'>المكتبات</a> · <a href='../word/'>الكلمات</a></p>"
             + body + "</main></body></html>")
 
 
 def build(out, catalog, status=None, cache=None, offline=False, say=print):
     import build_word_index as ix, build_search_page as sp, build_library_pages as lp, build_health as bh
+    import build_word_pages as wp
     out = Path(out)
     work = Path(tempfile.mkdtemp(prefix="aplpages-"))
     index_dir = work / "index"
@@ -61,8 +63,10 @@ def build(out, catalog, status=None, cache=None, offline=False, say=print):
     sp.build(index_dir, out / "search")
     health_by_name = {row["name"]: row for row in table} if table and "name" in table[0] else {}
     pages = lp.build(cat, words, out / "lib", health_by_name)
-    say(f"search: {len(libs)} مكتبة، lib: {pages} صفحة، health: {health['summary']['thin']} مكتبة رفيعة، {len(bad)} مش مقروءة")
-    return {"libs": len(libs), "pages": pages, "unreadable": bad}
+    word_pages = wp.pages(out / "word", say=say)
+    say(f"search: {len(libs)} مكتبة، lib: {pages} صفحة، word: {word_pages} كلمة، "
+        f"health: {health['summary']['thin']} مكتبة رفيعة، {len(bad)} مش مقروءة")
+    return {"libs": len(libs), "pages": pages, "words": word_pages, "unreadable": bad}
 
 
 def main(argv):
