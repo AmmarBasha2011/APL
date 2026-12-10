@@ -276,6 +276,50 @@ check("a file that does not compile is reported, not a crash",
 check("and its JUnit file is still written",
       (broken / "test-results.xml").is_file(), out[:200])
 
+# --- اختبارات بمعاملات (feature 15) ---
+tables = work / "جداول"
+tables.mkdir()
+(tables / "اختبار_جدول.apl").write_text(
+    'دالة اختبار_الجمع(أ, ب, المتوقع):\n'
+    '    تأكد_يساوي(أ + ب, المتوقع)\n'
+    '\n'
+    'حالات(اختبار_الجمع, [(1, 1, 2), (2, 3, 5), (0, 0, 0)])\n', encoding="utf-8")
+done = run_cli("اختبار", str(tables), "-v", cwd=tables)
+out = clean(done.stdout + done.stderr)
+check("one test with a 3-row table counts as 3 passes",
+      done.returncode == 0 and "نجح 3" in out, out)
+check("each row is named in the report",
+      "[1]" in out and "[2]" in out and "[3]" in out, out)
+
+named = work / "جداول-مسماة"
+named.mkdir()
+(named / "اختبار_جدول.apl").write_text(
+    'دالة اختبار_القسمة(أ, ب, المتوقع):\n'
+    '    تأكد_يساوي(أ / ب, المتوقع)\n'
+    '\n'
+    'حالات(اختبار_القسمة, [(4, 2, 2), (9, 3, 4), (8, 4, 2)], أسماء=["بسيط", "غلط", "تاني"])\n',
+    encoding="utf-8")
+done = run_cli("اختبار", str(named), "--junit", cwd=named)
+out = clean(done.stdout + done.stderr)
+check("a named table counts the failing row on its own",
+      done.returncode == 1 and "نجح 2" in out and "فشل 1" in out and "[غلط]" in out, out)
+rows = ET.parse(named / "test-results.xml").getroot()
+names = {case.get("name") for case in rows.iter("testcase")}
+check("JUnit has one testcase per row",
+      names == {"اختبار_القسمة[تاني]", "اختبار_القسمة[بسيط]", "اختبار_القسمة[غلط]"}, names)
+
+empty_table = work / "جدول-فاضي"
+empty_table.mkdir()
+(empty_table / "اختبار_فاضي.apl").write_text(
+    'دالة اختبار_فاضي(س):\n'
+    '    تأكد_يساوي(س, س)\n'
+    '\n'
+    'حالات(اختبار_فاضي, [])\n', encoding="utf-8")
+done = run_cli("اختبار", str(empty_table), cwd=empty_table)
+out = clean(done.stdout + done.stderr)
+check("an empty table is skipped with a reason, not run with no arguments",
+      done.returncode == 0 and "اتخطى 1" in out and "مفيش حالات" in out, out)
+
 from core.cli import _SIMPLE_HELP
 check("مساعدة الأمر بتقول تخطى ومتوقع_يفشل",
       "تخطى" in _SIMPLE_HELP["test"] and "متوقع_يفشل" in _SIMPLE_HELP["test"], _SIMPLE_HELP["test"])
