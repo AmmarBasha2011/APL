@@ -99,7 +99,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 128188
+      "bytes": 128535
     },
     {
       "path": "core/console_bidi.py",
@@ -242,6 +242,10 @@
       "bytes": 6098
     },
     {
+      "path": "core/runner/dap.py",
+      "bytes": 15153
+    },
+    {
       "path": "core/runner/debugger.py",
       "bytes": 9583
     },
@@ -366,6 +370,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1069781,
-  "sha256": "360eec603932fb957bb431bfd73d78884cab1e0028151e1052e135df1b1eb1cf"
+  "total_bytes": 1085281,
+  "sha256": "91c04c6b008f54b660ca4c41d8818d41dcde01b6ca8b837b99b4d9f818aad0cb"
 }

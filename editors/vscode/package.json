@@ -2,7 +2,7 @@
   "name": "apl-ammar",
   "displayName": "APL - لغة عمار البرمجية",
   "description": "تلوين واقتراحات للغة APL العربية (عمار)",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "publisher": "AmmarBasha2011",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
@@ -118,7 +118,65 @@
           "when": "editorLangId == apl"
         }
       ]
-    }
+    },
+    "debuggers": [
+      {
+        "type": "apl",
+        "label": "APL (عمار)",
+        "languages": [
+          "apl"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "ملف APL اللي هيتشغّل",
+                "default": "${file}"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": [],
+                "description": "وسائط سطر الأوامر للبرنامج"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": false,
+                "description": "قف على أول سطر قبل ما البرنامج يبدأ"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "apl",
+            "request": "launch",
+            "name": "شغّل ملف APL الحالي",
+            "program": "${file}",
+            "stopOnEntry": false
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "APL: تشغيل ملف",
+            "description": "تشغيل ملف APL تحت المصحح",
+            "body": {
+              "type": "apl",
+              "request": "launch",
+              "name": "شغّل ملف APL الحالي",
+              "program": "^\"\\${file}\"",
+              "stopOnEntry": false
+            }
+          }
+        ]
+      }
+    ]
   },
   "icon": "icon.png",
   "homepage": "https://github.com/AmmarBasha2011/APL",
@@ -137,7 +195,8 @@
   "activationEvents": [
     "onLanguage:apl",
     "onCommand:apl.runFile",
-    "onCommand:apl.wordSearch"
+    "onCommand:apl.wordSearch",
+    "onDebugResolve:apl"
   ],
   "dependencies": {
     "vscode-languageclient": "^8.1.0"

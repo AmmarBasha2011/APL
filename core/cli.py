@@ -65,6 +65,7 @@ ALIASES = {
     'مسار': 'path', 'المسار': 'path', 'path': 'path',
     'بلاغ': 'report', 'report': 'report',
     'افحص-العطل': 'dissect', 'تشريح': 'dissect', 'dissect': 'dissect',
+    'dap': 'dap', 'خادم-التصحيح': 'dap',
     'بناء': 'build', 'ابن': 'build', 'ابنِ': 'build', 'حزّم': 'build',
     'build': 'build', 'exe': 'build',
     'مشروع': 'project', 'مشاريع': 'project', 'project': 'project',
@@ -2624,6 +2625,8 @@ _SIMPLE_HELP = {
                "  عمار بلاغ                 يوري آخر خطأ ويسألك تبعت بلاغ ولا لأ"),
     'dissect': ("عمار افحص-العطل — جلسة على آخر حالة وقت العطل\n"
                 "  عمار افحص-العطل           يوري المتغيرات وقت آخر عطل ويفتح طرفية فيها اللي يرجع منها"),
+    'dap': ("عمار dap — محوّل التصحيح لـVS Code (DAP على stdio)\n"
+            "  عمار dap                  بيشغّله VS Code لوحده؛ مفيش استخدام يدوي"),
 }
 
 
@@ -2687,6 +2690,9 @@ def main(argv=None):
         return crash.run(argv)
     if command == 'dissect':
         return _dissect(argv)
+    if command == 'dap':
+        from core.runner import dap
+        return dap.serve()
     if command == 'check':
         return _check(argv)
     if command == 'transpile':

@@ -24,6 +24,11 @@ check("manifest: the two commands", {"apl.runFile", "apl.wordSearch"} <= command
 check("manifest: both commands activate the extension",
       {"onCommand:apl.runFile", "onCommand:apl.wordSearch"} <= set(pk.get("activationEvents", [])),
       pk.get("activationEvents"))
+dbg = (pk["contributes"].get("debuggers") or [{}])[0]
+check("manifest: a debugger of type apl for .apl files", dbg.get("type") == "apl" and dbg.get("languages") == ["apl"], dbg)
+check("manifest: the debugger launch requires a program and activates on debug",
+      dbg.get("configurationAttributes", {}).get("launch", {}).get("required") == ["program"]
+      and "onDebugResolve:apl" in pk.get("activationEvents", []), pk.get("activationEvents"))
 wf = (ROOT / ".github" / "workflows" / "publish-vscode.yml").read_text(encoding="utf-8")
 check("publish workflow installs dependencies in both jobs", wf.count("npm ci --omit=dev") == 2, wf)
 if not shutil.which("node"):

@@ -45,6 +45,16 @@ Install: download the installer from <https://github.com/AmmarBasha2011/APL/rele
 عمار بلاغ                      prepare a crash report (asks the user before opening a browser)
 عمار افحص-العطل                open a session on the last crash's variables
 
+### Debugging from an editor
+
+`عمار dap` (or `python apl.py dap`) is a Debug Adapter Protocol server on stdin/stdout: VS Code starts it, and
+it answers the same requests the editor sends any debugger (initialize, launch, setBreakpoints, configurationDone,
+threads, stackTrace, scopes, variables, evaluate, continue, next, stepIn, stepOut, disconnect, terminate).
+The program runs on a worker thread with its own tracer while the adapter keeps answering, the frames it reports
+carry APL line numbers through the same line map the terminal debugger uses, the variable list holds the
+program's own names, and the program's prints arrive as `output` events instead of touching the socket.
+The extension wires it up in `editors/vscode`; `tests/test_dap.py` drives it with a Python DAP client.
+
 ### After a crash: the state, not just the trace
 
 Every crash already writes `last-crash.json` for `عمار بلاغ`. It now also records the program's own variables
