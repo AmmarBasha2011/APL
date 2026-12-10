@@ -98,6 +98,21 @@ The Content list shows the scheduled date, and the confirmation dialog gives the
 4. بعد الجدولة، اعمل reload لصفحة `/video/<id>/edit` واقرا: العنوان، Scheduled، not made for kids،
    وAI use = Yes.
 
+## جدولة فيديو بعد ما اترفع: الطريق الأضمن
+
+بعد ما الفيديو يبقى موجود في الاستوديو (draft أو private أو متجدول)، ما تعملش الجدولة من نافذة
+الرفع. اعملها من صفحة الفيديو نفسها:
+1. افتح `/video/<id>/edit`.
+2. في قسم Visibility دوس على كلمة «Scheduled» (أو «Private») نفسها، بتفتح لوحة فيها التاريخ والوقت
+   وزر «Done».
+3. غيّر التاريخ والوقت، ودوس «Done»، وبعدين **دوس «Save» اللي فوق الصفحة**. من غير Save التغيير
+   بيضيع، والصفحة بتسأل «beforeunload» لما تخرج منها.
+4. اعمل reload، ودوس على «Scheduled» تاني، واقرا التاريخ والوقت من اللوحة. ده الإثبات الوحيد.
+
+**خانة الوقت بتكدب:** ممكن الخانة توري «12:00 PM» والقيمة اللي اتسجلت تفضل «12:00 AM». اللي بيثبّت
+الكتابة هو الـblur: بعد ما تكتب الوقت، اعمل blur للخانة واستنى ثانيتين، وبعدين اقرا القيمة تاني.
+والدليل النهائي هو نص التأكيد «will be set to public on ... at ...»، وبعده الـreload.
+
 ## Open items
 
 - Lessons 9-25 are planned but not built; see `LESSON-PLAN.md`. The plan is reviewed before
