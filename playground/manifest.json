@@ -111,7 +111,7 @@
     },
     {
       "path": "core/coverage.py",
-      "bytes": 12939
+      "bytes": 22617
     },
     {
       "path": "core/crash.py",
@@ -370,6 +370,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1085411,
-  "sha256": "98982c1c90cd28482f0126c569c842388867646a0ff4d98afef4171da5226195"
+  "total_bytes": 1095089,
+  "sha256": "13869fbe86693c8edea839a1797bbf5be33afd6c6af66d72f7f0e775e25c442c"
 }

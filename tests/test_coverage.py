@@ -71,6 +71,39 @@ check("التقرير النصي فيه النسبة", "75.0%" in text and "عي
 page = coverage.render_html(rows, counts, root=work)
 check("HTML فيه الكود والسطور المغطاة", "<html" in page and 'class="hit"' in page and "عينة.py" in page, page[:200])
 
+# ---------- الفروع ----------
+branchy = work / "شرط.py"
+branchy.write_text("def صنف(س):\n"
+                   "    if س > 0:\n"
+                   "        return \"كبير\"\n"
+                   "    else:\n"
+                   "        return \"صغير\"\n", encoding="utf-8")
+edges = coverage.branch_edges(branchy)
+check("branch_edges بتلاقي الشرط بناحيتين", len(edges.get(2, ())) == 2, edges)
+
+arc_dir = work / "arcs"
+arc_dir.mkdir()
+(arc_dir / "cover-9.json").write_text(json.dumps({
+    "lines": {str(branchy): {"2": 1, "3": 1}},
+    "arcs": {str(branchy): {"2>3": 1}},
+}), encoding="utf-8")
+arc_counts = coverage.merge(arc_dir)
+arc_map = coverage.merge_arcs(arc_dir)
+resolved = str(branchy.resolve())
+check("merge لسه بيقرا السطور من الشكل الجديد", arc_counts.get(resolved, {}).get(2) == 1, arc_counts)
+check("merge_arcs بتقرا الفروع", arc_map.get(resolved, {}).get((2, 3)) == 1, arc_map)
+
+branch_rows = coverage.report(arc_counts, scope=str(work), root=work, arcs=arc_map)
+branch_row = [item for item in branch_rows if item["path"].name == "شرط.py"][0]
+check("الفرع اللي مااتجربش بيتقال عليه ناقص",
+      bool(branch_row["partial"]) and branch_row["partial"][0][0] == 2, branch_row)
+check("الفرع التاني محسوب",
+      branch_row["branches"] == 2 and branch_row["branches_covered"] == 1, branch_row)
+branch_text = coverage.render_text(branch_rows, root=work)
+check("التقرير النصي بيقول الفرع التاني ما اتجربش", "الفرع التاني ما اتجربش" in branch_text, branch_text)
+branch_page = coverage.render_html(branch_rows, arc_counts, root=work)
+check("HTML بيميّز السطر الناقص", 'class="partial"' in branch_page, branch_page[:300])
+
 # ---------- من الطرفية ----------
 env = {**os.environ, "APL_HOME": str(work / "home"), "HOME": str(work / "home"),
        "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PATH": "/usr/bin:/bin"}
@@ -103,6 +136,59 @@ check("--help شغال", done.returncode == 0 and "--خرج" in clean(done.stdou
 
 done = run_cli("مساعدة")
 check("تغطية مذكورة في المساعدة", "عمار تغطية" in clean(done.stdout), clean(done.stdout)[:300])
+
+# ---------- الفروع من الطرفية: ملف APL وملف بايثون ----------
+def cli_command(*parts):
+    """أمر للـ--أمر بمسارات تشتغل على ويندوز كمان: سلاش عادي وبين علامات تنصيص."""
+    return " ".join('"%s"' % str(part).replace("\\", "/") for part in parts)
+
+
+one_side = work / "مشروع" / "فرع.apl"
+one_side.parent.mkdir(parents=True, exist_ok=True)
+one_side.write_text("المتغير س = 5\n"
+                    "لو س > 3:\n"
+                    "    اطبع(\"كبير\")\n"
+                    "والا:\n"
+                    "    اطبع(\"صغير\")\n", encoding="utf-8")
+done = run_cli("تغطية", "--أمر", cli_command(sys.executable, APL, "شغل", one_side),
+               "--مسار", str(one_side.parent))
+text = clean(done.stdout)
+check("ملف APL فيه لو/والا والفرع التاني مااتنفذش = ناقص",
+      done.returncode == 0 and "فرع.apl:2" in text and "الفرع التاني ما اتجربش" in text,
+      text[-900:] + clean(done.stderr)[-300:])
+check("الفرع اللي مااتجربش هو سطر والا", "بيروح سطر 5" in text, text[-900:])
+
+both = work / "الاتنين" / "فرع.apl"
+both.parent.mkdir(parents=True, exist_ok=True)
+both.write_text("دالة صنف(س):\n"
+                "    لو س > 0:\n"
+                "        ارجع \"كبير\"\n"
+                "    والا:\n"
+                "        ارجع \"صغير\"\n"
+                "\n"
+                "لكل ن في [-1, 5]:\n"
+                "    اطبع(صنف(ن))\n", encoding="utf-8")
+done = run_cli("تغطية", "--أمر", cli_command(sys.executable, APL, "شغل", both),
+               "--مسار", str(both.parent))
+text = clean(done.stdout)
+check("لو الناحيتين اتجربوا مفيش فرع ناقص",
+      done.returncode == 0 and "فروع ما اتجربتش" not in text, text[-900:])
+
+py_branch = work / "بايثون" / "شرط.py"
+py_branch.parent.mkdir(parents=True, exist_ok=True)
+py_branch.write_text("def صنف(س):\n"
+                     "    if س > 0:\n"
+                     "        return \"كبير\"\n"
+                     "    else:\n"
+                     "        return \"صغير\"\n"
+                     "\n"
+                     "print(صنف(5))\n", encoding="utf-8")
+done = run_cli("تغطية", "--أمر", cli_command(sys.executable, py_branch),
+               "--مسار", str(py_branch.parent))
+text = clean(done.stdout)
+check("ملف بايثون فيه شرط بناحية واحدة = ناقص",
+      done.returncode == 0 and "شرط.py:2" in text and "الفرع التاني ما اتجربش" in text,
+      text[-900:] + clean(done.stderr)[-300:])
 
 print()
 print(f"{len(FAILURES)} فشل" if FAILURES else "كله نجح")
