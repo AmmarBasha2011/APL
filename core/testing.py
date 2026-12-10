@@ -12,7 +12,9 @@
     متوقع_يفشل(دالة, السبب=None)   الفشل متوقع: لو دالة فشلت الاختبار يعدي، ولو نجحت يبقى فشل
 """
 import json
+import signal
 import sys
+import threading
 import time
 import traceback
 from pathlib import Path
@@ -23,12 +25,59 @@ FILE_PREFIXES = ('اختبار_', 'test_')
 FILE_SUFFIXES = ('_اختبار', '_test')
 
 
+#: سقف الوقت للاختبار الواحد بالثواني، عشان حلقة مالهاش نهاية ما تعلّقش الـCI.
+DEFAULT_TIMEOUT = 30.0
+
+
+class TestTimeout(Exception):
+    """الاختبار عدّى المهلة، فاتوقف واتحسب فشل بدل ما يعلّق التشغيل."""
+
+
 class SkipTest(Exception):
     """اتخطى: الاختبار اتخطى عن قصد، وبيتحسب في التقرير على إنه متخطى."""
 
 
 class ExpectedFailure(Exception):
     """متوقع_يفشل: الاختبار فشل زي ما كان متوقع، فمش فشل حقيقي."""
+
+
+def _run_with_timeout(func, seconds):
+    """Run one test with a wall-clock cap.
+
+    On a POSIX main thread an interval timer interrupts it wherever it is, so a
+    `طالما صواب` loop really stops. Elsewhere (Windows) the test runs in a
+    daemon thread and is abandoned when the cap passes: the run continues and
+    the test is reported as a timeout.
+    """
+    if not seconds or seconds <= 0:
+        return func()
+    main_thread = threading.current_thread() is threading.main_thread()
+    if hasattr(signal, 'SIGALRM') and main_thread:
+        def fire(signum, frame):
+            raise TestTimeout(seconds)
+        previous = signal.signal(signal.SIGALRM, fire)
+        signal.setitimer(signal.ITIMER_REAL, seconds)
+        try:
+            return func()
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, previous)
+    box = {}
+
+    def target():
+        try:
+            box['value'] = func()
+        except BaseException as error:      # noqa: BLE001 - reported to the caller
+            box['error'] = error
+
+    worker = threading.Thread(target=target, daemon=True)
+    worker.start()
+    worker.join(seconds)
+    if worker.is_alive():
+        raise TestTimeout(seconds)
+    if 'error' in box:
+        raise box['error']
+    return box.get('value')
 
 
 def is_test_file(path: Path) -> bool:
@@ -109,7 +158,7 @@ def _line_of(error, compilation, filename):
     return line
 
 
-def run_file(path: Path, verbose=False, out=print, pattern=None):
+def run_file(path: Path, verbose=False, out=print, pattern=None, timeout=DEFAULT_TIMEOUT):
     """Run one test file. Returns (passed, failed, records).
 
     `pattern` keeps only tests whose name contains it. `records` holds one dict
@@ -132,8 +181,17 @@ def run_file(path: Path, verbose=False, out=print, pattern=None):
     try:
         with project_imports(path.resolve().parent):
             from core.runner.cache import runtime_code as _runtime_code
-            exec(_runtime_code(_RUNTIME), namespace)
-            exec(compilation.code, namespace)
+
+            def load():
+                exec(_runtime_code(_RUNTIME), namespace)
+                exec(compilation.code, namespace)
+
+            _run_with_timeout(load, timeout)
+    except TestTimeout:
+        out(f'✗ {path}: الملف نفسه عدّى المهلة ({timeout:g} ثانية)')
+        sys.path[:] = old_path
+        return 0, 1, [{'name': str(path), 'ok': False, 'status': 'timeout', 'ms': 0.0,
+                       'message': f'الملف عدّى المهلة ({timeout:g} ثانية)'}]
     except Exception as error:
         out(f'✗ {path}: فشل تحميل الملف')
         out(diagnostic(error, compilation, source, str(path.resolve())))
@@ -148,7 +206,14 @@ def run_file(path: Path, verbose=False, out=print, pattern=None):
     for name, func in tests:
         start = time.perf_counter()
         try:
-            func()
+            _run_with_timeout(func, timeout)
+        except TestTimeout:
+            failed += 1
+            ms = (time.perf_counter() - start) * 1000
+            msg = f'اتجاوز المهلة ({timeout:g} ثانية)'
+            out(f'  ⏱ {name}: {msg}')
+            records.append({'name': name, 'ok': False, 'status': 'timeout', 'ms': round(ms, 1),
+                            'message': msg})
         except SkipTest as خطأ:
             ms = (time.perf_counter() - start) * 1000
             msg = str(خطأ) or 'اتخطى'
@@ -193,9 +258,21 @@ def run_file(path: Path, verbose=False, out=print, pattern=None):
 
 
 def main(args):
-    """عمار اختبار [مسار] [--تفصيل] [--json] [--مرشح نص]"""
+    """عمار اختبار [مسار] [--تفصيل] [--json] [--مرشح نص] [--مهلة ثواني]"""
     verbose = any(a in ('-v', '--تفصيل', '--verbose') for a in args)
     as_json = any(a in ('--json', '--جيسون') for a in args)
+    timeout = DEFAULT_TIMEOUT
+    for flag in ('--مهلة', '--timeout'):
+        if flag in args:
+            index = args.index(flag)
+            value = args[index + 1] if index + 1 < len(args) else ''
+            try:
+                timeout = max(0.0, float(value))
+            except ValueError:
+                print(f'مهلة مش مفهومة: {value}. مثال: --مهلة 10', file=sys.stderr)
+                return 2
+            args = [a for at, a in enumerate(args)
+                    if at != index and not (at == index + 1 and value)]
     pattern = None
     for flag in ('--مرشح', '--filter', '--name'):
         if flag in args:
@@ -221,7 +298,8 @@ def main(args):
     # في وضع --json المخرَج لازم يفضل JSON صافي، فالتفاصيل بتتكتب على stderr.
     sink = (lambda text='': print(text, file=sys.stderr)) if as_json else print
     for file in files:
-        p, f, records = run_file(file, verbose=verbose, pattern=pattern, out=sink)
+        p, f, records = run_file(file, verbose=verbose, pattern=pattern, out=sink,
+                                 timeout=timeout)
         total_pass += p
         total_fail += f
         skipped = sum(1 for r in records if r['status'] == 'skipped')
@@ -229,7 +307,8 @@ def main(args):
         total_skip += skipped
         total_xfail += xfailed
         report.append({'path': str(file), 'passed': p, 'failed': f,
-                       'skipped': skipped, 'xfailed': xfailed, 'tests': records})
+                       'skipped': skipped, 'xfailed': xfailed, 'tests': records,
+                       'timeout': timeout})
         for record in records:
             if record['ms'] > slowest[0]:
                 slowest = (record['ms'], record['name'])
