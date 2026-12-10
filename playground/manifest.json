@@ -99,7 +99,7 @@
     },
     {
       "path": "core/arabic.py",
-      "bytes": 1780
+      "bytes": 3265
     },
     {
       "path": "core/classroom.py",
@@ -339,7 +339,7 @@
     },
     {
       "path": "core/runner/transpiler.py",
-      "bytes": 22232
+      "bytes": 22596
     },
     {
       "path": "core/runner/typecheck.py",
@@ -414,6 +414,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1226668,
-  "sha256": "3bb5a94520f8033e6fb7ae2b630c1679f40fb58cbab71b83007cc111af40c4f3"
+  "total_bytes": 1228517,
+  "sha256": "bb09c998691351b55aba1b7a651dcb15f7006e166b7f3bffc5424a5775bbc6c8"
 }

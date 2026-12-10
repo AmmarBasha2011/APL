@@ -35,3 +35,44 @@ def normalize(text) -> str:
 def tokens(text) -> list[str]:
     """كلمات النص بعد التطبيع، من غير علامات الترقيم."""
     return [word for word in _WORD.split(normalize(text)) if word]
+
+
+#: علامات الترقيم اللي المستخدم بيكتبها بلوحة المفاتيح العربية، والبديل اللي
+#: المترجم بيفهمه. الاتنين حرف واحد، فالأعمدة في رسايل الخطأ مابتتحركش.
+_SEPARATORS = str.maketrans({
+    '\u060c': ',',   # ، الفاصلة العربية
+    '\u061b': ';',   # ؛ الفاصلة المنقوطة
+})
+
+
+def ascii_separators(text):
+    """الفاصلة العربية والمنقوطة بيبقوا زي الإنجليزي، من غير ما نلمس النصوص.
+
+    اللي بيكتب عمار بيكتب بالعربي، فالفاصلة اللي على الكيبورد عنده هي «،». اللي
+    جوه علامات تنصيص بيتساب زي ما هو، لأن ده محتوى برنامج المستخدم مش كود.
+    """
+    if not text:
+        return text
+    out = []
+    quote = None
+    escaped = False
+    for char in str(text):
+        if escaped:
+            out.append(char)
+            escaped = False
+            continue
+        if char == '\\':
+            out.append(char)
+            escaped = True
+            continue
+        if quote:
+            out.append(char)
+            if char == quote:
+                quote = None
+            continue
+        if char in ('"', "'"):
+            quote = char
+            out.append(char)
+            continue
+        out.append(char.translate(_SEPARATORS))
+    return ''.join(out)
