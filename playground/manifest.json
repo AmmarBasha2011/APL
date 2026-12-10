@@ -99,11 +99,11 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 119163
+      "bytes": 119305
     },
     {
       "path": "core/console_bidi.py",
-      "bytes": 11691
+      "bytes": 13453
     },
     {
       "path": "core/cookbook.py",
@@ -354,6 +354,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 990738,
-  "sha256": "341e6888fe7bd81b04a95fa750ccebc58e15d859d066fcd1c0b1df9de98a7d57"
+  "total_bytes": 992642,
+  "sha256": "fb4a98a54d637d696ff02c7b66c4684a1fdc0e72ebea5fb4871615a05596f38b"
 }

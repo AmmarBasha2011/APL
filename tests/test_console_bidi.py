@@ -3,6 +3,7 @@ import io
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -99,5 +100,39 @@ except KeyboardInterrupt:
     pass
 got, _ = _typed(["\x00", "H", "\r"])
 check("up arrow recalls history", got == "x=1", got)
+
+# الأرقام الهندية في الخرج: APL_DIGITS=ar بس، والافتراضي زي ما هو.
+
+
+def run_digits(source, extra_env=None):
+    folder = Path(tempfile.mkdtemp(prefix="apl-digits-"))
+    path = folder / "case.apl"
+    path.write_text(source, encoding="utf-8")
+    env = dict(os.environ, APL_HOME=str(folder / "home"), PYTHONIOENCODING="utf-8")
+    env.pop("APL_DIGITS", None)
+    env.update(extra_env or {})
+    return subprocess.run([sys.executable, str(ROOT / "apl.py"), str(path)], capture_output=True,
+                          text=True, encoding="utf-8", env=env, timeout=60)
+
+
+DIGITS_SRC = 'اطبع(123)\nاطبع(3.5)\nاطبع(-7)\nاطبع("سعر 15 جنيه")\n'
+default_out = run_digits(DIGITS_SRC)
+check("default output keeps latin digits",
+      "123" in default_out.stdout and "3.5" in default_out.stdout and "١٢٣" not in default_out.stdout,
+      default_out.stdout)
+
+arabic_out = run_digits(DIGITS_SRC, {"APL_DIGITS": "ar"})
+check("APL_DIGITS=ar prints ١٢٣ instead of 123", "١٢٣" in arabic_out.stdout, arabic_out.stdout)
+check("APL_DIGITS=ar keeps the decimal point", "٣.٥" in arabic_out.stdout, arabic_out.stdout)
+check("APL_DIGITS=ar keeps the minus sign", "-٧" in arabic_out.stdout, arabic_out.stdout)
+check("APL_DIGITS=ar converts digits inside text", "سعر ١٥ جنيه" in arabic_out.stdout, arabic_out.stdout)
+
+bogus_digits = run_digits(DIGITS_SRC, {"APL_DIGITS": "klingon"})
+check("unknown APL_DIGITS keeps latin digits",
+      "123" in bogus_digits.stdout and "١٢٣" not in bogus_digits.stdout, bogus_digits.stdout)
+
+crash = run_digits('المتغير س = 0\nاطبع(10 / س)\n', {"APL_DIGITS": "ar"})
+check("error line numbers stay latin", "case.apl:2:1" in crash.stderr, crash.stderr[:300])
+check("to_arabic_digits helper", b.to_arabic_digits("a1b2") == "a١b٢", b.to_arabic_digits("a1b2"))
 
 sys.exit(1 if failures else 0)

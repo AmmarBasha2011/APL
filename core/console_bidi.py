@@ -365,3 +365,48 @@ def _install_input():
         return
     if tty and wanted(sys.stdout):
         builtins.input = _input
+
+
+# --- الأرقام الهندية في الخرج -------------------------------------------------
+# الكود بيتكتب بأرقام هندية (٢+٢)، والخرج بيرجع لاتيني. APL_DIGITS=ar بيخلي
+# الخرج هو كمان بالأرقام الهندية. الافتراضي ما بيتغيرش، والأخطاء (stderr)
+# بتفضل لاتينية عشان رقم السطر يفضل زي ما هو في أي أداة أو بحث.
+
+_DIGIT_TABLE = str.maketrans("0123456789", "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669")
+_DIGITS_ON = {"ar", "arabic", "عربي", "عربية", "هندي", "هندية", "1", "on", "true", "yes"}
+
+
+def digits_requested():
+    """هل المستخدم طلب أرقام هندية في الخرج؟"""
+    return os.environ.get("APL_DIGITS", "").strip().lower() in _DIGITS_ON
+
+
+def to_arabic_digits(text):
+    """بيحوّل 0-9 لـ ٠-٩، وأي حاجة تانية زي ما هي."""
+    return text.translate(_DIGIT_TABLE)
+
+
+class _DigitsWriter:
+    """غلاف على stdout بيحوّل الأرقام وقت الكتابة نفسها."""
+
+    def __init__(self, stream):
+        self._stream = stream
+
+    def write(self, text):
+        return self._stream.write(to_arabic_digits(text))
+
+    def writelines(self, lines):
+        for line in lines:
+            self.write(line)
+
+    def __getattr__(self, name):
+        return getattr(self._stream, name)
+
+
+def install_digits():
+    """لو APL_DIGITS=ar، خرج البرنامج بيتكتب بأرقام هندية. بيرجع True لو اتظبط."""
+    if not digits_requested():
+        return False
+    if not isinstance(sys.stdout, _DigitsWriter):
+        sys.stdout = _DigitsWriter(sys.stdout)
+    return True
