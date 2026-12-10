@@ -190,12 +190,16 @@
       "bytes": 4291
     },
     {
+      "path": "core/library_permissions.py",
+      "bytes": 7790
+    },
+    {
       "path": "core/library_quality.py",
       "bytes": 19135
     },
     {
       "path": "core/library_scaffold.py",
-      "bytes": 22214
+      "bytes": 22498
     },
     {
       "path": "core/library_stale.py",
@@ -343,7 +347,7 @@
     },
     {
       "path": "core/sandbox.py",
-      "bytes": 13291
+      "bytes": 15212
     },
     {
       "path": "core/selfupdate.py",
@@ -406,6 +410,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1203111,
-  "sha256": "3d0e352c13a9da41eafe3dcf4ea06af58f0e553d3ae26ece6a32475ede08e8db"
+  "total_bytes": 1213106,
+  "sha256": "9ab541374293dc8bf747c3838c2e81edf5d93b8f0f28787e746b86159198482e"
 }
