@@ -56,6 +56,27 @@ check("الصفحة فيها عدد الأمثلة", "3 مثال" in page, page[
 check("الصفحة فيها خانة بحث", 'type="search"' in page, page[:400])
 check("الصفحة فيها كل الأمثلة", all(item["name"] in page for item in items), page[:400])
 
+# الصفحة مش نص بس: بنشغّل سكربتها في node على DOM مبني من نفس الماركب، ونتأكد
+# إن البحث بيفلتر فعلاً. مقارنة النص لوحدها مش بتثبت إن الصفحة بتشتغل.
+import shutil  # noqa: E402
+
+if shutil.which("node"):
+    built_page = work / "examples.html"
+    built_page.write_text(page, encoding="utf-8")
+    ran = subprocess.run(["node", str(ROOT / "tests" / "pages_dom_node.js"), "examples",
+                          str(built_page), "جمع"], capture_output=True, text=True,
+                         encoding="utf-8", errors="replace")
+    try:
+        result = json.loads(ran.stdout)
+    except ValueError:
+        result = {}
+    check("سكربت الصفحة بيشتغل في node", ran.returncode == 0 and result.get("total") == 3,
+          ran.stdout + ran.stderr[-400:])
+    check("البحث بيفلتر البطاقات فعلاً", result.get("visible") == ["1 جمع مثال 1 — جمع رقمين 1-add.apl"]
+          and "1 من 3" in result.get("count", ""), result)
+else:
+    print("SKIP  node not installed")
+
 target = work / "out" / "examples.html"
 written = examples_page.write(items, target, {"2-loop.apl": "لكل"})
 check("write بيكتب الملف", written == target and target.is_file(), written)
