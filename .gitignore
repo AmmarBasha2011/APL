@@ -29,3 +29,6 @@ dist/
 .coverage
 .coverage.*
 editors/vscode/node_modules/
+
+# مفيش رفع لملف الكاش بتاع جلب بيانات المكتبات
+.cache/
