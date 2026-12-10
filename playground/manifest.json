@@ -331,7 +331,7 @@
     },
     {
       "path": "core/testing.py",
-      "bytes": 24409
+      "bytes": 26561
     },
     {
       "path": "core/testreports.py",
@@ -366,6 +366,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1046164,
-  "sha256": "bd26ad73c0e63f1cb6a1b25702c14fddeb160bc87caa0cf2aeaaabecd9481f42"
+  "total_bytes": 1048316,
+  "sha256": "3fcf14d19bdf4fdf4446919a8e0c01af5a2e700c9e8192d51bc1310c7b573855"
 }

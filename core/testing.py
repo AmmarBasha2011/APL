@@ -334,6 +334,32 @@ def _run_one(payload):
     return path_str, passed, failed, records, lines, elapsed_ms
 
 
+def _timed_out(payload, timeout):
+    """نتيجة ملف عدّى المهلة من ناحية الوالد (العملية الفرعية اتقتلت)."""
+    path_str = payload[0]
+    message = f'الملف عدّى المهلة ({timeout:g} ثانية)'
+    record = {'name': path_str, 'ok': False, 'status': 'timeout', 'ms': 0.0,
+              'message': message}
+    return (path_str, 0, 1, [record], [f'✗ {path_str}: {message}'], timeout * 1000)
+
+
+def _kill_pool(pool):
+    """يقتل عمليات التشغيل المتوازي بدل ما يستنى حلقة مالهاش نهاية.
+
+    على ويندوز مفيش SIGALRM، فالمهلة جوه العملية الفرعية بتسيب الحلقة بتلف في
+    الخلفية. الوالد هو اللي بيقدر يوقفها فعلاً.
+    """
+    try:
+        pool.shutdown(wait=False, cancel_futures=True)
+    except Exception:
+        pass
+    for process in list(getattr(pool, '_processes', {}).values()):
+        try:
+            process.terminate()
+        except Exception:
+            pass
+
+
 def run_files(files, workers=None, verbose=False, pattern=None,
               timeout=DEFAULT_TIMEOUT, out=print):
     """يشغّل ملفات الاختبار، على عمليات متوازية لما workers > 1.
@@ -355,9 +381,31 @@ def run_files(files, workers=None, verbose=False, pattern=None,
     payloads = [(str(file), verbose, pattern, timeout) for file in files]
     outcomes = None
     try:
-        from concurrent.futures import ProcessPoolExecutor
-        with ProcessPoolExecutor(max_workers=workers) as pool:
-            outcomes = list(pool.map(_run_one, payloads))
+        from concurrent.futures import ProcessPoolExecutor, TimeoutError as FuturesTimeout
+        outcomes = []
+        remaining = list(payloads)
+        # الوالد بيدّي كل ملف مهلة أطول شوية من مهلة الاختبار نفسه. لو العملية
+        # الفرعية علّقت (ويندوز بيسيب الحلقة بتلف)، بيقتلها ويكمّل في عمليات جديدة.
+        deadline = (timeout + 10) if timeout else None
+        while remaining:
+            pool = ProcessPoolExecutor(max_workers=workers)
+            futures = [pool.submit(_run_one, payload) for payload in remaining]
+            rest = []
+            killed = False
+            for position, future in enumerate(futures):
+                try:
+                    outcomes.append(future.result(timeout=deadline))
+                except FuturesTimeout:
+                    outcomes.append(_timed_out(remaining[position], timeout))
+                    _kill_pool(pool)
+                    rest = remaining[position + 1:]
+                    killed = True
+                    break
+            if killed:
+                remaining = rest
+                continue
+            pool.shutdown(wait=True)
+            remaining = []
     except Exception as error:
         # مفيش عمليات متوازية في البيئة دي (أو الـpickling اتمنع): بنكمّل تسلسل.
         out(f'تنبيه: التشغيل المتوازي مش متاح ({type(error).__name__})، هنكمّل ملف ورا ملف')
