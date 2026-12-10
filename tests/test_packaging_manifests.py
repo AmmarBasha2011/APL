@@ -100,8 +100,9 @@ check("Homebrew: أقواس Ruby مش سايبة حاجة من بايثون",
 
 # --- AUR ------------------------------------------------------------------------
 pkg_text = pkgbuild.read_text(encoding="utf-8") if pkgbuild.is_file() else ""
-check("AUR: اسم الحزمة والإصدار", "pkgname=apl" in pkg_text and f"pkgver={VERSION}" in pkg_text,
-      pkg_text)
+check("AUR: اسم الحزمة apl-lang (اسم apl محجوز على AUR) والإصدار",
+      "pkgname=apl-lang" in pkg_text and f"pkgver={VERSION}" in pkg_text, pkg_text)
+check("AUR: بيقول إنه بيتعارض مع حزمة apl", "conflicts=('apl')" in pkg_text, pkg_text)
 check("AUR: المصدر هو أرشيف الإصدار من GitHub",
       f"https://github.com/AmmarBasha2011/APL/archive/refs/tags/v$pkgver.tar.gz" in pkg_text,
       pkg_text)
@@ -113,14 +114,15 @@ check("AUR: الترخيص والترخيص المرفق",
       "custom:PSF-2.0" in pkg_text and "/usr/share/licenses/$pkgname/LICENSE" in pkg_text,
       pkg_text)
 info = srcinfo.read_text(encoding="utf-8") if srcinfo.is_file() else ""
-check("AUR: .SRCINFO فيه الإصدار والبصمة",
-      f"pkgver = {VERSION}" in info and f"sha256sums = {source_sha}" in info, info)
+check("AUR: .SRCINFO فيه الاسم والإصدار والبصمة",
+      "pkgbase = apl-lang" in info and "pkgname = apl-lang" in info
+      and f"pkgver = {VERSION}" in info and f"sha256sums = {source_sha}" in info, info)
 
 # --- النشر ----------------------------------------------------------------------
 printed = clean_text(result.stdout)
 check("نشر: الأداة بتقول إنها متنشرتش", "متنشرتش" in printed, printed)
 for manager, hint in (("winget", "microsoft/winget-pkgs"), ("Homebrew", "brew install --cask"),
-                      ("AUR", "aur.archlinux.org")):
+                      ("AUR", "aur@aur.archlinux.org:apl-lang.git")):
     check(f"نشر: أمر {manager} مطبوع", hint in printed, printed)
 
 # --- الحالات اللي بترفض ---------------------------------------------------------
@@ -180,6 +182,20 @@ for hint in ("winget", "brew", "AUR", "make_package_manifests.py", "بيد صا�
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 check("توثيق: README بيشاور على مديري الحزم",
       "packaging/README.md" in readme, "مفيش سطر في README")
+
+# --- التجربة في CI ---------------------------------------------------------------
+ci = ROOT / ".github" / "workflows" / "manifests.yml"
+check("CI: فيه workflow لملفات مديري الحزم", ci.is_file(), str(ci))
+ci_text = ci.read_text(encoding="utf-8") if ci.is_file() else ""
+check("CI: Arch بينصّب الحزمة بـmakepkg",
+      "makepkg" in ci_text and "pacman -U" in ci_text, ci_text[:400])
+check("CI: ويندوز بيمشّي winget validate", "winget validate" in ci_text, ci_text[:400])
+check("CI: ماك بيمشّي brew audit", "brew audit --cask" in ci_text, ci_text[:400])
+ci_code = "\n".join(line for line in ci_text.splitlines() if not line.lstrip().startswith("#"))
+check("CI: مفيش نشر من الـworkflow (ولا push ولا رفع لمستودع مدير حزم)",
+      not any(word in ci_code for word in ("aur@aur.archlinux.org", "ghcr.io", "winget-pkgs",
+                                           "git push", "docker push")), ci_code[:600])
+
 
 print()
 if FAILURES:

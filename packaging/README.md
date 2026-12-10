@@ -24,11 +24,23 @@ python3 tools/make_package_manifests.py --إصدار 1.2.3 --بصمات SHA256SU
 |---|---|---|
 | `winget/AmmarBasha.APL.yaml` | ويندوز | ملف singleton: مثبّت Inno، لمستخدم واحد، ببصمة `APL-Setup-<إصدار>.exe` |
 | `homebrew/Casks/apl.rb` | ماك | cask بيختار حزمة `arm64` أو `intel` ببصمتها، وبيتشال بـ`pkgutil` |
-| `aur/PKGBUILD` و`.SRCINFO` | Arch | بيبني من أرشيف المصدر بـ`tools/build_exe.py` وبينصّب `apl` و`عمار` |
+| `aur/PKGBUILD` و`.SRCINFO` | Arch | اسم الحزمة `apl-lang` (الاسم `apl` محجوز على AUR لـGNU APL)، بيبني من أرشيف المصدر بـ`tools/build_exe.py` وبينصّب `apl` و`عمار`، وبيقول `conflicts=('apl')` لأن الاتنين بيملكوا `/usr/bin/apl` |
 
 الأداة بترفض إصدار مش مفهوم، وبترفض لو البصمات ناقصة (وبتقول اسم الملف الناقص).
 ملف AUR مش بيتولّد لو بصمة أرشيف المصدر مش معروفة، لأن `PKGBUILD` ببصمة مزيفة
 أسوأ من مفيش ملف.
+
+## التجربة في CI
+
+`.github/workflows/manifests.yml` بيولّد الملفات التلاتة من نفس الأداة وبيجرّبهم:
+
+- **Arch**: بينصّب الحزمة بـ`makepkg` جوه حاوية `archlinux`، وبعدين بيشغّل `apl نسخة`.
+  الأرشيف اللي بيتجرّب هو نفس الشجرة اللي في الـcheckout (مش وسم منشور)، فـ`build()` و
+  `package()` والملف التنفيذي اللي بينصّب بيتجرّبوا فعلاً.
+- **ويندوز**: `winget validate` على ملف winget.
+- **ماك**: الـcask بيتحط في tap محلي و`brew audit --cask` بيفحصه.
+
+التحقق مش نشر: مفيش حاجة بتترفع على AUR ولا winget-pkgs ولا tap من الـCI.
 
 ## النشر (بيد صاحب المشروع)
 
@@ -43,7 +55,7 @@ brew install --cask dist/manifests/homebrew/Casks/apl.rb
 
 # Arch: ابنِ الحزمة، وبعدين ارفعها على AUR
 cd dist/manifests/aur && makepkg -si && makepkg --printsrcinfo > .SRCINFO
-#   git push لـ aur@aur.archlinux.org:apl.git
+#   git push لـ aur@aur.archlinux.org:apl-lang.git
 ```
 
 المثبّتات مش موقّعة (مفيش شهادة توقيع كود)، فـwinget وHomebrew بيعرضوا نفس التحذير

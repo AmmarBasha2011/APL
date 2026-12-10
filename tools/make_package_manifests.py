@@ -137,13 +137,16 @@ end
 
 def aur_pkgbuild(version, source_sha, base):
     return f"""# تم توليده بـtools/make_package_manifests.py — متعدّلش بالإيد
-pkgname=apl
+pkgname=apl-lang
 pkgver={version}
 pkgrel=1
 pkgdesc="{SHORT_DESC}"
 arch=('x86_64' 'aarch64')
 url="{HOME}"
 license=('custom:{LICENSE_ID}')
+# الاسم على AUR «apl» محجوز لحزمة GNU APL، فالحزمة هنا «apl-lang». والأمرين
+# apl و عمار اللي جوه الحزمة بيتعارضوا مع /usr/bin/apl بتاع GNU APL، فبنقولها صريح.
+conflicts=('apl')
 depends=('glibc')
 makedepends=('python' 'python-pyinstaller')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/{REPO}/archive/refs/tags/v$pkgver.tar.gz")
@@ -167,7 +170,7 @@ package() {{
 
 
 def aur_srcinfo(version, source_sha):
-    return f"""pkgbase = apl
+    return f"""pkgbase = apl-lang
 	pkgdesc = {SHORT_DESC}
 	pkgver = {version}
 	pkgrel = 1
@@ -181,7 +184,7 @@ def aur_srcinfo(version, source_sha):
 	source = apl-{version}.tar.gz::https://github.com/{REPO}/archive/refs/tags/v{version}.tar.gz
 	sha256sums = {source_sha}
 
-pkgname = apl
+pkgname = apl-lang
 """
 
 
@@ -198,9 +201,9 @@ Homebrew (ماك):
   # وبعدين ارفعه في مستودع tap باسم homebrew-apl:
   #   Casks/apl.rb
 
-AUR (Arch):
+AUR (Arch) — اسم الحزمة apl-lang لأن «apl» محجوز لـGNU APL:
   cd "{out_dir / 'aur'}" && makepkg --printsrcinfo > .SRCINFO
-  # وبعدين git push لـ aur@aur.archlinux.org:apl.git
+  # وبعدين git push لـ aur@aur.archlinux.org:apl-lang.git
 """
 
 
