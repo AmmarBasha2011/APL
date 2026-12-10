@@ -21,7 +21,19 @@ copies = re.findall(r"^COPY\s+(\S+)\s+\S+", text, re.M)
 check("every COPY source exists", all((ROOT / c).exists() for c in copies), copies)
 check("runs as a non-root user", re.search(r"^USER\s+apl", text, re.M) is not None)
 check("does not pip install anything", "pip install" not in text)
-check("workflow does not push", "push" not in (ROOT / ".github/workflows/docker.yml").read_text(encoding="utf-8").replace("pull_request", ""))
+ci = (ROOT / ".github/workflows/docker.yml").read_text(encoding="utf-8")
+before_publish = ci.split("\n  publish:\n")[0]
+check("workflow does not push on a pull request", "docker push" not in before_publish, before_publish)
+check("publishing needs a manual dispatch with publish=true",
+      "workflow_dispatch" in ci and "inputs.publish" in ci, ci[:400])
+check("publish input defaults to false",
+      re.search(r"publish:\s*\n(?:\s+[^\n]*\n)*?\s+default: false", ci) is not None, ci[:600])
+check("publish job asks for packages: write", "packages: write" in ci, ci[-800:])
+push_at, smoke_at = ci.find("docker push"), ci.find("apl:ci شغل hello.apl")
+check("publish runs the smoke inside the image before pushing",
+      push_at > 0 and 0 <= smoke_at < push_at, ci[-800:])
+check("publish reads the tag back from the registry",
+      "imagetools inspect" in ci and 'docker run --rm "$image:latest" نسخة' in ci, ci[-500:])
 d = Path(tempfile.mkdtemp())
 for c in copies:
     src = ROOT / c

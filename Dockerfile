@@ -1,4 +1,6 @@
-# APL بدون تثبيت: docker run --rm -v "$PWD":/work ghcr.io/ammarbasha2011/apl شغل hello.apl
+# APL بدون تثبيت:
+#   docker build -t apl . && docker run --rm -v "$PWD":/work apl شغل hello.apl
+# الصورة العامة ghcr.io/ammarbasha2011/apl بتتنشر بتشغيل يدوي بأمر صاحب المشروع، ولسه مش منشورة.
 # اللغة مبنية على مكتبة Python القياسية بس، فالصورة فيها Python والمفسّر ومفيش حاجة تانية.
 FROM python:3.11-slim
 
