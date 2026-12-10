@@ -165,6 +165,61 @@ if isinstance(data, dict):
           and status.get("اختبار_فشل_متوقع") == "xfail"
           and status.get("اختبار_نجح_بدل_ما_يفشل") == "failed", status)
 
+# --- مهلة لكل اختبار (feature 13) ---
+import time  # noqa: E402
+
+hang = work / "هنج"
+hang.mkdir()
+(hang / "اختبار_حلقة.apl").write_text(
+    'دالة اختبار_حلقة_مالهاش_نهاية():\n'
+    '    المتغير ع = 0\n'
+    '    طالما صواب:\n'
+    '        ع = ع + 1\n', encoding="utf-8")
+started = time.perf_counter()
+done = run_cli("اختبار", str(hang), "--مهلة", "1")
+took = time.perf_counter() - started
+out = clean(done.stdout + done.stderr)
+check("a while-True test stops at the timeout instead of hanging",
+      done.returncode == 1 and took < 25, (round(took, 1), out[:400]))
+check("the timeout is reported as a failure with its reason",
+      "اتجاوز المهلة" in out and "فشل 1" in out, out)
+check("the slowest-test line still works after a timeout", "أبطأ اختبار" in out, out)
+
+done = run_cli("اختبار", str(hang), "--مهلة", "1", "--json")
+try:
+    data = json.loads(done.stdout)
+except ValueError:
+    data = None
+check("--json marks the timed-out test as timeout",
+      isinstance(data, dict) and data["files"][0]["tests"][0]["status"] == "timeout"
+      and data["failed"] == 1, done.stdout[:400])
+
+slow_but_fine = work / "بطيء"
+slow_but_fine.mkdir()
+(slow_but_fine / "اختبار_بطيء.apl").write_text(
+    'دالة اختبار_بطيء_بس_تحت_المهلة():\n'
+    '    المتغير ع = 0\n'
+    '    طالما ع < 2000:\n'
+    '        ع = ع + 1\n'
+    '    تأكد_يساوي(ع, 2000)\n', encoding="utf-8")
+done = run_cli("اختبار", str(slow_but_fine), "--مهلة", "20")
+out = clean(done.stdout + done.stderr)
+check("a test that finishes inside the limit still passes",
+      done.returncode == 0 and "نجح 1" in out, out)
+
+done = run_cli("اختبار", str(slow_but_fine), "--مهلة", "0")
+check("--مهلة 0 turns the cap off", done.returncode == 0, clean(done.stdout + done.stderr)[:300])
+done = run_cli("اختبار", str(slow_but_fine), "--مهلة", "مش-رقم")
+check("a timeout that is not a number is refused",
+      done.returncode == 2 and "مهلة مش مفهومة" in clean(done.stdout + done.stderr),
+      clean(done.stdout + done.stderr)[:300])
+
+from core import testing as testing_module  # noqa: E402
+check("the default cap is 30 seconds", testing_module.DEFAULT_TIMEOUT == 30.0,
+      testing_module.DEFAULT_TIMEOUT)
+check("the cap shows up in the JSON report", isinstance(data, dict)
+      and data["files"][0].get("timeout") == 1.0, data and data["files"][0].get("timeout"))
+
 from core.cli import _SIMPLE_HELP
 check("مساعدة الأمر بتقول تخطى ومتوقع_يفشل",
       "تخطى" in _SIMPLE_HELP["test"] and "متوقع_يفشل" in _SIMPLE_HELP["test"], _SIMPLE_HELP["test"])
