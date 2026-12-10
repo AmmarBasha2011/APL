@@ -52,6 +52,102 @@ def run(program: str):
     return result, (result.stderr or result.stdout).replace("\u202b", "").replace("\u202c", "")
 
 
+def missing_word_checks() -> None:
+    """`عمار مكتبة ناقص`: أسماء الحزمة اللي مفيش كلمة بتوصلها.
+
+    الأمر ده قراية بس: مابيخترعش عربي ومابيكتبش في جدول الكلمات. الاختبار
+    بيبني مكتبة وهمية في مجلد مؤقت (من غير شبكة ولا تسطيب) وبيتأكد إن القايمة
+    بتطلع من الحزمة نفسها، وإن أي ملف مااتغيّرش.
+    """
+    import contextlib
+    import hashlib
+    import io
+    from core import library_gaps
+    from core.cli import LIBRARY_ALIASES
+
+    check("ناقص is a مكتبة sub-command",
+          LIBRARY_ALIASES.get("ناقص") == "gaps" and LIBRARY_ALIASES.get("gaps") == "gaps",
+          LIBRARY_ALIASES.get("ناقص"))
+
+    home = Path(tempfile.mkdtemp(prefix="apl-gaps-home-"))
+    table = (home / "fakejson_funcs.py")
+    table.write_text(
+        "IMPORT_STATEMENT = 'import json'\n"
+        "JSON_FUNCS = {'حمّل': 'loads', 'اكتب': 'dumps'}\n"
+        "JSON_PATTERN = {'نمط': 'loads'}\n"
+        "_PRIVATE = {'خاص': 'load'}\n",
+        encoding="utf-8")
+    before = hashlib.sha256(table.read_bytes()).hexdigest()
+    catalog = (Path(__file__).resolve().parent.parent / "data" / "library_words.json")
+    catalog_before = hashlib.sha256(catalog.read_bytes()).hexdigest()
+
+    check("table_path finds a loose library file", library_gaps.table_path("fakejson", home) == table,
+          library_gaps.table_path("fakejson", home))
+
+    folder = home / "fakefolder"
+    folder.mkdir()
+    (folder / "apl-library.json").write_text('{"entry": "code.py"}', encoding="utf-8")
+    (folder / "code.py").write_text("IMPORT_MODULES = ['json']\n", encoding="utf-8")
+    check("table_path follows apl-library.json",
+          library_gaps.table_path("fakefolder", home) == folder / "code.py",
+          library_gaps.table_path("fakefolder", home))
+    check("table_path says None for a library that is not installed",
+          library_gaps.table_path("not-here", home) is None)
+
+    module = library_gaps.load(table)
+    tables = library_gaps.tables(module)
+    check("tables reads only word tables", list(tables) == ["JSON_FUNCS"], list(tables))
+    check("covered is the python names the words reach",
+          library_gaps.covered(tables) == {"loads", "dumps"}, library_gaps.covered(tables))
+    check("package_of reads the package the library wraps",
+          library_gaps.package_of(module) == "json", library_gaps.package_of(module))
+    check("package_of prefers IMPORT_MODULES",
+          library_gaps.package_of(library_gaps.load(folder / "code.py")) == "json")
+
+    names = library_gaps.public_names("json")
+    gaps = library_gaps.missing("json", names, library_gaps.covered(tables))
+    check("missing names the uncovered public names",
+          "load" in gaps and "dumps" not in gaps and "loads" not in gaps,
+          gaps[:10])
+    check("missing skips dunder names", not any(n.startswith("_") for n in gaps), gaps[:5])
+
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        code = library_gaps.main(["fakejson", "--مجلد", str(home)])
+    text = out.getvalue()
+    check("main lists the gaps", code == 0 and "  load" in text and "dumps" not in text.split("دي أسماء")[0],
+          text[:400] + err.getvalue()[:200])
+    check("main says it invented nothing", "الجدول مااتغيّرش" in text, text[-200:])
+
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+        library_gaps.main(["fakejson", "--مجلد", str(home), "--الكل"])
+    every = out.getvalue()
+    check("--الكل prints at least as many names", every.count("\n  ") >= text.count("\n  "),
+          f"{every.count(chr(10) + '  ')} vs {text.count(chr(10) + '  ')}")
+
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        code = library_gaps.main(["not-here", "--مجلد", str(home)])
+    check("a library that is not installed is refused with the install command",
+          code == 1 and "مش مسطّبة" in err.getvalue() and "عمار مكتبة تحميل" in err.getvalue(),
+          err.getvalue()[:300])
+
+    missing_pkg = home / "fakenopkg_funcs.py"
+    missing_pkg.write_text("IMPORT_STATEMENT = 'import apl_package_that_is_not_installed'\n"
+                           "X_FUNCS = {'حاجة': 'anything'}\n", encoding="utf-8")
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        code = library_gaps.main(["fakenopkg", "--مجلد", str(home)])
+    check("a package that is not installed is said plainly, not guessed",
+          code == 1 and "مش مسطّبة" in err.getvalue(), err.getvalue()[:300])
+
+    check("the library table was not written to",
+          hashlib.sha256(table.read_bytes()).hexdigest() == before)
+    check("data/library_words.json was not written to",
+          hashlib.sha256(catalog.read_bytes()).hexdigest() == catalog_before)
+
+
 def main() -> int:
     from core.library_words import library_for, table
 
@@ -113,6 +209,8 @@ def main() -> int:
     _clash = sorted(set(_catalog) & _language)
     check("no library word is a language keyword", not _clash,
           f"{len(_clash)} clashing words" if _clash else "")
+
+    missing_word_checks()
 
     print()
     total = len(CHECKS)
