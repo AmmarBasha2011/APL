@@ -178,11 +178,16 @@ def _findings(tree, mapping):
 
 def scan(source):
     """[(سطر APL, اسم النداء, الشرح)] — بترجم البرنامج الأول، للمسارات اللي معاها نص APL بس."""
+    text = source or ""
+    # قبل أي ترجمة: لو مفيش ولا كلمة من دول في النص، مفيش خطر ومش محتاجين
+    # نحمّل المترجم أصلًا (برنامج مخزّن بيبدأ من غير ما يلمس الترجمة).
+    if not any(hint in text for hint in HINTS):
+        return []
     from core.runner.compiler import transpile
     from core.runner.debugger import line_map
 
     try:
-        python = transpile(source)
+        python = transpile(text)
         tree = ast.parse(python)
     except Exception:  # noqa: BLE001 - برنامج مكسور: المترجم هو اللي هيقول
         return []
