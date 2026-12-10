@@ -120,6 +120,20 @@
     </div>
   </section>
 
+  <section class="card packages">
+    <h2>حزم بايثون</h2>
+    <p class="note">عايز تجرّب حزمة زي <code>numpy</code> أو <code>six</code>؟ اكتب اسمها وحمّلها
+    (بـ micropip)، وبعدها استوردها من الكود بـ <code>استورد numpy</code>. الحزم اللي فيها كود C
+    لازم تكون من اللي Pyodide مبنيها (numpy وpandas وغيرهم)، والباقي لازم بايثون صافي. التحميل
+    محتاج نت، والحزمة بتروح لما تقفل الصفحة.</p>
+    <div class="controls">
+      <input id="pkg" type="text" placeholder="numpy" size="26" dir="ltr"
+             aria-label="اسم حزمة بايثون">
+      <button id="pkginstall" class="primary" disabled>حمّل الحزمة</button>
+      <span id="pkgstatus" aria-live="polite"></span>
+    </div>
+  </section>
+
   <section class="card search">
     <h2>ابحث في كلمات المكتبات</h2>
     <p class="note">اكتب كلمة عربية أو إنجليزية: البحث بيقولك أنهي مكتبة فيها الكلمة، والهدف البايثون
@@ -135,8 +149,8 @@
   </section>
 
   <footer>
-    <p>التشغيل بيحصل جوه المتصفح بـ WebAssembly، فالمكتبات الخارجية مش متسطّبة هنا:
-    اللي بيشتغل هو اللغة نفسها ومكتبة Python القياسية. البرامج اللي بتستنى إدخال
+    <p>التشغيل بيحصل جوه المتصفح بـ WebAssembly، فمكتبات APL الخارجية مش متسطّبة هنا:
+    اللي بيشتغل هو اللغة نفسها ومكتبة Python القياسية، وأي حزمة بايثون تحمّلها من «حزم بايثون» فوق. البرامج اللي بتستنى إدخال
     (<code>ادخل</code>) أو بتلف لفترة طويلة هتعلّق الصفحة، فسيبها للتشغيل على جهازك.</p>
     <p>المصدر: <a href="https://github.com/AmmarBasha2011/APL">AmmarBasha2011/APL</a> ·
     التوثيق: <a href="https://github.com/AmmarBasha2011/APL-Docs">APL-Docs</a> ·
@@ -234,6 +248,7 @@ def apl_hint(source, output):
                 "شغّله على جهازك: عمار مثال جرب <رقم>")
     if "ModuleNotFoundError" in output or "ImportError" in output:
         return ("المثال ده محتاج مكتبة مش متسطبة في المتصفح. "
+                "لو هي حزمة بايثون حمّلها من «حزم بايثون» تحت المحرر، ولو مكتبة APL "
                 "سطّبها على جهازك بـ: عمار مكتبة تحميل <الاسم>")
     return ""
 
@@ -302,6 +317,25 @@ def apl_words(query, limit=8):
     return json.dumps(out, ensure_ascii=False)
 `;
 
+// تحميل حزمة بايثون في المتصفح بـ micropip. الاسم لازم يبقى اسم حزمة عادي (أو
+// اسم==إصدار)، مش رابط ولا مسار: اللي بيتحمّل هو من فهرس Pyodide أو PyPI بس.
+const PACKAGE_SPEC = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}(==[A-Za-z0-9.!+_-]{1,32})?$/;
+
+async function installPackage(pyodide, spec) {
+  spec = (spec || "").trim();
+  if (!PACKAGE_SPEC.test(spec)) {
+    throw new Error("اسم الحزمة مش مفهوم: اكتب الاسم بس، زي numpy أو six==1.16.0");
+  }
+  await pyodide.loadPackage("micropip");
+  const micropip = pyodide.pyimport("micropip");
+  try {
+    await micropip.install(spec);
+  } finally {
+    if (micropip.destroy) micropip.destroy();
+  }
+  return spec;
+}
+
 async function boot() {
   try {
     const manifest = await (await fetch(MANIFEST_URL, { cache: "no-store" })).json();
@@ -312,6 +346,7 @@ async function boot() {
     pyodide.runPython(BOOTSTRAP);
     runner = pyodide;
     runButton.disabled = false;
+    packageButton.disabled = false;
     setStatus("جاهز", "");
     if (wordBox.value.trim()) searchWords(wordBox.value.trim());
     if (output.textContent.startsWith("جاهز أول")) show("", false);
@@ -418,6 +453,33 @@ examples.addEventListener("change", async () => {
   } catch (error) {
     setStatus("المثال مانزلش", "bad");
   }
+});
+
+const packageBox = document.getElementById("pkg");
+const packageButton = document.getElementById("pkginstall");
+const packageStatus = document.getElementById("pkgstatus");
+
+async function addPackage() {
+  if (!runner || busy) return;
+  const spec = packageBox.value.trim();
+  if (!spec) return;
+  packageButton.disabled = true;
+  packageStatus.className = "busy";
+  packageStatus.textContent = "بيحمّل " + spec + "…";
+  try {
+    await installPackage(runner, spec);
+    packageStatus.className = "";
+    packageStatus.textContent = spec + " اتحمّلت، استوردها من الكود";
+  } catch (error) {
+    packageStatus.className = "bad";
+    packageStatus.textContent = "ماتحمّلتش: " + (error && error.message ? error.message : error);
+  } finally {
+    packageButton.disabled = false;
+  }
+}
+packageButton.addEventListener("click", addPackage);
+packageBox.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") addPackage();
 });
 
 runButton.addEventListener("click", run);

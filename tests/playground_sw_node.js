@@ -80,7 +80,19 @@ function fire(type, event) {
   let unknownFailed = false;
   try { await unknown[0]; } catch (error) { unknownFailed = true; }
 
+  // With the network back, a page that changed on the server must win over the
+  // stale cached copy, or visitors would never see an update.
+  online = true;
+  const fresh = [];
+  await handler({
+    request: { url: new URL('index.html', base).href, method: 'GET', mode: 'navigate' },
+    respondWith: (promise) => fresh.push(promise),
+  });
+  const onlinePage = await fresh[0];
+  const updatesWhenOnline = String(onlinePage.body).startsWith('network:');
+
   console.log(JSON.stringify({
+    updatesWhenOnline,
     cached,
     offlinePageHasPlayground: Boolean(offlinePage && /مختبر/.test(offlinePage.body)),
     unknownFailsOffline: unknownFailed,
