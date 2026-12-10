@@ -44,6 +44,46 @@ def check(name, condition, detail=""):
         print("FAIL  " + name + ("\n" + detail if detail else ""))
 
 
+def offline_checks(page: str) -> None:
+    """الملعب بلا نت: خدمة عمل بتخزّن الصفحة، ومانيفست تطبيق، والتسجيل في الصفحة."""
+    worker = (ROOT / "playground" / "sw.js")
+    manifest = ROOT / "playground" / "app.webmanifest"
+    check("فيه خدمة عمل للملعب", worker.is_file())
+    check("الصفحة بتسجّل خدمة العمل", "serviceWorker" in page and "register('sw.js'" in page)
+    check("الصفحة مربوطة بمانيفست التطبيق", 'rel="manifest" href="app.webmanifest"' in page)
+    app = {}
+    if manifest.is_file():
+        try:
+            app = json.loads(manifest.read_text(encoding="utf-8"))
+        except ValueError as error:
+            app = {}
+            print(f"      app.webmanifest مش JSON: {error}")
+    check("مانيفست التطبيق JSON فيه اسم وبداية",
+          bool(app.get("name")) and app.get("start_url") == "./" and app.get("display") == "standalone",
+          app)
+    icons = [item.get("src", "") for item in app.get("icons", [])]
+    check("أيقونات المانيفست موجودة على القرص",
+          bool(icons) and all((ROOT / "playground" / icon).resolve().is_file() for icon in icons), icons)
+
+    # السلوك مش النص: بنشغّل خدمة العمل نفسها في node على مخزن مؤقت وشبكة
+    # بنطفيها، وبنطلب الصفحة والشبكة مقطوعة.
+    if shutil.which("node") and worker.is_file():
+        ran = subprocess.run(["node", str(ROOT / "tests" / "playground_sw_node.js"),
+                              str(ROOT / "playground")],
+                             capture_output=True, text=True, encoding="utf-8", errors="replace")
+        try:
+            result = json.loads(ran.stdout)
+        except ValueError:
+            result = {}
+        check("خدمة العمل بتخزّن الصفحة والمانيفست", ran.returncode == 0 and
+              "index.html" in result.get("cached", []) and "manifest.json" in result.get("cached", []),
+              ran.stdout + ran.stderr[-500:])
+        check("الصفحة بتفتح والشبكة مقطوعة", bool(result.get("offlinePageHasPlayground")), result)
+        check("ملف مش متخزّن بيفشل بلا نت بدل ما يهنج", bool(result.get("unknownFailsOffline")), result)
+    else:
+        print("SKIP  node not installed")
+
+
 def bootstrap_source(page: str) -> str:
     """Pull the page's BOOTSTRAP template literal out and unescape it."""
     match = re.search(r"const BOOTSTRAP = `(.*?)`;", page, re.S)
@@ -61,6 +101,7 @@ def main() -> int:
     for element in ("source", "output", "run", "status"):
         check(f"the page has the #{element} element", f'id="{element}"' in page)
     check("it reads the generated manifest", "manifest.json" in page)
+    offline_checks(page)
     check("it falls back to the raw sources when the page is hosted elsewhere",
           "raw.githubusercontent.com/AmmarBasha2011/APL/main/" in page)
     # The page is served from playground/, so the sources are one level up. A
