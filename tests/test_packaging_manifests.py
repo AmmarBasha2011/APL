@@ -1,0 +1,184 @@
+"""ملفات تعريف مديري الحزم: winget وHomebrew وAUR بتتولّد من الإصدار وبصماته.
+
+Usage:  python tests/test_packaging_manifests.py
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TOOL = ROOT / "tools" / "make_package_manifests.py"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from support import utf8_streams, clean_text  # noqa: E402
+
+utf8_streams()
+
+work = Path(tempfile.mkdtemp(prefix="apl-manifests-"))
+FAILURES = []
+VERSION = "1.2.3"
+ASSETS = {
+    f"APL-Setup-{VERSION}.exe": "a" * 64,
+    f"APL-{VERSION}-macos-arm64.pkg": "b" * 64,
+    f"APL-{VERSION}-macos-intel.pkg": "c" * 64,
+    f"APL-{VERSION}-linux-amd64.deb": "d" * 64,
+}
+
+
+def check(name, condition, detail=""):
+    print(("PASS  " if condition else "FAIL  ") + name
+          + ("" if condition else "\n" + str(detail)[:700]))
+    if not condition:
+        FAILURES.append(name)
+
+
+def write_sums(path, assets):
+    path.write_text("".join(f"{digest}  {name}\n" for name, digest in assets.items()),
+                    encoding="utf-8")
+    return path
+
+
+def run(*args, cwd=None):
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1",
+           "NO_PROXY": "*", "no_proxy": "*"}
+    return subprocess.run([sys.executable, str(TOOL), *args], capture_output=True, text=True,
+                          encoding="utf-8", errors="replace", env=env,
+                          cwd=str(cwd or work), timeout=120)
+
+
+sums = write_sums(work / "SHA256SUMS.txt", ASSETS)
+source = work / "APL-1.2.3.tar.gz"
+source.write_bytes(b"source archive placeholder\n")
+source_sha = hashlib.sha256(source.read_bytes()).hexdigest()
+
+result = run("--إصدار", VERSION, "--بصمات", str(sums), "--خرج", str(work / "out"),
+             "--مصدر", str(source))
+out = work / "out"
+check("توليد: الأداة بتنجح", result.returncode == 0, result.stdout + result.stderr)
+
+winget = out / "winget" / "AmmarBasha.APL.yaml"
+cask = out / "homebrew" / "Casks" / "apl.rb"
+pkgbuild = out / "aur" / "PKGBUILD"
+srcinfo = out / "aur" / ".SRCINFO"
+check("توليد: ملفات التلاتة اتولّدت",
+      all(path.is_file() for path in (winget, cask, pkgbuild, srcinfo)),
+      sorted(str(p) for p in out.rglob("*")))
+
+# --- winget ---------------------------------------------------------------------
+text = winget.read_text(encoding="utf-8") if winget.is_file() else ""
+check("winget: معرّف الحزمة والإصدار",
+      "PackageIdentifier: AmmarBasha.APL" in text and f"PackageVersion: {VERSION}" in text, text)
+check("winget: رابط المثبّت هو ملف الإصدار ده",
+      f"InstallerUrl: https://github.com/AmmarBasha2011/APL/releases/download/v{VERSION}"
+      f"/APL-Setup-{VERSION}.exe" in text, text)
+check("winget: البصمة هي بصمة الملف اللي في SHA256SUMS.txt",
+      f"InstallerSha256: {ASSETS[f'APL-Setup-{VERSION}.exe'].upper()}" in text, text)
+check("winget: مثبّت Inno لمستخدم واحد",
+      "InstallerType: inno" in text and "Scope: user" in text, text)
+check("winget: الملف singleton صالح للنشر",
+      "ManifestType: singleton" in text and "ManifestVersion:" in text, text)
+check("winget: الترخيص PSF-2.0", "License: PSF-2.0" in text, text)
+
+# --- homebrew -------------------------------------------------------------------
+cask_text = cask.read_text(encoding="utf-8") if cask.is_file() else ""
+check("Homebrew: الإصدار في الـcask", f'version "{VERSION}"' in cask_text, cask_text)
+check("Homebrew: بصمة ومسار لكل معمارية",
+      ASSETS[f"APL-{VERSION}-macos-arm64.pkg"] in cask_text
+      and ASSETS[f"APL-{VERSION}-macos-intel.pkg"] in cask_text
+      and "on_arm do" in cask_text and "on_intel do" in cask_text, cask_text)
+check("Homebrew: بيتثبّت بـpkg وبيتشال بـpkgutil",
+      'pkg "APL-#{version}-macos-' in cask_text
+      and 'uninstall pkgutil: "io.github.ammarbasha2011.apl"' in cask_text, cask_text)
+check("Homebrew: الـcask بيقول إن المثبّت مش موقّع", "مش موقّع" in cask_text, cask_text)
+check("Homebrew: أقواس Ruby مش سايبة حاجة من بايثون",
+      "{{" not in cask_text and "}}" not in cask_text, cask_text)
+
+# --- AUR ------------------------------------------------------------------------
+pkg_text = pkgbuild.read_text(encoding="utf-8") if pkgbuild.is_file() else ""
+check("AUR: اسم الحزمة والإصدار", "pkgname=apl" in pkg_text and f"pkgver={VERSION}" in pkg_text,
+      pkg_text)
+check("AUR: المصدر هو أرشيف الإصدار من GitHub",
+      f"https://github.com/AmmarBasha2011/APL/archive/refs/tags/v$pkgver.tar.gz" in pkg_text,
+      pkg_text)
+check("AUR: البصمة هي بصمة أرشيف المصدر", f"sha256sums=('{source_sha}')" in pkg_text, pkg_text)
+check("AUR: بيبني الملف التنفيذي من المصدر", "python tools/build_exe.py" in pkg_text, pkg_text)
+check("AUR: بينصّب apl و عمار",
+      '"$pkgdir/usr/bin/apl"' in pkg_text and '"$pkgdir/usr/bin/عمار"' in pkg_text, pkg_text)
+check("AUR: الترخيص والترخيص المرفق",
+      "custom:PSF-2.0" in pkg_text and "/usr/share/licenses/$pkgname/LICENSE" in pkg_text,
+      pkg_text)
+info = srcinfo.read_text(encoding="utf-8") if srcinfo.is_file() else ""
+check("AUR: .SRCINFO فيه الإصدار والبصمة",
+      f"pkgver = {VERSION}" in info and f"sha256sums = {source_sha}" in info, info)
+
+# --- النشر ----------------------------------------------------------------------
+printed = clean_text(result.stdout)
+check("نشر: الأداة بتقول إنها متنشرتش", "متنشرتش" in printed, printed)
+for manager, hint in (("winget", "microsoft/winget-pkgs"), ("Homebrew", "brew install --cask"),
+                      ("AUR", "aur.archlinux.org")):
+    check(f"نشر: أمر {manager} مطبوع", hint in printed, printed)
+
+# --- الحالات اللي بترفض ---------------------------------------------------------
+no_source = run("--إصدار", VERSION, "--بصمات", str(sums), "--خرج", str(work / "out2"))
+check("من غير بصمة مصدر: ملف AUR ماتولّدش",
+      no_source.returncode == 0 and not (work / "out2" / "aur" / "PKGBUILD").exists(),
+      no_source.stdout + no_source.stderr)
+check("من غير بصمة مصدر: السبب مكتوب",
+      "بصمة أرشيف المصدر" in clean_text(no_source.stderr), no_source.stderr)
+check("من غير بصمة مصدر: winget وHomebrew اتولّدوا",
+      (work / "out2" / "winget" / "AmmarBasha.APL.yaml").is_file()
+      and (work / "out2" / "homebrew" / "Casks" / "apl.rb").is_file(), "")
+
+short = dict(ASSETS)
+short.pop(f"APL-{VERSION}-macos-intel.pkg")
+missing = run("--إصدار", VERSION, "--بصمات", str(write_sums(work / "short.txt", short)),
+              "--خرج", str(work / "out3"))
+check("بصمة ناقصة: الأداة بترفض وتقول الملف الناقص",
+      missing.returncode == 1 and f"APL-{VERSION}-macos-intel.pkg" in clean_text(missing.stderr),
+      missing.stdout + missing.stderr)
+check("بصمة ناقصة: مفيش ملفات اتكتبت", not (work / "out3").exists()
+      or not any((work / "out3").rglob("*")), "")
+
+bad_version = run("--إصدار", "مش-إصدار", "--بصمات", str(sums), "--خرج", str(work / "out4"))
+check("إصدار غلط: الأداة بترفض", bad_version.returncode == 2, bad_version.stdout)
+
+empty = work / "empty.txt"
+empty.write_text("", encoding="utf-8")
+no_sums = run("--إصدار", VERSION, "--بصمات", str(empty), "--خرج", str(work / "out5"))
+check("بصمات فاضية: الأداة بترفض", no_sums.returncode == 2, no_sums.stdout)
+
+# --- الصياغة ---------------------------------------------------------------------
+bash_syntax = subprocess.run(["bash", "-n", str(pkgbuild)], capture_output=True, text=True,
+                             encoding="utf-8", errors="replace")
+check("صياغة: PKGBUILD bash سليم", bash_syntax.returncode == 0,
+      bash_syntax.stdout + bash_syntax.stderr)
+
+ruby = shutil.which("ruby")
+if ruby:
+    ruby_syntax = subprocess.run([ruby, "-c", str(cask)], capture_output=True, text=True,
+                                 encoding="utf-8", errors="replace")
+    check("صياغة: الـcask Ruby سليم", ruby_syntax.returncode == 0,
+          ruby_syntax.stdout + ruby_syntax.stderr)
+else:
+    print("SKIP  صياغة: مفيش ruby على الجهاز ده")
+
+# --- الملفات اللي في الريبو -----------------------------------------------------
+doc = ROOT / "packaging" / "README.md"
+check("توثيق: فيه صفحة لملفات مديري الحزم", doc.is_file(), str(doc))
+doc_text = doc.read_text(encoding="utf-8") if doc.is_file() else ""
+for hint in ("winget", "brew", "AUR", "make_package_manifests.py", "بيد صاحب المشروع"):
+    check(f"توثيق: بيشرح {hint}", hint in doc_text, doc_text[:600])
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
+check("توثيق: README بيشاور على مديري الحزم",
+      "packaging/README.md" in readme, "مفيش سطر في README")
+
+print()
+if FAILURES:
+    print(f"FAILED ({len(FAILURES)}): " + "، ".join(FAILURES))
+    raise SystemExit(1)
+print("كل الفحوص نجحت")
