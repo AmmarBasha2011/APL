@@ -18,6 +18,8 @@
     عمار مشروع جديد <اسم>     مجلد مشروع جديد جاهز للتشغيل
     عمار مشروع تشغيل          تشغيل المشروع اللي في المجلد الحالي
     عمار مشروع بيئة           بيئة مكتبات خاصة بالمشروع
+    عمار مشروع قفل            apl.lock في جذر المشروع: النسخ اللي المشروع بيستخدمها
+    عمار مشروع استعادة        ثبّت النسخ اللي في apl.lock على أي جهاز (بيعمل بيئة لو مش موجودة)
 
 المكتبات:
     عمار مكتبة تحميل <اسم>    تحميل مكتبة إلى مجلد المكتبات
@@ -131,6 +133,8 @@ PROJECT_ALIASES = {
     'new': 'new', 'init': 'new', 'create': 'new',
     'run': 'run', 'start': 'run',
     'env': 'env', 'environment': 'env',
+    'قفل': 'lock', 'القفل': 'lock', 'lock': 'lock', 'lockfile': 'lock',
+    'استعادة': 'restore', 'استرجع': 'restore', 'restore': 'restore', 'sync': 'restore',
 }
 
 #: Sub-commands of `عمار مكتبة`.
@@ -462,6 +466,129 @@ def _project_env():
     return 0
 
 
+def _project_lock():
+    """عمار مشروع قفل - write apl.lock at the project root.
+
+    The project environment lives in `.apl/`, which is gitignored, so its
+    lockfile cannot travel with the repo. This one can: it is what another
+    machine or a teammate reads to get the same versions.
+    """
+    from core import project_lock
+    from core.project import env_dir, find_root
+    root = find_root()
+    if root is None:
+        return _error('مفيش apl.toml ولا apl-project.json هنا ولا في مجلد أعلى. '
+                      'اعمل مشروع: عمار مشروع جديد <اسم>')
+    from core.libraries import registry
+    registry.refresh()
+    env = env_dir(root)
+    # The environment's own lock carries the source and the requires; the
+    # registry only knows what is on disk. Merge the two so apl.lock says
+    # where each library came from, which is what restore needs.
+    written = _read_lock()
+    entries = {}
+    for entry in registry.ENTRIES:
+        if not (env / entry['name']).is_dir():
+            continue
+        merged = dict(entry)
+        merged.update({key: value for key, value in (written.get(entry['name']) or {}).items()
+                       if value})
+        entries[entry['name']] = merged
+    if entries:
+        data = project_lock.pin(entries)
+        source_note = ''
+    else:
+        # No project environment: the libraries the project actually uses are
+        # the machine-wide ones, so pin what is installed there and say so.
+        data = project_lock.pin(_read_lock())
+        source_note = (
+            'تحذير: المشروع ده مالوش بيئة مكتبات، فالقفل ده اتكتب من مكتبات الجهاز كلها مش من '
+            'مكتبات المشروع.\n'
+            '  يعني ممكن تلاقي فيه مكتبات المشروع مابيستخدمهاش، وممكن تكون ناقصة مكتبات هو محتاجها '
+            'ومش متسطبة على الجهاز.\n'
+            '  قفل مضبوط: عمار مشروع بيئة، وسطّب اللي المشروع محتاجه، واكتب القفل تاني.')
+    if not data:
+        return _error('مفيش مكتبات تتقفل. نزّل مكتبة الأول: عمار مكتبة تحميل <اسم>')
+    path = project_lock.write(project_lock.lock_path(root), data)
+    print(f'اتكتب قفل المشروع ({len(data)}) في: {path}')
+    for line in project_lock.describe(data):
+        print(line)
+    if source_note:
+        print(source_note)
+    print('على أي جهاز تاني، جوه المشروع: عمار مشروع استعادة')
+    return 0
+
+
+def _env_is_ignored(root):
+    """هل .apl/ مكتوب في .gitignore المشروع؟"""
+    gitignore = Path(root) / '.gitignore'
+    if not gitignore.is_file():
+        return False
+    lines = [line.strip() for line in gitignore.read_text(encoding='utf-8').splitlines()]
+    return '.apl/' in lines or '.apl' in lines
+
+
+def _ignore_env(root):
+    """اعمل .gitignore فيه .apl/، للمشروع اللي مفيش عنده .gitignore خالص.
+
+    ملف الـ .gitignore اللي المستخدم كاتبه مااتلمسش: لو موجود ومفيهوش .apl/
+    بنقول له يضيفه، مش بنكتب فيه بالنيابة عنه.
+    """
+    (Path(root) / '.gitignore').write_text('.apl/\n', encoding='utf-8')
+
+
+def _make_project_env(root):
+    """بيئة مشروع بتحترم .gitignore اللي المستخدم كاتبه.
+
+    عكس `عمار مشروع بيئة`، ده مابيكتبش في .gitignore موجود: لو الملف فيه
+    .apl/ خلاص ساكت، ولو مش فيه بيقول للمستخدم يضيفه. بيكتب الملف بنفسه
+    بس لما مايكونش موجود خالص.
+    """
+    from core.project import env_dir
+    target = env_dir(root)
+    target.mkdir(parents=True, exist_ok=True)
+    print(f'  عملت بيئة للمشروع: {target}')
+    if not (Path(root) / '.gitignore').is_file():
+        _ignore_env(root)
+        print('  عملت .gitignore وفيه .apl/ عشان بيئة المشروع ماتتكمّتش.')
+    elif not _env_is_ignored(root):
+        print('  .apl/ مش متجاهَل في .gitignore بتاعك — ضيفه بنفسك عشان بيئة المشروع ماتتكمّتش.')
+    return target
+
+
+def _project_restore(args):
+    """عمار مشروع استعادة [مسار] - install the versions apl.lock pins.
+
+    A fresh clone has no `.apl/libraries`, so this makes the project
+    environment when it is missing and says so: otherwise the restore would
+    put the project's versions into the machine-wide folder, or refuse.
+    """
+    from core import project_lock
+    from core.project import env_dir, find_root
+    root = find_root()
+    wanted = [item for item in args if not item.startswith('-')]
+    if wanted:
+        path = Path(wanted[0]).expanduser()
+        if not path.is_file() and root is not None and (root / path).is_file():
+            path = root / path
+    elif root is not None:
+        path = project_lock.lock_path(root)
+    else:
+        return _error('مفيش apl.lock هنا. حدد مساره: عمار مشروع استعادة مسار/apl.lock')
+    if not path.is_file():
+        return _error(f'مفيش قفل مشروع في {path}. اعمله في المشروع: عمار مشروع قفل')
+    data = project_lock.read(path)
+    if not data:
+        return _error(f'القفل في {path} فاضي أو مش مقروء.')
+    if root is None:
+        return _error('القفل مش جوه مشروع. شغّل الأمر من جوه مجلد المشروع.')
+    if not env_dir(root).is_dir():
+        print('مفيش بيئة للمشروع، فبنعملها عشان النسخ تتثبت جوه المشروع:')
+        _make_project_env(root)
+    print(f'بنستعيد {len(data)} مكتبة من: {path}')
+    return _restore_lock(data)
+
+
 def _project_from_description(rest):
     """عمار مشروع من-وصف "..." [--اسم اسم] [--نوع نوع]: مشروع من وصف بالعربي."""
     from core import projectgen
@@ -469,13 +596,15 @@ def _project_from_description(rest):
 
 
 def _project_usage():
-    print('الاستخدام: عمار مشروع [جديد|من-وصف|تشغيل|بيئة]')
+    print('الاستخدام: عمار مشروع [جديد|من-وصف|تشغيل|بيئة|قفل|استعادة]')
     print('  عمار مشروع جديد <اسم>   اعمل مجلد مشروع فيه main.apl و README')
     print('  عمار مشروع جديد <اسم> --مكتبات requests tabulate   وسطّب مكتبات معاه')
     print('  عمار مشروع من-وصف "بوت بيرد على أسئلة العملاء"   مشروع من وصف بالعربي')
     print('  عمار مشروع تشغيل        شغّل المشروع اللي في المجلد الحالي')
     print('  عمار مشروع بيئة         بيئة مكتبات خاصة بالمشروع (.apl/libraries)')
     print('  عمار مشروع ci           أضف GitHub Actions جاهز (اختبار + فحص الجودة)')
+    print('  عمار مشروع قفل          اكتب apl.lock في جذر المشروع: النسخ اللي المشروع بيستخدمها')
+    print('  عمار مشروع استعادة [مسار]  ثبّت النسخ اللي في apl.lock (بيعمل بيئة للمشروع لو مش موجودة)')
     return 0
 
 
@@ -604,6 +733,10 @@ def _project(rest):
         return _project_ci()
     if action == 'env':
         return _project_env()
+    if action == 'lock':
+        return _project_lock()
+    if action == 'restore':
+        return _project_restore(args)
     return _project_usage()
 
 
@@ -1595,6 +1728,15 @@ def _library_sync():
     if not data:
         print('مفيش قفل. نزّل مكتبة الأول، وبعدها القفل هيتكتب لوحده.')
         return 0
+    return _restore_lock(data)
+
+
+def _restore_lock(data):
+    """Install every library in `data` at its version, into the active folder.
+
+    Shared by the machine-wide restore and the project restore: same install
+    path, same one-shot pip batching for the dependencies of all libraries.
+    """
     from core.libraries import registry
     registry.refresh()
     home = _library_folder()

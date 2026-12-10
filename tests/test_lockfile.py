@@ -61,6 +61,169 @@ def tarball(version="1.0.0", name="demo"):
     return buffer.getvalue()
 
 
+def project_checks():
+    """قفل المشروع: apl.lock في الجذر، واستعادة على مجلد تاني.
+
+    نفس الفكرة بس للمشروع: القفل بيتكتب في جذر المشروع (مش في `.apl/` اللي في
+    .gitignore)، والاستعادة بتثبّت النسخ دي على مجلد تاني، وبتعمل بيئة للمشروع
+    لو مش موجودة.
+    """
+    import shutil
+    import core.cli as cli
+    from core import project_lock
+
+    home = Path(tempfile.mkdtemp(prefix="apl-projlock-home-"))
+    project = Path(tempfile.mkdtemp(prefix="apl-projlock-project-"))
+    other = Path(tempfile.mkdtemp(prefix="apl-projlock-other-"))
+    os.environ["HOME"] = str(home)
+    os.environ["USERPROFILE"] = str(home)
+    # A project environment only wins when APL_LIBRARIES is unset.
+    os.environ.pop("APL_LIBRARIES", None)
+    os.environ["APL_NO_CACHE"] = "1"
+    (project / "apl.toml").write_text('name = "demo"\n', encoding="utf-8")
+    (other / "apl.toml").write_text('name = "other"\n', encoding="utf-8")
+
+    real_download = cli._download_tarball
+    refs = {}
+
+    def fake_download(owner, repo, refs_=None):
+        refs["last"] = refs_
+        return tarball("2.1.0")
+
+    cwd = os.getcwd()
+    try:
+        os.chdir(project)
+        check("lock_path is apl.lock at the project root",
+              project_lock.lock_path(project) == project / "apl.lock",
+              str(project_lock.lock_path(project)))
+
+        err, out = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = cli._project_lock()
+        check("قفل refuses when there is nothing to pin",
+              code == 1 and "مفيش مكتبات تتقفل" in err.getvalue(), err.getvalue())
+
+        # No project environment yet: the lock is built from the device-wide
+        # libraries, and has to say so loudly rather than quietly record them.
+        cli._download_tarball = fake_download
+        with redirect_stdout(io.StringIO()):
+            cli._library_install("demo@2.1.0")
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = cli._project_lock()
+        text = out.getvalue()
+        check("a lock built from device-wide libraries warns loudly",
+              code == 0 and "تحذير" in text and "مكتبات الجهاز كلها" in text, text)
+        check("the warning says the lock may list what the project never uses",
+              "مابيستخدمهاش" in text, text)
+        check("the warning names the command for a cleaner lock",
+              "عمار مشروع بيئة" in text, text)
+
+        # Clear the machine-wide install the warning case just made, so the
+        # next checks see a clean device folder.
+        shutil.rmtree(home / ".apl" / "libraries" / "demo", ignore_errors=True)
+        if (home / ".apl" / "lock.json").is_file():
+            (home / ".apl" / "lock.json").unlink()
+
+        with redirect_stdout(io.StringIO()):
+            cli._project_env()
+            code = cli._library_install("demo@2.1.0")
+        check("a library installs into the project environment",
+              code == 0 and (project / ".apl" / "libraries" / "demo" / "apl-library.json").is_file())
+        check("the device lock stays untouched",
+              not (home / ".apl" / "lock.json").is_file())
+
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = cli._project_lock()
+        text = out.getvalue()
+        check("عمار مشروع قفل writes apl.lock", code == 0 and (project / "apl.lock").is_file(), text)
+        lock = json.loads((project / "apl.lock").read_text(encoding="utf-8"))
+        check("the project lock pins the version", lock.get("demo", {}).get("version") == "2.1.0",
+              json.dumps(lock))
+        check("the project lock keeps the source",
+              lock.get("demo", {}).get("source") == "https://github.com/AmmarBasha2011/apl-demo",
+              json.dumps(lock))
+        check("the lock is the same flat shape the device lock uses",
+              isinstance(lock, dict) and isinstance(lock.get("demo"), dict), json.dumps(lock))
+
+        # A clone has the lock but no environment at all.
+        shutil.rmtree(project / ".apl")
+        shutil.copy2(project / "apl.lock", other / "apl.lock")
+        os.chdir(other)
+        refs.clear()
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = cli._project_restore([])
+        text = out.getvalue()
+        check("عمار مشروع استعادة reinstalls into a fresh clone",
+              code == 0 and (other / ".apl" / "libraries" / "demo" / "apl-library.json").is_file(), text)
+        check("restore asks for the locked version", refs.get("last") == ("v2.1.0", "2.1.0"),
+              repr(refs.get("last")))
+        check("restore says it made the project environment", "بنعملها" in text, text)
+        check("restore writes .apl/ into a .gitignore it had to create",
+              (other / ".gitignore").is_file()
+              and ".apl/" in (other / ".gitignore").read_text(encoding="utf-8"),
+              (other / ".gitignore").read_text(encoding="utf-8") if (other / ".gitignore").is_file() else "no file")
+
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = cli._project_restore([])
+        check("restore skips what is already at the pinned version",
+              code == 0 and "متسطبة بالفعل" in out.getvalue(), out.getvalue())
+
+        # A .gitignore the user wrote is theirs: restore must not edit it.
+        shutil.rmtree(other / ".apl")
+        (other / ".gitignore").write_text("__pycache__/\n", encoding="utf-8")
+        before_gitignore = (other / ".gitignore").read_text(encoding="utf-8")
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = cli._project_restore([])
+        text = out.getvalue()
+        check("restore leaves an existing .gitignore alone",
+              (other / ".gitignore").read_text(encoding="utf-8") == before_gitignore,
+              (other / ".gitignore").read_text(encoding="utf-8"))
+        check("restore tells the user to add .apl/ themselves",
+              code == 0 and "ضيفه بنفسك" in text, text)
+
+        # ...and says nothing when it is already ignored.
+        (other / ".gitignore").write_text("__pycache__/\n.apl/\n", encoding="utf-8")
+        shutil.rmtree(other / ".apl")
+        out = io.StringIO()
+        with redirect_stdout(out):
+            cli._project_restore([])
+        check("no .gitignore nag when .apl/ is already ignored",
+              "ضيفه بنفسك" not in out.getvalue(), out.getvalue())
+
+        # A lock naming a version that does not exist fails and names it.
+        (other / "apl.lock").write_text(json.dumps({"demo": {"version": "9.9.9"}}), encoding="utf-8")
+        shutil.rmtree(other / ".apl" / "libraries" / "demo")
+        cli._download_tarball = lambda owner, repo, refs_=None: None
+        err, out = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = cli._project_restore([])
+        check("a pinned version that does not exist fails", code == 1, out.getvalue())
+        check("the failure names the version", "9.9.9" in err.getvalue() + out.getvalue(),
+              err.getvalue() + out.getvalue())
+
+        # No project file above: say so instead of writing a lock somewhere random.
+        loose = Path(tempfile.mkdtemp(prefix="apl-projlock-loose-"))
+        os.chdir(loose)
+        err = io.StringIO()
+        with redirect_stdout(io.StringIO()), redirect_stderr(err):
+            code = cli._project_lock()
+        check("قفل outside a project refuses", code == 1 and "مفيش apl.toml" in err.getvalue(),
+              err.getvalue())
+        err = io.StringIO()
+        with redirect_stdout(io.StringIO()), redirect_stderr(err):
+            code = cli._project_restore([])
+        check("استعادة with no lock and no project says what to do",
+              code == 1 and ("apl.lock" in err.getvalue() or "مفيش" in err.getvalue()), err.getvalue())
+    finally:
+        cli._download_tarball = real_download
+        os.chdir(cwd)
+
+
 def main():
     home = Path(tempfile.mkdtemp(prefix="apl-lock-home-"))
     # Path.home() reads HOME on POSIX and USERPROFILE on Windows; set both so
@@ -142,6 +305,8 @@ def main():
         check("removing a library clears its lock entry", "demo" not in lock, json.dumps(lock))
     finally:
         cli._download_tarball = real_download
+
+    project_checks()
 
     print()
     print(f"{len(CHECKS) - len(FAILURES)}/{len(CHECKS)} checks passed")
