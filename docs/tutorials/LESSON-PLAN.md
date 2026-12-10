@@ -2,7 +2,7 @@
 
 **This is a working plan, not a promise.** It is the current thinking for the rest of the
 series, it will change as episodes get built, and nothing in it is committed to a date.
-Episodes 1-9 are made (9 is scheduled for 15 December, 12:00 Cairo); everything from 10 on is still to do.
+Episodes 1-13 are made and scheduled daily at 12:00 Cairo through 19 December; everything from 14 on is still to do.
 
 **The rule for every episode: it teaches only what exists in the released build.** Nothing
 goes on camera that only works from a source checkout. The fifth column says what happened
