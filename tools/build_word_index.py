@@ -14,6 +14,9 @@ the actual words of a library, read its funcs file (the index gives you which).
 
     python tools/build_word_index.py --out /tmp/index --cache /tmp/wordcache
     python tools/build_word_index.py --out /tmp/index --cache /tmp/wordcache --offline
+
+`--strict` بيفشل لو فيه مكتبة واحدة مااتقريتش، وده اللي بناء الإصدار بيستخدمه:
+فهرس ناقص بيتشحن معناه بحث بيجاوب بناقص من غير ما حد ياخد باله.
 """
 from __future__ import annotations
 
@@ -133,6 +136,14 @@ def main(argv):
     gz = sum(len(gzip.compress(f.read_bytes())) for f in Path(out).iterdir())
     print(f"{len(libs)} مكتبة، {meta['segments']} مقطع عربي، {len(meta['shards'])} ملف، "
           f"{size / 1e6:.1f} MB ({gz / 1e6:.1f} MB gzip)، {len(unreadable)} مكتبة مش مقروءة")
+    if unreadable:
+        print("مكتبات مش مقروءة: " + "، ".join(sorted(unreadable)[:40])
+              + (" ..." if len(unreadable) > 40 else ""), file=sys.stderr)
+    # الفهرس الناقص أسوأ من مفيش فهرس: المستخدم بيدوّر في جزء من المكتبات ومافيش
+    # علامة إن فيه ناقص. البناء اللي بيشحنه لازم يفشل بصوت عالي بدل ما يكمل.
+    if "--strict" in argv and unreadable:
+        print(f"فشل: {len(unreadable)} مكتبة مافيش لها كلمات، والفهرس الناقص مايتشحنش.", file=sys.stderr)
+        return 1
     return 0
 
 

@@ -47,7 +47,8 @@ def bundled_modules():
     return [item['module'] for item in catalog if item.get('bundled')]
 
 
-def main():
+def command():
+    """The PyInstaller command line, with the data files this build has."""
     separator = ';' if sys.platform == 'win32' else ':'
     command = [sys.executable, '-m', 'PyInstaller', '--onefile', '--console',
                '--name', 'apl', '--paths', str(ROOT), '--noconfirm']
@@ -60,6 +61,10 @@ def main():
         command += ['--add-data', f'data/library_words.json{separator}data']
     if (ROOT / 'data' / 'library_meta.json').is_file():
         command += ['--add-data', f'data/library_meta.json{separator}data']
+    # فهرس البحث في الكلمات: البناء بيبنيه في data/word_index، ولو موجود بيتشحن
+    # جوه الملف التنفيذي عشان `عمار بحث-كلمة` يشتغل من غير ما المستخدم يبني حاجة.
+    if (ROOT / 'data' / 'word_index' / 'meta.json').is_file():
+        command += ['--add-data', f'data/word_index{separator}data']
     for module in RUNTIME_MODULES:
         command += ['--hidden-import', module]
     for module in bundled_modules():
@@ -72,8 +77,12 @@ def main():
     else:
         command += ['--collect-data', 'tzdata']
     command.append(str(ROOT / 'apl.py'))
+    return command
+
+
+def main():
     print('building with PyInstaller ...')
-    return subprocess.call(command, cwd=str(ROOT))
+    return subprocess.call(command(), cwd=str(ROOT))
 
 
 if __name__ == '__main__':
