@@ -98,8 +98,12 @@
       "bytes": 1780
     },
     {
+      "path": "core/classroom.py",
+      "bytes": 12613
+    },
+    {
       "path": "core/cli.py",
-      "bytes": 139339
+      "bytes": 140032
     },
     {
       "path": "core/completion.py",
@@ -303,7 +307,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 21104
+      "bytes": 21283
     },
     {
       "path": "core/runner/patterns.py",
@@ -398,6 +402,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1184096,
-  "sha256": "e830642774951fc35207aee4b9acb2f1af4f47965e28e9de10fb52fd60f01eb4"
+  "total_bytes": 1197581,
+  "sha256": "990be303fac97e424aaa97ec0c31b89f80ad757ac43caff83de1126e76228d65"
 }
