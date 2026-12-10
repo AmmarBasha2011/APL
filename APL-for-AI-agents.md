@@ -43,6 +43,15 @@ Install: download the installer from <https://github.com/AmmarBasha2011/APL/rele
 عمار مكتبة تحميل <اسم>         install a library
 عمار مكتبة قائمة               installed libraries
 عمار بلاغ                      prepare a crash report (asks the user before opening a browser)
+عمار افحص-العطل                open a session on the last crash's variables
+
+### After a crash: the state, not just the trace
+
+Every crash already writes `last-crash.json` for `عمار بلاغ`. It now also records the program's own variables
+at the moment it fell over: name, type and a short repr, scrubbed and cut. `عمار افحص-العطل` prints the error,
+lists those variables and opens the normal REPL on them, so `اطبع(س)` works on the value `س` had when the
+program died. Values whose text is a literal (numbers, strings, lists, dicts) come back as real values; anything
+else is shown as text and named in the "اتعرضت كنص بس" line, never faked.
 
 ### Memory, not just time
 

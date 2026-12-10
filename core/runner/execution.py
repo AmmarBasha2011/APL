@@ -278,6 +278,7 @@ def execute_file(filepath, args=(), debug=False):
     path = Path(filepath).resolve()
     source = read_source(path)
     compilation = None
+    module = None
     old_argv, old_path = sys.argv[:], sys.path[:]
     try:
         compilation = Compilation(source, str(path))
@@ -307,7 +308,7 @@ def execute_file(filepath, args=(), debug=False):
         for note in getattr(error, '__notes__', ()):
             print(note, file=sys.stderr)
         from core import crash
-        crash.record(error)
+        crash.record(error, state=crash.snapshot(module.__dict__) if module is not None else [])
         raise SystemExit(1) from None
     finally:
         sys.argv, sys.path = old_argv, old_path

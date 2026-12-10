@@ -9,8 +9,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
 
 from core import crash, watch  # noqa: E402
+from support import clean_text, utf8_streams  # noqa: E402
+
+utf8_streams()
 
 
 class Watch(unittest.TestCase):
@@ -90,6 +94,51 @@ class Report(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             data = crash.load()
             self.assertTrue(data and "ZeroDivisionError" in data["type"])
+
+    def test_the_program_variables_are_recorded(self):
+        rows = crash.snapshot({"س": 7, "قايمة": [1, 2], "_داخلي": object(),
+                               "mod": sys, "دالة": len})
+        self.assertEqual([row["name"] for row in rows], ["س", "قايمة"])
+        self.assertEqual(rows[0]["type"], "int")
+
+    def test_state_text_lists_the_variables(self):
+        data = {"vars": [{"name": "س", "type": "int", "text": "7"},
+                         {"name": "اسم", "type": "str", "text": "'عمار'"}]}
+        text = crash.state_text(data)
+        self.assertIn("س", text)
+        self.assertIn("'عمار'", text)
+        self.assertIn("مفيش متغيرات", crash.state_text({}))
+
+    def test_restore_brings_back_literals_only(self):
+        data = {"vars": [{"name": "س", "type": "int", "text": "7"},
+                         {"name": "قايمة", "type": "list", "text": "[1, 2]"},
+                         {"name": "كائن", "type": "X", "text": "<X object at 0x1>"}]}
+        values, shown = crash.restore(data)
+        self.assertEqual(values, {"س": 7, "قايمة": [1, 2]})
+        self.assertEqual([row["name"] for row in shown], ["كائن"])
+
+    def test_dissect_opens_a_session_on_the_last_state(self):
+        with tempfile.TemporaryDirectory() as d:
+            prog = Path(d) / "boom.apl"
+            prog.write_text("المتغير س = 7\nالمتغير اسم = \"عمار\"\nاطبع(1 / 0)\n", encoding="utf-8")
+            env = {**os.environ, "APL_HOME": self.tmp.name, "PYTHONIOENCODING": "utf-8"}
+            subprocess.run([sys.executable, str(ROOT / "apl.py"), "شغل", str(prog)],
+                           capture_output=True, text=True, env=env, timeout=120)
+            result = subprocess.run([sys.executable, str(ROOT / "apl.py"), "افحص-العطل"],
+                                    input="اطبع(س + 1)\nاطبع(اسم)\nخروج\n", capture_output=True,
+                                    text=True, encoding="utf-8", env=env, timeout=120)
+            out = clean_text(result.stdout)
+            self.assertEqual(result.returncode, 0, out + result.stderr)
+            self.assertIn("ZeroDivisionError", out)
+            self.assertIn("8", out)
+            self.assertIn("عمار", out)
+
+    def test_dissect_without_a_crash_is_an_error(self):
+        result = subprocess.run([sys.executable, str(ROOT / "apl.py"), "افحص-العطل"],
+                                capture_output=True, text=True, encoding="utf-8",
+                                env={**os.environ, "APL_HOME": self.tmp.name}, timeout=120)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("مفيش عطل", result.stdout + result.stderr)
 
 
 if __name__ == "__main__":

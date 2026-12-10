@@ -9,25 +9,19 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-for _stream in (sys.stdout, sys.stderr):
-    if hasattr(_stream, "reconfigure"):
-        _stream.reconfigure(encoding="utf-8", errors="replace")
+sys.path.insert(0, str(ROOT / "tests"))
+from support import clean_text, utf8_streams  # noqa: E402
+
+utf8_streams()
 work = Path(tempfile.mkdtemp(prefix="aplprof"))
 env = dict(os.environ, APL_HOME=str(work / "home"))
 failures = 0
 
 
-def clean(text):
-    """Drop the bidi marks the console adds, so a substring check sees the words."""
-    for mark in "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069\u200e\u200f":
-        text = text.replace(mark, "")
-    return text
-
-
 def apl(*args):
     r = subprocess.run([sys.executable, str(ROOT / "apl.py"), *args], capture_output=True, text=True,
                        encoding="utf-8", env=env, cwd=str(work), timeout=120)
-    return r.returncode, clean(r.stdout + r.stderr)
+    return r.returncode, clean_text(r.stdout + r.stderr)
 
 
 def check(name, ok, detail=""):
