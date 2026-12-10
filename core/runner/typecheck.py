@@ -227,7 +227,8 @@ def mypy_command():
     """
     custom = (os.environ.get('APL_MYPY') or '').strip()
     if custom:
-        return shlex.split(custom), None
+        # على ويندوز المسارات فيها \، والتقسيم بنمط POSIX بيعتبرها escapes فتتكسر.
+        return shlex.split(custom, posix=os.name != 'nt'), None
     import importlib.util
     if importlib.util.find_spec('mypy') is None:
         return None, 'مش مسطّب'

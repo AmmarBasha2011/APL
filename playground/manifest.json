@@ -299,7 +299,7 @@
     },
     {
       "path": "core/runner/typecheck.py",
-      "bytes": 11889
+      "bytes": 12043
     },
     {
       "path": "core/sandbox.py",
@@ -358,6 +358,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1022723,
-  "sha256": "c063e076f80b5934b5cb1f176b8bc1e755284e2b9cf818a9ae140e01ff941e5d"
+  "total_bytes": 1022877,
+  "sha256": "15e5291c99f874874d734fddffebb1ded4ee6636a92025db1230705927c6ec0d"
 }
