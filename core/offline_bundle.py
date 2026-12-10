@@ -185,6 +185,32 @@ def contents(path):
     return sorted(set(libraries)), wheels, lock if isinstance(lock, dict) else {}
 
 
+def _safe_extract(archive, target):
+    """يفك الحزمة عضو عضو بعد التحقق منه، بدل extractall.
+
+    الحزمة ملف بيتنقل بين أجهزة، فمش مسلّم إنها نظيفة: مسارات مطلقة، أو `..`
+    بيطلع بره، أو لينك، أو ملف جهاز، كلها بتترفض قبل ما تتكتب حاجة على القرص.
+    """
+    root = Path(target).resolve()
+    for member in archive.getmembers():
+        name = Path(member.name)
+        if name.is_absolute() or '..' in name.parts:
+            raise ValueError(f'مسار مش مقبول جوه الحزمة: {member.name}')
+        if not (member.isfile() or member.isdir()):
+            raise ValueError(f'عضو مش ملف ولا مجلد جوه الحزمة: {member.name}')
+        destination = (root / name).resolve()
+        if destination != root and root not in destination.parents:
+            raise ValueError(f'مسار بيطلع بره الحزمة: {member.name}')
+        if member.isdir():
+            destination.mkdir(parents=True, exist_ok=True)
+            continue
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        source = archive.extractfile(member)
+        if source is None:
+            raise ValueError(f'مش قادر أقرا {member.name} جوه الحزمة')
+        destination.write_bytes(source.read())
+
+
 def install(path, home=None, runner=None, install_folder=None):
     """تركيب حزمة على الجهاز من غير نت. بيرجّع كود خروج."""
     path = Path(path).expanduser()
@@ -195,13 +221,9 @@ def install(path, home=None, runner=None, install_folder=None):
     try:
         try:
             with tarfile.open(path, 'r:gz') as archive:
-                try:
-                    archive.extractall(work, filter='data')
-                except TypeError:
-                    # Python قبل 3.11 ماعندهاش فلتر الاستخراج.
-                    archive.extractall(work)
-        except (tarfile.TarError, OSError, EOFError):
-            print(f'الملف {path.name} مش حزمة أوفلاين مقروءة.', file=sys.stderr)
+                _safe_extract(archive, work)
+        except (tarfile.TarError, OSError, EOFError, ValueError) as error:
+            print(f'الملف {path.name} مش حزمة أوفلاين مقروءة: {error}', file=sys.stderr)
             return 1
         root = work / 'apl-offline'
         if not root.is_dir():

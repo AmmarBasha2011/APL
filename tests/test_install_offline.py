@@ -174,6 +174,26 @@ def main():
         check("installing a bundle with wheels runs pip offline",
               code == 0 and calls and "--no-index" in calls[0], str(calls[:1]))
 
+        # --- a bundle that tries to write outside itself ------------------
+        evil = work / "evil.tar.gz"
+        import tarfile
+        with tarfile.open(evil, "w:gz") as archive:
+            for name, body in (("apl-offline/libraries/oklib/apl-library.json",
+                                b'{"name": "oklib", "version": "1.0.0", "entry": "oklib_funcs.py"}'),
+                               ("apl-offline/libraries/oklib/oklib_funcs.py", b'"""d"""\n'),
+                               ("apl-offline/../../escaped.txt", b"nope")):
+                info = tarfile.TarInfo(name)
+                info.size = len(body)
+                archive.addfile(info, io.BytesIO(body))
+        escape = work / "escaped.txt"
+        err = io.StringIO()
+        with redirect_stdout(io.StringIO()), redirect_stderr(err):
+            code = offline_bundle.install(evil)
+        check("a bundle with a path outside itself is refused",
+              code == 1 and not escape.exists(), clean_text(err.getvalue()))
+        check("the refusal names the bad member", "مش مقبول" in clean_text(err.getvalue())
+              or "بره الحزمة" in clean_text(err.getvalue()), err.getvalue())
+
         # --- a file that is not a bundle ---------------------------------
         junk = work / "not-a-bundle.tar.gz"
         junk.write_bytes(b"not a tarball")

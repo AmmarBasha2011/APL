@@ -203,7 +203,7 @@
     },
     {
       "path": "core/offline_bundle.py",
-      "bytes": 13861
+      "bytes": 15080
     },
     {
       "path": "core/pipnames.py",
@@ -390,6 +390,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1151801,
-  "sha256": "91c880f2ceadcba1ec94e46385904491f1b13ea611c23e81722a58e0b0ddc436"
+  "total_bytes": 1153020,
+  "sha256": "bfc5d393d11f94a3391687b5cc1e0f8d7b2a4b46bf2564d59dc791d93ee49d6c"
 }
