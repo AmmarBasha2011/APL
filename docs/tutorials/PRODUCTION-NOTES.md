@@ -82,6 +82,22 @@ The Content list shows the scheduled date, and the confirmation dialog gives the
 | 7 | الأخطاء | ol9d_z7P1pA | 13 Dec 12:00 |
 | 8 | الأصناف | fYOlKSc42aw | 14 Dec 12:00 |
 
+## الرفع على يوتيوب: الخطوات اللي بتشتغل
+
+1. نافذة رفع جديدة، ارفع الملف مرة (بترفض دايمًا «File unreadable»)، وبعدين ارفعه تاني في نفس
+   النافذة وهو بيتمسك. البانر الأحمر ممكن يفضل ظاهر والرفع سليم، فالحكم على «Video upload complete»
+   والمعاينة.
+2. الأزرار جوه النافذة ما بتتقريش بالماوس (الـscrim بياكل الكليك)، فلازم تتضغط من الـDOM
+   (`ytcp-button` و`tp-yt-paper-radio-button`).
+3. **الجدولة:** بعد ما تحط التاريخ والوقت، اسيب المؤشر يخرج من خانة الوقت (blur) واستنى ثانيتين
+   وتلاتة، وبعدين أتأكد إن `#done-button` مش `disabled` ومش `hidden`، وأدوس مرة واحدة بس.
+   - لو الفوتر اختفى والنافذة بقت باهتة، ما تدوسش Escape: Escape بيقفل النافذة ويرمي العنوان
+     والوصف اللي كتبتهم، والفيديو يفضل draft.
+   - الطريق السليم ساعتها: اقفل النافذة، افتح صفحة الفيديو من Content، ودوس «Edit draft»، وكمّل
+     من هناك للجدولة.
+4. بعد الجدولة، اعمل reload لصفحة `/video/<id>/edit` واقرا: العنوان، Scheduled، not made for kids،
+   وAI use = Yes.
+
 ## Open items
 
 - Lessons 9-25 are planned but not built; see `LESSON-PLAN.md`. The plan is reviewed before
