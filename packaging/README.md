@@ -47,10 +47,8 @@ cd dist/manifests/aur && makepkg -si && makepkg --printsrcinfo > .SRCINFO
 ```
 
 المثبّتات مش موقّعة (مفيش شهادة توقيع كود)، فـwinget وHomebrew بيعرضوا نفس التحذير
-اللي على صفحة التنزيل، والـcask بيقوله في الـcaveats. التحقق من الملف زي ما هو
-مكتوب في README:
+اللي على صفحة التنزيل، والـcask بيقوله في الـcaveats. التحقق من الملف:
 
 ```
-sha256sum APL-<إصدار>-linux-amd64.deb        # لينكس
-shasum -a 256 APL-<إصدار>-macos-arm64.pkg    # ماك
+عمار تحقق-تنزيل APL-<إصدار>-linux-amd64.deb --بصمات SHA256SUMS.txt
 ```

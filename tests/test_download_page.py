@@ -73,8 +73,12 @@ check("روابط التنزيل كلها من مجلد الإصدار نفسه"
 
 # --- نفس الكلام في README، اللي بيقراه اللي بينزّل من GitHub ----------------
 check("README فيه تحذير التوقيع", "مش موقّعة" in readme, readme[:400])
+# من 48 بقى التأكد بأمر عمار نفسه، مش بأوامر بصمة بالإيد زي ما كان قبل كده.
 check("README فيه خطوات التأكد من البصمة",
-      "SHA256SUMS.txt" in readme and "Get-FileHash" in readme and "sha256sum" in readme and "shasum -a 256" in readme)
+      "SHA256SUMS.txt" in readme and "عمار تحقق-تنزيل" in readme,
+      readme[:600])
+check("README مابقاش بيطلب مقارنة بصمة بالإيد",
+      "Get-FileHash" not in readme and "shasum -a 256" not in readme)
 
 # --- كل أيقونة في الصفحة SVG، مفيش حرف إيموجي بيعتمد على خط مش موجود -------------
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2300-\u23FF\u2B00-\u2BFF\u25A0-\u25FF\uFE0F]")
