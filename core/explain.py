@@ -380,11 +380,37 @@ def keys():
     return list(ORDER)
 
 
+_CODE_RE = re.compile(r"^APL-E\d{3}$", re.IGNORECASE)
+
+
+def code_for(key):
+    """الكود الثابت اللي بيتكتب في رسالة الخطأ، أو '' لو الموضوع مالوش كود."""
+    from core.runner import errors
+    for code, pattern, _replacement in errors._AR_MESSAGES:
+        if pattern and errors.code_topic(code) == key:
+            return code
+    for code, name in sorted(errors._CLASS_CODES.items()):
+        if name == key:
+            return code
+    return ""
+
+
+def codes_for(key):
+    """كل الأكواد اللي بتشاور على الموضوع ده."""
+    from core.runner import errors
+    found = [code for code, _text in errors.codes() if errors.code_topic(code) == key]
+    return found
+
+
 def resolve(text):
-    """يقبل اسم الخطأ (ZeroDivisionError) أو رسالته أو كلمته العربية، ويرجّع المفتاح أو None."""
+    """يقبل اسم الخطأ أو رسالته أو كلمته العربية أو كوده الثابت (APL-E002)، ويرجّع المفتاح أو None."""
     text = (text or "").strip()
     if not text:
         return None
+    if _CODE_RE.match(text):
+        from core.runner import errors
+        key = errors.code_topic(text)
+        return key if key in TOPICS else None
     low = text.lower()
     for key in ORDER:
         if low == key.lower() or text == TOPICS[key]["name"]:
@@ -433,6 +459,7 @@ def render(key):
 
 #: علامات الاتجاه اللي الطرفية بتحطها حوالين السطر العربي.
 _BIDI = "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069\u200e\u200f"
+_ERROR_CODE = re.compile(r"\[(APL-E\d{3})\]")
 _TRACE_TYPE = re.compile(r"APL-([A-Za-z_][A-Za-z0-9_.]*)")
 _TRACE_WHERE = re.compile(r"(?P<file>(?:[A-Za-z]:)?[^\s:]+):(?P<line>\d+):(?P<column>\d+)")
 
@@ -459,7 +486,7 @@ def parse_trace(text):
     """
     lines = [clean(line).rstrip() for line in (text or "").splitlines()]
     parts = {"type": "", "file": "", "line": 0, "column": 0,
-             "message": "", "hint": "", "code": "", "key": None}
+             "message": "", "hint": "", "code": "", "error_code": "", "key": None}
     for line in lines:
         found = _TRACE_TYPE.search(line)
         if found and not parts["type"]:
@@ -478,6 +505,11 @@ def parse_trace(text):
     for index, line in enumerate(lines):
         if line.strip().startswith("^") and index:
             parts["code"] = lines[index - 1].strip()
+            break
+    for line in lines:
+        found = _ERROR_CODE.search(line)
+        if found:
+            parts["error_code"] = found.group(1).upper()
             break
     parts["key"] = trace_key(parts)
     return parts
@@ -500,6 +532,8 @@ def render_trace(parts):
         extra.append(f"المكان: {parts['file']}:{parts['line']}:{parts['column']}")
     if parts.get("code"):
         extra.append("السطر: " + parts["code"])
+    if parts.get("error_code"):
+        extra.append("الكود: " + parts["error_code"])
     if parts.get("message"):
         extra.append("الرسالة: " + parts["message"])
     if not lines:
