@@ -2141,6 +2141,9 @@ def _explain(rest):
     index = 0
     while index < len(rest):
         item = rest[index]
+        if item in ('--الأكثر', '--الاكثر', '--top'):
+            from core import error_counts
+            return error_counts.report()
         if item in ('--الأكواد', '--الاكواد', '--codes'):
             listing = True
             index += 1
@@ -2174,6 +2177,7 @@ def _explain(rest):
         print('      عمار شرح-خطأ "list index out of range"')
         print('      عمار شرح-خطأ APL-E001')
         print('      عمار شرح-خطأ --الأكواد [APL-E0]  كل الأكواد الثابتة، وتقدر تفلتر بجزء من الكود')
+        print('      عمار شرح-خطأ --الأكثر  الأخطاء اللي بتقابلك كتير، مرتبة (عدّ محلي)')
         print('      عمار شرح-خطأ --ملف رسالة-الخطأ.txt')
         print('      الصق رسالة الخطأ كاملة بين علامتي تنصيص، وهو يطلّع المكان والسطر والشرح.')
         return 0

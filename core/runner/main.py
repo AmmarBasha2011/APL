@@ -105,7 +105,7 @@ def print_help():
     print("  عمار مكتبة جرّب <اسم>      نداء حقيقي واحد من المكتبة في مجلد مؤقت")
     print("  عمار درس [رقم]             دروس قصيرة بأمثلة بتشتغل (10 دروس)")
     print("  عمار تمارين [رقم]          تمارين عملية بتتصحّح لوحدها (--حل ملف، وجوه الطرفية: تمرين 3)")
-    print("  عمار شرح-خطأ [اسم|كود]     شرح خطأ شائع بالعربي مع الحل والمثال (--الأكواد لكل الأكواد)")
+    print("  عمار شرح-خطأ [اسم|كود]     شرح خطأ شائع بالعربي (--الأكواد لكل الأكواد، --الأكثر لأكتر أخطائك)")
     print("  عمار ويب ملف.apl --خرج ملف.html   برنامجك يشتغل في المتصفح والموبايل (Pyodide)")
     print("  عمار شارك ملف.apl                 لينك متصفح للكود + صفحة HTML محلية")
     print("  عمار متجر --ويب [--خرج store.html] [--نجوم]   متجر المكتبات كصفحة ويب فيها بحث وتقييم")
@@ -354,7 +354,13 @@ def run_repl():
             break
         except Exception as e:
             from core.runner.interactive import hint
-            from core.runner.errors import describe, fix_hint
+            from core.runner.errors import code_for, describe, fix_hint
+            try:
+                from core import error_counts
+                error_counts.bump(code_for(e))
+            except Exception:
+                # مقصود: العدّ مش أهم من عرض الخطأ.
+                pass
             msg = describe(e)
             extra = hint(e, _namespace)
             if not extra:
