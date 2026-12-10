@@ -57,6 +57,26 @@ def run_case(program: Path) -> tuple[bool, str]:
     return False, f"exit={proc.returncode}\n--- expected ---\n{expected}\n--- got ---\n{out}\n--- stderr ---\n{clean(proc.stderr)}"
 
 
+def registry_extras() -> list[tuple[str, str]]:
+    """(label, script) for every extra test, one registry file each.
+
+    `tests/registry/<script stem>.txt` holds that test's label, and the script
+    is the same name with `.py`. Sorted by name so the run order is stable.
+    """
+    folder = Path(__file__).resolve().parent / "registry"
+    if not folder.is_dir():
+        return []
+    pairs = []
+    for entry in sorted(folder.glob("*.txt")):
+        try:
+            lines = entry.read_text(encoding="utf-8").strip().splitlines()
+            label = lines[0].strip() if lines else ""
+        except OSError:
+            label = ""
+        pairs.append((label or entry.stem, entry.stem + ".py"))
+    return pairs
+
+
 def main(argv: list[str]) -> int:
     verbose = "-v" in argv or "--verbose" in argv
     programs = sorted(CASES.glob("*.apl"))
@@ -78,35 +98,15 @@ def main(argv: list[str]) -> int:
     print()
     print(f"{len(programs) - failures}/{len(programs)} passed")
 
-    # Parts of the project are checked by their own scripts: the language
-    # server (a separate process speaking LSP) and the browser playground
-    # (a page with a Python half no Python tool would otherwise run).
-    extras = (
-        ("language server", "test_lsp.py"),
-        ("playground", "test_playground.py"),
-        ("عمار بناء", "test_build.py"),
-        ("debugger", "test_debugger.py"),
-        ("lockfile", "test_lockfile.py"),
-        ("مشروع", "test_project.py"),
-        ("library words", "test_library_words.py"),
-        ("pip dependencies", "test_pip_deps.py"),
-        ("commands", "test_commands.py"),
-        ("examples list", "test_examples_list.py"),
-        ("library catalog", "test_library_catalog.py"),
-        ("library harvest", "test_harvest_meta.py"),
-        ("catalog metadata", "test_catalog_metadata.py"),
-        ("verifier sample", "test_verifier.py"),
-        ("cache and libraries", "test_cache_libraries.py"),
-        ("library isolation", "test_library_isolation.py"),
-        ("clear cache", "test_clear_cache.py"),
-        ("install safety", "test_install_safety.py"),
-        ("companion apps", "test_apps.py"),
-        ("window apps and benchmark", "test_gui.py"),
-        ("console arabic", "test_console_bidi.py"),
-    )
-    for label, script in extras:
+    # Parts of the project are checked by their own scripts. Each one is
+    # registered by a small file in tests/registry/, so adding a test never
+    # edits a shared list (two features adding tests at once used to conflict
+    # here on every rebase).
+    for label, script in registry_extras():
         path = Path(__file__).resolve().parent / script
         if not path.is_file():
+            print(f"FAIL  {label}  (tests/registry/{path.stem}.txt names a missing {script})")
+            failures += 1
             continue
         result = subprocess.run([sys.executable, str(path)], capture_output=True,
                                 text=True, encoding="utf-8", cwd=str(ROOT))
