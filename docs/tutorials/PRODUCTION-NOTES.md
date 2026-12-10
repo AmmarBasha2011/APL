@@ -94,7 +94,7 @@ of fix as the U+200E marks around comparison operators, applied to a run instead
 Verified on the rendered frame for ep18: the same line now draws as `لكل i في نطاق(3):`. If a
 later change touches `ltext`/`isolate_latin`, re-render that line before trusting it.
 
-## Reading the committed publish time (10 December, episodes 5-17)
+## Reading the committed publish time (10 December, episodes 5-18)
 
 The edit page ships the video's own scheduling data in its HTML, so it can be read without
 touching the date and time controls. From the Studio tab:
@@ -125,6 +125,7 @@ const a = t.match(/scheduledPublishings[^\]]{0,200}/);
 | 15 | 2so7aF6KcHE | 21 Dec 2026 12:00 |
 | 16 | G0g9w3kE4sU | 22 Dec 2026 12:00 |
 | 17 | j0vhKEBeJvc | 23 Dec 2026 12:00 |
+| 18 | _VrvN8BuckQ | 24 Dec 2026 12:00 |
 
 Ep5's id is `b5TorK5QwIg` (with the 5); `b5TorKQwIg` opens a page that says "Oops, something
 went wrong" and its HTML carries no schedule data, which is how the typo was found.
