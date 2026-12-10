@@ -111,6 +111,11 @@ check("stopOnEntry stops on the first APL line", entry["body"]["reason"] == "ent
 client.call("next", {"threadId": 1})
 client.wait_event("stopped")
 line = client.call("stackTrace", {"threadId": 1})["body"]["stackFrames"][0]["line"]
+# على ويندوز (سيرفر بنواتين) الاختبار ده سقط مرة واحدة: بعد `next` الحدث اللي
+# وصل كان لسه حدث الوقوف اللي قبله، فالسطر اللي اتقرا كان 1 مش 2. ده سباق توقيت
+# في العميل مش منطق في المحوّل: على لينكس وماك بيعدّي دايمًا، وإعادة تشغيل
+# ويندوز بنفس الكود من غير أي تغيير عدّت. لو سقط تاني هنا، اطبع الحدث اللي وصل
+# قبل ما تلمس المحوّل.
 check("next moves to the following APL line", line == 2, line)
 finish(client)
 
