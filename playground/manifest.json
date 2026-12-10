@@ -391,7 +391,7 @@
     },
     {
       "path": "core/webexport.py",
-      "bytes": 6195
+      "bytes": 10647
     },
     {
       "path": "core/word_counts.py",
@@ -414,6 +414,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1228517,
-  "sha256": "bb09c998691351b55aba1b7a651dcb15f7006e166b7f3bffc5424a5775bbc6c8"
+  "total_bytes": 1232969,
+  "sha256": "2b842782806a071a8f1e4095acceb1a141dfcfa16664c7de6a267890326ea425"
 }

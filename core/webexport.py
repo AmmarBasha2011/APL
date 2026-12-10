@@ -7,16 +7,18 @@
 بـPyodide (WebAssembly)، فالبرنامج بيشتغل على الموبايل والكمبيوتر من غير
 تثبيت حاجة.
 
-حاجتين لازم تعرفهم بصراحة:
-  1. Pyodide بيتحمّل من CDN أول مرة، فالصفحة محتاجة نت عند الفتح. بعد كده
-     المتصفح بيخزنه.
-  2. الصفحة بتشغّل البرنامج زي ما هو وقت التوليد. تعديل الكود جوه الصفحة
-     محتاج المترجم كله جوه المتصفح، وده مش في النسخة دي.
+الكود في الصفحة بيتعدّل ويتشغّل من المتصفح: الصفحة شايلة المترجم نفسه (نفس
+ملفات core/runner اللي في الطرفية) جواها، وبتكتبهم في نظام ملفات Pyodide وقت
+الفتح، فأي تعديل بيعدّي على نفس المترجم اللي بيشتغل على جهازك.
+
+حاجة واحدة لازم تعرفها بصراحة: Pyodide بيتحمّل من CDN أول مرة، فالصفحة محتاجة
+نت عند الفتح. بعد كده المتصفح بيخزنه.
 
 `--pyodide` بيغيّر مكان التحميل (نسخة مثبّتة أو نسخة على سيرفرك).
 """
 from __future__ import annotations
 
+import ast
 import html
 import json
 from pathlib import Path
@@ -24,6 +26,53 @@ from core.runner.source import read_source
 
 #: نسخة Pyodide المثبّتة اللي الصفحة بتحمّلها (من توثيق Pyodide الرسمي).
 PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/'
+
+#: ملفات المترجم اللي الصفحة بتحملها جواها عشان تعديل الكود يشتغل في المتصفح.
+#: دي كل اللي المترجم بيلمسه وهو بيترجم: قراءة المصدر، الكلمات المحجوزة،
+#: التعابير النمطية، و`core/arabic.py` (بيتستورد جوّه الدالة، فبيتنسى بسهولة).
+#: `tests/test_webexport.py` بيترجم كل ملفات `tests/cases` بالمضمّن لوحده، فأي
+#: موديول جديد يتنسى هنا التست هيوقّع.
+MODULES = (
+    'core/__init__.py',
+    'core/arabic.py',
+    'core/homedir.py',
+    'core/library_words.py',
+    'core/libraries/__init__.py',
+    'core/libraries/lazy.py',
+    'core/libraries/registry.py',
+    'core/project.py',
+    'core/runner/__init__.py',
+    'core/runner/compiler.py',
+    'core/runner/constfold.py',
+    'core/runner/fastpath.py',
+    'core/runner/inline_replacer.py',
+    'core/runner/patterns.py',
+    'core/runner/regex_cache.py',
+    'core/runner/source.py',
+    'core/runner/transpiler.py',
+)
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def bundle():
+    """{مسار: نص} لكل ملفات المترجم، جاهزة تتحط في الصفحة."""
+    return {name: (ROOT / name).read_text(encoding='utf-8') for name in MODULES}
+
+
+def script_text(text):
+    """نص بيتحط جوه <script>: المتصفح مش بيفكّ HTML entities هنا.
+
+    لو هربناه بـhtml.escape، الكود يوصل لبايثون وفيه `&#x27;` بدل `'` ويقع.
+    """
+    if '</script' in text.lower() or '<!--' in text:
+        raise ValueError('الكود فيه </script> أو <!--، ومينفعش يتحط جوه الصفحة')
+    return text
+
+
+def runtime_text():
+    """مقدمة الـruntime اللي كل برنامج APL بيبدأ بيها."""
+    from core.runner.runtime import _RUNTIME
+    return _RUNTIME
 
 
 def compiled(program_path):
@@ -38,9 +87,15 @@ def compiled(program_path):
 
 
 def build(program_path, pyodide=PYODIDE, title=None):
-    """صفحة HTML كاملة: البرنامج، كوده المترجم، ومكان الناتج."""
-    source, python = compiled(program_path)
+    """صفحة HTML كاملة: البرنامج في مربع تعديل، والناتج تحته.
+
+    الكود المترجم مش متحسوب هنا: الصفحة بتحمل المترجم جواها وبتترجم وقت
+    التشغيل، عشان تعديل الكود في المتصفح يشتغل على نفس المترجم.
+    """
+    source, _python = compiled(program_path)
     name = title or Path(program_path).name
+    # JSON بيقبل \/ فبنقفل بيها أي </script> ممكن يكون جوه كود المترجم.
+    modules = json.dumps(bundle(), ensure_ascii=False).replace('</', '<\\/')
     return f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,7 +108,12 @@ main{{padding:1rem;max-width:900px;margin:0 auto}}
 h2{{font-size:.95rem;color:#555;margin:1.2rem 0 .4rem}}
 pre{{background:#fff;border:1px solid #e5e2dc;border-radius:10px;padding:.8rem;overflow:auto;
      font-size:.9rem;line-height:1.6;margin:0}}
-pre.code{{direction:ltr;text-align:left}}
+#src{{width:100%;box-sizing:border-box;background:#fff;border:1px solid #e5e2dc;border-radius:10px;
+      padding:.8rem;font-family:ui-monospace,monospace;font-size:.9rem;line-height:1.6;
+      direction:ltr;text-align:left;min-height:14rem;resize:vertical}}
+#run{{margin-top:.6rem;font:inherit;padding:.45rem 1.1rem;border:0;border-radius:8px;
+      background:#111;color:#fff;cursor:pointer}}
+#run:disabled{{opacity:.5;cursor:default}}
 #out{{min-height:3rem;white-space:pre-wrap}}
 #status{{font-size:.85rem;color:#666;margin:.6rem 0}}
 .err{{color:#a11}}
@@ -61,28 +121,70 @@ pre.code{{direction:ltr;text-align:left}}
 <header><h1>{html.escape(name)}</h1></header>
 <main>
 <h2>الكود</h2>
-<pre class="code">{html.escape(source)}</pre>
+<textarea id="src" spellcheck="false" dir="ltr">
+{html.escape(source)}</textarea>
+<button id="run" disabled>شغّل</button>
 <h2>الناتج</h2>
 <div id="status">بيجهّز Python في المتصفح…</div>
 <pre id="out"></pre>
 </main>
-<script id="apl-python" type="text/plain">{html.escape(python)}</script>
+<script id="apl-modules" type="application/json">{modules}</script>
+<script id="apl-runtime" type="text/plain">{script_text(runtime_text())}</script>
 <script src="{html.escape(pyodide)}pyodide.js"></script>
 <script>
+const src = document.getElementById('src');
 const status = document.getElementById('status');
 const out = document.getElementById('out');
+const button = document.getElementById('run');
+let py = null;
 function show(text) {{ out.textContent += text; }}
-(async () => {{
+async function run() {{
+  if (!py) return;
+  out.textContent = '';
+  out.className = '';
+  status.textContent = 'بيشتغل…';
+  button.disabled = true;
   try {{
-    const py = await loadPyodide({{indexURL: {json.dumps(pyodide)}}});
-    status.textContent = 'بيشتغل…';
-    py.setStdout({{batched: (s) => show(s + "\\n")}});
-    py.setStderr({{batched: (s) => {{ out.className = 'err'; show(s + "\\n"); }} }});
-    await py.runPythonAsync(document.getElementById('apl-python').textContent);
+    py.FS.writeFile('/apl/prog.apl', src.value, {{encoding: 'utf8'}});
+    await py.runPythonAsync(`
+import sys
+sys.path.insert(0, '/apl')
+from core.runner.compiler import transpile
+_runtime = open('/apl/runtime.py', encoding='utf-8').read()
+_source = open('/apl/prog.apl', encoding='utf-8').read()
+_code = _runtime + chr(10) + transpile(_source)
+exec(compile(_code, 'برنامج.apl', 'exec'),
+     dict(__name__='__main__', __file__='/apl/prog.apl'))
+`);
     status.textContent = 'خلص.';
   }} catch (error) {{
     out.className = 'err';
     status.textContent = 'البرنامج وقع.';
+    show(String(error));
+  }} finally {{
+    button.disabled = false;
+  }}
+}}
+button.addEventListener('click', run);
+(async () => {{
+  try {{
+    py = await loadPyodide({{indexURL: {json.dumps(pyodide)}}});
+    py.setStdout({{batched: (s) => show(s + "\\n")}});
+    py.setStderr({{batched: (s) => {{ out.className = 'err'; show(s + "\\n"); }} }});
+    const modules = JSON.parse(document.getElementById('apl-modules').textContent);
+    py.FS.mkdirTree('/apl/core/runner');
+    py.FS.mkdirTree('/apl/core/libraries');
+    for (const [path, text] of Object.entries(modules)) {{
+      py.FS.writeFile('/apl/' + path, text, {{encoding: 'utf8'}});
+    }}
+    py.FS.writeFile('/apl/runtime.py', document.getElementById('apl-runtime').textContent,
+                    {{encoding: 'utf8'}});
+    status.textContent = 'بيشتغل…';
+    button.disabled = false;
+    run();
+  }} catch (error) {{
+    out.className = 'err';
+    status.textContent = 'مش قدرنا نجهّز Python في المتصفح.';
     show(String(error));
   }}
 }})();
