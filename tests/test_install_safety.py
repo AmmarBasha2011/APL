@@ -126,6 +126,7 @@ check("removing a symlinked entry does not delete what it points to", untouched(
       result.stdout + result.stderr)
 
 # --- أذونات المكتبة (31) --------------------------------------------------------
+sys.path.insert(0, str(ROOT))
 from core import library_permissions  # noqa: E402
 from core import library_scaffold  # noqa: E402
 
