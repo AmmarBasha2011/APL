@@ -16,8 +16,7 @@ ENV PYTHONIOENCODING=utf-8 \
 # في code scanning ومش بتوقف البوابة.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libc6 libc-bin openssl libssl3t64 \
-    && rm -rf /var/lib/apt/lists/* \
-
+    && rm -rf /var/lib/apt/lists/*
 
 RUN useradd --create-home --uid 1000 apl
 WORKDIR /opt/apl
