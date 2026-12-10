@@ -9,11 +9,16 @@
 
     عمار دفتر جديد اسم.aplnb          دفتر فاضي جاهز
     عمار دفتر شغّل اسم.aplnb          تشغيل كل الخلايا بالترتيب (--json)
+    عمار دفتر شغّل اسم.aplnb --احفظ    تشغيل، والرسوم بتتحفظ جوه الدفتر
     عمار دفتر من-ملف برنامج.apl -o اسم.aplnb   تحويل ملف APL لدفتر
     عمار دفتر حوّل اسم.aplnb --إلى md|html --خرج ملف   تصدير للقراءة
 
 كل الخلايا بتشتغل في نفس المساحة، فاللي بتعرّفه في خلية بتلاقيه في اللي بعدها،
 زي الدفاتر التفاعلية. أول خلية فيها خطأ بتوقف التشغيل وبتقول رقمها.
+
+الرسم جوه أي خلية: `اللوحة = لوحة(400, 300)` وبعدها `اللوحة.دائرة(...)`،
+و`اعرض_صورة("صورة.png")` بتحط صورة من الجهاز. الشكل بيتحفظ في الدفتر مع
+`--احفظ`، وبيطلع في تصدير HTML وMarkdown كصورة مدمجة من غير ملفات جانبية.
 """
 from __future__ import annotations
 
@@ -23,6 +28,8 @@ import json
 import sys
 from contextlib import redirect_stdout
 from pathlib import Path
+
+from core import figures
 from core.runner.source import read_source
 
 FORMAT = 1
@@ -59,6 +66,14 @@ def load(path):
             source = cell.get('source') or ''
         cells.append({'نوع': 'نص' if str(kind) in ('نص', 'markdown', 'text') else 'كود',
                       'المصدر': str(source)})
+        stored = cell.get('الرسوم')
+        if stored is None:
+            stored = cell.get('figures')
+        if stored:
+            try:
+                cells[-1]['الرسوم'] = figures.normalize_all(stored)
+            except figures.FigureError as error:
+                raise NotebookError(f'الخلية {index}: {error}') from error
     return {'apl_notebook': FORMAT, 'العنوان': data.get('العنوان') or Path(path).stem,
             'الخلايا': cells}
 
@@ -97,31 +112,65 @@ def run(notebook):
 
     namespace = {'__name__': '__main__'}
     exec(runtime_code(_RUNTIME), namespace)
+    # كلمات الرسم جاهزة في كل خلية من غير استيراد: دي أدوات الدفتر نفسه.
+    namespace['لوحة'] = figures.لوحة
+    namespace['رسم'] = figures.رسم
+    namespace['اعرض_صورة'] = figures.اعرض_صورة
     results, ok = [], True
     for number, cell in enumerate(notebook['الخلايا'], 1):
         if cell['نوع'] != 'كود':
             continue
         buffer = io.StringIO()
-        entry = {'cell': number, 'source': cell['المصدر'], 'output': '', 'error': ''}
+        entry = {'cell': number, 'source': cell['المصدر'], 'output': '', 'error': '',
+                 'figures': []}
         compilation = None
+        drawn = entry['figures']
         try:
             compilation = Compilation(cell['المصدر'], f'خلية {number}')
-            with redirect_stdout(buffer):
-                exec(compilation.code, namespace)
+            with figures.capturing() as drawn:
+                with redirect_stdout(buffer):
+                    exec(compilation.code, namespace)
         except Exception as error:  # أول خطأ بيوقف الدفتر، زي الدفاتر التفاعلية
             try:
                 entry['error'] = diagnostic(error, compilation, cell['المصدر'], f'خلية {number}')
             except Exception:
                 entry['error'] = f'{type(error).__name__}: {error}'
+            entry['figures'] = drawn
             entry['output'] = buffer.getvalue()
             results.append(entry)
             ok = False
             break
+        entry['figures'] = drawn
         entry['output'] = buffer.getvalue()
         results.append(entry)
     return {'ok': ok, 'results': results,
             'cells': len(notebook['الخلايا']),
-            'code_cells': sum(1 for c in notebook['الخلايا'] if c['نوع'] == 'كود')}
+            'code_cells': sum(1 for c in notebook['الخلايا'] if c['نوع'] == 'كود'),
+            'figures': sum(len(entry['figures']) for entry in results)}
+
+
+def store_figures(notebook, result):
+    """يحط رسوم التشغيل في خلايا الدفتر نفسه، عشان تتحفظ معاه."""
+    by_cell = {entry['cell']: entry for entry in result['results']}
+    stored = 0
+    for number, cell in enumerate(notebook['الخلايا'], 1):
+        entry = by_cell.get(number)
+        if entry is None:
+            continue
+        drawn = entry.get('figures') or []
+        if drawn:
+            cell['الرسوم'] = [dict(item) for item in drawn]
+            stored += len(drawn)
+        elif 'الرسوم' in cell:
+            # خلية اتعاد تشغيلها ومالهاش رسم، فالرسم القديم مش ناتجها الحالي.
+            del cell['الرسوم']
+    return stored
+
+
+def _figures_of(cell, entry):
+    """رسوم التشغيل الحالي، وإلا المحفوظة في الدفتر."""
+    fresh = (entry or {}).get('figures') or []
+    return fresh or cell.get('الرسوم') or []
 
 
 def to_markdown(notebook, result=None):
@@ -140,6 +189,8 @@ def to_markdown(notebook, result=None):
             lines += ['```', entry['output'].rstrip(), '```', '']
         if entry and entry['error']:
             lines += ['> خطأ: ' + entry['error'].strip().split('\n')[0], '']
+        for figure in _figures_of(cell, entry):
+            lines += [figures.to_markdown(figure), '']
     return '\n'.join(lines).rstrip() + '\n'
 
 
@@ -161,11 +212,16 @@ def to_html(notebook, result=None):
             body.append(f'<pre class="out">{html.escape(entry["output"].rstrip())}</pre>')
         if entry and entry['error']:
             body.append(f'<pre class="err">{html.escape(entry["error"].rstrip())}</pre>')
+        for figure in _figures_of(cell, entry):
+            body.append(figures.to_html(figure))
     return ('<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">'
             f'<title>{html.escape(notebook["العنوان"])}</title><style>'
             'body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;line-height:1.7}'
             'pre{background:#f4f4f4;padding:.8rem;border-radius:6px;overflow:auto}'
             '.out{background:#eef7ee}.err{background:#fdeaea}'
+            'figure.fig{margin:1rem 0;text-align:center}'
+            'figure.fig img{max-width:100%;height:auto;border:1px solid #e0e0e0;border-radius:6px}'
+            'figcaption{color:#666;font-size:.9rem;margin-top:.3rem}'
             '</style></head><body>\n' + '\n'.join(body) + '\n</body></html>\n')
 
 
@@ -220,6 +276,11 @@ def main(argv=None):
             print(str(error))
             return 2
         result = run(notebook)
+        if '--احفظ' in rest or '--save' in rest:
+            drawn = store_figures(notebook, result)
+            save(notebook, target)
+            if not as_json:
+                print(f'الرسوم اتحفظت في {target}: {drawn}')
         if as_json:
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0 if result['ok'] else 1
@@ -227,6 +288,9 @@ def main(argv=None):
             print(f'--- خلية {entry["cell"]} ---')
             if entry['output'].strip():
                 print(entry['output'].rstrip())
+            for figure in entry['figures']:
+                name = figure.get('الاسم') or 'شكل'
+                print(f'[{figure["نوع"]}: {name}]')
             if entry['error']:
                 print(entry['error'].rstrip(), file=sys.stderr)
         print()
