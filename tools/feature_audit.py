@@ -66,7 +66,7 @@ PROBES = {
  40:("file","core/figures.py",None),
  41:("file","editors/jupyter/apl_kernel/kernel.py",None),
  42:("code","core/exercises.py",r"تلميح"),
- 43:("code","core/apps/playground.py",r"دروس|lessons"),
+ 43:("file","playground/lessons.json",None),
  44:("file","core/classroom.py",None),
  45:("code","README.md",r"<!--عدد_المكتبات-->"),
  46:("code","tools/build_glossary.py",r"صفحة"),
