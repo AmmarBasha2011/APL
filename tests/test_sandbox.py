@@ -4,6 +4,7 @@ Usage:  python tests/test_sandbox.py
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -188,6 +189,72 @@ check("الرمل لسه بيمنع = 7", done.returncode == 7, (done.returncode
 done = run_cli("رمل", str(risky), "--أمان-صارم")
 text = clean(done.stdout + done.stderr)
 check("عمار رمل --أمان-صارم = 8", done.returncode == safety.UNSAFE, (done.returncode, text))
+
+# --- أذونات المكتبة (31) --------------------------------------------------------
+from core import library_permissions  # noqa: E402
+
+check("أذونات: الحقل العربي بيتقرا", library_permissions.parse({"أذونات": ["شبكة"]})[0] == {"network"})
+check("أذونات: الحقل الإنجليزي بيتقرا",
+      library_permissions.parse({"permissions": ["network", "files"]})[0] == {"network", "files"})
+check("أذونات: نص واحد بيتقبل", library_permissions.parse({"أذونات": "ملفات"})[0] == {"files"})
+check("أذونات: إذن مش مفهوم بيتقال",
+      library_permissions.parse({"أذونات": ["شبكة", "طيران"]})[1] == ["طيران"])
+check("أذونات: مكتبة من غير حقل = مفيش أذونات",
+      library_permissions.parse({"name": "x"})[0] == set())
+check("أذونات: استيراد ملف .apl مش مكتبة",
+      library_permissions.imports_of('استورد "مساعد.apl"\\n') == [])
+
+libs = work / "home" / ".apl" / "libraries"
+# مكتبات الاختبار في مجلد مؤقت: APL_LIBRARIES هو اللي بيوجّه المكتبة (وAPL_HOME
+# بيوجّه مجلد المستخدم، مش مجلد المكتبات).
+os.environ["APL_LIBRARIES"] = str(libs)
+env["APL_LIBRARIES"] = str(libs)
+
+MODULE = """NET_FUNCS = {{"{word}": "__import__('socket').create_connection"}}
+NET_PATTERN = r"(?<![\\w.\\u0600-\\u06FF])({word})\\s*\\("
+"""
+
+
+def library(name, word, permissions=None):
+    folder = libs / name
+    folder.mkdir(parents=True)
+    meta = {"name": name, "entry": f"{name}_funcs.py"}
+    if permissions is not None:
+        meta["أذونات"] = permissions
+    (folder / "apl-library.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    (folder / f"{name}_funcs.py").write_text(MODULE.format(word=word), encoding="utf-8")
+    return folder
+
+
+library("طلبات", "اتصل_بالشبكة", ["شبكة"])
+library("هادية", "اتصل_ساكت")
+
+from core.libraries import registry  # noqa: E402
+registry.refresh()
+
+total, _detail, _unknown = library_permissions.for_source('اتصل_بالشبكة(("127.0.0.1", 1))\n')
+check("أذونات: مكتبة معلنة شبكة بتدي شبكة", "network" in total, total)
+
+total, _detail, _unknown = library_permissions.for_source("اطبع 1\n")
+check("أذونات: برنامج مش بيستعمل مكتبات = مفيش أذونات", total == set(), total)
+
+total, _detail, _unknown = library_permissions.for_source("من طلبات استورد حاجة\n")
+check("أذونات: استيراد صريح بالاسم بيتقرا كمان", "network" in total, total)
+
+using_declared = program("بيستعمل_معلنة.apl", 'اتصل_بالشبكة(("127.0.0.1", 1))\n')
+using_silent = program("بيستعمل_ساكتة.apl", 'اتصل_ساكت(("127.0.0.1", 1))\n')
+
+done = run_cli("رمل", str(using_declared))
+text = clean(done.stdout + done.stderr)
+check("مكتبة معلنة شبكة: الرمل بيفتح الشبكة ويقول السبب",
+      "معلنة شبكة" in text and "الشبكة مسموحة" in text, text)
+check("مكتبة معلنة شبكة: مش بيتمنع بكود 7", done.returncode != 7, (done.returncode, text))
+
+done = run_cli("رمل", str(using_silent))
+text = clean(done.stdout + done.stderr)
+check("مكتبة مش معلنة: الشبكة بتفضل مقفولة = 7", done.returncode == 7, (done.returncode, text))
+check("مكتبة مش معلنة: الرسالة بتقول للمؤلف يعلنها",
+      "مش معلنة" in text and "أذونات" in text, text)
 
 print()
 print(f"{len(FAILURES)} فشل" if FAILURES else "كله نجح")

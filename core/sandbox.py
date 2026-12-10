@@ -40,6 +40,12 @@ HELP = """عمار شغل ملف.apl --رمل — تشغيل كود مش موث�
   --مجلد مسار                              مجلد التشغيل (الافتراضي مجلد مؤقت بيتمسح)
 
 رموز الخروج: 0 تمام، 1 خطأ في البرنامج، 7 محاولة اتمنعت، 8 فحص الأمان منع التشغيل، 124 الوقت خلص.
+
+أذونات المكتبة: مكتبة مسطّبة فيها apl-library.json بتعلن اللي محتاجاه، زي
+{"أذونات": ["شبكة"]}. لو البرنامج بيستورد مكتبة معلنة شبكة، الشبكة بتتفتح
+للتشغيل ده ويقول السبب. المكتبة اللي مش معلنة بتفضل الشبكة عليها مقفولة،
+والرسالة بتقول للمؤلف إزاي يعلنها. إعلان «ملفات» بيتسجل ويظهر في الرسالة،
+والكتابة بتفضل جوه مجلد التشغيل لكل المكتبات.
 """
 
 #: أحداث بايثون اللي بنراقبها. أي حدث منهم بيتشيك قبل ما يحصل.
@@ -197,7 +203,7 @@ def _split(items):
 
 
 def run(program, program_args=(), seconds=DEFAULT_SECONDS, memory=DEFAULT_MEMORY_MB,
-        allow_network=False, allow_write=False, work_dir=None, keep=False):
+        allow_network=False, allow_write=False, work_dir=None, keep=False, libraries=None):
     """يشغّل برنامج APL في الرمل. بيرجع (رمز الخروج, مسار مجلد التشغيل)."""
     program = Path(program).resolve()
     if not program.is_file():
@@ -224,6 +230,11 @@ def run(program, program_args=(), seconds=DEFAULT_SECONDS, memory=DEFAULT_MEMORY
         # ترجمة مخزنة جنب الملف الأصلي = كتابة بره الرمل، فبنطفي الكاش هنا.
         "APL_NO_CACHE": "1",
     }
+    # البرنامج اللي بيستورد مكتبة محتاج يشوف المكتبات المسطّبة، وإلا الاستيراد
+    # بيفشل جوه الرمل. بنمرّر مجلد المكتبات نفسه (قراءة بس) لما يكون في
+    # مكتبة مستوردة، وبنمرّره عشان أذونات المكتبة تتنفّذ.
+    if libraries:
+        env["APL_LIBRARIES"] = str(libraries)
     command = [sys.executable, "-m", "core.sandbox", "--child", "--work", str(work),
                "--home", str(home), "--memory", str(memory)]
     if allow_network:
@@ -297,8 +308,21 @@ def main(argv):
     blocked = safety.gate(source, rest[0], strict=strict)
     if blocked:
         return blocked
+    # أذونات المكتبات: مكتبة معلنة شبكة بتفتح الشبكة للتشغيل ده، واللي مش
+    # معلنة بتفضل مقفولة والرسالة بتقول للمؤلف إزاي يعلنها.
+    from core import library_permissions
+    granted, lines = library_permissions.note(source)
+    for line in lines:
+        print(line)
+    if 'network' in granted and not allow_network:
+        allow_network = True
+        print("الرمل: الشبكة مسموحة في التشغيل ده عشان مكتبة مستوردة معلنة شبكة.")
+    from core.libraries.registry import library_home
+    _total, detail, _unknown = library_permissions.for_source(source)
+    uses_libraries = any(folder is not None for folder, _g, _b in detail.values())
     code, _work = run(rest[0], rest[1:], seconds=seconds, memory=memory,
-                      allow_network=allow_network, allow_write=allow_write, work_dir=work_dir)
+                      allow_network=allow_network, allow_write=allow_write, work_dir=work_dir,
+                      libraries=library_home() if uses_libraries else None)
     if code == 0:
         print("خلص من غير مشاكل.")
     elif code == VIOLATION:

@@ -328,7 +328,10 @@ def write_library(top, out_dir, lib, title):
     (out / f'{lib}_funcs.py').write_text('\n'.join(lines) + table, encoding='utf-8')
     meta = {'name': lib, 'title': title, 'version': '0.1.0',
             'entry': f'{lib}_funcs.py', 'requires': [top], 'libraries': [],
-            'generated_from': top}
+            'generated_from': top,
+            # أذونات المكتبة: اللي محتاجاه فعلًا، والرمل بيمشي على كلامها.
+            # المكتبة اللي بتوصل لشبكة لازم تعلنها هنا، وإلا الرمل بيمنعها.
+            'أذونات': []}
     (out / 'apl-library.json').write_text(
         json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (out / 'README.md').write_text(_readme(top, lib, title, funcs, consts), encoding='utf-8')

@@ -119,5 +119,19 @@ result = subprocess.run([sys.executable, str(ROOT / "apl.py"), "مكتبة", "ح
 check("removing a symlinked entry does not delete what it points to", untouched(),
       result.stdout + result.stderr)
 
+# --- أذونات المكتبة (31) --------------------------------------------------------
+sys.path.insert(0, str(ROOT))
+from core import library_permissions  # noqa: E402
+from core import library_scaffold  # noqa: E402
+
+check("أذونات: مكتبة متولّدة بتعلن قايمة أذونات فاضية",
+      "'أذونات': []" in Path(library_scaffold.__file__).read_text(encoding="utf-8")
+      and library_permissions.parse({"أذونات": []})[0] == set())
+check("أذونات: «شبكة» و«ملفات» بس المفهومين",
+      library_permissions.parse({"أذونات": ["شبكة", "ملفات", "طيران"]}) ==
+      ({"network", "files"}, ["طيران"]))
+check("أذونات: manifest مش dict مش بيكسر حاجة",
+      library_permissions.parse(None) == (set(), []))
+
 print()
 raise SystemExit(1 if failures else 0)
