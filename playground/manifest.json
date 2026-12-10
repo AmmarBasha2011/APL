@@ -279,7 +279,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 19794
+      "bytes": 19924
     },
     {
       "path": "core/runner/patterns.py",
@@ -370,6 +370,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1085281,
-  "sha256": "91c04c6b008f54b660ca4c41d8818d41dcde01b6ca8b837b99b4d9f818aad0cb"
+  "total_bytes": 1085411,
+  "sha256": "98982c1c90cd28482f0126c569c842388867646a0ff4d98afef4171da5226195"
 }
