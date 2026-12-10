@@ -34,6 +34,7 @@
     عمار مكتبة ثغرات [اسم]    ثغرات معروفة في حزم Python اللي جت مع المكتبات
     عمار كلمة <كلمة> --الأكثر  الكلمات اللي بتسأل عنها كتير (عدّ محلي)
     عمار حزمة-بداية --مكتبة <اسم>  مجلد بداية حوالين مكتبة: تسطيب، برنامج شغال، اختبار
+    عمار أوفلاين اعمل|ركّب|عرض  حزمة مكتبات وحزمها تتركب في فصل من غير نت
 
 تثبيت المكتبة بيسطّب حزم Python اللي هي محتاجاها، وبيقولك بالظبط إيه
 اللي هيتسطّب قبل ما يبدأ. لو مش عايز استخدم --بدون-اعتمادات.
@@ -116,6 +117,7 @@ ALIASES = {
     'كلمة': 'word-help', 'word-help': 'word-help',
     'متطلبات': 'requirements', 'requirements': 'requirements',
     'حزمة-بداية': 'starter-pack', 'starter-pack': 'starter-pack',
+    'أوفلاين': 'offline', 'اوفلاين': 'offline', 'حزمة-أوفلاين': 'offline', 'offline': 'offline',
     'درس': 'lesson', 'دروس': 'lesson', 'تعلم': 'lesson', 'تعلّم': 'lesson', 'lesson': 'lesson', 'learn': 'lesson',
     # English spellings
     'run': 'run', 'check': 'check', 'transpile': 'transpile', 'repl': 'repl',
@@ -2786,6 +2788,9 @@ _SIMPLE_HELP = {
                     "  --بدون-نت     من الفهرس المحلي بس\n"
                     "  --json        النتايج JSON للسكربتات (مكتبة، كلمات مطابقة، وهدف كل كلمة)\n"
                     "من بايثون: core.wordsearch.find(\"اقرأ ملف\", 8) بيرجع قواميس"),
+    'offline': ("عمار أوفلاين اعمل <مكتبات...> [--خرج ملف] — حزمة مكتبات بلا نت للفصول\n"
+                "عمار أوفلاين ركّب <ملف> — تركيب الحزمة على جهاز من غير نت\n"
+                "عمار أوفلاين عرض <ملف> — إيه اللي جوه الحزمة"),
     'starter-pack': "عمار حزمة-بداية [مجلد] — مجلد مشروع APL جاهز (برنامج، اختبار، README)\n"
                     "عمار حزمة-بداية --مكتبة <اسم> [مجلد] — مكتبة مسطّبة، برنامج شغال من كلماتها، واختبار",
     'report': ("عمار بلاغ — بلاغ عن خطأ في APL\n"
@@ -2880,6 +2885,9 @@ def main(argv=None):
     if command == 'starter-pack':
         from core import starterpack
         return starterpack.main(argv)
+    if command == 'offline':
+        from core import offline_bundle
+        return offline_bundle.main(argv)
     if command == 'recipes':
         from core import cookbook
         return cookbook.main(argv)
