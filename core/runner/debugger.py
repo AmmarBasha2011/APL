@@ -14,12 +14,18 @@ Commands in the stepper:
     م or v         متغيرات — print the program's variables
     اطبع تعبير     p تعبير — evaluate a name or expression in the program
     توقف 12        b 12 — add a breakpoint while the program is running
+    توقف 12 لو س > 5  b 12 if س > 5 — stop on line 12 only when the condition holds
     امسح 12        d 12 — remove a breakpoint
+    راقب تعبير     w تعبير — print this expression before every step
+    امسح_راقب تعبير — stop watching it
     خ or q         خروج — stop here
 
 Breakpoints are APL line numbers, or a function name to stop inside it every
 time it is called: `عمار مصحح ملف.apl --توقف 12,20` and
-`عمار مصحح ملف.apl --توقف حساب`.
+`عمار مصحح ملف.apl --توقف حساب`. A condition on a breakpoint is evaluated in
+the program's own namespace, so it sees the program's variables. Watched
+expressions are printed with every line the stepper shows, and can also be set
+up front: `عمار مصحح ملف.apl --راقب "س, ص"`.
 """
 from __future__ import annotations
 
@@ -79,13 +85,14 @@ def _first_line_of(source_lines, name):
 
 def run(compilation, namespace: dict, interactive: bool = False,
         breakpoints=(), out=None, source: str | None = None,
-        hidden=frozenset(), name_stops=()) -> int:
+        hidden=frozenset(), name_stops=(), watch=()) -> int:
     """Run one compiled program, tracing or stepping through its APL lines."""
     out = out or sys.stdout
     filename = compilation.filename
     mapping = line_map(compilation.python)
     lines = (source if source is not None else compilation.source).split('\n')
-    stops = set(breakpoints)
+    stops = {line: None for line in breakpoints}   # سطر -> شرط أو None
+    watches = [text for text in watch if text]
     names = {name for name in name_stops if name}
     forced = set()          # frames entered through a named breakpoint
     state = {'last': None, 'continue': not interactive, 'quit': False}
@@ -93,6 +100,28 @@ def run(compilation, namespace: dict, interactive: bool = False,
     def show(apl_line: int) -> None:
         text = lines[apl_line - 1].strip() if 0 < apl_line <= len(lines) else ''
         print(f'{apl_line:>4}: {text}', file=out, flush=True)
+        for expression in watches:
+            try:
+                value = eval(expression, namespace)  # the program's own namespace
+            except NameError:
+                # عادي: المراقبة بتتحسب قبل السطر، والمتغير ممكن ميتعرّفش لسه
+                print(f'  راقب {expression}: لسه مش متعرّف', file=out, flush=True)
+            except Exception as error:
+                print(f'  راقب {expression}: مش عارف أحسبه ({error})', file=out, flush=True)
+            else:
+                print(f'  راقب {expression} = {value!r}', file=out, flush=True)
+
+    def condition_holds(apl_line: int) -> bool:
+        """الشرط بيتحسب في مساحة البرنامج نفسه، ولو وقع بنوقف ونقول السبب."""
+        condition = stops.get(apl_line)
+        if not condition:
+            return True
+        try:
+            return bool(eval(condition, namespace))
+        except Exception as error:
+            print(f'  شرط السطر {apl_line} مش عارف يتحسب ({error})، هنوقف',
+                  file=out, flush=True)
+            return True
 
     def evaluate(expression):
         try:
@@ -126,16 +155,30 @@ def run(compilation, namespace: dict, interactive: bool = False,
             if word in ('اطبع', 'p', 'ع') and rest:
                 evaluate(rest)
                 continue
-            if word in ('توقف', 'b') and rest.isdigit():
-                stops.add(int(rest))
-                print(f'  نقطة توقف على السطر {int(rest)}', file=out, flush=True)
-                continue
+            if word in ('توقف', 'b') and rest:
+                number, _, condition = rest.partition(' لو ')
+                number, condition = number.strip(), condition.strip()
+                if number.isdigit():
+                    stops[int(number)] = condition or None
+                    note = f' لو {condition}' if condition else ''
+                    print(f'  نقطة توقف على السطر {int(number)}{note}', file=out, flush=True)
+                    continue
             if word in ('امسح', 'd') and rest.isdigit():
-                stops.discard(int(rest))
+                stops.pop(int(rest), None)
                 print(f'  اتمسحت نقطة التوقف على السطر {int(rest)}', file=out, flush=True)
                 continue
+            if word in ('راقب', 'w') and rest:
+                if rest not in watches:
+                    watches.append(rest)
+                print(f'  بتراقب {rest}', file=out, flush=True)
+                continue
+            if word in ('امسح_راقب', 'unwatch') and rest:
+                if rest in watches:
+                    watches.remove(rest)
+                print(f'  مبقاش بيراقب {rest}', file=out, flush=True)
+                continue
             print('  أوامر: خطوة (Enter)، كمّل (ك)، متغيرات (م)، اطبع تعبير، '
-                  'توقف سطر، امسح سطر، خروج (خ)', file=out)
+                  'توقف سطر [لو شرط]، امسح سطر، راقب تعبير، خروج (خ)', file=out)
 
     def tracer(frame, event, arg):
         if frame.f_code.co_filename != filename:
@@ -157,7 +200,8 @@ def run(compilation, namespace: dict, interactive: bool = False,
             if entered or apl_line != state['last']:
                 state['last'] = apl_line
                 if interactive:
-                    if entered or not state['continue'] or apl_line in stops:
+                    if entered or not state['continue'] or (
+                            apl_line in stops and condition_holds(apl_line)):
                         state['continue'] = False
                         ask(apl_line)
                 else:

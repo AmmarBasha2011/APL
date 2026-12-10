@@ -93,6 +93,40 @@ def main() -> int:
     check("امسح بيشيل نقطة التوقف", "اتمسحت نقطة التوقف على السطر 5" in removed, removed)
     check("بعد المسح البرنامج بيكمّل", "5: اطبع(مربع(رقم))" not in removed and "9" in removed, removed)
 
+    # نقطة توقف بشرط: بتوقف بس لما الشرط يتحقق، والمراقبة بتتطبع كل خطوة
+    counter = work / "count.apl"
+    counter.write_text(
+        'المتغير مجموع = 0\n'
+        'لكل رقم في [1, 2, 3, 4]:\n'
+        '    مجموع = مجموع + رقم\n'
+        'اطبع(مجموع)\n', encoding="utf-8")
+    prompt = "(خطوة/كمّل/متغيرات/اطبع/توقف/امسح/خروج)"
+
+    body = "3: مجموع = مجموع + رقم"
+    plain = clean(run(["مصحح", str(counter)], stdin="ك\n").stdout)
+    check("من غير شرط مش بيقف على سطر جوه الحلقة", body not in plain, plain)
+
+    cond = clean(run(["مصحح", str(counter)],
+                     stdin="توقف 3 لو مجموع >= 3\nك\n").stdout)
+    check("توقف سطر لو شرط بيضيف الشرط",
+          "نقطة توقف على السطر 3 لو مجموع >= 3" in cond, cond)
+    check("بيوقف على السطر لما الشرط يتحقق", body in cond, cond)
+
+    never = clean(run(["مصحح", str(counter)],
+                      stdin="توقف 3 لو مجموع > 100\nك\n").stdout)
+    check("شرط مش بيتحقق مش بيوقف", body not in never and "10" in never, never)
+
+    watched = clean(run(["مصحح", str(counter)], stdin="راقب مجموع\nس\nس\n").stdout)
+    check("راقب بيطبع التعبير مع كل خطوة",
+          "راقب مجموع = 0" in watched and watched.count("راقب مجموع") >= 2, watched)
+
+    unwatched = clean(run(["مصحح", str(counter)],
+                          stdin="راقب مجموع\nامسح_راقب مجموع\nس\n").stdout)
+    check("امسح_راقب بيشيل المراقبة", "مبقاش بيراقب مجموع" in unwatched, unwatched)
+
+    upfront = clean(run(["مصحح", str(counter), "--راقب", "مجموع"], stdin="س\nس\n").stdout)
+    check("--راقب من سطر الأوامر بيشتغل", "راقب مجموع = 0" in upfront, upfront)
+
     confused = clean(run(["مصحح", str(program)], stdin="كلام غريب\nك\n").stdout)
     check("أمر مش مفهوم بيوري الأوامر", "أوامر:" in confused, confused)
 

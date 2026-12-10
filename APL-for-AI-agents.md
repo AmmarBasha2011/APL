@@ -34,6 +34,7 @@ Install: download the installer from <https://github.com/AmmarBasha2011/APL/rele
 عمار تنسيق ملف.apl [--كتابة]   format (--كتابة writes the file)
 عمار تتبع ملف.apl              print every executed line
 عمار مصحح ملف.apl              step debugger (--توقف 3,7 sets breakpoints)
+عمار مصحح ملف.apl --راقب س    same, printing س before every step
 عمار بروفايل ملف.apl           slowest lines
 عمار بناء ملف.apl [--اسم x] [--ضم مسار]   standalone executable (installed APL only)
 عمار مشروع جديد <اسم>          new project folder
