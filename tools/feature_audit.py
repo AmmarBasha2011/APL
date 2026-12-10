@@ -23,7 +23,7 @@ PARTIAL = {
 }
 REF = "origin/main"
 PROBES = {
- 1:("code","core/runner/main.py",r"ارفع"),
+ 1:("code","core/runner/transpiler.py",r'startswith\("ارفع"\)'),
  2:("code","core/runner/patterns.py",r"رؤوس"),
  3:("code","core/console_bidi.py",r"APL_DIGITS"),
  4:("code","core/runner/transpiler.py",r"استورد"),
@@ -40,8 +40,8 @@ PROBES = {
  15:("code","core/testing.py",r"حالات"),
  16:("code","core/testing.py",r"عمّال"),
  17:("code","core/testing.py",r"بديل_وهمي"),
- 18:("code","core/runner/debugger.py",r"شرط"),
- 19:("file",".github/workflows/performance.yml",None),
+ 18:("code","core/runner/debugger.py",r"def condition_holds"),
+ 19:("code",".github/workflows/performance.yml",r"--حد 20"),
  20:("file","core/runner/profiler.py",None),
  21:("file","core/crash.py",None),
  22:("file","core/runner/dap.py",None),
@@ -55,19 +55,19 @@ PROBES = {
  30:("file","core/library_scaffold.py",None),
  31:("file","core/library_permissions.py",None),
  32:("code","editors/lsp/apl_lsp.py",r"rename"),
- 33:("code","core/apps/studio.py",r"استبدال|بحث"),
+ 33:("code","core/apps/studio.py",r"def replace_everything"),
  34:("file","core/completion.py",None),
  35:("code","editors/lsp/apl_lsp.py",r"codeAction"),
  36:("file","core/frompython.py",None),
  37:("code","core/webexport.py",r'<textarea id="src"'),
- 38:("file","playground/sw.js",None),
+ 38:("code","playground/sw.js",r"caches\.open"),
  39:("code","playground/index.html",r"micropip"),
  40:("file","core/figures.py",None),
  41:("file","editors/jupyter/apl_kernel/kernel.py",None),
  42:("code","core/exercises.py",r"تلميح"),
  43:("file","playground/lessons.json",None),
  44:("file","core/classroom.py",None),
- 45:("code","README.md",r"<!--عدد_المكتبات-->"),
+ 45:("code","tools/build_doc_facts.py",r"def rewrite\("),
  46:("code","tools/build_pages_site.py",r"build_word_pages"),
  47:("code","packaging/README.md",r"winget|homebrew|AUR"),
  48:("file","core/verify_download.py",None),
@@ -113,6 +113,8 @@ merged=[r[0] for r in rows if r[3]]
 missing=[r[0] for r in rows if not r[3]]
 partial = sorted(n for n in missing if n in PARTIAL)
 unbuilt = sorted(n for n in missing if n not in PARTIAL)
+print("فحص «الملف موجود» بيثبت إن الموديول موجود، مش إنه متوصّل بأمر؛ "
+      "23 ميزة بتتفحص كده، وده حد معروف في الأداة مش عيب فيها.")
 print(f"complete {len(merged)} | partial {len(partial)} {partial} | not built {len(unbuilt)} {unbuilt}")
 for num in partial + unbuilt:
     print(f"  {num:>2} {PARTIAL.get(num, 'مش موجود على main')}")
