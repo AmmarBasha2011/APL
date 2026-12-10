@@ -2,8 +2,9 @@
 
 Run it with `apl studio` (or `عمار استوديو`), optionally with a file:
 `apl studio برنامج.apl`. F5 or Ctrl+Enter runs the code, Ctrl+S saves, Ctrl+O
-opens. A run that fails shows the Arabic error under the code and marks the
-line it points at.
+opens, Ctrl+F searches, Ctrl+H searches and replaces, Ctrl+Tab moves to the
+next open file, and Tab completes the word you are typing. A run that fails
+shows the Arabic error under the code and marks the line it points at.
 
 The editor text is the real text, not a shaped copy, so what you type is what
 is saved. On Windows and macOS Tk draws Arabic itself. On Linux Tk does not
@@ -17,6 +18,7 @@ import time
 from pathlib import Path
 
 from core.apps import common
+from core.apps import studio_edit
 
 ERROR_AT = re.compile(r"APL-\w+Error:\s*(.+?):(\d+):(\d+)")
 WORDS = None
@@ -114,8 +116,12 @@ def _editor_text_class():
     return EditorText
 
 
-def make_editor(parent, height=16):
-    """An editable code box with APL colours. Returns (frame, text widget)."""
+def make_editor(parent, height=16, words=None):
+    """An editable code box with APL colours. Returns (frame, text widget).
+
+    `words` is called for the list Tab completes from; without it Tab just
+    indents, which is what the other windows using this box want.
+    """
     import tkinter as tk
     from core.apps import gui
     P = gui.PAL
@@ -201,7 +207,23 @@ def make_editor(parent, height=16):
         return "break"
 
     text.bind("<Return>", indent)
-    text.bind("<Tab>", lambda e: (text.insert("insert", "  "), "break")[1])
+
+    def complete_word(event=None):
+        from core.apps import studio_edit
+        # Raw line, mark included, so the column matches what is on screen.
+        before = tk.Text.get(text, "insert linestart", "insert")
+        prefix = ""
+        while before and (before[-1].isalnum() or before[-1] == "_"):
+            prefix, before = before[-1] + prefix, before[:-1]
+        options = studio_edit.complete(prefix, words() if callable(words) else (words or ()))
+        if not options:
+            text.insert("insert", "  ")
+            return "break"
+        text.insert("insert", options[0][len(prefix):])
+        text.see("insert")
+        return "break"
+
+    text.bind("<Tab>", complete_word)
     return frame, text
 
 
@@ -224,40 +246,135 @@ def run_gui(argv):
     P = gui.PAL
     shell = gui.Shell(root, "استوديو APL", "اكتب كود عمار وشغّله بضغطة والأخطاء بالعربي جنبه", "APL")
     state = {"path": None, "dirty": False, "busy": False}
+    tabs = studio_edit.Tabs("")
     paths = [a for a in argv if not a.startswith("--")]
+
+    def known_words():
+        """Language words plus every name in the buffer, for Tab completion."""
+        from core.runner.interactive import KEYWORDS
+        source = text.get("1.0", "end-1c")
+        found = set(KEYWORDS)
+        for word in re.findall(r"[^\W\d]\w*", source):
+            found.add(word)
+        return sorted(found)
 
     bar = tk.Frame(shell.body, bg=P["bg"])
     bar.pack(fill="x", padx=24, pady=(16, 8))
     name = gui.Label(bar, "ملف جديد", 12, "bold", anchor="e")
-    frame, text = make_editor(shell.body, height=16)
+    tab_bar = tk.Frame(shell.body, bg=P["bg"])
+    tab_bar.pack(fill="x", padx=24)
+    frame, text = make_editor(shell.body, height=16, words=known_words)
     out_label = gui.Label(shell.body, "الناتج", 11, "bold", color=P["muted"], anchor="e")
     out = gui.Output(shell.body, height=9)
+
+    # --- بحث واستبدال (Ctrl+F / Ctrl+H) -----------------------------------
+    find_bar = tk.Frame(shell.body, bg=P["bg"])
+    hits = {"list": [], "at": -1}
+
+    def find_next():
+        needle = find_box.buffer
+        hits["list"] = studio_edit.find_all(text.get("1.0", "end-1c"), needle)
+        if not hits["list"]:
+            shell.say("مالقيتش \"%s\"" % needle if needle else "اكتب كلمة تبحث عنها")
+            return
+        hits["at"] = (hits["at"] + 1) % len(hits["list"])
+        line, start, end = hits["list"][hits["at"]]
+        text.tag_remove("sel", "1.0", "end")
+        text.tag_add("sel", "%d.%d" % (line + 1, start), "%d.%d" % (line + 1, end))
+        text.see("%d.%d" % (line + 1, start))
+        text.focus_set()
+        shell.say("نتيجة %d من %d" % (hits["at"] + 1, len(hits["list"])))
+
+    def replace_everything():
+        needle, replacement = find_box.buffer, with_box.buffer
+        new_text, count = studio_edit.replace_all(text.get("1.0", "end-1c"), needle, replacement)
+        if not count:
+            shell.say("مالقيتش \"%s\" عشان أستبدله" % needle if needle else "اكتب الكلمة اللي تتستبدل")
+            return
+        text.delete("1.0", "end")
+        text.insert("1.0", new_text)
+        text.paint()
+        changed()
+        hits["list"], hits["at"] = [], -1
+        shell.say("اتبدلت %d مرة" % count)
+
+    def show_find(focus_replace=False):
+        find_bar.pack(fill="x", padx=24, pady=(8, 0), before=frame)
+        (with_box if focus_replace else find_box).focus_set()
+        find_box.set(find_box.buffer)
+
+    def hide_find():
+        find_bar.pack_forget()
+        text.focus_set()
+        return "break"
+
+    find_box = gui.SearchBox(find_bar, "دوّر على إيه؟", lambda _text: hits.update({"list": [], "at": -1}))
+    find_box.pack(side="right", padx=(0, 8), pady=6, ipadx=4)
+    with_box = gui.SearchBox(find_bar, "بدّله بإيه؟", lambda _text: None)
+    with_box.pack(side="right", padx=(0, 8), pady=6, ipadx=4)
+    for label, command in (("التالي", find_next), ("استبدال الكل", replace_everything), ("إغلاق", hide_find)):
+        b = gui.Btn(find_bar, label, command)
+        b.pack(side="right", padx=(6, 0), pady=6)
+        shell.register(b)
 
     def title():
         shown = (Path(state["path"]).name if state["path"] else "ملف جديد") + (" *" if state["dirty"] else "")
         name.set(shown)
 
+    def draw_tabs():
+        for child in tab_bar.winfo_children():
+            child.destroy()
+        if len(tabs) < 2:
+            return
+        for position, label in enumerate(tabs.titles()):
+            here = position == tabs.current
+            b = gui.Btn(tab_bar, label, lambda p=position: switch_to(p), "accent" if here else "plain", 11)
+            b.pack(side="right", padx=(6, 0), pady=(0, 6))
+            shell.register(b)
+
+    def show_buffer():
+        """Put the selected tab's text in the editor and line the title up with it."""
+        text.delete("1.0", "end")
+        text.insert("1.0", tabs.text())
+        text.edit_reset()
+        text.paint()
+        text.edit_modified(False)
+        state["path"], state["dirty"] = tabs.path(), tabs.dirty()
+        title()
+        draw_tabs()
+
+    def switch_to(position):
+        if position == tabs.current:
+            return
+        tabs.update_text(text.get("1.0", "end-1c"))
+        tabs.select(position)
+        show_buffer()
+        shell.say("التبويب: " + tabs.titles()[tabs.current])
+
     def changed(_event=None):
         if not state["dirty"]:
             state["dirty"] = True
+            tabs.set_dirty(True)
             title()
+            draw_tabs()
 
     text.bind("<<Modified>>", lambda e: (changed(), text.edit_modified(False)))
 
     def load(path):
+        path = str(path)
+        open_already = tabs.index_of(path)
+        if open_already is not None:
+            switch_to(open_already)
+            return
         try:
             body = Path(path).read_text(encoding="utf-8")
         except OSError as error:
             shell.say("مش قادر أفتح الملف: %s" % error)
             return
-        text.delete("1.0", "end")
-        text.insert("1.0", body)
-        text.edit_reset()
-        text.paint()
-        state["path"], state["dirty"] = str(path), False
-        text.edit_modified(False)
-        title()
-        shell.say("اتفتح " + str(path))
+        tabs.update_text(text.get("1.0", "end-1c"))
+        tabs.open(path, body)
+        show_buffer()
+        shell.say("اتفتح " + path)
 
     def open_file():
         path = filedialog.askopenfilename(filetypes=[("APL", "*.apl"), ("كل الملفات", "*.*")])
@@ -276,15 +393,16 @@ def run_gui(argv):
             return save_as()
         Path(state["path"]).write_text(text.get("1.0", "end-1c"), encoding="utf-8")
         state["dirty"] = False
+        tabs.mark_saved(state["path"])
         title()
         shell.say("اتحفظ " + state["path"])
         return True
 
     def new():
-        text.delete("1.0", "end")
-        state["path"], state["dirty"] = None, False
+        tabs.update_text(text.get("1.0", "end-1c"))
+        tabs.add()
+        show_buffer()
         out.set("")
-        title()
 
     def run_code():
         if state["busy"]:
@@ -341,6 +459,10 @@ def run_gui(argv):
     root.bind("<Control-Return>", lambda e: (run_code(), "break")[1])
     root.bind("<Control-s>", lambda e: save())
     root.bind("<Control-o>", lambda e: open_file())
+    root.bind("<Control-f>", lambda e: (show_find(), "break")[1])
+    root.bind("<Control-h>", lambda e: (show_find(True), "break")[1])
+    root.bind("<Escape>", lambda e: hide_find())
+    root.bind("<Control-Tab>", lambda e: (switch_to(tabs.next()), "break")[1])
     text.insert("1.0", "# اكتب كودك هنا واضغط F5\nاطبع \"أهلاً بالعالم\"\n")
     text.paint()
     text.edit_modified(False)
@@ -351,5 +473,5 @@ def run_gui(argv):
         load(paths[0])
     if "--selftest" in argv or os.environ.get("APL_DEMO"):
         root.after(300, run_code)
-    shell.say("جاهز. F5 للتشغيل، Ctrl+S للحفظ")
+    shell.say("جاهز. F5 للتشغيل، Ctrl+S للحفظ، Ctrl+F للبحث، Ctrl+Tab للتبويب اللي بعده")
     return shell.run("--selftest" in argv)
