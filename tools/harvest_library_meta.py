@@ -109,7 +109,12 @@ def category_from(classifiers, keywords=(), title=""):
 
 
 def table_words(source: str) -> set[str]:
-    """Every Arabic word a library's word tables define (same rule as the map)."""
+    """Every Arabic word a library's word tables define.
+
+    No length cap here: the word map drops long transliterated names because
+    they say nothing a user would type, but a count of what the library defines
+    has to include them, or a whole library reads as empty.
+    """
     import ast
     try:
         tree = ast.parse(source)
@@ -126,7 +131,7 @@ def table_words(source: str) -> set[str]:
         for sub in ast.walk(node.value):
             if isinstance(sub, ast.Constant) and isinstance(sub.value, str):
                 word = sub.value.strip()
-                if word and HAS_ARABIC.search(word) and "." not in word and len(word) <= 40:
+                if word and HAS_ARABIC.search(word) and "." not in word:
                     words.add(word)
     return words
 
@@ -304,8 +309,15 @@ def harvest_one(name, meta, limiter_raw, etags, cache):
                          or meta.get("github_license") or None)
     record["package"] = manifest_data.get("package") or None
     record["keywords"] = [str(word) for word in (manifest_data.get("keywords") or [])][:12]
-    source = raw_text(RAW.format(repo=repo, path=f"{name}_funcs.py"),
-                      limiter_raw, etags, cache)
+    # The word tables are not always named after the catalog entry: the
+    # manifest's `entry` says the file name, and a few repos only differ by
+    # case. Try each, in that order, instead of reporting no words.
+    candidates = [manifest_data.get("entry"), f"{name}_funcs.py", f"{name.lower()}_funcs.py"]
+    source = None
+    for path in dict.fromkeys(c for c in candidates if c):
+        source = raw_text(RAW.format(repo=repo, path=path), limiter_raw, etags, cache)
+        if source:
+            break
     record["words"] = count_words(source) if source else None
     record["words_plain"] = count_plain_words(source) if source else None
     classifiers = pypi_classifiers(record["package"], limiter_raw, etags, cache)
@@ -327,6 +339,10 @@ def main(argv=None):
     parser.add_argument("--raw-rate", type=float, default=8.0, help="file reads per second")
     parser.add_argument("--workers", type=int, default=6, help="libraries read at once")
     parser.add_argument("--out", default=str(TARGET))
+    parser.add_argument("--recount", action="store_true",
+                        help="re-read only the word tables and update the word counts")
+    parser.add_argument("--missing-only", action="store_true",
+                        help="re-read only the rows whose word count is still unknown")
     parser.add_argument("--categories-only", action="store_true",
                         help="recompute the category column from PyPI, without re-reading the repos")
     args = parser.parse_args(argv)
@@ -339,6 +355,9 @@ def main(argv=None):
     etags = load_json(ETAGS, {})
     cache = {}
     todo = [entry for entry in catalog if args.refresh or entry["name"] not in result]
+    if args.missing_only:
+        todo = [entry for entry in catalog
+                if not (result.get(entry["name"]) or {}).get("words")]
     print(f"{len(catalog)} in the catalog, {len(todo)} to read, {len(result)} already there")
 
     if args.categories_only:
@@ -371,6 +390,46 @@ def main(argv=None):
         save_json(target, result)
         save_json(ETAGS, etags)
         print(f"rewrote the category of {done} libraries")
+        return 0
+
+    if args.recount:
+        rows = [entry for entry in catalog if entry["name"] in result]
+        limiter = Limiter(args.raw_rate)
+        done = 0
+
+        def recount(entry):
+            name, repo = entry["name"], entry["repo"]
+            row = result[name]
+            source = None
+            for path in dict.fromkeys([f"{name}_funcs.py", f"{name.lower()}_funcs.py"]):
+                source = raw_text(RAW.format(repo=repo, path=path), limiter, etags, cache,
+                                  keep=False)
+                if source:
+                    break
+            if source is None:
+                manifest = raw_text(RAW.format(repo=repo, path="apl-library.json"),
+                                    limiter, etags, cache, keep=False)
+                try:
+                    entry_name = json.loads(manifest or "{}").get("entry")
+                except ValueError:
+                    entry_name = None
+                if entry_name:
+                    source = raw_text(RAW.format(repo=repo, path=entry_name),
+                                      limiter, etags, cache, keep=False)
+            if source is not None:
+                row["words"] = count_words(source)
+                row["words_plain"] = count_plain_words(source)
+            return name
+
+        with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+            for _ in pool.map(recount, rows):
+                done += 1
+                if done % 500 == 0:
+                    save_json(target, result)
+                    print(f"  {done}/{len(rows)}")
+        save_json(target, result)
+        save_json(ETAGS, etags)
+        print(f"recounted {done} libraries")
         return 0
 
     token = _token()
