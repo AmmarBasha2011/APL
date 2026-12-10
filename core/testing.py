@@ -13,6 +13,7 @@
     حالات(دالة, صفوف, أسماء=None)  اختبار بمعاملات: الدالة بتتنادى مرة لكل صف، وكل صف بيتحسب اختبار
 """
 import json
+import os
 import signal
 import sys
 import threading
@@ -293,6 +294,91 @@ def run_file(path: Path, verbose=False, out=print, pattern=None, timeout=DEFAULT
     return passed, failed, records
 
 
+#: أقصى عدد عمليات متوازية، عشان تشغيل 200 ملف ما يفتحش 200 عملية مرة واحدة.
+MAX_WORKERS = 8
+
+#: التشغيل المتوازي بيتفعّل بـ--عمّال. الافتراضي لسه ملف ورا ملف: اتنين من
+#: ملفات اختبار المبتدئ ممكن يكتبوا نفس الملف المؤقت أو يفتحوا نفس المنفذ،
+#: والتشغيل المتوازي بيحوّل ده لفشل متقطّع مش مفهوم. بعد ما نسمع من مستخدمين
+#: حقيقيين، الافتراضي بيتقلب.
+DEFAULT_WORKERS = 1
+
+
+def default_workers(count, workers=None):
+    """عدد العمليات: اللي المستخدم طلبه، أو الافتراضي التسلسلي.
+
+    مش بنحدّه بعدد الأنوية: الجهاز اللي بيقول نواة واحدة (حاويات كثيرة كده)
+    لسه بيستفيد من التوازي في الاختبارات اللي بتستنى شبكة أو ملفات، والمستخدم
+    اللي طلب رقم بياخده.
+    """
+    if workers is None:
+        workers = DEFAULT_WORKERS
+    if workers <= 1 or count <= 1:
+        return 1
+    return max(1, min(workers, count, MAX_WORKERS))
+
+
+def _run_one(payload):
+    """عملية فرعية: تشغّل ملف واحد وترجّع سطور تقريره مع سجلاته.
+
+    الدالة على مستوى الوحدة عشان تتبعت للعملية الفرعية (pickling)، والسطور
+    بترجع بدل ما تتطبع عشان الترتيب يفضل زي الترتيب التسلسلي.
+    """
+    path_str, verbose, pattern, timeout = payload
+    lines = []
+    start = time.perf_counter()
+    passed, failed, records = run_file(Path(path_str), verbose=verbose,
+                                       pattern=pattern, out=lines.append,
+                                       timeout=timeout)
+    elapsed_ms = (time.perf_counter() - start) * 1000
+    return path_str, passed, failed, records, lines, elapsed_ms
+
+
+def run_files(files, workers=None, verbose=False, pattern=None,
+              timeout=DEFAULT_TIMEOUT, out=print):
+    """يشغّل ملفات الاختبار، على عمليات متوازية لما workers > 1.
+
+    بيرجّع [(المسار, نجح, فشل, السجلات, مدة الملف بالمللي)] بنفس ترتيب `files`،
+    فالتقرير في التشغيل المتوازي بيطلع بنفس شكل التشغيل التسلسلي بالحرف.
+    """
+    files = list(files)
+    workers = default_workers(len(files), workers)
+    if workers <= 1 or len(files) <= 1:
+        results = []
+        for file in files:
+            start = time.perf_counter()
+            passed, failed, records = run_file(file, verbose=verbose, pattern=pattern,
+                                               out=out, timeout=timeout)
+            results.append((str(file), passed, failed, records,
+                            (time.perf_counter() - start) * 1000))
+        return results
+    payloads = [(str(file), verbose, pattern, timeout) for file in files]
+    outcomes = None
+    try:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            outcomes = list(pool.map(_run_one, payloads))
+    except Exception as error:
+        # مفيش عمليات متوازية في البيئة دي (أو الـpickling اتمنع): بنكمّل تسلسل.
+        out(f'تنبيه: التشغيل المتوازي مش متاح ({type(error).__name__})، هنكمّل ملف ورا ملف')
+        outcomes = None
+    if outcomes is None:
+        results = []
+        for file in files:
+            start = time.perf_counter()
+            passed, failed, records = run_file(file, verbose=verbose, pattern=pattern,
+                                               out=out, timeout=timeout)
+            results.append((str(file), passed, failed, records,
+                            (time.perf_counter() - start) * 1000))
+        return results
+    results = []
+    for path_str, passed, failed, records, lines, elapsed_ms in outcomes:
+        for line in lines:
+            out(line)
+        results.append((path_str, passed, failed, records, elapsed_ms))
+    return results
+
+
 def main(args):
     """عمار اختبار [مسار] [--تفصيل] [--json] [--مرشح نص] [--مهلة ثواني]"""
     verbose = any(a in ('-v', '--تفصيل', '--verbose') for a in args)
@@ -327,6 +413,26 @@ def main(args):
                 return 2
             args = [a for at, a in enumerate(args)
                     if at != index and not (at == index + 1 and value)]
+    workers = None
+    for flag in ('--عمّال', '--workers'):
+        if flag in args:
+            index = args.index(flag)
+            value = args[index + 1] if index + 1 < len(args) else ''
+            if value and not value.startswith('-'):
+                try:
+                    workers = int(value)
+                except ValueError:
+                    print(f'عدد عمّال مش مفهوم: {value}. مثال: --عمّال 4', file=sys.stderr)
+                    return 2
+                if workers < 1:
+                    print(f'عدد العمّال لازم يكون 1 أو أكتر: {value}', file=sys.stderr)
+                    return 2
+                args = [a for at, a in enumerate(args)
+                        if at != index and not (at == index + 1 and value)]
+            else:
+                # --عمّال من غير رقم: عدد أنوية الجهاز (بحد أقصى MAX_WORKERS)
+                workers = MAX_WORKERS
+                args = [a for a in args if a != flag]
     pattern = None
     for flag in ('--مرشح', '--filter', '--name'):
         if flag in args:
@@ -352,9 +458,10 @@ def main(args):
     slowest = (-1.0, '')
     # في وضع --json المخرَج لازم يفضل JSON صافي، فالتفاصيل بتتكتب على stderr.
     sink = (lambda text='': print(text, file=sys.stderr)) if as_json else print
-    for file in files:
-        p, f, records = run_file(file, verbose=verbose, pattern=pattern, out=sink,
-                                 timeout=timeout)
+    results = run_files(files, workers=workers, verbose=verbose, pattern=pattern,
+                        out=sink, timeout=timeout)
+    serial_ms = sum(entry[4] for entry in results)
+    for file, p, f, records, _ms in results:
         total_pass += p
         total_fail += f
         skipped = sum(1 for r in records if r['status'] == 'skipped')
@@ -368,6 +475,13 @@ def main(args):
             if record['ms'] > slowest[0]:
                 slowest = (record['ms'], record['name'])
     elapsed = time.perf_counter() - started_at
+    used_workers = default_workers(len(files), workers)
+    if used_workers > 1 and len(files) > 1:
+        # المكسب = مجموع وقت الملفات لواحدها / الوقت اللي التشغيل خده فعلاً.
+        gained = (serial_ms / 1000) / elapsed if elapsed > 0 else 0
+        print(f'متوازي: {len(files)} ملف على {used_workers} عمليات في {elapsed:.1f} ثانية، '
+              f'تسلسلي كان هياخد {serial_ms / 1000:.1f} ثانية (أسرع {gained:.1f}×)',
+              file=sys.stderr if as_json else sys.stdout)
     if junit_path or html_path:
         from core import testreports
         for target, render in ((junit_path, testreports.junit_xml),

@@ -286,7 +286,7 @@ Another APL file in the same project: `استورد "مساعد.apl"`. This brin
 8. **Words from a library that is not installed.** The error says which library owns the word and prints the install command. Install it with `عمار مكتبة تحميل <اسم>`.
 9. **Forgetting the colon** after `لو`, `لكل`, `طالما`, `دالة`, `صنف`, `حاول`, `امسك`, `أخيراً`, `والا`.
 10. **Mixed tabs and spaces.** Use 4 spaces. `عمار فحص` warns about tabs and trailing spaces.
-11. **`ادخل` in unattended runs** hangs waiting for stdin. Inside `عمار اختبار` the per-test cap (30s by default, `--مهلة`) turns that hang into a failed test instead of a stuck CI job. `عمار اختبار --junit` writes test-results.xml (JUnit, for GitHub Actions and any CI reader) and `--html` writes a single self-contained Arabic page with every test and its status.
+11. **`ادخل` in unattended runs** hangs waiting for stdin. Inside `عمار اختبار` the per-test cap (30s by default, `--مهلة`) turns that hang into a failed test instead of a stuck CI job. `عمار اختبار --junit` writes test-results.xml (JUnit, for GitHub Actions and any CI reader) and `--html` writes a single self-contained Arabic page with every test and its status. Parallel runs are opt-in for now: `--عمّال` (or `--عمّال عدد`) runs the files on parallel processes, up to 8, and the report keeps the file order; it becomes the default after a release. Without the flag files run one after another, so two tests that share a temp file or a port cannot race.
 12. Case: the interpreter is case-sensitive; Arabic has no case, so `اطبع` is the only spelling.
 
 When you get a syntax error, the message shows the line, a caret, and often `هل تقصد: ...؟` (did you mean) with the closest known word. Believe it, then fix the word.
