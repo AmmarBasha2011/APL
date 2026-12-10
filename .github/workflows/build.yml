@@ -69,8 +69,10 @@ jobs:
           path: docs-src
 
       - name: تثبيت أدوات البناء
+        # مثبّتة على الإصدارات اللي بتبني أخضر دلوقتي: المثبّتات تطلع زي بعضها
+        # كل مرة، وترقية الأداة تبقى تغيير مقصود مش حاجة بتحصل لوحدها.
         run: |
-          python -m pip install --upgrade pip pyinstaller tzdata
+          python -m pip install "pip==26.3.1" "pyinstaller==6.22.3" "tzdata==2026.6"
 
       - name: رقم الإصدار داخل الملف التنفيذي
         shell: bash
@@ -200,7 +202,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          choco install innosetup -y --no-progress
+          # نفس الفكرة: Inno Setup بنسخة مثبّتة بدل آخر نسخة.
+          choco install innosetup --version=6.7.1 -y --no-progress
           mkdir -p package/icons installer
           for d in assets/icons/*/; do n=$(basename "$d"); [ -f "$d/$n.ico" ] && cp "$d/$n.ico" "package/icons/$n.ico"; done
           export MSYS_NO_PATHCONV=1
