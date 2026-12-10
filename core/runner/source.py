@@ -10,6 +10,20 @@ MARKER = re.compile(r"^\s*# apl-source:(\d+)\s*$")
 # "أهلاً {الاسم}" and expects the value, not the braces.
 _INTERPOLATION = re.compile(r"(?<!\{)\{([^\W\d]\w*)\}(?!\})", re.UNICODE)
 
+# The same placeholder with a format spec, so "{س:>5}" sets the width and the
+# alignment inside a plain string, with no f in front of it. The spec is ASCII
+# only and has to hold a real format character: Arabic prose after a colon
+# ("{ملاحظة: مهم}") and a quoted key ("{\"a\": 1}") stay ordinary text.
+_NAME = r"[^\W\d]\w*(?:\.[^\W\d]\w*)*"
+_FORMAT_SPEC = (r"(?:[<>=^+\- 0-9#_,.%]*[<>=^+\-0-9#,.%][<>=^+\- 0-9#_,.%]*"
+                r"|[bcdeEfFgGnosxX])")
+_FORMAT_INTERPOLATION = re.compile(
+    r"(?<!\{)\{" + _NAME + r":" + _FORMAT_SPEC + r"\}(?!\})", re.UNICODE)
+# Either kind of placeholder, in one pass over a promoted literal.
+_PLACEHOLDER = re.compile(
+    r"(?<!\{)(?:\{" + _NAME + r"\}|\{" + _NAME + r":" + _FORMAT_SPEC + r"\})(?!\})",
+    re.UNICODE)
+
 
 def _wants_interpolation(literal_prefix, literal):
     """True when a plain literal holds a {identifier} placeholder."""
@@ -20,6 +34,40 @@ def _wants_interpolation(literal_prefix, literal):
         return False
     body = literal[1:-1] if len(literal) > 1 else ''
     return bool(_INTERPOLATION.search(body))
+
+
+def _escape_stray_braces(body):
+    """Double the braces of a body that are not placeholders."""
+    out, pos = [], 0
+    for match in _PLACEHOLDER.finditer(body):
+        out.append(body[pos:match.start()].replace('{', '{{').replace('}', '}}'))
+        out.append(match.group(0))
+        pos = match.end()
+    out.append(body[pos:].replace('{', '{{').replace('}', '}}'))
+    return ''.join(out)
+
+
+def _promote_for_format(literal_prefix, literal):
+    """Rebuild a plain literal as a formatted one when it holds a format spec.
+
+    A literal promoted for a format spec keeps every other brace as text, so
+    JSON pasted into the same string still prints as it was typed. Returns
+    None when the literal holds no format placeholder.
+    """
+    if literal_prefix or len(literal) < 3:
+        return None
+    quote = literal[0]
+    if quote not in "\"'":
+        return None
+    if len(literal) > 5 and literal[:3] in ('"""', "'''"):
+        body = literal[3:-3]
+        if not _FORMAT_INTERPOLATION.search(body):
+            return None
+        return quote * 3 + body + quote * 3
+    body = literal[1:-1]
+    if not _FORMAT_INTERPOLATION.search(body):
+        return None
+    return quote + _escape_stray_braces(body) + quote
 
 
 # Escapes a string literal may use: \n \r \t \\ \" \' \0, and \x \u \U \N{...}.
@@ -149,7 +197,11 @@ def protect(source):
                 out = [joined]
             key = prefix + str(len(values)) + '_END_'
             literal = source[i:j]
-            if _wants_interpolation(literal_prefix, literal):
+            formatted = _promote_for_format(literal_prefix, literal)
+            if formatted is not None:
+                literal_prefix = 'f'
+                literal = formatted
+            elif _wants_interpolation(literal_prefix, literal):
                 literal_prefix = 'f'
             if literal_prefix.lower() in ("r", "b"):
                 # raw and bytes literals keep Python's own rules
