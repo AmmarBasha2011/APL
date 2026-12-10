@@ -75,7 +75,11 @@
     },
     {
       "path": "core/apps/studio.py",
-      "bytes": 13187
+      "bytes": 18453
+    },
+    {
+      "path": "core/apps/studio_edit.py",
+      "bytes": 6613
     },
     {
       "path": "core/apps/terminal.py",
@@ -410,6 +414,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1213106,
-  "sha256": "9ab541374293dc8bf747c3838c2e81edf5d93b8f0f28787e746b86159198482e"
+  "total_bytes": 1224985,
+  "sha256": "32ba4b2b3e9b5e73541f4e655ab5177c633ba5490759e8f8daf357f5a691ee1d"
 }

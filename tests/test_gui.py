@@ -153,4 +153,50 @@ if gui.tk is not None and (os.environ.get("DISPLAY") or sys.platform in ("win32"
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
         check("window opens: " + app, done.returncode == 0, done.stdout.decode("utf-8", "replace")[-300:])
 
+# --- محرّر الاستوديو: بحث واستبدال وتبويبات وإكمال (33) ------------------------
+from core.apps import studio_edit as edit  # noqa: E402
+
+DOC = "اطبع س\nس = س + 1\nاطبع س\n"
+check("search finds every occurrence", edit.find_all(DOC, "س") == [(0, 5, 6), (1, 0, 1), (1, 4, 5), (2, 5, 6)],
+      edit.find_all(DOC, "س"))
+check("search is case-insensitive by default", len(edit.find_all("Print print PRINT", "print")) == 3)
+check("search can be case-sensitive",
+      edit.find_all("Print print PRINT", "print", match_case=True) == [(0, 6, 11)])
+check("search with an empty needle finds nothing", edit.find_all(DOC, "") == [])
+
+new_text, count = edit.replace_all(DOC, "اطبع", "قول")
+check("replace counts what it changed", count == 2, count)
+check("replace rewrote the text", new_text == "قول س\nس = س + 1\nقول س\n", new_text)
+check("replace with an empty needle changes nothing", edit.replace_all(DOC, "", "x") == (DOC, 0))
+check("replace honours case sensitivity",
+      edit.replace_all("Print print", "print", "x", match_case=True) == ("Print x", 1))
+
+check("word under the cursor", edit.word_at("اطبع عدد_كبير", 0, 8) == "عدد_كبير", edit.word_at("اطبع عدد_كبير", 0, 8))
+check("word just after the cursor", edit.word_at("اطبع عدد_كبير", 0, 11) == "عدد_كبير")
+
+WORDS = ["اطبع", "اطبع_سطر", "مطبوعة", "احسب", "حساب"]
+check("completion waits for two characters", edit.complete("ا", WORDS) == [])
+check("completion puts prefix matches first", edit.complete("اطب", WORDS)[:2] == ["اطبع", "اطبع_سطر"],
+      edit.complete("اطب", WORDS))
+check("completion also offers words that contain it", "مطبوعة" in edit.complete("طب", WORDS),
+      edit.complete("طب", WORDS))
+check("completion skips the word itself", edit.complete("احسب", WORDS) == [], edit.complete("احسب", WORDS))
+check("completion respects the limit", len(edit.complete("ا", WORDS + ["ا" + str(n) for n in range(50)], 5)) <= 5)
+
+tabs = edit.Tabs("اطبع 1\n")
+check("one tab at the start", len(tabs) == 1 and tabs.titles() == ["ملف جديد"])
+tabs.set_text("اطبع 2\n")
+check("editing marks the tab dirty", tabs.dirty() and tabs.titles() == ["ملف جديد *"], tabs.titles())
+check("a dirty tab is not closed silently", tabs.close(0) is False)
+tabs.mark_saved("/tmp/أ.apl")
+check("saving clears the dirty mark", tabs.dirty() is False and tabs.titles() == ["أ.apl"], tabs.titles())
+tabs.open("/tmp/ب.apl", "اطبع 3\n")
+check("opening a file adds a tab and selects it", len(tabs) == 2 and tabs.path() == "/tmp/ب.apl")
+tabs.open("/tmp/أ.apl", "نص تاني")
+check("opening an open file selects it instead of duplicating",
+      len(tabs) == 2 and tabs.path() == "/tmp/أ.apl" and tabs.text() == "اطبع 2\n", tabs.titles())
+check("next cycles through tabs", tabs.next() == 1 and tabs.path() == "/tmp/ب.apl")
+check("closing the last tab leaves an empty one",
+      edit.Tabs("x").close(0) is True and len(edit.Tabs("x")) == 1)
+
 sys.exit(1 if failures else 0)
