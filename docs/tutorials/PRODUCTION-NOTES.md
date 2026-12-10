@@ -1,0 +1,90 @@
+# APL in a minute — production notes (episodes 5-8)
+
+Production notes for the video series, written so episode 9 can be made without working
+anything out again.
+
+## What exists
+
+- Builder: `build.py` next to this file (one file, episodes defined in an `EPS` list at the
+  top). Source snippets: `code/ep5-8.apl`. Rendered finals: `final/APL-in-a-minute-ep5..8.mp4`.
+- The builder renders PNG frames with PIL, adds the Arabic voice, and concatenates the
+  scenes with ffmpeg. It also runs every snippet with the real APL interpreter and pastes
+  the real output into the "run" scene, so no episode shows output the language does not
+  print.
+- Episodes 1-4 (5 Dec) used the same renderer, palette and scene grammar, and that renderer
+  was reused unchanged for 5-8.
+
+## Style constants (do not drift)
+
+| Thing | Value |
+| --- | --- |
+| Canvas | 1080x1920, 30 fps, h264 High, yuv420p, AAC mono 24 kHz |
+| Duration | 37-42 s per episode (eps 5-8: 38.0 / 37.7 / 39.8 / 41.2 s) |
+| Background | vertical gradient `#0F3A2B` -> `#06110D` |
+| Cards | `#0F2A1F`, borders `#1D3D30` |
+| Accent | `#3DDC97` (green), ink `#EAF6F0`, muted `#8FB0A2`, dark `#04150E` |
+| Fonts | DejaVuSans-Bold / DejaVuSans (`/usr/share/fonts/truetype/dejavu/`) |
+| Voice | Arabic neural voice `ar-EG-ShakirNeural`, no rate change |
+| Header pill | `تعلّم APL في دقيقة · حلقة N` |
+| Scenes | title, concept, code card (with a filename label), real-output card, outro |
+| Outro | the GitHub link and "جرّب بنفسك" |
+
+Synthesis occasionally drops a connection and has to be retried; run two at a time at most.
+
+## Uploading to YouTube Studio
+
+1. Sign in is saved for `studio.youtube.com`, channel `UCy_14n8n1vIPfGAVBLVI11g` (@inexteam).
+2. Open a **fresh** upload dialog: Create -> Upload videos.
+3. **The first attempt always fails.** The dialog shows a red
+   "File unreadable — Your file could not be found or read" banner. This is not the file:
+   every episode was checked with ffprobe and a full decode, all clean, all the same
+   structure as an episode that had already uploaded fine.
+4. **Putting the same file in again, in the same dialog, is the fix.** The dialog takes it,
+   the title fills in from the filename, and the video preview appears with a real duration.
+   Retrying inside a dialog that has already failed once does not help, and re-encoding with
+   the faststart flag made no difference.
+5. **The red "File unreadable" banner can stay on screen while the upload is completely
+   fine.** Judge by "Video upload complete", the player preview and the Content list, never
+   by the banner.
+6. **Mouse clicks inside the dialog can be swallowed** (they land on the scrim behind it) and
+   the footer buttons do not show up in the page's accessibility tree. Drive the dialog with
+   direct DOM clicks on its buttons, and use the accessibility tree only to locate the text
+   fields.
+
+## Per-upload checklist
+
+1. Title (Arabic, `<topic> في APL: <benefit>`), description with the playground link, the
+   repo link and `#APL #برمجة_بالعربي #بايثون #Shorts`.
+2. Audience: leave "not made for kids" (the channel default), then read it back.
+3. Details -> Show more -> AI use -> **Yes**. Needed because the voice is synthetic. Read it
+   back after a reload.
+4. Playlist: none. Episodes 1-4 are in no playlist and the playlist question is still open,
+   so adding one would change the series.
+5. Next three times -> Visibility: Public + Schedule, `12:00 PM`, time zone GMT+0200 (Cairo).
+   The date is a dropdown; open it and click the day.
+6. Click Schedule. The "Video scheduled" confirmation gives the short link.
+
+## Read-back that was actually done
+
+After a reload on `/video/<id>/edit`: the title, "not made for kids", and AI use = Yes.
+The Content list shows the scheduled date, and the confirmation dialog gives the exact time.
+
+## Episode map
+
+| Ep | Lesson | Video id | Publishes |
+| --- | --- | --- | --- |
+| 1 | أول برنامج | GPjxLnjtHds | 6 Dec 12:00 |
+| 2 | المتغيرات | uM0wM3O3flg | 7 Dec 12:00 |
+| 3 | الشروط | ZexZ4do95FM | 8 Dec 12:00 |
+| 4 | التكرار | OAplFCtgQQw | 9 Dec 12:00 |
+| 5 | القوائم والقواميس | b5TorK5QwIg | 11 Dec 12:00 |
+| 6 | الدوال | ZOK7g1G-SNI | 12 Dec 12:00 |
+| 7 | الأخطاء | ol9d_z7P1pA | 13 Dec 12:00 |
+| 8 | الأصناف | fYOlKSc42aw | 14 Dec 12:00 |
+
+## Open items
+
+- Lessons 9-25 are planned but not built; see `LESSON-PLAN.md`. The plan is reviewed before
+  anything is built.
+- The series is 25 lessons, one per day at 12:00 Cairo, so lesson 25 lands 31 Dec 2026.
+- Budget 6-8 minutes per episode for the upload and the read-back.
