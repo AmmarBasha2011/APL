@@ -82,7 +82,7 @@ def library_word_owner(name):
 
 def diagnostic(error, compilation=None, source='', filename='<apl>'):
     import difflib
-    from core.runner.errors import describe, fix_hint
+    from core.runner.errors import code_for, describe, fix_hint
     line, column = 1, 1
     if compilation:
         source, filename = compilation.source, compilation.filename
@@ -108,6 +108,12 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         elif owner:
             hint = (f"الحل: «{error.name}» كلمة من مكتبة {owner[0]}، وبتتنادى زي الدالة: "
                     f"{error.name}(...). الحل هنا إنك تناديها بأقواس أو تسند ناتج النداء لمتغير.")
+    try:
+        from core import error_counts
+        error_counts.bump(code_for(error))
+    except Exception:
+        # مقصود: عدّ الأخطاء مش مهم للدرجة اللي تمنع طباعة الخطأ نفسه.
+        pass
     text = f'APL-{type(error).__name__}: {filename}:{line}:{column}\n{describe(error)}\n'
     if hint:
         text += hint + '\n'

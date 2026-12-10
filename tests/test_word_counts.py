@@ -28,10 +28,11 @@ base = Path(tempfile.mkdtemp(prefix="apl-counts-"))
 home = base / "home"
 env = {**os.environ, "APL_HOME": str(home), "HOME": str(home), "USERPROFILE": str(home),
        "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
-for key in ("APL_LIBRARIES", "APL_WORD_COUNTS"):
+for key in ("APL_LIBRARIES", "APL_WORD_COUNTS", "APL_ERROR_COUNTS"):
     env.pop(key, None)
 os.environ.update({"APL_HOME": str(home), "HOME": str(home), "USERPROFILE": str(home)})
 os.environ.pop("APL_WORD_COUNTS", None)
+os.environ.pop("APL_ERROR_COUNTS", None)
 
 # --- الوحدة نفسها
 check("the counter starts at zero", word_counts.count("جدول") == 0)
@@ -92,6 +93,63 @@ done = subprocess.run([sys.executable, str(ROOT / "apl.py"), "كلمة", "--ال
                       capture_output=True, text=True, encoding="utf-8", env=env_empty, timeout=100)
 text = clean(done.stdout + done.stderr)
 check("an empty counter says so", "مفيش عدّ لسه" in text, text)
+
+# --- عدّ الأخطاء (feature 8): نفس الفكرة، ملف تاني على الجهاز ---
+from core import error_counts  # noqa: E402
+
+errors_home = base / "errhome"
+env_errors = dict(env, APL_HOME=str(errors_home), HOME=str(errors_home), USERPROFILE=str(errors_home))
+env_errors.pop("APL_ERROR_COUNTS", None)
+os.environ["APL_HOME"] = str(errors_home)
+os.environ["HOME"] = str(errors_home)
+os.environ.pop("APL_ERROR_COUNTS", None)
+
+check("the error counter starts empty", error_counts.load() == {}, error_counts.load())
+check("bump counts a code", error_counts.bump("APL-E001") == 1)
+check("bump counts it again", error_counts.bump("apl-e001") == 2)
+check("another code is counted on its own", error_counts.bump("APL-E002") == 1)
+check("the error file lives under APL_HOME", str(errors_home) in str(error_counts.path()),
+      error_counts.path())
+check("error top sorts by count", error_counts.top()[0] == ("APL-E001", 2), error_counts.top())
+check("the error counter names the code", "القسمة على صفر" in error_counts.name_of("APL-E001"),
+      error_counts.name_of("APL-E001"))
+error_counts.path().write_text("{مش JSON", encoding="utf-8")
+check("a broken error counter file is ignored", error_counts.load() == {}, error_counts.load())
+error_counts.path().unlink(missing_ok=True)
+
+# خمس تشغيلات فيها أخطاء: تلاتة فهرس، اتنين قسمة على صفر
+crash_index = base / "index.apl"
+crash_index.write_text("المتغير ل = [1]\nاطبع(ل[4])\n", encoding="utf-8")
+crash_zero = base / "zero.apl"
+crash_zero.write_text("المتغير س = 0\nاطبع(10 / س)\n", encoding="utf-8")
+for program, times in ((crash_index, 3), (crash_zero, 2)):
+    for _ in range(times):
+        subprocess.run([sys.executable, str(ROOT / "apl.py"), str(program)],
+                       capture_output=True, text=True, encoding="utf-8", env=env_errors, timeout=100)
+stored = json.loads(error_counts.path().read_text(encoding="utf-8"))
+check("five crashed runs are counted by code", stored == {"APL-E001": 2, "APL-E002": 3}, stored)
+
+def run_errors(*args):
+    done = subprocess.run([sys.executable, str(ROOT / "apl.py"), *args],
+                          capture_output=True, text=True, encoding="utf-8", env=env_errors, timeout=120)
+    return done.returncode, clean(done.stdout + done.stderr)
+
+
+code, text = run_errors("شرح-خطأ", "--الأكثر")
+first = text.splitlines()[1] if len(text.splitlines()) > 1 else ""
+check("شرح-خطأ --الأكثر ranks the errors by count",
+      code == 0 and "APL-E002" in first and "3" in first, (code, text))
+check("the error list is ordered, the rarer one comes second",
+      "APL-E001" in text and text.index("APL-E002") < text.index("APL-E001"), text)
+check("the error list says the count is local", "مش بيطلع" in text, text)
+check("the error list says how to read the code", "شرح-خطأ APL-E002" in text, text)
+
+empty_errors = dict(env_errors, APL_HOME=str(base / "noerrs"), HOME=str(base / "noerrs"),
+                    USERPROFILE=str(base / "noerrs"))
+done = subprocess.run([sys.executable, str(ROOT / "apl.py"), "شرح-خطأ", "--الأكثر"],
+                      capture_output=True, text=True, encoding="utf-8", env=empty_errors, timeout=100)
+text = clean(done.stdout + done.stderr)
+check("an empty error counter says so", "مفيش أخطاء" in text, text)
 
 if FAILS:
     print("\nFAILED: " + ", ".join(FAILS))
