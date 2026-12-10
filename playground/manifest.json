@@ -99,7 +99,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 129779
+      "bytes": 135938
     },
     {
       "path": "core/console_bidi.py",
@@ -210,6 +210,10 @@
       "bytes": 4239
     },
     {
+      "path": "core/project_lock.py",
+      "bytes": 3280
+    },
+    {
       "path": "core/projectgen.py",
       "bytes": 8546
     },
@@ -283,7 +287,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 20228
+      "bytes": 20555
     },
     {
       "path": "core/runner/patterns.py",
@@ -378,6 +382,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1115488,
-  "sha256": "25cce6e6c5dbbf5295c11c2939e268b1d0c2cf3407965dc1aa8f71a54dfffe0c"
+  "total_bytes": 1125254,
+  "sha256": "df1c6b349fac76e85f1fa0554e009dde5046dc52daa431e4314c2ea7ed2e62f3"
 }
