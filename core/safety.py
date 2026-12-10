@@ -121,6 +121,15 @@ def helpers():
     return found
 
 
+#: كلمات لو ماظهرتش في النص خالص، مش محتاجين نترجم البرنامج عشان نفحصه.
+#: أكتر من اللازم عن قصد: اللي بيعدّي منها بيدخل الفحص الكامل، واللي مابيعدّيش
+#: مضمون إنه مالوش نداء خطر.
+HINTS = ("eval", "exec", "compile", "__import__", "os.", "subprocess", "pty",
+         "ctypes", "socket", "ssl", "urllib", "http", "requests", "httpx",
+         "ftplib", "smtplib", "imaplib", "telnetlib", "asyncio", "pickle",
+         "_apl_", "طلب", "اتصال", "مقبس", "بريد")
+
+
 def _name_of(node):
     """اسم النداء بنقطه: os.system، requests.get، eval."""
     parts = []
@@ -147,15 +156,20 @@ def label_for(name, table=None):
 
 def scan(source):
     """[(سطر APL, اسم النداء, الشرح)] — كل حاجة في البرنامج تستاهل تحذير قبل التشغيل."""
-    from core.runner.compiler import transpile
-    from core.runner.debugger import line_map
-
+    text = source or ""
+    # قبل أي ترجمة: لو مفيش ولا كلمة من دول في النص، مفيش خطر ومش محتاجين
+    # نحمّل المترجم أصلًا (برنامج مخزّن بيبدأ من غير ما يلمس الترجمة).
+    if not any(hint in text for hint in HINTS):
+        return []
     try:
-        python = transpile(source)
+        from core.runner.compiler import transpile
+        from core.runner.debugger import line_map
+
+        python = transpile(text)
         tree = ast.parse(python)
+        mapping = line_map(python)
     except Exception:  # noqa: BLE001 - برنامج مكسور: المترجم هو اللي هيقول
         return []
-    mapping = line_map(python)
     table = helpers()
     found, seen = [], set()
     for node in ast.walk(tree):

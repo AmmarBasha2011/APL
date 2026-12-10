@@ -152,6 +152,17 @@ check("رقم السطر هو سطر APL",
       safety.scan('اطبع("اول")\nاطبع("تاني")\nos.system("echo hi")\n')[0][0] == 3,
       safety.scan('اطبع("اول")\nاطبع("تاني")\nos.system("echo hi")\n'))
 
+# البرنامج النضيف مايحمّلش المترجم أصلًا: التشغيل المخزّن ميتأثرش بالفحص.
+probe = subprocess.run([sys.executable, "-c",
+                        "import sys; sys.path.insert(0, %r)\n"
+                        "from core import safety\n"
+                        "safety.scan('اطبع(1)')\n"
+                        "print('compiler' if 'core.runner.compiler' in sys.modules else 'clean')"
+                        % str(ROOT)], capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", env=env, cwd=str(work), timeout=60)
+check("برنامج نضيف مش بيحمّل المترجم", probe.stdout.strip().endswith("clean"),
+      (probe.stdout, probe.stderr[-300:]))
+
 risky = program("خطر-امن.apl", 'استورد os\nos.system("echo hi")\nاطبع("شغلت")\n')
 done = run_cli("شغل", str(risky))
 text = clean(done.stdout + done.stderr)
