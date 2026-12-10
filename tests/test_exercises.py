@@ -96,6 +96,59 @@ check("تمرين جوه الطرفية بيتصحّح", "صح!" in repl and "ج
 done = run_cli("مساعدة")
 check("الأمر في المساعدة", "عمار تمارين" in clean(done.stdout), clean(done.stdout)[-800:])
 
+# التمارين الواسعة والتلميح المتدرّج
+titles = [exercise["title"] for exercise in exercises.EXERCISES]
+check("فيه 12 تمرين", len(exercises.EXERCISES) == 12, len(exercises.EXERCISES))
+check("فيه تمرين على الأصناف", any("صنف" in exercise["starter"] for exercise in exercises.EXERCISES), titles)
+check("فيه تمرين على الملفات", any("اكتب(" in exercise["starter"] and "اقرأ(" in exercise["starter"]
+                                  for exercise in exercises.EXERCISES), titles)
+check("فيه تمرين على الاستيراد من ملف",
+      any("استورد" in exercise["starter"] for exercise in exercises.EXERCISES), titles)
+check("كل تمرين ليه تلميحين على الأقل",
+      all(len(exercise.get("hint") or []) >= 2 for exercise in exercises.EXERCISES),
+      [(exercise["title"], len(exercise.get("hint") or [])) for exercise in exercises.EXERCISES])
+check("التلميحات مش مكرّرة ومش فاضية",
+      all(len(set(exercise["hint"])) == len(exercise["hint"]) and all(h.strip() for h in exercise["hint"])
+          for exercise in exercises.EXERCISES), titles)
+first_hints = [exercise["hint"][0] for exercise in exercises.EXERCISES]
+check("أول تلميح مش بيقول الحل",
+      all(not any(len(answer) > 3 and answer in hint for answer in exercise["expected"])
+          for exercise, hint in zip(exercises.EXERCISES, first_hints)), first_hints[:3])
+check("التلميح الأخير فيه جزء كود محدّد",
+      all(any(mark in exercise["hint"][-1] for mark in ("(", "=", ":", "\"", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"))
+          for exercise in exercises.EXERCISES),
+      [(exercise["title"], exercise["hint"][-1]) for exercise in exercises.EXERCISES])
+
+shown, total = exercises.hints(1)
+check("hints() بيرجّع مستوى واحد افتراضيًا", len(shown) == 1 and total == len(exercises.EXERCISES[0]["hint"]), (shown, total))
+shown, total = exercises.hints(1, 2)
+check("hints(رقم, 2) بيرجّع مستويين", len(shown) == 2 and shown == exercises.EXERCISES[0]["hint"][:2], shown)
+shown, total = exercises.hints(1, 99)
+check("مستوى أكبر من المتاح بيتقصّر على الكل", len(shown) == total, (len(shown), total))
+
+page = "\n".join(exercises.show(1))
+check("صفحة التمرين بتقول أمر التلميح", "--تلميح" in page, page[-300:])
+
+done = run_cli("تمارين", "1", "--تلميح")
+first = clean(done.stdout)
+check("عمار تمارين 1 --تلميح بيرجّع 0", done.returncode == 0, first[-400:])
+check("التلميح الأول بس", "تلميح 1 من" in first and "تلميح 2 من" not in first, first[-400:])
+check("بيقول إزاي يطلب مستوى أعمق", "--تلميح 2" in first, first[-400:])
+
+done = run_cli("تمارين", "1", "--تلميح", "2")
+two = clean(done.stdout)
+check("المستوى التاني بيطلع", "تلميح 1 من" in two and "تلميح 2 من" in two, two[-400:])
+all_hints = " ".join(exercises.hints(1, 99)[0])
+starter_line = exercises.EXERCISES[0]["starter"].strip().splitlines()[0]
+check("التلميحات نفسها مش فيها سطر البداية بحرفيته", starter_line not in all_hints, (starter_line, all_hints))
+
+# التمرين اللي بيكتب ملف بيتشغّل في مجلد مؤقت، مش في مجلد الريبو.
+before = set(Path.cwd().iterdir())
+ok, message, _ = exercises.check(11, exercises.EXERCISES[10]["starter"])
+after = set(Path.cwd().iterdir())
+check("تمرين الملفات بيمشي", ok, message)
+check("ومش بيسيب ملفات في مجلد الشغل", before == after, sorted(str(p) for p in after - before)[:3])
+
 print()
 print(f"{len(FAILURES)} فشل" if FAILURES else "كله نجح")
 raise SystemExit(1 if FAILURES else 0)

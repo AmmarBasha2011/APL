@@ -143,7 +143,7 @@
     },
     {
       "path": "core/exercises.py",
-      "bytes": 8737
+      "bytes": 16310
     },
     {
       "path": "core/explain.py",
@@ -418,6 +418,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1253945,
-  "sha256": "1ee09a559538b01f641f3a36d7a9ae89296a6577917a699542aad0de0ba992c1"
+  "total_bytes": 1261518,
+  "sha256": "bb10771d99ea6e44025bf948a2127e59e815f7331c2c200b73e7057c7a11b6f9"
 }
