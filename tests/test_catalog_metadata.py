@@ -8,6 +8,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 os.environ["APL_HOME"] = tempfile.mkdtemp()
 
+# Windows consoles default to a legacy code page, and the check names here are
+# Arabic: without this the reporter crashes before it can report.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 from core import library_meta as lm  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
