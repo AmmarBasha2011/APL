@@ -153,10 +153,14 @@ no_sums = run("--إصدار", VERSION, "--بصمات", str(empty), "--خرج", s
 check("بصمات فاضية: الأداة بترفض", no_sums.returncode == 2, no_sums.stdout)
 
 # --- الصياغة ---------------------------------------------------------------------
-bash_syntax = subprocess.run(["bash", "-n", str(pkgbuild)], capture_output=True, text=True,
-                             encoding="utf-8", errors="replace")
-check("صياغة: PKGBUILD bash سليم", bash_syntax.returncode == 0,
-      bash_syntax.stdout + bash_syntax.stderr)
+if sys.platform == "win32":
+    # bash على ويندوز هو WSL مش الصدفة اللي بتشغّل PKGBUILD، فمفيش حاجة تتفحص هنا.
+    print("SKIP  صياغة: PKGBUILD bash مش بيتفحص على ويندوز (bash هناك WSL)")
+else:
+    bash_syntax = subprocess.run(["bash", "-n", str(pkgbuild)], capture_output=True, text=True,
+                                 encoding="utf-8", errors="replace")
+    check("صياغة: PKGBUILD bash سليم", bash_syntax.returncode == 0,
+          bash_syntax.stdout + bash_syntax.stderr)
 
 ruby = shutil.which("ruby")
 if ruby:
