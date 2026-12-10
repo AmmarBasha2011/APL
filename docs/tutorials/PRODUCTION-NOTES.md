@@ -77,6 +77,23 @@ The Content list shows the scheduled date only. The exact committed time has to 
 video's own stored data, not from the date and time controls (see "Reading the committed publish
 time" below).
 
+## Renderer: a Latin run next to an Arabic keyword (10 December, episode 18)
+
+The converted-code cards read left to right, because the output mixes scripts and the reader
+copies it. A line that mixes an Arabic keyword, a Latin identifier and a call with a
+parenthesised argument still came apart:
+
+- Source line: `لكل i في نطاق(3):`
+- Rendered as: `لكل i (3)في نطاق:` (the parenthesised argument jumped in front of the keyword)
+
+Cause: the Latin run is not isolated, so the RTL paragraph around it reorders it. Fix, now in
+`build.py`: every Latin run in a left-to-right card is wrapped in a bidi isolate (U+2066 ... U+2069)
+by `isolate_latin()` before drawing, and the card is drawn with `direction="ltr"`. The same class
+of fix as the U+200E marks around comparison operators, applied to a run instead of a character.
+
+Verified on the rendered frame for ep18: the same line now draws as `لكل i في نطاق(3):`. If a
+later change touches `ltext`/`isolate_latin`, re-render that line before trusting it.
+
 ## Reading the committed publish time (10 December, episodes 5-17)
 
 The edit page ships the video's own scheduling data in its HTML, so it can be read without
