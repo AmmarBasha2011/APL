@@ -94,6 +94,7 @@ def main(argv: list[str]) -> int:
         ("examples list", "test_examples_list.py"),
         ("library catalog", "test_library_catalog.py"),
         ("library harvest", "test_harvest_meta.py"),
+        ("catalog metadata", "test_catalog_metadata.py"),
         ("verifier sample", "test_verifier.py"),
         ("cache and libraries", "test_cache_libraries.py"),
         ("library isolation", "test_library_isolation.py"),

@@ -38,7 +38,7 @@ Install: download the installer from <https://github.com/AmmarBasha2011/APL/rele
 عمار بناء ملف.apl [--اسم x] [--ضم مسار]   standalone executable (installed APL only)
 عمار مشروع جديد <اسم>          new project folder
 عمار مشروع تشغيل               run the project in the current folder
-عمار مكتبة بحث <كلمة>          search libraries
+عمار مكتبة بحث <كلمة> [فلتر]   search libraries, filtered by catalog metadata
 عمار مكتبة تحميل <اسم>         install a library
 عمار مكتبة قائمة               installed libraries
 عمار بلاغ                      prepare a crash report (asks the user before opening a browser)
@@ -313,6 +313,7 @@ A library is a GitHub repo named `apl-<name>` under `AmmarBasha2011` (<!--عدد
 
 ```
 عمار مكتبة بحث tabulate           search by name or word
+عمار مكتبة بحث --فئة ويب --حديث 6   filter by category, licence, words, recency, tests
 عمار مكتبة تحميل tabulate          install (also pip-installs the Python package it wraps)
 عمار ثبت tabulate                  shorter spelling of the same command
 عمار مكتبة قائمة                   what is installed
