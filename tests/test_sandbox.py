@@ -133,6 +133,51 @@ check("--help شغال", done.returncode == 0 and "--نت" in clean(done.stdout)
 done = run_cli("مساعدة")
 check("الرمل مذكور في المساعدة", "--رمل" in clean(done.stdout), clean(done.stdout)[:200])
 
+# ---------- فحص الأمان قبل التشغيل ----------
+safety = __import__("core.safety", fromlist=["safety"])
+check("الفحص بيلاقي os.system",
+      [(line, label) for line, _name, label in safety.scan('استورد os\nos.system("echo hi")\n')]
+      == [(2, "تشغيل أمر نظام")], safety.scan('استورد os\nos.system("echo hi")\n'))
+check("الفحص بيلاقي eval",
+      [label for _line, _name, label in safety.scan('المتغير ن = eval("1+1")\n')]
+      == ["تنفيذ كود من نص"], safety.scan('المتغير ن = eval("1+1")\n'))
+check("الفحص بيلاقي الشبكة من طلب",
+      [label for _line, _name, label in safety.scan('المتغير ج = طلب("http://127.0.0.1:9/")\n')]
+      == ["شبكة"], safety.scan('المتغير ج = طلب("http://127.0.0.1:9/")\n'))
+check("اسم خطر جوه نص مش تحذير", safety.scan('اطبع("eval و os.system")\n') == [],
+      safety.scan('اطبع("eval و os.system")\n'))
+check("القراءة من ملف مش تحذير", safety.scan('المتغير س = اقرأ("a.txt")\n') == [],
+      safety.scan('المتغير س = اقرأ("a.txt")\n'))
+check("رقم السطر هو سطر APL",
+      safety.scan('اطبع("اول")\nاطبع("تاني")\nos.system("echo hi")\n')[0][0] == 3,
+      safety.scan('اطبع("اول")\nاطبع("تاني")\nos.system("echo hi")\n'))
+
+risky = program("خطر-امن.apl", 'استورد os\nos.system("echo hi")\nاطبع("شغلت")\n')
+done = run_cli("شغل", str(risky))
+text = clean(done.stdout + done.stderr)
+check("تحذير قبل التشغيل والبرنامج بيكمّل",
+      done.returncode == 0 and "تحذير أمان" in text and "شغلت" in text, text)
+check("التحذير بيقول سطر إيه", "سطر 2" in text and "تشغيل أمر نظام" in text, text)
+
+done = run_cli("شغل", str(risky), "--أمان-صارم")
+text = clean(done.stdout + done.stderr)
+check("--أمان-صارم = 8", done.returncode == safety.UNSAFE, (done.returncode, text))
+check("--أمان-صارم بيمنع التشغيل فعلًا", "شغلت" not in text, text)
+
+safe = program("سليم-امن.apl", 'اطبع("مفيش خطر")\n')
+done = run_cli("شغل", str(safe))
+text = clean(done.stdout + done.stderr)
+check("برنامج نضيف من غير تحذير", done.returncode == 0 and "تحذير أمان" not in text, text)
+
+done = run_cli("شغل", str(risky), "--رمل")
+text = clean(done.stdout + done.stderr)
+check("التحذير بييجي مع --رمل كمان", "تحذير أمان" in text, text)
+check("الرمل لسه بيمنع = 7", done.returncode == 7, (done.returncode, text))
+
+done = run_cli("رمل", str(risky), "--أمان-صارم")
+text = clean(done.stdout + done.stderr)
+check("عمار رمل --أمان-صارم = 8", done.returncode == safety.UNSAFE, (done.returncode, text))
+
 print()
 print(f"{len(FAILURES)} فشل" if FAILURES else "كله نجح")
 raise SystemExit(1 if FAILURES else 0)

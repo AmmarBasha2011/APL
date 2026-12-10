@@ -44,6 +44,7 @@ Install: download the installer from <https://github.com/AmmarBasha2011/APL/rele
 عمار مكتبة قائمة               installed libraries
 عمار بلاغ                      prepare a crash report (asks the user before opening a browser)
 عمار افحص-العطل                open a session on the last crash's variables
+عمار شغل ملف.apl --أمان-صارم   refuse to run when the code uses eval, os.system or the network
 
 ### Debugging from an editor
 

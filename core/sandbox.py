@@ -32,13 +32,14 @@ HELP = """عمار شغل ملف.apl --رمل — تشغيل كود مش موث�
 
   عمار شغل برنامج.apl --رمل                منع الكتابة بره مجلد مؤقت، ومنع الشبكة
                                            وتشغيل برامج تانية، وسقف 10 ثانية و512 م.ب
+  --أمان-صارم                              امنع التشغيل لو الكود فيه eval أو os.system أو شبكة
   --مهلة ثانية                             سقف الوقت (0 = من غير سقف)
   --ذاكرة م.ب                              سقف الذاكرة
   --نت                                     اسمح بالشبكة
   --كتابة                                  اسمح بالكتابة في أي مكان
   --مجلد مسار                              مجلد التشغيل (الافتراضي مجلد مؤقت بيتمسح)
 
-رموز الخروج: 0 تمام، 1 خطأ في البرنامج، 7 محاولة اتمنعت، 124 الوقت خلص.
+رموز الخروج: 0 تمام، 1 خطأ في البرنامج، 7 محاولة اتمنعت، 8 فحص الأمان منع التشغيل، 124 الوقت خلص.
 """
 
 #: أحداث بايثون اللي بنراقبها. أي حدث منهم بيتشيك قبل ما يحصل.
@@ -250,6 +251,7 @@ def main(argv):
         return 0
     seconds = DEFAULT_SECONDS
     memory = DEFAULT_MEMORY_MB
+    strict = any(a in ("--أمان-صارم", "--strict-safety") for a in args)
     allow_network = any(a in ("--نت", "--net", "--allow-network") for a in args)
     allow_write = any(a in ("--كتابة", "--write", "--allow-write") for a in args)
     work_dir = None
@@ -276,7 +278,7 @@ def main(argv):
             index += 2
             continue
         if arg in ("--نت", "--net", "--allow-network", "--كتابة", "--write", "--allow-write",
-                   "--رمل", "--sandbox"):
+                   "--رمل", "--sandbox", "--أمان-صارم", "--strict-safety"):
             index += 1
             continue
         rest.append(arg)
@@ -284,6 +286,17 @@ def main(argv):
     if not rest:
         print(HELP)
         return 2
+    # نفس فحص الأمان اللي في `عمار شغل`: برنامج بيستخدم eval أو os.system أو شبكة
+    # بيتحذّر منه قبل ما يتشغّل، و--أمان-صارم بيمنعه خالص.
+    from core import safety
+    from core.runner.source import read_source
+    try:
+        source = read_source(rest[0])
+    except Exception:  # noqa: BLE001 - ملف مش موجود أو مكسور: الرمل هو اللي هيقول
+        source = ""
+    blocked = safety.gate(source, rest[0], strict=strict)
+    if blocked:
+        return blocked
     code, _work = run(rest[0], rest[1:], seconds=seconds, memory=memory,
                       allow_network=allow_network, allow_write=allow_write, work_dir=work_dir)
     if code == 0:
