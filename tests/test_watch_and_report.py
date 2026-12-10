@@ -9,8 +9,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
 
 from core import crash, watch  # noqa: E402
+from support import clean_text, utf8_streams  # noqa: E402
+
+utf8_streams()
 
 
 class Watch(unittest.TestCase):
@@ -123,7 +127,7 @@ class Report(unittest.TestCase):
             result = subprocess.run([sys.executable, str(ROOT / "apl.py"), "افحص-العطل"],
                                     input="اطبع(س + 1)\nاطبع(اسم)\nخروج\n", capture_output=True,
                                     text=True, encoding="utf-8", env=env, timeout=120)
-            out = result.stdout
+            out = clean_text(result.stdout)
             self.assertEqual(result.returncode, 0, out + result.stderr)
             self.assertIn("ZeroDivisionError", out)
             self.assertIn("8", out)
