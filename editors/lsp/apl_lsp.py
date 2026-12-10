@@ -297,6 +297,19 @@ def local_symbols(text: str):
     return found
 
 
+_ASSIGN = re.compile(r"^\s*([^\W\d]\w*)\s*=(?!=)")
+
+
+def local_variables(text: str):
+    """Names assigned in this document: (name, line)."""
+    found = []
+    for number, line in enumerate(text.split("\n")):
+        match = _ASSIGN.match(line)
+        if match and match.group(1) not in ("_",):
+            found.append((match.group(1), number))
+    return found
+
+
 def _prefix_at(text: str, line: int, character: int) -> str:
     """الحروف اللي اتكتبت قبل المؤشر في نفس الكلمة (بادئة الاقتراح)."""
     lines = text.split("\n")
@@ -572,6 +585,9 @@ class Server:
                 "hoverProvider": True,
                 "documentSymbolProvider": True,
                 "documentFormattingProvider": True,
+                "definitionProvider": True,
+                "referencesProvider": True,
+                "renameProvider": {"prepareProvider": True},
             },
             "serverInfo": {"name": "apl-lsp", "version": "1.0"},
         }
@@ -666,6 +682,94 @@ class Server:
             })
         return out
 
+    # -- definition / references / rename ---------------------------------
+    def _position_word(self, params):
+        uri = params["textDocument"]["uri"]
+        text = self.documents.get(uri, "")
+        position = params.get("position") or {}
+        word = _word_at(text, position.get("line", 0), position.get("character", 0))
+        return uri, text, word, position
+
+    def _declared(self, text, word):
+        """(line, kind) لو الاسم ده معرّف في الملف، وإلا None."""
+        for name, kind, line, _source in local_symbols(text):
+            if name == word:
+                return line, kind
+        for name, line in local_variables(text):
+            if name == word:
+                return line, 13  # Variable
+        return None
+
+    def _occurrences(self, text, word):
+        pattern = re.compile(r"(?<![\w\u0600-\u06FF])" + re.escape(word)
+                             + r"(?![\w\u0600-\u06FF])")
+        found = []
+        for number, line in enumerate(text.split("\n")):
+            for match in pattern.finditer(line):
+                found.append((number, match.start(), match.end()))
+        return found
+
+    def definition(self, params):
+        uri, text, word, _position = self._position_word(params)
+        if not word:
+            return None
+        declared = self._declared(text, word)
+        if declared is not None:
+            line = declared[0]
+            return {"uri": uri,
+                    "range": {"start": {"line": line, "character": 0},
+                              "end": {"line": line, "character": 0}}}
+        info = word_info(word)
+        if info:
+            library = (info.get("hits") or [{}])[0].get("library") or info.get("library")
+            entry = _registry_entry(library) if library else None
+            if entry:
+                folder = entry.get("folder")
+                entry_file = entry.get("entry") or ""
+                if folder and entry_file:
+                    path = Path(folder) / entry_file
+                    if path.is_file():
+                        return {"uri": path.resolve().as_uri(),
+                                "range": {"start": {"line": 0, "character": 0},
+                                          "end": {"line": 0, "character": 0}}}
+        return None
+
+    def references(self, params):
+        uri, text, word, _position = self._position_word(params)
+        if not word:
+            return []
+        return [{"uri": uri,
+                 "range": {"start": {"line": line, "character": start},
+                           "end": {"line": line, "character": end}}}
+                for line, start, end in self._occurrences(text, word)]
+
+    def prepare_rename(self, params):
+        uri, text, word, position = self._position_word(params)
+        if not word or self._declared(text, word) is None:
+            # كلمة مكتبة أو اسم مش معرّف هنا: مفيش إعادة تسمية.
+            return None
+        line = position.get("line", 0)
+        start = position.get("character", 0)
+        current = text.split("\n")[line] if 0 <= line < len(text.split("\n")) else ""
+        while start > 0 and (current[start - 1].isalnum() or current[start - 1] == "_"):
+            start -= 1
+        return {"range": {"start": {"line": line, "character": start},
+                          "end": {"line": line, "character": start + len(word)}},
+                "placeholder": word}
+
+    def rename(self, params):
+        uri, text, word, _position = self._position_word(params)
+        new_name = str(params.get("newName") or "").strip()
+        if not word or self._declared(text, word) is None:
+            return None
+        if not re.fullmatch(r"[^\W\d]\w*", new_name):
+            return None
+        edits = [{"range": {"start": {"line": line, "character": start},
+                            "end": {"line": line, "character": end}},
+                  "newText": new_name}
+                 for line, start, end in self._occurrences(text, word)]
+        return {"changes": {uri: edits}} if edits else None
+
     # -- dispatch ----------------------------------------------------------
     def handle(self, message) -> bool:
         """Handle one message; False means 'exit'."""
@@ -692,6 +796,14 @@ class Server:
             if changes:
                 self.documents[uri] = changes[-1]["text"]
             self.publish(uri)
+        elif method == "textDocument/definition":
+            _result(request_id, self.definition(params))
+        elif method == "textDocument/references":
+            _result(request_id, self.references(params))
+        elif method == "textDocument/prepareRename":
+            _result(request_id, self.prepare_rename(params))
+        elif method == "textDocument/rename":
+            _result(request_id, self.rename(params))
         elif method == "textDocument/didSave":
             self.publish(params["textDocument"]["uri"])
         elif method == "textDocument/didClose":
