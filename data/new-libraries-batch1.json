@@ -140,11 +140,6 @@
     "title": "مكتبة dateparser للغة APL"
   },
   {
-    "name": "debugpy",
-    "repo": "AmmarBasha2011/apl-debugpy",
-    "title": "مكتبة debugpy للغة APL"
-  },
-  {
     "name": "decorator",
     "repo": "AmmarBasha2011/apl-decorator",
     "title": "مكتبة decorator للغة APL"

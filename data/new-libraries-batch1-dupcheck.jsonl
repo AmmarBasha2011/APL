@@ -26,7 +26,6 @@
 {"name": "cyclopts", "top": "cyclopts", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "datamodel_code_generator", "top": "datamodel_code_generator", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "dateparser", "top": "dateparser", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
-{"name": "debugpy", "top": "debugpy", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "decorator", "top": "decorator", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "deepdiff", "top": "deepdiff", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
 {"name": "deprecated", "top": "deprecated", "verdict": "new", "reason": "", "matching_library": "", "field": ""}
@@ -102,3 +101,4 @@
 {"name": "mdit_py_plugins", "top": "", "verdict": "dup", "reason": "repo already exists in the account (apl-mdit_py_plugins), not in the catalog", "matching_library": "AmmarBasha2011/apl-mdit_py_plugins", "field": "repo"}
 {"name": "mypy_extensions", "top": "", "verdict": "dup", "reason": "repo already exists in the account (apl-mypy_extensions), not in the catalog", "matching_library": "AmmarBasha2011/apl-mypy_extensions", "field": "repo"}
 {"name": "pathspec", "top": "", "verdict": "dup", "reason": "repo already exists in the account (apl-pathspec), not in the catalog", "matching_library": "AmmarBasha2011/apl-pathspec", "field": "repo"}
+{"name": "debugpy", "top": "debugpy", "verdict": "dup", "reason": "smoke test failed: circular import in debugpy.adapter.sessions (own module), so the word cannot run", "matching_library": "AmmarBasha2011/apl-debugpy", "field": "runtime"}
