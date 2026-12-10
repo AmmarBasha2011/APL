@@ -8,6 +8,14 @@ ENV PYTHONIOENCODING=utf-8 \
     LANG=C.UTF-8 \
     APL_HOME=/home/apl/.apl
 
+# تحديث حزم الـbase اللي فيها ثغرات قابلة للإصلاح (grype --only-fixed):
+# libc6/libc-bin 2.41-12+deb13u5 → +deb13u6، وwheel 0.45.1 → 0.46.2.
+# من غير السطرين دول البوابة بتفضل حمراء على نفس الحزم في كل بناء.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libc6 libc-bin \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir -U "wheel>=0.46.2"
+
 RUN useradd --create-home --uid 1000 apl
 WORKDIR /opt/apl
 COPY apl.py ./
