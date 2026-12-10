@@ -2,7 +2,13 @@
 
 كل موضوع فيه: الاسم، معناه، أشهر أسبابه، الحل، ومثال غلط ومثال صح.
 tests/test_explain.py بيشغّل كل مثال صح، فمافيش شرح بيعرض كود مكسور.
+
+وفيه كمان قارئ لرسالة الخطأ كاملة زي اللي الطرفية بتطبعها: بيطلّع منها نوع
+الخطأ والمكان والسطر، وبيعرض نفس الشرح اللي بيتعرض لما تكتب اسم الخطأ.
 """
+from __future__ import annotations
+
+import re
 
 TOPICS = {
     "ZeroDivisionError": {
@@ -423,3 +429,79 @@ def render(key):
     lines += ["", "مثال صح:", ""]
     lines += ["    " + line for line in topic["good"].splitlines()]
     return lines
+
+
+#: علامات الاتجاه اللي الطرفية بتحطها حوالين السطر العربي.
+_BIDI = "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069\u200e\u200f"
+_TRACE_TYPE = re.compile(r"APL-([A-Za-z_][A-Za-z0-9_.]*)")
+_TRACE_WHERE = re.compile(r"(?P<file>(?:[A-Za-z]:)?[^\s:]+):(?P<line>\d+):(?P<column>\d+)")
+
+
+def clean(text):
+    """يشيل علامات الاتجاه اللي الطرفية بتضيفها، عشان التحليل يبقى على النص نفسه."""
+    for mark in _BIDI:
+        text = text.replace(mark, "")
+    return text
+
+
+def parse_trace(text):
+    """يقرا رسالة خطأ APL كاملة ويرجّع أجزاءها.
+
+    الشكل اللي APL بيطبعه:
+
+        APL-ZeroDivisionError: برنامج.apl:2:1
+        خطأ: القسمة على صفر: قسمة على صفر
+        الحل: اتأكد إن المقام مش صفر قبل القسمة...
+        اطبع(10 / س)
+        ^
+
+    ولو النص مش رسالة خطأ، بيرجع dict فاضي القيم (key = None).
+    """
+    lines = [clean(line).rstrip() for line in (text or "").splitlines()]
+    parts = {"type": "", "file": "", "line": 0, "column": 0,
+             "message": "", "hint": "", "code": "", "key": None}
+    for line in lines:
+        found = _TRACE_TYPE.search(line)
+        if found and not parts["type"]:
+            parts["type"] = found.group(1)
+            where = _TRACE_WHERE.search(line)
+            if where:
+                parts["file"] = where.group("file")
+                parts["line"] = int(where.group("line"))
+                parts["column"] = int(where.group("column"))
+            continue
+        stripped = line.strip()
+        if stripped.startswith("الحل:") and not parts["hint"]:
+            parts["hint"] = stripped[len("الحل:"):].strip()
+        elif stripped.startswith("خطأ") and ":" in stripped and not parts["message"]:
+            parts["message"] = stripped.split(":", 1)[1].strip()
+    for index, line in enumerate(lines):
+        if line.strip().startswith("^") and index:
+            parts["code"] = lines[index - 1].strip()
+            break
+    parts["key"] = trace_key(parts)
+    return parts
+
+
+def trace_key(parts):
+    """مفتاح الموضوع اللي يخص الرسالة المقروءة، أو None."""
+    for candidate in (parts.get("type", ""), parts.get("message", ""), parts.get("code", "")):
+        key = resolve(candidate)
+        if key:
+            return key
+    return None
+
+
+def render_trace(parts):
+    """نفس الشرح، ومعاه مكان الخطأ والسطر والرسالة اللي جت من البرنامج."""
+    lines = render(parts["key"]) if parts.get("key") else []
+    extra = []
+    if parts.get("file"):
+        extra.append(f"المكان: {parts['file']}:{parts['line']}:{parts['column']}")
+    if parts.get("code"):
+        extra.append("السطر: " + parts["code"])
+    if parts.get("message"):
+        extra.append("الرسالة: " + parts["message"])
+    if not lines:
+        return extra
+    return lines + ([""] + extra if extra else [])
