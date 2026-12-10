@@ -35,13 +35,14 @@ nav{margin:0 0 18px;color:var(--dim)}
 table{border-collapse:collapse;width:100%}
 td,th{border:1px solid #12301f;padding:6px 10px;text-align:right;vertical-align:top}
 pre{background:var(--card);border:1px solid #12301f;border-radius:10px;padding:12px;overflow:auto;
-direction:ltr;text-align:left}
-code{font-family:ui-monospace,Consolas,monospace}
+unicode-bidi:plaintext;text-align:start}
+code{font-family:ui-monospace,Consolas,monospace;unicode-bidi:isolate;direction:ltr}
 .dim{color:var(--dim)}
 input{width:100%;box-sizing:border-box;background:var(--card);border:1px solid #12301f;color:var(--ink);
 border-radius:10px;padding:12px 14px;font:inherit;margin:0 0 14px}
 .item{background:var(--card);border:1px solid #12301f;border-radius:10px;padding:8px 14px;margin:8px 0}
-.item a{text-decoration:none}.item .py{color:var(--dim);font-family:ui-monospace,Consolas,monospace}
+.item a{text-decoration:none}.item .py{color:var(--dim);font-family:ui-monospace,Consolas,monospace;
+unicode-bidi:isolate;direction:ltr}
 """
 
 
@@ -129,7 +130,7 @@ def word_html(row, previous, following):
     if row["sample"]:
         example = (
             "<h2>مثال</h2>"
-            f"<pre dir=\"rtl\">{html.escape(row['sample'])}</pre>"
+            f"<pre>{html.escape(row['sample'])}</pre>"
             "<p class=\"dim\">بعد الترجمة بيطلع فيه: "
             f"<code>{html.escape(row['expected'])}</code></p>"
         )
