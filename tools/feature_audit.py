@@ -73,7 +73,7 @@ PROBES = {
  47:("code","packaging/README.md",r"winget|homebrew|AUR"),
  48:("file","core/verify_download.py",None),
  49:("code","core/cli.py",r"بدون-رمل"),
- 50:("code","core/sandbox.py",r"blocked[-_]attempts|attempts\.log|سجل_الممنوع"),
+ 50:("code","core/sandbox.py",r"sandbox-blocked\.jsonl"),
 }
 parser = argparse.ArgumentParser()
 parser.add_argument("--ref", default="origin/main")
