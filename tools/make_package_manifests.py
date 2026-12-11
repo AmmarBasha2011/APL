@@ -11,7 +11,9 @@
 
 بيتولّد في dist/manifests/:
 
-    winget/AmmarBasha.APL.yaml     ملف تعريف winget (مثبّت ويندوز)
+    winget/AmmarBasha.APL.yaml                ملف الإصدار
+    winget/AmmarBasha.APL.installer.yaml      ملف المثبّت (الرابط والبصمة)
+    winget/AmmarBasha.APL.locale.en-US.yaml   ملف اللغة (اللي بيظهر للمستخدم)
     homebrew/Casks/apl.rb          cask لـHomebrew (حزمة ماك)
     aur/PKGBUILD و.SRCINFO         حزمة AUR لـArch (بناء من المصدر)
 
@@ -67,9 +69,47 @@ def download_url(base, name):
     return f"{base.rstrip('/')}/{name}"
 
 
-def winget_manifest(version, sums, base):
+WINGET_SCHEMA = "1.28.0"
+WINGET_SCHEMA_URL = "https://aka.ms/winget-manifest"
+
+
+def winget_version_manifest(version):
+    """ملف الإصدار: رقم الإصدار واللغة الافتراضية بس."""
+    return f"""# yaml-language-server: $schema={WINGET_SCHEMA_URL}.version.{WINGET_SCHEMA}.schema.json
+PackageIdentifier: {PACKAGE_ID}
+PackageVersion: {version}
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: {WINGET_SCHEMA}
+"""
+
+
+def winget_installer_manifest(version, sums, base):
+    """ملف المثبّت: الرابط والبصمة ونوع المثبّت."""
     names = asset_names(version)
-    return f"""# تم توليده بـtools/make_package_manifests.py — متعدّلش بالإيد
+    return f"""# yaml-language-server: $schema={WINGET_SCHEMA_URL}.installer.{WINGET_SCHEMA}.schema.json
+PackageIdentifier: {PACKAGE_ID}
+PackageVersion: {version}
+InstallerLocale: en-US
+InstallerType: inno
+Scope: user
+InstallModes:
+- interactive
+- silent
+- silentWithProgress
+UpgradeBehavior: install
+Installers:
+- Architecture: x64
+  InstallerUrl: {download_url(base, names['exe'])}
+  InstallerSha256: {sums[names['exe']].upper()}
+ManifestType: installer
+ManifestVersion: {WINGET_SCHEMA}
+"""
+
+
+def winget_locale_manifest(version):
+    """ملف اللغة: اللي بيظهر للمستخدم في winget search وshow."""
+    return f"""# yaml-language-server: $schema={WINGET_SCHEMA_URL}.defaultLocale.{WINGET_SCHEMA}.schema.json
 PackageIdentifier: {PACKAGE_ID}
 PackageVersion: {version}
 PackageLocale: en-US
@@ -89,15 +129,16 @@ Tags:
 - education
 - python
 ReleaseNotesUrl: https://github.com/{REPO}/releases/tag/v{version}
-Installers:
-- Architecture: x64
-  InstallerType: inno
-  Scope: user
-  InstallerUrl: {download_url(base, names['exe'])}
-  InstallerSha256: {sums[names['exe']].upper()}
-ManifestType: singleton
-ManifestVersion: 1.6.0
+ManifestType: defaultLocale
+ManifestVersion: {WINGET_SCHEMA}
 """
+
+
+def winget_files(version, sums, base):
+    """التلات ملفات اللي مستودع winget-pkgs بيطلبها (الـsingleton ممنوع هناك)."""
+    return {f"{PACKAGE_ID}.yaml": winget_version_manifest(version),
+            f"{PACKAGE_ID}.installer.yaml": winget_installer_manifest(version, sums, base),
+            f"{PACKAGE_ID}.locale.en-US.yaml": winget_locale_manifest(version)}
 
 
 def homebrew_cask(version, sums, base):
@@ -189,10 +230,11 @@ pkgname = apl-lang
 def publish_commands(version, out_dir):
     return f"""النشر خطوة بيد صاحب المشروع — الملفات دي متولّدة بس ومتنشرتش.
 
-winget (ويندوز):
-  winget install --manifest "{out_dir / 'winget' / 'AmmarBasha.APL.yaml'}"
-  # وبعدين ارفع نفس الملف في fork من microsoft/winget-pkgs تحت:
-  #   manifests/a/{PACKAGE_ID}/{version}/
+winget (ويندوز) — تلات ملفات مع بعض، لأن المستودع بيرفض الـsingleton:
+  winget validate --manifest "{out_dir / 'winget'}"
+  winget install --manifest "{out_dir / 'winget'}"
+  # وبعدين ارفع التلات ملفات في fork من microsoft/winget-pkgs تحت:
+  #   manifests/a/AmmarBasha/APL/{version}/
 
 Homebrew (ماك):
   brew install --cask "{out_dir / 'homebrew' / 'Casks' / 'apl.rb'}"
@@ -255,8 +297,8 @@ def main(argv=None):
         return 1
 
     (out / "winget").mkdir(parents=True, exist_ok=True)
-    (out / "winget" / f"{PACKAGE_ID}.yaml").write_text(
-        winget_manifest(version, sums, base), encoding="utf-8")
+    for name, text in winget_files(version, sums, base).items():
+        (out / "winget" / name).write_text(text, encoding="utf-8")
     (out / "homebrew" / "Casks").mkdir(parents=True, exist_ok=True)
     (out / "homebrew" / "Casks" / "apl.rb").write_text(
         homebrew_cask(version, sums, base), encoding="utf-8")

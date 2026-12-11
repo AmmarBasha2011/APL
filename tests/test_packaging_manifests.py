@@ -82,30 +82,72 @@ result = run("--إصدار", VERSION, "--بصمات", str(sums), "--خرج", str
 out = work / "out"
 check("توليد: الأداة بتنجح", result.returncode == 0, result.stdout + result.stderr)
 
-winget = out / "winget" / "AmmarBasha.APL.yaml"
+winget_version = out / "winget" / "AmmarBasha.APL.yaml"
+winget_installer = out / "winget" / "AmmarBasha.APL.installer.yaml"
+winget_locale = out / "winget" / "AmmarBasha.APL.locale.en-US.yaml"
+winget_files = (winget_version, winget_installer, winget_locale)
 cask = out / "homebrew" / "Casks" / "apl.rb"
 pkgbuild = out / "aur" / "PKGBUILD"
 srcinfo = out / "aur" / ".SRCINFO"
-check("توليد: ملفات التلاتة اتولّدت",
-      all(path.is_file() for path in (winget, cask, pkgbuild, srcinfo)),
+check("توليد: الملفات اتولّدت",
+      all(path.is_file() for path in (*winget_files, cask, pkgbuild, srcinfo)),
       sorted(str(p) for p in out.rglob("*")))
 
 # --- winget ---------------------------------------------------------------------
-text = winget.read_text(encoding="utf-8") if winget.is_file() else ""
-check("winget: معرّف الحزمة والإصدار",
-      "PackageIdentifier: AmmarBasha.APL" in text and f"PackageVersion: {VERSION}" in text, text)
+# مستودع microsoft/winget-pkgs بيرفض الـsingleton: كل إصدار لازم يتكوّن من تلات
+# ملفات (version + installer + defaultLocale) على سكيما واحدة. الفحص الرسمي
+# `winget validate` بيشتغل في CI على ويندوز (workflows/manifests.yml)؛ اللي هنا
+# بيحرس الشكل والاتساق من غير ما يحتاج ويندوز أو نت.
+SCHEMA = "1.28.0"
+version_text = winget_version.read_text(encoding="utf-8") if winget_version.is_file() else ""
+installer_text = (winget_installer.read_text(encoding="utf-8")
+                  if winget_installer.is_file() else "")
+locale_text = winget_locale.read_text(encoding="utf-8") if winget_locale.is_file() else ""
+all_winget = version_text + installer_text + locale_text
+
+check("winget: التلات ملفات موجودة بأسماء المستودع",
+      [p.name for p in winget_files] == ["AmmarBasha.APL.yaml",
+                                         "AmmarBasha.APL.installer.yaml",
+                                         "AmmarBasha.APL.locale.en-US.yaml"],
+      [p.name for p in winget_files])
+check("winget: مفيش singleton في أي ملف", "singleton" not in all_winget, all_winget[:400])
+check("winget: كل ملف بيعلن سكيما 1.28.0 الصح لنوعه",
+      f"$schema=https://aka.ms/winget-manifest.version.{SCHEMA}.schema.json" in version_text
+      and f"$schema=https://aka.ms/winget-manifest.installer.{SCHEMA}.schema.json" in installer_text
+      and f"$schema=https://aka.ms/winget-manifest.defaultLocale.{SCHEMA}.schema.json" in locale_text,
+      all_winget[:600])
+check("winget: ManifestType وManifestVersion في كل ملف",
+      "ManifestType: version" in version_text
+      and "ManifestType: installer" in installer_text
+      and "ManifestType: defaultLocale" in locale_text
+      and all_winget.count(f"ManifestVersion: {SCHEMA}") == 3, all_winget[:600])
+check("winget: نفس المعرّف والإصدار في التلات ملفات",
+      all_winget.count("PackageIdentifier: AmmarBasha.APL") == 3
+      and all_winget.count(f"PackageVersion: {VERSION}") == 3, all_winget[:600])
+check("winget: ملف الإصدار فيه اللغة الافتراضية ومفيهوش مثبّتات",
+      "DefaultLocale: en-US" in version_text and "Installers:" not in version_text,
+      version_text)
 check("winget: رابط المثبّت هو ملف الإصدار ده",
       f"InstallerUrl: https://github.com/AmmarBasha2011/APL/releases/download/v{VERSION}"
-      f"/APL-Setup-{VERSION}.exe" in text, text)
+      f"/APL-Setup-{VERSION}.exe" in installer_text, installer_text)
 check("winget: البصمة هي بصمة الملف اللي في SHA256SUMS.txt",
-      f"InstallerSha256: {ASSETS[f'APL-Setup-{VERSION}.exe'].upper()}" in text, text)
+      f"InstallerSha256: {ASSETS[f'APL-Setup-{VERSION}.exe'].upper()}" in installer_text,
+      installer_text)
 check("winget: مثبّت Inno لمستخدم واحد",
-      "InstallerType: inno" in text and "Scope: user" in text, text)
-check("winget: الملف YAML سليم (النقطتين في الوصف مش بتكسر الملف)",
-      _yaml_ok(winget), text)
-check("winget: الملف singleton صالح للنشر",
-      "ManifestType: singleton" in text and "ManifestVersion:" in text, text)
-check("winget: الترخيص PSF-2.0", "License: PSF-2.0" in text, text)
+      "InstallerType: inno" in installer_text and "Scope: user" in installer_text,
+      installer_text)
+check("winget: أنماط التثبيت سلاسل (زي سكيما 1.28، مش كاينات بمفاتيح)",
+      "InstallModes:\n- interactive\n- silent\n- silentWithProgress\n" in installer_text,
+      installer_text)
+check("winget: ملف اللغة فيه الاسم والوصف والوسم",
+      "PackageName: APL" in locale_text and "ShortDescription: " in locale_text
+      and "Moniker: apl" in locale_text and "Installers:" not in locale_text, locale_text)
+check("winget: الترخيص PSF-2.0 في ملف اللغة", "License: PSF-2.0" in locale_text, locale_text)
+check("winget: كل ملف YAML سليم (النقطتين في الوصف مش بتكسر الملف)",
+      all(_yaml_ok(path) for path in winget_files), all_winget[:600])
+check("winget: أوامر النشر بتشاور على مجلد التلات ملفات وعلى مسار المستودع الصح",
+      "winget validate --manifest" in result.stdout
+      and "manifests/a/AmmarBasha/APL/" in result.stdout, result.stdout[-800:])
 
 # --- homebrew -------------------------------------------------------------------
 cask_text = cask.read_text(encoding="utf-8") if cask.is_file() else ""
