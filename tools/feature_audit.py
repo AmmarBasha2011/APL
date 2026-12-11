@@ -122,7 +122,8 @@ SWAPS = {
           r"def تطبيع\([\s\S]*def فيه_عربي\("),
     "b": ("مدقّق همزات وإملاء عربي", 57, "core/runner/runtime.py",
           r"def تدقيق\([\s\S]*def فيه_أخطاء\("),
-    "c": ("تشكيل تلقائي للنصوص", 58, None, None),
+    "c": ("تشكيل تلقائي للنصوص", 58, "core/runner/runtime.py",
+          r"def شكّل\([\s\S]*def من_غير_تشكيل\("),
 }
 parser = argparse.ArgumentParser()
 parser.add_argument("--ref", default="origin/main")
