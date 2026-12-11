@@ -43,6 +43,27 @@ def write_sums(path, assets):
     return path
 
 
+def _yaml_ok(path):
+    """الملف لازم يتقرا كـYAML؛ الوصف فيه «:» فلو مش متلفّف بيتكسر."""
+    try:
+        import yaml
+    except ImportError:
+        # من غير PyYAML: أي سطر «مفتاح: قيمة» والقيمة فيه «: » لازم تكون بين
+        # علامتي تنصيص، وإلا الملف مش YAML سليم.
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line or line.startswith(("#", " ", "-")):
+                continue
+            _, sep, value = line.partition(": ")
+            if sep and ": " in value and value[0] not in "'\"":
+                return False
+        return True
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    return isinstance(data, dict) and data.get("PackageIdentifier") == "AmmarBasha.APL"
+
+
 def run(*args, cwd=None):
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1",
            "NO_PROXY": "*", "no_proxy": "*"}
@@ -80,6 +101,8 @@ check("winget: البصمة هي بصمة الملف اللي في SHA256SUMS.tx
       f"InstallerSha256: {ASSETS[f'APL-Setup-{VERSION}.exe'].upper()}" in text, text)
 check("winget: مثبّت Inno لمستخدم واحد",
       "InstallerType: inno" in text and "Scope: user" in text, text)
+check("winget: الملف YAML سليم (النقطتين في الوصف مش بتكسر الملف)",
+      _yaml_ok(winget), text)
 check("winget: الملف singleton صالح للنشر",
       "ManifestType: singleton" in text and "ManifestVersion:" in text, text)
 check("winget: الترخيص PSF-2.0", "License: PSF-2.0" in text, text)
@@ -87,6 +110,9 @@ check("winget: الترخيص PSF-2.0", "License: PSF-2.0" in text, text)
 # --- homebrew -------------------------------------------------------------------
 cask_text = cask.read_text(encoding="utf-8") if cask.is_file() else ""
 check("Homebrew: الإصدار في الـcask", f'version "{VERSION}"' in cask_text, cask_text)
+check("Homebrew: الرابط فيه #{version} (وإلا brew audit بيرفضه)",
+      'releases/download/v#{version}/APL-#{version}-macos-arm64.pkg' in cask_text
+      and 'releases/download/v#{version}/APL-#{version}-macos-intel.pkg' in cask_text, cask_text)
 check("Homebrew: بصمة ومسار لكل معمارية",
       ASSETS[f"APL-{VERSION}-macos-arm64.pkg"] in cask_text
       and ASSETS[f"APL-{VERSION}-macos-intel.pkg"] in cask_text
@@ -100,27 +126,35 @@ check("Homebrew: أقواس Ruby مش سايبة حاجة من بايثون",
 
 # --- AUR ------------------------------------------------------------------------
 pkg_text = pkgbuild.read_text(encoding="utf-8") if pkgbuild.is_file() else ""
-check("AUR: اسم الحزمة والإصدار", "pkgname=apl" in pkg_text and f"pkgver={VERSION}" in pkg_text,
-      pkg_text)
+check("AUR: اسم الحزمة apl-lang (اسم apl محجوز على AUR) والإصدار",
+      "pkgname=apl-lang" in pkg_text and f"pkgver={VERSION}" in pkg_text, pkg_text)
+check("AUR: بيقول إنه بيتعارض مع حزمة apl", "conflicts=('apl')" in pkg_text, pkg_text)
 check("AUR: المصدر هو أرشيف الإصدار من GitHub",
       f"https://github.com/AmmarBasha2011/APL/archive/refs/tags/v$pkgver.tar.gz" in pkg_text,
       pkg_text)
 check("AUR: البصمة هي بصمة أرشيف المصدر", f"sha256sums=('{source_sha}')" in pkg_text, pkg_text)
-check("AUR: بيبني الملف التنفيذي من المصدر", "python tools/build_exe.py" in pkg_text, pkg_text)
+check("AUR: بيثبّت الشجرة وبيشغّلها على بايثون النظام",
+      'cp -a apl.py core data assets "$pkgdir/usr/lib/apl/"' in pkg_text
+      and 'exec python /usr/lib/apl/apl.py' in pkg_text, pkg_text)
+check("AUR: depends على python ومفيش PyInstaller",
+      "depends=('python')" in pkg_text and "pyinstaller" not in pkg_text.lower(), pkg_text)
 check("AUR: بينصّب apl و عمار",
       '"$pkgdir/usr/bin/apl"' in pkg_text and '"$pkgdir/usr/bin/عمار"' in pkg_text, pkg_text)
+check("AUR: بيكتب رقم الإصدار في الشجرة المثبّتة",
+      '"$pkgdir/usr/lib/apl/core/release_tag.py"' in pkg_text, pkg_text)
 check("AUR: الترخيص والترخيص المرفق",
       "custom:PSF-2.0" in pkg_text and "/usr/share/licenses/$pkgname/LICENSE" in pkg_text,
       pkg_text)
 info = srcinfo.read_text(encoding="utf-8") if srcinfo.is_file() else ""
-check("AUR: .SRCINFO فيه الإصدار والبصمة",
-      f"pkgver = {VERSION}" in info and f"sha256sums = {source_sha}" in info, info)
+check("AUR: .SRCINFO فيه الاسم والإصدار والبصمة",
+      "pkgbase = apl-lang" in info and "pkgname = apl-lang" in info
+      and f"pkgver = {VERSION}" in info and f"sha256sums = {source_sha}" in info, info)
 
 # --- النشر ----------------------------------------------------------------------
 printed = clean_text(result.stdout)
 check("نشر: الأداة بتقول إنها متنشرتش", "متنشرتش" in printed, printed)
 for manager, hint in (("winget", "microsoft/winget-pkgs"), ("Homebrew", "brew install --cask"),
-                      ("AUR", "aur.archlinux.org")):
+                      ("AUR", "aur@aur.archlinux.org:apl-lang.git")):
     check(f"نشر: أمر {manager} مطبوع", hint in printed, printed)
 
 # --- الحالات اللي بترفض ---------------------------------------------------------
@@ -180,6 +214,20 @@ for hint in ("winget", "brew", "AUR", "make_package_manifests.py", "بيد صا�
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 check("توثيق: README بيشاور على مديري الحزم",
       "packaging/README.md" in readme, "مفيش سطر في README")
+
+# --- التجربة في CI ---------------------------------------------------------------
+ci = ROOT / ".github" / "workflows" / "manifests.yml"
+check("CI: فيه workflow لملفات مديري الحزم", ci.is_file(), str(ci))
+ci_text = ci.read_text(encoding="utf-8") if ci.is_file() else ""
+check("CI: Arch بينصّب الحزمة بـmakepkg",
+      "makepkg" in ci_text and "pacman -U" in ci_text, ci_text[:400])
+check("CI: ويندوز بيمشّي winget validate", "winget validate" in ci_text, ci_text[:400])
+check("CI: ماك بيمشّي brew audit", "brew audit --cask" in ci_text, ci_text[:400])
+ci_code = "\n".join(line for line in ci_text.splitlines() if not line.lstrip().startswith("#"))
+check("CI: مفيش نشر من الـworkflow (ولا push ولا رفع لمستودع مدير حزم)",
+      not any(word in ci_code for word in ("aur@aur.archlinux.org", "ghcr.io", "winget-pkgs",
+                                           "git push", "docker push")), ci_code[:600])
+
 
 print()
 if FAILURES:

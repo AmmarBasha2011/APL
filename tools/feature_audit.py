@@ -18,7 +18,7 @@ def exists(ref, path):
     return subprocess.run(["git","cat-file","-e",f"{ref}:{path}"],capture_output=True).returncode==0
 
 PARTIAL = {
-    47: "winget PR مفتوح بره الريبو، وHomebrew tap في ريبو تاني، وAUR متعطّل على الاسم",
+    47: "الملفات وCI التركيب جوه الريبو (اسم AUR بقى apl-lang)، بس النشر على winget-pkgs وHomebrew tap وAUR لسه بيد صاحب المشروع",
     48: "التحقق والتحذير موجودين، بس المثبّتات مش موقّعة (قرار صاحب المشروع)",
 }
 REF = "origin/main"
@@ -69,7 +69,7 @@ PROBES = {
  44:("file","core/classroom.py",None),
  45:("code","tools/build_doc_facts.py",r"def rewrite\("),
  46:("code","tools/build_pages_site.py",r"build_word_pages"),
- 47:("code","packaging/README.md",r"winget|homebrew|AUR"),
+ 47:("code",".github/workflows/manifests.yml",r"makepkg"),
  48:("file","core/verify_download.py",None),
  49:("code","core/cli.py",r"بدون-رمل"),
  50:("code","core/sandbox.py",r"sandbox-blocked\.jsonl"),

@@ -1,0 +1,126 @@
+name: ملفات تعريف مديري الحزم
+
+# بيتأكد إن الملفات اللي tools/make_package_manifests.py بيولّدها بتنصّب فعلاً:
+# Arch بينصّب الحزمة ويشغّل الأمر، وويندوز وماك بيمشوا على المدقّق الرسمي بتاعهم.
+# مفيش نشر هنا: الرفع على AUR وwinget-pkgs وtap خطوة بيد صاحب المشروع.
+on:
+  pull_request:
+    paths:
+      - "tools/make_package_manifests.py"
+      - "tests/test_packaging_manifests.py"
+      - "packaging/**"
+      - "tools/build_exe.py"
+      - ".github/workflows/manifests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+  VERSION: "1.2.3"
+
+jobs:
+  arch:
+    name: Arch (makepkg ونصّب)
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: تجهيز الأدوات
+        run: |
+          pacman -Syu --noconfirm --needed python base-devel
+      - name: توليد ملف AUR من نفس الشجرة
+        run: |
+          set -eu
+          ver="$VERSION"
+          # أرشيف المصدر هو الشجرة اللي في الـcheckout، مش وسم منشور، علشان
+          # التجربة تشتغل قبل أول إصدار. بصمته هي اللي بتتحط في PKGBUILD.
+          # (مفيش .git جوه الحاوية، فالـcheckout بييجي أرشيف من الـAPI، فبنلفّ الشجرة بـtar.)
+          mkdir -p /tmp/src
+          cp -a . "/tmp/src/APL-$ver"
+          tar -czf /tmp/APL-src.tar.gz -C /tmp/src "APL-$ver"
+          sha=$(sha256sum /tmp/APL-src.tar.gz | cut -d' ' -f1)
+          : > /tmp/SHA256SUMS.txt
+          for name in "APL-Setup-$ver.exe" "APL-$ver-macos-arm64.pkg" "APL-$ver-macos-intel.pkg"; do
+            printf '%064d  %s\n' 0 "$name" >> /tmp/SHA256SUMS.txt
+          done
+          python tools/make_package_manifests.py --version "$ver" \
+            --sums /tmp/SHA256SUMS.txt --out /tmp/out --source-sha256 "$sha"
+          # رابط الوسم الحقيقي مش موجود قبل الإصدار، فبنوجّه المصدر للأرشيف المحلي
+          # بنفس البصمة. build() وpackage() هما هما.
+          cd /tmp/out/aur
+          sed -i "s|^source=.*|source=(\"APL-$ver.tar.gz::file:///tmp/APL-src.tar.gz\")|" PKGBUILD
+          sed -i "s|^sha256sums=.*|sha256sums=('$sha')|" PKGBUILD
+          grep -n "pkgname\|conflicts\|^source\|^sha256sums" PKGBUILD
+      - name: بناء الحزمة (makepkg، من غير root)
+        run: |
+          set -eu
+          useradd -m builder
+          chown -R builder /tmp/out /tmp/APL-src.tar.gz
+          su builder -c "cd /tmp/out/aur && makepkg --noconfirm --force"
+          ls -l /tmp/out/aur/*.pkg.tar.zst
+      - name: نصّب الحزمة وشغّل الأمر
+        run: |
+          set -eu
+          pacman -U --noconfirm /tmp/out/aur/apl-lang-*.pkg.tar.zst
+          apl نسخة
+          عمار نسخة
+          apl -c 'اطبع "أهلاً من الحزمة"'
+      - name: الحزمة بتقول إنها بتتعارض مع apl
+        run: |
+          set -eu
+          pacman -Qi apl-lang | grep -i "conflicts\|اسم الحزمة\|Name" || true
+          grep -q "conflicts=('apl')" /tmp/out/aur/PKGBUILD
+
+  winget:
+    name: ويندوز (winget validate)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: توليد ملف winget
+        shell: bash
+        run: |
+          set -eu
+          ver="$VERSION"
+          for name in "APL-Setup-$ver.exe" "APL-$ver-macos-arm64.pkg" "APL-$ver-macos-intel.pkg"; do
+            printf '%064d  %s\n' 0 "$name" >> sums.txt
+          done
+          python tools/make_package_manifests.py --version "$ver" --sums sums.txt --out out
+          head -8 out/winget/AmmarBasha.APL.yaml
+      - name: winget validate
+        shell: pwsh
+        run: |
+          winget validate --manifest out/winget/AmmarBasha.APL.yaml
+          if ($LASTEXITCODE -ne 0) { throw "winget validate فشل" }
+
+  homebrew:
+    name: ماك (brew audit للـcask)
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: توليد الـcask
+        run: |
+          set -eu
+          ver="$VERSION"
+          {
+            printf '%064d  %s\n' 0 "APL-Setup-$ver.exe"
+            printf '%064d  %s\n' 0 "APL-$ver-macos-arm64.pkg"
+            printf '%064d  %s\n' 0 "APL-$ver-macos-intel.pkg"
+          } > sums.txt
+          python3 tools/make_package_manifests.py --version "$ver" --sums sums.txt --out out
+          cat out/homebrew/Casks/apl.rb
+      - name: tap محلي وbrew audit
+        run: |
+          set -eu
+          brew tap-new ammarbasha2011/apl --no-git
+          tapdir="$(brew --repository)/Library/Taps/ammarbasha2011/homebrew-apl"
+          mkdir -p "$tapdir/Casks"
+          cp out/homebrew/Casks/apl.rb "$tapdir/Casks/apl.rb"
+          # tap محلي جديد مش موثوق عند brew، وaudit بيرفض يقرا منه قبل trust
+          brew trust --cask ammarbasha2011/apl/apl
+          brew audit --cask ammarbasha2011/apl/apl
