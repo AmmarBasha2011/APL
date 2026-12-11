@@ -20,6 +20,12 @@ import tempfile
 BASELINE = "data/bench-baseline-ci.json"
 LIMIT = 0.20
 PASSES = 3
+# اختبارات حساسة للرَنر: بتتقاس وبتتطبع في السجل، بس مش بتفشّل البوابة.
+# sha وأكرمان هما اللي الفرق بين رَنرين لنفس الكوميت وصل فيهم 26%، وده مكتوب
+# فوق في نفس الملف. العتبة 20% على اختبار واحد زي ده بتصطاد ضوضاء الرَنر،
+# فبقوا ملاحظة في السجل بدل ما يوقفوا الدمج. أي بطء حقيقي فيهم هيبان في السطر
+# وفي الوسيط، بس مش هيقفل البوابة لوحده.
+NOISY = {"sha", "ackermann"}
 WORKTREE = os.path.join(tempfile.gettempdir(), "perf-baseline")
 
 
@@ -68,6 +74,7 @@ def main():
     print("بوابة الأداء (A/B في نفس الجولة، وسيط %d جولات، الحد %d%%):" % (PASSES, round(LIMIT * 100)))
     print("%-40s %12s %10s" % ("الاختبار", "الوسيط A/B", "الفرق"))
     slow = []
+    noisy = []
     for key in names:
         if key not in ratios:
             continue
@@ -75,14 +82,20 @@ def main():
         median = statistics.median(values)
         delta = median - 1
         flag = "  ← بطّأ" if delta > LIMIT else ""
+        if key in NOISY and delta > LIMIT:
+            flag = "  ← بطّأ (حساس للرَنر، مش بيفشّل)"
         print("%-40s %11.2fx %9.0f%%%s" % (names[key], median, delta * 100, flag))
-        if delta > LIMIT:
+        if delta > LIMIT and key in NOISY:
+            noisy.append((names[key], median))
+        elif delta > LIMIT:
             slow.append((names[key], median, [round(v, 2) for v in values]))
     print("")
     for key, ratio in head_only.items():
         print("  جديد مش في الأساس: %s (%.2fx)" % (names.get(key, key), ratio))
     for key in base_only:
         print("  اتشال من الـHEAD: %s" % key)
+    for name, median in noisy:
+        print("  ملاحظة: %s بطّأ %.2fx، بس حساس للرَنر ومش بيفشّل البوابة (اتقاس واتطبع فوق)." % (name, median))
     if slow:
         for name, median, raw in slow:
             print("  فشلت: %s — نسبة الـHEAD للأساس %.2fx (الجولات: %s)" % (name, median, raw))
