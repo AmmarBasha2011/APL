@@ -74,6 +74,7 @@ PROBES = {
  49:("code","core/cli.py",r"بدون-رمل"),
  50:("code","core/sandbox.py",r"sandbox-blocked\.jsonl"),
  51:("code","core/runner/runtime.py",r"class تاريخ_هجري[\s\S]*def ميلادي\("),
+ 52:("code","core/runner/runtime.py",r"def بالحروف\([\s\S]*def بالأرقام\("),
 }
 parser = argparse.ArgumentParser()
 parser.add_argument("--ref", default="origin/main")
