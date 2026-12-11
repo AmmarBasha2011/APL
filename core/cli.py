@@ -106,6 +106,8 @@ ALIASES = {
     'فحص-الجودة': 'lint', 'جودة': 'lint', 'lint': 'lint',
     'بروفايل': 'profile', 'تحليل': 'profile', 'profile': 'profile',
     'فحص-أنواع': 'types', 'أنواع': 'types', 'types': 'types',
+    'قارن': 'compare', 'مقارنة': 'compare', 'فرق': 'compare',
+    'compare': 'compare', 'diff': 'compare',
     'من-بايثون': 'from-python', 'من-بايثون-ل-apl': 'from-python', 'حوّل-بايثون': 'from-python',
     'from-python': 'from-python', 'py2apl': 'from-python',
     'تمارين': 'exercises', 'تمرين': 'exercises', 'exercises': 'exercises',
@@ -2795,6 +2797,9 @@ _SIMPLE_HELP = {
                 "  عمار مثال                 نافذة الأمثلة\n"
                 "  عمار مثال --ويب           نفس الحاجة في المتصفح\n"
                 "  عمار مثال --ويب --خرج examples.html   صفحة واحدة فيها كل الأمثلة"),
+    'compare': ("عمار قارن <الأول> <التاني> [--ملخص] [--سياق N] — مقارنة ناتج "
+                "برنامجين أو ملفين سطر بسطر\n"
+                "  ملف .apl بيتشغّل وبيتقارن اللي بيطبعه، وأي ملف تاني بيتقارن زي ما هو"),
     'requirements': "عمار متطلبات <ملف.apl> — المكتبات اللي البرنامج محتاجها وأوامر تسطيبها",
     'word-help': "عمار كلمة <كلمة> — شرح كلمة واحدة: مكتبتها، الدالة البايثون، توقيعها، ومثال نداء",
     'word-search': ("عمار بحث-كلمة <كلمة أو جملة> — يدوّر في كلمات كل المكتبات\n"
@@ -2887,6 +2892,9 @@ def main(argv=None):
         return dap.serve()
     if command == 'check':
         return _check(argv)
+    if command == 'compare':
+        from core import compare
+        return compare.main(argv)
     if command == 'transpile':
         return _transpile(argv)
     if command == 'repl':
