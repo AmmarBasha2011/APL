@@ -38665,5 +38665,15 @@
     "name": "pathlib_abc",
     "repo": "AmmarBasha2011/apl-pathlib_abc",
     "title": "مكتبة pathlib_abc للغة APL"
+  },
+  {
+    "name": "mdit_py_plugins",
+    "repo": "AmmarBasha2011/apl-mdit_py_plugins",
+    "title": "مكتبة mdit_py_plugins للغة APL"
+  },
+  {
+    "name": "mypy_extensions",
+    "repo": "AmmarBasha2011/apl-mypy_extensions",
+    "title": "مكتبة mypy_extensions للغة APL"
   }
 ]
