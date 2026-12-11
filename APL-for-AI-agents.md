@@ -13,7 +13,7 @@ Rules of thumb that explain most of the language:
 1. **Python is underneath.** Plain Python syntax is accepted in the same file: `if`, `for`, `def`, `class`, `import`, `try/except`, `raise`, `lambda`, f-strings, comprehensions with `for`. When an Arabic keyword does not exist, use the Python one.
 2. **Blocks use a colon and indentation**, like Python.
 3. **All Python built-ins and the whole Python standard library work.** Names like `sorted`, `sum`, `max`, `len`, `range`, `json`, `os`, `math` keep their English names. Only a fixed set of words has an Arabic spelling (listed below).
-4. **Libraries are separate.** The language core ships no vocabulary beyond that fixed set. Libraries (<!--عدد_المكتبات-->7261<!--/عدد_المكتبات--> of them, one GitHub repo each, `apl-<name>`) add Arabic words for Python packages. See section 7.
+4. **Libraries are separate.** The language core ships no vocabulary beyond that fixed set. Libraries (<!--عدد_المكتبات-->7263<!--/عدد_المكتبات--> of them, one GitHub repo each, `apl-<name>`) add Arabic words for Python packages. See section 7.
 5. Arabic identifiers (variable, function and class names) are fine.
 6. Comments start with `#`.
 
@@ -359,7 +359,7 @@ Run `عمار شغل prog.apl عمار` and `sys.argv[1]` is `عمار`.
 
 ## 7. Libraries
 
-A library is a GitHub repo named `apl-<name>` under `AmmarBasha2011` (<!--عدد_المكتبات-->7261<!--/عدد_المكتبات--> of them) that wraps a real Python package and adds Arabic words for its functions. Most programs need none. Reach for one when the user asks for a package's features (tables, dates, HTTP, data files...).
+A library is a GitHub repo named `apl-<name>` under `AmmarBasha2011` (<!--عدد_المكتبات-->7263<!--/عدد_المكتبات--> of them) that wraps a real Python package and adds Arabic words for its functions. Most programs need none. Reach for one when the user asks for a package's features (tables, dates, HTTP, data files...).
 
 ```
 عمار مكتبة بحث tabulate           search by name or word

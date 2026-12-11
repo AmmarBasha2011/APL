@@ -39755,5 +39755,15 @@
     "name": "neo4j_driver",
     "repo": "AmmarBasha2011/apl-neo4j_driver",
     "title": "مكتبة neo4j_driver للغة APL"
+  },
+  {
+    "name": "adcp",
+    "repo": "AmmarBasha2011/apl-adcp",
+    "title": "مكتبة adcp للغة APL"
+  },
+  {
+    "name": "agentx_harness",
+    "repo": "AmmarBasha2011/apl-agentx_harness",
+    "title": "مكتبة agentx_harness للغة APL"
   }
 ]

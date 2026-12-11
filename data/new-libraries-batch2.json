@@ -5,6 +5,11 @@
     "title": "مكتبة adaptix للغة APL"
   },
   {
+    "name": "adcp",
+    "repo": "AmmarBasha2011/apl-adcp",
+    "title": "مكتبة adcp للغة APL"
+  },
+  {
     "name": "adf_lib",
     "repo": "AmmarBasha2011/apl-adf_lib",
     "title": "مكتبة adf_lib للغة APL"
@@ -13,6 +18,11 @@
     "name": "aegra_cli",
     "repo": "AmmarBasha2011/apl-aegra_cli",
     "title": "مكتبة aegra_cli للغة APL"
+  },
+  {
+    "name": "agentx_harness",
+    "repo": "AmmarBasha2011/apl-agentx_harness",
+    "title": "مكتبة agentx_harness للغة APL"
   },
   {
     "name": "aiocron",
