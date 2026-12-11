@@ -39755,5 +39755,190 @@
     "name": "neo4j_driver",
     "repo": "AmmarBasha2011/apl-neo4j_driver",
     "title": "مكتبة neo4j_driver للغة APL"
+  },
+  {
+    "name": "academic_metrics",
+    "repo": "AmmarBasha2011/apl-academic_metrics",
+    "title": "مكتبة academic_metrics للغة APL"
+  },
+  {
+    "name": "academicagent",
+    "repo": "AmmarBasha2011/apl-academicagent",
+    "title": "مكتبة academicagent للغة APL"
+  },
+  {
+    "name": "aibridge_test",
+    "repo": "AmmarBasha2011/apl-aibridge_test",
+    "title": "مكتبة aibridge_test للغة APL"
+  },
+  {
+    "name": "aspubsub",
+    "repo": "AmmarBasha2011/apl-aspubsub",
+    "title": "مكتبة aspubsub للغة APL"
+  },
+  {
+    "name": "aws_stuff_doer",
+    "repo": "AmmarBasha2011/apl-aws_stuff_doer",
+    "title": "مكتبة aws_stuff_doer للغة APL"
+  },
+  {
+    "name": "benchnpin",
+    "repo": "AmmarBasha2011/apl-benchnpin",
+    "title": "مكتبة benchnpin للغة APL"
+  },
+  {
+    "name": "biszx_pylint_odoo",
+    "repo": "AmmarBasha2011/apl-biszx_pylint_odoo",
+    "title": "مكتبة biszx_pylint_odoo للغة APL"
+  },
+  {
+    "name": "bubop",
+    "repo": "AmmarBasha2011/apl-bubop",
+    "title": "مكتبة bubop للغة APL"
+  },
+  {
+    "name": "cocommit",
+    "repo": "AmmarBasha2011/apl-cocommit",
+    "title": "مكتبة cocommit للغة APL"
+  },
+  {
+    "name": "databench_eval",
+    "repo": "AmmarBasha2011/apl-databench_eval",
+    "title": "مكتبة databench_eval للغة APL"
+  },
+  {
+    "name": "drkv_ec2_utils_v2",
+    "repo": "AmmarBasha2011/apl-drkv_ec2_utils_v2",
+    "title": "مكتبة drkv_ec2_utils_v2 للغة APL"
+  },
+  {
+    "name": "dsloader",
+    "repo": "AmmarBasha2011/apl-dsloader",
+    "title": "مكتبة dsloader للغة APL"
+  },
+  {
+    "name": "fastapi_auth_gateway",
+    "repo": "AmmarBasha2011/apl-fastapi_auth_gateway",
+    "title": "مكتبة fastapi_auth_gateway للغة APL"
+  },
+  {
+    "name": "geass",
+    "repo": "AmmarBasha2011/apl-geass",
+    "title": "مكتبة geass للغة APL"
+  },
+  {
+    "name": "infrabot",
+    "repo": "AmmarBasha2011/apl-infrabot",
+    "title": "مكتبة infrabot للغة APL"
+  },
+  {
+    "name": "jaxued",
+    "repo": "AmmarBasha2011/apl-jaxued",
+    "title": "مكتبة jaxued للغة APL"
+  },
+  {
+    "name": "jupytercor",
+    "repo": "AmmarBasha2011/apl-jupytercor",
+    "title": "مكتبة jupytercor للغة APL"
+  },
+  {
+    "name": "kafka_connect_watcher",
+    "repo": "AmmarBasha2011/apl-kafka_connect_watcher",
+    "title": "مكتبة kafka_connect_watcher للغة APL"
+  },
+  {
+    "name": "litepolis_middleware_rate_limiter",
+    "repo": "AmmarBasha2011/apl-litepolis_middleware_rate_limiter",
+    "title": "مكتبة litepolis_middleware_rate_limiter للغة APL"
+  },
+  {
+    "name": "llm2geneset",
+    "repo": "AmmarBasha2011/apl-llm2geneset",
+    "title": "مكتبة llm2geneset للغة APL"
+  },
+  {
+    "name": "localpy",
+    "repo": "AmmarBasha2011/apl-localpy",
+    "title": "مكتبة localpy للغة APL"
+  },
+  {
+    "name": "loguru_logger_lite",
+    "repo": "AmmarBasha2011/apl-loguru_logger_lite",
+    "title": "مكتبة loguru_logger_lite للغة APL"
+  },
+  {
+    "name": "mgraph_ai_serverless",
+    "repo": "AmmarBasha2011/apl-mgraph_ai_serverless",
+    "title": "مكتبة mgraph_ai_serverless للغة APL"
+  },
+  {
+    "name": "nanows",
+    "repo": "AmmarBasha2011/apl-nanows",
+    "title": "مكتبة nanows للغة APL"
+  },
+  {
+    "name": "nlpguard",
+    "repo": "AmmarBasha2011/apl-nlpguard",
+    "title": "مكتبة nlpguard للغة APL"
+  },
+  {
+    "name": "obs_ws_client",
+    "repo": "AmmarBasha2011/apl-obs_ws_client",
+    "title": "مكتبة obs_ws_client للغة APL"
+  },
+  {
+    "name": "onecompiler",
+    "repo": "AmmarBasha2011/apl-onecompiler",
+    "title": "مكتبة onecompiler للغة APL"
+  },
+  {
+    "name": "paig_evaluation",
+    "repo": "AmmarBasha2011/apl-paig_evaluation",
+    "title": "مكتبة paig_evaluation للغة APL"
+  },
+  {
+    "name": "peasant",
+    "repo": "AmmarBasha2011/apl-peasant",
+    "title": "مكتبة peasant للغة APL"
+  },
+  {
+    "name": "prompt_pipeline",
+    "repo": "AmmarBasha2011/apl-prompt_pipeline",
+    "title": "مكتبة prompt_pipeline للغة APL"
+  },
+  {
+    "name": "promptrefiner",
+    "repo": "AmmarBasha2011/apl-promptrefiner",
+    "title": "مكتبة promptrefiner للغة APL"
+  },
+  {
+    "name": "pyquibbler",
+    "repo": "AmmarBasha2011/apl-pyquibbler",
+    "title": "مكتبة pyquibbler للغة APL"
+  },
+  {
+    "name": "pytest_sqlalchemy",
+    "repo": "AmmarBasha2011/apl-pytest_sqlalchemy",
+    "title": "مكتبة pytest_sqlalchemy للغة APL"
+  },
+  {
+    "name": "radius_ai_agent_sdk_wallet_web3",
+    "repo": "AmmarBasha2011/apl-radius_ai_agent_sdk_wallet_web3",
+    "title": "مكتبة radius_ai_agent_sdk_wallet_web3 للغة APL"
+  },
+  {
+    "name": "rivusio",
+    "repo": "AmmarBasha2011/apl-rivusio",
+    "title": "مكتبة rivusio للغة APL"
+  },
+  {
+    "name": "sh_downloader",
+    "repo": "AmmarBasha2011/apl-sh_downloader",
+    "title": "مكتبة sh_downloader للغة APL"
+  },
+  {
+    "name": "simpleraghuggingface",
+    "repo": "AmmarBasha2011/apl-simpleraghuggingface",
+    "title": "مكتبة simpleraghuggingface للغة APL"
   }
 ]
