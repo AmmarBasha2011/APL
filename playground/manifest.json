@@ -106,8 +106,12 @@
       "bytes": 12613
     },
     {
+      "path": "core/cleanup.py",
+      "bytes": 6626
+    },
+    {
       "path": "core/cli.py",
-      "bytes": 142534
+      "bytes": 143179
     },
     {
       "path": "core/compare.py",
@@ -422,6 +426,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1308565,
-  "sha256": "bad7512edbbd1aa42d1a20850f7f0a63937664b19e652ecb193c8d95373d1eaf"
+  "total_bytes": 1315836,
+  "sha256": "bb7544f44470bab99344d67d85eb0717e15576c91468f7cc5836b2ffabbd573b"
 }

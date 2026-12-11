@@ -104,6 +104,8 @@ ALIASES = {
     'اختبار': 'test', 'اختبارات': 'test', 'test': 'test',
     'مصحح': 'debug', 'مصحّح': 'debug', 'debug': 'debug',
     'فحص-الجودة': 'lint', 'جودة': 'lint', 'lint': 'lint',
+    'نظّف-كود': 'clean-code', 'نظف-كود': 'clean-code', 'نضّف-كود': 'clean-code',
+    'clean-code': 'clean-code', 'clean': 'clean-code',
     'بروفايل': 'profile', 'تحليل': 'profile', 'profile': 'profile',
     'فحص-أنواع': 'types', 'أنواع': 'types', 'types': 'types',
     'قارن': 'compare', 'مقارنة': 'compare', 'فرق': 'compare',
@@ -2772,6 +2774,10 @@ _SIMPLE_HELP = {
               "  --نافذة    برنامج بواجهة\n"
               "  --خرج      مكان الملف"),
     'format': "عمار تنسيق ملف.apl [--اكتب] — ينسّق الكود (بيفضل يطبع لو مش --اكتب)",
+    'clean-code': ("عمار نظّف-كود <ملف.apl> [--جرّب] [--خرج ملف] — حذف الاستيرادات "
+                   "والمتغيرات اللي مش مستخدمة\n"
+                   "  --جرّب        بيقول هيتشال إيه من غير ما يكتب\n"
+                   "  --خرج ملف     بيكتب النتيجة في ملف تاني"),
     'lint': "عمار فحص-الجودة ملف.apl — تحذيرات الأسلوب والأخطاء الشائعة",
     'profile': "عمار بروفايل ملف.apl — الأجزاء الأبطأ في البرنامج (--ذاكرة لأكبر الكائنات وأكتر سطر بياكل ذاكرة)",
     'debug': "عمار مصحح ملف.apl — مصحح خطوة بخطوة",
@@ -3004,6 +3010,9 @@ def main(argv=None):
         return _test_main(argv)
     if command == 'lint':
         return _lint_command(argv)
+    if command == 'clean-code':
+        from core import cleanup
+        return cleanup.main(argv)
     if command == 'types':
         return _types_command(argv)
     if command == 'lesson':
