@@ -6,7 +6,11 @@
 
   كل جولة: قياس الأساس (worktree لكوميت الأساس) وقياس الـHEAD ورا بعض،
   وبعدين نسبة الـHEAD للأساس في نفس الجولة.
-  الوسيط على ٣ جولات (٦ قياسات لكل اختبار) هو اللي بيتقارن بالحد (20%).
+  الوسيط على ٥ جولات (١٠ قياسات لكل اختبار) هو اللي بيتقارن بالحد (20%)،
+  والفشل بيتحسب بس لو كل الجولات فوق الحد. السبب: القياس نفسه بيتذبذب.
+  شوفنا جولات لنفس الاختبار في نفس الـjob بين 1.08 و1.31، يعني فرق 20%+،
+  والبوابة كانت بتفشل على الوسيط لوحده. البطء الحقيقي بيبان في كل جولة،
+  فالقاعدة دي بتفشل عليه وبتسيب الضوضاء.
 
 نسبة اتقاست على نفس الجهاز في نفس اللحظة بتشيل فرق الرَنر خالص.
 """
@@ -19,7 +23,7 @@ import tempfile
 
 BASELINE = "data/bench-baseline-ci.json"
 LIMIT = 0.20
-PASSES = 3
+PASSES = 5
 WORKTREE = os.path.join(tempfile.gettempdir(), "perf-baseline")
 
 
@@ -74,9 +78,13 @@ def main():
         values = ratios[key]
         median = statistics.median(values)
         delta = median - 1
+        كل_الجولات_بطيئة = all(v > 1 + LIMIT for v in values)
         flag = "  ← بطّأ" if delta > LIMIT else ""
-        print("%-40s %11.2fx %9.0f%%%s" % (names[key], median, delta * 100, flag))
-        if delta > LIMIT:
+        print("%-40s %11.2fx %9.0f%%  الجولات: %s%s" % (
+            names[key], median, delta * 100, [round(v, 2) for v in values], flag))
+        # الشرط: كل الجولات فوق الحد. لو جولة واحدة رجعت تحت الحد، يبقى
+        # الجهاز اختلف مع نفسه ومش قرار تتخذه البوابة. البطء الحقيقي ثابت.
+        if delta > LIMIT and كل_الجولات_بطيئة:
             slow.append((names[key], median, [round(v, 2) for v in values]))
     print("")
     for key, ratio in head_only.items():
@@ -86,7 +94,7 @@ def main():
     if slow:
         for name, median, raw in slow:
             print("  فشلت: %s — نسبة الـHEAD للأساس %.2fx (الجولات: %s)" % (name, median, raw))
-        print("  فشلت: %d اختبار بطّأ أكتر من %d%% عن الأساس على نفس الجهاز." % (len(slow), round(LIMIT * 100)))
+        print("  فشلت: %d اختبار بطّأ في كل الجولات أكتر من %d%% عن الأساس على نفس الجهاز." % (len(slow), round(LIMIT * 100)))
         return 1
     print("  عدّت: مفيش اختبار بطّأ أكتر من %d%% عن الأساس على نفس الجهاز." % round(LIMIT * 100))
     return 0
