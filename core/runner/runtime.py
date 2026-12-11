@@ -1448,4 +1448,40 @@ def بالأرقام(نص):
             raise ValueError(f'مش عارف أقرا «{كلمة}» كجزء من رقم')
     مجموع += حالي
     return -مجموع if سالب else مجموع
+
+# --- تعداد: قيم ثابتة مسمّاة ------------------------------------------------
+# تعداد("الحالة", "نشط، معطل") بيعمل صنف تعداد حقيقي: الحالة.نشط و الحالة.معطل،
+# وكل عضو له .name و .value، والأعضاء بيتقارنوا ببعض ومابيتغيّروش.
+class _AplEnum:
+    # الدوال دي على الصنف نفسه، مش على العضو: الحالة.أسماء() مش الحالة.نشط.أسماء().
+    @classmethod
+    def أسماء(cls):
+        return [عضو.name for عضو in cls]
+
+    @classmethod
+    def قيم(cls):
+        return [عضو.value for عضو in cls]
+
+    @classmethod
+    def فيه(cls, اسم):
+        return str(اسم).strip() in cls.__members__
+
+    @classmethod
+    def من_الاسم(cls, اسم):
+        اسم = str(اسم).strip()
+        if اسم not in cls.__members__:
+            معروف = '، '.join(cls.__members__)
+            raise ValueError(f'مفيش عضو اسمه «{اسم}» في {cls.__name__}؛ الأسماء: {معروف}')
+        return cls.__members__[اسم]
+
+
+def تعداد(اسم, قيم):
+    # تعداد("الحالة", "نشط، معطل") -> صنف؛ والقيم بتتكتب مفصولة بفاصلة عربية
+    # أو إنجليزية، والأرقام بتبدأ من 1 بترتيب الكتابة.
+    اسم = str(اسم).strip()
+    if not اسم or not اسم.isidentifier():
+        raise ValueError(f'اسم التعداد «{اسم}» مش اسم صالح')
+    if not str(قيم).strip():
+        raise ValueError('التعداد لازم يكون فيه عضو واحد على الأقل')
+    return _apl_enum(اسم, قيم, _AplEnum)
 """
