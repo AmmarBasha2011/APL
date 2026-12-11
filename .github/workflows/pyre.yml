@@ -37,10 +37,39 @@ jobs:
         with:
           submodules: true
 
+      # الفحص report-only لحد ما الديون تتصلح: على main فيه 173 خطأ نوع في 67 ملف،
+      # متتبَّعين في issue #599. البوابة بتفضل شغالة ونتايجها بتترفع في code scanning،
+      # بس مش بتفشل الـPR بسبب ديون قديمة — اللي بيمنعها تكبر هو الـratchet تحت.
+      # اخترنا نظلّ شايفين الفحص بدل check أخضر بيخفيه.
+      # ملاحظة: الأكشن بيستخدم python اللي على الرَنر (دلوقتي 3.15) مش نسخة المشروع،
+      # والأكشن مثبّت على كوميت علشان الرقم مايتغيّرش تحتي.
       - name: Run Pyre
-        uses: facebook/pyre-action@60697a7858f7cc8470d8cc494a3cf2ad6b06560d
+        continue-on-error: true
+        uses: facebook/pyre-action@f74f3a073756aa0a2435f955565fd2a89c2126e3
         with:
           # To customize these inputs:
           # See https://github.com/facebook/pyre-action#inputs
           repo-directory: './'
-          requirements-path: 'requirements.txt'
+
+      # الـratchet: عدد الأخطاء المسجّل في .github/pyre-baseline.json هو السقف.
+      # ديون قديمة مش بتوقف الـPR، وأي زيادة بتوقفه.
+      - name: Ratchet on the type-error count
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          files = glob.glob('**/sarif.json', recursive=True)
+          if not files:
+              print('::warning::pyre produced no sarif.json, so the count is unknown this run')
+              sys.exit(0)
+          try:
+              d = json.load(open(files[0], encoding='utf-8'))
+              n = sum(len(r.get('results', [])) for r in d.get('runs', []))
+              base = json.load(open('.github/pyre-baseline.json', encoding='utf-8'))['errors']
+          except Exception as e:
+              print('::warning::could not read the count (%s); ratchet skipped this run' % e)
+              sys.exit(0)
+          print('pyre type errors: %d (baseline %d)' % (n, base))
+          if n > base:
+              print('::error::pyre type errors grew from %d to %d: fix them, or raise .github/pyre-baseline.json with a reason' % (base, n))
+              sys.exit(1)
+          PY

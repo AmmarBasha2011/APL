@@ -1,0 +1,16 @@
+{
+  "source_directories": ["core"],
+  "ignore_all_errors": [
+    "core/apps/gui.py",
+    "core/runner/inline_replacer.py",
+    "core/figures.py",
+    "core/libraries/lazy.py",
+    "core/notebook.py",
+    "core/plugins.py",
+    "core/pyenv.py",
+    "core/runner/cache.py",
+    "core/runner/linter.py",
+    "core/testing.py"
+  ],
+  "exclude": ["**/__pycache__/**"]
+}

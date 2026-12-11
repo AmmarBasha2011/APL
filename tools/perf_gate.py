@@ -1,13 +1,17 @@
-"""بوابة الأداء: بتقيس كل اختبار ٣ جولات وتقارن **الوسيط** بالأساس المسجّل.
+"""بوابة الأداء: مقارنة A/B في نفس الـjob — الـHEAD وكوميت الأساس على نفس الرَنر.
 
-السبب: جولة واحدة بتتأثر بضوضاء الرَنر (اختبار واحد بياخد ٦ دقايق في رَن
-و٢٠ ثانية في رَن تاني)، والبوابة كانت بتقلب أحمر/أخضر من غير ما الكود يتغير.
-الوسيط بيشيل أغلب الضوضاء، والحد (20%) زي ما هو مش اتغيّر.
+ليه كده: ملف أساس ثابت بيتقاس على رَنر، والبوابة بتشتغل على رَنر تاني. في اختبارات
+زي sha وأكرمان الفرق بين رَنرين لنفس الكوميت بيوصل 26% — وده مش حاجة تتظبط بعتبة
+أوسع، ده عيب في التصميم. الحل إننا نقيس الاتنين في نفس اللحظة على نفس الجهاز:
 
-الأساس نفسه (data/bench-baseline-ci.json) اتقاس على كوميت الأساس b62bbd7
-بنفس الطريقة (٣ جولات، وسيط) على رَنر الـCI.
+  كل جولة: قياس الأساس (worktree لكوميت الأساس) وقياس الـHEAD ورا بعض،
+  وبعدين نسبة الـHEAD للأساس في نفس الجولة.
+  الوسيط على ٣ جولات (٦ قياسات لكل اختبار) هو اللي بيتقارن بالحد (20%).
+
+نسبة اتقاست على نفس الجهاز في نفس اللحظة بتشيل فرق الرَنر خالص.
 """
 import json
+import os
 import statistics
 import subprocess
 import sys
@@ -15,51 +19,75 @@ import sys
 BASELINE = "data/bench-baseline-ci.json"
 LIMIT = 0.20
 PASSES = 3
+WORKTREE = "/tmp/perf-baseline"
 
 
-def one_pass():
+def run(cmd, cwd=None):
+    return subprocess.run(cmd, shell=True, capture_output=True, text=True, cwd=cwd)
+
+
+def measure(folder):
     result = subprocess.run(
         [sys.executable, "apl.py", "قياس", "--cli", "--json", "--حد", "100000"],
-        capture_output=True, text=True)
+        capture_output=True, text=True, cwd=folder)
     data = json.loads(result.stdout)
     return {t["id"]: t for t in data["tests"] if t.get("ok")}
 
 
 def main():
-    baseline = {row["id"]: row["ratio"] for row in json.load(open(BASELINE, encoding="utf-8"))["tests"]}
-    passes = []
+    meta = json.load(open(BASELINE, encoding="utf-8"))
+    commit = meta.get("_commit")
+    if not commit:
+        print("::error::%s مش فيه _commit، مش عارف أقيس أنهي كوميت" % BASELINE)
+        return 1
+    print("الأساس: %s (worktree في %s)" % (commit[:7], WORKTREE), flush=True)
+    run("git worktree remove --force %s" % WORKTREE)
+    added = run("git worktree add -f %s %s" % (WORKTREE, commit))
+    if added.returncode:
+        print(added.stderr)
+        return 1
+
+    ratios, names, head_only, base_only = {}, {}, {}, {}
     for i in range(PASSES):
-        print("جولة %d من %d..." % (i + 1, PASSES), flush=True)
-        passes.append(one_pass())
+        print("جولة %d من %d: الأساس ثم الـHEAD..." % (i + 1, PASSES), flush=True)
+        base = measure(WORKTREE)
+        head = measure(".")
+        for key, row in head.items():
+            names[key] = row.get("name", key)
+            if key not in base:
+                head_only[key] = row["ratio"]
+                continue
+            ratios.setdefault(key, []).append(row["ratio"] / base[key]["ratio"])
+        for key in base:
+            if key not in head:
+                base_only[key] = base[key]["ratio"]
+    run("git worktree remove --force %s" % WORKTREE)
 
     print("")
-    print("بوابة الأداء (وسيط %d جولات، أساس %s، الحد %d%%):" % (PASSES, BASELINE, round(LIMIT * 100)))
-    print("%-40s %10s %10s %10s" % ("الاختبار", "الوسيط", "الأساس", "الفرق"))
-    slow, fresh = [], []
-    for key, row in passes[0].items():
-        values = [p[key]["ratio"] for p in passes if key in p]
-        median = statistics.median(values)
-        name = row.get("name", key)
-        if key not in baseline:
-            fresh.append((name, median))
-            print("%-40s %10.2fx %10s %10s" % (name, median, "جديد", ""))
+    print("بوابة الأداء (A/B في نفس الجولة، وسيط %d جولات، الحد %d%%):" % (PASSES, round(LIMIT * 100)))
+    print("%-40s %12s %10s" % ("الاختبار", "الوسيط A/B", "الفرق"))
+    slow = []
+    for key in names:
+        if key not in ratios:
             continue
-        base = baseline[key]
-        delta = median / base - 1 if base else 0
+        values = ratios[key]
+        median = statistics.median(values)
+        delta = median - 1
         flag = "  ← بطّأ" if delta > LIMIT else ""
-        print("%-40s %10.2fx %10.2fx %9.0f%%%s" % (name, median, base, delta * 100, flag))
+        print("%-40s %11.2fx %9.0f%%%s" % (names[key], median, delta * 100, flag))
         if delta > LIMIT:
-            slow.append((name, base, median))
+            slow.append((names[key], median, [round(v, 2) for v in values]))
     print("")
-    if fresh:
-        for name, median in fresh:
-            print("  جديد مش في الأساس: %s (%.2fx)" % (name, median))
+    for key, ratio in head_only.items():
+        print("  جديد مش في الأساس: %s (%.2fx)" % (names.get(key, key), ratio))
+    for key in base_only:
+        print("  اتشال من الـHEAD: %s" % key)
     if slow:
-        for name, base, median in slow:
-            print("  فشلت: %s — الأساس %.2fx والوسيط %.2fx" % (name, base, median))
-        print("  فشلت: %d اختبار بطّأ أكتر من %d%%." % (len(slow), round(LIMIT * 100)))
+        for name, median, raw in slow:
+            print("  فشلت: %s — نسبة الـHEAD للأساس %.2fx (الجولات: %s)" % (name, median, raw))
+        print("  فشلت: %d اختبار بطّأ أكتر من %d%% عن الأساس على نفس الجهاز." % (len(slow), round(LIMIT * 100)))
         return 1
-    print("  عدّت: مفيش اختبار بطّأ أكتر من %d%% (وسيط %d جولات)." % (round(LIMIT * 100), PASSES))
+    print("  عدّت: مفيش اختبار بطّأ أكتر من %d%% عن الأساس على نفس الجهاز." % round(LIMIT * 100))
     return 0
 
 

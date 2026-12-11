@@ -33,7 +33,7 @@ async function fake() {
   }
   out.noExtraCalls = calls.length === out.calls.length;
   let pinned = false;
-  try { await api.installPackage(pyodide, 'six==1.16.0'); pinned = calls.includes('install:six==1.16.0'); } catch (e) {}
+  try { await api.installPackage(pyodide, 'six==1.16.0'); pinned = calls.includes('install:six==1.16.0'); } catch (e) { /* the package is expected to be rejected */ }
   out.pinned = pinned;
   console.log(JSON.stringify(out));
 }
