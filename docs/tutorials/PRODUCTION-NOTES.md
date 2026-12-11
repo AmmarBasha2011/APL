@@ -130,6 +130,60 @@ const a = t.match(/scheduledPublishings[^\]]{0,200}/);
 Ep5's id is `b5TorK5QwIg` (with the 5); `b5TorKQwIg` opens a page that says "Oops, something
 went wrong" and its HTML carries no schedule data, which is how the typo was found.
 
+## Handoff (11 December 2026): state, paths and the commands that worked
+
+Everything below was run, not read. Eps 5-18 are made, scheduled and verified; eps 19-25 are not.
+
+**Where things are**
+
+- Builder: `/downloads/apl-series-build/build.py`, episodes in the `EPS` dict (one list of scenes
+  per episode number). A copy of the notes and plan sits next to it.
+- Code snippets: `/tmp/aplseries/code/epNN.apl` (ep17 uses `غلط.apl`, ep18 uses `ep18.py`).
+  Frames, audio, scene segments and finals: `/tmp/aplseries/{frames,audio,seg,final}`.
+- Finished videos: `/downloads/APL-in-a-minute-epNN.mp4` (ep17, ep18).
+- The released build the run cards execute against: `/tmp/debx/opt/apl/apl`, unpacked from
+  `https://github.com/AmmarBasha2011/APL/releases/download/v1.0.0-alpha.26/APL-1.0.0-alpha.26-linux-amd64.deb`
+  with `dpkg-deb -x <deb> /tmp/debx`, and run with `HOME=/tmp/fh2`. It reports "APL v1.13".
+  If `/tmp/debx` is missing, re-download and unpack it again; every run card depends on it.
+
+**Build one episode**
+
+```bash
+cd /downloads/apl-series-build
+for i in 0 1 2 3 4; do timeout 60 python3 one.py 18 $i; done   # one scene per call
+printf "file '/tmp/aplseries/seg/ep18_%s.mp4'\n" 0 1 2 3 4 > /tmp/aplseries/seg/ep18.txt
+ffmpeg -y -f concat -safe 0 -i /tmp/aplseries/seg/ep18.txt -c copy /tmp/aplseries/final/APL-in-a-minute-ep18.mp4
+cp /tmp/aplseries/final/APL-in-a-minute-ep18.mp4 /downloads/
+```
+
+A full `python3 build.py <ep>` re-renders and re-voices every scene and can exceed a two-minute
+command limit; `one.py <ep> <scene>` builds exactly one scene and is the reliable path. TTS
+(`edge-tts`) fails intermittently with `ConnectionClosedBeforeAudio`; delete that scene's mp3 and
+re-run the scene, it usually takes on the second try.
+
+**Checking a feature before an episode is built**
+
+Run the command in the released build and read what it prints:
+
+```bash
+HOME=/tmp/fh2 /tmp/debx/opt/apl/apl --help
+HOME=/tmp/fh2 /tmp/debx/opt/apl/apl اختبار          # ep19: "نجح 1، فشل 0" with اختبار_* files
+HOME=/tmp/fh2 /tmp/debx/opt/apl/apl شارك            # ep21: asks for the program name
+HOME=/tmp/fh2 /tmp/debx/opt/apl/apl مكتبة           # ep9: تحميل / قائمة / بحث / حذف
+HOME=/tmp/fh2 /tmp/debx/opt/apl/apl حزمة-بداية      # ep24: "أمر غير معروف" (not shipped)
+```
+
+**Pushing the notes**
+
+```bash
+# in the tools box: copy the token to a private file, then
+git -c credential.helper='!f() { echo username=x-access-token; echo "password=$(cat /home/sandbox/.vault/github-token-ammarbasha2011-3a3e9d/password)"; }; f' push origin docs/tutorials-notes
+# then delete that file and check the directory is empty
+```
+
+Branch `docs/tutorials-notes`, PR https://github.com/AmmarBasha2011/APL/pull/585, commit author
+`Ammar Elkhateeb <ammarbasha2011@gmail.com>`.
+
 ## Episode map
 
 | Ep | Lesson | Video id | Publishes |
