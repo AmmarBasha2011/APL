@@ -107,7 +107,11 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 141987
+      "bytes": 142534
+    },
+    {
+      "path": "core/compare.py",
+      "bytes": 5505
     },
     {
       "path": "core/completion.py",
@@ -418,6 +422,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1298239,
-  "sha256": "cec9afb5f01c1b4a342f39b09bf1fa458c29431bdf12f46b79195e0e2e11f6bf"
+  "total_bytes": 1304291,
+  "sha256": "da0528d0e3656f22b18bb1692953ab743d5d693d90c5002c85342aa9adce8934"
 }
