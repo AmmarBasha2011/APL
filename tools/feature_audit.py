@@ -100,7 +100,8 @@ PARTIAL_TWENTY = {
 SWAPS = {
     "a": ("تطبيع النص العربي للبحث", 53, "core/runner/runtime.py",
           r"def تطبيع\([\s\S]*def فيه_عربي\("),
-    "b": ("مدقّق همزات وإملاء عربي", 57, None, None),
+    "b": ("مدقّق همزات وإملاء عربي", 57, "core/runner/runtime.py",
+          r"def تدقيق\([\s\S]*def فيه_أخطاء\("),
     "c": ("تشكيل تلقائي للنصوص", 58, None, None),
 }
 parser = argparse.ArgumentParser()
