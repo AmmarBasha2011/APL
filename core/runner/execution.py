@@ -274,7 +274,7 @@ def project_imports(root):
         sys.meta_path.remove(finder)
 
 
-def execute_file(filepath, args=(), debug=False):
+def execute_file(filepath, args=(), debug=False, safety_gate=False, strict=False):
     path = Path(filepath).resolve()
     source = read_source(path)
     compilation = None
@@ -282,6 +282,12 @@ def execute_file(filepath, args=(), debug=False):
     old_argv, old_path = sys.argv[:], sys.path[:]
     try:
         compilation = Compilation(source, str(path))
+        # الفحص الأمني بيمشي على البايثون اللي المترجم طلعه خلاص، مش ترجمة تانية.
+        if safety_gate:
+            from core import safety
+            blocked = safety.gate_python(compilation.python, strict=strict)
+            if blocked:
+                raise SystemExit(blocked)
         sys.argv = [str(path), *args]
         sys.path.insert(0, str(path.parent))
         # A real module registered as __main__, not a bare dict: multiprocessing

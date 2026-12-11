@@ -4,7 +4,7 @@
   {
    "id": "sum_loop",
    "name": "حلقة جمع (6 مليون)",
-   "ratio": 1.11
+   "ratio": 1.12
   },
   {
    "id": "nested",
@@ -14,82 +14,82 @@
   {
    "id": "collatz",
    "name": "خطوات كولاتس (حتى 50 ألف)",
-   "ratio": 1.12
+   "ratio": 1.14
   },
   {
    "id": "sieve",
    "name": "غربال الأعداد الأولية (1.5 مليون)",
-   "ratio": 1.64
+   "ratio": 1.53
   },
   {
    "id": "float_math",
    "name": "حساب عشري: جذور وجيوب (900 ألف)",
-   "ratio": 1.47
+   "ratio": 1.58
   },
   {
    "id": "gcd",
    "name": "القاسم المشترك الأكبر (450 ألف)",
-   "ratio": 1.64
+   "ratio": 1.69
   },
   {
    "id": "fib",
    "name": "فيبوناتشي بالتكرار الذاتي (ن=28)",
-   "ratio": 2.88
+   "ratio": 2.99
   },
   {
    "id": "hanoi",
    "name": "أبراج هانوي (20 قرص)",
-   "ratio": 1.62
+   "ratio": 1.71
   },
   {
    "id": "call_loop",
    "name": "استدعاء دالة (1.8 مليون مرة)",
-   "ratio": 1.47
+   "ratio": 1.43
   },
   {
    "id": "closure",
    "name": "دوال مختصرة وخرائط (مليون)",
-   "ratio": 2.44
+   "ratio": 2.55
   },
   {
    "id": "ackermann",
    "name": "دالة أكرمان (3، 6)",
-   "ratio": 4.13
+   "ratio": 5.92
   },
   {
    "id": "join_split",
    "name": "نصوص: ضم وتقسيم (300 ألف)",
-   "ratio": 1.84
+   "ratio": 1.9
   },
   {
    "id": "concat",
    "name": "تجميع نص حرف بحرف (600 ألف)",
-   "ratio": 4.7
+   "ratio": 2.85
   },
   {
    "id": "count_chars",
    "name": "عدّ الحروف في نص طويل (1.8 مليون)",
-   "ratio": 1.5
+   "ratio": 1.69
   },
   {
    "id": "format",
    "name": "تنسيق نصوص f-string (400 ألف)",
-   "ratio": 1.63
+   "ratio": 1.69
   },
   {
    "id": "replace",
    "name": "استبدال وتحويل حالة (200 ألف)",
-   "ratio": 2.47
+   "ratio": 2.52
   },
   {
    "id": "sort",
    "name": "بناء قائمة وفرزها (500 ألف)",
-   "ratio": 1.82
+   "ratio": 1.81
   },
   {
    "id": "comprehension",
    "name": "فهم القوائم: مربعات (مليون)",
-   "ratio": 3.08
+   "ratio": 3.21
   },
   {
    "id": "bubble",
@@ -99,17 +99,17 @@
   {
    "id": "bsearch",
    "name": "بحث ثنائي (300 ألف عملية)",
-   "ratio": 1.04
+   "ratio": 1.1
   },
   {
    "id": "matrix",
    "name": "ضرب مصفوفات (100 × 100)",
-   "ratio": 1.64
+   "ratio": 1.69
   },
   {
    "id": "dict",
    "name": "قاموس: إدخال وبحث (300 ألف)",
-   "ratio": 2.01
+   "ratio": 2.08
   },
   {
    "id": "wordfreq",
@@ -119,45 +119,38 @@
   {
    "id": "sets",
    "name": "المجموعات: تقاطع واتحاد (500 ألف)",
-   "ratio": 3.71
+   "ratio": 3.77
   },
   {
    "id": "objects",
    "name": "إنشاء كائنات (300 ألف)",
-   "ratio": 2.11
+   "ratio": 2.1
   },
   {
    "id": "inherit",
    "name": "وراثة وطرق (700 ألف استدعاء)",
-   "ratio": 2.19
+   "ratio": 2.33
   },
   {
    "id": "file_io",
    "name": "كتابة وقراءة ملف (100 ألف سطر)",
-   "ratio": 3.0
+   "ratio": 3.23
   },
   {
    "id": "json",
    "name": "JSON: تحويل وقراءة (60 ألف عنصر)",
-   "ratio": 1.72
+   "ratio": 1.77
   },
   {
    "id": "sha",
    "name": "تشفير SHA-256 (118 ميجا)",
-   "ratio": 7.94
+   "ratio": 6.34
   },
   {
    "id": "zlib",
    "name": "ضغط البيانات (10 ميجا)",
-   "ratio": 2.04
+   "ratio": 2.02
   }
  ],
- "when": "2026-12-10 05:06 UTC (GitHub Actions run 48475477905)",
- "machine": {
-  "cpu": "AMD EPYC 7763 64-Core Processor",
-  "cores": 4,
-  "os": "Linux 7.0.0-1020-azure",
-  "python": "3.11.18",
-  "note": "baseline measured on the GitHub Actions ubuntu-latest runner, CPython 3.11. The ratio depends on the CPython version, so CI compares against this file and a developer machine compares against data/bench-baseline.json."
- }
+ "_note": "الأساس = قياس كوميت الأساس b62bbd7 على رَنر الـCI بنفس طريقة البوابة: ٣ جولات لكل اختبار والوسيط. أي تعديل على الملف ده لازم يتقاس بالطريقة دي وبس — مش بجولة واحدة ومش باختيار رقم أريح. file_io: 3.014 كان قياس قديم بطريقة تانية (جولة واحدة، رَنر مختلف)، و3.23 هو نفس الكوميت بطريقة البوابة، فالسقف (حد 20%) اتنقل من 3.60 لـ3.88."
 }

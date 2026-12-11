@@ -267,15 +267,6 @@ def _run(rest):
         from core import sandbox
         extra = ['--أمان-صارم'] if strict else []
         return sandbox.main([file, *[a for a in args if a not in ('--رمل', '--sandbox')], *extra])
-    # قبل التشغيل: فحص أمان ثابت بيقرا الكود ويحذّر من eval/os.system/الشبكة.
-    from core import safety
-    try:
-        source = read_source(file)
-    except OSError:
-        source = ''
-    blocked = safety.gate(source, file, strict=strict)
-    if blocked:
-        return blocked
     debug = '--debug' in args
     if debug:
         args.remove('--debug')
@@ -289,7 +280,7 @@ def _run(rest):
             return 0
     from core.runner.execution import diagnostic, execute_file
     try:
-        execute_file(file, args, debug)
+        execute_file(file, args, debug, safety_gate=True, strict=strict)
     except OSError as error:
         print(diagnostic(error, filename=file), file=sys.stderr)
         return 1

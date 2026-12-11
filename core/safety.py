@@ -151,32 +151,20 @@ def label_for(name, table=None):
             return label
     if "." in name:
         return None
+    # جدول الدوال المساعدة كل مفاتيحه _apl_*، فمفيش داعي نبنيه (بنقرا runtime.py
+    # ونحلله) إلا لو النداء نفسه _apl_*. البرامج العادية بتخلص من غير التكلفة دي.
+    if not name.startswith("_apl_"):
+        return None
     return (helpers() if table is None else table).get(name)
 
 
-def scan(source):
-    """[(سطر APL, اسم النداء, الشرح)] — كل حاجة في البرنامج تستاهل تحذير قبل التشغيل."""
-    text = source or ""
-    # قبل أي ترجمة: لو مفيش ولا كلمة من دول في النص، مفيش خطر ومش محتاجين
-    # نحمّل المترجم أصلًا (برنامج مخزّن بيبدأ من غير ما يلمس الترجمة).
-    if not any(hint in text for hint in HINTS):
-        return []
-    try:
-        from core.runner.compiler import transpile
-        from core.runner.debugger import line_map
-
-        python = transpile(text)
-        tree = ast.parse(python)
-        mapping = line_map(python)
-    except Exception:  # noqa: BLE001 - برنامج مكسور: المترجم هو اللي هيقول
-        return []
-    table = helpers()
+def _findings(tree, mapping):
     found, seen = [], set()
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
             continue
         name = _name_of(node.func)
-        label = label_for(name, table)
+        label = label_for(name)
         if not label:
             continue
         line = mapping.get(node.lineno, node.lineno)
@@ -188,9 +176,50 @@ def scan(source):
     return found
 
 
+def scan(source):
+    """[(سطر APL, اسم النداء, الشرح)] — بترجم البرنامج الأول، للمسارات اللي معاها نص APL بس."""
+    text = source or ""
+    # قبل أي ترجمة: لو مفيش ولا كلمة من دول في النص، مفيش خطر ومش محتاجين
+    # نحمّل المترجم أصلًا (برنامج مخزّن بيبدأ من غير ما يلمس الترجمة).
+    if not any(hint in text for hint in HINTS):
+        return []
+    from core.runner.compiler import transpile
+    from core.runner.debugger import line_map
+
+    try:
+        python = transpile(text)
+        tree = ast.parse(python)
+    except Exception:  # noqa: BLE001 - برنامج مكسور: المترجم هو اللي هيقول
+        return []
+    return _findings(tree, line_map(python))
+
+
+def scan_python(python):
+    """زي scan بس على البايثون اللي المترجم طلعه خلاص.
+
+    مسار التشغيل بيستخدم دي: الترجمة بتتعمل مرة واحدة في Compilation، والفحص
+    بيمشي على نفس الناتج بدل ما يترجم البرنامج تاني (كان بيضيف ~20 ms لكل تشغيل).
+    """
+    from core.runner.debugger import line_map
+
+    try:
+        tree = ast.parse(python)
+    except SyntaxError:
+        return []
+    return _findings(tree, line_map(python))
+
+
 def gate(source, filename="", strict=False, stream=None):
     """يطبع التحذيرات قبل التشغيل. بيرجع 0، أو UNSAFE لو صارم وفيه حاجة."""
-    findings = scan(source)
+    return _report(scan(source), strict=strict, stream=stream)
+
+
+def gate_python(python, strict=False, stream=None):
+    """زي gate، بس على البايثون المولّد الجاهز (مسار التشغيل)."""
+    return _report(scan_python(python), strict=strict, stream=stream)
+
+
+def _report(findings, strict=False, stream=None):
     if not findings:
         return 0
     stream = stream or sys.stderr
