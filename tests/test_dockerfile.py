@@ -26,8 +26,13 @@ before_publish = ci.split("\n  publish:\n")[0]
 check("workflow does not push on a pull request", "docker push" not in before_publish, before_publish)
 check("publishing needs a manual dispatch with publish=true",
       "workflow_dispatch" in ci and "inputs.publish" in ci, ci[:400])
+# من غير regex: CodeQL بيشوف «(?:\s+[^\n]*\n)*?» كتراجع أسّي، والفحص هنا بسيط أصلًا.
+lines = ci.splitlines()
+input_at = next((i for i, line in enumerate(lines) if line.strip() == "publish:"), None)
 check("publish input defaults to false",
-      re.search(r"publish:\s*\n(?:\s+[^\n]*\n)*?\s+default: false", ci) is not None, ci[:600])
+      input_at is not None
+      and any(line.strip() == "default: false" for line in lines[input_at:input_at + 6]),
+      lines[input_at:input_at + 6] if input_at is not None else ci[:400])
 check("publish job asks for packages: write", "packages: write" in ci, ci[-800:])
 push_at, smoke_at = ci.find("docker push"), ci.find("apl:ci شغل hello.apl")
 check("publish runs the smoke inside the image before pushing",
