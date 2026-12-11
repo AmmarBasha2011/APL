@@ -93,17 +93,24 @@ jobs:
           ls -l out/winget
           head -5 out/winget/AmmarBasha.APL.installer.yaml
       - name: winget validate
-        shell: pwsh
+        shell: bash
         run: |
           # تلات ملفات مع بعض: المستودع بيرفض الـsingleton
-          winget --version
-          $out = winget validate --manifest out/winget 2>&1 | Out-String
-          Write-Host $out
+          winget --version || true
+          set +e
+          out="$(winget validate --manifest out/winget 2>&1)"
+          code=$?
+          set -e
+          printf '%s\n' "$out"
           # winget بيرجّع كود خروج 1 لو فيه تحذيرات بس، والتحذير الوحيد
-          # المتوقع إن نسخة الـschema أحدث من winget اللي على الـrunner
-          # (1.28.0 مقابل نسخة أقدم عنده). فالمعيار هنا إن التحقق نفسه
-          # نجح، مش كود الخروج.
-          if ($out -notmatch 'Manifest validation succeeded') { throw "winget validate فشل" }
+          # المتوقع إن نسخة الـschema أحدث من winget اللي على الـrunner.
+          # فالمعيار هنا إن التحقق نفسه نجح، مش كود الخروج. وbash مش
+          # بيموت على أول سطر على stderr زي pwsh مع ErrorActionPreference.
+          case "$out" in
+            *"Manifest validation succeeded"*) exit 0 ;;
+          esac
+          echo "winget validate فشل (كود الخروج $code)"
+          exit 1
 
   homebrew:
     name: ماك (brew audit للـcask)
