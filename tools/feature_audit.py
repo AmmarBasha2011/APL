@@ -9,7 +9,7 @@
 
     python3 tools/feature_audit.py [--ref origin/main]
 """
-import argparse, re, subprocess, sys
+import argparse, os, re, subprocess, sys, tempfile
 def show(ref, path):
     r = subprocess.run(["git","show",f"{ref}:{path}"],capture_output=True,text=True)
     return r.stdout if r.returncode==0 else None
@@ -18,10 +18,29 @@ def has(ref, path, pattern):
     return bool(text and re.search(pattern, text))
 def exists(ref, path):
     return subprocess.run(["git","cat-file","-e",f"{ref}:{path}"],capture_output=True).returncode==0
+def runs(ref, path, pattern):
+    # الفحص بيشغّل السكربت نفسه (نسخة المرجع) ويدوّر على النص في اللي بيطبعه،
+    # مش في ملف المصدر: نص موجود في الملف ومش بيتطبع ما يعدّيش.
+    src = show(ref, path)
+    if not src:
+        return False
+    # نسخة الـCI shallow وبتنزل من غير tags، فبنرجع للمرجع نفسه: السكربت
+    # بياخد HEAD لو الوسيط مش tag موجود.
+    tag = subprocess.run(["git","describe","--tags","--abbrev=0",ref],
+                         capture_output=True,text=True).stdout.strip() or ref
+    fd, tmp = tempfile.mkstemp(suffix=".py")
+    try:
+        with os.fdopen(fd,"w",encoding="utf-8") as f:
+            f.write(src)
+        r = subprocess.run([sys.executable,tmp,tag],capture_output=True,text=True,
+                           encoding="utf-8", errors="replace",
+                           env={**os.environ,"PYTHONIOENCODING":"utf-8","PYTHONUTF8":"1"})
+        return r.returncode==0 and bool(re.search(pattern, r.stdout))
+    finally:
+        os.unlink(tmp)
 
 PARTIAL = {
     47: "الملفات وCI التركيب جوه الريبو (اسم AUR بقى apl-lang)، بس النشر على winget-pkgs وHomebrew tap وAUR لسه بيد صاحب المشروع",
-    48: "التحقق والتحذير موجودين، بس المثبّتات مش موقّعة (قرار صاحب المشروع)",
 }
 REF = "origin/main"
 PROBES = {
@@ -72,7 +91,8 @@ PROBES = {
  45:("code","tools/build_doc_facts.py",r"def rewrite\("),
  46:("code","tools/build_pages_site.py",r"build_word_pages"),
  47:("code",".github/workflows/manifests.yml",r"makepkg"),
- 48:("file","core/verify_download.py",None),
+ 48:("run","tools/release_notes.py",
+      r"المثبّتات غير موقّعة[\s\S]*SHA256SUMS\.txt"),
  49:("code","core/cli.py",r"بدون-رمل"),
  50:("code","core/sandbox.py",r"sandbox-blocked\.jsonl"),
  51:("code","core/runner/runtime.py",r"class تاريخ_هجري[\s\S]*def ميلادي\("),
@@ -133,6 +153,8 @@ rows=[]
 for num,(kind,path,pattern) in sorted(PROBES.items()):
     if kind=="file":
         ok = exists(REF,path)
+    elif kind=="run":
+        ok = runs(REF,path,pattern)
     else:
         ok = has(REF,path,pattern)
     if num in PARTIAL:
@@ -142,8 +164,9 @@ merged=[r[0] for r in rows if r[3]]
 missing=[r[0] for r in rows if not r[3]]
 partial = sorted(n for n in missing if n in PARTIAL)
 unbuilt = sorted(n for n in missing if n not in PARTIAL)
+file_probes = sum(1 for k, _, _ in PROBES.values() if k == "file")
 print("فحص «الملف موجود» بيثبت إن الموديول موجود، مش إنه متوصّل بأمر؛ "
-      "23 ميزة بتتفحص كده، وده حد معروف في الأداة مش عيب فيها.")
+      f"{file_probes} ميزة بتتفحص كده، وده حد معروف في الأداة مش عيب فيها.")
 print(f"complete {len(merged)} | partial {len(partial)} {partial} | not built {len(unbuilt)} {unbuilt}")
 for num in partial + unbuilt:
     print(f"  {num:>2} {PARTIAL.get(num, 'مش موجود على main')}")
