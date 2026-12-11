@@ -35,7 +35,7 @@ RUNTIME_MODULES = ['sys', 'builtins', 'pathlib', 'zoneinfo', 'decimal',
 RUNTIME_MODULES += ['core.console_bidi', 'tkinter', 'tkinter.font', 'tkinter.filedialog']
 RUNTIME_MODULES += hidden_imports()
 RUNTIME_MODULES += ['datetime', 'time', 'os', 'shutil', 'json',
-                       'concurrent.futures', 'multiprocessing']
+                       'concurrent.futures', 'multiprocessing', 'dataclasses']
 
 
 def bundled_modules():

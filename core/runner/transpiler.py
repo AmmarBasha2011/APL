@@ -446,6 +446,30 @@ def transpile_line(line: str) -> str:
             return f"{indent}{name} = {value}"
         raise SyntaxError("'=' expected after المتغير")
 
+    # data classes: "صنف بيانات اسم(الحقل: نوع = افتراضي, ...):" بيطلع
+    # @dataclass، فالمقارنة والطباعة بيجوا من غير كود زيادة. الحقول بتتكتب في
+    # الأقواس والجسم بعدها للدوال.
+    _d = re.match(r"^صنف\s+بيانات\s+([^\s:(]+)(?:\(([^)]*)\))?\s*:\s*$", stripped)
+    if _d:
+        fields = []
+        for raw in (_d.group(2) or "").split(","):
+            raw = raw.strip()
+            if not raw:
+                continue
+            if ":" not in raw:
+                raise SyntaxError(
+                    f"الحقل «{raw}» محتاج نوع: صحيح، نص، عشري، أو منطق")
+            name, rest = raw.split(":", 1)
+            name = name.strip()
+            kind, tail = rest, ""
+            if "=" in rest:
+                kind, default = rest.split("=", 1)
+                tail = " = " + _inline_replace(default.strip())
+            type_name = _TYPE_NAMES.get(kind.strip(), kind.strip())
+            fields.append(f"{indent}    {name}: {type_name}{tail}")
+        header = f"{indent}@_apl_dataclass\n{indent}class {_d.group(1)}:"
+        return header + "\n" + ("\n".join(fields) if fields else f"{indent}    pass")
+
     # class definitions: "صنف اسم:" or "قاعدة اسم:" (a class database helper)
     # The base name is a bare word, so a library's call pattern never reaches it:
     # "صنف اختبار(حالة_اختبار):" must still become class اختبار(unittest.TestCase).
