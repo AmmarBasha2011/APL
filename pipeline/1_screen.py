@@ -77,8 +77,10 @@ for c in cands:
         continue
     todo.append(c)
 def dry(x):
-    out = sh(f'timeout 40 uv pip install --dry-run -p {PY} "{x}" 2>&1', 45).stdout
-    return x, not re.search(r'^ [-~] |error|No solution', out, re.M)
+    # A populated venv legitimately downgrades already-installed deps; uv prints those as
+    # "-pkg" lines. Only a non-zero exit means the package cannot resolve.
+    r = sh(f'timeout 40 uv pip install --dry-run -p {PY} "{x}" 2>&1', 45)
+    return x, r.returncode == 0
 with ThreadPoolExecutor(8) as ex:
     ok = [x for x, good in ex.map(dry, todo) if good]
 for x in todo:
@@ -107,6 +109,11 @@ for pip in ok:
     f, c = m['funcs'], m['consts']
     if f < 5: L('drop-funcs', pip, f'funcs={f}'); continue
     if c > f: L('drop-consts', pip, f'{f}/{c}'); continue
+    # Ceiling for this campaign: past ~2,000 entries a binding stops looking curated and
+    # starts looking like framework methods (model_dump on every model, Union aliases).
+    # 1,000-2,000 is not dropped automatically; it is listed for a manual callability sample.
+    if f > 2000: L('drop-funcs-cap', pip, f'funcs={f} > 2000'); continue
+    if f >= 1000: append(H + '/review_big.txt', f'{lib}\t{f}\t{c}\n')
     try:
         mm = md.metadata(dist)
         lic = ((mm.get('License-Expression') or '') + ' ' + (mm.get('License') or '')[:200] + ' ' + ' '.join(x for x in mm.get_all('Classifier') or [] if 'License' in x)).upper()
