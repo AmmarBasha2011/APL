@@ -1,9 +1,11 @@
-"""كم ميزة من الخمسين اتبنت فعلاً على main، بالدليل مش بالملاحظات.
+"""كم ميزة من الخمسين (واللي بعدها) اتبنت فعلاً على main، بالدليل مش بالملاحظات.
 
 كل ميزة ليها دليل واحد: ملف موجود أو رمز موجود في ملف، وده اللي بيحدد إن
 الميزة نفسها موجودة (مش مجرد ملف اختبار بيحمل اسمها). الشغل اللي اتعمل بره
 الريبو (ملفات winget/Homebrew/AUR، صفحات موقع التوثيق) بيتحسب ناقص لأنه مش
-على main.
+على main. والميزات اللي طلعت موجودة على main قبل ما نبدأ (53 و57 و58) مالهاش
+فحص بناء هنا، وبتتطبع تحت «موجود على main قبل ما نبدأ» عشان محدش يفتكر إننا
+بنيناها.
 
     python3 tools/feature_audit.py [--ref origin/main]
 """
@@ -76,6 +78,21 @@ PROBES = {
  51:("code","core/runner/runtime.py",r"class تاريخ_هجري[\s\S]*def ميلادي\("),
  52:("code","core/runner/runtime.py",r"def بالحروف\([\s\S]*def بالأرقام\("),
 }
+# قائمة الـ20 التانية (51-70). اللي منها كان موجود على main قبل ما نبدأ مش
+# من شغلنا، وبنقوله هنا صريح بدل ما يتعدّ علينا. واللي لسه في الطابور مالوش
+# فحص، فبيتعدّ لوحده أول ما يبقى له واحد.
+TWENTY = list(range(51, 71))
+ALREADY_EXISTED = {
+    53: ("مولّدات بالعربي: ولد/ولّد بدل yield", "core/runner/transpiler.py",
+         r'startswith\(\("ولد ", "ولّد ", "yield "\)\)'),
+    57: ("الطرفية بتاريخ: ↑ للأوامر السابقة بين الجلسات",
+         "core/runner/interactive.py", r"read_history_file"),
+    58: ("إكمال تلقائي بالـTab: كلمات اللغة وأسماء الجلسة",
+         "core/runner/interactive.py", r"def completions\("),
+}
+PARTIAL_TWENTY = {
+    62: "الوراثة المتعددة وsuper() شغالين على main، الناقص كلمة عربية لـsuper",
+}
 parser = argparse.ArgumentParser()
 parser.add_argument("--ref", default="origin/main")
 parser.add_argument("--all", action="store_true")
@@ -120,6 +137,22 @@ print("فحص «الملف موجود» بيثبت إن الموديول موج�
 print(f"complete {len(merged)} | partial {len(partial)} {partial} | not built {len(unbuilt)} {unbuilt}")
 for num in partial + unbuilt:
     print(f"  {num:>2} {PARTIAL.get(num, 'مش موجود على main')}")
+built20 = [n for n in TWENTY
+           if any(r[0] == n and r[3] for r in rows)]
+already20 = [n for n in TWENTY
+             if n in ALREADY_EXISTED and has(REF, ALREADY_EXISTED[n][1],
+                                             ALREADY_EXISTED[n][2])]
+partial20 = sorted(n for n in TWENTY if n in PARTIAL_TWENTY)
+queued20 = [n for n in TWENTY
+            if n not in built20 and n not in already20 and n not in partial20]
+print(f"قائمة الـ20 (51-70): مبني {len(built20)} {built20} | "
+      f"موجود على main قبل ما نبدأ {len(already20)} {already20} | "
+      f"جزئي {len(partial20)} {partial20} | في الطابور {len(queued20)}")
+for num in already20:
+    name, path, _ = ALREADY_EXISTED[num]
+    print(f"  {num:>2} {name} — موجود على main قبل ما نبدأ ({path})، مش من شغلنا")
+for num in partial20:
+    print(f"  {num:>2} {PARTIAL_TWENTY[num]}")
 if "--all" in sys.argv:
     for num,kind,path,ok in rows:
         print(f"{num:>2} {'yes' if ok else 'NO ':>3} {path}")
