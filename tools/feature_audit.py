@@ -95,6 +95,14 @@ ALREADY_EXISTED = {
 PARTIAL_TWENTY = {
     62: "الوراثة المتعددة وsuper() شغالين على main، الناقص كلمة عربية لـsuper",
 }
+#: البدائل المعتمدة بدل اللي كان موجود على main قبلنا (53 و57 و58). كل بديل
+#: بياخد فحصه في نفس الـPR اللي بيبنيه، و(b) و(c) مالهمش فحص لحد ما يتبنوا.
+SWAPS = {
+    "a": ("تطبيع النص العربي للبحث", 53, "core/runner/runtime.py",
+          r"def تطبيع\([\s\S]*def فيه_عربي\("),
+    "b": ("مدقّق همزات وإملاء عربي", 57, None, None),
+    "c": ("تشكيل تلقائي للنصوص", 58, None, None),
+}
 parser = argparse.ArgumentParser()
 parser.add_argument("--ref", default="origin/main")
 parser.add_argument("--all", action="store_true")
@@ -155,6 +163,13 @@ for num in already20:
     print(f"  {num:>2} {name} — موجود على main قبل ما نبدأ ({path})، مش من شغلنا")
 for num in partial20:
     print(f"  {num:>2} {PARTIAL_TWENTY[num]}")
+built_swaps = [k for k, (_, _, path, pattern) in sorted(SWAPS.items())
+               if path and pattern and has(REF, path, pattern)]
+print(f"البدائل المعتمدة بدل 53 و57 و58: مبني {len(built_swaps)} {built_swaps} | "
+      f"في الطابور {len(SWAPS) - len(built_swaps)}")
+for key, (name, replaced, path, pattern) in sorted(SWAPS.items()):
+    state = "مبني" if key in built_swaps else "لسه"
+    print(f"  {key} {name} — بديل {replaced}، {state}")
 if "--all" in sys.argv:
     for num,kind,path,ok in rows:
         print(f"{num:>2} {'yes' if ok else 'NO ':>3} {path}")
