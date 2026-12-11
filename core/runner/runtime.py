@@ -8,6 +8,7 @@ imports are listed by hand in tools/build_program.py and tools/build_exe.py.
 _RUNTIME = """
 import sys
 import builtins
+import dataclasses as _apl_dataclasses
 import pathlib
 import enum
 import operator
@@ -304,6 +305,9 @@ def _apl_excepthook(typ, val, tb):
     traceback.print_exception(typ, val, tb)
     sys.stderr.write(f"\\u202B{name}: {_apl_ar_message(val)}\\u202C\\n")
 sys.excepthook = _apl_excepthook
+
+_apl_dataclass = _apl_dataclasses.dataclass
+
 
 def _apl_enum(name, spec, base=None):
     # تعداد("الحالة", "نشط، معطل، pending") -> a real enum class.

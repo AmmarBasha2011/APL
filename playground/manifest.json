@@ -335,7 +335,7 @@
     },
     {
       "path": "core/runner/runtime.py",
-      "bytes": 59519
+      "bytes": 59604
     },
     {
       "path": "core/runner/source.py",
@@ -343,7 +343,7 @@
     },
     {
       "path": "core/runner/transpiler.py",
-      "bytes": 22596
+      "bytes": 23861
     },
     {
       "path": "core/runner/typecheck.py",
@@ -418,6 +418,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1280055,
-  "sha256": "4043a841bbcb03f3773c5f19cbedb7eca7add0d0ae6e5a952821fc2e332aa642"
+  "total_bytes": 1281405,
+  "sha256": "44528218cb494afab27ec034acaeb5c782bb7d8a1d329c208a6069586521b34e"
 }
