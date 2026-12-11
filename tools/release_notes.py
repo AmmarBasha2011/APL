@@ -12,7 +12,8 @@ import sys
 
 REPO = "AmmarBasha2011/APL"
 FOOT = ("المثبّتات غير موقّعة: ويندوز SmartScreen يطلب Run anyway، وماك كليك يمين ثم Open. "
-        "الإصدار تجريبي (Alpha) وأكيد فيه أخطاء.")
+        "الإصدار تجريبي (Alpha) وأكيد فيه أخطاء. "
+        "اتأكد من الملف بالبصمة في SHA256SUMS.txt اللي جنبه قبل ما تشغّله.")
 
 
 def git(*args):
