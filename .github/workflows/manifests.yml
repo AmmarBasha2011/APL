@@ -96,8 +96,14 @@ jobs:
         shell: pwsh
         run: |
           # تلات ملفات مع بعض: المستودع بيرفض الـsingleton
-          winget validate --manifest out/winget
-          if ($LASTEXITCODE -ne 0) { throw "winget validate فشل" }
+          winget --version
+          $out = winget validate --manifest out/winget 2>&1 | Out-String
+          Write-Host $out
+          # winget بيرجّع كود خروج 1 لو فيه تحذيرات بس، والتحذير الوحيد
+          # المتوقع إن نسخة الـschema أحدث من winget اللي على الـrunner
+          # (1.28.0 مقابل نسخة أقدم عنده). فالمعيار هنا إن التحقق نفسه
+          # نجح، مش كود الخروج.
+          if ($out -notmatch 'Manifest validation succeeded') { throw "winget validate فشل" }
 
   homebrew:
     name: ماك (brew audit للـcask)
