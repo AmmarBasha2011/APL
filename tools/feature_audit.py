@@ -77,6 +77,7 @@ PROBES = {
  50:("code","core/sandbox.py",r"sandbox-blocked\.jsonl"),
  51:("code","core/runner/runtime.py",r"class تاريخ_هجري[\s\S]*def ميلادي\("),
  52:("code","core/runner/runtime.py",r"def بالحروف\([\s\S]*def بالأرقام\("),
+ 54:("code","core/runner/runtime.py",r"class _AplEnum[\s\S]*def تعداد\("),
 }
 # قائمة الـ20 التانية (51-70). اللي منها كان موجود على main قبل ما نبدأ مش
 # من شغلنا، وبنقوله هنا صريح بدل ما يتعدّ علينا. واللي لسه في الطابور مالوش
