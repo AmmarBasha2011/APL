@@ -38675,5 +38675,15 @@
     "name": "mypy_extensions",
     "repo": "AmmarBasha2011/apl-mypy_extensions",
     "title": "مكتبة mypy_extensions للغة APL"
+  },
+  {
+    "name": "httplib2",
+    "repo": "AmmarBasha2011/apl-httplib2",
+    "title": "مكتبة httplib2 للغة APL"
+  },
+  {
+    "name": "pathspec",
+    "repo": "AmmarBasha2011/apl-pathspec",
+    "title": "مكتبة pathspec للغة APL"
   }
 ]
