@@ -63,6 +63,19 @@ python apl.py نسخة
 بيزيد عليه رقم الإصدار اللي نزّلته: `APL v1.13 (إصدار 1.0.0-alpha.26)`. نسخة
 المصدر مالهاش رقم إصدار منشور، فبتطبع إصدار اللغة بس.
 
+**بـDocker** (من غير تثبيت خالص):
+
+```
+git clone https://github.com/AmmarBasha2011/APL.git
+cd APL
+docker build -t apl .
+docker run --rm -v "$PWD":/work apl شغل hello.apl
+```
+
+الصورة فيها Python والمفسّر بس، ومفيش أي `pip install` جواها. نسخة منشورة على
+`ghcr.io/ammarbasha2011/apl` لسه مش موجودة: النشر بيحصل بتشغيل يدوي لـworkflow
+Docker في Actions مع `publish=true`، والقرار ده لصاحب المشروع.
+
 اللغة نفسها مابتحتاجش أي حزمة خارجية، ومبنية على مكتبة Python القياسية بس.
 
 ### البرامج المرافقة
