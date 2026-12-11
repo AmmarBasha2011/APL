@@ -100,14 +100,17 @@ def plain(text):
 
 crash = run_source('المتغير س = 0\nاطبع(10 / س)\n')
 message = plain(crash.stderr)
-check("رسالة الخطأ فيها اسم الخطأ والمكان", "APL-ZeroDivisionError" in message and "case.apl:2:1" in message, message[:300])
+check("رسالة الخطأ فيها اسم الخطأ والمكان",
+      "APL-ZeroDivisionError" in message
+      and bool(__import__("re").search(r"case\.apl:2:\d+", message)), message[:300])
 
 pasted = run(["شرح-خطأ", message])
 by_name = run(["شرح-خطأ", "ZeroDivisionError"])
 check("الرسالة الكاملة بتدي نفس شرح الاسم",
       plain(by_name.stdout).strip() and plain(by_name.stdout).strip() in plain(pasted.stdout),
       plain(pasted.stdout)[:400])
-check("الشرح بيقول المكان", "المكان:" in plain(pasted.stdout) and "case.apl:2:1" in plain(pasted.stdout),
+check("الشرح بيقول المكان", "المكان:" in plain(pasted.stdout)
+      and bool(__import__("re").search(r"case\.apl:2:\d+", plain(pasted.stdout))),
       plain(pasted.stdout)[-300:])
 check("الشرح بيقول السطر اللي وقع فيه", "السطر: اطبع(10 / س)" in plain(pasted.stdout), plain(pasted.stdout)[-300:])
 

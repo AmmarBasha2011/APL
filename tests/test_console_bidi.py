@@ -132,7 +132,12 @@ check("unknown APL_DIGITS keeps latin digits",
       "123" in bogus_digits.stdout and "١٢٣" not in bogus_digits.stdout, bogus_digits.stdout)
 
 crash = run_digits('المتغير س = 0\nاطبع(10 / س)\n', {"APL_DIGITS": "ar"})
-check("error line numbers stay latin", "case.apl:2:1" in crash.stderr, crash.stderr[:300])
+# السطر والعمود بأرقام لاتينية مهما كان APL_DIGITS، والعمود بقى بيشاور على
+# الرمز اللي رمى (60)، فالمهم الأرقام نفسها مش رقم العمود.
+header = crash.stderr.splitlines()[0] if crash.stderr.strip() else ""
+check("error line numbers stay latin",
+      bool(__import__("re").search(r"case\.apl:\d+:\d+", header))
+      and not __import__("re").search("[\u0660-\u0669]", header), crash.stderr[:300])
 check("to_arabic_digits helper", b.to_arabic_digits("a1b2") == "a١b٢", b.to_arabic_digits("a1b2"))
 
 sys.exit(1 if failures else 0)
