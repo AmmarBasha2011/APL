@@ -99,6 +99,7 @@ PROBES = {
  52:("code","core/runner/runtime.py",r"def بالحروف\([\s\S]*def بالأرقام\("),
  54:("code","core/runner/runtime.py",r"class _AplEnum[\s\S]*def تعداد\("),
  55:("code","core/runner/transpiler.py",r"@_apl_dataclass"),
+ 56:("code","core/runner/runtime.py",r"def قاموس_بافتراضي\([\s\S]*def عدّ_عناصر\("),
 }
 # قائمة الـ20 التانية (51-70). اللي منها كان موجود على main قبل ما نبدأ مش
 # من شغلنا، وبنقوله هنا صريح بدل ما يتعدّ علينا. واللي لسه في الطابور مالوش
