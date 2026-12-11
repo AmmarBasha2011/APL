@@ -15,15 +15,16 @@ import os
 import statistics
 import subprocess
 import sys
+import tempfile
 
 BASELINE = "data/bench-baseline-ci.json"
 LIMIT = 0.20
 PASSES = 3
-WORKTREE = "/tmp/perf-baseline"
+WORKTREE = os.path.join(tempfile.gettempdir(), "perf-baseline")
 
 
 def run(cmd, cwd=None):
-    return subprocess.run(cmd, shell=True, capture_output=True, text=True, cwd=cwd)
+    return subprocess.run(cmd, capture_output=True, text=True, cwd=cwd)
 
 
 def measure(folder):
@@ -41,8 +42,8 @@ def main():
         print("::error::%s مش فيه _commit، مش عارف أقيس أنهي كوميت" % BASELINE)
         return 1
     print("الأساس: %s (worktree في %s)" % (commit[:7], WORKTREE), flush=True)
-    run("git worktree remove --force %s" % WORKTREE)
-    added = run("git worktree add -f %s %s" % (WORKTREE, commit))
+    run(["git", "worktree", "remove", "--force", WORKTREE])
+    added = run(["git", "worktree", "add", "-f", WORKTREE, commit])
     if added.returncode:
         print(added.stderr)
         return 1
@@ -61,7 +62,7 @@ def main():
         for key in base:
             if key not in head:
                 base_only[key] = base[key]["ratio"]
-    run("git worktree remove --force %s" % WORKTREE)
+    run(["git", "worktree", "remove", "--force", WORKTREE])
 
     print("")
     print("بوابة الأداء (A/B في نفس الجولة، وسيط %d جولات، الحد %d%%):" % (PASSES, round(LIMIT * 100)))
