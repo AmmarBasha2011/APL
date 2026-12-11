@@ -22,7 +22,7 @@ python3 tools/make_package_manifests.py --إصدار 1.2.3 --بصمات SHA256SU
 
 | الملف | لمين | بيعمل إيه |
 |---|---|---|
-| `winget/AmmarBasha.APL.yaml` | ويندوز | ملف singleton: مثبّت Inno، لمستخدم واحد، ببصمة `APL-Setup-<إصدار>.exe` |
+| `winget/AmmarBasha.APL.yaml` + `.installer.yaml` + `.locale.en-US.yaml` | ويندوز | تلات ملفات على سكيما 1.28: الإصدار، والمثبّت (Inno، لمستخدم واحد، ببصمة `APL-Setup-<إصدار>.exe`)، واللغة. المستودع بيرفض الـsingleton، فالتلاتة لازم يترفعوا مع بعض |
 | `homebrew/Casks/apl.rb` | ماك | cask بيختار حزمة `arm64` أو `intel` ببصمتها، وبيتشال بـ`pkgutil` |
 | `aur/PKGBUILD` و`.SRCINFO` | Arch | اسم الحزمة `apl-lang` (الاسم `apl` محجوز على AUR لـGNU APL)، بينصّب الشجرة في `/usr/lib/apl` وأمرين `apl` و`عمار` بيشغّلوا بايثون النظام، وبيقول `conflicts=('apl')` لأن الاتنين بيملكوا `/usr/bin/apl` |
 
@@ -42,7 +42,7 @@ PyInstaller مش في مستودعات Arch، وبناء بيحتاج نت جو�
 - **Arch**: بينصّب الحزمة بـ`makepkg` جوه حاوية `archlinux`، وبعدين بيشغّل `apl نسخة`.
   الأرشيف اللي بيتجرّب هو نفس الشجرة اللي في الـcheckout (مش وسم منشور)، فـ`package()`
   والأمرين اللي بينصّبوا بيتجرّبوا فعلاً.
-- **ويندوز**: `winget validate` على ملف winget.
+- **ويندوز**: `winget validate` على مجلد التلات ملفات (المدقّق الرسمي بتاع مايكروسوفت).
 - **ماك**: الـcask بيتحط في tap محلي و`brew audit --cask` بيفحصه.
 
 التحقق مش نشر: مفيش حاجة بتترفع على AUR ولا winget-pkgs ولا tap من الـCI.
@@ -50,8 +50,9 @@ PyInstaller مش في مستودعات Arch، وبناء بيحتاج نت جو�
 ## النشر (بيد صاحب المشروع)
 
 ```
-# ويندوز: جرّب الملف محليًا، وبعدين ارفعه في fork من microsoft/winget-pkgs
-winget install --manifest dist/manifests/winget/AmmarBasha.APL.yaml
+# ويندوز: جرّب التلات ملفات محليًا، وبعدين ارفعهم في fork من microsoft/winget-pkgs
+winget validate --manifest dist/manifests/winget
+winget install --manifest dist/manifests/winget
 #   المسار في المستودع: manifests/a/AmmarBasha/APL/<إصدار>/
 
 # ماك: جرّب الـcask محليًا، وبعدين ارفعه في مستودع tap باسم homebrew-apl
