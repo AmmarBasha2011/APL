@@ -17,7 +17,9 @@ permissions:
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # ٣ جولات كاملة بتاخد ~36 دقيقة على رَنر عادي؛ 45 كانت هتقع على رَنر بطيء
+    # وتطلع كأنها فشل اختبار.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
