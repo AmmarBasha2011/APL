@@ -168,6 +168,24 @@ def classify(detail: str):
     return None, ""
 
 
+APL_ERROR_LINE = re.compile(r"^\[?APL-")
+
+
+def looks_like_error(text: str) -> str:
+    """The first line that is a real APL error, or "".
+
+    Only a leading APL- or [APL- marker counts. Searching for words anywhere in
+    the text flags programs that print Arabic data: «خطأ» is an ordinary word,
+    and the runtime wraps Arabic lines in RTL marks, so a substring search both
+    misses real errors and invents fake ones.
+    """
+    for line in text.splitlines():
+        clean = line.strip().replace("\u202b", "").replace("\u202c", "")
+        if APL_ERROR_LINE.match(clean):
+            return clean[:160]
+    return ""
+
+
 def first_problem_line(text: str) -> str:
     for line in text.splitlines():
         line = line.strip().replace("\u202b", "").replace("\u202c", "")
@@ -217,9 +235,13 @@ def run_playground(path: Path, work: Path, timeout: float):
         payload = json.loads((result.stdout.strip().splitlines() or ["{}"])[-1])
     except ValueError:
         return {"ok": False, "stage": "playground", "detail": "المخرجات مش JSON: " + result.stdout[:120]}
+    if payload.get("error"):
+        return {"ok": False, "stage": "playground",
+                "detail": first_problem_line(payload["error"])}
     text = payload.get("output") or ""
-    if "APL-" in text or "خطأ" in text:
-        return {"ok": False, "stage": "playground", "detail": first_problem_line(text)}
+    problem = looks_like_error(text)
+    if problem:
+        return {"ok": False, "stage": "playground", "detail": problem}
     return {"ok": True, "output": text}
 
 

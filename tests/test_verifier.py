@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
-from verify_examples import classify, report, spread  # noqa: E402
+from verify_examples import classify, looks_like_error, report, run_playground, spread  # noqa: E402
 
 failures = 0
 
@@ -98,7 +98,42 @@ check("an example that got fixed is pointed at the baseline", "شيله" in text
 code, _ = verdict([record("a.apl", False)], baseline=["other.apl"])
 check("a new failure still fails next to a baseline", code == 1, str(code))
 
-total = 8 + 12
+# A program's own output must never be read as an APL error. «خطأ» is an
+# ordinary Arabic word, and the runtime wraps Arabic lines in RTL marks, so a
+# substring search flagged real examples (see issue #629).
+check("Arabic data containing خطأ is not an error",
+      looks_like_error("\u202b خطأ تحضير \u202c\n") == "",
+      repr(looks_like_error("\u202b خطأ تحضير \u202c\n")))
+check("a real APL error line is still an error",
+      looks_like_error("[APL-E009] خطأ: متغير غير معروف: الاسم") != "")
+check("an APL- line without brackets is still an error",
+      looks_like_error("APL-SyntaxError: file.apl:3:1") != "")
+check("the word error inside ordinary text is not an error",
+      looks_like_error("note: this is not an Error message") == "")
+
+# End to end, through the playground runner itself, so the fix cannot be
+# undone by making the check toothless in the other direction.
+import shutil  # noqa: E402
+import tempfile  # noqa: E402
+
+WORK = Path(tempfile.mkdtemp(prefix="verifier-test-"))
+try:
+    shutil.copytree(ROOT / "core", WORK / "apl" / "core",
+                    ignore=shutil.ignore_patterns("__pycache__"))
+
+    good = WORK / "prints-word-error.apl"
+    good.write_text('اطبع("خطأ تحضير")\n', encoding="utf-8")
+    result = run_playground(good, WORK, 60)
+    check("playground accepts a program that prints خطأ", result["ok"], repr(result))
+
+    bad = WORK / "real-error.apl"
+    bad.write_text("اطبع(اسم_غير_معرف_اطلاقا)\n", encoding="utf-8")
+    result = run_playground(bad, WORK, 60)
+    check("playground still fails a program with a real error", not result["ok"], repr(result))
+finally:
+    shutil.rmtree(WORK, ignore_errors=True)
+
+total = 8 + 12 + 4
 print()
 print(f"{total - failures}/{total} checks passed")
 raise SystemExit(1 if failures else 0)
