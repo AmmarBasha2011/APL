@@ -173,6 +173,26 @@ HOME=/tmp/fh2 /tmp/debx/opt/apl/apl مكتبة           # ep9: تحميل / ق�
 HOME=/tmp/fh2 /tmp/debx/opt/apl/apl حزمة-بداية      # ep24: "أمر غير معروف" (not shipped)
 ```
 
+**What is open after ep18, and the ruling on each (11 December)**
+
+- ep19 testing, ep21 share, ep22 calculator project, ep25 final project: ready. Their features
+  were run in the shipped build (see the probe commands below).
+- **ep20 editor: reframed, not blocked.** The shipped build has no editor support at all: the
+  .deb carries only `APL-Docs/README.md` and `APL-Docs/docs`, and there is no `editors/` folder,
+  no vim or sublime files. So the episode is "write APL in whatever editor you already use",
+  built on what actually ships, which is the APL-Docs folder in the .deb and how to point an
+  editor at it. No plugins, and nothing that promises an integration the language does not have.
+  A gap in a 25-episode series is worse than a smaller episode; an episode promising editor
+  support that does not exist would be the one thing in this series that lies to a viewer.
+- **ep23 Docker: blocked, and it is the repo owner's decision, not ours.** The Dockerfile is on
+  main and its own comment says the public image `ghcr.io/ammarbasha2011/apl` is published by a
+  manual run by the repo owner and is not published yet. So no image has been built, and only he
+  can publish one. Do not look for a way around it, and do not soften it into "coming soon"
+  content: it drops from the series rather than shipping untested.
+- **ep24 library scaffold: blocked** until a release actually carries `عمار حزمة-بداية`. In the
+  shipped build it answers "أمر غير معروف", and the newest release is still v1.0.0-alpha.26.
+  Same rule: no "coming soon" placeholder.
+
 **Pushing the notes**
 
 ```bash
