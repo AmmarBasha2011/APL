@@ -111,7 +111,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 143710
+      "bytes": 144145
     },
     {
       "path": "core/compare.py",
@@ -266,6 +266,10 @@
       "bytes": 7749
     },
     {
+      "path": "core/random_example.py",
+      "bytes": 5534
+    },
+    {
       "path": "core/release_tag.py",
       "bytes": 135
     },
@@ -331,7 +335,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 21965
+      "bytes": 22151
     },
     {
       "path": "core/runner/patterns.py",
@@ -430,6 +434,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1328820,
-  "sha256": "efa80cd221d328c6b5f7ebdf1b6506b780896d966fbe832d4c2271ff4a73aed3"
+  "total_bytes": 1334975,
+  "sha256": "24dc5fe98e987b05f04f0b151e22129ad6940bd9c19667fa75cfeea08d52ecff"
 }
