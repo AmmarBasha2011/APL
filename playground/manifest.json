@@ -106,8 +106,12 @@
       "bytes": 12613
     },
     {
+      "path": "core/cleanup.py",
+      "bytes": 6626
+    },
+    {
       "path": "core/cli.py",
-      "bytes": 142534
+      "bytes": 143179
     },
     {
       "path": "core/compare.py",
@@ -323,7 +327,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 21418
+      "bytes": 21758
     },
     {
       "path": "core/runner/patterns.py",
@@ -422,6 +426,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1308565,
-  "sha256": "bad7512edbbd1aa42d1a20850f7f0a63937664b19e652ecb193c8d95373d1eaf"
+  "total_bytes": 1316176,
+  "sha256": "64af230d407b013895edd7afe65aa0b44aaa987d51358e44dfc3204812493a97"
 }
