@@ -103,6 +103,7 @@ PROBES = {
  59:("code","core/compare.py",r"مفيش فرق[\s\S]*def main\("),
  60:("code","core/runner/execution.py",r"def _عمود_الخطأ\([\s\S]*_عمود_الخطأ\(error, excerpt\)"),
  61:("code","core/cleanup.py",r"def main\([\s\S]*تحذير جديد"),
+ 62:("code","core/runner/patterns.py",r"\"سوبر\": \"super\""),
  64:("code","core/runner/runtime.py",r"def مدة\([\s\S]*def توقيت\("),
  65:("code","core/digits.py",r"def تحويل_كود\([\s\S]*def main\("),
  66:("code","core/runner/runtime.py",r"def اقرأ_json\([\s\S]*def إلى_csv\("),
@@ -133,9 +134,7 @@ ALREADY_EXISTED = {
     58: ("إكمال تلقائي بالـTab: كلمات اللغة وأسماء الجلسة",
          "core/runner/interactive.py", r"def completions\("),
 }
-PARTIAL_TWENTY = {
-    62: "الوراثة المتعددة وsuper() شغالين على main، الناقص كلمة عربية لـsuper",
-}
+PARTIAL_TWENTY = {}
 #: البدائل المعتمدة بدل اللي كان موجود على main قبلنا (53 و57 و58). كل بديل
 #: بياخد فحصه في نفس الـPR اللي بيبنيه، و(b) و(c) مالهمش فحص لحد ما يتبنوا.
 SWAPS = {
