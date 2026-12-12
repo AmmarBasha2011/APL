@@ -1,5 +1,5 @@
 {
-  "source_directories": ["core"],
+  "source_directories": ["."],
   "ignore_all_errors": [
     "core/apps/gui.py",
     "core/runner/inline_replacer.py",
