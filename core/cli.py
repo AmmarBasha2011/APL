@@ -111,6 +111,7 @@ ALIASES = {
     'قارن': 'compare', 'مقارنة': 'compare', 'فرق': 'compare',
     'تحويل-أرقام': 'convert-digits', 'حوّل-أرقام': 'convert-digits',
     'convert-digits': 'convert-digits', 'digits': 'convert-digits',
+    'مثال-عشوائي': 'random-example', 'random-example': 'random-example',
     'compare': 'compare', 'diff': 'compare',
     'من-بايثون': 'from-python', 'من-بايثون-ل-apl': 'from-python', 'حوّل-بايثون': 'from-python',
     'from-python': 'from-python', 'py2apl': 'from-python',
@@ -2782,6 +2783,8 @@ _SIMPLE_HELP = {
                    "  --خرج ملف     بيكتب النتيجة في ملف تاني"),
     'convert-digits': ("عمار تحويل-أرقام <ملف> --إلى-هندية|--إلى-لاتينية [--جرّب] [--خرج ملف] — "
                        "تحويل الأرقام في الكود من غير ما يلمس النصوص والتعليقات"),
+    'random-example': ("عمار مثال-عشوائي [--يومي] [--بحث كلمة] [--بذرة رقم] — "
+                       "مثال واحد للتمرين اليومي، و--يومي بيثبّته طول اليوم"),
     'lint': "عمار فحص-الجودة ملف.apl — تحذيرات الأسلوب والأخطاء الشائعة",
     'profile': "عمار بروفايل ملف.apl — الأجزاء الأبطأ في البرنامج (--ذاكرة لأكبر الكائنات وأكتر سطر بياكل ذاكرة)",
     'debug': "عمار مصحح ملف.apl — مصحح خطوة بخطوة",
@@ -3020,6 +3023,9 @@ def main(argv=None):
     if command == 'convert-digits':
         from core import digits
         return digits.main(argv)
+    if command == 'random-example':
+        from core import random_example
+        return random_example.main(argv)
     if command == 'types':
         return _types_command(argv)
     if command == 'lesson':
