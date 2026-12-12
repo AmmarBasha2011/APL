@@ -111,7 +111,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 143179
+      "bytes": 143710
     },
     {
       "path": "core/compare.py",
@@ -136,6 +136,10 @@
     {
       "path": "core/crash.py",
       "bytes": 6849
+    },
+    {
+      "path": "core/digits.py",
+      "bytes": 5633
     },
     {
       "path": "core/docgen.py",
@@ -327,7 +331,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 21758
+      "bytes": 21965
     },
     {
       "path": "core/runner/patterns.py",
@@ -426,6 +430,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1318746,
-  "sha256": "26ba3edbd0bb2352120e261228a80d5230ea65033a8235772ca5fcc416ff6a50"
+  "total_bytes": 1325117,
+  "sha256": "65b1025ad60c4e08d2ab97280c730e5a39f909ad9161c8204fe563d630639b0f"
 }

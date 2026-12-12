@@ -104,6 +104,7 @@ PROBES = {
  60:("code","core/runner/execution.py",r"def _عمود_الخطأ\([\s\S]*_عمود_الخطأ\(error, excerpt\)"),
  61:("code","core/cleanup.py",r"def main\([\s\S]*تحذير جديد"),
  64:("code","core/runner/runtime.py",r"def مدة\([\s\S]*def توقيت\("),
+ 65:("code","core/digits.py",r"def تحويل_كود\([\s\S]*def main\("),
 }
 # قائمة الـ20 التانية (51-70). اللي منها كان موجود على main قبل ما نبدأ مش
 # من شغلنا، وبنقوله هنا صريح بدل ما يتعدّ علينا. واللي لسه في الطابور مالوش
