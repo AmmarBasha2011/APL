@@ -168,6 +168,17 @@ def _عمود_الخطأ(error, سطر):
     return None
 
 
+def _preferred_word(word):
+    """الكلمة المفضّلة في apl.toml لو المشروع اختار واحدة، وإلا الكلمة زي ما هي."""
+    try:
+        from core import project as _project
+        from core import wordprefs
+        return wordprefs.المفضّل(word, _project.preferred_words())
+    except Exception:
+        # الاقتراح بس: أي مشكلة في قراءة الإعدادات ما تمنعش عرض الخطأ.
+        return word
+
+
 def diagnostic(error, compilation=None, source='', filename='<apl>'):
     import difflib
     from core.runner.errors import code_for, describe, fix_hint
@@ -232,7 +243,7 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         names -= {error.name}
         matches = difflib.get_close_matches(error.name, names, n=1, cutoff=.65)
         if matches:
-            text += '\nهل تقصد: ' + matches[0] + '؟'
+            text += '\nهل تقصد: ' + _preferred_word(matches[0]) + '؟'
     # Did-you-mean for a misspelled attribute or a missing local module.
     if isinstance(error, AttributeError) and getattr(error, 'name', None) \
             and getattr(error, 'obj', None) is not None:

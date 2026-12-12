@@ -15,6 +15,7 @@ silent misread.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 #: Project file names, in the order they are looked for.
@@ -67,7 +68,41 @@ def _toml_value(value: str, line: str) -> object:
         if not isinstance(parsed, list) or not all(isinstance(v, str) for v in parsed):
             raise ValueError(f"القائمة لازم تكون نصوص بس: {line}")
         return parsed
+    # true/false وأرقام: قيم عادية في TOML، وبيكتبها ملف المشروع (strict = false).
+    lowered = value.lower()
+    if lowered in ("true", "false"):
+        return lowered == "true"
+    if re.fullmatch(r"[+-]?\d+", value):
+        return int(value)
     raise ValueError(f"قيمة مش مفهومة: {line}")
+
+
+#: مفتاح TOML لازم يكون حروف إنجليزي/أرقام/-/_ إلا لو محاط بعلامات تنصيص.
+#: المفاتيح العربية زي [مفضّلة] و«وإلا = ...» مش مسموحة بالشكل ده في TOML
+#: القياسي، وtomllib بيرفضها. عشان الملف يفضل يتكتب عربي طبيعي، بنحوّلها
+#: للشكل المقفول قبل القراءة، فالملف يتقري بنفس الشكل على كل نسخ بايثون.
+_مفتاح_عادي = re.compile(r'[A-Za-z0-9_-]+$')
+
+
+def _quote_non_ascii_keys(text: str) -> str:
+    """يحوّل [مفضّلة] و«وإلا = ...» لصيغة TOML المقفولة اللي tomllib بيقبلها."""
+    out = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith('[') and line.endswith(']') and not line.startswith('[['):
+            name = line[1:-1].strip()
+            if name and not (name.startswith('"') or name.startswith("'")):
+                out.append('["%s"]' % name)
+                continue
+        if '=' in line and not line.startswith('#'):
+            key, _, value = line.partition('=')
+            key = key.strip()
+            if key and not (key.startswith('"') or key.startswith("'")) \
+                    and not _مفتاح_عادي.match(key):
+                out.append('"%s" = %s' % (key, value.strip()))
+                continue
+        out.append(raw)
+    return '\n'.join(out)
 
 
 def _parse_toml(text: str) -> dict:
@@ -77,16 +112,34 @@ def _parse_toml(text: str) -> dict:
     except ModuleNotFoundError:
         tomllib = None
     if tomllib is not None:
-        return tomllib.loads(text)
+        return tomllib.loads(_quote_non_ascii_keys(text))
     data: dict = {}
+    section = data
     for raw in text.splitlines():
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
+        if line.startswith("[") and line.endswith("]"):
+            # جدول زي [مفضّلة]: المفاتيح اللي بعده بتتحط جواه.
+            name = line[1:-1].strip()
+            if len(name) >= 2 and name[0] == name[-1] and name[0] in ('"', "'"):
+                name = name[1:-1]
+            if not name:
+                raise ValueError(f"اسم جدول فاضي: {line}")
+            current = data.get(name)
+            if current is None:
+                current = data[name] = {}
+            if not isinstance(current, dict):
+                raise ValueError(f"«{name}» متعرّف قبل كده كقيمة مش جدول: {line}")
+            section = current
+            continue
         key, sep, value = line.partition("=")
         if not sep:
             raise ValueError(f"سطر من غير = : {line}")
-        data[key.strip()] = _toml_value(value.strip(), line)
+        key = key.strip()
+        if len(key) >= 2 and key[0] == key[-1] and key[0] in ('"', "'"):
+            key = key[1:-1]
+        section[key] = _toml_value(value.strip(), line)
     return data
 
 
@@ -111,6 +164,40 @@ def write_toml(path: Path, name: str, entry: str = "main.apl") -> None:
         f'name = "{safe}"\n'
         f'entry = "{entry}"\n'
         "# المكتبات اللي المشروع محتاجها، مثال: [\"hijri\", \"httpkit\"]\n"
-        "libraries = []\n",
+        "libraries = []\n"
+        "# وضع الأمان الصارم لكل تشغيل في المشروع (وبيتقفل بـ --بدون-أمان-صارم)\n"
+        "strict = false\n"
+        "# اختيار بين كلمات موجودة في اللغة أصلاً، مثال:\n"
+        "# [مفضّلة]\n"
+        "# وإلا = \"والا\"\n",
         encoding="utf-8",
     )
+
+
+def settings(start: Path | None = None) -> dict:
+    """إعدادات المشروع اللي حوالينا، أو {} لو مفيش مشروع.
+
+    ملف مش سليم بيرمي ValueError من `load_config`، وده مقصود: إعدادات غلط
+    لازم تتقال، مش تتجاهل.
+    """
+    root = find_root(start)
+    if root is None:
+        return {}
+    _, config = load_config(root)
+    return config
+
+
+def preferred_words(start: Path | None = None) -> dict:
+    """جدول الكلمات المفضّلة اللي في apl.toml (من غير تحقق)."""
+    config = settings(start)
+    table = config.get('مفضّلة') or config.get('preferred') or {}
+    return table if isinstance(table, dict) else {}
+
+
+def strict_mode(start: Path | None = None) -> bool:
+    """وضع الأمان الصارم الافتراضي للمشروع: strict = true في apl.toml."""
+    config = settings(start)
+    value = config.get('strict', config.get('صارم'))
+    if isinstance(value, str):
+        return value.strip().lower() in ('1', 'true', 'yes', 'نعم', 'صح')
+    return bool(value)

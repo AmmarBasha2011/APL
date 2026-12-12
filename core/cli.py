@@ -275,7 +275,17 @@ def _run(rest):
         return _error('حدد الملف. مثال: عمار شغل برنامج.apl')
     file, args = rest[0], list(rest[1:])
     strict = any(flag in args for flag in ('--أمان-صارم', '--strict-safety'))
-    args = [a for a in args if a not in ('--أمان-صارم', '--strict-safety')]
+    no_strict = any(flag in args for flag in ('--بدون-أمان-صارم', '--no-strict-safety'))
+    args = [a for a in args
+            if a not in ('--أمان-صارم', '--strict-safety',
+                         '--بدون-أمان-صارم', '--no-strict-safety')]
+    if not strict and not no_strict:
+        # apl.toml ممكن يخلّي المشروع صارم افتراضياً؛ العلَمين بيغلبوه.
+        from core import project as _project
+        try:
+            strict = _project.strict_mode()
+        except (ValueError, OSError):
+            strict = False
     if any(flag in args for flag in ('--رمل', '--sandbox')):
         from core import sandbox
         extra = ['--أمان-صارم'] if strict else []
@@ -1997,6 +2007,26 @@ def _apl_files(items):
     return files, None
 
 
+def _same_meaning(original: str, rewritten: str) -> bool:
+    """هل النسختين بيتحوّلوا لنفس كود بايثون بالظبط؟ (ضمانة الكلمات المفضّلة)"""
+    from core.runner.compiler import transpile
+    try:
+        return transpile(original) == transpile(rewritten)
+    except Exception:
+        return False
+
+
+def _preferred_words_for_here():
+    """(التفضيلات السليمة، المشاكل) من apl.toml اللي حوالينا."""
+    from core import project as _project
+    from core import wordprefs
+    try:
+        table = _project.preferred_words()
+    except (ValueError, OSError):
+        return {}, []
+    return wordprefs.تحقق(table)
+
+
 def _format(rest):
     """عمار تنسيق مسار [مسار ...]: ملف أو مجلد، و--تحقق للـ CI."""
     write = '--كتابة' in rest or '--write' in rest
@@ -2018,6 +2048,17 @@ def _format(rest):
         except (OSError, UnicodeDecodeError) as error:
             return _error(f'مش قادر أقرا {path}: {error}')
         formatted = _format_text(source)
+        from core import wordprefs
+        تفضيلات, مشاكل = _preferred_words_for_here()
+        for _, مشكلة in مشاكل:
+            print(f'تحذير: {مشكلة}', file=sys.stderr)
+        if تفضيلات:
+            مرشّح, عدد_الكلمات = wordprefs.أعد_كتابة(formatted, تفضيلات)
+            if عدد_الكلمات and _same_meaning(source, مرشّح):
+                formatted = مرشّح
+            elif عدد_الكلمات:
+                print(f'تحذير: الكلمات المفضّلة ما اتطبّقتش على {path}: '
+                      'الاختيار ده هيغيّر معنى الكود', file=sys.stderr)
         if formatted != source:
             changed.append(path)
             texts[path] = (source, formatted)
