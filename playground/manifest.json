@@ -111,7 +111,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 146316
+      "bytes": 146728
     },
     {
       "path": "core/colors.py",
@@ -246,6 +246,10 @@
       "bytes": 15080
     },
     {
+      "path": "core/pdfexport.py",
+      "bytes": 21601
+    },
+    {
       "path": "core/pipnames.py",
       "bytes": 3144
     },
@@ -339,7 +343,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 22270
+      "bytes": 22427
     },
     {
       "path": "core/runner/patterns.py",
@@ -442,6 +446,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1351771,
-  "sha256": "631a69a76cb5376ec723014fdfd4845a1f8bc8a84652e4e39baf79562bda1459"
+  "total_bytes": 1373941,
+  "sha256": "7f76dc5d4ef5a6a248faa4c41681ede4d7416b88f070221986049a2b7051552e"
 }
