@@ -40,7 +40,8 @@ def measure(folder):
 
 
 def main():
-    meta = json.load(open(BASELINE, encoding="utf-8"))
+    with open(BASELINE, encoding="utf-8") as handle:
+        meta = json.load(handle)
     commit = meta.get("_commit")
     if not commit:
         print("::error::%s مش فيه _commit، مش عارف أقيس أنهي كوميت" % BASELINE)
