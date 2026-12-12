@@ -111,7 +111,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 144397
+      "bytes": 146316
     },
     {
       "path": "core/colors.py",
@@ -255,7 +255,7 @@
     },
     {
       "path": "core/project.py",
-      "bytes": 4239
+      "bytes": 8336
     },
     {
       "path": "core/project_lock.py",
@@ -315,7 +315,7 @@
     },
     {
       "path": "core/runner/execution.py",
-      "bytes": 18765
+      "bytes": 19271
     },
     {
       "path": "core/runner/fastpath.py",
@@ -339,7 +339,7 @@
     },
     {
       "path": "core/runner/main.py",
-      "bytes": 22151
+      "bytes": 22270
     },
     {
       "path": "core/runner/patterns.py",
@@ -430,6 +430,10 @@
       "bytes": 2144
     },
     {
+      "path": "core/wordprefs.py",
+      "bytes": 6412
+    },
+    {
       "path": "core/wordsearch.py",
       "bytes": 15517
     },
@@ -438,6 +442,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1338718,
-  "sha256": "c4289d8283e7d08f9891c111edebabaf3c85507846dde8ed43d964ad61e07a36"
+  "total_bytes": 1351771,
+  "sha256": "631a69a76cb5376ec723014fdfd4845a1f8bc8a84652e4e39baf79562bda1459"
 }
