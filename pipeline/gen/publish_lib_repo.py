@@ -99,7 +99,7 @@ def main():
         "package": pip_req,
         "version": "1.0.0",
         "title": f"مكتبة {lib} للغة APL",
-        "description": f"{title}. كلمات عربية للغة APL تلف حزمة {top}.",
+        "description": f"مكتبة {lib} للغة APL. كلمات عربية تلف حزمة {lib}.",
         "entry": f"{lib}_funcs.py",
         "license": "PSF-2.0",
         "python": ">=3.9",
@@ -112,10 +112,19 @@ def main():
     # Title gate: the title must be predictable from the row name and must never
     # repeat itself. A restore once brought back a variant that prefixed "مكتبة"
     # onto a meta.title that already carried it, and one repo shipped doubled.
-    t = config["title"]
+    t, d_ = config["title"], config["description"]
+    want = f"مكتبة {lib} للغة APL"
+    problems = []
     if t.count("للغة APL") > 1 or t.count("مكتبة") > 1:
-        print(f"TITLE GATE {lib}: generated title repeats itself: {t!r}; "
-              f"fix the title line or meta.title, do not publish")
+        problems.append(f"title repeats itself: {t!r}")
+    if d_.count("للغة APL") > 1:
+        problems.append(f"description mentions the language twice: {d_!r}")
+    if "APA" in t or "APA" in d_:
+        problems.append(f"typo APA in title or description: {t!r} / {d_!r}")
+    if not t.startswith(want) or not d_.startswith(want):
+        problems.append(f"title or description does not start with {want!r}: {t!r} / {d_!r}")
+    if problems:
+        print(f"TEXT GATE {lib}: " + "; ".join(problems) + "; fix the template, do not publish")
         sys.exit(6)
     with open(f"{work}/apl-library.json", "w", encoding="utf-8") as f:
         json.dump(config, f, ensure_ascii=False, indent=2)
