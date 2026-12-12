@@ -41175,5 +41175,245 @@
     "name": "agt_lab_server",
     "repo": "AmmarBasha2011/apl-agt_lab_server",
     "title": "مكتبة agt_lab_server للغة APL"
+  },
+  {
+    "name": "sphinx_llms_txt",
+    "repo": "AmmarBasha2011/apl-sphinx_llms_txt",
+    "title": "مكتبة sphinx_llms_txt للغة APL"
+  },
+  {
+    "name": "pycstruct",
+    "repo": "AmmarBasha2011/apl-pycstruct",
+    "title": "مكتبة pycstruct للغة APL"
+  },
+  {
+    "name": "prefect_coiled",
+    "repo": "AmmarBasha2011/apl-prefect_coiled",
+    "title": "مكتبة prefect_coiled للغة APL"
+  },
+  {
+    "name": "robotpy_wpimath",
+    "repo": "AmmarBasha2011/apl-robotpy_wpimath",
+    "title": "مكتبة robotpy_wpimath للغة APL"
+  },
+  {
+    "name": "aodhclient",
+    "repo": "AmmarBasha2011/apl-aodhclient",
+    "title": "مكتبة aodhclient للغة APL"
+  },
+  {
+    "name": "python_pskc",
+    "repo": "AmmarBasha2011/apl-python_pskc",
+    "title": "مكتبة python_pskc للغة APL"
+  },
+  {
+    "name": "quicksectx",
+    "repo": "AmmarBasha2011/apl-quicksectx",
+    "title": "مكتبة quicksectx للغة APL"
+  },
+  {
+    "name": "markitdown_no_magika",
+    "repo": "AmmarBasha2011/apl-markitdown_no_magika",
+    "title": "مكتبة markitdown_no_magika للغة APL"
+  },
+  {
+    "name": "unify",
+    "repo": "AmmarBasha2011/apl-unify",
+    "title": "مكتبة unify للغة APL"
+  },
+  {
+    "name": "emailable",
+    "repo": "AmmarBasha2011/apl-emailable",
+    "title": "مكتبة emailable للغة APL"
+  },
+  {
+    "name": "aiosocks",
+    "repo": "AmmarBasha2011/apl-aiosocks",
+    "title": "مكتبة aiosocks للغة APL"
+  },
+  {
+    "name": "biscuit_python",
+    "repo": "AmmarBasha2011/apl-biscuit_python",
+    "title": "مكتبة biscuit_python للغة APL"
+  },
+  {
+    "name": "videomd",
+    "repo": "AmmarBasha2011/apl-videomd",
+    "title": "مكتبة videomd للغة APL"
+  },
+  {
+    "name": "pytest_pspec",
+    "repo": "AmmarBasha2011/apl-pytest_pspec",
+    "title": "مكتبة pytest_pspec للغة APL"
+  },
+  {
+    "name": "idaes_pse",
+    "repo": "AmmarBasha2011/apl-idaes_pse",
+    "title": "مكتبة idaes_pse للغة APL"
+  },
+  {
+    "name": "yubico_client",
+    "repo": "AmmarBasha2011/apl-yubico_client",
+    "title": "مكتبة yubico_client للغة APL"
+  },
+  {
+    "name": "rison",
+    "repo": "AmmarBasha2011/apl-rison",
+    "title": "مكتبة rison للغة APL"
+  },
+  {
+    "name": "forgexa_cli",
+    "repo": "AmmarBasha2011/apl-forgexa_cli",
+    "title": "مكتبة forgexa_cli للغة APL"
+  },
+  {
+    "name": "later",
+    "repo": "AmmarBasha2011/apl-later",
+    "title": "مكتبة later للغة APL"
+  },
+  {
+    "name": "asyncudp",
+    "repo": "AmmarBasha2011/apl-asyncudp",
+    "title": "مكتبة asyncudp للغة APL"
+  },
+  {
+    "name": "heroicons",
+    "repo": "AmmarBasha2011/apl-heroicons",
+    "title": "مكتبة heroicons للغة APL"
+  },
+  {
+    "name": "beets",
+    "repo": "AmmarBasha2011/apl-beets",
+    "title": "مكتبة beets للغة APL"
+  },
+  {
+    "name": "ossfs",
+    "repo": "AmmarBasha2011/apl-ossfs",
+    "title": "مكتبة ossfs للغة APL"
+  },
+  {
+    "name": "whylabs_client",
+    "repo": "AmmarBasha2011/apl-whylabs_client",
+    "title": "مكتبة whylabs_client للغة APL"
+  },
+  {
+    "name": "ilcli",
+    "repo": "AmmarBasha2011/apl-ilcli",
+    "title": "مكتبة ilcli للغة APL"
+  },
+  {
+    "name": "airflow_dbt_python",
+    "repo": "AmmarBasha2011/apl-airflow_dbt_python",
+    "title": "مكتبة airflow_dbt_python للغة APL"
+  },
+  {
+    "name": "ai_dynamo",
+    "repo": "AmmarBasha2011/apl-ai_dynamo",
+    "title": "مكتبة ai_dynamo للغة APL"
+  },
+  {
+    "name": "clabe",
+    "repo": "AmmarBasha2011/apl-clabe",
+    "title": "مكتبة clabe للغة APL"
+  },
+  {
+    "name": "griptape",
+    "repo": "AmmarBasha2011/apl-griptape",
+    "title": "مكتبة griptape للغة APL"
+  },
+  {
+    "name": "sphinx_mounts",
+    "repo": "AmmarBasha2011/apl-sphinx_mounts",
+    "title": "مكتبة sphinx_mounts للغة APL"
+  },
+  {
+    "name": "pyxform",
+    "repo": "AmmarBasha2011/apl-pyxform",
+    "title": "مكتبة pyxform للغة APL"
+  },
+  {
+    "name": "codebleu",
+    "repo": "AmmarBasha2011/apl-codebleu",
+    "title": "مكتبة codebleu للغة APL"
+  },
+  {
+    "name": "wily",
+    "repo": "AmmarBasha2011/apl-wily",
+    "title": "مكتبة wily للغة APL"
+  },
+  {
+    "name": "pytidylib",
+    "repo": "AmmarBasha2011/apl-pytidylib",
+    "title": "مكتبة pytidylib للغة APL"
+  },
+  {
+    "name": "jsonmodels",
+    "repo": "AmmarBasha2011/apl-jsonmodels",
+    "title": "مكتبة jsonmodels للغة APL"
+  },
+  {
+    "name": "faster_whisper",
+    "repo": "AmmarBasha2011/apl-faster_whisper",
+    "title": "مكتبة faster_whisper للغة APL"
+  },
+  {
+    "name": "elastic_transport",
+    "repo": "AmmarBasha2011/apl-elastic_transport",
+    "title": "مكتبة elastic_transport للغة APL"
+  },
+  {
+    "name": "dataclasses_json",
+    "repo": "AmmarBasha2011/apl-dataclasses_json",
+    "title": "مكتبة dataclasses_json للغة APL"
+  },
+  {
+    "name": "semantic_version",
+    "repo": "AmmarBasha2011/apl-semantic_version",
+    "title": "مكتبة semantic_version للغة APL"
+  },
+  {
+    "name": "vine",
+    "repo": "AmmarBasha2011/apl-vine",
+    "title": "مكتبة vine للغة APL"
+  },
+  {
+    "name": "aiohttp_retry",
+    "repo": "AmmarBasha2011/apl-aiohttp_retry",
+    "title": "مكتبة aiohttp_retry للغة APL"
+  },
+  {
+    "name": "redshift_connector",
+    "repo": "AmmarBasha2011/apl-redshift_connector",
+    "title": "مكتبة redshift_connector للغة APL"
+  },
+  {
+    "name": "pandocfilters",
+    "repo": "AmmarBasha2011/apl-pandocfilters",
+    "title": "مكتبة pandocfilters للغة APL"
+  },
+  {
+    "name": "pydantic_extra_types",
+    "repo": "AmmarBasha2011/apl-pydantic_extra_types",
+    "title": "مكتبة pydantic_extra_types للغة APL"
+  },
+  {
+    "name": "py4j",
+    "repo": "AmmarBasha2011/apl-py4j",
+    "title": "مكتبة py4j للغة APL"
+  },
+  {
+    "name": "scramp",
+    "repo": "AmmarBasha2011/apl-scramp",
+    "title": "مكتبة scramp للغة APL"
+  },
+  {
+    "name": "pyasn1_modules",
+    "repo": "AmmarBasha2011/apl-pyasn1_modules",
+    "title": "مكتبة pyasn1_modules للغة APL"
+  },
+  {
+    "name": "pydantic_settings",
+    "repo": "AmmarBasha2011/apl-pydantic_settings",
+    "title": "مكتبة pydantic_settings للغة APL"
   }
 ]
