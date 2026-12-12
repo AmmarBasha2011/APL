@@ -1967,5 +1967,96 @@ def توقيت(اسم=None, هادئ=False):
     #     ...كود...
     # بيطبع عند الخروج: الوقت: 3.5 ثواني
     return _توقيت(اسم, هادئ)
+# --- ملفات JSON وCSV ---------------------------------------------------------
+# كل الدوال دي بتشتغل بـUTF-8، وبتحفظ العربي زي ما هو مش مهرّب.
+def _مسار_ملف(مسار):
+    from pathlib import Path
+    return Path(مسار)
+
+
+def إلى_json(قيمة, مسافات=2):
+    # إلى_json({"اسم": "علي"}) بيرجّع نص JSON فيه العربي زي ما هو.
+    import json as _json
+    # مسافات=0 يعني سطر واحد: None مش 0، لأن json بيفصل بسطرين مع 0 كمان.
+    return _json.dumps(قيمة, ensure_ascii=False, indent=(مسافات or None), sort_keys=False)
+
+
+def من_json(نص):
+    import json as _json
+    try:
+        return _json.loads(نص)
+    except Exception as خطأ:
+        raise ValueError('النص مش JSON صالح: %s' % خطأ)
+
+
+def اقرأ_json(مسار):
+    ملف = _مسار_ملف(مسار)
+    if not ملف.exists():
+        raise ValueError('الملف مش موجود: %s' % مسار)
+    return من_json(ملف.read_text(encoding='utf-8-sig'))
+
+
+def اكتب_json(مسار, قيمة, مسافات=2):
+    ملف = _مسار_ملف(مسار)
+    ملف.write_text(إلى_json(قيمة, مسافات) + '\\n', encoding='utf-8')
+    return str(ملف)
+
+
+def اقرأ_csv(مسار, ترميز='utf-8-sig'):
+    # بيرجّع قايمة قواميس، أول سطر هو أسماء الأعمدة.
+    import csv as _csv
+    ملف = _مسار_ملف(مسار)
+    if not ملف.exists():
+        raise ValueError('الملف مش موجود: %s' % مسار)
+    with ملف.open(encoding=ترميز, newline='') as مقبض:
+        return [dict(صف) for صف in _csv.DictReader(مقبض)]
+
+
+def اكتب_csv(مسار, صفوف, أعمدة=None, ترميز='utf-8-sig'):
+    # اكتب_csv("درجات.csv", [{"الاسم": "علي", "الدرجة": 9}])
+    import csv as _csv
+    صفوف = list(صفوف)
+    if not صفوف:
+        raise ValueError('مفيش صفوف تتكتب')
+    if أعمدة is None:
+        أعمدة = []
+        for صف in صفوف:
+            if isinstance(صف, dict):
+                for مفتاح in صف:
+                    if مفتاح not in أعمدة:
+                        أعمدة.append(مفتاح)
+    ملف = _مسار_ملف(مسار)
+    with ملف.open('w', encoding=ترميز, newline='') as مقبض:
+        كاتب = _csv.DictWriter(مقبض, fieldnames=أعمدة)
+        كاتب.writeheader()
+        for صف in صفوف:
+            if isinstance(صف, dict):
+                كاتب.writerow({عمود: صف.get(عمود, '') for عمود in أعمدة})
+            else:
+                كاتب.writerow({عمود: قيمة for عمود, قيمة in zip(أعمدة, صف)})
+    return str(ملف)
+
+
+def إلى_csv(صفوف, أعمدة=None):
+    # نفس اكتب_csv بس بترجّع النص بدل ما تكتب ملف.
+    import csv as _csv
+    import io as _io
+    صفوف = list(صفوف)
+    if أعمدة is None:
+        أعمدة = []
+        for صف in صفوف:
+            if isinstance(صف, dict):
+                for مفتاح in صف:
+                    if مفتاح not in أعمدة:
+                        أعمدة.append(مفتاح)
+    مخزن = _io.StringIO()
+    كاتب = _csv.DictWriter(مخزن, fieldnames=أعمدة)
+    كاتب.writeheader()
+    for صف in صفوف:
+        if isinstance(صف, dict):
+            كاتب.writerow({عمود: صف.get(عمود, '') for عمود in أعمدة})
+        else:
+            كاتب.writerow({عمود: قيمة for عمود, قيمة in zip(أعمدة, صف)})
+    return مخزن.getvalue()
 
 """
