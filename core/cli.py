@@ -241,8 +241,14 @@ def _command(word):
     return lowered if lowered in COMMANDS else None
 
 
+def _print_error(text):
+    """رسالة خطأ حمرا في الطرفية، عادي في الملفات والأنابيب."""
+    from core import colors
+    print(colors.لوّن(text, 'خطأ', sys.stderr), file=sys.stderr)
+
+
 def _error(message):
-    print(message, file=sys.stderr)
+    _print_error(message)
     return 1
 
 
@@ -289,7 +295,7 @@ def _run(rest):
     try:
         execute_file(file, args, debug, safety_gate=True, strict=strict)
     except OSError as error:
-        print(diagnostic(error, filename=file), file=sys.stderr)
+        _print_error(diagnostic(error, filename=file))
         return 1
     return 0
 
@@ -315,7 +321,7 @@ def _check(rest):
             text = ''
         for note in _lint(text, file):
             print(f'  تنبيه: {note}', file=sys.stderr)
-        print(diagnostic(error, None, source, file), file=sys.stderr)
+        _print_error(diagnostic(error, None, source, file))
         return 1
     notes = _lint(source, file)
     print(f'سليم: {file}')
@@ -333,7 +339,7 @@ def _transpile(rest):
     try:
         source, compilation = _compile(file)
     except Exception as error:
-        print(diagnostic(error, None, source, file), file=sys.stderr)
+        _print_error(diagnostic(error, None, source, file))
         return 1
     print(_RUNTIME + '\n' + compilation.python)
     return 0
@@ -349,7 +355,7 @@ def _execute_code(rest):
         compilation = Compilation(source, '<command>')
         execute(compilation, {'__name__': '__main__'})
     except Exception as error:
-        print(diagnostic(error, compilation, source, '<command>'), file=sys.stderr)
+        _print_error(diagnostic(error, compilation, source, '<command>'))
         return 1
     return 0
 
@@ -2266,7 +2272,7 @@ def _lint_command(rest):
                 print(json.dumps({'file': str(file), 'error': diagnostic(error, None, source, str(file))},
                                  ensure_ascii=False, indent=2))
             else:
-                print(diagnostic(error, None, source, str(file)), file=sys.stderr)
+                _print_error(diagnostic(error, None, source, str(file)))
             return 1
         for line, rule, message in linter.lint(compilation, source):
             found.append({'file': str(file), 'line': line, 'rule': rule, 'message': message})
@@ -2274,12 +2280,13 @@ def _lint_command(rest):
         print(json.dumps({'notes': found, 'count': len(found), 'files': len(files)},
                          ensure_ascii=False, indent=2))
         return 1 if found else 0
+    from core import colors as _colors
     for note in found:
-        print(f'{note["file"]}:{note["line"]}: [{note["rule"]}] {note["message"]}')
+        print(_colors.لوّن(f'{note["file"]}:{note["line"]}: [{note["rule"]}] {note["message"]}', 'تحذير'))
     if found:
-        print(f'\n{len(found)} ملاحظة')
+        print('\n' + _colors.لوّن(f'{len(found)} ملاحظة', 'تحذير'))
         return 1
-    print('تمام: مفيش ملاحظات')
+    print(_colors.لوّن('تمام: مفيش ملاحظات', 'نجاح'))
     return 0
 
 
@@ -2299,7 +2306,7 @@ def _types_command(rest):
         try:
             compilation = Compilation(source, file)
         except Exception as error:
-            print(diagnostic(error, None, source, file), file=sys.stderr)
+            _print_error(diagnostic(error, None, source, file))
             return 1
         for line, message in typecheck.check(compilation, source):
             print(f'{file}:{line}: {message}')
@@ -2501,7 +2508,7 @@ def _profile(rest):
         compilation = Compilation(source, file)
     except Exception as error:
         from core.runner.execution import diagnostic
-        print(diagnostic(error, None, source, file), file=sys.stderr)
+        _print_error(diagnostic(error, None, source, file))
         return 1
     namespace = {'__name__': '__main__'}
     from core.runner.cache import runtime_code as _runtime_code
@@ -2513,7 +2520,7 @@ def _profile(rest):
             return 1
         except Exception as error:
             from core.runner.execution import diagnostic
-            print(diagnostic(error, compilation, source, file), file=sys.stderr)
+            _print_error(diagnostic(error, compilation, source, file))
             return 1
         print()
         print(profiler.memory_report(objects, sites, peak, source.split('\n'), top))
@@ -2524,7 +2531,7 @@ def _profile(rest):
         return 1
     except Exception as error:
         from core.runner.execution import diagnostic
-        print(diagnostic(error, compilation, source, file), file=sys.stderr)
+        _print_error(diagnostic(error, compilation, source, file))
         return 1
     print()
     print(profiler.report(seconds, hits, total, source.split('\n'), top))
@@ -2571,7 +2578,7 @@ def _debug(rest, interactive):
         compilation = Compilation(source, file)
     except Exception as error:
         from core.runner.execution import diagnostic
-        print(diagnostic(error, None, source, file), file=sys.stderr)
+        _print_error(diagnostic(error, None, source, file))
         return 1
     namespace = {'__name__': '__main__'}
     from core.runner.cache import runtime_code as _runtime_code
@@ -2588,7 +2595,7 @@ def _debug(rest, interactive):
         return 0
     except Exception as error:
         from core.runner.execution import diagnostic
-        print(diagnostic(error, compilation, source, file), file=sys.stderr)
+        _print_error(diagnostic(error, compilation, source, file))
         return 1
 
 
