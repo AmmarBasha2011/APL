@@ -401,7 +401,9 @@ def execute_file(filepath, args=(), debug=False, safety_gate=False, strict=False
     except Exception as error:
         if debug:
             traceback.print_exc()
-        print(diagnostic(error, compilation, source, str(path)), file=sys.stderr)
+        from core import colors
+        print(colors.لوّن(diagnostic(error, compilation, source, str(path)), 'خطأ', sys.stderr),
+              file=sys.stderr)
         for note in getattr(error, '__notes__', ()):
             print(note, file=sys.stderr)
         from core import crash

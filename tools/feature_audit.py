@@ -107,6 +107,7 @@ PROBES = {
  65:("code","core/digits.py",r"def تحويل_كود\([\s\S]*def main\("),
  66:("code","core/runner/runtime.py",r"def اقرأ_json\([\s\S]*def إلى_csv\("),
  67:("code","core/random_example.py",r"def اختَر\([\s\S]*def main\("),
+ 69:("code","core/colors.py",r"def مدعوم\([\s\S]*def لوّن\("),
 }
 # قائمة الـ20 التانية (51-70). اللي منها كان موجود على main قبل ما نبدأ مش
 # من شغلنا، وبنقوله هنا صريح بدل ما يتعدّ علينا. واللي لسه في الطابور مالوش
