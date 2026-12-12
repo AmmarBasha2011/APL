@@ -332,6 +332,12 @@ def spread(programs, count):
     return [programs[min(int(i * step), len(programs) - 1)] for i in range(count)]
 
 
+def example_order(path: Path):
+    """مفتاح الترتيب: الأمثلة المرقّمة بالرقم، واللي من غير رقم قبلهم بالاسم."""
+    number = re.match(r"(\d+)", path.name)
+    return (int(number.group(1)) if number else -1, path.name)
+
+
 def wanted(name: str, only) -> bool:
     if not only:
         return True
@@ -371,7 +377,7 @@ def main(argv=None) -> int:
         baseline = [name for name in data if isinstance(name, str)]
 
     folder = Path(args.dir)
-    programs = sorted(folder.glob("*.apl"), key=lambda p: (int(m.group(1)) if (m := re.match(r"(\d+)", p.name)) else -1, p.name))
+    programs = sorted(folder.glob("*.apl"), key=example_order)
     if args.shard:
         index, _, count = args.shard.partition("/")
         index, count = int(index), int(count)

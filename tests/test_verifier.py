@@ -13,7 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
-from verify_examples import classify, looks_like_error, report, run_playground, spread  # noqa: E402
+from verify_examples import (  # noqa: E402
+    classify, example_order, looks_like_error, report, run_playground, spread,
+)
 
 failures = 0
 
@@ -133,7 +135,21 @@ try:
 finally:
     shutil.rmtree(WORK, ignore_errors=True)
 
-total = 8 + 12 + 4
+# --- the order examples run in: number first, not the text of the name ---
+names = ["10-ten.apl", "2-two.apl", "100-hundred.apl", "x-none.apl", "1-one.apl"]
+ordered = [p.name for p in sorted((Path(n) for n in names), key=example_order)]
+check("examples sort by their number, not as text",
+      ordered == ["x-none.apl", "1-one.apl", "2-two.apl", "10-ten.apl", "100-hundred.apl"],
+      str(ordered))
+check("an example with no number sorts before the numbered ones",
+      example_order(Path("x-none.apl")) == (-1, "x-none.apl"),
+      str(example_order(Path("x-none.apl"))))
+check("a zero-padded number still sorts on its value",
+      example_order(Path("007-bond.apl")) == (7, "007-bond.apl"),
+      str(example_order(Path("007-bond.apl"))))
+
+total = 8 + 12 + 4 + 3
 print()
 print(f"{total - failures}/{total} checks passed")
 raise SystemExit(1 if failures else 0)
+
