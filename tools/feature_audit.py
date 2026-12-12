@@ -101,6 +101,7 @@ PROBES = {
  55:("code","core/runner/transpiler.py",r"@_apl_dataclass"),
  56:("code","core/runner/runtime.py",r"def قاموس_بافتراضي\([\s\S]*def عدّ_عناصر\("),
  59:("code","core/compare.py",r"مفيش فرق[\s\S]*def main\("),
+ 60:("code","core/runner/execution.py",r"def _عمود_الخطأ\([\s\S]*_عمود_الخطأ\(error, excerpt\)"),
 }
 # قائمة الـ20 التانية (51-70). اللي منها كان موجود على main قبل ما نبدأ مش
 # من شغلنا، وبنقوله هنا صريح بدل ما يتعدّ علينا. واللي لسه في الطابور مالوش
