@@ -108,6 +108,15 @@ def main():
         "keywords": ["apl", "arabic", lib],
         "homepage": f"https://github.com/AmmarBasha2011/apl-{lib}",
     }
+
+    # Title gate: the title must be predictable from the row name and must never
+    # repeat itself. A restore once brought back a variant that prefixed "مكتبة"
+    # onto a meta.title that already carried it, and one repo shipped doubled.
+    t = config["title"]
+    if t.count("للغة APL") > 1 or t.count("مكتبة") > 1:
+        print(f"TITLE GATE {lib}: generated title repeats itself: {t!r}; "
+              f"fix the title line or meta.title, do not publish")
+        sys.exit(6)
     with open(f"{work}/apl-library.json", "w", encoding="utf-8") as f:
         json.dump(config, f, ensure_ascii=False, indent=2)
         f.write("\n")
