@@ -80,6 +80,94 @@ def library_word_owner(name):
     return None
 
 
+#: الحروف اللي بتفتح وتقفل النص في APL. اللي بينها مش كود، فالسهم ما يقعش جواه.
+_أقواس_النص = ('"', "'", '«')
+
+
+def _سطر_مقنّع(سطر):
+    """نسخة بنفس الطول، النصوص والتعليق فيها مسافات.
+
+    المواضع هي المواضع، بس اللي بين الأقواس أو بعد # مش كود، فمش بيتحسب
+    مرشّح للسهم.
+    """
+    out = []
+    داخل = False
+    for حرف in سطر:
+        if داخل:
+            if حرف in ('"', "'", '»'):
+                داخل = False
+            out.append(' ')
+            continue
+        if حرف == '#':
+            out.append(' ' * (len(سطر) - len(out)))
+            break
+        if حرف in _أقواس_النص:
+            داخل = True
+            out.append(' ')
+            continue
+        out.append(حرف)
+    return ''.join(out)
+
+
+def _موضع_فريد(سطر, إبرة, كلمة_كاملة=False):
+    """موضع الإبرة (من 1) لو ظهرت مرة واحدة بس في السطر المقنّع، وإلا None.
+
+    قاعدة السهم: لو فيه أكتر من موضع محتمل، السهم بيرجع لأول حرف في السطر.
+    سهم واثق في المكان الغلط أسوأ من سهم في أول السطر.
+    """
+    if not إبرة:
+        return None
+    # حدود الكلمة بتتفحص على الطرف اللي هو حرف فعلاً: الإبرة «.اسم» بادئتها
+    # نقطة، فالحرف اللي قبلها مش جزء منها.
+    أول_حرف = إبرة[0].isalnum() or إبرة[0] == '_'
+    آخر_حرف = إبرة[-1].isalnum() or إبرة[-1] == '_'
+    مواضع = []
+    بداية = 0
+    while True:
+        i = سطر.find(إبرة, بداية)
+        if i < 0:
+            break
+        if كلمة_كاملة:
+            قبل = سطر[i - 1] if i > 0 else ' '
+            بعد = سطر[i + len(إبرة)] if i + len(إبرة) < len(سطر) else ' '
+            if (أول_حرف and (قبل.isalnum() or قبل == '_')) or \
+                    (آخر_حرف and (بعد.isalnum() or بعد == '_')):
+                بداية = i + 1
+                continue
+        مواضع.append(i)
+        if len(مواضع) > 1:
+            return None
+        بداية = i + len(إبرة)
+    return مواضع[0] + 1 if مواضع else None
+
+
+def _عمود_الخطأ(error, سطر):
+    """عمود الخطأ في السطر العربي، أو None لو مفيش مرشّح واحد واضح.
+
+    مفيش عمود من بايثون لخطأ وقت التشغيل، والسطر العربي مش بنفس عروض
+    السطر المترجم، فالإبرة هنا مش إبرة بايثون: هي اسم الخطأ نفسه (اسم
+    متغير، أو صفة، أو موديول) أو علامة العملية اللي رميت. لو ظهر واحد
+    بس منها في السطر، السهم عليه؛ لو ظهر أكتر من واحد، السهم بيرجع لأول
+    حرف في السطر بدل ما يخمّن.
+    """
+    مقنّع = _سطر_مقنّع(سطر)
+    اسم = getattr(error, 'name', None)
+    نوع = type(error).__name__
+    if نوع == 'ZeroDivisionError':
+        # عمليات القسمة اللي ممكن ترمي: / و // و %
+        مواضع = [i for i, حرف in enumerate(مقنّع) if حرف in '/%']
+        return مواضع[0] + 1 if len(مواضع) == 1 else None
+    if نوع in ('IndexError', 'KeyError'):
+        return _موضع_فريد(مقنّع, '[')
+    if نوع == 'AttributeError' and اسم:
+        return _موضع_فريد(مقنّع, '.' + اسم, كلمة_كاملة=True)
+    if نوع == 'NameError' and اسم:
+        return _موضع_فريد(مقنّع, اسم, كلمة_كاملة=True)
+    if نوع in ('ModuleNotFoundError', 'ImportError') and اسم:
+        return _موضع_فريد(مقنّع, اسم.split('.')[0], كلمة_كاملة=True)
+    return None
+
+
 def diagnostic(error, compilation=None, source='', filename='<apl>'):
     import difflib
     from core.runner.errors import code_for, describe, fix_hint
@@ -97,8 +185,11 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
     excerpt = lines[line - 1] if 0 < line <= len(lines) else ''
     # Column is the first source token for rewritten statements. Python token
     # offsets cannot be reused after Arabic -> Python translation.
-    if not isinstance(error, SyntaxError) or column == 1:
-        column = len(excerpt) - len(excerpt.lstrip()) + 1
+    if isinstance(error, SyntaxError) and column > 1:
+        pass  # عمود بايثون صالح: الخطأ نحوي، والترجمة مش بتغيّر عرض السطر
+    else:
+        محدد = _عمود_الخطأ(error, excerpt)
+        column = محدد if محدد else len(excerpt) - len(excerpt.lstrip()) + 1
     hint = fix_hint(error)
     if isinstance(error, NameError) and error.name:
         owner = library_word_owner(error.name)
