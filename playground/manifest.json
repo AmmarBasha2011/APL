@@ -435,7 +435,7 @@
     },
     {
       "path": "core/wordprefs.py",
-      "bytes": 6412
+      "bytes": 6244
     },
     {
       "path": "core/wordsearch.py",
@@ -446,6 +446,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1375807,
-  "sha256": "a95d0f6c28581ea3fb5a87e5af493748f710f8f039af37a73e62e4ed24d19f49"
+  "total_bytes": 1375639,
+  "sha256": "8c76485df34fbbf91071f99b511ca55ae2e8ee757718f1a4b02f372bf7069a71"
 }
