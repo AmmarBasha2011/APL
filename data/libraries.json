@@ -41995,5 +41995,35 @@
     "name": "seed_isort_config",
     "repo": "AmmarBasha2011/apl-seed_isort_config",
     "title": "مكتبة seed_isort_config للغة APL"
+  },
+  {
+    "name": "luna_model",
+    "repo": "AmmarBasha2011/apl-luna_model",
+    "title": "مكتبة luna_model للغة APL"
+  },
+  {
+    "name": "teradata",
+    "repo": "AmmarBasha2011/apl-teradata",
+    "title": "مكتبة teradata للغة APL"
+  },
+  {
+    "name": "nzpy",
+    "repo": "AmmarBasha2011/apl-nzpy",
+    "title": "مكتبة nzpy للغة APL"
+  },
+  {
+    "name": "eurostat",
+    "repo": "AmmarBasha2011/apl-eurostat",
+    "title": "مكتبة eurostat للغة APL"
+  },
+  {
+    "name": "validx",
+    "repo": "AmmarBasha2011/apl-validx",
+    "title": "مكتبة validx للغة APL"
+  },
+  {
+    "name": "sqlalchemy_iris",
+    "repo": "AmmarBasha2011/apl-sqlalchemy_iris",
+    "title": "مكتبة sqlalchemy_iris للغة APL"
   }
 ]
