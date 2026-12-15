@@ -41890,5 +41890,75 @@
     "name": "pywayland",
     "repo": "AmmarBasha2011/apl-pywayland",
     "title": "مكتبة pywayland للغة APL"
+  },
+  {
+    "name": "fusionauth",
+    "repo": "AmmarBasha2011/apl-fusionauth",
+    "title": "مكتبة fusionauth للغة APL"
+  },
+  {
+    "name": "jafgen",
+    "repo": "AmmarBasha2011/apl-jafgen",
+    "title": "مكتبة jafgen للغة APL"
+  },
+  {
+    "name": "mapfile_parser",
+    "repo": "AmmarBasha2011/apl-mapfile_parser",
+    "title": "مكتبة mapfile_parser للغة APL"
+  },
+  {
+    "name": "reactpy",
+    "repo": "AmmarBasha2011/apl-reactpy",
+    "title": "مكتبة reactpy للغة APL"
+  },
+  {
+    "name": "pyctcdecode",
+    "repo": "AmmarBasha2011/apl-pyctcdecode",
+    "title": "مكتبة pyctcdecode للغة APL"
+  },
+  {
+    "name": "apron_auth",
+    "repo": "AmmarBasha2011/apl-apron_auth",
+    "title": "مكتبة apron_auth للغة APL"
+  },
+  {
+    "name": "hsslms",
+    "repo": "AmmarBasha2011/apl-hsslms",
+    "title": "مكتبة hsslms للغة APL"
+  },
+  {
+    "name": "geoutils",
+    "repo": "AmmarBasha2011/apl-geoutils",
+    "title": "مكتبة geoutils للغة APL"
+  },
+  {
+    "name": "styleframe",
+    "repo": "AmmarBasha2011/apl-styleframe",
+    "title": "مكتبة styleframe للغة APL"
+  },
+  {
+    "name": "newrelic_lambda",
+    "repo": "AmmarBasha2011/apl-newrelic_lambda",
+    "title": "مكتبة newrelic_lambda للغة APL"
+  },
+  {
+    "name": "agentic_evals",
+    "repo": "AmmarBasha2011/apl-agentic_evals",
+    "title": "مكتبة agentic_evals للغة APL"
+  },
+  {
+    "name": "hdx",
+    "repo": "AmmarBasha2011/apl-hdx",
+    "title": "مكتبة hdx للغة APL"
+  },
+  {
+    "name": "rtfunicode",
+    "repo": "AmmarBasha2011/apl-rtfunicode",
+    "title": "مكتبة rtfunicode للغة APL"
+  },
+  {
+    "name": "supabase_pydantic",
+    "repo": "AmmarBasha2011/apl-supabase_pydantic",
+    "title": "مكتبة supabase_pydantic للغة APL"
   }
 ]
