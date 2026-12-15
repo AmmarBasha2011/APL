@@ -41960,5 +41960,40 @@
     "name": "supabase_pydantic",
     "repo": "AmmarBasha2011/apl-supabase_pydantic",
     "title": "مكتبة supabase_pydantic للغة APL"
+  },
+  {
+    "name": "psqlpy",
+    "repo": "AmmarBasha2011/apl-psqlpy",
+    "title": "مكتبة psqlpy للغة APL"
+  },
+  {
+    "name": "capmonstercloudclient",
+    "repo": "AmmarBasha2011/apl-capmonstercloudclient",
+    "title": "مكتبة capmonstercloudclient للغة APL"
+  },
+  {
+    "name": "chematic",
+    "repo": "AmmarBasha2011/apl-chematic",
+    "title": "مكتبة chematic للغة APL"
+  },
+  {
+    "name": "testgres",
+    "repo": "AmmarBasha2011/apl-testgres",
+    "title": "مكتبة testgres للغة APL"
+  },
+  {
+    "name": "mailmerge",
+    "repo": "AmmarBasha2011/apl-mailmerge",
+    "title": "مكتبة mailmerge للغة APL"
+  },
+  {
+    "name": "git_review",
+    "repo": "AmmarBasha2011/apl-git_review",
+    "title": "مكتبة git_review للغة APL"
+  },
+  {
+    "name": "seed_isort_config",
+    "repo": "AmmarBasha2011/apl-seed_isort_config",
+    "title": "مكتبة seed_isort_config للغة APL"
   }
 ]
