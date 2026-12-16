@@ -40,6 +40,27 @@ HAS_ARABIC = re.compile(r"[\u0600-\u06FF]")
 RAW = "https://raw.githubusercontent.com/{repo}/main/{name}_funcs.py"
 
 
+def table_keys(value):
+    """Keys of one word table.
+
+    Most libraries write the table as a plain dict. A few build it with a dict
+    comprehension over a literal tuple, ``{n: ... for n in ("طلب_نص", ...)}``,
+    and a literal-only reader skipped those silently and then reported the whole
+    library as having no words (httpkit was shipped that way, and the release
+    build stopped on it). tools/refresh_library_words.py reads both shapes; this
+    is the same rule, kept here so the index and the word map agree.
+    """
+    if isinstance(value, ast.Dict):
+        return [k.value for k in value.keys
+                if isinstance(k, ast.Constant) and isinstance(k.value, str)]
+    keys = []
+    for gen in value.generators:
+        if isinstance(gen.iter, (ast.Tuple, ast.List, ast.Set)):
+            keys += [e.value for e in gen.iter.elts
+                     if isinstance(e, ast.Constant) and isinstance(e.value, str)]
+    return keys
+
+
 def words_of(source):
     """Word keys of the word tables in a funcs file, or None when it does not parse."""
     try:
@@ -48,11 +69,11 @@ def words_of(source):
         return None
     out = []
     for node in tree.body:
-        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Dict):
-            for t in node.targets:
-                if isinstance(t, ast.Name) and t.id.endswith(SUFFIXES):
-                    out += [k.value for k in node.value.keys
-                            if isinstance(k, ast.Constant) and isinstance(k.value, str)]
+        if not (isinstance(node, ast.Assign) and isinstance(node.value, (ast.Dict, ast.DictComp))):
+            continue
+        for t in node.targets:
+            if isinstance(t, ast.Name) and t.id.endswith(SUFFIXES):
+                out += table_keys(node.value)
     return out
 
 

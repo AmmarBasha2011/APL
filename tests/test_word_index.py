@@ -16,6 +16,7 @@ def check(n, ok, d=""):
     if not ok: F.append(n)
 check("words come from word tables only", ix.words_of('A_FUNCS={"قراءة":1}\nB={"x":2}\nA_METHODS={"كتابة":3}') == ["قراءة", "كتابة"])
 check("a broken file is None", ix.words_of("def (") is None)
+check("a dict-comprehension word table is read", ix.words_of('A_FUNCS={n: "_x." + n for n in ("طلب_نص", "قالب_نص")}') == ["طلب_نص", "قالب_نص"])
 check("a word splits into normalised segments", ix.segments("قراءة_ملف_إكسل") == [normalize("قراءة"), normalize("ملف"), normalize("إكسل")], ix.segments("قراءة_ملف_إكسل"))
 check("latin and digit segments are skipped", ix.segments("طلب_json_2") == [normalize("طلب")], ix.segments("طلب_json_2"))
 cache = Path(tempfile.mkdtemp())
