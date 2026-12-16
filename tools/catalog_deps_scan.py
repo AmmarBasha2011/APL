@@ -3,22 +3,23 @@
 
 كل صف في data/libraries.json بيشاور على ريبو ملف المكتبة (apl-<name>)، والحزم
 اللي بيتطلب تثبيتها مكتوبة في apl-library.json جوه الريبو ده (المفتاح requires).
-السكربت بيقرأ الكتالوج، بيجيب requires بتاع كل مكتبة، وبيسأل OSV عن الحزم دي.
+السكربت بيقرأ الكتالوج، بيجيب requires بتاع كل مكتبة، وبياخد آخر إصدار من كل حزمة
+على PyPI، وبيسأل OSV عن الإصدارات دي تحديدًا. وبيسأل كمان بالاسم من غير إصدار
+عشان يفضل عارف إجمالي التنبيهات المعروفة على الحزم دي.
 
 اللي الفحص ده بيشوفه:
-  - الحزم المعلنة صريح في requires، لكل مكتبة في الكتالوج.
+  - الحزم المعلنة صريح في requires، وآخر إصدار من كل واحدة على PyPI.
 اللي مش بيشوفه:
   - التبعيات غير المباشرة (اللي الحزم دي نفسها بتجرها). مش مغطاة هنا.
   - الكود نفسه، ولا إذا كان الوورد العربي بيستخدم الحزمة بشكل آمن.
-  - الإصدار: كل الـrequires في الكتالوج بالاسم من غير تثبيت، فالسؤال بيتبعت
-    بالاسم، والتنبيه معناه "الحزمة دي ليها تنبيه معروف"، مش "الإصدار اللي
-    المستخدم هيثبته فيه الثغرة".
+  - الكتالوج مش بيثبّت إصدارات، فـ"آخر إصدار" هو اللي مستخدم هيثبته النهاردة؛
+    لو مكتبة اتثبتت قبل كده عند حد بإصدار قديم، الفحص ده مش بيقوله.
 
 الفحص تقرير مش بوابة على التنبيهات: كتالوج فيه 7643 حزمة هيلاقي آلاف التنبيهات
 المعروفة، وبوابات على كده بتبقى حمرا على طول ومحدش بيقراها. اللي بيفشّل الـjob
-هو إن الفحص نفسه ما كملش: OSV رفض أو عمل rate limit، أو ملف مكتبة ما اتقراش،
-أو مكتبة ملفها مش موجود. ساعتها بيخرج بكود 2 وبيسرد الأسماء، عشان ما يعدّيش
-بصمت كإنه نجح.
+هو إن الفحص نفسه ما كملش: OSV رفض أو عمل rate limit، أو PyPI ما رضيش يرد، أو
+ملف مكتبة ما اتقراش، أو مكتبة ملفها مش موجود. ساعتها بيخرج بكود 2 وبيسرد الأسماء،
+عشان ما يعدّيش بصمت كإنه نجح.
 
     python tools/catalog_deps_scan.py [--limit N] [--jobs N]
 """
@@ -37,9 +38,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = "https://raw.githubusercontent.com/{repo}/main/apl-library.json"
+PYPI = "https://pypi.org/pypi/{name}/json"
 OSV_BATCH = "https://api.osv.dev/v1/querybatch"
 OSV_CHUNK = 1000
-UA = "apl-catalog-deps-scan/1.0"
+UA = "apl-catalog-deps-scan/1.1"
 TOP = 30
 
 SPEC = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[[^\]]*\])?\s*(.*)$")
@@ -56,18 +58,26 @@ def parse_requirement(text):
     return name, (pinned.group(1) if pinned else None)
 
 
-def fetch_json(url, timeout):
-    """Return (payload, None) or (None, reason)."""
-    request = urllib.request.Request(url, headers={"User-Agent": UA})
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return json.loads(response.read().decode("utf-8")), None
-    except urllib.error.HTTPError as error:
-        return None, f"HTTP {error.code}"
-    except (urllib.error.URLError, TimeoutError, OSError) as error:
-        return None, f"network: {error.__class__.__name__}"
-    except ValueError:
-        return None, "not JSON"
+def fetch_json(url, timeout, retries=3, retry_on=(429, 500, 502, 503, 504)):
+    """Return (payload, None) or (None, reason). Retries the codes that mean 'ask again'."""
+    for attempt in range(retries):
+        request = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8")), None
+        except urllib.error.HTTPError as error:
+            if error.code in retry_on and attempt < retries - 1:
+                time.sleep(2 ** attempt * 3)
+                continue
+            return None, f"HTTP {error.code}"
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            if attempt < retries - 1:
+                time.sleep(2 ** attempt * 3)
+                continue
+            return None, f"network: {error.__class__.__name__}"
+        except ValueError:
+            return None, "not JSON"
+    return None, "gave up"
 
 
 def collect(rows, jobs, timeout, limit=None):
@@ -101,15 +111,42 @@ def collect(rows, jobs, timeout, limit=None):
     return requirements, missing, unreadable
 
 
-def ask_osv(requirements, timeout):
-    """Query OSV for every declared distribution. Returns (advisories, error)."""
-    queries = []
-    for (name, version) in sorted(requirements):
-        query = {"package": {"name": name, "ecosystem": "PyPI"}}
-        if version:
-            query["version"] = version
-        queries.append(query)
+def resolve_latest(requirements, jobs, timeout):
+    """آخر إصدار لكل حزمة على PyPI.
 
+    Returns (versions, absent, failed): versions maps declared name ->
+    (canonical name, version); absent is the set of names PyPI does not have;
+    failed maps a name to why we could not ask.
+    """
+    names = sorted({name for name, _ in requirements})
+    versions = {}
+    absent = set()
+    failed = {}
+
+    def one(name):
+        payload, reason = fetch_json(PYPI.format(name=name), timeout)
+        if payload is None:
+            return name, None, reason
+        info = payload.get("info") or {}
+        version = info.get("version")
+        if not version:
+            return name, None, "no version in the PyPI answer"
+        return name, (info.get("name") or name, version), None
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        for name, resolved, reason in pool.map(one, names):
+            if resolved is None:
+                if reason == "HTTP 404":
+                    absent.add(name)
+                else:
+                    failed[name] = reason
+            else:
+                versions[name] = resolved
+    return versions, absent, failed
+
+
+def ask_osv(queries, timeout):
+    """Query OSV in batches of 1000. Returns (advisories, error)."""
     advisories = {}
     for start in range(0, len(queries), OSV_CHUNK):
         chunk = queries[start:start + OSV_CHUNK]
@@ -142,8 +179,17 @@ def ask_osv(requirements, timeout):
             for vuln in result.get("vulns", []) or []:
                 package = query["package"]["name"]
                 advisories.setdefault(package, set()).add(vuln.get("id", "?"))
-
     return advisories, None
+
+
+def versioned_queries(versions):
+    return [{"package": {"name": canonical, "ecosystem": "PyPI"}, "version": version}
+            for canonical, version in sorted(versions.values())]
+
+
+def named_queries(versions):
+    return [{"package": {"name": canonical, "ecosystem": "PyPI"}}
+            for canonical, _ in sorted(versions.values())]
 
 
 def load_known(path):
@@ -154,21 +200,30 @@ def load_known(path):
     return {item["repo"]: item.get("reason", "") for item in data.get("known_missing", [])}
 
 
-def report(rows, read_ok, requirements, missing, unreadable, advisories, osv_error):
+def report(rows, read_ok, requirements, missing, unreadable, versions, absent, failed,
+           current, all_versions, errors):
     lines = ["## ثغرات حزم الكتالوج", ""]
-    lines.append("الفحص بيشوف: الحزم المعلنة صريح في requires لكل مكتبة في الكتالوج.")
-    lines.append("الفحص مش بيشوف: التبعيات غير المباشرة، ولا الكود، ولا الإصدار — كل الـrequires "
-                 "بالاسم من غير تثبيت، فالتنبيه معناه إن الحزمة ليها تنبيه معروف، مش إن الإصدار "
-                 "اللي المستخدم هيثبته فيه الثغرة.")
+    lines.append("الفحص بيشوف: الحزم المعلنة صريح في requires لكل مكتبة في الكتالوج، "
+                 "وبيسأل عن آخر إصدار من كل حزمة على PyPI.")
+    lines.append("الفحص مش بيشوف: التبعيات غير المباشرة، ولا الكود، ولا الإصدارات القديمة "
+                 "اللي حد يكون ثبّتها قبل كده.")
     lines.append("")
     lines.append(f"- صفوف الكتالوج: {len(rows)}")
     lines.append(f"- ملفات مكتبات اتقرأت: {read_ok}")
     lines.append(f"- حزم معلنة: {len(requirements)}")
-    if osv_error:
-        lines.append("- نتيجة OSV: الفحص ما كملش")
-    else:
-        lines.append(f"- حزم ليها تنبيهات معروفة: {len(advisories)} من {len(requirements)}")
-        lines.append(f"- إجمالي التنبيهات: {sum(len(ids) for ids in advisories.values())}")
+    lines.append(f"- آخر إصدار اتحدد من PyPI: {len(versions)}")
+    if absent:
+        lines.append(f"- حزم مش موجودة على PyPI خالص: {len(absent)}")
+    if errors:
+        for message in errors:
+            lines.append(f"- ما كملش: {message}")
+    lines.append("")
+    if current is not None:
+        lines.append(f"**النهاردة:** {sum(len(ids) for ids in current.values())} تنبيه "
+                     f"على آخر إصدار، في {len(current)} حزمة من {len(versions)}.")
+    if all_versions is not None:
+        lines.append(f"وللمقارنة، إجمالي التنبيهات المعروفة على الحزم دي في كل الإصدارات: "
+                     f"{sum(len(ids) for ids in all_versions.values())} في {len(all_versions)} حزمة.")
 
     if unreadable:
         lines += ["", "### مكتبات ملفها ما اتقراش"]
@@ -178,12 +233,23 @@ def report(rows, read_ok, requirements, missing, unreadable, advisories, osv_err
         lines += ["", "### مكتبات ملفها مش موجود (404)"]
         for repo, reason in sorted(missing.items()):
             lines.append(f"- {repo}: {reason}")
+    if absent:
+        lines += ["", "### حزم معلنة ومش موجودة على PyPI"]
+        for name in sorted(absent):
+            lines.append(f"- {name}")
+    if failed:
+        lines += ["", "### حزم ما اتسألش عنها PyPI"]
+        for name, reason in sorted(failed.items()):
+            lines.append(f"- {name}: {reason}")
 
-    if advisories and not osv_error:
-        lines += ["", f"### أكتر {TOP} حزمة بالتنبيهات", "",
-                  "| الحزمة | تنبيهات |", "| --- | --- |"]
-        for package, ids in sorted(advisories.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:TOP]:
-            lines.append(f"| {package} | {len(ids)} |")
+    if current:
+        lines += ["", f"### أكتر {TOP} حزمة فيها تنبيهات على آخر إصدار", "",
+                  "| الحزمة | آخر إصدار | تنبيهات |", "| --- | --- | --- |"]
+        ranked = sorted(current.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:TOP]
+        by_canonical = {canonical: version for canonical, version in versions.values()}
+        for package, ids in ranked:
+            version = by_canonical.get(package, "?")
+            lines.append(f"| {package} | {version} | {len(ids)} |")
         lines += ["", "القايمة الكاملة (حزمة ← معرّفات التنبيهات) في اللوج بتاع الـjob."]
     return lines
 
@@ -192,7 +258,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="فحص ثغرات حزم الكتالوج المعلنة.")
     parser.add_argument("--catalog", default=str(ROOT / "data/libraries.json"))
     parser.add_argument("--known", default=str(ROOT / "tools/catalog_deps_known.json"))
-    parser.add_argument("--jobs", type=int, default=16)
+    parser.add_argument("--jobs", type=int, default=12)
     parser.add_argument("--timeout", type=float, default=20.0)
     parser.add_argument("--limit", type=int, default=0, help="اقتصر على أول N مكتبة (للتجربة)")
     parser.add_argument("--summary", default=os.environ.get("GITHUB_STEP_SUMMARY", ""))
@@ -210,28 +276,42 @@ def main(argv=None):
           f"({sum(1 for _, v in requirements if v)} pinned, "
           f"{sum(1 for _, v in requirements if not v)} by name only)")
 
-    advisories, osv_error = ask_osv(requirements, args.timeout)
-    if osv_error:
-        print(f"ERROR {osv_error}")
+    versions, absent, failed = resolve_latest(requirements, args.jobs, args.timeout)
+    print(f"latest versions from PyPI: {len(versions)} (absent {len(absent)}, unasked {len(failed)})")
 
-    lines = report(rows, read_ok, requirements, missing, unreadable, advisories, osv_error)
+    current = all_versions = None
+    errors = []
+    if versions:
+        current, error = ask_osv(versioned_queries(versions), args.timeout)
+        if error:
+            errors.append(error)
+            current = None
+        all_versions, error = ask_osv(named_queries(versions), args.timeout)
+        if error:
+            errors.append(error)
+            all_versions = None
+    for message in errors:
+        print(f"ERROR {message}")
+
+    lines = report(rows, read_ok, requirements, missing, unreadable, versions, absent, failed,
+                   current, all_versions, errors)
     print()
     print("\n".join(lines))
-    if advisories and not osv_error:
+    if current:
         print()
-        for package in sorted(advisories):
-            print(f"{package}: {', '.join(sorted(advisories[package]))}")
+        for package in sorted(current):
+            print(f"{package}: {', '.join(sorted(current[package]))}")
     if args.summary:
         Path(args.summary).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    problems = []
-    if osv_error:
-        problems.append(osv_error)
+    problems = list(errors)
     if unreadable:
         problems.append(f"{len(unreadable)} مكتبة ملفها ما اتقراش")
     unknown = {repo: reason for repo, reason in missing.items() if repo not in known_missing}
     if unknown:
         problems.append(f"{len(unknown)} مكتبة ملفها مش موجود ومش في السجل")
+    if failed:
+        problems.append(f"{len(failed)} حزمة PyPI ما رضيش يسأل عنها")
 
     print()
     if problems:
