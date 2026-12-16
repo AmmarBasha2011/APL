@@ -8,13 +8,24 @@ Examples all behave. Used by the build workflow on Windows and Linux.
 """
 import json
 import os
+import queue
 import re
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
+
+# The console on a Windows runner is cp1252, and every failure detail here is
+# Arabic: printing one used to die with UnicodeEncodeError and hide the name of
+# the app that actually failed. Force UTF-8 once, for the whole run.
+for stream in (sys.stdout, sys.stderr):
+    try:
+        stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 EXE = os.path.abspath(sys.argv[1])
 ENV = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8", BROWSER="true",
@@ -34,16 +45,37 @@ def fetch(url, data=None, cookie=None):
         return response.read().decode("utf-8"), response.headers.get("Set-Cookie")
 
 
-def start(name):
+def start(name, timeout=120):
+    """Start an app and wait for the URL it prints.
+
+    The lines are read on a thread: a bare readline() blocks past the deadline,
+    so an app that says nothing used to hang this step for a quarter of an hour
+    instead of failing in two minutes with the reason.
+    """
     proc = subprocess.Popen([EXE, name], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             env=ENV, cwd=ENV["APL_HOME"])
+    lines = queue.Queue()
+
+    def pump():
+        for raw in iter(proc.stdout.readline, b""):
+            lines.put(raw)
+        lines.put(None)
+
+    threading.Thread(target=pump, daemon=True).start()
     url = None
-    deadline = time.time() + 90
+    deadline = time.time() + timeout
     seen = ""
-    while time.time() < deadline and url is None:
-        line = proc.stdout.readline().decode("utf-8", "replace")
-        if not line:
+    while url is None:
+        remaining = deadline - time.time()
+        if remaining <= 0:
             break
+        try:
+            raw = lines.get(timeout=remaining)
+        except queue.Empty:
+            break
+        if raw is None:
+            break
+        line = raw.decode("utf-8", "replace")
         seen += line
         match = re.search(r"http://127\.0\.0\.1:\d+/\S*", line)
         if match:

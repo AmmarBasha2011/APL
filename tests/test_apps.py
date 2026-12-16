@@ -74,6 +74,17 @@ check("second sync fetches nothing", second["updated"] == [] and second["same"] 
 remote.pop("docs/a.md")
 third = docs.sync()
 check("sync removes deleted file", third["removed"] == ["docs/a.md"], third)
+
+# A Windows checkout stores LF as CRLF. That must not look like a change, or the
+# whole docs tree is downloaded again on the first run (this is what hung the
+# Windows build: 3,000 files, one request each).
+remote["docs/b.md"] = b"# b\n"
+(docs.CACHE / "docs").mkdir(parents=True, exist_ok=True)
+(docs.CACHE / "docs" / "b.md").write_bytes(b"# b\r\n")
+fetched.clear()
+crlf = docs.sync()
+check("crlf copy counts as unchanged", crlf["updated"] == [] and not fetched, crlf)
+check("crlf copy left alone", (docs.CACHE / "docs" / "b.md").read_bytes() == b"# b\r\n")
 check("render rejects path escape", docs.render("../x.md") is None)
 
 # Examples: file names are validated.
