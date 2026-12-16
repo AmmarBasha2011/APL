@@ -39,7 +39,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RAW = "https://raw.githubusercontent.com/{repo}/main/apl-library.json"
 PYPI = "https://pypi.org/pypi/{name}/json"
+PYPI_VERSION = "https://pypi.org/pypi/{name}/{version}/json"
+SIMPLE = "https://pypi.org/simple/{name}/"
 OSV_BATCH = "https://api.osv.dev/v1/querybatch"
+OSV_VULN = "https://api.osv.dev/v1/vulns/{id}"
 OSV_CHUNK = 1000
 UA = "apl-catalog-deps-scan/1.1"
 TOP = 30
@@ -111,12 +114,30 @@ def collect(rows, jobs, timeout, limit=None):
     return requirements, missing, unreadable
 
 
+def simple_index_files(name, timeout):
+    """عدد ملفات الإصدارات في فهرس PyPI البسيط، أو None لو المشروع مش موجود.
+
+    لازم كده لأن PyPI بيرجع 404 من JSON لمشاريع موجودة أصلًا بس مفيهاش ملفات
+    (زي b3-prosaic-runtime)، ولو اعتمدنا على JSON بس هنقول "مش موجودة" وهي
+    موجودة. الفرق مهم: "مش موجودة" تقرير، و"موجودة ومفيش ملفات" فحص ما كملش.
+    """
+    request = urllib.request.Request(SIMPLE.format(name=name), headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            body = response.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as error:
+        return None if error.code == 404 else -1
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return -1
+    return body.count("href=")
+
+
 def resolve_latest(requirements, jobs, timeout):
     """آخر إصدار لكل حزمة على PyPI.
 
     Returns (versions, absent, failed): versions maps declared name ->
     (canonical name, version); absent is the set of names PyPI does not have;
-    failed maps a name to why we could not ask.
+    failed maps a name to why we could not resolve a version.
     """
     names = sorted({name for name, _ in requirements})
     versions = {}
@@ -126,6 +147,13 @@ def resolve_latest(requirements, jobs, timeout):
     def one(name):
         payload, reason = fetch_json(PYPI.format(name=name), timeout)
         if payload is None:
+            if reason == "HTTP 404":
+                files = simple_index_files(name, timeout)
+                if files is None:
+                    return name, None, "absent"
+                if files <= 0:
+                    return name, None, "PyPI has the project but no release files"
+                return name, None, "PyPI has the project but its JSON API returns 404"
             return name, None, reason
         info = payload.get("info") or {}
         version = info.get("version")
@@ -136,7 +164,7 @@ def resolve_latest(requirements, jobs, timeout):
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
         for name, resolved, reason in pool.map(one, names):
             if resolved is None:
-                if reason == "HTTP 404":
+                if reason == "absent":
                     absent.add(name)
                 else:
                     failed[name] = reason
@@ -192,6 +220,62 @@ def named_queries(versions):
             for canonical, _ in sorted(versions.values())]
 
 
+def version_key(value):
+    return [int(part) if str(part).isdigit() else 0 for part in re.split(r"[.\-+]", str(value))[:4]]
+
+
+def advisory_fixed_versions(ids, timeout):
+    """الإصدارات المصلّحة اللي التنبيه نفسه بيقولها، لـPyPI بس."""
+    def one(vid):
+        payload, _ = fetch_json(OSV_VULN.format(id=vid), timeout)
+        fixed = set()
+        if payload:
+            for affected in payload.get("affected", []):
+                if (affected.get("package") or {}).get("ecosystem") != "PyPI":
+                    continue
+                for entry in affected.get("ranges", []):
+                    for event in entry.get("events", []):
+                        candidate = event.get("fixed")
+                        if candidate and re.match(r"^\d", str(candidate)):
+                            fixed.add(str(candidate))
+        return vid, sorted(fixed)
+
+    ids = sorted(ids)
+    if not ids:
+        return {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(12, len(ids))) as pool:
+        return dict(pool.map(one, ids))
+
+
+def fix_status(current, versions, fixed_by_id, timeout):
+    """لكل حزمة فيها تنبيه على آخر إصدار: فيه إصلاح ينفع يتثبّت؟
+
+    بيفرّق بين تلات حالات، لأن الفرق بينهم هو اللي بيوقّع اللي بيقرأ التقرير في
+    ساعة بحث عن ترقية مش موجودة:
+      installable  — إصدار مصلّح أحدث من الحالي وموجود فعلاً على PyPI
+      named-missing — التنبيه بيسمّي إصدار مصلّح، والإصدار ده مش على PyPI
+      none          — مفيش إصدار مصلّح معلن
+    """
+    by_canonical = {canonical: version for canonical, version in versions.values()}
+    status = {}
+    for package, ids in current.items():
+        now = by_canonical.get(package)
+        candidates = sorted({fix for vid in ids for fix in fixed_by_id.get(vid, [])},
+                            key=version_key, reverse=True)
+        newer = [fix for fix in candidates if now and version_key(fix) > version_key(now)]
+        if not newer:
+            status[package] = ("none", None)
+            continue
+        for candidate in newer:
+            payload, _ = fetch_json(PYPI_VERSION.format(name=package, version=candidate), timeout)
+            if payload is not None:
+                status[package] = ("installable", candidate)
+                break
+        else:
+            status[package] = ("named-missing", newer[0])
+    return status
+
+
 def load_known(path):
     """مكتبات اتشالت من الكتالوج عن قصد، فملفها مش موجود."""
     if not path.exists():
@@ -201,7 +285,7 @@ def load_known(path):
 
 
 def report(rows, read_ok, requirements, missing, unreadable, versions, absent, failed,
-           current, all_versions, errors):
+           current, all_versions, errors, fixes=None):
     lines = ["## ثغرات حزم الكتالوج", ""]
     lines.append("الفحص بيشوف: الحزم المعلنة صريح في requires لكل مكتبة في الكتالوج، "
                  "وبيسأل عن آخر إصدار من كل حزمة على PyPI.")
@@ -224,6 +308,20 @@ def report(rows, read_ok, requirements, missing, unreadable, versions, absent, f
     if all_versions is not None:
         lines.append(f"وللمقارنة، إجمالي التنبيهات المعروفة على الحزم دي في كل الإصدارات: "
                      f"{sum(len(ids) for ids in all_versions.values())} في {len(all_versions)} حزمة.")
+    if fixes:
+        installable = sorted(name for name, (kind, _) in fixes.items() if kind == "installable")
+        named_missing = sorted((name, fix) for name, (kind, fix) in fixes.items() if kind == "named-missing")
+        none_published = sorted(name for name, (kind, _) in fixes.items() if kind == "none")
+        lines.append("")
+        lines.append("**حالة الإصلاح لكل تنبيه على آخر إصدار:**")
+        lines.append(f"- إصلاح أحدث موجود على PyPI: {len(installable)}"
+                     + (f" - {', '.join(installable)}" if installable else ""))
+        lines.append(f"- التنبيه بيسمّي إصدار مصلّح مش منشور على PyPI: {len(named_missing)}"
+                     + (" - " + ", ".join(f"{name} {fix}" for name, fix in named_missing) if named_missing else ""))
+        lines.append(f"- مفيش إصدار مصلّح معلن: {len(none_published)}")
+        if not installable:
+            lines.append("")
+            lines.append("مفيش ترقية بتشيل أي تنبيه من دول: الإصلاح إما يستبدل المكتبة أو يبقى مقبول بقرار.")
 
     if unreadable:
         lines += ["", "### مكتبات ملفها ما اتقراش"]
@@ -244,12 +342,15 @@ def report(rows, read_ok, requirements, missing, unreadable, versions, absent, f
 
     if current:
         lines += ["", f"### أكتر {TOP} حزمة فيها تنبيهات على آخر إصدار", "",
-                  "| الحزمة | آخر إصدار | تنبيهات |", "| --- | --- | --- |"]
+                  "| الحزمة | آخر إصدار | تنبيهات | الإصلاح |", "| --- | --- | --- | --- |"]
         ranked = sorted(current.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:TOP]
         by_canonical = {canonical: version for canonical, version in versions.values()}
+        labels = {"installable": "يتثبّت", "named-missing": "مذكور ومش منشور", "none": "مفيش"}
         for package, ids in ranked:
             version = by_canonical.get(package, "?")
-            lines.append(f"| {package} | {version} | {len(ids)} |")
+            kind, fix = (fixes or {}).get(package, ("none", None))
+            label = labels.get(kind, kind) + (f" ({fix})" if kind == "installable" and fix else "")
+            lines.append(f"| {package} | {version} | {len(ids)} | {label} |")
         lines += ["", "القايمة الكاملة (حزمة ← معرّفات التنبيهات) في اللوج بتاع الـjob."]
     return lines
 
@@ -293,8 +394,13 @@ def main(argv=None):
     for message in errors:
         print(f"ERROR {message}")
 
+    fixes = {}
+    if current:
+        fixed_by_id = advisory_fixed_versions({vid for ids in current.values() for vid in ids}, args.timeout)
+        fixes = fix_status(current, versions, fixed_by_id, args.timeout)
+
     lines = report(rows, read_ok, requirements, missing, unreadable, versions, absent, failed,
-                   current, all_versions, errors)
+                   current, all_versions, errors, fixes)
     print()
     print("\n".join(lines))
     if current:
