@@ -8,6 +8,7 @@ wants them: the features first (named, without the `feat(scope):` prefix), then
 the fixes, then the library batches, then tooling and CI. Long groups sit behind
 a <details> so the top of the page stays readable. The release workflow uses it.
 """
+import os
 import re
 import subprocess
 import sys
@@ -154,7 +155,9 @@ def render(tag, previous, lines):
     else:
         body.append(counts(groups))
         body.append("")
-        highlights = Path(__file__).resolve().parent.parent / "docs" / "releases" / f"{tag}.md"
+        notes_dir = os.environ.get("APL_RELEASE_NOTES_DIR") or str(
+            Path(__file__).resolve().parent.parent / "docs" / "releases")
+        highlights = Path(notes_dir) / f"{tag}.md"
         if highlights.is_file():
             body.append("### أهم الجديد")
             body.append("")

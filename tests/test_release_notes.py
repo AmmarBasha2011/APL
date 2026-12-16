@@ -102,16 +102,31 @@ try:
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
-# ملف «أهم الجديد» بيتحط أول الملاحظات لو موجود.
-highlights = ROOT / "docs" / "releases" / "v1.0.0-alpha.27.md"
-if highlights.is_file():
-    shown = subprocess.run([sys.executable, str(ROOT / "tools" / "release_notes.py"),
-                            "v1.0.0-alpha.27", "v1.0.0-alpha.26"],
-                           cwd=str(ROOT), capture_output=True, text=True,
-                           encoding="utf-8", errors="replace", env=env)
+# ملف «أهم الجديد» بيتحط أول الملاحظات. الاختبار بمستودع مؤقت ومجلد مؤقت
+# علشان ما يتعلّقش بالوسوم الموجودة في الـclone (CI بينزل shallow من غير tags).
+tmp2 = tempfile.mkdtemp(prefix="notes-hl-")
+try:
+    def g2(*args):
+        return subprocess.run(["git", *args], cwd=tmp2, capture_output=True, text=True)
+
+    g2("init", "-q")
+    g2("config", "user.email", "t@example.com")
+    g2("config", "user.name", "t")
+    g2("commit", "-q", "--allow-empty", "-m", "feat(x): ميزة أولى (#700)")
+    g2("tag", "v1")
+    g2("commit", "-q", "--allow-empty", "-m", "feat(y): ميزة تانية (#701)")
+    g2("tag", "v2")
+    notes_dir = Path(tmp2) / "releases"
+    notes_dir.mkdir()
+    (notes_dir / "v2.md").write_text("- أهم حاجة في الإصدار", encoding="utf-8")
+    shown = subprocess.run([sys.executable, str(ROOT / "tools" / "release_notes.py"), "v2", "v1"],
+                           cwd=tmp2, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", env=dict(env, APL_RELEASE_NOTES_DIR=str(notes_dir)))
     text = clean(shown.stdout)
-    check("أهم الجديد قبل القايمة", "### أهم الجديد" in text
-          and text.index("### أهم الجديد") < text.index("### الميزات"), text[:300])
+    check("أهم الجديد قبل القايمة", shown.returncode == 0 and "### أهم الجديد" in text
+          and text.index("### أهم الجديد") < text.index("### الميزات"), text[:300] or clean(shown.stderr)[:300])
+finally:
+    shutil.rmtree(tmp2, ignore_errors=True)
 
 print()
 print("كل اختبارات ملاحظات الإصدار نجحت" if not failures else "%d اختبار فشل" % failures)
