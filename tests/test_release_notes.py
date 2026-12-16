@@ -60,6 +60,59 @@ check("48 مش في قايمة الجزئي", "[48]" not in state, state)
 check("عدّاد فحوص «الملف موجود» بقى 20", "20 ميزة بتتفحص كده" in aout,
       [l for l in aout.splitlines() if "ميزة بتتفحص" in l])
 
+# الملاحظات بتتقسّم مجموعات، والميزة بتتسمّى من غير البادئة، ورقم الميزة
+# "(#16)" مش بيتحول للينك PR. بنعمل مستودع مؤقت علشان الاختبار ما يتعلّقش
+# بتاريخ الريبو نفسه.
+import shutil  # noqa: E402
+import tempfile  # noqa: E402
+
+tmp = tempfile.mkdtemp(prefix="notes-")
+try:
+    def g(*args):
+        return subprocess.run(["git", *args], cwd=tmp, capture_output=True, text=True)
+
+    g("init", "-q")
+    g("config", "user.email", "t@example.com")
+    g("config", "user.name", "t")
+
+    def commit(subject):
+        g("commit", "-q", "--allow-empty", "-m", subject)
+
+    commit("Language: أول ميزة (#5)")
+    g("tag", "v0")
+    commit("Add 12 Arabized libraries, wave 1 (#601)")
+    commit("feat(sort): ترتيب عربي (#652)")
+    commit("feat(sort): ترتيب عربي (#652)")
+    commit("fix(build): إصلاح السكربت (#660)")
+    commit("ci: تثبيت الأدوات (#649)")
+    commit("Tests: --عمّال يشغّل الاختبارات متوازية (#16)")
+    g("tag", "v1")
+
+    made = subprocess.run([sys.executable, str(ROOT / "tools" / "release_notes.py"), "v1", "v0"],
+                          cwd=tmp, capture_output=True, text=True, encoding="utf-8",
+                          errors="replace", env=env)
+    notes = clean(made.stdout)
+    check("الملاحظات اتقسمت مجموعات", made.returncode == 0 and "### الميزات" in notes
+          and "### الإصلاحات" in notes and "### المكتبات" in notes, notes[:300])
+    check("الميزة اتسمّت من غير البادئة", "ترتيب عربي ([#652]" in notes, notes[:400])
+    check("الميزة المتكررة اتكتبت مرة", notes.count("ترتيب عربي ([#652]") == 1, notes[:400])
+    check("الإصلاح في مكانه", "### الإصلاحات" in notes and "إصلاح السكربت ([#660]" in notes, notes[:400])
+    check("رقم الميزة مش لينك PR", "(ميزة 16)" in notes and "/pull/16)" not in notes, notes[:600])
+    check("لينك PR الحقيقي موجود", "/pull/652)" in notes, notes[:400])
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+
+# ملف «أهم الجديد» بيتحط أول الملاحظات لو موجود.
+highlights = ROOT / "docs" / "releases" / "v1.0.0-alpha.27.md"
+if highlights.is_file():
+    shown = subprocess.run([sys.executable, str(ROOT / "tools" / "release_notes.py"),
+                            "v1.0.0-alpha.27", "v1.0.0-alpha.26"],
+                           cwd=str(ROOT), capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", env=env)
+    text = clean(shown.stdout)
+    check("أهم الجديد قبل القايمة", "### أهم الجديد" in text
+          and text.index("### أهم الجديد") < text.index("### الميزات"), text[:300])
+
 print()
 print("كل اختبارات ملاحظات الإصدار نجحت" if not failures else "%d اختبار فشل" % failures)
 sys.exit(1 if failures else 0)
