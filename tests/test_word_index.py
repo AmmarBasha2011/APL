@@ -2,7 +2,7 @@
 
 Usage:  python tests/test_word_index.py
 """
-import json, sys, tempfile
+import json, os, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools")); sys.path.insert(0, str(ROOT))
@@ -40,6 +40,17 @@ loose = ix.main(["--out", str(loose_out), "--cache", str(Path(tempfile.mkdtemp()
 strict = ix.main(["--out", str(strict_out), "--cache", str(Path(tempfile.mkdtemp())), "--catalog", str(cat_file), "--offline", "--strict"])
 check("a build with an unreadable library still writes an index", loose == 0, loose)
 check("--strict fails instead of shipping a partial index", strict == 1, strict)
+# كونسول ويندوز cp1252: الملخص العربي مايفشّلش البناء بعد ما الفهرس اتبنى.
+env = dict(os.environ, PYTHONIOENCODING="cp1252")
+cli_out = Path(tempfile.mkdtemp()) / "cli"
+run = subprocess.run([sys.executable, str(ROOT / "tools" / "build_word_index.py"),
+                      "--out", str(cli_out), "--cache", str(Path(tempfile.mkdtemp())),
+                      "--catalog", str(cat_file), "--offline"],
+                     capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
+check("an Arabic summary on a cp1252 console does not fail the build",
+      run.returncode == 0, (run.returncode, run.stdout[-300:], run.stderr[-500:]))
+check("the build still writes the index on a cp1252 console",
+      (cli_out / "meta.json").is_file(), str(cli_out))
 print()
 if F: print(f"{len(F)} فشل: " + ", ".join(F)); sys.exit(1)
 print("كل فحوص الفهرس نجحت")
