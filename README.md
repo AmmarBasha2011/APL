@@ -72,7 +72,9 @@ docker build -t apl .
 docker run --rm -v "$PWD":/work apl شغل hello.apl
 ```
 
-الصورة فيها Python والمفسّر بس، ومفيش أي `pip install` جواها. نسخة منشورة على
+الصورة فيها Python والمفسّر بس، ومفيش أي `pip install` جواها. من غير `setuptools`
+كمان: اتشالت من الصورة عشان النسخة اللي جواها من `wheel` كانت فيها ثغرة، فلو حد
+كان بيعتمد عليها جوه الحاوية يثبّتها بنفسه. نسخة منشورة على
 `ghcr.io/ammarbasha2011/apl` لسه مش موجودة: النشر بيحصل بتشغيل يدوي لـworkflow
 Docker في Actions مع `publish=true`، والقرار ده لصاحب المشروع.
 
