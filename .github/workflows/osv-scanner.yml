@@ -38,8 +38,14 @@ jobs:
     with:
       # v2 dropped --skip-git: it no longer scans the git root unless you ask
       # for --include-git-root, so the flag is not just renamed, it is gone.
+      # وبنستبعد tools: المجلد ده فيه ملف واحد بيفسّره OSV وهو
+      # smoke-venv-requirements.txt، لقطة محلية لبيئة فحص الاستيراد مش بتنزل
+      # مع المنتج ومفيش أي workflow بيثبتها، وثغراتها اللي مالهاش إصلاح متسجّلة
+      # جوه الملف نفسه. من غير الاستبعاد ده v2 بيوقف المسح كله لما deps.dev
+      # ميقدرش يحل حزمة واحدة فيه (spanishconjugator)، وده حصل فعلًا على main.
       scan-args: |-
         -r
+        --x-exclude=tools
         ./
   scan-pr:
     if: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
@@ -47,6 +53,12 @@ jobs:
     with:
       # v2 dropped --skip-git: it no longer scans the git root unless you ask
       # for --include-git-root, so the flag is not just renamed, it is gone.
+      # وبنستبعد tools: المجلد ده فيه ملف واحد بيفسّره OSV وهو
+      # smoke-venv-requirements.txt، لقطة محلية لبيئة فحص الاستيراد مش بتنزل
+      # مع المنتج ومفيش أي workflow بيثبتها، وثغراتها اللي مالهاش إصلاح متسجّلة
+      # جوه الملف نفسه. من غير الاستبعاد ده v2 بيوقف المسح كله لما deps.dev
+      # ميقدرش يحل حزمة واحدة فيه (spanishconjugator)، وده حصل فعلًا على main.
       scan-args: |-
         -r
+        --x-exclude=tools
         ./
