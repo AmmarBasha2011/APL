@@ -144,6 +144,13 @@ def write(out, libs, index, unreadable):
 
 
 def main(argv):
+    # الملخص اللي بيتطبع عربي، وكونسول ويندوز بيبقى cp1252 لما الخرج بيتوجّه
+    # لملف أو أنبوب، فـprint بيرمي UnicodeEncodeError بعد ما الفهرس اتبني خلاص
+    # والبناء كله بيفشل على رسالة. نفس الحل اللي باقي أدوات الريبو بتستخدمه.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     def opt(flag):
         return argv[argv.index(flag) + 1] if flag in argv and argv.index(flag) + 1 < len(argv) else None
     out = opt("--out")
