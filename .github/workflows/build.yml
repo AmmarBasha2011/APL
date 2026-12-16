@@ -23,6 +23,11 @@ jobs:
   build:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
+    # كونسول ويندوز cp1252: أي سكربت بايثون بيطبع عربي (بناء الفهرس، وفحص
+    # الفهرس اللي جواه) بيرمي UnicodeEncodeError ويفشّل البناء بعد ما الشغل
+    # يخلص. ده بيظبط ترميز الخرج لكل خطوات البايثون في الوظيفة، مش سكربت واحد.
+    env:
+      PYTHONIOENCODING: utf-8
     strategy:
       fail-fast: false
       matrix:
