@@ -89,7 +89,10 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .wordcache
-          key: wordcache-${{ hashFiles('data/libraries.json') }}
+          # المفتاح بيشمل قارئ الجداول كمان: الكاش بيحفظ اللي القارئ طلّعه،
+          # فمكتبة اتقريت غلط مرة (httpkit، جدولها فهم قاموس) بتفضل فاضية في
+          # الكاش حتى بعد ما القارئ يتصلح. أي تغيير في القارئ لازم يكبّر المفتاح.
+          key: wordcache-${{ hashFiles('data/libraries.json', 'tools/build_word_index.py') }}
           restore-keys: wordcache-
 
       - name: فهرس البحث في الكلمات
@@ -108,11 +111,22 @@ jobs:
           meta = json.loads(Path("data/word_index/meta.json").read_text(encoding="utf-8"))
           catalog = json.loads(Path("data/libraries.json").read_text(encoding="utf-8"))
           libs = meta["libs"]
+          # المكتبة المولّدة اللي مفيهاش أسماء عربية بتفضل من غير كلمات لحد ما
+          # المولّد يطلّع أسماء حقيقية. pycaw: PYCAW_FUNCS وPYCAW_CONSTS فاضيين.
+          # القائمة صريحة وقصيرة: أي مكتبة تانية من غير كلمات بتفشّل البناء زي
+          # الأول، وأي مكتبة في القائمة بقى ليها كلمات لازم تتشال منها، عشان
+          # الاستثناء مايبقاش باب خلفي.
+          KNOWN_WORDLESS = {"pycaw"}
           empty = [lib["n"] for lib in libs if not lib["w"]]
-          print("الفهرس: %d مكتبة من %d في الكتالوج، %d مقطع، %d شارد، %d مكتبة من غير كلمات"
-                % (len(libs), len(catalog), meta["segments"], len(meta["shards"]), len(empty)))
+          unexpected = [n for n in empty if n not in KNOWN_WORDLESS]
+          stale = sorted(KNOWN_WORDLESS & {lib["n"] for lib in libs if lib["w"]})
+          print("الفهرس: %d مكتبة من %d في الكتالوج، %d مقطع، %d شارد، %d مكتبة من غير كلمات (%s)"
+                % (len(libs), len(catalog), meta["segments"], len(meta["shards"]), len(empty),
+                   "، ".join(empty) or "مفيش"))
           assert len(libs) == len(catalog), "عدد المكتبات في الفهرس مش زي الكتالوج"
-          assert not empty, "مكتبات من غير كلمات: " + "، ".join(empty[:20])
+          assert not unexpected, "مكتبات من غير كلمات: " + "، ".join(unexpected[:20])
+          assert not stale, ("مكتبات بقى ليها كلمات ولازم تتشال من KNOWN_WORDLESS: "
+                             + "، ".join(stale))
           assert meta["segments"] > 0, "الفهرس فاضي"
           PY
 
