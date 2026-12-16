@@ -113,8 +113,12 @@ def main() -> int:
     finally:
         build_exe.ROOT = real_root
     separator = ";" if sys.platform == "win32" else ":"
+    # PyInstaller بينسخ محتوى المجلد في الوجهة، فلو الوجهة كانت `data` كان
+    # meta.json بيوصل _MEIPASS/data والبحث بيدوّر في _MEIPASS/data/word_index،
+    # والحزمة كانت بتقول «مفيش فهرس» لأي حد لسه مسطّب. الفحص بيثبّت الوجهة اللي
+    # البحث بيدوّر فيها مش الوجهة اللي البناء بيبعتها.
     check("the build ships the index inside the executable",
-          "data/word_index%sdata" % separator in command, str(command))
+          "data/word_index%sdata/word_index" % separator in command, str(command))
 
     workflow = (ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
     check("the release build runs the index builder", "tools/build_word_index.py" in workflow)
