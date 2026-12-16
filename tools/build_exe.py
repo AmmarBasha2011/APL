@@ -63,8 +63,11 @@ def command():
         command += ['--add-data', f'data/library_meta.json{separator}data']
     # فهرس البحث في الكلمات: البناء بيبنيه في data/word_index، ولو موجود بيتشحن
     # جوه الملف التنفيذي عشان `عمار بحث-كلمة` يشتغل من غير ما المستخدم يبني حاجة.
+    # الوجهة بتكرر اسم المجلد: PyInstaller بينسخ محتوى المجلد في الوجهة نفسها مش
+    # جوّه مجلد باسمه، فـ`data` كانت بتحط meta.json في _MEIPASS/data، والبحث
+    # بيدوّر في _MEIPASS/data/word_index (core/wordsearch.py) ومالقاهوش.
     if (ROOT / 'data' / 'word_index' / 'meta.json').is_file():
-        command += ['--add-data', f'data/word_index{separator}data']
+        command += ['--add-data', f'data/word_index{separator}data/word_index']
     for module in RUNTIME_MODULES:
         command += ['--hidden-import', module]
     for module in bundled_modules():
