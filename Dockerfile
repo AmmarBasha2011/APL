@@ -20,6 +20,12 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libc6 libc-bin openssl libssl3t64 \
     && rm -rf /var/lib/apt/lists/*
 
+# setuptools اللي جاي مع ensurepip جوّاه نسخة قديمة من wheel (0.45.1) فيها
+# ثغرة مسار (GHSA-8rrh-rw8j-w5fx)، ودي الحزمة الوحيدة اللي بتوصل للمستخدمين
+# فعلاً. اللغة قايمة على المكتبة القياسية، فمفيش حاجة في الصورة محتاجة
+# setuptools: بنشيلها بدل ما نرقّيها، عشان الصورة تفضل من غير أي تثبيت pip.
+RUN pip uninstall -y setuptools
+
 RUN useradd --create-home --uid 1000 apl
 WORKDIR /opt/apl
 COPY apl.py ./
