@@ -16,11 +16,14 @@ permissions:
 
 env:
   GRYPE_VERSION: v0.122.1
-  # قاعدة البيانات المثبتة: v6.1.10 مبنية 2026-12-10T06:26:23Z.
+  # قاعدة البيانات المثبتة: v6.1.10 مبنية 2026-12-16T06:19:50Z.
   # حدّثها بقرار واعٍ (وشوف الفرق في النتائج)، مش كل رن.
-  GRYPE_DB_URL: "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-10T00:23:01Z_1796883983.tar.zst"
-  GRYPE_DB_SHA256: "802da4e27959be6148a6a74a39e21c20661cc05d83be2547617027b7164377ac"
-  GRYPE_DB_BUILT: "2026-12-10T06:26:23Z"
+  # قاعدة البيانات بتبقى صالحة 5 أيام من تاريخ البناء، فالتثبيت ده بيحتاج
+  # تحديث قبل 2026-12-21T06:19:50Z وإلا البوابة هتفشل قبل ما تفحص حاجة.
+  # التحديث الدوري بيعمله .github/workflows/grype-db-refresh.yml، والدمج لسه بإيد إنسان.
+  GRYPE_DB_URL: "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-16T00:22:14Z_1797401990.tar.zst"
+  GRYPE_DB_SHA256: "b652f900ed9d0be778d34dd788c8fbb4f0f4930feb44163492fee811181e3170"
+  GRYPE_DB_BUILT: "2026-12-16T06:19:50Z"
 
 jobs:
   Anchore-Build-Scan:
