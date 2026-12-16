@@ -1,0 +1,42 @@
+# فحص ثغرات الحزم اللي الكتالوج بيعتمد عليها، كل أسبوع.
+#
+# OSV في هذا الريبو بيفحص ملفات الاعتماد اللي جواه (package-lock.json)، ومش
+# شايف الكتالوج: الصفوف في data/libraries.json مش ملف اعتماد، والحزم اللي
+# المكتبات بتطلبها مكتوبة في apl-library.json جوه كل ريبو من ريبوهات المكتبات.
+# الـworkflow ده بيقفل الفجوة دي: بيقرأ الكتالوج، بيجيب requires بتاع كل مكتبة،
+# وبيسأل OSV عن الحزم المعلنة.
+#
+# اللي بيشوفه: الحزم المعلنة صريح. اللي مش بيشوفه: التبعيات غير المباشرة،
+# والكود، والإصدار (كل الـrequires بالاسم من غير تثبيت).
+#
+# الفحص تقرير مش بوابة على التنبيهات: الكتالوج فيه 7643 حزمة، وفيهم آلاف
+# التنبيهات المعروفة، فبوابة على كده بتبقى حمرا دايمًا ومحدش بيقراها. اللي
+# بيفشّل الـjob هو إن الفحص ما كملش: OSV رفض أو rate limit، أو ملف مكتبة ما
+# اتقراش، أو مكتبة ملفها مش موجود ومش مسجّلة في tools/catalog_deps_known.json.
+name: ثغرات مكتبات الكتالوج
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-deps
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - name: فحص الحزم المعلنة
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/catalog_deps_scan.py
