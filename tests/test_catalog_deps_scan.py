@@ -59,6 +59,50 @@ check("report names distributions PyPI does not have",
       "حزم مش موجودة على PyPI" in "\n".join(scan.report(rows, 2, requirements, {}, {}, {}, {"ghost"}, {},
                                                        {}, {}, [])))
 
+# --- resolving a version: absent is not the same as "exists but unusable"
+with mock.patch.object(scan, "fetch_json", return_value=(None, "HTTP 404")), \
+     mock.patch.object(scan, "simple_index_files", return_value=None):
+    versions_out, absent_out, failed_out = scan.resolve_latest({("ghost", None): {"o/apl-x"}}, 2, 5)
+check("no simple-index page means absent", absent_out == {"ghost"} and not failed_out, (versions_out, absent_out, failed_out))
+
+with mock.patch.object(scan, "fetch_json", return_value=(None, "HTTP 404")), \
+     mock.patch.object(scan, "simple_index_files", return_value=0):
+    versions_out, absent_out, failed_out = scan.resolve_latest({("empty", None): {"o/apl-x"}}, 2, 5)
+check("a project with no release files is a failure, not absent",
+      not absent_out and "no release files" in failed_out.get("empty", ""), failed_out)
+
+with mock.patch.object(scan, "fetch_json", return_value=(None, "HTTP 404")), \
+     mock.patch.object(scan, "simple_index_files", return_value=7):
+    versions_out, absent_out, failed_out = scan.resolve_latest({("b3", None): {"o/apl-x"}}, 2, 5)
+check("a project whose JSON API 404s but has files is a failure",
+      not absent_out and "JSON API" in failed_out.get("b3", ""), failed_out)
+
+# --- fix status: installable vs named-but-missing vs none
+versions2 = {"a": ("a", "1.0.0"), "b": ("b", "2.0.0"), "c": ("c", "3.0.0")}
+current2 = {"a": {"GHSA-a"}, "b": {"GHSA-b"}, "c": {"GHSA-c"}}
+fixed_by_id = {"GHSA-a": ["1.1.0"], "GHSA-b": ["9.9.9"], "GHSA-c": []}
+
+
+def fake_fetch(url, timeout, retries=3, retry_on=(429, 500, 502, 503, 504)):
+    return (({"info": {}}, None) if "/1.1.0/" in url else (None, "HTTP 404"))
+
+
+with mock.patch.object(scan, "fetch_json", side_effect=fake_fetch):
+    status = scan.fix_status(current2, versions2, fixed_by_id, 5)
+check("a newer fix that PyPI has is installable", status["a"] == ("installable", "1.1.0"), status)
+check("a named fix PyPI does not have is reported as such", status["b"] == ("named-missing", "9.9.9"), status)
+check("no named fix means none", status["c"] == ("none", None), status)
+
+lines = scan.report(rows, 2, requirements, {}, {}, versions2, set(), {}, current2, {},
+                    [], {"a": ("installable", "1.1.0"), "b": ("named-missing", "9.9.9"), "c": ("none", None)})
+text = "\n".join(lines)
+check("report counts installable fixes", "إصلاح أحدث موجود على PyPI: 1" in text, text)
+check("report names the fix PyPI does not have", "b 9.9.9" in text, text)
+lines = scan.report(rows, 2, requirements, {}, {}, versions2, set(), {}, current2, {},
+                    [], {"b": ("named-missing", "9.9.9")})
+check("report says plainly that no upgrade clears them",
+      "مفيش ترقية بتشيل أي تنبيه" in "\n".join(lines), "\n".join(lines))
+
 work = Path(tempfile.mkdtemp(prefix="apldeps"))
 catalog = work / "libraries.json"
 catalog.write_text(json.dumps(rows), encoding="utf-8")
