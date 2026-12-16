@@ -23,7 +23,7 @@
     },
     {
       "path": "core/apps/docs.py",
-      "bytes": 21560
+      "bytes": 21999
     },
     {
       "path": "core/apps/examples.py",
@@ -446,6 +446,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1375639,
-  "sha256": "8c76485df34fbbf91071f99b511ca55ae2e8ee757718f1a4b02f372bf7069a71"
+  "total_bytes": 1376078,
+  "sha256": "39439afdb5a6a8efa15b39b97b2a7e7fa71cfc7c4c7c56ec6e80f1b22f5848c7"
 }

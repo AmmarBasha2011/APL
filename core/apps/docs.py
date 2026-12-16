@@ -56,12 +56,21 @@ def prepare_cache():
 
 
 def local_hashes():
+    """The blob id of every cached file, plus the id git would give it with
+    LF endings.
+
+    Windows checkouts turn LF into CRLF (git's autocrlf), so a file that is
+    byte-identical to the repository still hashes differently there. Without
+    the second id every file looks changed and the whole docs tree is
+    downloaded again on the first run.
+    """
     found = {}
     for path in CACHE.rglob("*"):
         if path.is_file():
             rel = path.relative_to(CACHE).as_posix()
             if _wanted(rel):
-                found[rel] = git_sha(path.read_bytes())
+                data = path.read_bytes()
+                found[rel] = {git_sha(data), git_sha(data.replace(b"\r\n", b"\n"))}
     return found
 
 
@@ -86,7 +95,7 @@ def sync(timeout=8):
     have = local_hashes()
     updated, removed = [], []
     for path, sha in sorted(remote.items()):
-        if have.get(path) == sha:
+        if sha in have.get(path, set()):
             continue
         # Never let a path from the network leave the cache folder.
         target = (CACHE / path).resolve()

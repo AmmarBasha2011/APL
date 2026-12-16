@@ -30,6 +30,11 @@ jobs:
 
       - name: Run DevSkim scanner
         uses: microsoft/DevSkim-Action@734c6ed89671b1c7a5211ed334c79db261e3f221 # v1
+        with:
+          # playground/manifest.json نسخة مولّدة من ملفات core/ اللي بتتفحص
+          # بنفسها، وسطر "sha256" فيه بيتقرا كأنه مفتاح مسرّب. الفحص الحقيقي
+          # على المصدر مش على النسخة.
+          ignore-globs: "**/.git/**,**/bin/**,playground/manifest.json"
 
       - name: Upload DevSkim scan results to GitHub Security tab
         uses: github/codeql-action/upload-sarif@bd1677e6543e453c6fa94c1e3b3227af5a7d69d6 # v3
