@@ -1,0 +1,145 @@
+# بيقترح تحديث قاعدة بيانات grype المثبتة قبل ما تنتهي صلاحيتها.
+#
+# قاعدة البيانات مثبتة في anchore.yml عن قصد: نفس الـcommit لازم يدّي نفس
+# النتيجة. بس grype بيرفض قاعدة أقدم من 5 أيام، فالتثبيت لوحده بيخلي البوابة
+# تحمرّ كل خمسة أيام من غير أي ثغرة. الـworkflow ده بيقارن التثبيت بآخر نسخة
+# عند الشركة كل أسبوع، ولو في فرق بياخد البصمة ويتحقق منها بالتنزيل الفعلي،
+# وبعدين بيفتح PR — ومابيدمجش حاجة. الدمج قرار إنسان.
+#
+# ملاحظة: الـPR اللي بيتفتح بـGITHUB_TOKEN مابيشغّلش فحوص تانية، فاللي بيراجع
+# بيبص على الفرق بنفسه؛ وبعد الدمج بوابة anchore نفسها هي اللي بتتحقق من البصمة.
+name: Refresh the pinned Grype database
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: grype-db-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Compare the vendor's latest database with the pin
+        id: check
+        run: |
+          set -euo pipefail
+          curl -sSfL https://grype.anchore.io/databases/v6/latest.json -o "$RUNNER_TEMP/latest.json"
+          python3 - "$RUNNER_TEMP/latest.json" <<'PY'
+          import json, os, pathlib, re, sys
+          from datetime import datetime, timedelta, timezone
+
+          latest = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          status = latest.get("status")
+          if status != "active":
+              print(f"latest.json says status={status!r}; leaving the pin alone")
+              raise SystemExit(0)
+
+          schema = latest["schemaVersion"].lstrip("v")
+          built = latest["built"]
+          url = "https://grype.anchore.io/databases/v6/" + latest["path"]
+          sha = latest["checksum"].split(":", 1)[-1]
+
+          wf = pathlib.Path(".github/workflows/anchore.yml")
+          text = wf.read_text(encoding="utf-8")
+
+          def current(name):
+              m = re.search(rf'^  {name}: "([^"]+)"$', text, re.M)
+              return m.group(1) if m else None
+
+          cur_url = current("GRYPE_DB_URL")
+          cur_sha = current("GRYPE_DB_SHA256")
+          cur_built = current("GRYPE_DB_BUILT")
+          m = re.search(r"vulnerability-db_v([0-9.]+)_", cur_url or "")
+          cur_schema = m.group(1) if m else None
+
+          if schema != cur_schema:
+              print(f"::error::the vendor now publishes schema v{schema} but the pin is v{cur_schema}. "
+                    "That needs a GRYPE_VERSION decision, not a pin bump.")
+              raise SystemExit(1)
+
+          if (url, sha, built) == (cur_url, cur_sha, cur_built):
+              print("the pin is already the newest database")
+              raise SystemExit(0)
+
+          expiry = datetime.fromisoformat(built.replace("Z", "+00:00")) + timedelta(days=5)
+          expiry = expiry.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          text = re.sub(r'^  GRYPE_DB_URL: "[^"]+"$', f'  GRYPE_DB_URL: "{url}"', text, flags=re.M)
+          text = re.sub(r'^  GRYPE_DB_SHA256: "[^"]+"$', f'  GRYPE_DB_SHA256: "{sha}"', text, flags=re.M)
+          text = re.sub(r'^  GRYPE_DB_BUILT: "[^"]+"$', f'  GRYPE_DB_BUILT: "{built}"', text, flags=re.M)
+          text = re.sub(r"# قاعدة البيانات المثبتة: v[0-9.]+ مبنية \S+\.",
+                        f"# قاعدة البيانات المثبتة: v{schema} مبنية {built}.", text)
+          text = re.sub(r"# تحديث قبل \S+ وإلا البوابة",
+                        f"# تحديث قبل {expiry} وإلا البوابة", text)
+          wf.write_text(text, encoding="utf-8")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("changed=true\n")
+              out.write(f"url={url}\n")
+              out.write(f"sha={sha}\n")
+              out.write(f"built={built}\n")
+              out.write(f"expiry={expiry}\n")
+              out.write("tag=" + re.sub(r"[^0-9A-Za-z]", "", built) + "\n")
+          print(f"pin moves to {built}, valid until {expiry}")
+          PY
+
+      - name: Verify the proposed database by downloading it
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          curl -sSfL -o "$RUNNER_TEMP/grype-db.tar.zst" "${{ steps.check.outputs.url }}"
+          echo "${{ steps.check.outputs.sha }}  $RUNNER_TEMP/grype-db.tar.zst" | sha256sum -c -
+          ls -l "$RUNNER_TEMP/grype-db.tar.zst"
+
+      - name: Open a pull request with the refreshed pin
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILT: ${{ steps.check.outputs.built }}
+          EXPIRY: ${{ steps.check.outputs.expiry }}
+          TAG: ${{ steps.check.outputs.tag }}
+        run: |
+          set -euo pipefail
+          branch="ci/grype-db-$TAG"
+          if [ "$(gh pr list --head "$branch" --state open --json number --jq length)" != "0" ]; then
+            echo "a pull request for $branch is already open"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "ci: refresh the pinned grype database to $BUILT"
+          git push -u origin "$branch"
+          body=$(printf '%s\n' \
+            "قاعدة بيانات grype المثبتة في anchore.yml بقت أقدم من المسموح، والـworkflow ده بيقترح أحدث نسخة من latest.json بتاع الشركة. مافيش أي حاجة اتدمجت." \
+            "" \
+            "- GRYPE_DB_BUILT: $BUILT" \
+            "- البصمة اتأكدت بالتنزيل الفعلي هنا، والبوابة بتتأكد منها تاني لما تشتغل." \
+            "- قاعدة البيانات صالحة لحد $EXPIRY، وبعد كده الـworkflow هيقترح اللي بعدها." \
+            "" \
+            "الفحص اللي بيتفتح بالـGITHUB_TOKEN مابيشغّلش فحوص تانية على الـPR، فالمراجعة بالعين على الفرق: تلات قيم في anchore.yml بس.")
+          gh pr create --base main --head "$branch" \
+            --title "ci: refresh the pinned grype database ($BUILT)" \
+            --body "$body"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Grype database pin"
+            echo ""
+            echo "- changed: ${{ steps.check.outputs.changed }}"
+            echo "- proposed build: ${{ steps.check.outputs.built }}"
+            echo "- valid until: ${{ steps.check.outputs.expiry }}"
+          } >> "$GITHUB_STEP_SUMMARY"
