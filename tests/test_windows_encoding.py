@@ -107,6 +107,37 @@ def release_notes_case(work):
     return ([sys.executable, str(ROOT / "tools" / "release_notes.py"), "v1", "v0"], repo)
 
 
+def perf_gate_case(work):
+    """بوابة الأداء: أول سطر عربي بتطبعه قبل ما تقيس، وآخر ملخّص عربي بعدها.
+
+    عشان تشتغل بسرعة، الـrepo المؤقت فيه apl.py بيرجّع قياس واحد ثابت،
+    والأساس بيشاور على كوميت الـrepo نفسه — فالبوابة بتعمل شغلها الحقيقي
+    (worktree، ٥ جولات، نسبة، حد) من غير ما تقيس لغة كاملة.
+    """
+    repo = work / "repo"
+    (repo / "data").mkdir(parents=True)
+    (repo / "apl.py").write_text(
+        "import json\n"
+        "print(json.dumps({'tests': [{'id': 'x', 'ok': True, 'ratio': 1.0}]}))\n",
+        encoding="utf-8")
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=str(repo), capture_output=True,
+                              text=True, encoding="utf-8")
+
+    git("init", "-q")
+    git("config", "user.email", "t@example.com")
+    git("config", "user.name", "t")
+    git("add", "-A")
+    git("commit", "-q", "-m", "base")
+    sha = git("rev-parse", "HEAD").stdout.strip()
+    (repo / "data" / "bench-baseline-ci.json").write_text(json.dumps({"_commit": sha}),
+                                                         encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "baseline")
+    return ([sys.executable, str(ROOT / "tools" / "perf_gate.py")], repo)
+
+
 def inline_index_check_case(work):
     """فحص الفهرس اللي جوه build.yml نفسه، مش الأداة اللي جنبه.
 
@@ -150,6 +181,7 @@ CASES = [
     ("فحص ما قبل النشر على cp1252", prepublish_case, 2, "الاستخدام"),
     ("تقرير الصحة على cp1252", build_health_case, 0, "كتبت"),
     ("ملاحظات الإصدار على cp1252", release_notes_case, 0, "الجديد في"),
+    ("بوابة الأداء على cp1252", perf_gate_case, 0, "بوابة الأداء"),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
 ]
 
