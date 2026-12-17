@@ -2,450 +2,337 @@
   "version": 1,
   "files": [
     {
-      "path": "core/__init__.py",
-      "bytes": 0
+      "path": "core/__init__.py"
     },
     {
-      "path": "core/apps/__init__.py",
-      "bytes": 1420
+      "path": "core/apps/__init__.py"
     },
     {
-      "path": "core/apps/bench.py",
-      "bytes": 38628
+      "path": "core/apps/bench.py"
     },
     {
-      "path": "core/apps/bench_tests.py",
-      "bytes": 15895
+      "path": "core/apps/bench_tests.py"
     },
     {
-      "path": "core/apps/common.py",
-      "bytes": 1259
+      "path": "core/apps/common.py"
     },
     {
-      "path": "core/apps/docs.py",
-      "bytes": 21999
+      "path": "core/apps/docs.py"
     },
     {
-      "path": "core/apps/examples.py",
-      "bytes": 13809
+      "path": "core/apps/examples.py"
     },
     {
-      "path": "core/apps/formatter.py",
-      "bytes": 3943
+      "path": "core/apps/formatter.py"
     },
     {
-      "path": "core/apps/games.py",
-      "bytes": 6563
+      "path": "core/apps/games.py"
     },
     {
-      "path": "core/apps/gui.py",
-      "bytes": 44521
+      "path": "core/apps/gui.py"
     },
     {
-      "path": "core/apps/learn.py",
-      "bytes": 9908
+      "path": "core/apps/learn.py"
     },
     {
-      "path": "core/apps/packager.py",
-      "bytes": 6943
+      "path": "core/apps/packager.py"
     },
     {
-      "path": "core/apps/playground.py",
-      "bytes": 5762
+      "path": "core/apps/playground.py"
     },
     {
-      "path": "core/apps/profiler.py",
-      "bytes": 7068
+      "path": "core/apps/profiler.py"
     },
     {
-      "path": "core/apps/projects.py",
-      "bytes": 9214
+      "path": "core/apps/projects.py"
     },
     {
-      "path": "core/apps/repair.py",
-      "bytes": 3929
+      "path": "core/apps/repair.py"
     },
     {
-      "path": "core/apps/stepper.py",
-      "bytes": 11162
+      "path": "core/apps/stepper.py"
     },
     {
-      "path": "core/apps/store.py",
-      "bytes": 11943
+      "path": "core/apps/store.py"
     },
     {
-      "path": "core/apps/studio.py",
-      "bytes": 18453
+      "path": "core/apps/studio.py"
     },
     {
-      "path": "core/apps/studio_edit.py",
-      "bytes": 6613
+      "path": "core/apps/studio_edit.py"
     },
     {
-      "path": "core/apps/terminal.py",
-      "bytes": 8854
+      "path": "core/apps/terminal.py"
     },
     {
-      "path": "core/apps/tests_app.py",
-      "bytes": 3669
+      "path": "core/apps/tests_app.py"
     },
     {
-      "path": "core/apps/updater.py",
-      "bytes": 9704
+      "path": "core/apps/updater.py"
     },
     {
-      "path": "core/apps/web.py",
-      "bytes": 7607
+      "path": "core/apps/web.py"
     },
     {
-      "path": "core/arabic.py",
-      "bytes": 3265
+      "path": "core/arabic.py"
     },
     {
-      "path": "core/classroom.py",
-      "bytes": 12613
+      "path": "core/classroom.py"
     },
     {
-      "path": "core/cleanup.py",
-      "bytes": 6626
+      "path": "core/cleanup.py"
     },
     {
-      "path": "core/cli.py",
-      "bytes": 146908
+      "path": "core/cli.py"
     },
     {
-      "path": "core/colors.py",
-      "bytes": 3406
+      "path": "core/colors.py"
     },
     {
-      "path": "core/compare.py",
-      "bytes": 5505
+      "path": "core/compare.py"
     },
     {
-      "path": "core/completion.py",
-      "bytes": 7483
+      "path": "core/completion.py"
     },
     {
-      "path": "core/console_bidi.py",
-      "bytes": 13453
+      "path": "core/console_bidi.py"
     },
     {
-      "path": "core/cookbook.py",
-      "bytes": 9106
+      "path": "core/cookbook.py"
     },
     {
-      "path": "core/coverage.py",
-      "bytes": 22617
+      "path": "core/coverage.py"
     },
     {
-      "path": "core/crash.py",
-      "bytes": 6849
+      "path": "core/crash.py"
     },
     {
-      "path": "core/digits.py",
-      "bytes": 5633
+      "path": "core/digits.py"
     },
     {
-      "path": "core/docgen.py",
-      "bytes": 11707
+      "path": "core/docgen.py"
     },
     {
-      "path": "core/error_counts.py",
-      "bytes": 3629
+      "path": "core/error_counts.py"
     },
     {
-      "path": "core/examples_page.py",
-      "bytes": 9238
+      "path": "core/examples_page.py"
     },
     {
-      "path": "core/exercises.py",
-      "bytes": 16310
+      "path": "core/exercises.py"
     },
     {
-      "path": "core/explain.py",
-      "bytes": 31913
+      "path": "core/explain.py"
     },
     {
-      "path": "core/figures.py",
-      "bytes": 11621
+      "path": "core/figures.py"
     },
     {
-      "path": "core/frompython.py",
-      "bytes": 17654
+      "path": "core/frompython.py"
     },
     {
-      "path": "core/homedir.py",
-      "bytes": 1129
+      "path": "core/homedir.py"
     },
     {
-      "path": "core/importerrors.py",
-      "bytes": 4649
+      "path": "core/importerrors.py"
     },
     {
-      "path": "core/libraries/__init__.py",
-      "bytes": 1519
+      "path": "core/libraries/__init__.py"
     },
     {
-      "path": "core/libraries/lazy.py",
-      "bytes": 3140
+      "path": "core/libraries/lazy.py"
     },
     {
-      "path": "core/libraries/registry.py",
-      "bytes": 17063
+      "path": "core/libraries/registry.py"
     },
     {
-      "path": "core/library_audit.py",
-      "bytes": 10115
+      "path": "core/library_audit.py"
     },
     {
-      "path": "core/library_catalog.py",
-      "bytes": 3225
+      "path": "core/library_catalog.py"
     },
     {
-      "path": "core/library_collisions.py",
-      "bytes": 4871
+      "path": "core/library_collisions.py"
     },
     {
-      "path": "core/library_gaps.py",
-      "bytes": 9244
+      "path": "core/library_gaps.py"
     },
     {
-      "path": "core/library_meta.py",
-      "bytes": 4291
+      "path": "core/library_meta.py"
     },
     {
-      "path": "core/library_permissions.py",
-      "bytes": 7790
+      "path": "core/library_permissions.py"
     },
     {
-      "path": "core/library_quality.py",
-      "bytes": 19135
+      "path": "core/library_quality.py"
     },
     {
-      "path": "core/library_scaffold.py",
-      "bytes": 22498
+      "path": "core/library_scaffold.py"
     },
     {
-      "path": "core/library_stale.py",
-      "bytes": 7560
+      "path": "core/library_stale.py"
     },
     {
-      "path": "core/library_try.py",
-      "bytes": 5792
+      "path": "core/library_try.py"
     },
     {
-      "path": "core/library_words.py",
-      "bytes": 4473
+      "path": "core/library_words.py"
     },
     {
-      "path": "core/notebook.py",
-      "bytes": 15492
+      "path": "core/notebook.py"
     },
     {
-      "path": "core/offline_bundle.py",
-      "bytes": 15080
+      "path": "core/offline_bundle.py"
     },
     {
-      "path": "core/pdfexport.py",
-      "bytes": 21601
+      "path": "core/pdfexport.py"
     },
     {
-      "path": "core/pipnames.py",
-      "bytes": 3144
+      "path": "core/pipnames.py"
     },
     {
-      "path": "core/plugins.py",
-      "bytes": 7789
+      "path": "core/plugins.py"
     },
     {
-      "path": "core/project.py",
-      "bytes": 8336
+      "path": "core/project.py"
     },
     {
-      "path": "core/project_lock.py",
-      "bytes": 3280
+      "path": "core/project_lock.py"
     },
     {
-      "path": "core/projectgen.py",
-      "bytes": 8546
+      "path": "core/projectgen.py"
     },
     {
-      "path": "core/pyenv.py",
-      "bytes": 7749
+      "path": "core/pyenv.py"
     },
     {
-      "path": "core/random_example.py",
-      "bytes": 5534
+      "path": "core/random_example.py"
     },
     {
-      "path": "core/release_tag.py",
-      "bytes": 135
+      "path": "core/release_tag.py"
     },
     {
-      "path": "core/repair.py",
-      "bytes": 11382
+      "path": "core/repair.py"
     },
     {
-      "path": "core/requirements.py",
-      "bytes": 4058
+      "path": "core/requirements.py"
     },
     {
-      "path": "core/runner/__init__.py",
-      "bytes": 1145
+      "path": "core/runner/__init__.py"
     },
     {
-      "path": "core/runner/cache.py",
-      "bytes": 10502
+      "path": "core/runner/cache.py"
     },
     {
-      "path": "core/runner/compiler.py",
-      "bytes": 14100
+      "path": "core/runner/compiler.py"
     },
     {
-      "path": "core/runner/constfold.py",
-      "bytes": 6098
+      "path": "core/runner/constfold.py"
     },
     {
-      "path": "core/runner/dap.py",
-      "bytes": 15153
+      "path": "core/runner/dap.py"
     },
     {
-      "path": "core/runner/debugger.py",
-      "bytes": 9583
+      "path": "core/runner/debugger.py"
     },
     {
-      "path": "core/runner/errors.py",
-      "bytes": 15171
+      "path": "core/runner/errors.py"
     },
     {
-      "path": "core/runner/execution.py",
-      "bytes": 19232
+      "path": "core/runner/execution.py"
     },
     {
-      "path": "core/runner/fastpath.py",
-      "bytes": 1280
+      "path": "core/runner/fastpath.py"
     },
     {
-      "path": "core/runner/inline_replacer.py",
-      "bytes": 28315
+      "path": "core/runner/inline_replacer.py"
     },
     {
-      "path": "core/runner/interactive.py",
-      "bytes": 7163
+      "path": "core/runner/interactive.py"
     },
     {
-      "path": "core/runner/lessons.py",
-      "bytes": 6195
+      "path": "core/runner/lessons.py"
     },
     {
-      "path": "core/runner/linter.py",
-      "bytes": 4926
+      "path": "core/runner/linter.py"
     },
     {
-      "path": "core/runner/main.py",
-      "bytes": 22427
+      "path": "core/runner/main.py"
     },
     {
-      "path": "core/runner/patterns.py",
-      "bytes": 8502
+      "path": "core/runner/patterns.py"
     },
     {
-      "path": "core/runner/profiler.py",
-      "bytes": 7027
+      "path": "core/runner/profiler.py"
     },
     {
-      "path": "core/runner/regex_cache.py",
-      "bytes": 892
+      "path": "core/runner/regex_cache.py"
     },
     {
-      "path": "core/runner/runtime.py",
-      "bytes": 85180
+      "path": "core/runner/runtime.py"
     },
     {
-      "path": "core/runner/source.py",
-      "bytes": 9550
+      "path": "core/runner/source.py"
     },
     {
-      "path": "core/runner/transpiler.py",
-      "bytes": 23861
+      "path": "core/runner/transpiler.py"
     },
     {
-      "path": "core/runner/typecheck.py",
-      "bytes": 12043
+      "path": "core/runner/typecheck.py"
     },
     {
-      "path": "core/safety.py",
-      "bytes": 9942
+      "path": "core/safety.py"
     },
     {
-      "path": "core/sandbox.py",
-      "bytes": 20164
+      "path": "core/sandbox.py"
     },
     {
-      "path": "core/selfupdate.py",
-      "bytes": 12436
+      "path": "core/selfupdate.py"
     },
     {
-      "path": "core/standalone.py",
-      "bytes": 7296
+      "path": "core/standalone.py"
     },
     {
-      "path": "core/starterpack.py",
-      "bytes": 7865
+      "path": "core/starterpack.py"
     },
     {
-      "path": "core/starters.py",
-      "bytes": 13506
+      "path": "core/starters.py"
     },
     {
-      "path": "core/store_page.py",
-      "bytes": 7456
+      "path": "core/store_page.py"
     },
     {
-      "path": "core/testing.py",
-      "bytes": 30771
+      "path": "core/testing.py"
     },
     {
-      "path": "core/testreports.py",
-      "bytes": 5225
+      "path": "core/testreports.py"
     },
     {
-      "path": "core/verify_download.py",
-      "bytes": 4949
+      "path": "core/verify_download.py"
     },
     {
-      "path": "core/watch.py",
-      "bytes": 2293
+      "path": "core/watch.py"
     },
     {
-      "path": "core/webexport.py",
-      "bytes": 10647
+      "path": "core/webexport.py"
     },
     {
-      "path": "core/word_counts.py",
-      "bytes": 3794
+      "path": "core/word_counts.py"
     },
     {
-      "path": "core/wordhelp.py",
-      "bytes": 7357
+      "path": "core/wordhelp.py"
     },
     {
-      "path": "core/wordowner.py",
-      "bytes": 2144
+      "path": "core/wordowner.py"
     },
     {
-      "path": "core/wordprefs.py",
-      "bytes": 6244
+      "path": "core/wordprefs.py"
     },
     {
-      "path": "core/wordsearch.py",
-      "bytes": 15517
+      "path": "core/wordsearch.py"
     },
     {
-      "path": "data/library_words.json",
-      "bytes": 48699
+      "path": "data/library_words.json"
     }
-  ],
-  "total_bytes": 1377672,
-  "sha256": "8e1e1e3ac5b8f365bcbe4916b04c1b892dd31544e929c9f1326a2ce8e211a956"
+  ]
 }

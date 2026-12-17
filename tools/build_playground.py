@@ -15,7 +15,6 @@ lesson can never be fixed in one place and stay broken in the other.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -36,22 +35,17 @@ def source_files() -> list[Path]:
 
 
 def build() -> dict:
+    # المانيفست فيه لستة المسارات بس، مش محتوى الملفات ولا بصمة عليها. الصفحة
+    # بتقرا entry.path وبس، والبصمة والأحجام كانت بتخلي الملف يتغيّر مع كل
+    # تعديل في core/، فكل فرعين مفتوحين بيتعارضوا عليه حتى لو الكود بتاعهم
+    # مابيتقاطعش. الحاجات اللي بتتغيّر دي بتتقاس وقت البناء (tools/prepublish
+    # واختبارات الـplayground) مش بتتكتب في ملف متتبَّع.
     files = []
-    digest = hashlib.sha256()
     for path in source_files():
-        relative = path.relative_to(ROOT).as_posix()
-        # Line endings must not change the manifest: git checks the same file
-        # out with CRLF on Windows and LF everywhere else, and a manifest that
-        # differs per platform fails the Windows job for no real reason.
-        data = path.read_bytes().replace(b"\r\n", b"\n")
-        digest.update(relative.encode("utf-8"))
-        digest.update(data)
-        files.append({"path": relative, "bytes": len(data)})
+        files.append({"path": path.relative_to(ROOT).as_posix()})
     return {
         "version": 1,
         "files": files,
-        "total_bytes": sum(item["bytes"] for item in files),
-        "sha256": digest.hexdigest(),
     }
 
 
@@ -87,8 +81,7 @@ def main(argv: list[str]) -> int:
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(text, encoding="utf-8")
     LESSONS_FILE.write_text(lessons_text, encoding="utf-8")
-    print(f"wrote playground/manifest.json: {len(manifest['files'])} files, "
-          f"{manifest['total_bytes']} bytes")
+    print(f"wrote playground/manifest.json: {len(manifest['files'])} files")
     print(f"wrote playground/lessons.json: {len(json.loads(lessons_text)['lessons'])} دروس")
     return 0
 
