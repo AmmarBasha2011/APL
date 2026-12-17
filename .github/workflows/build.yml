@@ -203,6 +203,9 @@ jobs:
             case "$word_out" in
               *"مفيش فهرس"*) echo "الفهرس المشحون مش موجود في الحزمة"; echo "$word_out"; exit 1;;
             esac
+            # نفس الفحص كاختبار على الملف اللي اتبنى فعلاً: tests/test_wordsearch_bundled.py
+            # بيقرا اللي الملف التنفيذي بيرجّعه، مش نص في الـworkflow.
+            APL_EXE="$PWD/package/apl$ext" python tests/test_wordsearch_bundled.py
           fi
           "./package/apl$ext" شغل hello.apl
           "./package/apl$ext" مكتبة قائمة | head -n 1
