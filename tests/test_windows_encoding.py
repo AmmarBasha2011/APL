@@ -162,6 +162,32 @@ def build_doc_facts_case(work):
     return ([sys.executable, str(repo / "tools" / "build_doc_facts.py"), "--check"], repo)
 
 
+def check_libraries_case(work):
+    """فحص المكتبات: بيطبع ملخّص عربي وآخر سطر «الملفات سليمة».
+
+    الأداة بتقرا كلمات اللغة من core/ وبتجرّب transpiler حقيقي على كلمة مكتبة مش
+    مسطبة، فالحالة بتنسخ core/ وapl.py معاها في مستودع مؤقت وتحط كتالوج صغير
+    بكلمة واحدة. --base على نفس الكتالوج معناه مفيش أسماء جديدة، فالفحص بيعدّي
+    ويوصل للسطر الأخير — واللي هو اللي بيوقف على cp1252.
+    """
+    repo = work / "repo"
+    (repo / "tools").mkdir(parents=True)
+    (repo / "data").mkdir()
+    shutil.copy(ROOT / "tools" / "check_libraries.py", repo / "tools" / "check_libraries.py")
+    shutil.copy(ROOT / "apl.py", repo / "apl.py")
+    shutil.copytree(ROOT / "core", repo / "core",
+                    ignore=shutil.ignore_patterns("__pycache__"))
+    catalog = [{"name": "csv", "repo": "AmmarBasha2011/apl-csv", "title": "مكتبة CSV"}]
+    (repo / "data" / "libraries.json").write_text(json.dumps(catalog, ensure_ascii=False),
+                                                 encoding="utf-8")
+    (repo / "data" / "library_words.json").write_text(
+        json.dumps({"جدول_csv": "csv"}, ensure_ascii=False), encoding="utf-8")
+    (repo / "data" / "library_word_sources.json").write_text(
+        json.dumps({"جدول_csv": "csv"}, ensure_ascii=False), encoding="utf-8")
+    return ([sys.executable, str(repo / "tools" / "check_libraries.py"),
+             "--base", "data/libraries.json"], repo)
+
+
 def inline_index_check_case(work):
     """فحص الفهرس اللي جوه build.yml نفسه، مش الأداة اللي جنبه.
 
@@ -207,6 +233,7 @@ CASES = [
     ("ملاحظات الإصدار على cp1252", release_notes_case, 0, "الجديد في"),
     ("بوابة الأداء على cp1252", perf_gate_case, 0, "بوابة الأداء"),
     ("أرقام التوثيق على cp1252", build_doc_facts_case, 1, "أرقام مش مطابقة للكتالوج"),
+    ("فحص المكتبات على cp1252", check_libraries_case, 0, "الملفات سليمة"),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
 ]
 
