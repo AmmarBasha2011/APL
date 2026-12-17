@@ -340,9 +340,13 @@ def report(rows, read_ok, requirements, missing, unreadable, versions, absent, f
         for name in sorted(absent):
             lines.append(f"- {name}")
     if unusable:
-        lines += ["", "### حزم معلنة على PyPI ومفيش لها ملفات تتنزّل",
-                  "الحزم دي مش هتتثبت، والصف بتاعها في الكتالوج محتاج قرار. "
-                  "الفحص نفسه كمل، فده تقرير مش فشل."]
+        # جملة واحدة مقسومة على سطرين: بتتجمّع في متغير عشان CodeQL ما يقراهاش
+        # كـlist فيها فاصلة ناقصة (py/implicit-string-concatenation-in-list).
+        unusable_note = (
+            "الحزم دي مش هتتثبت، والصف بتاعها في الكتالوج محتاج قرار. "
+            "الفحص نفسه كمل، فده تقرير مش فشل."
+        )
+        lines += ["", "### حزم معلنة على PyPI ومفيش لها ملفات تتنزّل", unusable_note]
         for name, reason in sorted(unusable.items()):
             lines.append(f"- {name}: {reason}")
     if failed:
