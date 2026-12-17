@@ -69,6 +69,19 @@ off = subprocess.run([sys.executable, str(ROOT / "apl.py"), "-c", 'اطبع "م�
                      capture_output=True, env=dict(env, APL_BIDI="0")).stdout.decode("utf-8")
 check("off is plain", "مرحبا" in off, off)
 
+# علامتي الاتجاه حوالين السطر العربي: موجودة افتراضيًا، وAPL_BIDI=0 بيشيلها
+# علشان الخرج يتقارن نص زي ما هو.
+marked = subprocess.run([sys.executable, str(ROOT / "apl.py"), "-c", 'اطبع "مرحبا"'],
+                        capture_output=True, env=env).stdout.decode("utf-8")
+check("علامات الاتجاه موجودة افتراضيًا", "\u202b" in marked and "\u202c" in marked, marked)
+bare = subprocess.run([sys.executable, str(ROOT / "apl.py"), "-c", 'اطبع "مرحبا"'],
+                      capture_output=True, env=dict(env, APL_BIDI="0")).stdout.decode("utf-8")
+check("APL_BIDI=0 بيشيل العلامات", "\u202b" not in bare and "\u202c" not in bare, bare)
+check("APL_BIDI=0 بيسيب النص", "مرحبا" in bare, bare)
+plain_english = subprocess.run([sys.executable, str(ROOT / "apl.py"), "-c", 'اطبع "hello"'],
+                               capture_output=True, env=env).stdout.decode("utf-8")
+check("الخرج الإنجليزي من غير علامات", "\u202b" not in plain_english, plain_english)
+
 # Typed input: the line is kept in logical order and echoed in visual order.
 def _typed(keys, prompt=">>> "):
     feed = iter(keys)

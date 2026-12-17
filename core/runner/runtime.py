@@ -6,6 +6,7 @@ imports are listed by hand in tools/build_program.py and tools/build_exe.py.
 """
 
 _RUNTIME = """
+import os
 import sys
 import builtins
 import dataclasses as _apl_dataclasses
@@ -184,11 +185,17 @@ def _APL_SELF(method, *args, **kwargs):
 def _apl_has_arabic(v):
     return any('\\u0600' <= c <= '\\u06FF' or '\\u0750' <= c <= '\\u07FF' or '\\u08A0' <= c <= '\\u08FF' or '\\uFB50' <= c <= '\\uFDFF' for c in str(v))
 
+def _apl_marks_off():
+    # APL_BIDI=0 بيشيل علامتي الاتجاه (U+202B وU+202C) من الخرج، زي ما بيوقف
+    # الشكل البصري في الكونسول. مفيد لما الخرج بيتقارن نص أو بيتقرا ببرنامج.
+    return (os.environ.get('APL_BIDI') or '').strip().lower() in ('0', 'off', 'false', 'لا')
+
+
 def _apl_print(*args, **kwargs):
-    if any(_apl_has_arabic(a) for a in args):
-        _apl_orig_print('\\u202B', *args, '\\u202C', **kwargs)
-    else:
+    if _apl_marks_off() or not any(_apl_has_arabic(a) for a in args):
         _apl_orig_print(*args, **kwargs)
+    else:
+        _apl_orig_print('\\u202B', *args, '\\u202C', **kwargs)
 
 _apl_print._apl_orig = _apl_orig_print
 builtins.print = _apl_print
