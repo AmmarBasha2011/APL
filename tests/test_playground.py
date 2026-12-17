@@ -229,9 +229,13 @@ def main() -> int:
     fresh = subprocess.run([sys.executable, str(ROOT / "tools" / "build_playground.py"), "--check"],
                            capture_output=True, text=True, encoding="utf-8")
     check("the manifest is not stale", fresh.returncode == 0, fresh.stdout + fresh.stderr)
-    check("the manifest ignores CRLF vs LF line endings",
-          b"\\r\\n" in (ROOT / "tools" / "build_playground.py").read_bytes(),
-          "build_playground.py must normalise line endings, or Windows fails the check")
+    # المانيفست مسارات بس: أي حاجة متحسوبة من المحتوى (أحجام، بصمة) بتخلي
+    # الملف يتغيّر مع كل تعديل في core/، فكل فرعين مفتوحين بيتعارضوا عليه.
+    # الصفحة بتقرا entry.path، فمفيش حاجة بتضيع.
+    check("the manifest carries paths only",
+          set(manifest) == {"version", "files"}
+          and all(set(item) == {"path"} for item in manifest.get("files", [])),
+          "a content-derived field in the manifest makes every open branch conflict on it")
 
     code = bootstrap_source(page)
     check("the page carries its Python bootstrap", "def apl_run" in code)
