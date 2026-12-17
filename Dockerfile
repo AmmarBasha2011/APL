@@ -16,15 +16,15 @@ ENV PYTHONIOENCODING=utf-8 \
 # مفيش تثبيت لحزم بايثون هنا بقصد: test_dockerfile بيتأكد إن الصورة مفيهاش أي
 # تثبيت بالـpip، واللغة قائمة على المكتبة القياسية بس. حزم python (wheel/pip/
 # setuptools) بتتسجل في code scanning ومش بتوقف البوابة.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends libc6 libc-bin openssl libssl3t64 \
-    && rm -rf /var/lib/apt/lists/*
-
 # setuptools اللي جاي مع ensurepip جوّاه نسخة قديمة من wheel (0.45.1) فيها
 # ثغرة مسار (GHSA-8rrh-rw8j-w5fx)، ودي الحزمة الوحيدة اللي بتوصل للمستخدمين
 # فعلاً. اللغة قايمة على المكتبة القياسية، فمفيش حاجة في الصورة محتاجة
 # setuptools: بنشيلها بدل ما نرقّيها، عشان الصورة تفضل من غير أي تثبيت pip.
-RUN pip uninstall -y setuptools
+# passwd وlogin اتضافوا هنا لأن CVE-2026-150246 اتصلح في 1:4.17.5-0+deb13u1.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libc6 libc-bin openssl libssl3t64 passwd login \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip uninstall -y setuptools
 
 RUN useradd --create-home --uid 1000 apl
 WORKDIR /opt/apl

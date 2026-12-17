@@ -15,10 +15,6 @@ on:
     - cron: "0 6 * * 1"
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
-
 concurrency:
   group: grype-db-refresh
   cancel-in-progress: false
@@ -27,6 +23,11 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # الصلاحيات هنا مش على مستوى الـworkflow: الـjob ده هو الوحيد اللي بيفتح PR،
+    # فمش محتاجين صلاحية كتابة تبقى متاحة لأي job تاني في الملف.
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
