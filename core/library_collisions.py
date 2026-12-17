@@ -119,7 +119,7 @@ def shadow_hint(statement, lang=None):
     الكلمة بشكل مختلف. الهدف إن اللي شاف «input expected at most 1 argument»
     يعرف إن النداء راح لكلمة اللغة مش لكلمة المكتبة.
     """
-    from core.runner.errors import pick
+    from .runner.errors import pick
     match = re.match(r"\s*([^\W\d]\w*)", statement or "")
     word = match.group(1) if match else ""
     if not word:
@@ -131,7 +131,7 @@ def shadow_hint(statement, lang=None):
     if not lang_target:
         return ""
     try:
-        from core.libraries import registry
+        from .libraries import registry
         symbols = list(registry.symbols())
     except Exception:  # noqa: BLE001 - الاقتراح بس، مش لازم يوقف عرض الخطأ
         return ""
