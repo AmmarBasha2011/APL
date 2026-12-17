@@ -98,3 +98,55 @@ def report(name, source):
         shown = "، ".join(warn[:5]) + ("، و%d كمان" % (len(warn) - 5) if len(warn) > 5 else "")
         print(f"  ملاحظة: {len(warn)} اسم بعد النقطة في {name} ليه نفس الاسم في اللغة: {shown}")
     return dead
+
+def language_target(word):
+    """الاسم البايثوني اللي كلمة اللغة بتتحوّل ليه، أو '' لو مش كلمة لغة."""
+    from core.runner import patterns
+    for table in ("_INLINE_FUNCS", "_IO_ALIASES", "_BUILTINS", "_GLOBAL_FUNCS",
+                  "_TYPE_WORDS", "TYPE_ALIASES", "_CONSTANTS", "_TYPE_NAMES"):
+        values = getattr(patterns, table, None)
+        if isinstance(values, dict):
+            target = values.get(word)
+            if isinstance(target, str) and target:
+                return target.lstrip("_")
+    return ""
+
+
+def shadow_hint(statement, lang=None):
+    """سطر واحد لما كلمة المكتبة في أول السطر تكون متغطية بكلمة اللغة.
+
+    بيرجّع '' لو السطر مش بادي بكلمة لغة، أو مفيش مكتبة مسطّبة بتعرّف نفس
+    الكلمة بشكل مختلف. الهدف إن اللي شاف «input expected at most 1 argument»
+    يعرف إن النداء راح لكلمة اللغة مش لكلمة المكتبة.
+    """
+    from core.runner.errors import pick
+    match = re.match(r"\s*([^\W\d]\w*)", statement or "")
+    word = match.group(1) if match else ""
+    if not word:
+        return ""
+    bare, _dot = language_words()
+    if word not in bare:
+        return ""
+    lang_target = language_target(word)
+    if not lang_target:
+        return ""
+    try:
+        from core.libraries import registry
+        symbols = list(registry.symbols())
+    except Exception:  # noqa: BLE001 - الاقتراح بس، مش لازم يوقف عرض الخطأ
+        return ""
+    for symbol in symbols:
+        if symbol.get("name") != word:
+            continue
+        target = symbol.get("target") or ""
+        if not target or target == lang_target:
+            continue
+        library = symbol.get("library") or ""
+        alternative = target if "." in target else f"{library}.{target}"
+        return pick(
+            f"«{word}» هنا كلمة اللغة ({lang_target})؛ مكتبة {library} بتعرّف نفس الكلمة كـ "
+            f"{alternative}، فاكتبها بالاسم ده.",
+            f"«{word}» here is the language word ({lang_target}); the {library} library defines "
+            f"the same word as {alternative}, so write that name instead.",
+            lang)
+    return ""

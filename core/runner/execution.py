@@ -316,6 +316,16 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         real = _IMPORT_NAMES.get(error.name.lower())
         if real:
             text += f'\nالحزمة دي بتتستورد باسم {real}: استورد {real}'
+    # كلمة المكتبة اللي اللغة واخداها: النداء راح لكلمة اللغة، فالسطر اللي
+    # فشل بيقول كده بدل ما يسيب المستخدم يفكر إن المكتبة غلط.
+    if not isinstance(error, SyntaxError):
+        try:
+            from core import library_collisions
+            shadow = library_collisions.shadow_hint(excerpt)
+        except Exception:
+            shadow = ''
+        if shadow:
+            text += '\n' + shadow
     return text
 
 
