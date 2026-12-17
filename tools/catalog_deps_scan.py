@@ -65,8 +65,7 @@ def fetch_json(url, timeout, retries=3, retry_on=(429, 500, 502, 503, 504)):
     for attempt in range(retries):
         request = urllib.request.Request(url, headers={"User-Agent": UA})
         try:
-            # nosec B310 - the URL is one of the fixed https:// endpoints above.
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with urllib.request.urlopen(request, timeout=timeout) as response:  # nosec B310 - fixed https:// endpoint
                 return json.loads(response.read().decode("utf-8")), None
         except urllib.error.HTTPError as error:
             if error.code in retry_on and attempt < retries - 1:
@@ -123,8 +122,7 @@ def simple_index_files(name, timeout):
     """
     request = urllib.request.Request(SIMPLE.format(name=name), headers={"User-Agent": UA})
     try:
-        # nosec B310 - the URL is the fixed https:// simple index above.
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with urllib.request.urlopen(request, timeout=timeout) as response:  # nosec B310 - fixed https:// simple index
             body = response.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as error:
         return None if error.code == 404 else -1
@@ -191,8 +189,7 @@ def ask_osv(queries, timeout):
                 OSV_BATCH, data=body, headers={"Content-Type": "application/json", "User-Agent": UA}
             )
             try:
-                # nosec B310 - the URL is the fixed https:// OSV endpoint above.
-                with urllib.request.urlopen(request, timeout=timeout * 3) as response:
+                with urllib.request.urlopen(request, timeout=timeout * 3) as response:  # nosec B310 - fixed https:// OSV endpoint
                     payload = json.loads(response.read().decode("utf-8"))
                 break
             except urllib.error.HTTPError as error:
