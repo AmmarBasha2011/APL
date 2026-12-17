@@ -30,7 +30,6 @@ import concurrent.futures
 import json
 import os
 import re
-import sys
 import time
 import urllib.error
 import urllib.request
@@ -66,6 +65,7 @@ def fetch_json(url, timeout, retries=3, retry_on=(429, 500, 502, 503, 504)):
     for attempt in range(retries):
         request = urllib.request.Request(url, headers={"User-Agent": UA})
         try:
+            # nosec B310 - the URL is one of the fixed https:// endpoints above.
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 return json.loads(response.read().decode("utf-8")), None
         except urllib.error.HTTPError as error:
@@ -123,6 +123,7 @@ def simple_index_files(name, timeout):
     """
     request = urllib.request.Request(SIMPLE.format(name=name), headers={"User-Agent": UA})
     try:
+        # nosec B310 - the URL is the fixed https:// simple index above.
         with urllib.request.urlopen(request, timeout=timeout) as response:
             body = response.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as error:
@@ -185,6 +186,7 @@ def ask_osv(queries, timeout):
                 OSV_BATCH, data=body, headers={"Content-Type": "application/json", "User-Agent": UA}
             )
             try:
+                # nosec B310 - the URL is the fixed https:// OSV endpoint above.
                 with urllib.request.urlopen(request, timeout=timeout * 3) as response:
                     payload = json.loads(response.read().decode("utf-8"))
                 break

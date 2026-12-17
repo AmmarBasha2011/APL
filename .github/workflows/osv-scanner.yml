@@ -21,19 +21,16 @@ on:
   push:
     branches: [ "main" ]
 
-permissions:
-  # Require writing security events to upload SARIF file to security tab
-  security-events: write
-  # Read commit contents
-  contents: read
-  # The reusable workflow v2 asks for actions: read (to list the workflow runs it
-  # reports on). A called job cannot request a scope the caller never granted, so
-  # without this line GitHub rejects the run before any job starts.
-  actions: read
-
+# الصلاحيات على مستوى الـjob مش على مستوى الـworkflow: الكتابة في security-events
+# مطلوبة لرفع SARIF، والقراءة في actions مطلوبة للـreusable workflow، ومفيش داعي
+# إن صلاحية كتابة تبقى متاحة لكل الـjobs (Scorecard بيعتبر ده خطر).
 jobs:
   scan-scheduled:
     if: ${{ github.event_name == 'push' || github.event_name == 'schedule' }}
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
     uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932" # v2.7.1
     with:
       # v2 dropped --skip-git: it no longer scans the git root unless you ask
@@ -49,6 +46,10 @@ jobs:
         ./
   scan-pr:
     if: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
     uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932" # v2.7.1
     with:
       # v2 dropped --skip-git: it no longer scans the git root unless you ask

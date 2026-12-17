@@ -25,6 +25,8 @@ for stream in (sys.stdout, sys.stderr):
     try:
         stream.reconfigure(encoding="utf-8", errors="replace")
     except (AttributeError, ValueError):
+        # Some streams cannot be reconfigured (a plain file, an old console);
+        # printing still works there, so this is not a failure worth raising.
         pass
 
 EXE = os.path.abspath(sys.argv[1])
