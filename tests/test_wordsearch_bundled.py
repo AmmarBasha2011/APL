@@ -122,6 +122,11 @@ def main() -> int:
 
     workflow = (ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
     check("the release build runs the index builder", "tools/build_word_index.py" in workflow)
+    # كونسول ويندوز cp1252 قتل الخطوة دي مرتين: مرة في build_word_index.py ومرة
+    # في السكربت اللي جواه الـworkflow. الحل اللي بيمنع التالت إن ترميز الخرج
+    # يتظبط للوظيفة كلها، مش لكل سكربت على حدة.
+    check("the build job pins python output to utf-8",
+          "PYTHONIOENCODING: utf-8" in workflow, "no PYTHONIOENCODING in build.yml")
     check("the build checks the shipped index answers", "بحث-كلمة" in workflow)
 
     print()
