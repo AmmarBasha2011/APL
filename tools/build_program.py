@@ -129,6 +129,11 @@ def build(program: Path, name: str | None = None, dry_run: bool = False,
 
 
 def main(argv: list[str]) -> int:
+    # كونسول ويندوز بترميز cp1252 بيرمي UnicodeEncodeError على أي طباعة عربي
+    # ويوقف الأداة (بناء alpha.27 وقف كده). نفس الحل اللي باقي أدوات الريبو بتستخدمه.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     dry_run = '--dry-run' in argv
     name = None
     files: list[str] = []
