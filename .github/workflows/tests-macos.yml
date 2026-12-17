@@ -11,6 +11,15 @@ name: الاختبارات (ماك)
 # موجودة زي ما هي، بس إشارة ماك لتغيير بايثون خالص بتيجي من فحص الليلة بدل
 # فحص الـPR: لو ماك اتكسر، بيتلقط في أقل من يوم. بناء الإصدار (build.yml)
 # بيشغّل نفس الاختبارات على ماك قبل أي نشر، وده اللي بيمنع إصدار مكسور.
+#
+# والقائمة اتضيّقت تاني في 17 ديسمبر: `tools/build_*.py` كانت بتجيب مولّدات
+# التوثيق والصفحات (build_pages_site, build_word_pages, build_library_pages,
+# build_search_page, build_glossary, build_doc_facts, build_health,
+# build_first_calls, build_tutorials, build_playground, build_grammar,
+# build_word_index, build_library_words). دي بتطبع نص وبتكتب HTML، ومفيش حاجة
+# فيها تختلف على ماك، وكل PR منها كان بيدفع ١٥ دقيقة في الطابور وبيخرج ملغي.
+# اللي فضل هو اللي بيبني أو بيغلّف أو بيمس المنصة: core، سكربتات البناء
+# والتغليف، الـspec، وapl.py. الليلة وبناء الإصدار لسه بيشغّلوا كل حاجة.
 on:
   push:
     branches: [main]
@@ -18,9 +27,13 @@ on:
     branches: [main]
     paths:
       - ".github/**"
+      - "core/**"
+      - "apl.py"
       - "packaging/**"
       - "**/*.spec"
-      - "tools/build_*.py"
+      - "tools/build_exe.py"
+      - "tools/build_program.py"
+      - "tools/package_*.py"
       - "tools/fetch_python.py"
       - "requirements*.txt"
       - "pyproject.toml"
