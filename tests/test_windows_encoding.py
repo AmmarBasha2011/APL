@@ -188,6 +188,21 @@ def check_libraries_case(work):
              "--base", "data/libraries.json"], repo)
 
 
+def library_pages_case(work):
+    """صفحات المكتبات: بتكتب صفحة لكل مكتبة وبتطبع «كتبت N صفحة» في الآخر."""
+    catalog = work / "catalog.json"
+    catalog.write_text(json.dumps(
+        [{"name": "csv", "repo": "AmmarBasha2011/apl-csv", "title": "مكتبة CSV"},
+         {"name": "sort", "repo": "AmmarBasha2011/apl-sort", "title": "مكتبة الترتيب"}],
+        ensure_ascii=False), encoding="utf-8")
+    words = work / "words"
+    words.mkdir()
+    (words / "csv.txt").write_text("جدول_csv\nاقرا_csv\n", encoding="utf-8")
+    (words / "sort.txt").write_text("رتب\n", encoding="utf-8")
+    return ([sys.executable, str(ROOT / "tools" / "build_library_pages.py"),
+             "--catalog", str(catalog), "--words", str(words), "--out", str(work / "out")], work)
+
+
 def inline_index_check_case(work):
     """فحص الفهرس اللي جوه build.yml نفسه، مش الأداة اللي جنبه.
 
@@ -234,6 +249,7 @@ CASES = [
     ("بوابة الأداء على cp1252", perf_gate_case, 0, "بوابة الأداء"),
     ("أرقام التوثيق على cp1252", build_doc_facts_case, 1, "أرقام مش مطابقة للكتالوج"),
     ("فحص المكتبات على cp1252", check_libraries_case, 0, "الملفات سليمة"),
+    ("صفحات المكتبات على cp1252", library_pages_case, 0, "كتبت 2 صفحة"),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
 ]
 
