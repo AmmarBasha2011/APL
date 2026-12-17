@@ -81,6 +81,11 @@ def check(folder):
 
 
 def main(argv):
+    # كونسول ويندوز بترميز cp1252 بيرمي UnicodeEncodeError على أي طباعة عربي
+    # ويوقف الأداة (بناء alpha.27 وقف كده). نفس الحل اللي باقي أدوات الريبو بتستخدمه.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     paths = [a for a in argv if not a.startswith("--")]
     if not paths:
         print("الاستخدام: python tools/prepublish_check.py <مجلد المكتبة> [--json]")

@@ -112,7 +112,12 @@ jobs:
           # عدّاد الفهرس في لوج الإصدار، يتقارن بالإصدار اللي بعده بدل التخمين.
           python - <<'PY'
           import json
+          import sys
           from pathlib import Path
+          # نفس سبب باقي الأدوات: كونسول ويندوز cp1252 بيمنع طباعة العربي.
+          for stream in (sys.stdout, sys.stderr):
+              if hasattr(stream, "reconfigure"):
+                  stream.reconfigure(encoding="utf-8", errors="replace")
           meta = json.loads(Path("data/word_index/meta.json").read_text(encoding="utf-8"))
           catalog = json.loads(Path("data/libraries.json").read_text(encoding="utf-8"))
           libs = meta["libs"]

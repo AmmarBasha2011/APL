@@ -1,0 +1,174 @@
+"""كل أداة بتطبع عربي لازم تشتغل على كونسول ويندوز بترميز cp1252.
+
+ويندوز بيدي الأنابيب والملفات ترميز cp1252 (اللغة الافتراضية للجهاز)، وأي طباعة
+عربي عليه بترمي UnicodeEncodeError وتوقف الأداة. ده اللي وقّف بناء alpha.27 على
+ويندوز في الخطوة التاسعة بعد ما الفهرس اتبنى: build_word_index.py كان بيطبع
+ملخّص عربي من غير ما يظبط ترميز خرجه، والبناء كله فشل على رسالة.
+
+الفحص هنا بيشغّل الأدوات نفسها على cp1252، بيقرا اللي كتبته على الخرج كـUTF-8،
+وبيدوّر على الكلمة العربية اللي المفروض تطبعها. الخروج بكود 0 لوحده مش دليل:
+أداة بطلت تطبع عربي، أو وصلت لفرع مساعدة وخرجت، بترجع 0 ومكنتش هتثبت حاجة.
+
+Usage:  python tests/test_windows_encoding.py
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tests"))
+
+from support import utf8_streams  # noqa: E402
+
+utf8_streams()
+
+FAILURES = []
+CHECKS = []
+
+
+def check(name, condition, detail=""):
+    CHECKS.append(name)
+    if condition:
+        print("PASS  " + name)
+    else:
+        FAILURES.append(name)
+        print("FAIL  " + name + ("\n" + detail if detail else ""))
+
+
+def cp1252_env():
+    """بيئة ويندوز بترميز cp1252: من غير PYTHONUTF8، لأنه بيخفي العيب."""
+    env = {key: value for key, value in os.environ.items()
+           if key not in ("PYTHONUTF8", "PYTHONIOENCODING", "PYTHONUTF8".lower())}
+    env["PYTHONIOENCODING"] = "cp1252"
+    return env
+
+
+def run(argv, cwd, expect_code, token, name):
+    """بيشغّل الأداة على cp1252 ويقرا اللي كتبته كـUTF-8."""
+    done = subprocess.run(argv, cwd=str(cwd), capture_output=True, env=cp1252_env(),
+                          timeout=600)
+    printed = (done.stdout or b"").decode("utf-8", "replace")
+    errors = (done.stderr or b"").decode("utf-8", "replace")
+    check(name,
+          done.returncode == expect_code and token in printed,
+          "rc=%s (متوقع %s)\n--- stdout ---\n%s\n--- stderr ---\n%s"
+          % (done.returncode, expect_code, printed[-800:], errors[-800:]))
+    return printed
+
+
+def word_index_case(work):
+    """الفهرس: الملخّص العربي اللي طبعه أوقف بناء alpha.27."""
+    catalog = work / "catalog.json"
+    catalog.write_text(json.dumps([{"name": "csv", "repo": "AmmarBasha2011/apl-csv",
+                                    "title": "مكتبة CSV"}], ensure_ascii=False),
+                       encoding="utf-8")
+    return ([sys.executable, str(ROOT / "tools" / "build_word_index.py"),
+             "--out", str(work / "index"), "--cache", str(work / "cache"),
+             "--catalog", str(catalog), "--offline"], work)
+
+
+def build_program_case(work):
+    """بناء برنامج: رسالة الاستخدام عربي."""
+    return ([sys.executable, str(ROOT / "tools" / "build_program.py")], work)
+
+
+def prepublish_case(work):
+    """فحص ما قبل النشر: رسالة الاستخدام عربي."""
+    return ([sys.executable, str(ROOT / "tools" / "prepublish_check.py")], work)
+
+
+def build_health_case(work):
+    """تقرير صحة المكتبات: بيكتب عربي في الآخر."""
+    return ([sys.executable, str(ROOT / "tools" / "build_health.py"),
+             "--out", str(work / "health.json")], work)
+
+
+def release_notes_case(work):
+    """ملاحظات الإصدار: بتتكتب من تاريخ git، وعنوانها عربي."""
+    repo = work / "repo"
+    repo.mkdir()
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=str(repo), capture_output=True,
+                              text=True, encoding="utf-8")
+
+    git("init", "-q")
+    git("config", "user.email", "t@example.com")
+    git("config", "user.name", "t")
+    git("commit", "-q", "--allow-empty", "-m", "Language: أول ميزة (#5)")
+    git("tag", "v0")
+    git("commit", "-q", "--allow-empty", "-m", "feat(sort): ترتيب عربي (#652)")
+    git("tag", "v1")
+    return ([sys.executable, str(ROOT / "tools" / "release_notes.py"), "v1", "v0"], repo)
+
+
+def inline_index_check_case(work):
+    """فحص الفهرس اللي جوه build.yml نفسه، مش الأداة اللي جنبه.
+
+    alpha.27 ورّط إن الأداة عدّت والفحص اللي جوه الـworkflow وقع، فالسكربت
+    بيتاخد من build.yml زي ما هو ويتشغّل على نفس مدخلاته.
+    """
+    workflow = (ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
+    lines = workflow.splitlines()
+    start = next((i for i, line in enumerate(lines) if "python - <<'PY'" in line), None)
+    if start is None:
+        return None
+    body = []
+    for line in lines[start + 1:]:
+        if line.strip() == "PY":
+            break
+        body.append(line)
+    if not body:
+        return None
+    indent = min(len(line) - len(line.lstrip()) for line in body if line.strip())
+    script = "\n".join(line[indent:] for line in body) + "\n"
+    data = work / "data"
+    (data / "word_index").mkdir(parents=True)
+    (data / "libraries.json").write_text(
+        json.dumps([{"name": "csv", "repo": "AmmarBasha2011/apl-csv",
+                     "title": "مكتبة CSV"}], ensure_ascii=False), encoding="utf-8")
+    (data / "word_index" / "meta.json").write_text(json.dumps(
+        {"libs": [{"n": "csv", "t": "CSV", "w": 2}],
+         "shards": {"ا": "shard-0627.json"}, "segments": 1, "unreadable": []},
+        ensure_ascii=False), encoding="utf-8")
+    (work / "check.py").write_text(script, encoding="utf-8")
+    return ([sys.executable, str(work / "check.py")], work)
+
+
+# مش كل أداة بتطبع عربي ليها حالة هنا: اللي محتاج شبكة أو PyInstaller مش ممكن
+# يتشغّل في اختبار وحدة من غير بناء حقيقي أو نداء شبكة. دول برّه الجدول عن قصد:
+# build_glossary, build_doc_facts, feature_audit, catalog_deps_scan, check_libraries,
+# make_package_manifests, perf_gate, build_exe, وباقي مولّدات الصفحات.
+CASES = [
+    ("فهرس الكلمات على cp1252", word_index_case, 0, "مقطع عربي"),
+    ("بناء برنامج على cp1252", build_program_case, 1, "حدد ملف"),
+    ("فحص ما قبل النشر على cp1252", prepublish_case, 2, "الاستخدام"),
+    ("تقرير الصحة على cp1252", build_health_case, 0, "كتبت"),
+    ("ملاحظات الإصدار على cp1252", release_notes_case, 0, "الجديد في"),
+    ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
+]
+
+
+def main() -> int:
+    for name, build, expect_code, token in CASES:
+        work = Path(tempfile.mkdtemp(prefix="apl-cp1252-"))
+        prepared = build(work)
+        if prepared is None:
+            check(name, False, "السكربت مش موجود في build.yml")
+            continue
+        argv, cwd = prepared
+        run(argv, cwd, expect_code, token, name)
+
+    print()
+    total = len(CHECKS)
+    print(f"{total - len(FAILURES)}/{total} Windows encoding checks passed")
+    return 1 if FAILURES else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
