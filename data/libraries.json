@@ -42725,5 +42725,50 @@
     "name": "laituri",
     "repo": "AmmarBasha2011/apl-laituri",
     "title": "مكتبة laituri للغة APL"
+  },
+  {
+    "name": "nepali_datetime",
+    "repo": "AmmarBasha2011/apl-nepali_datetime",
+    "title": "مكتبة nepali_datetime للغة APL"
+  },
+  {
+    "name": "fastapi_sessions",
+    "repo": "AmmarBasha2011/apl-fastapi_sessions",
+    "title": "مكتبة fastapi_sessions للغة APL"
+  },
+  {
+    "name": "omniio",
+    "repo": "AmmarBasha2011/apl-omniio",
+    "title": "مكتبة omniio للغة APL"
+  },
+  {
+    "name": "maplibre",
+    "repo": "AmmarBasha2011/apl-maplibre",
+    "title": "مكتبة maplibre للغة APL"
+  },
+  {
+    "name": "ap_sandbox",
+    "repo": "AmmarBasha2011/apl-ap_sandbox",
+    "title": "مكتبة ap_sandbox للغة APL"
+  },
+  {
+    "name": "py_datastruct",
+    "repo": "AmmarBasha2011/apl-py_datastruct",
+    "title": "مكتبة py_datastruct للغة APL"
+  },
+  {
+    "name": "cclib",
+    "repo": "AmmarBasha2011/apl-cclib",
+    "title": "مكتبة cclib للغة APL"
+  },
+  {
+    "name": "carla_driver_interface",
+    "repo": "AmmarBasha2011/apl-carla_driver_interface",
+    "title": "مكتبة carla_driver_interface للغة APL"
+  },
+  {
+    "name": "stagehand_middleware",
+    "repo": "AmmarBasha2011/apl-stagehand_middleware",
+    "title": "مكتبة stagehand_middleware للغة APL"
   }
 ]
