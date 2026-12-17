@@ -2,9 +2,12 @@
 
 Usage:  python tests/test_release_notes.py
 """
+import hashlib
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 for _stream in (sys.stdout, sys.stderr):
@@ -45,8 +48,83 @@ check("سطر التحذير من التوقيع في الملاحظات", "ال
 check("الملاحظات بتقول للمستخدم يتحقق بالبصمة", "SHA256SUMS.txt" in out, out[-300:])
 
 workflow = (ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
-check("الـworkflow بيولّد SHA256SUMS.txt", "sha256sum * > SHA256SUMS.txt" in workflow)
-check("الـworkflow بيرفع كل اللي في out (ومعاهم SHA256SUMS.txt)", "out/*" in workflow)
+
+
+def release_line(needle):
+    """أمر الـworkflow نفسه (السطر اللي بيعمل الحاجة)، مش وصفه."""
+    for line in workflow.splitlines():
+        if needle in line:
+            return line.strip()
+    return ""
+
+
+def posix_shell():
+    """Shell يشغّل أمر الـworkflow. على ويندوز `bash` في System32 هو مشغّل WSL،
+    ومابيشغّلش أمر لينكس (بيرمي رسالة «ثبّت توزيعة»)، فبندوّر على Git Bash."""
+    if os.name != "nt":
+        return shutil.which("bash") or shutil.which("sh")
+    roots = (os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)"),
+             r"C:\Program Files")
+    for root in roots:
+        if not root:
+            continue
+        for relative in (r"Git\bin\bash.exe", r"Git\usr\bin\bash.exe"):
+            candidate = Path(root) / relative
+            if candidate.is_file():
+                return str(candidate)
+    return None
+
+
+def checksums_from_the_workflow(shell):
+    """بيشغّل أمر البصمات بتاع الـworkflow على مثبّتات وهمية ويقرا اللي كتبه.
+
+    بيرجّع (المثبّتات، {الملف: البصمة} اللي الأمر كتبها أو None، الملفات اللي
+    سطر النشر هيرفعها أو None، تفاصيل للفشل).
+    """
+    line = release_line("sha256sum")
+    if not line:
+        return [], None, None, "مفيش سطر sha256sum في build.yml"
+    if not shell:
+        return [], None, None, "مفيش POSIX shell على الجهاز ده، والأمر اللي في الـworkflow أمر shell"
+    upload = release_line("gh release create")
+    work = Path(tempfile.mkdtemp(prefix="notes-sums-"))
+    try:
+        out = work / "out"
+        out.mkdir()
+        installers = {"APL-linux.deb": b"linux-installer", "APL-windows.exe": b"windows-installer"}
+        for name, body in installers.items():
+            (out / name).write_bytes(body)
+        done = subprocess.run([shell, "-c", line], cwd=str(work), capture_output=True,
+                              text=True, encoding="utf-8", errors="replace", env=env)
+        written = out / "SHA256SUMS.txt"
+        if done.returncode != 0 or not written.is_file():
+            return [], None, None, "الأمر فشل (%s): %s\n%s" % (
+                done.returncode, line, (done.stderr or done.stdout)[-400:])
+        sums = {}
+        for row in written.read_text(encoding="utf-8").splitlines():
+            parts = row.split()
+            if len(parts) == 2:
+                sums[parts[1].lstrip("*")] = parts[0]
+        patterns = [token for token in upload.split() if "*" in token] if upload else []
+        published = sorted({item.name for pattern in patterns for item in work.glob(pattern)})
+        return sorted(installers), sums, published, " ".join([line, upload])
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+shell = posix_shell()
+if shell is None:
+    print("SKIP  الـworkflow بيولّد SHA256SUMS.txt  (مفيش POSIX shell على الجهاز ده)")
+    print("SKIP  الـworkflow بيرفع كل اللي في out (ومعاهم SHA256SUMS.txt)  (نفس السبب)")
+else:
+    files, sums, published, detail = checksums_from_the_workflow(shell)
+    expected = {name: hashlib.sha256(b"linux-installer" if name.endswith(".deb")
+                                     else b"windows-installer").hexdigest()
+                for name in files}
+    check("الـworkflow بيولّد SHA256SUMS.txt", sums is not None and sums == expected, detail)
+    check("الـworkflow بيرفع كل اللي في out (ومعاهم SHA256SUMS.txt)",
+          published is not None and "SHA256SUMS.txt" in published and set(files) <= set(published),
+          detail)
 
 audit = subprocess.run([sys.executable, str(ROOT / "tools" / "feature_audit.py"),
                         "--ref", "HEAD", "--allow-any-ref"],
@@ -63,9 +141,6 @@ check("عدّاد فحوص «الملف موجود» بقى 20", "20 ميزة ب
 # الملاحظات بتتقسّم مجموعات، والميزة بتتسمّى من غير البادئة، ورقم الميزة
 # "(#16)" مش بيتحول للينك PR. بنعمل مستودع مؤقت علشان الاختبار ما يتعلّقش
 # بتاريخ الريبو نفسه.
-import shutil  # noqa: E402
-import tempfile  # noqa: E402
-
 tmp = tempfile.mkdtemp(prefix="notes-")
 try:
     def g(*args):
