@@ -42025,5 +42025,205 @@
     "name": "sqlalchemy_iris",
     "repo": "AmmarBasha2011/apl-sqlalchemy_iris",
     "title": "مكتبة sqlalchemy_iris للغة APL"
+  },
+  {
+    "name": "sumologic_sdk",
+    "repo": "AmmarBasha2011/apl-sumologic_sdk",
+    "title": "مكتبة sumologic_sdk للغة APL"
+  },
+  {
+    "name": "mcubes",
+    "repo": "AmmarBasha2011/apl-mcubes",
+    "title": "مكتبة mcubes للغة APL"
+  },
+  {
+    "name": "dj_celery_panel",
+    "repo": "AmmarBasha2011/apl-dj_celery_panel",
+    "title": "مكتبة dj_celery_panel للغة APL"
+  },
+  {
+    "name": "large_image_source_multi",
+    "repo": "AmmarBasha2011/apl-large_image_source_multi",
+    "title": "مكتبة large_image_source_multi للغة APL"
+  },
+  {
+    "name": "pyexcel_ods",
+    "repo": "AmmarBasha2011/apl-pyexcel_ods",
+    "title": "مكتبة pyexcel_ods للغة APL"
+  },
+  {
+    "name": "sphinx_codeautolink",
+    "repo": "AmmarBasha2011/apl-sphinx_codeautolink",
+    "title": "مكتبة sphinx_codeautolink للغة APL"
+  },
+  {
+    "name": "nornir_utils",
+    "repo": "AmmarBasha2011/apl-nornir_utils",
+    "title": "مكتبة nornir_utils للغة APL"
+  },
+  {
+    "name": "pipedrive",
+    "repo": "AmmarBasha2011/apl-pipedrive",
+    "title": "مكتبة pipedrive للغة APL"
+  },
+  {
+    "name": "magnumclient",
+    "repo": "AmmarBasha2011/apl-magnumclient",
+    "title": "مكتبة magnumclient للغة APL"
+  },
+  {
+    "name": "sphinx_math_dollar",
+    "repo": "AmmarBasha2011/apl-sphinx_math_dollar",
+    "title": "مكتبة sphinx_math_dollar للغة APL"
+  },
+  {
+    "name": "acceldata",
+    "repo": "AmmarBasha2011/apl-acceldata",
+    "title": "مكتبة acceldata للغة APL"
+  },
+  {
+    "name": "json_database",
+    "repo": "AmmarBasha2011/apl-json_database",
+    "title": "مكتبة json_database للغة APL"
+  },
+  {
+    "name": "cekura",
+    "repo": "AmmarBasha2011/apl-cekura",
+    "title": "مكتبة cekura للغة APL"
+  },
+  {
+    "name": "booz_xform",
+    "repo": "AmmarBasha2011/apl-booz_xform",
+    "title": "مكتبة booz_xform للغة APL"
+  },
+  {
+    "name": "imas_data_dictionaries",
+    "repo": "AmmarBasha2011/apl-imas_data_dictionaries",
+    "title": "مكتبة imas_data_dictionaries للغة APL"
+  },
+  {
+    "name": "taskiq_nats",
+    "repo": "AmmarBasha2011/apl-taskiq_nats",
+    "title": "مكتبة taskiq_nats للغة APL"
+  },
+  {
+    "name": "unicodedataplus",
+    "repo": "AmmarBasha2011/apl-unicodedataplus",
+    "title": "مكتبة unicodedataplus للغة APL"
+  },
+  {
+    "name": "pytest_embedded_serial",
+    "repo": "AmmarBasha2011/apl-pytest_embedded_serial",
+    "title": "مكتبة pytest_embedded_serial للغة APL"
+  },
+  {
+    "name": "retworkx",
+    "repo": "AmmarBasha2011/apl-retworkx",
+    "title": "مكتبة retworkx للغة APL"
+  },
+  {
+    "name": "goose3",
+    "repo": "AmmarBasha2011/apl-goose3",
+    "title": "مكتبة goose3 للغة APL"
+  },
+  {
+    "name": "parsanol",
+    "repo": "AmmarBasha2011/apl-parsanol",
+    "title": "مكتبة parsanol للغة APL"
+  },
+  {
+    "name": "aiooss2",
+    "repo": "AmmarBasha2011/apl-aiooss2",
+    "title": "مكتبة aiooss2 للغة APL"
+  },
+  {
+    "name": "msmart",
+    "repo": "AmmarBasha2011/apl-msmart",
+    "title": "مكتبة msmart للغة APL"
+  },
+  {
+    "name": "unqlite",
+    "repo": "AmmarBasha2011/apl-unqlite",
+    "title": "مكتبة unqlite للغة APL"
+  },
+  {
+    "name": "safe_eth",
+    "repo": "AmmarBasha2011/apl-safe_eth",
+    "title": "مكتبة safe_eth للغة APL"
+  },
+  {
+    "name": "blockchainetl_common",
+    "repo": "AmmarBasha2011/apl-blockchainetl_common",
+    "title": "مكتبة blockchainetl_common للغة APL"
+  },
+  {
+    "name": "html_page",
+    "repo": "AmmarBasha2011/apl-html_page",
+    "title": "مكتبة html_page للغة APL"
+  },
+  {
+    "name": "cutadapt",
+    "repo": "AmmarBasha2011/apl-cutadapt",
+    "title": "مكتبة cutadapt للغة APL"
+  },
+  {
+    "name": "enzyme",
+    "repo": "AmmarBasha2011/apl-enzyme",
+    "title": "مكتبة enzyme للغة APL"
+  },
+  {
+    "name": "pip_upgrader",
+    "repo": "AmmarBasha2011/apl-pip_upgrader",
+    "title": "مكتبة pip_upgrader للغة APL"
+  },
+  {
+    "name": "odmantic",
+    "repo": "AmmarBasha2011/apl-odmantic",
+    "title": "مكتبة odmantic للغة APL"
+  },
+  {
+    "name": "titiler",
+    "repo": "AmmarBasha2011/apl-titiler",
+    "title": "مكتبة titiler للغة APL"
+  },
+  {
+    "name": "mixbox",
+    "repo": "AmmarBasha2011/apl-mixbox",
+    "title": "مكتبة mixbox للغة APL"
+  },
+  {
+    "name": "pipestat",
+    "repo": "AmmarBasha2011/apl-pipestat",
+    "title": "مكتبة pipestat للغة APL"
+  },
+  {
+    "name": "galaxy_release_util",
+    "repo": "AmmarBasha2011/apl-galaxy_release_util",
+    "title": "مكتبة galaxy_release_util للغة APL"
+  },
+  {
+    "name": "libnmap",
+    "repo": "AmmarBasha2011/apl-libnmap",
+    "title": "مكتبة libnmap للغة APL"
+  },
+  {
+    "name": "cmdkit",
+    "repo": "AmmarBasha2011/apl-cmdkit",
+    "title": "مكتبة cmdkit للغة APL"
+  },
+  {
+    "name": "scoring_matrices",
+    "repo": "AmmarBasha2011/apl-scoring_matrices",
+    "title": "مكتبة scoring_matrices للغة APL"
+  },
+  {
+    "name": "picosdk",
+    "repo": "AmmarBasha2011/apl-picosdk",
+    "title": "مكتبة picosdk للغة APL"
+  },
+  {
+    "name": "py3o",
+    "repo": "AmmarBasha2011/apl-py3o",
+    "title": "مكتبة py3o للغة APL"
   }
 ]
