@@ -21,16 +21,18 @@ on:
   push:
     branches: [ "main" ]
 
-# الصلاحيات على مستوى الـjob مش على مستوى الـworkflow: الكتابة في security-events
-# مطلوبة لرفع SARIF، والقراءة في actions مطلوبة للـreusable workflow، ومفيش داعي
-# إن صلاحية كتابة تبقى متاحة لكل الـjobs (Scorecard بيعتبر ده خطر).
+# الصلاحيات على مستوى الـworkflow: الكتابة في security-events مطلوبة لرفع SARIF،
+# والقراءة في actions مطلوبة للـreusable workflow. الـjobين هنا بيعملوا نفس الحاجة
+# بالظبط، فمفيش فرق حقيقي بين المستويين، وScorecard بيعلّم على الكتابة على مستوى
+# الـjob حتى لو كل job محتاجها (زي bearer.yml).
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
 jobs:
   scan-scheduled:
     if: ${{ github.event_name == 'push' || github.event_name == 'schedule' }}
-    permissions:
-      security-events: write
-      contents: read
-      actions: read
     uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932" # v2.7.1
     with:
       # v2 dropped --skip-git: it no longer scans the git root unless you ask
@@ -46,10 +48,6 @@ jobs:
         ./
   scan-pr:
     if: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
-    permissions:
-      security-events: write
-      contents: read
-      actions: read
     uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932" # v2.7.1
     with:
       # v2 dropped --skip-git: it no longer scans the git root unless you ask
