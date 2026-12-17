@@ -58,7 +58,7 @@ import sys
 from pathlib import Path
 
 from core.runner.source import read_source
-from core.runner.errors import did_you_mean, pick
+from .runner.errors import did_you_mean, pick
 
 #: Arabic and English spellings for every command.
 ALIASES = {

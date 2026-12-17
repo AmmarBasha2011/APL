@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
-from core.runner.errors import did_you_mean
+from .runner.errors import did_you_mean
 from pathlib import Path
 
 

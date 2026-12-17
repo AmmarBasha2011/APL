@@ -9,7 +9,7 @@ import traceback
 from contextlib import contextmanager
 
 from core.runner.source import read_source, source_line
-from core.runner.errors import did_you_mean as _dym
+from .errors import did_you_mean as _dym
 
 
 class Compilation:

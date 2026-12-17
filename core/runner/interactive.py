@@ -1,7 +1,7 @@
 """REPL evaluation and optional standard-library line editing."""
 import ast
 import atexit
-from core.runner.errors import did_you_mean
+from .errors import did_you_mean
 from pathlib import Path
 
 

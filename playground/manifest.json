@@ -111,7 +111,7 @@
     },
     {
       "path": "core/cli.py",
-      "bytes": 146912
+      "bytes": 146908
     },
     {
       "path": "core/colors.py",
@@ -235,7 +235,7 @@
     },
     {
       "path": "core/library_words.py",
-      "bytes": 4477
+      "bytes": 4473
     },
     {
       "path": "core/notebook.py",
@@ -319,7 +319,7 @@
     },
     {
       "path": "core/runner/execution.py",
-      "bytes": 19243
+      "bytes": 19232
     },
     {
       "path": "core/runner/fastpath.py",
@@ -331,7 +331,7 @@
     },
     {
       "path": "core/runner/interactive.py",
-      "bytes": 7174
+      "bytes": 7163
     },
     {
       "path": "core/runner/lessons.py",
@@ -446,6 +446,6 @@
       "bytes": 48699
     }
   ],
-  "total_bytes": 1377702,
-  "sha256": "5f9ab9a5fe07702861c587b95755055eb42f15f86ce99f575b129adf4ceba2f6"
+  "total_bytes": 1377672,
+  "sha256": "8e1e1e3ac5b8f365bcbe4916b04c1b892dd31544e929c9f1326a2ce8e211a956"
 }
