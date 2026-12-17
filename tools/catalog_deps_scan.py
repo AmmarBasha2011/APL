@@ -136,13 +136,16 @@ def simple_index_files(name, timeout):
 def resolve_latest(requirements, jobs, timeout):
     """آخر إصدار لكل حزمة على PyPI.
 
-    Returns (versions, absent, failed): versions maps declared name ->
-    (canonical name, version); absent is the set of names PyPI does not have;
-    failed maps a name to why we could not resolve a version.
+    Returns (versions, absent, unusable, failed). versions maps declared name ->
+    (canonical name, version); absent is the set of names PyPI does not have at
+    all; unusable maps a name to why PyPI answered but nothing is installable
+    (a broken catalog row, reported but not a scan failure); failed maps a name
+    to a network or API problem, which is a scan failure.
     """
     names = sorted({name for name, _ in requirements})
     versions = {}
     absent = set()
+    unusable = {}
     failed = {}
 
     def one(name):
@@ -153,8 +156,8 @@ def resolve_latest(requirements, jobs, timeout):
                 if files is None:
                     return name, None, "absent"
                 if files <= 0:
-                    return name, None, "PyPI has the project but no release files"
-                return name, None, "PyPI has the project but its JSON API returns 404"
+                    return name, None, "unusable: no release files on PyPI"
+                return name, None, "unusable: PyPI lists files but the JSON API answers 404"
             return name, None, reason
         info = payload.get("info") or {}
         version = info.get("version")
@@ -167,11 +170,13 @@ def resolve_latest(requirements, jobs, timeout):
             if resolved is None:
                 if reason == "absent":
                     absent.add(name)
+                elif reason.startswith("unusable: "):
+                    unusable[name] = reason.split(": ", 1)[1]
                 else:
                     failed[name] = reason
             else:
                 versions[name] = resolved
-    return versions, absent, failed
+    return versions, absent, unusable, failed
 
 
 def ask_osv(queries, timeout):
@@ -287,7 +292,7 @@ def load_known(path):
 
 
 def report(rows, read_ok, requirements, missing, unreadable, versions, absent, failed,
-           current, all_versions, errors, fixes=None):
+           current, all_versions, errors, fixes=None, unusable=None):
     lines = ["## ثغرات حزم الكتالوج", ""]
     lines.append("الفحص بيشوف: الحزم المعلنة صريح في requires لكل مكتبة في الكتالوج، "
                  "وبيسأل عن آخر إصدار من كل حزمة على PyPI.")
@@ -337,6 +342,12 @@ def report(rows, read_ok, requirements, missing, unreadable, versions, absent, f
         lines += ["", "### حزم معلنة ومش موجودة على PyPI"]
         for name in sorted(absent):
             lines.append(f"- {name}")
+    if unusable:
+        lines += ["", "### حزم معلنة على PyPI ومفيش لها ملفات تتنزّل",
+                  "الحزم دي مش هتتثبت، والصف بتاعها في الكتالوج محتاج قرار. "
+                  "الفحص نفسه كمل، فده تقرير مش فشل."]
+        for name, reason in sorted(unusable.items()):
+            lines.append(f"- {name}: {reason}")
     if failed:
         lines += ["", "### حزم ما اتسألش عنها PyPI"]
         for name, reason in sorted(failed.items()):
@@ -379,8 +390,9 @@ def main(argv=None):
           f"({sum(1 for _, v in requirements if v)} pinned, "
           f"{sum(1 for _, v in requirements if not v)} by name only)")
 
-    versions, absent, failed = resolve_latest(requirements, args.jobs, args.timeout)
-    print(f"latest versions from PyPI: {len(versions)} (absent {len(absent)}, unasked {len(failed)})")
+    versions, absent, unusable, failed = resolve_latest(requirements, args.jobs, args.timeout)
+    print(f"latest versions from PyPI: {len(versions)} (absent {len(absent)}, "
+          f"no files {len(unusable)}, unasked {len(failed)})")
 
     current = all_versions = None
     errors = []
@@ -402,7 +414,7 @@ def main(argv=None):
         fixes = fix_status(current, versions, fixed_by_id, args.timeout)
 
     lines = report(rows, read_ok, requirements, missing, unreadable, versions, absent, failed,
-                   current, all_versions, errors, fixes)
+                   current, all_versions, errors, fixes, unusable)
     print()
     print("\n".join(lines))
     if current:

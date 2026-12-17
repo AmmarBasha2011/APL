@@ -62,20 +62,23 @@ check("report names distributions PyPI does not have",
 # --- resolving a version: absent is not the same as "exists but unusable"
 with mock.patch.object(scan, "fetch_json", return_value=(None, "HTTP 404")), \
      mock.patch.object(scan, "simple_index_files", return_value=None):
-    versions_out, absent_out, failed_out = scan.resolve_latest({("ghost", None): {"o/apl-x"}}, 2, 5)
-check("no simple-index page means absent", absent_out == {"ghost"} and not failed_out, (versions_out, absent_out, failed_out))
+    versions_out, absent_out, unusable_out, failed_out = scan.resolve_latest({("ghost", None): {"o/apl-x"}}, 2, 5)
+check("no simple-index page means absent",
+      absent_out == {"ghost"} and not failed_out and not unusable_out, (absent_out, unusable_out, failed_out))
 
 with mock.patch.object(scan, "fetch_json", return_value=(None, "HTTP 404")), \
      mock.patch.object(scan, "simple_index_files", return_value=0):
-    versions_out, absent_out, failed_out = scan.resolve_latest({("empty", None): {"o/apl-x"}}, 2, 5)
-check("a project with no release files is a failure, not absent",
-      not absent_out and "no release files" in failed_out.get("empty", ""), failed_out)
+    versions_out, absent_out, unusable_out, failed_out = scan.resolve_latest({("empty", None): {"o/apl-x"}}, 2, 5)
+check("a project with no release files is a finding, not a failure",
+      not absent_out and not failed_out and "no release files" in unusable_out.get("empty", ""),
+      (unusable_out, failed_out))
 
 with mock.patch.object(scan, "fetch_json", return_value=(None, "HTTP 404")), \
      mock.patch.object(scan, "simple_index_files", return_value=7):
-    versions_out, absent_out, failed_out = scan.resolve_latest({("b3", None): {"o/apl-x"}}, 2, 5)
-check("a project whose JSON API 404s but has files is a failure",
-      not absent_out and "JSON API" in failed_out.get("b3", ""), failed_out)
+    versions_out, absent_out, unusable_out, failed_out = scan.resolve_latest({("b3", None): {"o/apl-x"}}, 2, 5)
+check("a project whose JSON API 404s but has files is a finding",
+      not absent_out and not failed_out and "JSON API" in unusable_out.get("b3", ""),
+      (unusable_out, failed_out))
 
 # --- fix status: installable vs named-but-missing vs none
 versions2 = {"a": ("a", "1.0.0"), "b": ("b", "2.0.0"), "c": ("c", "3.0.0")}
@@ -114,7 +117,8 @@ def run(**overrides):
     argv = ["--catalog", str(catalog), "--known", str(known), "--summary", str(work / "summary.md")]
     patches = [
         mock.patch.object(scan, "collect", return_value=overrides.get("collect", (requirements, {}, {}))),
-        mock.patch.object(scan, "resolve_latest", return_value=overrides.get("resolve", (versions, set(), {}))),
+        mock.patch.object(scan, "resolve_latest",
+                          return_value=overrides.get("resolve", (versions, set(), {}, {}))),
         mock.patch.object(scan, "ask_osv", side_effect=overrides.get("osv", [({}, None), ({}, None)])),
     ]
     for patch in patches:
@@ -137,11 +141,11 @@ code, text = run(osv=[({}, "OSV batch 3 failed: HTTP 429"), ({}, None)])
 check("an OSV failure fails the job instead of passing", code == 2, text[-400:])
 check("an OSV failure is named in the output", "HTTP 429" in text and "ما كملش" in text, text[-600:])
 
-code, text = run(resolve=(versions, set(), {"ghost": "network: URLError"}))
+code, text = run(resolve=(versions, set(), {}, {"ghost": "network: URLError"}))
 check("a PyPI failure fails the job", code == 2, text[-400:])
 check("a PyPI failure is named", "ghost" in text, text[-600:])
 
-code, text = run(resolve=(versions, {"ghost"}, {}))
+code, text = run(resolve=(versions, {"ghost"}, {}, {}))
 check("a distribution PyPI does not have is reported, not failed", code == 0, text[-400:])
 check("an absent distribution is named", "ghost" in text, text[-800:])
 
@@ -152,6 +156,10 @@ check("a missing manifest is named", "o/apl-b" in text, text[-600:])
 known.write_text(json.dumps({"known_missing": [{"repo": "o/apl-b", "reason": "اتشال عن قصد"}]}), encoding="utf-8")
 code, text = run(collect=(requirements, {"o/apl-b": "HTTP 404"}, {}))
 check("a manifest recorded as removed does not fail the job", code == 0, text[-400:])
+
+code, text = run(resolve=(versions, set(), {"broken": "no release files on PyPI"}, {}))
+check("a broken catalog row does not fail the job", code == 0, text[-400:])
+check("a broken catalog row is named in the summary", "broken" in text, text[-800:])
 
 check("the step summary is written", (work / "summary.md").exists()
       and "ثغرات حزم الكتالوج" in (work / "summary.md").read_text(encoding="utf-8"))
