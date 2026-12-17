@@ -8393,19 +8393,6 @@
   "words": 284,
   "words_plain": 0
  },
- "b3_prosaic_runtime": {
-  "archived": false,
-  "category": "غير مصنّف",
-  "ci": false,
-  "license": "PSF-2.0",
-  "package": "b3-prosaic-runtime",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-b3_prosaic_runtime",
-  "stars": 0,
-  "tests": false,
-  "words": 680,
-  "words_plain": 0
- },
  "bababel": {
   "archived": false,
   "category": "غير مصنّف",
