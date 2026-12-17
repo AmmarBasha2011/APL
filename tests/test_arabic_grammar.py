@@ -56,7 +56,8 @@ CASES = [
     # a caller who knows the right plural passes it
     ("3 أسفار", 'اطبع(عدد_ومعدود(3, "كتاب", "أسفار"))\n', "3 أسفار"),
     # a number that is not a whole number keeps the singular
-    ("2.5 كيلو", 'اطبع(عدد_ومعدود(2.5, "كيلو"))\n', "2.5 كيلو"),
+    # الكسور بقت بالكلام: «كيلوين ونصف» بدل «2.5 كيلو».
+    ("2.5 كيلو", 'اطبع(عدد_ومعدود(2.5, "كيلو"))\n', "كيلوين ونصف"),
     # it reads its number from a variable, like any other call
     ("from a variable", 'ن = 4\nاطبع(عدد_ومعدود(ن, "بيت"))\n', "4 بيوت"),
     # a word nobody listed falls back to its own shape rather than a wrong plural
