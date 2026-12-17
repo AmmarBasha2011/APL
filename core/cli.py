@@ -58,6 +58,7 @@ import sys
 from pathlib import Path
 
 from core.runner.source import read_source
+from core.runner.errors import did_you_mean, pick
 
 #: Arabic and English spellings for every command.
 ALIASES = {
@@ -2799,8 +2800,8 @@ def _library(rest):
         import difflib
         close = difflib.get_close_matches(rest[0], list(LIBRARY_ALIASES), n=1, cutoff=.6)
         if close:
-            print(f'أمر غير معروف: {rest[0]}.')
-            print(f'هل تقصد: {close[0]}؟')
+            print(pick(f'أمر غير معروف: {rest[0]}.', f'Unknown command: {rest[0]}.'))
+            print(did_you_mean(close[0]))
     return _library_usage()
 
 
@@ -2942,8 +2943,9 @@ def main(argv=None):
             return _run([first, *argv])
         import difflib
         close = difflib.get_close_matches(first, list(ALIASES), n=1, cutoff=.6)
-        hint = f'\nهل تقصد: {close[0]}؟' if close else ''
-        return _error(f'أمر غير معروف: {first}.{hint}\nاكتب: عمار مساعدة')
+        hint = ('\n' + did_you_mean(close[0])) if close else ''
+        return _error(pick(f'أمر غير معروف: {first}.', f'Unknown command: {first}.') + hint
+                      + '\n' + pick('اكتب: عمار مساعدة', 'Run: عمار مساعدة'))
     if command == 'run':
         return _run(argv)
     if command == 'report':

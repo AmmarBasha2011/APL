@@ -1,6 +1,7 @@
 """REPL evaluation and optional standard-library line editing."""
 import ast
 import atexit
+from core.runner.errors import did_you_mean
 from pathlib import Path
 
 
@@ -82,14 +83,14 @@ def hint(error, namespace):
     import difflib
     if isinstance(error, NameError) and getattr(error, 'name', None):
         found = difflib.get_close_matches(error.name, names(namespace), n=1, cutoff=.6)
-        return f"هل تقصد: {found[0]}؟" if found else ''
+        return did_you_mean(found[0]) if found else ''
     if isinstance(error, AttributeError) and getattr(error, 'name', None) and getattr(error, 'obj', None) is not None:
         try:
             options = [n for n in dir(error.obj) if not n.startswith('_')]
         except Exception:
             return ''
         found = difflib.get_close_matches(error.name, options, n=1, cutoff=.6)
-        return f"هل تقصد: {found[0]}؟" if found else ''
+        return did_you_mean(found[0]) if found else ''
     return ''
 
 

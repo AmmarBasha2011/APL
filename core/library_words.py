@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
+from core.runner.errors import did_you_mean
 from pathlib import Path
 
 
@@ -89,10 +90,15 @@ def hint(word: str) -> str:
             if not owner:
                 continue
             if installed(owner):
-                lines.append(f'هل تقصد: {candidate}؟ (من مكتبة {owner}، متسطبة)')
+                lines.append(did_you_mean(
+                    candidate,
+                    note_ar=f' (من مكتبة {owner}، متسطبة)',
+                    note_en=f' (from library {owner}, installed)'))
             else:
-                lines.append(f'هل تقصد: {candidate}؟ (من مكتبة {owner}، سطّبها بـ: '
-                             f'عمار مكتبة تحميل {owner})')
+                lines.append(did_you_mean(
+                    candidate,
+                    note_ar=f' (من مكتبة {owner}، سطّبها بـ: عمار مكتبة تحميل {owner})',
+                    note_en=f' (from library {owner}, install it with: عمار مكتبة تحميل {owner})'))
         return '\n'.join(lines[:3])
     if installed(library):
         return ''

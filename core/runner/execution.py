@@ -9,6 +9,7 @@ import traceback
 from contextlib import contextmanager
 
 from core.runner.source import read_source, source_line
+from core.runner.errors import did_you_mean as _dym
 
 
 class Compilation:
@@ -243,7 +244,7 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         names -= {error.name}
         matches = difflib.get_close_matches(error.name, names, n=1, cutoff=.65)
         if matches:
-            text += '\nهل تقصد: ' + _preferred_word(matches[0]) + '؟'
+            text += '\n' + _dym(_preferred_word(matches[0]))
     # Did-you-mean for a misspelled attribute or a missing local module.
     if isinstance(error, AttributeError) and getattr(error, 'name', None) \
             and getattr(error, 'obj', None) is not None:
@@ -253,7 +254,7 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
             options = []
         found = difflib.get_close_matches(error.name, options, n=1, cutoff=.6)
         if found:
-            text += '\nهل تقصد: ' + found[0] + '؟'
+            text += '\n' + _dym(found[0])
     if isinstance(error, SyntaxError):
         # A misspelled keyword at the start of the line is the usual cause.
         import re
@@ -262,7 +263,7 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         if first and first.group(1) not in KEYWORDS:
             found = difflib.get_close_matches(first.group(1), KEYWORDS, n=1, cutoff=.75)
             if found:
-                text += '\nهل تقصد: ' + found[0] + '؟'
+                text += '\n' + _dym(found[0])
     if isinstance(error, ModuleNotFoundError) and error.name:
         try:
             here = Path(filename).resolve().parent
@@ -276,7 +277,7 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         found = difflib.get_close_matches(error.name.split('.')[0], local, n=1, cutoff=.6) \
             or difflib.get_close_matches(error.name.split('.')[0], stdlib, n=1, cutoff=.75)
         if found:
-            text += '\nهل تقصد: ' + found[0] + '؟'
+            text += '\n' + _dym(found[0])
     # `from json import dupms`: suggest a name the module really has.
     if type(error) is ImportError and getattr(error, 'name', None):
         import re as _re
@@ -287,7 +288,7 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
             found = difflib.get_close_matches(
                 wanted.group(1), [n for n in dir(module) if not n.startswith('_')], n=1, cutoff=.6)
             if found:
-                text += '\nهل تقصد: ' + found[0] + '؟'
+                text += '\n' + _dym(found[0])
     # مكتبة مش عارفة تستورد الحزمة اللي بتلفها: نقول نسخة بايثون المطلوبة واللي شغال.
     try:
         from core import importerrors
