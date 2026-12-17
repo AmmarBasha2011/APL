@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -138,6 +139,29 @@ def perf_gate_case(work):
     return ([sys.executable, str(ROOT / "tools" / "perf_gate.py")], repo)
 
 
+def build_doc_facts_case(work):
+    """أرقام التوثيق: الأداة بتحسب الأرقام من الكتالوج وبتصلّح اللي بين العلامتين.
+
+    الأداة بتشتغل على مستودعها هي (ROOT = أبو مجلد tools) وبتكتب في README
+    نفسه، فالحالة بتحط نسخة منها في مستودع مؤقت وتشغّلها هناك. المدخل رقم قديم
+    في التوثيق، فالفحص بيرجّع 1 وبيطبع سطر عربي — والسطر ده هو اللي كان بيوقف
+    على cp1252.
+    """
+    repo = work / "repo"
+    (repo / "tools").mkdir(parents=True)
+    (repo / "data").mkdir()
+    (repo / "editors" / "lsp").mkdir(parents=True)
+    shutil.copy(ROOT / "tools" / "build_doc_facts.py", repo / "tools" / "build_doc_facts.py")
+    (repo / "data" / "libraries.json").write_text(json.dumps(
+        [{"name": "csv", "repo": "AmmarBasha2011/apl-csv", "title": "مكتبة CSV"},
+         {"name": "sort", "repo": "someone/apl-sort", "title": "مكتبة الترتيب"}],
+        ensure_ascii=False), encoding="utf-8")
+    stale = "المكتبات: <!--عدد_المكتبات-->6948<!--/عدد_المكتبات-->\n"
+    for rel in ("README.md", "APL-for-AI-agents.md", "editors/lsp/README.md"):
+        (repo / rel).write_text(stale, encoding="utf-8")
+    return ([sys.executable, str(repo / "tools" / "build_doc_facts.py"), "--check"], repo)
+
+
 def inline_index_check_case(work):
     """فحص الفهرس اللي جوه build.yml نفسه، مش الأداة اللي جنبه.
 
@@ -173,7 +197,7 @@ def inline_index_check_case(work):
 
 # مش كل أداة بتطبع عربي ليها حالة هنا: اللي محتاج شبكة أو PyInstaller مش ممكن
 # يتشغّل في اختبار وحدة من غير بناء حقيقي أو نداء شبكة. دول برّه الجدول عن قصد:
-# build_glossary, build_doc_facts, feature_audit, catalog_deps_scan, check_libraries,
+# build_glossary, feature_audit, catalog_deps_scan, check_libraries,
 # make_package_manifests, perf_gate, build_exe, وباقي مولّدات الصفحات.
 CASES = [
     ("فهرس الكلمات على cp1252", word_index_case, 0, "مقطع عربي"),
@@ -182,6 +206,7 @@ CASES = [
     ("تقرير الصحة على cp1252", build_health_case, 0, "كتبت"),
     ("ملاحظات الإصدار على cp1252", release_notes_case, 0, "الجديد في"),
     ("بوابة الأداء على cp1252", perf_gate_case, 0, "بوابة الأداء"),
+    ("أرقام التوثيق على cp1252", build_doc_facts_case, 1, "أرقام مش مطابقة للكتالوج"),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
 ]
 
