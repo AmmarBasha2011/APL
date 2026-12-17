@@ -36,6 +36,19 @@ jobs:
           # على المصدر مش على النسخة.
           ignore-globs: "**/.git/**,**/bin/**,playground/manifest.json"
 
+      # playground/manifest.json ملف مولّد (tools/build_playground.py بيكتبه من
+      # جديد مع كل تغيير في core/)، وسطور الـsha256 اللي جواه بصمة محتوى مش
+      # مفاتيح سرية. الملف بيتشال من النتايج قبل الرفع عشان كل إعادة بناء
+      # ماترجّعش نفس التنبيه من تاني، واللي بيتفحص هو المصدر بس. الاستبعاد
+      # على المسار ده لوحده؛ أي مسار تاني محتاج قرار مش هنا.
+      - name: استبعاد الـmanifest المولّد من نتايج الفحص
+        run: |
+          if [ -f devskim-results.sarif ]; then
+            jq 'del(.runs[].results[] | select(.locations[0].physicalLocation.artifactLocation.uri | endswith("playground/manifest.json")))' \
+              devskim-results.sarif > devskim-clean.sarif
+            mv devskim-clean.sarif devskim-results.sarif
+          fi
+
       - name: Upload DevSkim scan results to GitHub Security tab
         uses: github/codeql-action/upload-sarif@bd1677e6543e453c6fa94c1e3b3227af5a7d69d6 # v3
         with:
