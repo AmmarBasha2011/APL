@@ -42770,5 +42770,95 @@
     "name": "stagehand_middleware",
     "repo": "AmmarBasha2011/apl-stagehand_middleware",
     "title": "مكتبة stagehand_middleware للغة APL"
+  },
+  {
+    "name": "cdk8s_plus_37",
+    "repo": "AmmarBasha2011/apl-cdk8s_plus_37",
+    "title": "مكتبة cdk8s_plus_37 للغة APL"
+  },
+  {
+    "name": "ci_esta",
+    "repo": "AmmarBasha2011/apl-ci_esta",
+    "title": "مكتبة ci_esta للغة APL"
+  },
+  {
+    "name": "jsonrpc_base",
+    "repo": "AmmarBasha2011/apl-jsonrpc_base",
+    "title": "مكتبة jsonrpc_base للغة APL"
+  },
+  {
+    "name": "rio_stac",
+    "repo": "AmmarBasha2011/apl-rio_stac",
+    "title": "مكتبة rio_stac للغة APL"
+  },
+  {
+    "name": "yamkix",
+    "repo": "AmmarBasha2011/apl-yamkix",
+    "title": "مكتبة yamkix للغة APL"
+  },
+  {
+    "name": "mcp_server_datahub",
+    "repo": "AmmarBasha2011/apl-mcp_server_datahub",
+    "title": "مكتبة mcp_server_datahub للغة APL"
+  },
+  {
+    "name": "google_metrax",
+    "repo": "AmmarBasha2011/apl-google_metrax",
+    "title": "مكتبة google_metrax للغة APL"
+  },
+  {
+    "name": "poi",
+    "repo": "AmmarBasha2011/apl-poi",
+    "title": "مكتبة poi للغة APL"
+  },
+  {
+    "name": "pyshadow",
+    "repo": "AmmarBasha2011/apl-pyshadow",
+    "title": "مكتبة pyshadow للغة APL"
+  },
+  {
+    "name": "lacing",
+    "repo": "AmmarBasha2011/apl-lacing",
+    "title": "مكتبة lacing للغة APL"
+  },
+  {
+    "name": "bumps",
+    "repo": "AmmarBasha2011/apl-bumps",
+    "title": "مكتبة bumps للغة APL"
+  },
+  {
+    "name": "percy",
+    "repo": "AmmarBasha2011/apl-percy",
+    "title": "مكتبة percy للغة APL"
+  },
+  {
+    "name": "luzmo_sdk",
+    "repo": "AmmarBasha2011/apl-luzmo_sdk",
+    "title": "مكتبة luzmo_sdk للغة APL"
+  },
+  {
+    "name": "braintrust_api",
+    "repo": "AmmarBasha2011/apl-braintrust_api",
+    "title": "مكتبة braintrust_api للغة APL"
+  },
+  {
+    "name": "nonebot_adapter_onebot",
+    "repo": "AmmarBasha2011/apl-nonebot_adapter_onebot",
+    "title": "مكتبة nonebot_adapter_onebot للغة APL"
+  },
+  {
+    "name": "words2num2",
+    "repo": "AmmarBasha2011/apl-words2num2",
+    "title": "مكتبة words2num2 للغة APL"
+  },
+  {
+    "name": "trakit",
+    "repo": "AmmarBasha2011/apl-trakit",
+    "title": "مكتبة trakit للغة APL"
+  },
+  {
+    "name": "selective_deps",
+    "repo": "AmmarBasha2011/apl-selective_deps",
+    "title": "مكتبة selective_deps للغة APL"
   }
 ]
