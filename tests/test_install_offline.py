@@ -150,11 +150,6 @@ def main():
         finally:
             offline_bundle.download_wheels = real_wheels
 
-        # --- the pip command used offline --------------------------------
-        command = offline_bundle.install_command(Path("/tmp/wheels"), ["requests"])
-        check("the offline pip command refuses the network",
-              "--no-index" in command and "--find-links" in command, " ".join(command))
-
         # --- a bundle without wheels for a library that needs them -------
         classroom2 = work / "classroom2"
         classroom2.mkdir()
@@ -162,7 +157,11 @@ def main():
         calls = []
 
         def recorder(command, **kwargs):
-            calls.append(command)
+            # اللي pip استلمه فعلاً وقت التركيب: من غير فهرس نت، والملفات من
+            # جوه الحزمة نفسها (المجلد المؤقت اللي اتفكّت فيه) مش من الشبكة.
+            links = command[command.index("--find-links") + 1] if "--find-links" in command else ""
+            wheels = sorted(item.name for item in Path(links).glob("*.whl")) if links else []
+            calls.append({"command": command, "wheels": wheels})
 
             class Result:
                 returncode = 0
@@ -171,8 +170,12 @@ def main():
             return Result()
 
         code = offline_bundle.install(work / "rich.tar.gz", runner=recorder)
+        offline = calls[0] if calls else {"command": [], "wheels": []}
         check("installing a bundle with wheels runs pip offline",
-              code == 0 and calls and "--no-index" in calls[0], str(calls[:1]))
+              code == 0 and bool(offline["command"]) and "--no-index" in offline["command"],
+              str(offline["command"]))
+        check("the pip call installs the wheels that came inside the bundle",
+              offline["wheels"] == ["requests-2.31.0-py3-none-any.whl"], str(offline["wheels"]))
 
         # --- a bundle that tries to write outside itself ------------------
         evil = work / "evil.tar.gz"
