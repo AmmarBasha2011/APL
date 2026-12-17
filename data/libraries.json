@@ -39192,11 +39192,6 @@
     "title": "مكتبة mapbox للغة APL"
   },
   {
-    "name": "mcp_agent",
-    "repo": "AmmarBasha2011/apl-mcp_agent",
-    "title": "مكتبة mcp_agent للغة APL"
-  },
-  {
     "name": "mcp_gee_sweet",
     "repo": "AmmarBasha2011/apl-mcp_gee_sweet",
     "title": "مكتبة mcp_gee_sweet للغة APL"
@@ -39730,16 +39725,6 @@
     "name": "hydra_submitit_launcher",
     "repo": "AmmarBasha2011/apl-hydra_submitit_launcher",
     "title": "مكتبة hydra_submitit_launcher للغة APL"
-  },
-  {
-    "name": "academic_metrics",
-    "repo": "AmmarBasha2011/apl-academic_metrics",
-    "title": "مكتبة academic_metrics للغة APL"
-  },
-  {
-    "name": "academicagent",
-    "repo": "AmmarBasha2011/apl-academicagent",
-    "title": "مكتبة academicagent للغة APL"
   },
   {
     "name": "aibridge_test",
