@@ -58,7 +58,24 @@ def release_line(needle):
     return ""
 
 
-def checksums_from_the_workflow():
+def posix_shell():
+    """Shell يشغّل أمر الـworkflow. على ويندوز `bash` في System32 هو مشغّل WSL،
+    ومابيشغّلش أمر لينكس (بيرمي رسالة «ثبّت توزيعة»)، فبندوّر على Git Bash."""
+    if os.name != "nt":
+        return shutil.which("bash") or shutil.which("sh")
+    roots = (os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)"),
+             r"C:\Program Files")
+    for root in roots:
+        if not root:
+            continue
+        for relative in (r"Git\bin\bash.exe", r"Git\usr\bin\bash.exe"):
+            candidate = Path(root) / relative
+            if candidate.is_file():
+                return str(candidate)
+    return None
+
+
+def checksums_from_the_workflow(shell):
     """بيشغّل أمر البصمات بتاع الـworkflow على مثبّتات وهمية ويقرا اللي كتبه.
 
     بيرجّع (المثبّتات، {الملف: البصمة} اللي الأمر كتبها أو None، الملفات اللي
@@ -67,8 +84,8 @@ def checksums_from_the_workflow():
     line = release_line("sha256sum")
     if not line:
         return [], None, None, "مفيش سطر sha256sum في build.yml"
-    if not shutil.which("bash"):
-        return [], None, None, "مفيش bash على الجهاز ده، والأمر اللي في الـworkflow bash"
+    if not shell:
+        return [], None, None, "مفيش POSIX shell على الجهاز ده، والأمر اللي في الـworkflow أمر shell"
     upload = release_line("gh release create")
     work = Path(tempfile.mkdtemp(prefix="notes-sums-"))
     try:
@@ -77,11 +94,12 @@ def checksums_from_the_workflow():
         installers = {"APL-linux.deb": b"linux-installer", "APL-windows.exe": b"windows-installer"}
         for name, body in installers.items():
             (out / name).write_bytes(body)
-        done = subprocess.run(["bash", "-c", line], cwd=str(work), capture_output=True,
+        done = subprocess.run([shell, "-c", line], cwd=str(work), capture_output=True,
                               text=True, encoding="utf-8", errors="replace", env=env)
         written = out / "SHA256SUMS.txt"
         if done.returncode != 0 or not written.is_file():
-            return [], None, None, "الأمر فشل: %s\n%s" % (line, (done.stderr or done.stdout)[-400:])
+            return [], None, None, "الأمر فشل (%s): %s\n%s" % (
+                done.returncode, line, (done.stderr or done.stdout)[-400:])
         sums = {}
         for row in written.read_text(encoding="utf-8").splitlines():
             parts = row.split()
@@ -94,13 +112,19 @@ def checksums_from_the_workflow():
         shutil.rmtree(work, ignore_errors=True)
 
 
-files, sums, published, detail = checksums_from_the_workflow()
-expected = {name: hashlib.sha256(b"linux-installer" if name.endswith(".deb") else b"windows-installer").hexdigest()
-            for name in files}
-check("الـworkflow بيولّد SHA256SUMS.txt", sums is not None and sums == expected, detail)
-check("الـworkflow بيرفع كل اللي في out (ومعاهم SHA256SUMS.txt)",
-      published is not None and "SHA256SUMS.txt" in published and set(files) <= set(published),
-      detail)
+shell = posix_shell()
+if shell is None:
+    print("SKIP  الـworkflow بيولّد SHA256SUMS.txt  (مفيش POSIX shell على الجهاز ده)")
+    print("SKIP  الـworkflow بيرفع كل اللي في out (ومعاهم SHA256SUMS.txt)  (نفس السبب)")
+else:
+    files, sums, published, detail = checksums_from_the_workflow(shell)
+    expected = {name: hashlib.sha256(b"linux-installer" if name.endswith(".deb")
+                                     else b"windows-installer").hexdigest()
+                for name in files}
+    check("الـworkflow بيولّد SHA256SUMS.txt", sums is not None and sums == expected, detail)
+    check("الـworkflow بيرفع كل اللي في out (ومعاهم SHA256SUMS.txt)",
+          published is not None and "SHA256SUMS.txt" in published and set(files) <= set(published),
+          detail)
 
 audit = subprocess.run([sys.executable, str(ROOT / "tools" / "feature_audit.py"),
                         "--ref", "HEAD", "--allow-any-ref"],
