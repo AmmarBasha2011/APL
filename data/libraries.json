@@ -42860,5 +42860,60 @@
     "name": "selective_deps",
     "repo": "AmmarBasha2011/apl-selective_deps",
     "title": "مكتبة selective_deps للغة APL"
+  },
+  {
+    "name": "PyBambooHR",
+    "repo": "AmmarBasha2011/apl-PyBambooHR",
+    "title": "مكتبة PyBambooHR للغة APL"
+  },
+  {
+    "name": "myPyllant",
+    "repo": "AmmarBasha2011/apl-myPyllant",
+    "title": "مكتبة myPyllant للغة APL"
+  },
+  {
+    "name": "pysafebrowsing",
+    "repo": "AmmarBasha2011/apl-pysafebrowsing",
+    "title": "مكتبة pysafebrowsing للغة APL"
+  },
+  {
+    "name": "pytauargus",
+    "repo": "AmmarBasha2011/apl-pytauargus",
+    "title": "مكتبة pytauargus للغة APL"
+  },
+  {
+    "name": "seeuletter",
+    "repo": "AmmarBasha2011/apl-seeuletter",
+    "title": "مكتبة seeuletter للغة APL"
+  },
+  {
+    "name": "bgen",
+    "repo": "AmmarBasha2011/apl-bgen",
+    "title": "مكتبة bgen للغة APL"
+  },
+  {
+    "name": "qwen_code_sdk",
+    "repo": "AmmarBasha2011/apl-qwen_code_sdk",
+    "title": "مكتبة qwen_code_sdk للغة APL"
+  },
+  {
+    "name": "hickle",
+    "repo": "AmmarBasha2011/apl-hickle",
+    "title": "مكتبة hickle للغة APL"
+  },
+  {
+    "name": "jpylyzer",
+    "repo": "AmmarBasha2011/apl-jpylyzer",
+    "title": "مكتبة jpylyzer للغة APL"
+  },
+  {
+    "name": "mibz2",
+    "repo": "AmmarBasha2011/apl-mibz2",
+    "title": "مكتبة mibz2 للغة APL"
+  },
+  {
+    "name": "pyflame",
+    "repo": "AmmarBasha2011/apl-pyflame",
+    "title": "مكتبة pyflame للغة APL"
   }
 ]
