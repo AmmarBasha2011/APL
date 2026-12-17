@@ -257,6 +257,21 @@ def language():
     return value if value in _LANGUAGES else "ar"
 
 
+def pick(ar, en, lang=None):
+    """نص حسب APL_LANG: عربي، إنجليزي، أو الاتنين مع بعض."""
+    lang = lang or language()
+    if lang == "en":
+        return en
+    if lang == "both":
+        return ar + "\n" + en
+    return ar
+
+
+def did_you_mean(word, note_ar="", note_en="", lang=None):
+    """سطر «هل تقصد» حسب APL_LANG، ومعاه ملاحظة اختيارية بلغة كل سطر."""
+    return pick(f"هل تقصد: {word}؟" + note_ar, f"Did you mean: {word}?" + note_en, lang)
+
+
 def english_message(error):
     """رسالة الخطأ كما كتبها بايثون، بنوعها، ومعه الكود الثابت."""
     text = error.args[0] if error.args and isinstance(error.args[0], str) else str(error)
