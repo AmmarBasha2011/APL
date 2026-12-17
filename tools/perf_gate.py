@@ -40,6 +40,11 @@ def measure(folder):
 
 
 def main():
+    # كونسول ويندوز بترميز cp1252 بيرمي UnicodeEncodeError على أي طباعة عربي
+    # ويوقف البوابة قبل ما تقيس. نفس الحل اللي باقي أدوات الريبو بتستخدمه.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     with open(BASELINE, encoding="utf-8") as handle:
         meta = json.load(handle)
     commit = meta.get("_commit")
