@@ -208,13 +208,28 @@ def save_json(path: Path, data):
     tmp.replace(path)
 
 
-def graphql_page(token, names, limiter):
+def repo_for(entry):
+    """ريبو المكتبة زي ما هو في الكتالوج، والا المشتق من اسمها.
+
+    الكتالوج مش كله `AmmarBasha2011/apl-<name>`: فيه صفوف اسم الموديول فيها مش
+    زي آخر الريبو (PyBambooHR بحروف كبيرة، myPyllant زي ما هي). اشتقاق الريبو
+    من الاسم بيروح لريبو تاني أو لريبو مش موجود، والصف بيسقط من غير ما حد ياخد
+    باله — عشان كده بنقرا `repo` من الصف الأول.
+    """
+    name = entry.get("name") if isinstance(entry, dict) else None
+    repo = entry.get("repo") if isinstance(entry, dict) else None
+    if isinstance(repo, str) and "/" in repo:
+        return repo
+    return f"AmmarBasha2011/apl-{name}"
+
+
+def graphql_page(token, rows, limiter):
     """pushedAt, archived, stars and the root listing for up to PAGE repos."""
     fields = []
-    for index, name in enumerate(names):
-        repo = f"AmmarBasha2011/apl-{name}"
+    for index, entry in enumerate(rows):
+        owner, _, repo_name = repo_for(entry).partition("/")
         fields.append(
-            f'r{index}: repository(owner:"AmmarBasha2011", name:"apl-{name}") '
+            f'r{index}: repository(owner:"{owner}", name:"{repo_name}") '
             "{ pushedAt isArchived stargazerCount licenseInfo { spdxId } "
             'object(expression:"HEAD:") { ... on Tree { entries { name } } } }')
     query = "{ " + " ".join(fields) + " }"
@@ -235,10 +250,10 @@ def graphql_page(token, names, limiter):
         raise Stopped("GitHub returned errors only: " + json.dumps(payload["errors"])[:300])
     data = payload.get("data") or {}
     out = {}
-    for index, name in enumerate(names):
+    for index, row in enumerate(rows):
         entry = data.get(f"r{index}") or {}
         tree = ((entry.get("object") or {}).get("entries") or [])
-        out[name] = {
+        out[row["name"]] = {
             "pushed_at": (entry.get("pushedAt") or "")[:10] or None,
             "archived": bool(entry.get("isArchived")),
             "stars": entry.get("stargazerCount"),
@@ -293,9 +308,10 @@ def pypi_classifiers(package, limiter, etags, cache):
     return list(info.get("classifiers") or [])
 
 
-def harvest_one(name, meta, limiter_raw, etags, cache):
+def harvest_one(row, meta, limiter_raw, etags, cache):
     """The fields that need the library's own files."""
-    repo = f"AmmarBasha2011/apl-{name}"
+    name = row["name"]
+    repo = repo_for(row)
     record = {}
     manifest = raw_text(RAW.format(repo=repo, path="apl-library.json"),
                         limiter_raw, etags, cache)
@@ -442,9 +458,8 @@ def main(argv=None):
     try:
         for start in range(0, len(todo), PAGE):
             page = todo[start:start + PAGE]
-            names = [entry["name"] for entry in page]
             try:
-                batch = graphql_page(token, names, limiter_api)
+                batch = graphql_page(token, page, limiter_api)
             except Stopped as stop:
                 print(str(stop), file=sys.stderr)
                 save_json(target, result)
@@ -452,7 +467,7 @@ def main(argv=None):
                 return 3
             def work(entry):
                 name = entry["name"]
-                record = harvest_one(name, batch.get(name) or {}, limiter_raw, etags, cache)
+                record = harvest_one(entry, batch.get(name) or {}, limiter_raw, etags, cache)
                 record["repo"] = entry["repo"]
                 return name, record
 

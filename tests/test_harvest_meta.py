@@ -18,9 +18,10 @@ for _stream in (sys.stdout, sys.stderr):
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import harvest_library_meta as harvest  # noqa: E402
 from harvest_library_meta import (  # noqa: E402
     CATEGORIES, UNCATEGORISED, category_from, count_plain_words, count_words,
-    has_ci, has_tests)
+    has_ci, has_tests, repo_for)
 
 failures = 0
 
@@ -79,6 +80,70 @@ check("the real bigquery root has no tests", not has_tests(["LICENSE", "README.m
                                                            "apl-library.json", "bigquery_funcs.py"]))
 check("the real numpy root has CI", has_ci([".github", "LICENSE", "README.md", "__pycache__",
                                             "apl-library.json", "numpy_funcs.py"]))
+
+# --- the repo comes from the row, not from the name --------------------------
+# صفين زي اللي في الكتالوج: اسم الموديول مش زي آخر الريبو. الصف الأول بحروف
+# كبيرة، والتاني زي ما هو مكتوب. اشتقاق الريبو من الاسم بيروح لمكان تاني،
+# والصف بيسقط من غير ما حد ياخد باله.
+PYBAMBOO = {"name": "PyBambooHR", "repo": "AmmarBasha2011/apl-pybamboohr-py",
+            "title": "BambooHR بالعربي"}
+MYPYLLANT = {"name": "myPyllant", "repo": "AmmarBasha2011/apl-pyllant",
+             "title": "Pyllant بالعربي"}
+
+check("a row keeps its own repo when the module name has capitals",
+      repo_for(PYBAMBOO) == "AmmarBasha2011/apl-pybamboohr-py", repo_for(PYBAMBOO))
+check("a row keeps its own repo when the module name is written as is",
+      repo_for(MYPYLLANT) == "AmmarBasha2011/apl-pyllant", repo_for(MYPYLLANT))
+check("a row with no repo falls back to the name it is derived from",
+      repo_for({"name": "csv"}) == "AmmarBasha2011/apl-csv", repo_for({"name": "csv"}))
+
+# والقراءة نفسها: كل ملف بيطلبه الـharvest لازم يكون في ريبو الصف.
+urls = []
+real_raw = harvest.raw_text
+harvest.raw_text = lambda url, *a, **k: urls.append(url) or None
+try:
+    for row in (PYBAMBOO, MYPYLLANT):
+        del urls[:]
+        harvest.harvest_one(row, {}, harvest.Limiter(1000), {}, {})
+        wrong = [url for url in urls
+                 if "/" + row["repo"] + "/" not in url]
+        check(f"the harvest of {row['name']} reads its own repo",
+              urls and not wrong, wrong[:3])
+finally:
+    harvest.raw_text = real_raw
+
+# والـGraphQL كمان: نفس الريبو، مش المشتق من الاسم.
+queries = []
+real_request = harvest.urllib.request.Request
+real_open = harvest.urllib.request.urlopen
+harvest.urllib.request.Request = lambda url, data=None, headers=None: (
+    queries.append(json.loads(data.decode("utf-8"))["query"]) or
+    real_request(url, data=data, headers=headers))
+
+
+class _Reply:
+    def __init__(self, body):
+        self._body = body
+
+    def read(self):
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_exc):
+        return False
+
+
+harvest.urllib.request.urlopen = lambda request, timeout=60: _Reply(b'{"data": {}}')
+try:
+    harvest.graphql_page("t", [PYBAMBOO, MYPYLLANT], harvest.Limiter(1000))
+finally:
+    harvest.urllib.request.Request = real_request
+    harvest.urllib.request.urlopen = real_open
+query = queries[0] if queries else ""
+check("the repository query names the row's repo",
+      'name:"apl-pybamboohr-py"' in query and 'name:"apl-pyllant"' in query, query[:300])
 
 # --- the harvest file, when it is there -------------------------------------
 meta = ROOT / "data" / "library_meta.json"
