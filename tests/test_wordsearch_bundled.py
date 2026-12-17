@@ -135,7 +135,7 @@ def check_the_built_binary():
     given = os.environ.get("APL_EXE")
     if given:
         # البناء بيبعت الملف اللي اتبني فعلاً (بفهرسه الحقيقي)، فبنقيسه هو.
-        exe = Path(given)
+        exe = Path(given).resolve()
         if not exe.is_file():
             check("the packaged executable answers from its own index", False,
                   "APL_EXE مش موجود: %s" % exe)
