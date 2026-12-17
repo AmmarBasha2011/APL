@@ -3156,24 +3156,6 @@
   "words": 108,
   "words_plain": 0
  },
- "albument": {
-  "archived": false,
-  "category": "علم البيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "albument"
-  ],
-  "license": "PSF-2.0",
-  "package": "albumentations",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-albument",
-  "stars": 0,
-  "tests": false,
-  "words": 1077,
-  "words_plain": 0
- },
  "albumentations": {
   "archived": false,
   "category": "علم البيانات",
@@ -16047,24 +16029,6 @@
   "words": 314,
   "words_plain": 0
  },
- "cobrapy": {
-  "archived": false,
-  "category": "تحليل بيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "cobrapy"
-  ],
-  "license": "PSF-2.0",
-  "package": "cobra",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-cobrapy",
-  "stars": 0,
-  "tests": false,
-  "words": 314,
-  "words_plain": 0
- },
  "cocotb": {
   "archived": false,
   "category": "تحليل بيانات",
@@ -20862,24 +20826,6 @@
   "stars": 0,
   "tests": false,
   "words": 11940,
-  "words_plain": 0
- },
- "databricks_sql": {
-  "archived": false,
-  "category": "قواعد بيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "databricks_sql"
-  ],
-  "license": "PSF-2.0",
-  "package": "databricks-sql-connector",
-  "pushed_at": "2026-12-02",
-  "repo": "AmmarBasha2011/apl-databricks_sql",
-  "stars": 0,
-  "tests": false,
-  "words": 1096,
   "words_plain": 0
  },
  "databricks_sql_connector": {
@@ -38274,24 +38220,6 @@
   "words": 226,
   "words_plain": 0
  },
- "greatexp": {
-  "archived": false,
-  "category": "تحليل بيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "greatexp"
-  ],
-  "license": "PSF-2.0",
-  "package": "great-expectations",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-greatexp",
-  "stars": 0,
-  "tests": false,
-  "words": 3217,
-  "words_plain": 0
- },
  "greenery": {
   "archived": false,
   "category": "غير مصنّف",
@@ -40049,25 +39977,6 @@
   "stars": 0,
   "tests": false,
   "words": 9,
-  "words_plain": 0
- },
- "hijri": {
-  "archived": false,
-  "category": "تحليل بيانات",
-  "ci": true,
-  "keywords": [
-   "apl",
-   "arabic",
-   "hijri",
-   "date"
-  ],
-  "license": "PSF-2.0",
-  "package": "hijridate",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-hijri",
-  "stars": 0,
-  "tests": true,
-  "words": 38,
   "words_plain": 0
  },
  "hijridate": {
@@ -48971,24 +48880,6 @@
   "stars": 0,
   "tests": false,
   "words": 9,
-  "words_plain": 0
- },
- "langchaincomm": {
-  "archived": false,
-  "category": "غير مصنّف",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "langchaincomm"
-  ],
-  "license": "PSF-2.0",
-  "package": "langchain-community",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-langchaincomm",
-  "stars": 0,
-  "tests": false,
-  "words": 6232,
   "words_plain": 0
  },
  "langcodes": {
@@ -67601,24 +67492,6 @@
   "words": 9,
   "words_plain": 0
  },
- "pandas_ext": {
-  "archived": false,
-  "category": "تحليل بيانات",
-  "ci": true,
-  "keywords": [
-   "apl",
-   "arabic",
-   "pandas_ext"
-  ],
-  "license": "PSF-2.0",
-  "package": "pandas",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-pandas_ext",
-  "stars": 0,
-  "tests": false,
-  "words": 3152,
-  "words_plain": 0
- },
  "pandas_flavor": {
   "archived": false,
   "category": "غير مصنّف",
@@ -85868,24 +85741,6 @@
   "words": 19,
   "words_plain": 0
  },
- "python_control": {
-  "archived": false,
-  "category": "تحليل بيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "python_control"
-  ],
-  "license": "PSF-2.0",
-  "package": "control",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-python_control",
-  "stars": 0,
-  "tests": false,
-  "words": 282,
-  "words_plain": 0
- },
  "python_datauri": {
   "archived": false,
   "category": "غير مصنّف",
@@ -90865,24 +90720,6 @@
   "words": 13,
   "words_plain": 0
  },
- "redshift": {
-  "archived": false,
-  "category": "قواعد بيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "redshift"
-  ],
-  "license": "PSF-2.0",
-  "package": "redshift_connector",
-  "pushed_at": "2026-12-02",
-  "repo": "AmmarBasha2011/apl-redshift",
-  "stars": 0,
-  "tests": false,
-  "words": 764,
-  "words_plain": 0
- },
  "reducto": {
   "archived": false,
   "category": "غير مصنّف",
@@ -95273,24 +95110,6 @@
   "stars": 0,
   "tests": false,
   "words": 74,
-  "words_plain": 0
- },
- "scikit_fem": {
-  "archived": false,
-  "category": "غير مصنّف",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "scikit_fem"
-  ],
-  "license": "PSF-2.0",
-  "package": "skfem",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-scikit_fem",
-  "stars": 0,
-  "tests": false,
-  "words": 436,
   "words_plain": 0
  },
  "scikit_fmm": {

@@ -23,9 +23,10 @@ catalog = {i["name"]: i for i in json.loads((ROOT / "data" / "libraries.json").r
 check("httpkit is in the catalogue", catalog.get("httpkit", {}).get("repo") == "AmmarBasha2011/apl-httpkit")
 for word in ("خادم_ويب", "طلب_نص", "طلب_json", "ارسل_json", "نزّل_ملف", "قالب_نص"):
     check("word %s maps to httpkit" % word, library_for(word) == "httpkit")
-check("hijri is in the catalogue", catalog.get("hijri", {}).get("repo") == "AmmarBasha2011/apl-hijri")
-for word in ("هجري_اليوم", "هجري_من_ميلادي", "ميلادي_من_هجري", "نسّق_هجري", "مدى_ام_القرى"):
-    check("word %s maps to hijri" % word, library_for(word) == "hijri")
+check("hijridate is in the catalogue", catalog.get("hijridate", {}).get("repo") == "AmmarBasha2011/apl-hijridate")
+for word in ("هجري_اليوم", "هجري_من_ميلادي", "ميلادي_من_هجري", "نسّق_هجري", "مدى_ام_القرى",
+             "اسم_شهر_هجري", "عدد_ايام_شهر_هجري"):
+    check("word %s maps to hijridate" % word, library_for(word) == "hijridate")
 check("draw is in the catalogue", catalog.get("draw", {}).get("repo") == "AmmarBasha2011/apl-draw")
 check("word لوحة_رسم maps to draw", library_for("لوحة_رسم") == "draw")
 check("charts is in the catalogue", catalog.get("charts", {}).get("repo") == "AmmarBasha2011/apl-charts")
