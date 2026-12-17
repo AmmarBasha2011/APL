@@ -274,24 +274,32 @@ def raw_text(url, limiter, etags, cache, keep=True):
     if cached and etags.get(url):
         headers["If-None-Match"] = etags[url]
     request = urllib.request.Request(url, headers=headers)
-    limiter.wait()
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            body = response.read().decode("utf-8", "replace")
-            etag = response.headers.get("ETag")
-            if etag:
-                etags[url] = etag
-            if keep:
-                cache[url] = body
-            return body
-    except urllib.error.HTTPError as error:
-        if error.code == 304 and cached is not None:
-            return cached
-        if error.code in (403, 429):
-            raise Stopped(f"{url} answered {error.code}; stopping.") from None
-        return None
-    except (urllib.error.URLError, TimeoutError, OSError):
-        return None
+    # القراية من غير توكن بتتقابل بالرفض لو الطلبات كترت، فبنستنى شوية ونجرب
+    # تاني بدل ما نجرب بسرعة أكتر. المحاولات قليلة عن قصد: لو الرفض مستمر
+    # الوقوف أحسن من الزن على الخدمة.
+    for attempt in range(3):
+        limiter.wait()
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                body = response.read().decode("utf-8", "replace")
+                etag = response.headers.get("ETag")
+                if etag:
+                    etags[url] = etag
+                if keep:
+                    cache[url] = body
+                return body
+        except urllib.error.HTTPError as error:
+            if error.code == 304 and cached is not None:
+                return cached
+            if error.code in (403, 429):
+                if attempt == 2:
+                    raise Stopped(f"{url} answered {error.code} three times; stopping.") from None
+                time.sleep(5 * (attempt + 1))
+                continue
+            return None
+        except (urllib.error.URLError, TimeoutError, OSError):
+            return None
+    return None
 
 
 def pypi_classifiers(package, limiter, etags, cache):
@@ -450,8 +458,12 @@ def main(argv=None):
 
     token = _token()
     if not token:
-        print("no GitHub token: put one in APL_GITHUB_TOKEN_FILE or GITHUB_TOKEN", file=sys.stderr)
-        return 2
+        # الريبوهات عامة، والملفات اللي بنقراها (apl-library.json وجدول الكلمات)
+        # بتتقرا من raw من غير توكن. اللي بيحتاج توكن هو GraphQL اللي بيجيب
+        # النجوم وآخر دفع وقائمة الجذر، فمن غيره الصفوف دي بتتساب فاضية ومكتوب
+        # جنبها إنها جت من الطريق العام، بدل ما الأداة تقف خالص.
+        print("no GitHub token: reading the public raw files only; "
+              "stars, last push and the root listing stay empty", file=sys.stderr)
     limiter_api = Limiter(args.api_rate)
     limiter_raw = Limiter(args.raw_rate)
     done = 0
@@ -459,7 +471,7 @@ def main(argv=None):
         for start in range(0, len(todo), PAGE):
             page = todo[start:start + PAGE]
             try:
-                batch = graphql_page(token, page, limiter_api)
+                batch = graphql_page(token, page, limiter_api) if token else {}
             except Stopped as stop:
                 print(str(stop), file=sys.stderr)
                 save_json(target, result)
@@ -469,6 +481,7 @@ def main(argv=None):
                 name = entry["name"]
                 record = harvest_one(entry, batch.get(name) or {}, limiter_raw, etags, cache)
                 record["repo"] = entry["repo"]
+                record["source"] = "github" if token else "raw"
                 return name, record
 
             with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
