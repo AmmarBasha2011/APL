@@ -120,11 +120,6 @@
     "title": "مكتبة albucore للغة APL"
   },
   {
-    "name": "albument",
-    "repo": "AmmarBasha2011/apl-albument",
-    "title": "مكتبة albument للغة APL"
-  },
-  {
     "name": "albumentations",
     "repo": "AmmarBasha2011/apl-albumentations",
     "title": "مكتبة albumentations للغة APL"
@@ -889,11 +884,6 @@
     "title": "مكتبة cobra للغة APL"
   },
   {
-    "name": "cobrapy",
-    "repo": "AmmarBasha2011/apl-cobrapy",
-    "title": "مكتبة cobrapy للغة APL"
-  },
-  {
     "name": "cohere",
     "repo": "AmmarBasha2011/apl-cohere",
     "title": "مكتبة cohere للغة APL"
@@ -1136,11 +1126,6 @@
     "name": "databricks_sdk",
     "repo": "AmmarBasha2011/apl-databricks_sdk",
     "title": "مكتبة databricks_sdk للغة APL"
-  },
-  {
-    "name": "databricks_sql",
-    "repo": "AmmarBasha2011/apl-databricks_sql",
-    "title": "مكتبة databricks_sql للغة APL"
   },
   {
     "name": "dataclass_wizard",
@@ -2088,11 +2073,6 @@
     "title": "مكتبة great_expectations للغة APL"
   },
   {
-    "name": "greatexp",
-    "repo": "AmmarBasha2011/apl-greatexp",
-    "title": "مكتبة greatexp للغة APL"
-  },
-  {
     "name": "gremlin",
     "repo": "AmmarBasha2011/apl-gremlin",
     "title": "مكتبة gremlin للغة APL"
@@ -2191,11 +2171,6 @@
     "name": "healpy",
     "repo": "AmmarBasha2011/apl-healpy",
     "title": "مكتبة healpy للغة APL"
-  },
-  {
-    "name": "hijri",
-    "repo": "AmmarBasha2011/apl-hijri",
-    "title": "مكتبة hijri: التاريخ الهجري والميلادي بالعربي"
   },
   {
     "name": "hijridate",
@@ -2730,11 +2705,6 @@
     "name": "langchain_protocol",
     "repo": "AmmarBasha2011/apl-langchain_protocol",
     "title": "مكتبة langchain_protocol للغة APL"
-  },
-  {
-    "name": "langchaincomm",
-    "repo": "AmmarBasha2011/apl-langchaincomm",
-    "title": "مكتبة langchaincomm للغة APL"
   },
   {
     "name": "langcodes",
@@ -3639,11 +3609,6 @@
     "name": "pandapower",
     "repo": "AmmarBasha2011/apl-pandapower",
     "title": "مكتبة pandapower للغة APL"
-  },
-  {
-    "name": "pandas_ext",
-    "repo": "AmmarBasha2011/apl-pandas_ext",
-    "title": "مكتبة pandas_ext للغة APL"
   },
   {
     "name": "pandera",
@@ -4764,11 +4729,6 @@
     "title": "مكتبة python_chess للغة APL"
   },
   {
-    "name": "python_control",
-    "repo": "AmmarBasha2011/apl-python_control",
-    "title": "مكتبة python_control للغة APL"
-  },
-  {
     "name": "python_fasthtml",
     "repo": "AmmarBasha2011/apl-python_fasthtml",
     "title": "مكتبة python_fasthtml للغة APL"
@@ -5009,11 +4969,6 @@
     "title": "مكتبة redis_om للغة APL"
   },
   {
-    "name": "redshift",
-    "repo": "AmmarBasha2011/apl-redshift",
-    "title": "مكتبة redshift للغة APL"
-  },
-  {
     "name": "reedsolo",
     "repo": "AmmarBasha2011/apl-reedsolo",
     "title": "مكتبة reedsolo للغة APL"
@@ -5191,11 +5146,6 @@
     "name": "schemathesis",
     "repo": "AmmarBasha2011/apl-schemathesis",
     "title": "مكتبة schemathesis للغة APL"
-  },
-  {
-    "name": "scikit_fem",
-    "repo": "AmmarBasha2011/apl-scikit_fem",
-    "title": "مكتبة scikit_fem للغة APL"
   },
   {
     "name": "scipy",
@@ -42510,11 +42460,6 @@
     "name": "pulumi_kafka",
     "repo": "AmmarBasha2011/apl-pulumi_kafka",
     "title": "مكتبة pulumi_kafka للغة APL"
-  },
-  {
-    "name": "pymcubes",
-    "repo": "AmmarBasha2011/apl-pymcubes",
-    "title": "مكتبة pymcubes للغة APL"
   },
   {
     "name": "dex",
