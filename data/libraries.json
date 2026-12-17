@@ -42585,5 +42585,145 @@
     "name": "soundcloud_lib",
     "repo": "AmmarBasha2011/apl-soundcloud_lib",
     "title": "مكتبة soundcloud_lib للغة APL"
+  },
+  {
+    "name": "ai_edge_quantizer",
+    "repo": "AmmarBasha2011/apl-ai_edge_quantizer",
+    "title": "مكتبة ai_edge_quantizer للغة APL"
+  },
+  {
+    "name": "paretoset",
+    "repo": "AmmarBasha2011/apl-paretoset",
+    "title": "مكتبة paretoset للغة APL"
+  },
+  {
+    "name": "pypugjs",
+    "repo": "AmmarBasha2011/apl-pypugjs",
+    "title": "مكتبة pypugjs للغة APL"
+  },
+  {
+    "name": "antithesis",
+    "repo": "AmmarBasha2011/apl-antithesis",
+    "title": "مكتبة antithesis للغة APL"
+  },
+  {
+    "name": "openplantbook_sdk",
+    "repo": "AmmarBasha2011/apl-openplantbook_sdk",
+    "title": "مكتبة openplantbook_sdk للغة APL"
+  },
+  {
+    "name": "plone_session",
+    "repo": "AmmarBasha2011/apl-plone_session",
+    "title": "مكتبة plone_session للغة APL"
+  },
+  {
+    "name": "needs_config_writer",
+    "repo": "AmmarBasha2011/apl-needs_config_writer",
+    "title": "مكتبة needs_config_writer للغة APL"
+  },
+  {
+    "name": "ai4ts",
+    "repo": "AmmarBasha2011/apl-ai4ts",
+    "title": "مكتبة ai4ts للغة APL"
+  },
+  {
+    "name": "rounders",
+    "repo": "AmmarBasha2011/apl-rounders",
+    "title": "مكتبة rounders للغة APL"
+  },
+  {
+    "name": "crap4py",
+    "repo": "AmmarBasha2011/apl-crap4py",
+    "title": "مكتبة crap4py للغة APL"
+  },
+  {
+    "name": "popbill",
+    "repo": "AmmarBasha2011/apl-popbill",
+    "title": "مكتبة popbill للغة APL"
+  },
+  {
+    "name": "galaxy_importer",
+    "repo": "AmmarBasha2011/apl-galaxy_importer",
+    "title": "مكتبة galaxy_importer للغة APL"
+  },
+  {
+    "name": "vise",
+    "repo": "AmmarBasha2011/apl-vise",
+    "title": "مكتبة vise للغة APL"
+  },
+  {
+    "name": "pytils",
+    "repo": "AmmarBasha2011/apl-pytils",
+    "title": "مكتبة pytils للغة APL"
+  },
+  {
+    "name": "xlspy",
+    "repo": "AmmarBasha2011/apl-xlspy",
+    "title": "مكتبة xlspy للغة APL"
+  },
+  {
+    "name": "pysealer",
+    "repo": "AmmarBasha2011/apl-pysealer",
+    "title": "مكتبة pysealer للغة APL"
+  },
+  {
+    "name": "auth0_server_python",
+    "repo": "AmmarBasha2011/apl-auth0_server_python",
+    "title": "مكتبة auth0_server_python للغة APL"
+  },
+  {
+    "name": "typesafe_carla",
+    "repo": "AmmarBasha2011/apl-typesafe_carla",
+    "title": "مكتبة typesafe_carla للغة APL"
+  },
+  {
+    "name": "erpbrasil_transmissao",
+    "repo": "AmmarBasha2011/apl-erpbrasil_transmissao",
+    "title": "مكتبة erpbrasil_transmissao للغة APL"
+  },
+  {
+    "name": "pytest_regtest",
+    "repo": "AmmarBasha2011/apl-pytest_regtest",
+    "title": "مكتبة pytest_regtest للغة APL"
+  },
+  {
+    "name": "windrose",
+    "repo": "AmmarBasha2011/apl-windrose",
+    "title": "مكتبة windrose للغة APL"
+  },
+  {
+    "name": "tinycss",
+    "repo": "AmmarBasha2011/apl-tinycss",
+    "title": "مكتبة tinycss للغة APL"
+  },
+  {
+    "name": "z3c_relationfield",
+    "repo": "AmmarBasha2011/apl-z3c_relationfield",
+    "title": "مكتبة z3c_relationfield للغة APL"
+  },
+  {
+    "name": "arcade_mcp",
+    "repo": "AmmarBasha2011/apl-arcade_mcp",
+    "title": "مكتبة arcade_mcp للغة APL"
+  },
+  {
+    "name": "trustar",
+    "repo": "AmmarBasha2011/apl-trustar",
+    "title": "مكتبة trustar للغة APL"
+  },
+  {
+    "name": "gtfparse",
+    "repo": "AmmarBasha2011/apl-gtfparse",
+    "title": "مكتبة gtfparse للغة APL"
+  },
+  {
+    "name": "agent_governance_toolkit_core",
+    "repo": "AmmarBasha2011/apl-agent_governance_toolkit_core",
+    "title": "مكتبة agent_governance_toolkit_core للغة APL"
+  },
+  {
+    "name": "laituri",
+    "repo": "AmmarBasha2011/apl-laituri",
+    "title": "مكتبة laituri للغة APL"
   }
 ]
