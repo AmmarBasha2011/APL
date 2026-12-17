@@ -38762,11 +38762,6 @@
     "title": "مكتبة assemblyline_v4_service للغة APL"
   },
   {
-    "name": "asyncstdlib_fw",
-    "repo": "AmmarBasha2011/apl-asyncstdlib_fw",
-    "title": "مكتبة asyncstdlib_fw للغة APL"
-  },
-  {
     "name": "atomate2",
     "repo": "AmmarBasha2011/apl-atomate2",
     "title": "مكتبة atomate2 للغة APL"
@@ -39417,11 +39412,6 @@
     "title": "مكتبة pyicloud للغة APL"
   },
   {
-    "name": "pymatgen_analysis_defects",
-    "repo": "AmmarBasha2011/apl-pymatgen_analysis_defects",
-    "title": "مكتبة pymatgen_analysis_defects للغة APL"
-  },
-  {
     "name": "pymc_marketing",
     "repo": "AmmarBasha2011/apl-pymc_marketing",
     "title": "مكتبة pymc_marketing للغة APL"
@@ -39475,11 +39465,6 @@
     "name": "pysindy",
     "repo": "AmmarBasha2011/apl-pysindy",
     "title": "مكتبة pysindy للغة APL"
-  },
-  {
-    "name": "pysmi_lextudio",
-    "repo": "AmmarBasha2011/apl-pysmi_lextudio",
-    "title": "مكتبة pysmi_lextudio للغة APL"
   },
   {
     "name": "pystardog",
@@ -39745,11 +39730,6 @@
     "name": "hydra_submitit_launcher",
     "repo": "AmmarBasha2011/apl-hydra_submitit_launcher",
     "title": "مكتبة hydra_submitit_launcher للغة APL"
-  },
-  {
-    "name": "neo4j_driver",
-    "repo": "AmmarBasha2011/apl-neo4j_driver",
-    "title": "مكتبة neo4j_driver للغة APL"
   },
   {
     "name": "academic_metrics",
