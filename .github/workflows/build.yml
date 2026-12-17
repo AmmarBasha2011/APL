@@ -56,6 +56,18 @@ jobs:
         with:
           python-version: "3.11"
 
+      # ماك مش بيمشي على كل PR بقى (شوف tests-macos.yml: رَنرات ماك بتتلغى
+      # بالسعة)، فبناء الإصدار هو المكان اللي الاختبارات بتتشغّل فيه على ماك
+      # قبل أي نشر. لو فشلت هنا، مفيش ملف بيتنشر.
+      - name: اختبارات اللغة على ماك
+        if: startsWith(matrix.os, 'macos')
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          set -euo pipefail
+          python tests/run_tests.py
+          python tools/run_all_tests.py
+
       # بايثون 3.11 جوه APL نفسها: المثبّتات بتشيله معاها، فالمكتبات بتسطّب
       # اعتمادياتها في بيئة APL من غير بايثون على الجهاز.
       - name: بايثون داخل APL
