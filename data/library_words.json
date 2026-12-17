@@ -1755,5 +1755,12 @@
 "يونيكود": "datafiles",
 "يونيكي": "taskdeep",
 "يييلدس": "mediadeep",
-"ييييفلوات": "pygdeep"
+"ييييفلوات": "pygdeep",
+"اسم_شهر_هجري": "hijridate",
+"عدد_ايام_شهر_هجري": "hijridate",
+"مدى_ام_القرى": "hijridate",
+"ميلادي_من_هجري": "hijridate",
+"نسّق_هجري": "hijridate",
+"هجري_اليوم": "hijridate",
+"هجري_من_ميلادي": "hijridate"
 }
