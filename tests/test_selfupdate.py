@@ -52,6 +52,26 @@ assets = [{"name": "APL-linux.deb", "browser_download_url": "file:///x.deb", "si
 check("pick_asset: لينكس بياخد deb", (su.pick_asset(assets, "linux") or {}).get("name") == "APL-linux.deb")
 check("pick_asset: ويندوز بياخد msi", (su.pick_asset(assets, "windows") or {}).get("name") == "APL-windows.msi")
 check("pick_asset: ماك بياخد pkg", (su.pick_asset(assets, "macos-arm64") or {}).get("name") == "APL-macos.pkg")
+
+# الإصدار بينزل فيه ملف لكل معمارية، وترتيبه في قائمة الأصول مش مضمون.
+# اللي بياخد أول .pkg بياخد نسخة مش بتاعة جهازه: ماك إنتل نزّل arm64 فعلاً
+# في بناء alpha.28، والاختبار ده هو اللي وقّف الإصدار.
+both_macs = [{"name": "APL-1.0.0-alpha.28-macos-arm64.pkg",
+              "browser_download_url": "file:///a.pkg", "size": 1},
+             {"name": "APL-1.0.0-alpha.28-macos-intel.pkg",
+              "browser_download_url": "file:///i.pkg", "size": 1}]
+check("pick_asset: ماك أبل بياخد ملف arm64",
+      (su.pick_asset(both_macs, "macos-arm64") or {}).get("name", "").endswith("macos-arm64.pkg"))
+check("pick_asset: ماك إنتل بياخد ملف intel",
+      (su.pick_asset(both_macs, "macos-intel") or {}).get("name", "").endswith("macos-intel.pkg"))
+check("pick_asset: الترتيب في القائمة مش بيفرق",
+      (su.pick_asset(both_macs[::-1], "macos-intel") or {}).get("name", "").endswith("macos-intel.pkg"))
+check("pick_asset: إصدار فيه arm64 بس = مفيش ملف لماك إنتل",
+      su.pick_asset(both_macs[:1], "macos-intel") is None)
+check("pick_asset: ملف ماك عام (قديم) للاتنين",
+      (su.pick_asset([{"name": "APL-1.0.0-alpha.20-macos.pkg",
+                       "browser_download_url": "file:///m.pkg", "size": 1}],
+                     "macos-intel") or {}).get("name") == "APL-1.0.0-alpha.20-macos.pkg")
 check("pick_asset: مفيش ملف للنظام", su.pick_asset([assets[0]], "windows") is None)
 check("pick_asset: قائمة فاضية", su.pick_asset([], "linux") is None)
 
