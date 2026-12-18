@@ -3,7 +3,7 @@
 لكل مكتبة في الكتالوج:
   1. `عمار مكتبة تحميل <اسم>` — بينزّل الريبو، يتأكد إن ملف الكود بيترجم،
      وبيسطّب حزم Python بتاعتها.
-  2. استيراد ملف المكتبة نفسه بـPython بتاع APL مع site-packages بتاعه،
+  2. استيراد ملف المكتبة نفسه (بمساره، زي ما التحميل بيعمل) بـPython بتاع APL مع site-packages بتاعه،
      لأن ده اللي بيحصل وقت التشغيل: لو حزمة ناقصة أو الملف بيكسر، بيبان هنا.
 
 النتيجة بتتخزن في ملف حالة، فالتشغيل بيتكمل من مكانه: عايز تكمل؟ شغّله تاني.
@@ -66,6 +66,21 @@ def apl_python(home: Path):
     return None
 
 
+def import_code(module: Path) -> str:
+    """سطر بايثون بيستورد ملف المكتبة بمساره تحت اسم وحدة مصطنع.
+
+    مش `import <الاسم>_funcs`: الاسم ممكن يبدأ برقم (2captcha_python)، وساعتها
+    السطر نفسه مش صالح بايثون. ونفس اللي بيعمله التحميل وقت التشغيل
+    (core/libraries/registry.py: apl_library.<الاسم>_funcs).
+    """
+    return (
+        "import importlib.util\n"
+        f"spec = importlib.util.spec_from_file_location('apl_library_smoke', {str(module)!r})\n"
+        "module = importlib.util.module_from_spec(spec)\n"
+        "spec.loader.exec_module(module)\n"
+    )
+
+
 def smoke_one(name: str, home: Path):
     """(الحالة, تفصيلة, ثواني). الحالة: ok أو fail أو timeout.
 
@@ -101,7 +116,7 @@ def smoke_one(name: str, home: Path):
     env["PYTHONPATH"] = os.pathsep.join([str(site), str(library_dir)])
     try:
         imported = subprocess.run(
-            [str(python), "-c", f"import {module.stem}"],
+            [str(python), "-c", import_code(module)],
             capture_output=True, text=True, encoding="utf-8", errors="replace",
             env=env, cwd=str(library_dir), timeout=IMPORT_TIMEOUT)
     except subprocess.TimeoutExpired:
