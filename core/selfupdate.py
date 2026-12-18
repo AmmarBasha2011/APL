@@ -100,18 +100,47 @@ def status(releases, tag=None):
     return _updater().status_of(tag if tag is not None else current_tag(), releases)
 
 
+#: الملفات اللي اسمها بيقول المعمارية على ماك. الإصدار بينزل فيه نسختين
+#: (Apple Silicon وIntel)، واللي بياخد أول .pkg بياخد نسخة مش بتاعة جهازه:
+#: ماك إنتل كان بينزّل arm64 ويقول للمستخدم ثبّتها. الترتيب من الأخص للأعم.
+ARCH_HINTS = {
+    "macos-arm64": ("arm64", "aarch64"),
+    "macos-intel": ("intel", "x86_64", "x64", "amd64"),
+}
+
+
 def pick_asset(assets, key):
     """ملف التثبيت المناسب للنظام من أصول الإصدار، أو None.
 
     assets: [{'name', 'browser_download_url', 'size'}]. بيتجاهل ملفات البصمات.
+    على ماك بيطابق المعمارية كمان، لأن الإصدار فيه ملف لكل معمارية والترتيب
+    مش مضمون. ملف ماك قديم مالوش معمارية في اسمه بيفضل شغال للاتنين.
     """
     names = [a for a in assets or [] if isinstance(a, dict) and a.get("name")]
     family = key if key in SUFFIXES else key.split("-")[0]
+    candidates = []
     for suffix in SUFFIXES.get(family, ()):
         for asset in names:
-            name = asset["name"]
-            if name.lower().endswith(suffix.lower()) and not name.lower().endswith(".sha256"):
+            name = asset["name"].lower()
+            if name.endswith(suffix.lower()) and not name.endswith(".sha256"):
+                candidates.append(asset)
+    if not candidates:
+        return None
+    hints = ARCH_HINTS.get(key)
+    if not hints:
+        return candidates[0]
+    for hint in hints:
+        for asset in candidates:
+            if hint in asset["name"].lower():
                 return asset
+    # ملف واحد مالوش معمارية في اسمه (إصدارات ماك القديمة): هو الصح للاتنين.
+    # أما إصدار فيه ملفات بمعماريات ومالوش ملف للجهاز ده، فالأمان إننا نقول
+    # «مفيش ملف» بدل ما ننزّل نسخة مش هتشتغل على الجهاز.
+    every_hint = tuple(h for group in ARCH_HINTS.values() for h in group)
+    for asset in candidates:
+        name = asset["name"].lower()
+        if not any(hint in name for hint in every_hint):
+            return asset
     return None
 
 
