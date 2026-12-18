@@ -42860,5 +42860,195 @@
     "name": "pyflame",
     "repo": "AmmarBasha2011/apl-pyflame",
     "title": "مكتبة pyflame للغة APL"
+  },
+  {
+    "name": "predikit",
+    "repo": "AmmarBasha2011/apl-predikit",
+    "title": "مكتبة predikit للغة APL"
+  },
+  {
+    "name": "mpl_scatter_density",
+    "repo": "AmmarBasha2011/apl-mpl_scatter_density",
+    "title": "مكتبة mpl_scatter_density للغة APL"
+  },
+  {
+    "name": "redfish_utilities",
+    "repo": "AmmarBasha2011/apl-redfish_utilities",
+    "title": "مكتبة redfish_utilities للغة APL"
+  },
+  {
+    "name": "mparticle",
+    "repo": "AmmarBasha2011/apl-mparticle",
+    "title": "مكتبة mparticle للغة APL"
+  },
+  {
+    "name": "valohai_local_run",
+    "repo": "AmmarBasha2011/apl-valohai_local_run",
+    "title": "مكتبة valohai_local_run للغة APL"
+  },
+  {
+    "name": "cdk_docker_image_deployment",
+    "repo": "AmmarBasha2011/apl-cdk_docker_image_deployment",
+    "title": "مكتبة cdk_docker_image_deployment للغة APL"
+  },
+  {
+    "name": "unimport",
+    "repo": "AmmarBasha2011/apl-unimport",
+    "title": "مكتبة unimport للغة APL"
+  },
+  {
+    "name": "asgi_logger",
+    "repo": "AmmarBasha2011/apl-asgi_logger",
+    "title": "مكتبة asgi_logger للغة APL"
+  },
+  {
+    "name": "arlmet",
+    "repo": "AmmarBasha2011/apl-arlmet",
+    "title": "مكتبة arlmet للغة APL"
+  },
+  {
+    "name": "dvc_webdav",
+    "repo": "AmmarBasha2011/apl-dvc_webdav",
+    "title": "مكتبة dvc_webdav للغة APL"
+  },
+  {
+    "name": "wexample_wallet",
+    "repo": "AmmarBasha2011/apl-wexample_wallet",
+    "title": "مكتبة wexample_wallet للغة APL"
+  },
+  {
+    "name": "atwc",
+    "repo": "AmmarBasha2011/apl-atwc",
+    "title": "مكتبة atwc للغة APL"
+  },
+  {
+    "name": "scrapy_proxies",
+    "repo": "AmmarBasha2011/apl-scrapy_proxies",
+    "title": "مكتبة scrapy_proxies للغة APL"
+  },
+  {
+    "name": "convcolors",
+    "repo": "AmmarBasha2011/apl-convcolors",
+    "title": "مكتبة convcolors للغة APL"
+  },
+  {
+    "name": "globusfs",
+    "repo": "AmmarBasha2011/apl-globusfs",
+    "title": "مكتبة globusfs للغة APL"
+  },
+  {
+    "name": "pulumi_aiven",
+    "repo": "AmmarBasha2011/apl-pulumi_aiven",
+    "title": "مكتبة pulumi_aiven للغة APL"
+  },
+  {
+    "name": "pydpkg",
+    "repo": "AmmarBasha2011/apl-pydpkg",
+    "title": "مكتبة pydpkg للغة APL"
+  },
+  {
+    "name": "scqubits",
+    "repo": "AmmarBasha2011/apl-scqubits",
+    "title": "مكتبة scqubits للغة APL"
+  },
+  {
+    "name": "signtraker",
+    "repo": "AmmarBasha2011/apl-signtraker",
+    "title": "مكتبة signtraker للغة APL"
+  },
+  {
+    "name": "tiramisu_wallet_client",
+    "repo": "AmmarBasha2011/apl-tiramisu_wallet_client",
+    "title": "مكتبة tiramisu_wallet_client للغة APL"
+  },
+  {
+    "name": "esi_utils_vectors",
+    "repo": "AmmarBasha2011/apl-esi_utils_vectors",
+    "title": "مكتبة esi_utils_vectors للغة APL"
+  },
+  {
+    "name": "dzwallet",
+    "repo": "AmmarBasha2011/apl-dzwallet",
+    "title": "مكتبة dzwallet للغة APL"
+  },
+  {
+    "name": "wicc",
+    "repo": "AmmarBasha2011/apl-wicc",
+    "title": "مكتبة wicc للغة APL"
+  },
+  {
+    "name": "lrucache_backend",
+    "repo": "AmmarBasha2011/apl-lrucache_backend",
+    "title": "مكتبة lrucache_backend للغة APL"
+  },
+  {
+    "name": "telegram_wallet_p2p",
+    "repo": "AmmarBasha2011/apl-telegram_wallet_p2p",
+    "title": "مكتبة telegram_wallet_p2p للغة APL"
+  },
+  {
+    "name": "solanaeasy",
+    "repo": "AmmarBasha2011/apl-solanaeasy",
+    "title": "مكتبة solanaeasy للغة APL"
+  },
+  {
+    "name": "sol_metric",
+    "repo": "AmmarBasha2011/apl-sol_metric",
+    "title": "مكتبة sol_metric للغة APL"
+  },
+  {
+    "name": "rotating_proxies",
+    "repo": "AmmarBasha2011/apl-rotating_proxies",
+    "title": "مكتبة rotating_proxies للغة APL"
+  },
+  {
+    "name": "hubspot3",
+    "repo": "AmmarBasha2011/apl-hubspot3",
+    "title": "مكتبة hubspot3 للغة APL"
+  },
+  {
+    "name": "simplematch",
+    "repo": "AmmarBasha2011/apl-simplematch",
+    "title": "مكتبة simplematch للغة APL"
+  },
+  {
+    "name": "pulumi_kubernetes_coredns",
+    "repo": "AmmarBasha2011/apl-pulumi_kubernetes_coredns",
+    "title": "مكتبة pulumi_kubernetes_coredns للغة APL"
+  },
+  {
+    "name": "pymessenger",
+    "repo": "AmmarBasha2011/apl-pymessenger",
+    "title": "مكتبة pymessenger للغة APL"
+  },
+  {
+    "name": "pindakaas",
+    "repo": "AmmarBasha2011/apl-pindakaas",
+    "title": "مكتبة pindakaas للغة APL"
+  },
+  {
+    "name": "qdrant_memory",
+    "repo": "AmmarBasha2011/apl-hermes_plugin_qdrant_memory",
+    "title": "مكتبة qdrant_memory للغة APL"
+  },
+  {
+    "name": "iree",
+    "repo": "AmmarBasha2011/apl-iree_base_compiler",
+    "title": "مكتبة iree للغة APL"
+  },
+  {
+    "name": "kestrel_sdk",
+    "repo": "AmmarBasha2011/apl-kestrel_sovereign_sdk",
+    "title": "مكتبة kestrel_sdk للغة APL"
+  },
+  {
+    "name": "logmatic",
+    "repo": "AmmarBasha2011/apl-logmatic_python",
+    "title": "مكتبة logmatic للغة APL"
+  },
+  {
+    "name": "mangopay",
+    "repo": "AmmarBasha2011/apl-mangopay4_python_sdk",
+    "title": "مكتبة mangopay للغة APL"
   }
 ]
