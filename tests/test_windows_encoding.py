@@ -267,6 +267,37 @@ def search_page_case(work):
              "--index", str(index), "--out", str(work / "site")], work)
 
 
+def word_pages_case(work):
+    """صفحات الكلمات: بتكتب صفحة لكل كلمة وبتطبع «word: N كلمة، N صفحة» في الآخر.
+
+    الصفحات بتتولّد من جداول المترجم نفسه، فالحالة مش محتاجة شبكة ولا كتالوج:
+    بتشغّل الأداة على مجلد فاضي وبتستنى السطر العربي الأخير.
+    """
+    return ([sys.executable, str(ROOT / "tools" / "build_word_pages.py"),
+             "--out", str(work / "word")], work)
+
+
+def pages_site_case(work):
+    """موقع الصفحات: بيبني البحث والكلمات والمكتبات والصحة في مرة، وملخصه عربي.
+
+    الأداة دي بتستدعي الأربع مولّدات وبعدها بتطبع سطر عربي واحد فيه عدد
+    المكتبات والصفحات. الكلمات بتتقري من كاش محلي (--offline) عشان الحالة
+    تفضل من غير شبكة، والكتالوج مكتبتين بس.
+    """
+    catalog = work / "catalog.json"
+    catalog.write_text(json.dumps(
+        [{"name": "csv", "repo": "AmmarBasha2011/apl-csv", "title": "مكتبة CSV"},
+         {"name": "sort", "repo": "AmmarBasha2011/apl-sort", "title": "مكتبة الترتيب"}],
+        ensure_ascii=False), encoding="utf-8")
+    words = work / "words"
+    words.mkdir()
+    (words / "csv.txt").write_text("جدول_csv\nاقرا_csv\n", encoding="utf-8")
+    (words / "sort.txt").write_text("رتب\n", encoding="utf-8")
+    return ([sys.executable, str(ROOT / "tools" / "build_pages_site.py"),
+             "--out", str(work / "site"), "--catalog", str(catalog),
+             "--offline", "--cache", str(words)], work)
+
+
 def glossary_case(work):
     """المصطلحات: بتكتب ملف المصطلحات وبتطبع «كتبت <ملف> (N سطر)»."""
     return ([sys.executable, str(ROOT / "tools" / "build_glossary.py"),
@@ -308,8 +339,8 @@ def inline_index_check_case(work):
 
 # مش كل أداة بتطبع عربي ليها حالة هنا: اللي محتاج شبكة أو PyInstaller مش ممكن
 # يتشغّل في اختبار وحدة من غير بناء حقيقي أو نداء شبكة. دول برّه الجدول عن قصد:
-# build_glossary, feature_audit, catalog_deps_scan, check_libraries,
-# make_package_manifests, perf_gate, build_exe, وباقي مولّدات الصفحات.
+# build_tutorials, build_first_calls, make_package_manifests, build_playground,
+# catalog_deps_scan, library_smoke, verify_examples, feature_audit, build_exe.
 CASES = [
     ("فهرس الكلمات على cp1252", word_index_case, 0, "مقطع عربي"),
     ("بناء برنامج على cp1252", build_program_case, 1, "حدد ملف"),
@@ -323,6 +354,8 @@ CASES = [
     ("بوابتا أداء في نفس الوقت على cp1252", perf_gate_twice_case, 0, ""),
     ("صفحة البحث على cp1252", search_page_case, 0, "مجموعة مرادفات"),
     ("المصطلحات على cp1252", glossary_case, 0, "كتبت"),
+    ("صفحات الكلمات على cp1252", word_pages_case, 0, "كلمة،"),
+    ("موقع الصفحات على cp1252", pages_site_case, 0, "مكتبة رفيعة"),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
 ]
 
