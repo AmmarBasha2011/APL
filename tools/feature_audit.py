@@ -10,6 +10,14 @@
     python3 tools/feature_audit.py [--ref origin/main]
 """
 import argparse, os, re, subprocess, sys, tempfile
+
+# كونسول ويندوز بترميز cp1252 بيرمي UnicodeEncodeError على أول سطر عربي،
+# والأداة كلها بتشتغل وقت الاستيراد فمفيش main تحط فيه الحاجز. نفس الحل
+# اللي باقي أدوات الريبو بتستخدمه.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 def show(ref, path):
     r = subprocess.run(["git","show",f"{ref}:{path}"],capture_output=True,text=True)
     return r.stdout if r.returncode==0 else None
