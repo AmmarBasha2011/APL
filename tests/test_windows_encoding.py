@@ -298,6 +298,36 @@ def pages_site_case(work):
              "--offline", "--cache", str(words)], work)
 
 
+def manifests_case(work):
+    """ملفات مديري الحزم: بتولّد winget وHomebrew من بصمات الإصدار، وملخصها عربي.
+
+    المدخل هو SHA256SUMS.txt اللي الإصدار بينشره، والأداة مش بتلمس الشبكة: بتكتب
+    الملفات تحت --خرج وبتطبع «اتولّد في <مجلد>:» وبعدها قائمة الملفات.
+    """
+    names = ["APL-Setup-1.2.3.exe", "APL-1.2.3-macos-arm64.pkg", "APL-1.2.3-macos-intel.pkg"]
+    sums = work / "SHA256SUMS.txt"
+    sums.write_text("".join("%064x  %s\n" % (number + 1, name)
+                            for number, name in enumerate(names)), encoding="utf-8")
+    return ([sys.executable, str(ROOT / "tools" / "make_package_manifests.py"),
+             "--إصدار", "1.2.3", "--بصمات", str(sums),
+             "--خرج", str(work / "manifests")], work)
+
+
+def playground_case(work):
+    """الـplayground: بيكتب المانيفست والدروس، وسطر الدروس عربي.
+
+    الأداة بتقرا core/ من مستودعها هي وبتكتب في playground/ جواه، فالحالة بتاخد
+    نسخة منها في مستودع مؤقت مع core/ بس. الدروس نفسها بتتقري من
+    core/runner/lessons.py، والسطر اللي بيعدّها هو اللي بيطبع عربي.
+    """
+    repo = work / "repo"
+    (repo / "tools").mkdir(parents=True)
+    shutil.copy(ROOT / "tools" / "build_playground.py", repo / "tools" / "build_playground.py")
+    shutil.copytree(ROOT / "core", repo / "core",
+                    ignore=shutil.ignore_patterns("__pycache__"))
+    return ([sys.executable, str(repo / "tools" / "build_playground.py")], repo)
+
+
 def glossary_case(work):
     """المصطلحات: بتكتب ملف المصطلحات وبتطبع «كتبت <ملف> (N سطر)»."""
     return ([sys.executable, str(ROOT / "tools" / "build_glossary.py"),
@@ -339,8 +369,8 @@ def inline_index_check_case(work):
 
 # مش كل أداة بتطبع عربي ليها حالة هنا: اللي محتاج شبكة أو PyInstaller مش ممكن
 # يتشغّل في اختبار وحدة من غير بناء حقيقي أو نداء شبكة. دول برّه الجدول عن قصد:
-# build_tutorials, build_first_calls, make_package_manifests, build_playground,
-# catalog_deps_scan, library_smoke, verify_examples, feature_audit, build_exe.
+# build_tutorials, build_first_calls, catalog_deps_scan, library_smoke,
+# verify_examples, feature_audit, build_exe.
 CASES = [
     ("فهرس الكلمات على cp1252", word_index_case, 0, "مقطع عربي"),
     ("بناء برنامج على cp1252", build_program_case, 1, "حدد ملف"),
@@ -356,6 +386,8 @@ CASES = [
     ("المصطلحات على cp1252", glossary_case, 0, "كتبت"),
     ("صفحات الكلمات على cp1252", word_pages_case, 0, "كلمة،"),
     ("موقع الصفحات على cp1252", pages_site_case, 0, "مكتبة رفيعة"),
+    ("ملفات مديري الحزم على cp1252", manifests_case, 0, "اتولّد في"),
+    ("الـplayground على cp1252", playground_case, 0, "دروس"),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
 ]
 
