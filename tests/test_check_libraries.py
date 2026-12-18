@@ -130,11 +130,20 @@ check("a name starting with a digit is refused",
       any("برقم" in p for p in tool.name_problems("2captcha_python")), tool.name_problems("2captcha_python"))
 check("a plain name passes", tool.name_problems("django_rest_knox") == [],
       tool.name_problems("django_rest_knox"))
-check("a name with a dotted module passes", tool.name_problems("zope.interface") == [],
-      tool.name_problems("zope.interface"))
+check("a leading underscore passes", tool.name_problems("_x") == [], tool.name_problems("_x"))
+check("a leading __ is refused like the installer refuses it",
+      any("__" in p for p in tool.name_problems("__x")), tool.name_problems("__x"))
+check("a dotted name is refused like the installer refuses it",
+      any("نقطة" in p for p in tool.name_problems("zope.interface")), tool.name_problems("zope.interface"))
+check("64 characters pass", tool.name_problems("a" * 64) == [], tool.name_problems("a" * 64))
+check("65 characters are refused like the installer refuses them",
+      any("64" in p for p in tool.name_problems("a" * 65)), tool.name_problems("a" * 65))
 
-# 9ب. الفحص بيقيس اللي اللغة بتقيسه: الاسم يعدّي لو سطر `import <الاسم>` بيتقرا.
+# 9ب. الفحص هو حكم المثبّت (core/cli.py: _valid_library_name) + حكم اللغة
+# (سطر `import <الاسم>`)، والاختبار ده هو الإثبات: على كل اسم في الكتالوج وعلى
+# حالات حدّية، القاعدة بتوافق الاتنين مع بعض.
 import ast  # noqa: E402
+from core.cli import _valid_library_name  # noqa: E402
 
 
 def import_parses(name):
@@ -145,6 +154,11 @@ def import_parses(name):
         return False
 
 
+def accepted(name):
+    """اللي المثبّت بيقبله واللغة بتقبله، الاتنين مع بعض."""
+    return bool(name) and _valid_library_name(name) and import_parses(name)
+
+
 check("استورد is the language's own import statement",
       transpile_line("استورد cdk8s_plus_37").strip() == "import cdk8s_plus_37",
       transpile_line("استورد cdk8s_plus_37"))
@@ -152,8 +166,12 @@ check("a digit-led name is not a python import", not import_parses("2captcha_pyt
 check("a digit inside a name is a python import", import_parses("cdk8s_plus_37"), "cdk8s_plus_37")
 catalog_names = [entry["name"] for entry in json.loads(
     (ROOT / "data" / "libraries.json").read_text(encoding="utf-8")) if entry.get("name")]
-mismatch = [n for n in catalog_names if (tool.name_problems(n) == []) != import_parses(n)]
-check("the name rule agrees with `import <name>` on every catalogue name", mismatch == [], mismatch[:10])
+probes = ["_x", "_2x", "x_2y", "lib_2go", "cdk8s_plus_37", "2captcha_python", "foo.bar", "__x",
+          "a" * 64, "a" * 65, "foo-bar", "foo(bar)", "foo bar", "مكتبة", "django_rest_knox"]
+mismatch = [(n, tool.name_problems(n), accepted(n)) for n in catalog_names + probes
+            if (tool.name_problems(n) == []) != accepted(n)]
+check("the name rule equals the installer plus the language's import, on the catalogue and on edge cases",
+      mismatch == [], mismatch[:6])
 
 # 10. القواعد الجديدة بتمسك المضاف بس، والاسم القديم بيفضل زي ما هو.
 base_file = Path(tempfile.mkdtemp(prefix="aplcheck-base")) / "base.json"
