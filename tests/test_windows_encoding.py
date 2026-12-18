@@ -49,9 +49,12 @@ def cp1252_env():
     return env
 
 
-def run(argv, cwd, expect_code, token, name):
+def run(argv, cwd, expect_code, token, name, extra_env=None):
     """بيشغّل الأداة على cp1252 ويقرا اللي كتبته كـUTF-8."""
-    done = subprocess.run(argv, cwd=str(cwd), capture_output=True, env=cp1252_env(),
+    env = cp1252_env()
+    if extra_env:
+        env.update(extra_env)
+    done = subprocess.run(argv, cwd=str(cwd), capture_output=True, env=env,
                           timeout=600)
     printed = (done.stdout or b"").decode("utf-8", "replace")
     errors = (done.stderr or b"").decode("utf-8", "replace")
@@ -353,6 +356,51 @@ def examples_case(work):
              "--dir", str(folder), "--limit", "1", "--no-playground"], work)
 
 
+def feature_audit_case(work):
+    """جرد الميزات: بيقرا تاريخ git ومجموعة ملفات من المرجع، وأول سطر عربي.
+
+    الأداة بتحسب من المستودع اللي هي جواه، فالحالة بتعمل مستودع مؤقت فيه كوميت
+    واحد ومرجع origin/main بيشاور عليه، وبتشغّلها بـ--ref HEAD. مفيش ملفات
+    الميزات هناك، فالعدّ كله ناقص — اللي بيتقاس إن الأداة وصلت للمرجع وطبعت
+    سطرها العربي بدل ما تقع على أول طباعة.
+    """
+    repo = work / "repo"
+    (repo / "tools").mkdir(parents=True)
+    shutil.copy(ROOT / "tools" / "feature_audit.py", repo / "tools" / "feature_audit.py")
+    (repo / "README.md").write_text("base\n", encoding="utf-8")
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=str(repo), capture_output=True,
+                              text=True, encoding="utf-8")
+
+    git("init", "-q")
+    git("config", "user.email", "t@example.com")
+    git("config", "user.name", "t")
+    git("add", "-A")
+    git("commit", "-q", "-m", "base")
+    sha = git("rev-parse", "HEAD").stdout.strip()
+    git("update-ref", "refs/remotes/origin/main", sha)
+    return ([sys.executable, str(repo / "tools" / "feature_audit.py"), "--ref", "HEAD"], repo)
+
+
+def library_smoke_case(work):
+    """فحص المكتبات الشامل: --report بيطبع العدّ العربي من ملف الحالة من غير تشغيل.
+
+    التشغيل الحقيقي بينزّل مكتبات من GitHub، فالحالة بتغطي السطر اللي بيتطبع في
+    الآخر: ملف حالة فيه 2 شغالة و1 فاشلة و1 عدّت المهلة، والفحص لازم يطبع
+    الأرقام دي نفسها — يعني قرا الملف وعدّه، مش طبع رسالة ثابتة.
+    """
+    state = work / "state.json"
+    state.write_text(json.dumps({
+        "csv": {"status": "ok", "seconds": 1.2},
+        "sort": {"status": "ok", "seconds": 0.8},
+        "httpkit": {"status": "fail", "detail": "import: NameError", "seconds": 2.0},
+        "numpy": {"status": "timeout", "detail": "import timeout 60s", "seconds": 60},
+    }, ensure_ascii=False), encoding="utf-8")
+    return ([sys.executable, str(ROOT / "tools" / "library_smoke.py"), "--report"],
+            work, {"APL_SMOKE_STATE": str(state)})
+
+
 def glossary_case(work):
     """المصطلحات: بتكتب ملف المصطلحات وبتطبع «كتبت <ملف> (N سطر)»."""
     return ([sys.executable, str(ROOT / "tools" / "build_glossary.py"),
@@ -394,7 +442,7 @@ def inline_index_check_case(work):
 
 # مش كل أداة بتطبع عربي ليها حالة هنا: اللي محتاج شبكة أو PyInstaller مش ممكن
 # يتشغّل في اختبار وحدة من غير بناء حقيقي أو نداء شبكة. دول برّه الجدول عن قصد:
-# build_first_calls, catalog_deps_scan, library_smoke, feature_audit, build_exe.
+# build_first_calls, catalog_deps_scan, build_exe.
 CASES = [
     ("فهرس الكلمات على cp1252", word_index_case, 0, "مقطع عربي"),
     ("بناء برنامج على cp1252", build_program_case, 1, "حدد ملف"),
@@ -414,6 +462,9 @@ CASES = [
     ("الـplayground على cp1252", playground_case, 0, "دروس"),
     ("الدروس على cp1252", tutorials_case, 0, "محدّث"),
     ("الأمثلة على cp1252", examples_case, 0, "1/1 سليم"),
+    ("جرد الميزات على cp1252", feature_audit_case, 0, "على origin/main: أيوه"),
+    ("فحص المكتبات الشامل على cp1252", library_smoke_case, 0,
+     "شغالة من التسطيب للتشغيل: 2"),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
 ]
 
@@ -429,8 +480,9 @@ def main() -> int:
             # حالة بتدير نفسها: بتشغّل أكتر من عملية وبتسجّل نتيجتها بنفسها.
             prepared()
             continue
-        argv, cwd = prepared
-        run(argv, cwd, expect_code, token, name)
+        argv, cwd = prepared[0], prepared[1]
+        extra = prepared[2] if len(prepared) > 2 else None
+        run(argv, cwd, expect_code, token, name, extra)
 
     print()
     total = len(CHECKS)

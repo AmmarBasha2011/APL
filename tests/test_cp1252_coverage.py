@@ -52,6 +52,8 @@ COVERS = {
     "build_word_index": "فهرس الكلمات على cp1252",
     "build_word_pages": "صفحات الكلمات على cp1252",
     "check_libraries": "فحص المكتبات على cp1252",
+    "feature_audit": "جرد الميزات على cp1252",
+    "library_smoke": "فحص المكتبات الشامل على cp1252",
     "make_package_manifests": "ملفات مديري الحزم على cp1252",
     "perf_gate": "بوابة الأداء على cp1252",
     "prepublish_check": "فحص ما قبل النشر على cp1252",
@@ -66,8 +68,6 @@ ALLOWED = {
                          "فمحتاجة ردود مسجّلة زي APL_STALE_FIXTURES مش نداء شبكة",
     "catalog_deps_scan": "بتكلم PyPI وOSV على الشبكة، ومحتاجة ردود مسجّلة "
                          "(core/library_stale.py فيه نفس النمط)",
-    "library_smoke": "بتسطّب مكتبات حقيقية بـapl.py، فمحتاجة مكتبة فيكستشر ومن غير شبكة",
-    "feature_audit": "بتقرا تاريخ git ومجموعة ملفات من origin/main، فمحتاجة مستودع مؤقت",
     "build_exe": "مابتطبعش عربي خالص (سطرها الوحيد إنجليزي)، فمفيش حاجة تتكسر على cp1252",
 }
 
