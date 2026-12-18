@@ -3973,24 +3973,6 @@
   "words": 108,
   "words_plain": 0
  },
- "albument": {
-  "archived": false,
-  "category": "علم البيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "albument"
-  ],
-  "license": "PSF-2.0",
-  "package": "albumentations",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-albument",
-  "stars": 0,
-  "tests": false,
-  "words": 1077,
-  "words_plain": 0
- },
  "albumentations": {
   "archived": false,
   "category": "علم البيانات",
@@ -7023,6 +7005,25 @@
   "words": 433,
   "words_plain": 0
  },
+ "arlmet": {
+  "archived": null,
+  "category": "تحليل بيانات",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "arlmet"
+  ],
+  "license": "PSF-2.0",
+  "package": "arlmet",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-arlmet",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 49,
+  "words_plain": 0
+ },
  "arm_pyart": {
   "archived": false,
   "category": "تحليل بيانات",
@@ -7434,6 +7435,25 @@
   "stars": 0,
   "tests": false,
   "words": 18,
+  "words_plain": 0
+ },
+ "asgi_logger": {
+  "archived": null,
+  "category": "ويب",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "asgi_logger"
+  ],
+  "license": "PSF-2.0",
+  "package": "asgi-logger",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-asgi_logger",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 7,
   "words_plain": 0
  },
  "asgiproxy": {
@@ -8770,6 +8790,25 @@
   "stars": null,
   "tests": false,
   "words": 37,
+  "words_plain": 0
+ },
+ "atwc": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "atwc"
+  ],
+  "license": "PSF-2.0",
+  "package": "atwc",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-atwc",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 20,
   "words_plain": 0
  },
  "audiagentic": {
@@ -16044,25 +16083,6 @@
   "words": 228,
   "words_plain": 0
  },
- "cdk8s_plus_37": {
-  "archived": null,
-  "category": "غير مصنّف",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "cdk8s_plus_37"
-  ],
-  "license": "PSF-2.0",
-  "package": "cdk8s-plus-37",
-  "pushed_at": null,
-  "repo": "AmmarBasha2011/apl-cdk8s_plus_37",
-  "source": "raw",
-  "stars": null,
-  "tests": false,
-  "words": 1701,
-  "words_plain": 0
- },
  "cdk_aurora_globaldatabase": {
   "archived": null,
   "category": "قواعد بيانات",
@@ -16118,6 +16138,25 @@
   "stars": null,
   "tests": false,
   "words": 16,
+  "words_plain": 0
+ },
+ "cdk_docker_image_deployment": {
+  "archived": null,
+  "category": "وسائط",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "cdk_docker_image_deployment"
+  ],
+  "license": "PSF-2.0",
+  "package": "cdk-docker-image-deployment",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-cdk_docker_image_deployment",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 13,
   "words_plain": 0
  },
  "cdk_ec2_key_pair": {
@@ -19429,24 +19468,6 @@
   "words": 314,
   "words_plain": 0
  },
- "cobrapy": {
-  "archived": false,
-  "category": "تحليل بيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "cobrapy"
-  ],
-  "license": "PSF-2.0",
-  "package": "cobra",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-cobrapy",
-  "stars": 0,
-  "tests": false,
-  "words": 314,
-  "words_plain": 0
- },
  "cocoindex": {
   "archived": null,
   "category": "نصوص ولغات",
@@ -21598,6 +21619,25 @@
   "stars": 0,
   "tests": false,
   "words": 681,
+  "words_plain": 0
+ },
+ "convcolors": {
+  "archived": null,
+  "category": "وسائط",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "convcolors"
+  ],
+  "license": "PSF-2.0",
+  "package": "convcolors",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-convcolors",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 6,
   "words_plain": 0
  },
  "conventional_pre_commit": {
@@ -25080,24 +25120,6 @@
   "stars": 0,
   "tests": false,
   "words": 11940,
-  "words_plain": 0
- },
- "databricks_sql": {
-  "archived": false,
-  "category": "قواعد بيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "databricks_sql"
-  ],
-  "license": "PSF-2.0",
-  "package": "databricks-sql-connector",
-  "pushed_at": "2026-12-02",
-  "repo": "AmmarBasha2011/apl-databricks_sql",
-  "stars": 0,
-  "tests": false,
-  "words": 1096,
   "words_plain": 0
  },
  "databricks_sql_connector": {
@@ -32226,6 +32248,25 @@
   "words": 16,
   "words_plain": 0
  },
+ "dvc_webdav": {
+  "archived": null,
+  "category": "ويب",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "dvc_webdav"
+  ],
+  "license": "PSF-2.0",
+  "package": "dvc-webdav",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-dvc_webdav",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 10,
+  "words_plain": 0
+ },
  "dvclive": {
   "archived": false,
   "category": "أدوات",
@@ -32477,6 +32518,25 @@
   "stars": 0,
   "tests": false,
   "words": 64,
+  "words_plain": 0
+ },
+ "dzwallet": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "dzwallet"
+  ],
+  "license": "PSF-2.0",
+  "package": "dzwallet",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-dzwallet",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 22,
   "words_plain": 0
  },
  "e2cnn": {
@@ -34631,6 +34691,25 @@
   "stars": 0,
   "tests": false,
   "words": 920,
+  "words_plain": 0
+ },
+ "esi_utils_vectors": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "esi_utils_vectors"
+  ],
+  "license": "PSF-2.0",
+  "package": "esi-utils-vectors",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-esi_utils_vectors",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 22,
   "words_plain": 0
  },
  "esp_bool_parser": {
@@ -43842,6 +43921,25 @@
   "words": 667,
   "words_plain": 0
  },
+ "globusfs": {
+  "archived": null,
+  "category": "نظام وملفات",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "globusfs"
+  ],
+  "license": "PSF-2.0",
+  "package": "globusfs",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-globusfs",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 29,
+  "words_plain": 0
+ },
  "glom": {
   "archived": false,
   "category": "أدوات",
@@ -45264,24 +45362,6 @@
   "stars": 0,
   "tests": false,
   "words": 226,
-  "words_plain": 0
- },
- "greatexp": {
-  "archived": false,
-  "category": "تحليل بيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "greatexp"
-  ],
-  "license": "PSF-2.0",
-  "package": "great-expectations",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-greatexp",
-  "stars": 0,
-  "tests": false,
-  "words": 3217,
   "words_plain": 0
  },
  "greenery": {
@@ -47423,25 +47503,6 @@
   "words": 9,
   "words_plain": 0
  },
- "hijri": {
-  "archived": false,
-  "category": "تحليل بيانات",
-  "ci": true,
-  "keywords": [
-   "apl",
-   "arabic",
-   "hijri",
-   "date"
-  ],
-  "license": "PSF-2.0",
-  "package": "hijridate",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-hijri",
-  "stars": 0,
-  "tests": true,
-  "words": 38,
-  "words_plain": 0
- },
  "hijridate": {
   "archived": false,
   "category": "تحليل بيانات",
@@ -48719,6 +48780,25 @@
   "stars": 0,
   "tests": false,
   "words": 8638,
+  "words_plain": 0
+ },
+ "hubspot3": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "hubspot3"
+  ],
+  "license": "PSF-2.0",
+  "package": "hubspot3",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-hubspot3",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 346,
   "words_plain": 0
  },
  "huey": {
@@ -52186,6 +52266,25 @@
   "stars": 0,
   "tests": false,
   "words": 155,
+  "words_plain": 0
+ },
+ "iree": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "iree_base_compiler"
+  ],
+  "license": "PSF-2.0",
+  "package": "iree-base-compiler",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-iree_base_compiler",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 212,
   "words_plain": 0
  },
  "irides_prism": {
@@ -56013,6 +56112,25 @@
   "words": 83,
   "words_plain": 0
  },
+ "kestrel_sdk": {
+  "archived": null,
+  "category": "علم البيانات",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "kestrel_sovereign_sdk"
+  ],
+  "license": "PSF-2.0",
+  "package": "kestrel-sovereign-sdk",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-kestrel_sovereign_sdk",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 1901,
+  "words_plain": 0
+ },
  "keyboard": {
   "archived": false,
   "category": "أدوات",
@@ -57863,24 +57981,6 @@
   "stars": 0,
   "tests": false,
   "words": 9,
-  "words_plain": 0
- },
- "langchaincomm": {
-  "archived": false,
-  "category": "غير مصنّف",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "langchaincomm"
-  ],
-  "license": "PSF-2.0",
-  "package": "langchain-community",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-langchaincomm",
-  "stars": 0,
-  "tests": false,
-  "words": 6232,
   "words_plain": 0
  },
  "langcodes": {
@@ -61499,6 +61599,25 @@
   "words": 24,
   "words_plain": 0
  },
+ "logmatic": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "logmatic_python"
+  ],
+  "license": "PSF-2.0",
+  "package": "logmatic-python",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-logmatic_python",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 7,
+  "words_plain": 0
+ },
  "logomaker": {
   "archived": false,
   "category": "تحليل بيانات",
@@ -61846,6 +61965,25 @@
   "stars": 0,
   "tests": false,
   "words": 60,
+  "words_plain": 0
+ },
+ "lrucache_backend": {
+  "archived": null,
+  "category": "ويب",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "lrucache_backend"
+  ],
+  "license": "PSF-2.0",
+  "package": "django-lrucache-backend",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-lrucache_backend",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 6,
   "words_plain": 0
  },
  "lscript_terminal": {
@@ -62743,6 +62881,25 @@
   "stars": 0,
   "tests": false,
   "words": 141,
+  "words_plain": 0
+ },
+ "mangopay": {
+  "archived": null,
+  "category": "أدوات",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "mangopay4_python_sdk"
+  ],
+  "license": "PSF-2.0",
+  "package": "mangopay4-python-sdk",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-mangopay4_python_sdk",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 442,
   "words_plain": 0
  },
  "manhole": {
@@ -69134,6 +69291,25 @@
   "words": 27,
   "words_plain": 0
  },
+ "mparticle": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "mparticle"
+  ],
+  "license": "PSF-2.0",
+  "package": "mparticle",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-mparticle",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 159,
+  "words_plain": 0
+ },
  "mpegdash": {
   "archived": false,
   "category": "غير مصنّف",
@@ -69186,6 +69362,25 @@
   "stars": 0,
   "tests": false,
   "words": 240,
+  "words_plain": 0
+ },
+ "mpl_scatter_density": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "mpl_scatter_density"
+  ],
+  "license": "PSF-2.0",
+  "package": "mpl-scatter-density",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-mpl_scatter_density",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 31,
   "words_plain": 0
  },
  "mpld3": {
@@ -79419,24 +79614,6 @@
   "words": 9,
   "words_plain": 0
  },
- "pandas_ext": {
-  "archived": false,
-  "category": "تحليل بيانات",
-  "ci": true,
-  "keywords": [
-   "apl",
-   "arabic",
-   "pandas_ext"
-  ],
-  "license": "PSF-2.0",
-  "package": "pandas",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-pandas_ext",
-  "stars": 0,
-  "tests": false,
-  "words": 3152,
-  "words_plain": 0
- },
  "pandas_flavor": {
   "archived": false,
   "category": "غير مصنّف",
@@ -82915,6 +83092,25 @@
   "words": 20,
   "words_plain": 0
  },
+ "pindakaas": {
+  "archived": null,
+  "category": "علم البيانات",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "pindakaas"
+  ],
+  "license": "PSF-2.0",
+  "package": "pindakaas",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-pindakaas",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 56,
+  "words_plain": 0
+ },
  "pinetoken": {
   "archived": false,
   "category": "أمن وتشفير",
@@ -85293,6 +85489,25 @@
   "words": 15,
   "words_plain": 0
  },
+ "predikit": {
+  "archived": null,
+  "category": "علم البيانات",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "predikit"
+  ],
+  "license": "PSF-2.0",
+  "package": "predikit",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-predikit",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 33,
+  "words_plain": 0
+ },
  "prefab_ui": {
   "archived": false,
   "category": "غير مصنّف",
@@ -87147,6 +87362,25 @@
   "words": 954,
   "words_plain": 0
  },
+ "pulumi_aiven": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "pulumi_aiven"
+  ],
+  "license": "PSF-2.0",
+  "package": "pulumi-aiven",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-pulumi_aiven",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 1119,
+  "words_plain": 0
+ },
  "pulumi_aws": {
   "archived": false,
   "category": "غير مصنّف",
@@ -87274,6 +87508,25 @@
   "stars": 0,
   "tests": false,
   "words": 3658,
+  "words_plain": 0
+ },
+ "pulumi_kubernetes_coredns": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "pulumi_kubernetes_coredns"
+  ],
+  "license": "PSF-2.0",
+  "package": "pulumi-kubernetes-coredns",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-pulumi_kubernetes_coredns",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 6,
   "words_plain": 0
  },
  "pur": {
@@ -90813,6 +91066,25 @@
   "words": 79,
   "words_plain": 0
  },
+ "pydpkg": {
+  "archived": null,
+  "category": "نظام وملفات",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "pydpkg"
+  ],
+  "license": "PSF-2.0",
+  "package": "pydpkg",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-pydpkg",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 33,
+  "words_plain": 0
+ },
  "pydriller": {
   "archived": false,
   "category": "غير مصنّف",
@@ -93872,25 +94144,6 @@
   "words": 701,
   "words_plain": 0
  },
- "pymcubes": {
-  "archived": null,
-  "category": "تحليل بيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "pymcubes"
-  ],
-  "license": "PSF-2.0",
-  "package": "pymcubes",
-  "pushed_at": null,
-  "repo": "AmmarBasha2011/apl-pymcubes",
-  "source": "raw",
-  "stars": null,
-  "tests": false,
-  "words": 13,
-  "words_plain": 0
- },
  "pymdownx": {
   "archived": false,
   "category": "غير مصنّف",
@@ -93961,6 +94214,25 @@
   "stars": 0,
   "tests": false,
   "words": 275,
+  "words_plain": 0
+ },
+ "pymessenger": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "pymessenger"
+  ],
+  "license": "PSF-2.0",
+  "package": "pymessenger",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-pymessenger",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 25,
   "words_plain": 0
  },
  "pymetallic": {
@@ -100024,24 +100296,6 @@
   "words": 19,
   "words_plain": 0
  },
- "python_control": {
-  "archived": false,
-  "category": "تحليل بيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "python_control"
-  ],
-  "license": "PSF-2.0",
-  "package": "control",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-python_control",
-  "stars": 0,
-  "tests": false,
-  "words": 282,
-  "words_plain": 0
- },
  "python_datauri": {
   "archived": false,
   "category": "غير مصنّف",
@@ -103165,6 +103419,25 @@
   "words": 1438,
   "words_plain": 0
  },
+ "qdrant_memory": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "hermes_plugin_qdrant_memory"
+  ],
+  "license": "PSF-2.0",
+  "package": "hermes-plugin-qdrant-memory",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-hermes_plugin_qdrant_memory",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 471,
+  "words_plain": 0
+ },
  "qemu_qmp": {
   "archived": false,
   "category": "نظام وملفات",
@@ -105367,6 +105640,25 @@
   "words": 216,
   "words_plain": 0
  },
+ "redfish_utilities": {
+  "archived": null,
+  "category": "أدوات",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "redfish_utilities"
+  ],
+  "license": "PSF-2.0",
+  "package": "redfish-utilities",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-redfish_utilities",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 178,
+  "words_plain": 0
+ },
  "redis": {
   "archived": false,
   "category": "غير مصنّف",
@@ -105551,24 +105843,6 @@
   "stars": null,
   "tests": false,
   "words": 55,
-  "words_plain": 0
- },
- "redshift": {
-  "archived": false,
-  "category": "قواعد بيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "redshift"
-  ],
-  "license": "PSF-2.0",
-  "package": "redshift_connector",
-  "pushed_at": "2026-12-02",
-  "repo": "AmmarBasha2011/apl-redshift",
-  "stars": 0,
-  "tests": false,
-  "words": 764,
   "words_plain": 0
  },
  "redshift_connector": {
@@ -108352,6 +108626,25 @@
   "words": 31,
   "words_plain": 0
  },
+ "rotating_proxies": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "rotating_proxies"
+  ],
+  "license": "PSF-2.0",
+  "package": "scrapy-rotating-proxies",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-rotating_proxies",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 11,
+  "words_plain": 0
+ },
  "rouge_score": {
   "archived": false,
   "category": "غير مصنّف",
@@ -110647,24 +110940,6 @@
   "words": 74,
   "words_plain": 0
  },
- "scikit_fem": {
-  "archived": false,
-  "category": "غير مصنّف",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "scikit_fem"
-  ],
-  "license": "PSF-2.0",
-  "package": "skfem",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-scikit_fem",
-  "stars": 0,
-  "tests": false,
-  "words": 436,
-  "words_plain": 0
- },
  "scikit_fmm": {
   "archived": false,
   "category": "تحليل بيانات",
@@ -110927,6 +111202,25 @@
   "words": 117,
   "words_plain": 0
  },
+ "scqubits": {
+  "archived": null,
+  "category": "تحليل بيانات",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "scqubits"
+  ],
+  "license": "PSF-2.0",
+  "package": "scqubits",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-scqubits",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 816,
+  "words_plain": 0
+ },
  "scramp": {
   "archived": null,
   "category": "غير مصنّف",
@@ -111126,6 +111420,25 @@
   "stars": 0,
   "tests": false,
   "words": 80,
+  "words_plain": 0
+ },
+ "scrapy_proxies": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "scrapy_proxies"
+  ],
+  "license": "PSF-2.0",
+  "package": "scrapy-proxies",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-scrapy_proxies",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 8,
   "words_plain": 0
  },
  "scrapy_stealth": {
@@ -113386,6 +113699,25 @@
   "words": 217,
   "words_plain": 0
  },
+ "signtraker": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "signtraker"
+  ],
+  "license": "PSF-2.0",
+  "package": "signtraker",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-signtraker",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 97,
+  "words_plain": 0
+ },
  "signxml": {
   "archived": false,
   "category": "غير مصنّف",
@@ -113784,6 +114116,25 @@
   "stars": 0,
   "tests": false,
   "words": 86,
+  "words_plain": 0
+ },
+ "simplematch": {
+  "archived": null,
+  "category": "نصوص ولغات",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "simplematch"
+  ],
+  "license": "PSF-2.0",
+  "package": "simplematch",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-simplematch",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 9,
   "words_plain": 0
  },
  "simplemma": {
@@ -115531,6 +115882,25 @@
   "words": 84,
   "words_plain": 0
  },
+ "sol_metric": {
+  "archived": null,
+  "category": "علم البيانات",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "sol_metric"
+  ],
+  "license": "PSF-2.0",
+  "package": "sol-metric",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-sol_metric",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 22,
+  "words_plain": 0
+ },
  "solace_pubsubplus": {
   "archived": false,
   "category": "غير مصنّف",
@@ -115565,6 +115935,25 @@
   "stars": 0,
   "tests": false,
   "words": 164,
+  "words_plain": 0
+ },
+ "solanaeasy": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "solanaeasy"
+  ],
+  "license": "PSF-2.0",
+  "package": "solanaeasy",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-solanaeasy",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 35,
   "words_plain": 0
  },
  "solara": {
@@ -121824,6 +122213,25 @@
   "words": 3572,
   "words_plain": 12
  },
+ "telegram_wallet_p2p": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "telegram_wallet_p2p"
+  ],
+  "license": "PSF-2.0",
+  "package": "telegram-wallet-p2p",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-telegram_wallet_p2p",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 26,
+  "words_plain": 0
+ },
  "telegramify_markdown": {
   "archived": false,
   "category": "نصوص ولغات",
@@ -124232,6 +124640,25 @@
   "stars": 0,
   "tests": false,
   "words": 6,
+  "words_plain": 0
+ },
+ "tiramisu_wallet_client": {
+  "archived": null,
+  "category": "أدوات",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "tiramisu_wallet_client"
+  ],
+  "license": "PSF-2.0",
+  "package": "tiramisu-wallet-client",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-tiramisu_wallet_client",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 46,
   "words_plain": 0
  },
  "tiss": {
@@ -128108,6 +128535,25 @@
   "words": 54,
   "words_plain": 0
  },
+ "unimport": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "unimport"
+  ],
+  "license": "PSF-2.0",
+  "package": "unimport",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-unimport",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 171,
+  "words_plain": 0
+ },
  "unipath": {
   "archived": false,
   "category": "أدوات",
@@ -129412,6 +129858,25 @@
   "stars": 0,
   "tests": false,
   "words": 11,
+  "words_plain": 0
+ },
+ "valohai_local_run": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "valohai_local_run"
+  ],
+  "license": "PSF-2.0",
+  "package": "valohai-local-run",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-valohai_local_run",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 32,
   "words_plain": 0
  },
  "valohai_yaml": {
@@ -131967,6 +132432,25 @@
   "words": 62,
   "words_plain": 0
  },
+ "wexample_wallet": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "wexample_wallet"
+  ],
+  "license": "PSF-2.0",
+  "package": "wexample-wallet",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-wexample_wallet",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 26,
+  "words_plain": 0
+ },
  "wfdb": {
   "archived": false,
   "category": "غير مصنّف",
@@ -132297,6 +132781,25 @@
   "stars": 0,
   "tests": false,
   "words": 608,
+  "words_plain": 0
+ },
+ "wicc": {
+  "archived": null,
+  "category": "غير مصنّف",
+  "ci": false,
+  "keywords": [
+   "apl",
+   "arabic",
+   "wicc"
+  ],
+  "license": "PSF-2.0",
+  "package": "wicc-wallet-utils",
+  "pushed_at": null,
+  "repo": "AmmarBasha2011/apl-wicc",
+  "source": "raw",
+  "stars": null,
+  "tests": false,
+  "words": 870,
   "words_plain": 0
  },
  "wigglystuff": {
