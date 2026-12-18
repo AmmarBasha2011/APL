@@ -24,11 +24,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tests"))
 
-from support import utf8_streams  # noqa: E402
-
-utf8_streams()
+# نفس اللي tests/support.py بيعمله (utf8_streams)، مكتوب هنا لأن Pyre مش شايف
+# tests/ كمصدر فبيعدّ `from support import ...` خطأ استيراد، وسقف الـratchet في
+# .github/pyre-baseline.json واقف على 135 خطأ بالظبط.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
 
 SWEEP = ROOT / "tests" / "test_windows_encoding.py"
 ARABIC = re.compile(r"[\u0600-\u06FF]")
