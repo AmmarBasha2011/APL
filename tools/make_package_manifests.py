@@ -261,6 +261,13 @@ def source_sha256(source_path=None, given=None):
 
 
 def main(argv=None):
+    # كونسول ويندوز بترميز cp1252 بيرمي UnicodeEncodeError على أي طباعة عربي
+    # ويوقف الأداة بعد ما الملفات اتكتبت خلاص (بناء alpha.27 وقف كده في
+    # build_word_index). نفس الحل اللي باقي أدوات الريبو بتستخدمه.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser(description="يولّد ملفات تعريف winget وHomebrew وAUR")
     parser.add_argument("--إصدار", "--version", dest="version", required=True)
     parser.add_argument("--بصمات", "--sums", dest="sums", required=True,
