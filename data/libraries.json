@@ -43075,5 +43075,75 @@
     "name": "molesq",
     "repo": "AmmarBasha2011/apl-molesq",
     "title": "مكتبة molesq للغة APL"
+  },
+  {
+    "name": "app",
+    "repo": "AmmarBasha2011/apl-app",
+    "title": "مكتبة app للغة APL"
+  },
+  {
+    "name": "leantext",
+    "repo": "AmmarBasha2011/apl-leantext",
+    "title": "مكتبة leantext للغة APL"
+  },
+  {
+    "name": "pytest_accept",
+    "repo": "AmmarBasha2011/apl-pytest_accept",
+    "title": "مكتبة pytest_accept للغة APL"
+  },
+  {
+    "name": "hivejdbc",
+    "repo": "AmmarBasha2011/apl-hivejdbc",
+    "title": "مكتبة hivejdbc للغة APL"
+  },
+  {
+    "name": "numa",
+    "repo": "AmmarBasha2011/apl-numa",
+    "title": "مكتبة numa للغة APL"
+  },
+  {
+    "name": "pysigscan",
+    "repo": "AmmarBasha2011/apl-pysigscan",
+    "title": "مكتبة pysigscan للغة APL"
+  },
+  {
+    "name": "injectlib",
+    "repo": "AmmarBasha2011/apl-injectlib",
+    "title": "مكتبة injectlib للغة APL"
+  },
+  {
+    "name": "custom_json_diff",
+    "repo": "AmmarBasha2011/apl-custom_json_diff",
+    "title": "مكتبة custom_json_diff للغة APL"
+  },
+  {
+    "name": "foursight_core",
+    "repo": "AmmarBasha2011/apl-foursight_core",
+    "title": "مكتبة foursight_core للغة APL"
+  },
+  {
+    "name": "ott",
+    "repo": "AmmarBasha2011/apl-ott",
+    "title": "مكتبة ott للغة APL"
+  },
+  {
+    "name": "pyesedb",
+    "repo": "AmmarBasha2011/apl-pyesedb",
+    "title": "مكتبة pyesedb للغة APL"
+  },
+  {
+    "name": "thumbnails",
+    "repo": "AmmarBasha2011/apl-thumbnails",
+    "title": "مكتبة thumbnails للغة APL"
+  },
+  {
+    "name": "pyvslvm",
+    "repo": "AmmarBasha2011/apl-pyvslvm",
+    "title": "مكتبة pyvslvm للغة APL"
+  },
+  {
+    "name": "skilltotal",
+    "repo": "AmmarBasha2011/apl-skilltotal",
+    "title": "مكتبة skilltotal للغة APL"
   }
 ]
