@@ -30,6 +30,7 @@ import concurrent.futures
 import json
 import os
 import re
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -45,6 +46,27 @@ OSV_VULN = "https://api.osv.dev/v1/vulns/{id}"
 OSV_CHUNK = 1000
 UA = "apl-catalog-deps-scan/1.1"
 TOP = 30
+
+FIXTURES = os.environ.get("APL_DEPS_FIXTURES")
+_FIXTURES = None
+
+
+def fixture(url):
+    """الرد المسجّل لـurl من ملف APL_DEPS_FIXTURES، أو None لو مفيش.
+
+    الفحص بيسأل PyPI وOSV على الشبكة، والاختبار لازم يشغّله من غير شبكة. الملف
+    JSON من url لرد، والمفتاح "*" بيرد على أي url مش مسجّل (فمفيش نداء شبكة
+    بيعدّي بالغلط). في التشغيل العادي المتغير مش موجود، والسلوك زي ما هو.
+    """
+    global _FIXTURES
+    if not FIXTURES:
+        return None
+    if _FIXTURES is None:
+        _FIXTURES = json.loads(Path(FIXTURES).read_text(encoding="utf-8"))
+    if url in _FIXTURES:
+        return _FIXTURES[url]
+    return _FIXTURES.get("*")
+
 
 SPEC = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[[^\]]*\])?\s*(.*)$")
 PIN = re.compile(r"==\s*([0-9][^\s,;]*)")
@@ -62,6 +84,9 @@ def parse_requirement(text):
 
 def fetch_json(url, timeout, retries=3, retry_on=(429, 500, 502, 503, 504)):
     """Return (payload, None) or (None, reason). Retries the codes that mean 'ask again'."""
+    recorded = fixture(url)
+    if recorded is not None:
+        return recorded, None
     for attempt in range(retries):
         request = urllib.request.Request(url, headers={"User-Agent": UA})
         try:
@@ -120,6 +145,9 @@ def simple_index_files(name, timeout):
     (زي b3-prosaic-runtime)، ولو اعتمدنا على JSON بس هنقول "مش موجودة" وهي
     موجودة. الفرق مهم: "مش موجودة" تقرير، و"موجودة ومفيش ملفات" فحص ما كملش.
     """
+    recorded = fixture(SIMPLE.format(name=name))
+    if isinstance(recorded, str):
+        return recorded.count("href=")
     request = urllib.request.Request(SIMPLE.format(name=name), headers={"User-Agent": UA})
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:  # nosec B310 - fixed https:// simple index
@@ -183,8 +211,11 @@ def ask_osv(queries, timeout):
     for start in range(0, len(queries), OSV_CHUNK):
         chunk = queries[start:start + OSV_CHUNK]
         body = json.dumps({"queries": chunk}).encode("utf-8")
-        payload = None
+        recorded = fixture(OSV_BATCH)
+        payload = recorded if isinstance(recorded, dict) else None
         for attempt in range(4):
+            if payload is not None:
+                break
             request = urllib.request.Request(
                 OSV_BATCH, data=body, headers={"Content-Type": "application/json", "User-Agent": UA}
             )
@@ -370,6 +401,13 @@ def report(rows, read_ok, requirements, missing, unreadable, versions, absent, f
 
 
 def main(argv=None):
+    # كونسول ويندوز بترميز cp1252 بيرمي UnicodeEncodeError على أول سطر عربي في
+    # التقرير، والفحص بيكمل شغله ويموت على الطباعة. نفس الحل اللي باقي أدوات
+    # الريبو بتستخدمه.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser(description="فحص ثغرات حزم الكتالوج المعلنة.")
     parser.add_argument("--catalog", default=str(ROOT / "data/libraries.json"))
     parser.add_argument("--known", default=str(ROOT / "tools/catalog_deps_known.json"))

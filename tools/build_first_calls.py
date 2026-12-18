@@ -27,11 +27,36 @@ MARKS = re.compile("[\u202a-\u202e]")
 SUFFIXES = ("FUNCS", "CONSTANTS", "CONSTS", "METHODS", "PROPS")
 
 
+FIXTURES = os.environ.get("APL_FIRST_CALLS_FIXTURES")
+_FIXTURES = None
+
+
+def fixture(url):
+    """الملف المسجّل لـurl من APL_FIRST_CALLS_FIXTURES، أو None لو مفيش.
+
+    الأداة بتجيب جدول كلمات كل مكتبة من GitHub، والاختبار لازم يشغّلها من غير
+    شبكة. الملف JSON من url لنص الملف، والمفتاح "*" بيرد على أي url مش مسجّل.
+    في التشغيل العادي المتغير مش موجود، والسلوك زي ما هو.
+    """
+    global _FIXTURES
+    if not FIXTURES:
+        return None
+    if _FIXTURES is None:
+        _FIXTURES = json.loads(Path(FIXTURES).read_text(encoding="utf-8"))
+    if url in _FIXTURES:
+        return _FIXTURES[url]
+    return _FIXTURES.get("*")
+
+
 def word_table(name):
     url = f"https://raw.githubusercontent.com/AmmarBasha2011/apl-{name}/main/{name}_funcs.py"
+    recorded = fixture(url)
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "apl-first-calls"}), timeout=30) as r:
-            tree = ast.parse(r.read().decode("utf-8", "replace"))
+        if isinstance(recorded, str):
+            tree = ast.parse(recorded)
+        else:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "apl-first-calls"}), timeout=30) as r:
+                tree = ast.parse(r.read().decode("utf-8", "replace"))
     except Exception:  # noqa: BLE001
         return {}
     out = {}

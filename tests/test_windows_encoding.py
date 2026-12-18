@@ -401,6 +401,61 @@ def library_smoke_case(work):
             work, {"APL_SMOKE_STATE": str(state)})
 
 
+def deps_scan_case(work):
+    """فحص ثغرات الحزم: بيقرا requires كل مكتبة ويسأل PyPI وOSV، وآخر سطر «OK الفحص كمل».
+
+    الأداة بتشتغل على الشبكة، فالحالة بتمرّر APL_DEPS_FIXTURES: ملف JSON من url
+    لرد، فيه كل اللي التشغيل ده بيطلبه (مانيفست المكتبة، PyPI، الفهرس البسيط،
+    OSV، وإصدار الإصلاح) ومفتاح "*" بيرد على أي url مش مسجّل. كده الفحص بيمشي
+    على مساره الحقيقي كله — قراية، حل إصدارات، تنبيهات، تقرير — من غير شبكة.
+    """
+    catalog = work / "catalog.json"
+    catalog.write_text(json.dumps([{"name": "csv", "repo": "AmmarBasha2011/apl-csv"}],
+                                  ensure_ascii=False), encoding="utf-8")
+    fixtures = work / "fixtures.json"
+    fixtures.write_text(json.dumps({
+        "*": {},
+        "https://raw.githubusercontent.com/AmmarBasha2011/apl-csv/main/apl-library.json":
+            {"requires": ["requests>=2.0"]},
+        "https://pypi.org/pypi/requests/json": {"info": {"version": "2.32.3"}},
+        "https://pypi.org/simple/requests/": '<a href="requests-2.32.3.tar.gz">x</a>',
+        "https://api.osv.dev/v1/querybatch": {"results": [{"vulns": [{"id": "GHSA-test-1"}]}]},
+        "https://api.osv.dev/v1/vulns/GHSA-test-1": {"affected": [{"package": {"ecosystem": "PyPI"},
+                                                                   "ranges": [{"events": [{"fixed": "2.32.4"}]}]}]},
+        "https://pypi.org/pypi/requests/2.32.4/json": {"info": {"version": "2.32.4"}},
+    }, ensure_ascii=False), encoding="utf-8")
+    return ([sys.executable, str(ROOT / "tools" / "catalog_deps_scan.py"),
+             "--catalog", str(catalog), "--limit", "1",
+             "--summary", str(work / "summary.md")],
+            work, {"APL_DEPS_FIXTURES": str(fixtures)})
+
+
+def first_calls_case(work):
+    """أول نداء لكل مكتبة: بيقرا جدول كلمات المكتبة من GitHub، وسطره العربي.
+
+    الأداة بتمشي على كل مكتبة اسمها موديول في المكتبة القياسية، فالحالة بتاخد
+    نسخة منها في مستودع مؤقت فيه data/libraries.json بمكتبة واحدة (math). جدول
+    الكلمات نفسه من APL_FIRST_CALLS_FIXTURES، والتسطيب بيفشل فورًا (مفيش apl.py
+    في المستودع المؤقت) فمفيش شبكة ولا تشغيل لكود مكتبة.
+    """
+    repo = work / "repo"
+    (repo / "tools").mkdir(parents=True)
+    (repo / "data").mkdir()
+    shutil.copy(ROOT / "tools" / "build_first_calls.py", repo / "tools" / "build_first_calls.py")
+    (repo / "data" / "libraries.json").write_text(
+        json.dumps([{"name": "math", "repo": "AmmarBasha2011/apl-math"}], ensure_ascii=False),
+        encoding="utf-8")
+    fixtures = work / "fixtures.json"
+    fixtures.write_text(json.dumps({
+        "*": "",
+        "https://raw.githubusercontent.com/AmmarBasha2011/apl-math/main/math_funcs.py":
+            'FUNCS = {"جذر": "math.sqrt"}\n',
+    }, ensure_ascii=False), encoding="utf-8")
+    return ([sys.executable, str(repo / "tools" / "build_first_calls.py"),
+             "--out", str(work / "first_calls.json")],
+            repo, {"APL_FIRST_CALLS_FIXTURES": str(fixtures)})
+
+
 def glossary_case(work):
     """المصطلحات: بتكتب ملف المصطلحات وبتطبع «كتبت <ملف> (N سطر)»."""
     return ([sys.executable, str(ROOT / "tools" / "build_glossary.py"),
@@ -442,7 +497,7 @@ def inline_index_check_case(work):
 
 # مش كل أداة بتطبع عربي ليها حالة هنا: اللي محتاج شبكة أو PyInstaller مش ممكن
 # يتشغّل في اختبار وحدة من غير بناء حقيقي أو نداء شبكة. دول برّه الجدول عن قصد:
-# build_first_calls, catalog_deps_scan, build_exe.
+# build_exe.
 CASES = [
     ("فهرس الكلمات على cp1252", word_index_case, 0, "مقطع عربي"),
     ("بناء برنامج على cp1252", build_program_case, 1, "حدد ملف"),
@@ -465,6 +520,8 @@ CASES = [
     ("جرد الميزات على cp1252", feature_audit_case, 0, "على origin/main: أيوه"),
     ("فحص المكتبات الشامل على cp1252", library_smoke_case, 0,
      "شغالة من التسطيب للتشغيل: 2"),
+    ("فحص ثغرات الحزم على cp1252", deps_scan_case, 0, "OK الفحص كمل"),
+    ("أول نداء لكل مكتبة على cp1252", first_calls_case, 0, "math: 1 كلمة"),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
 ]
 

@@ -51,6 +51,8 @@ COVERS = {
     "build_search_page": "صفحة البحث على cp1252",
     "build_word_index": "فهرس الكلمات على cp1252",
     "build_word_pages": "صفحات الكلمات على cp1252",
+    "build_first_calls": "أول نداء لكل مكتبة على cp1252",
+    "catalog_deps_scan": "فحص ثغرات الحزم على cp1252",
     "check_libraries": "فحص المكتبات على cp1252",
     "feature_audit": "جرد الميزات على cp1252",
     "library_smoke": "فحص المكتبات الشامل على cp1252",
@@ -64,10 +66,6 @@ COVERS = {
 # الأدوات اللي بتطبع عربي ومفيش لها حالة، والسبب. كل سبب بيقول إيه اللي ناقص
 # عشان الحالة تتكتب، مش إن الأداة مش محتاجة تغطية.
 ALLOWED = {
-    "build_first_calls": "بتنادي GitHub بـurllib وبتسطّب مكتبات في APL home مؤقت، "
-                         "فمحتاجة ردود مسجّلة زي APL_STALE_FIXTURES مش نداء شبكة",
-    "catalog_deps_scan": "بتكلم PyPI وOSV على الشبكة، ومحتاجة ردود مسجّلة "
-                         "(core/library_stale.py فيه نفس النمط)",
     "build_exe": "مابتطبعش عربي خالص (سطرها الوحيد إنجليزي)، فمفيش حاجة تتكسر على cp1252",
 }
 
