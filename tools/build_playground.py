@@ -60,6 +60,13 @@ def lessons() -> dict:
 
 
 def main(argv: list[str]) -> int:
+    # كونسول ويندوز بترميز cp1252 بيرمي UnicodeEncodeError على أي طباعة عربي
+    # ويوقف الأداة بعد ما الملفات اتكتبت خلاص (بناء alpha.27 وقف كده في
+    # build_word_index). نفس الحل اللي باقي أدوات الريبو بتستخدمه.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     manifest = build()
     lessons_text = json.dumps(lessons(), ensure_ascii=False, indent=2) + "\n"
     text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
