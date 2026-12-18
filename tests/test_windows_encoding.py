@@ -328,6 +328,31 @@ def playground_case(work):
     return ([sys.executable, str(repo / "tools" / "build_playground.py")], repo)
 
 
+def tutorials_case(work):
+    """الدروس: كل بلوك كود بيتشغّل على المترجم الحقيقي، وآخر سطر عربي.
+
+    الأداة بتظبط ترميز خرجه خلاص، فالحالة دي حارسة مش إصلاح. --check بيبني
+    الدروس في الذاكرة ويقارنها بالملفات المتتبَّعة، فالحالة مش بتكتب في المستودع؛
+    ولو الدروس بايتة الأداة بترجع 1 وبتطبع «قديم: ...»، وده فشل حقيقي مش عيب
+    في الفحص.
+    """
+    return ([sys.executable, str(ROOT / "tools" / "build_tutorials.py"), "--check"], ROOT)
+
+
+def examples_case(work):
+    """الأمثلة: بيشغّل مثال واحد على المترجم الحقيقي ويطبع «1/1 سليم» في الآخر.
+
+    --dir على مجلد مؤقت فيه مثال واحد و--limit 1 بيخلّوا الحالة بره مجلد
+    الأمثلة الحقيقي، و--no-playground بيشيل نسخة الملعب اللي محتاجة بايثون
+    تاني. اللي بيتقاس هو سطر الملخّص العربي.
+    """
+    folder = work / "examples"
+    folder.mkdir()
+    (folder / "01-اهلا.apl").write_text('اطبع "أهلا"\n', encoding="utf-8")
+    return ([sys.executable, str(ROOT / "tools" / "verify_examples.py"),
+             "--dir", str(folder), "--limit", "1", "--no-playground"], work)
+
+
 def glossary_case(work):
     """المصطلحات: بتكتب ملف المصطلحات وبتطبع «كتبت <ملف> (N سطر)»."""
     return ([sys.executable, str(ROOT / "tools" / "build_glossary.py"),
@@ -369,8 +394,7 @@ def inline_index_check_case(work):
 
 # مش كل أداة بتطبع عربي ليها حالة هنا: اللي محتاج شبكة أو PyInstaller مش ممكن
 # يتشغّل في اختبار وحدة من غير بناء حقيقي أو نداء شبكة. دول برّه الجدول عن قصد:
-# build_tutorials, build_first_calls, catalog_deps_scan, library_smoke,
-# verify_examples, feature_audit, build_exe.
+# build_first_calls, catalog_deps_scan, library_smoke, feature_audit, build_exe.
 CASES = [
     ("فهرس الكلمات على cp1252", word_index_case, 0, "مقطع عربي"),
     ("بناء برنامج على cp1252", build_program_case, 1, "حدد ملف"),
@@ -388,6 +412,8 @@ CASES = [
     ("موقع الصفحات على cp1252", pages_site_case, 0, "مكتبة رفيعة"),
     ("ملفات مديري الحزم على cp1252", manifests_case, 0, "اتولّد في"),
     ("الـplayground على cp1252", playground_case, 0, "دروس"),
+    ("الدروس على cp1252", tutorials_case, 0, "محدّث"),
+    ("الأمثلة على cp1252", examples_case, 0, "1/1 سليم"),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
 ]
 
