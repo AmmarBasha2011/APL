@@ -196,13 +196,12 @@ check("a new name with a hyphen is an error", any("new-lib" in e for e in errors
 # 10ب. الأسماء القديمة من ملف متتبَّع، والفحص بيفشل مش بيتخطّى لو الملف مش موجود.
 allowed = tool.grandfathered()
 check("the committed grandfather list is readable", isinstance(allowed, dict), allowed)
-check("the list holds only the two names that cannot be imported",
-      sorted(allowed or {}) == ["2captcha_python", "2captcha_python_async"], sorted(allowed or {}))
+check("the list is empty now that the rows it exempted are gone", allowed == {}, sorted(allowed or {}))
 check("a digit inside a name needs no exemption",
       "cdk8s_plus_37" not in (allowed or {}) and tool.name_problems("cdk8s_plus_37") == [], sorted(allowed or {}))
-reasons = json.loads((ROOT / "tools" / "known_names.json").read_text(encoding="utf-8"))["names"]
-check("the reasons say the two cannot be imported, not that they are old",
-      all("استورد" in reason for reason in reasons.values()), reasons)
+retired = json.loads((ROOT / "tools" / "known_names.json").read_text(encoding="utf-8"))
+check("the file says the exemptions retired because the rows did",
+      retired.get("names") == {} and "الكتالوج" in retired.get("why", ""), retired.get("why", "")[:200])
 
 saved = tool.CATALOG
 saved_words = tool.WORDS
@@ -212,12 +211,26 @@ digit_catalog.write_text(json.dumps(
     [{"name": "2captcha_python", "repo": "AmmarBasha2011/apl-2captcha_python", "title": "مكتبة قديمة"},
      {"name": "2leadtest", "repo": "AmmarBasha2011/apl-2leadtest", "title": "مكتبة جديدة"}],
     ensure_ascii=False), encoding="utf-8")
+# الملف المتتبَّع فاضي، فالاسم اللي بيبدأ برقم بيفشل. الاستثناء نفسه لسه متغطّي
+# بملف مؤقت، عشان الميكانيزم يفضل مختبَر من غير ما الريبو يبقى فيه استثناء.
+exempt_file = Path(tempfile.mkdtemp(prefix="aplcheck-exempt")) / "names.json"
+exempt_file.write_text(json.dumps({"why": "اختبار", "names": {"2captcha_python": "بيبدأ برقم"}},
+                                  ensure_ascii=False), encoding="utf-8")
 tool.CATALOG, tool.WORDS = digit_catalog, Path(tempfile.mkdtemp()) / "none.json"
 try:
     errors, _warnings, _facts = tool.check(quiet=True)
     name_errors = [e for e in errors if "اسم جديد" in e]
-    check("a grandfathered digit name passes", not any("2captcha_python" in e for e in name_errors), name_errors)
+    check("with an empty tracked list a digit-led name fails",
+          any("2captcha_python" in e for e in name_errors), name_errors)
     check("a new digit name fails", any("2leadtest" in e for e in name_errors), name_errors)
+
+    tool.GRANDFATHER = exempt_file
+    errors, _warnings, _facts = tool.check(quiet=True)
+    name_errors = [e for e in errors if "اسم جديد" in e]
+    check("a listed name is still exempt when the list has one",
+          not any("2captcha_python" in e for e in name_errors), name_errors)
+    check("the exemption does not cover other digit names",
+          any("2leadtest" in e for e in name_errors), name_errors)
 
     # القايمة مش موجودة: فشل، مش تخطّي.
     tool.GRANDFATHER = Path(tempfile.mkdtemp()) / "missing.json"
