@@ -1,40 +1,4 @@
 {
- "2captcha_python": {
-  "archived": false,
-  "category": "تحليل بيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "2captcha_python"
-  ],
-  "license": "PSF-2.0",
-  "package": "2captcha-python",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-2captcha_python",
-  "stars": 0,
-  "tests": false,
-  "words": 87,
-  "words_plain": 0
- },
- "2captcha_python_async": {
-  "archived": false,
-  "category": "تحليل بيانات",
-  "ci": false,
-  "keywords": [
-   "apl",
-   "arabic",
-   "2captcha_python_async"
-  ],
-  "license": "PSF-2.0",
-  "package": "2captcha-python-async",
-  "pushed_at": "2026-12-09",
-  "repo": "AmmarBasha2011/apl-2captcha_python_async",
-  "stars": 0,
-  "tests": false,
-  "words": 87,
-  "words_plain": 0
- },
  "MDAnalysis": {
   "archived": false,
   "category": "تحليل بيانات",

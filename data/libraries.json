@@ -12240,11 +12240,6 @@
     "title": "مكتبة opentimelineio للغة APL"
   },
   {
-    "name": "2captcha_python",
-    "repo": "AmmarBasha2011/apl-2captcha_python",
-    "title": "مكتبة 2captcha_python للغة APL"
-  },
-  {
     "name": "py_expression_eval",
     "repo": "AmmarBasha2011/apl-py_expression_eval",
     "title": "مكتبة py_expression_eval للغة APL"
@@ -18458,11 +18453,6 @@
     "name": "file_read_backwards",
     "repo": "AmmarBasha2011/apl-file_read_backwards",
     "title": "مكتبة file_read_backwards للغة APL"
-  },
-  {
-    "name": "2captcha_python_async",
-    "repo": "AmmarBasha2011/apl-2captcha_python_async",
-    "title": "مكتبة 2captcha_python_async للغة APL"
   },
   {
     "name": "pycoingecko",
@@ -43045,5 +43035,45 @@
     "name": "mangopay",
     "repo": "AmmarBasha2011/apl-mangopay4_python_sdk",
     "title": "مكتبة mangopay للغة APL"
+  },
+  {
+    "name": "cdk8s_plus_37",
+    "repo": "AmmarBasha2011/apl-cdk8s_plus_37",
+    "title": "مكتبة cdk8s_plus_37 للغة APL"
+  },
+  {
+    "name": "cdk8s_plus_34",
+    "repo": "AmmarBasha2011/apl-cdk8s_plus_34",
+    "title": "مكتبة cdk8s_plus_34 للغة APL"
+  },
+  {
+    "name": "criteo_api_marketingsolutions_v2027_01",
+    "repo": "AmmarBasha2011/apl-criteo_api_marketingsolutions_v2027_01",
+    "title": "مكتبة criteo_api_marketingsolutions_v2027_01 للغة APL"
+  },
+  {
+    "name": "grafana_api",
+    "repo": "AmmarBasha2011/apl-grafana_api",
+    "title": "مكتبة grafana_api للغة APL"
+  },
+  {
+    "name": "pyqcow",
+    "repo": "AmmarBasha2011/apl-pyqcow",
+    "title": "مكتبة pyqcow للغة APL"
+  },
+  {
+    "name": "alibabacloud_bssopenapi20171214",
+    "repo": "AmmarBasha2011/apl-alibabacloud_bssopenapi20171214",
+    "title": "مكتبة alibabacloud_bssopenapi20171214 للغة APL"
+  },
+  {
+    "name": "a38",
+    "repo": "AmmarBasha2011/apl-a38",
+    "title": "مكتبة a38 للغة APL"
+  },
+  {
+    "name": "molesq",
+    "repo": "AmmarBasha2011/apl-molesq",
+    "title": "مكتبة molesq للغة APL"
   }
 ]
