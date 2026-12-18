@@ -116,17 +116,44 @@ check("اقرأ() is still read", "_apl_read(" in transpile_line('س = اقرأ(
 check("ادخل() is still input", "input(" in transpile_line('س = ادخل("؟ ")'),
       transpile_line('س = ادخل("؟ ")'))
 
-# 9. أسماء جديدة: شرطة أو قوس أو مقطع بيبدأ برقم = خطأ.
+# 9. أسماء جديدة: الاسم يبدأ بحرف، من غير شرطة ومن غير قوس. الأرقام بعد أول حرف
+# مسموحة، لأن «استورد <اسم>» بيتحوّل لـ`import <اسم>` و`import cdk8s_plus_37` سطر صالح.
 check("a hyphen is refused in a new name", any("شرطة" in p for p in tool.name_problems("foo-bar")),
       tool.name_problems("foo-bar"))
 check("a bracket is refused in a new name", any("قوس" in p for p in tool.name_problems("foo(bar)")),
       tool.name_problems("foo(bar)"))
-check("a segment starting with a digit is refused",
-      any("برقم" in p for p in tool.name_problems("lib_2go")), tool.name_problems("lib_2go"))
+check("a segment starting with a digit passes", tool.name_problems("cdk8s_plus_37") == [],
+      tool.name_problems("cdk8s_plus_37"))
+check("a digit inside a segment passes", tool.name_problems("lib_2go") == [],
+      tool.name_problems("lib_2go"))
+check("a name starting with a digit is refused",
+      any("برقم" in p for p in tool.name_problems("2captcha_python")), tool.name_problems("2captcha_python"))
 check("a plain name passes", tool.name_problems("django_rest_knox") == [],
       tool.name_problems("django_rest_knox"))
 check("a name with a dotted module passes", tool.name_problems("zope.interface") == [],
       tool.name_problems("zope.interface"))
+
+# 9ب. الفحص بيقيس اللي اللغة بتقيسه: الاسم يعدّي لو سطر `import <الاسم>` بيتقرا.
+import ast  # noqa: E402
+
+
+def import_parses(name):
+    try:
+        ast.parse(f"import {name}")
+        return True
+    except SyntaxError:
+        return False
+
+
+check("استورد is the language's own import statement",
+      transpile_line("استورد cdk8s_plus_37").strip() == "import cdk8s_plus_37",
+      transpile_line("استورد cdk8s_plus_37"))
+check("a digit-led name is not a python import", not import_parses("2captcha_python"), "2captcha_python")
+check("a digit inside a name is a python import", import_parses("cdk8s_plus_37"), "cdk8s_plus_37")
+catalog_names = [entry["name"] for entry in json.loads(
+    (ROOT / "data" / "libraries.json").read_text(encoding="utf-8")) if entry.get("name")]
+mismatch = [n for n in catalog_names if (tool.name_problems(n) == []) != import_parses(n)]
+check("the name rule agrees with `import <name>` on every catalogue name", mismatch == [], mismatch[:10])
 
 # 10. القواعد الجديدة بتمسك المضاف بس، والاسم القديم بيفضل زي ما هو.
 base_file = Path(tempfile.mkdtemp(prefix="aplcheck-base")) / "base.json"
@@ -150,25 +177,29 @@ check("a new name with a hyphen is an error", any("new-lib" in e for e in errors
 
 # 10ب. الأسماء القديمة من ملف متتبَّع، والفحص بيفشل مش بيتخطّى لو الملف مش موجود.
 allowed = tool.grandfathered()
-check("the committed grandfather list is readable", isinstance(allowed, dict) and len(allowed) >= 10,
-      allowed)
-check("the ten digit-segment names are in it",
-      {"flash_attn_4", "mt_940", "2captcha_python", "cdk8s_plus_37"} <= set(allowed or {}), sorted(allowed or {}))
+check("the committed grandfather list is readable", isinstance(allowed, dict), allowed)
+check("the list holds only the two names that cannot be imported",
+      sorted(allowed or {}) == ["2captcha_python", "2captcha_python_async"], sorted(allowed or {}))
+check("a digit inside a name needs no exemption",
+      "cdk8s_plus_37" not in (allowed or {}) and tool.name_problems("cdk8s_plus_37") == [], sorted(allowed or {}))
+reasons = json.loads((ROOT / "tools" / "known_names.json").read_text(encoding="utf-8"))["names"]
+check("the reasons say the two cannot be imported, not that they are old",
+      all("استورد" in reason for reason in reasons.values()), reasons)
 
 saved = tool.CATALOG
 saved_words = tool.WORDS
 saved_list = tool.GRANDFATHER
 digit_catalog = Path(tempfile.mkdtemp(prefix="aplcheck-digits")) / "libraries.json"
 digit_catalog.write_text(json.dumps(
-    [{"name": "flash_attn_4", "repo": "AmmarBasha2011/apl-flash-attn-4", "title": "مكتبة قديمة"},
-     {"name": "new_thing_2", "repo": "AmmarBasha2011/apl-new-thing-2", "title": "مكتبة جديدة"}],
+    [{"name": "2captcha_python", "repo": "AmmarBasha2011/apl-2captcha_python", "title": "مكتبة قديمة"},
+     {"name": "2leadtest", "repo": "AmmarBasha2011/apl-2leadtest", "title": "مكتبة جديدة"}],
     ensure_ascii=False), encoding="utf-8")
 tool.CATALOG, tool.WORDS = digit_catalog, Path(tempfile.mkdtemp()) / "none.json"
 try:
     errors, _warnings, _facts = tool.check(quiet=True)
     name_errors = [e for e in errors if "اسم جديد" in e]
-    check("a grandfathered digit name passes", not any("flash_attn_4" in e for e in name_errors), name_errors)
-    check("a new digit name fails", any("new_thing_2" in e for e in name_errors), name_errors)
+    check("a grandfathered digit name passes", not any("2captcha_python" in e for e in name_errors), name_errors)
+    check("a new digit name fails", any("2leadtest" in e for e in name_errors), name_errors)
 
     # القايمة مش موجودة: فشل، مش تخطّي.
     tool.GRANDFATHER = Path(tempfile.mkdtemp()) / "missing.json"
