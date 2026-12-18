@@ -35,9 +35,14 @@ check("the file only uses the twelve categories plus غير مصنّف",
       str({row.get("category") for row in meta.values()} - set(lm.CATEGORIES) - {lm.UNCATEGORISED}))
 check("every row carries a licence", all(row.get("license") for row in meta.values()),
       str([name for name, row in meta.items() if not row.get("license")][:3]))
-check("every row carries a last update date",
-      all(str(row.get("pushed_at") or "").startswith("20") for row in meta.values()),
-      str([name for name, row in meta.items() if not str(row.get("pushed_at") or "").startswith("20")][:3]))
+# الصفوف اللي اتقرت من الملفات العامة من غير توكن مكتوب عليها source: raw،
+# ومفيش عندها آخر دفع لأن ده بييجي من GraphQL بس. الصفوف التانية لازم يكون معاها.
+check("every row read through GitHub carries a last update date",
+      all(str(row.get("pushed_at") or "").startswith("20")
+          for row in meta.values() if row.get("source") != "raw"),
+      str([name for name, row in meta.items()
+           if row.get("source") != "raw"
+           and not str(row.get("pushed_at") or "").startswith("20")][:3]))
 check("almost every row carries a word count",
       sum(1 for row in meta.values() if row.get("words") is None) <= 5,
       str(sum(1 for row in meta.values() if row.get("words") is None)))
