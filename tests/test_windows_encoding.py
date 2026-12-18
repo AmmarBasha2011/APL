@@ -253,6 +253,26 @@ def perf_gate_twice_case(work):
     return self_check
 
 
+def search_page_case(work):
+    """صفحة البحث: بتاخد الفهرس وبتطبع «كتبت .../index.html (N مكتبة، N مجموعة)»."""
+    index = work / "index"
+    index.mkdir()
+    (index / "meta.json").write_text(json.dumps(
+        {"libs": [{"n": "csv", "t": "CSV", "w": 2}],
+         "shards": {"ا": "shard-0627.json"}, "segments": 1, "unreadable": []},
+        ensure_ascii=False), encoding="utf-8")
+    (index / "shard-0627.json").write_text(json.dumps({"جدول_csv": ["csv"]}, ensure_ascii=False),
+                                           encoding="utf-8")
+    return ([sys.executable, str(ROOT / "tools" / "build_search_page.py"),
+             "--index", str(index), "--out", str(work / "site")], work)
+
+
+def glossary_case(work):
+    """المصطلحات: بتكتب ملف المصطلحات وبتطبع «كتبت <ملف> (N سطر)»."""
+    return ([sys.executable, str(ROOT / "tools" / "build_glossary.py"),
+             "--out", str(work / "glossary.json")], work)
+
+
 def inline_index_check_case(work):
     """فحص الفهرس اللي جوه build.yml نفسه، مش الأداة اللي جنبه.
 
@@ -301,6 +321,8 @@ CASES = [
     ("فحص المكتبات على cp1252", check_libraries_case, 0, "الملفات سليمة"),
     ("صفحات المكتبات على cp1252", library_pages_case, 0, "كتبت 2 صفحة"),
     ("بوابتا أداء في نفس الوقت على cp1252", perf_gate_twice_case, 0, ""),
+    ("صفحة البحث على cp1252", search_page_case, 0, "مجموعة مرادفات"),
+    ("المصطلحات على cp1252", glossary_case, 0, "كتبت"),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
 ]
 
