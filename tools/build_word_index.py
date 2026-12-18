@@ -38,6 +38,11 @@ CATALOG = ROOT / "data" / "libraries.json"
 SUFFIXES = ("FUNCS", "CONSTANTS", "CONSTS", "METHODS", "PROPS")
 HAS_ARABIC = re.compile(r"[\u0600-\u06FF]")
 RAW = "https://raw.githubusercontent.com/{repo}/main/{name}_funcs.py"
+#: المكتبة اللي اسمها في الكتالوج مش اسم ملفها: ٣٠ مكتبة بتعلن اسم ملف تاني
+#: في apl-library.json (agent_control_plane -> agent_governance_toolkit_core_funcs.py).
+#: التحميل بيقرا الاسم من المانيفست، فالفهرس بيقراه كمان بدل ما يفترض.
+MANIFEST = "https://raw.githubusercontent.com/{repo}/main/apl-library.json"
+RAW_FILE = "https://raw.githubusercontent.com/{repo}/main/{file}"
 
 
 def table_keys(value):
@@ -89,18 +94,62 @@ def segments(word):
     return out
 
 
+def get(url):
+    """نص الملف من الريبو، أو None لو مااتقريش."""
+    req = urllib.request.Request(url, headers={"User-Agent": "apl-index"})
+    try:
+        with urllib.request.urlopen(req, timeout=40) as r:
+            return r.read().decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001 - unreadable library is reported, not fatal
+        return None
+
+
+def declared_entry(item):
+    """اسم ملف الكلمات اللي المكتبة بتعلنه في apl-library.json، أو None.
+
+    نفس اللي التحميل بيعمله (core/cli.py: meta.get('entry') or f'{name}_funcs.py').
+    الاسم لازم يبقى ملف .py جوه الريبو نفسه، مش مسار.
+    """
+    text = get(MANIFEST.format(repo=item["repo"]))
+    if not text:
+        return None
+    try:
+        meta = json.loads(text)
+    except ValueError:
+        return None
+    entry = meta.get("entry")
+    if (isinstance(entry, str) and entry.endswith(".py")
+            and "/" not in entry and "\\" not in entry and ".." not in entry):
+        return entry
+    return None
+
+
+def funcs_source(item):
+    """نص ملف الكلمات: المتعارف عليه الأول، وبعده اللي المكتبة بتعلنه.
+
+    الترتيب مقصود: ٧٩٢٥ مكتبة من ٧٩٥٥ بتستخدم `<الاسم>_funcs.py`، فطلب
+    المانيفست لكل واحدة بيضاعف الطلبات من غير فايدة. المانيفست بيتقرا بس لما
+    الأول يفشل.
+    """
+    text = get(RAW.format(repo=item["repo"], name=item["name"]))
+    if text is not None:
+        return text
+    entry = declared_entry(item)
+    if entry and entry != f"{item['name']}_funcs.py":
+        return get(RAW_FILE.format(repo=item["repo"], file=entry))
+    return None
+
+
 def load_words(item, cache, offline):
     f = cache / f"{item['name']}.txt" if cache else None
     if f and f.is_file():
         return item["name"], f.read_text(encoding="utf-8").split("\n") if f.stat().st_size else []
     if offline:
         return item["name"], None
-    try:
-        req = urllib.request.Request(RAW.format(repo=item["repo"], name=item["name"]), headers={"User-Agent": "apl-index"})
-        with urllib.request.urlopen(req, timeout=40) as r:
-            words = words_of(r.read().decode("utf-8", "replace"))
-    except Exception:  # noqa: BLE001 - unreadable library is reported, not fatal
+    source = funcs_source(item)
+    if source is None:
         return item["name"], None
+    words = words_of(source)
     if words is None:
         return item["name"], None
     if f:
