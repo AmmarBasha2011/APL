@@ -74,6 +74,43 @@ def _discovered(path):
             'import_modules': [], 'docs': None, 'bundled': False}
 
 
+def installed_folders():
+    """Folders of installed package libraries, sorted.
+
+    مجلد التسطيب اسمه اسم المكتبة في الكتالوج، وده اللي بيحدد كل حاجة تانية:
+    الاسم والموديول بيتقروا من apl-library.json اللي جواه.
+    """
+    home = library_home()
+    if not home.is_dir():
+        return []
+    return sorted(config.parent for config in home.glob('*/apl-library.json'))
+
+
+def folder_entry(folder):
+    """Registry entry for one installed package folder, from its own manifest.
+
+    الموديول من المانيفست مش من اسم الملف: مكتبة زي tidylib ملف كلماتها اسمه
+    pytidylib_funcs.py، ومكتبة زي agent_control_plane ملفها اسمه حاجة تالتة
+    خالص. الاستنتاج من اسم الملف كان بيودّي لدليل تاني، فالتحميل بيدوّر على
+    ملف مش موجود ويرمي استثناء بيوقف كل البرامج، مش المكتبة لوحدها.
+    """
+    folder = Path(folder)
+    meta = read_config(folder)
+    name = str(meta.get('name') or folder.name)
+    declared = meta.get('entry') or ''
+    module = (Path(declared).stem if isinstance(declared, str) and declared.endswith('.py')
+              else f'{name}_funcs')
+    return {
+        'name': name, 'module': module,
+        'substitute': f'{name.upper()}_SUBSTITUTE',
+        'import_check': None, 'import_statement': None, 'import_modules': [],
+        'docs': None, 'bundled': False, 'folder': str(folder),
+        'version': meta.get('version'),
+        'title': tidy_title(name, meta.get('title')),
+        'requires': meta.get('requires') or [],
+    }
+
+
 def installed_modules():
     """Module files present in the library folder, catalog order first.
 
@@ -148,6 +185,18 @@ def tidy_title(name, title):
 def library_path(entry):
     """Where one installed library's Python file actually lives."""
     home = library_home()
+    if entry.get('folder'):
+        # المكتبة مسطّبة كمجلد: الملف جواه، والاسم من مانيفست المجلد نفسه.
+        folder = Path(entry['folder'])
+        meta = read_config(folder)
+        candidate = folder / (meta.get('entry') or (entry['module'] + '.py'))
+        try:
+            inside = folder.resolve() in candidate.resolve().parents
+        except (OSError, RuntimeError):
+            inside = False
+        if inside and candidate.is_file():
+            return candidate
+        return candidate
     direct = home / (entry['module'] + '.py')
     if direct.is_file():
         return direct
@@ -169,7 +218,19 @@ def entries():
     """Registry entries usable right now, package metadata included."""
     result = []
     home = library_home()
+    # المجلدات الأول: كل مكتبة مسطّبة كمجلد بتتقري من مانيفستها، فالاسم
+    # والموديول مش مستنتجين من اسم ملف.
+    folders = installed_folders()
+    seen = set()
+    for folder in folders:
+        entry = folder_entry(folder)
+        if entry['module'] in seen:
+            continue
+        seen.add(entry['module'])
+        result.append(entry)
     for module in installed_modules():
+        if module in seen:
+            continue
         entry = _META.get(module) or _discovered(home / (module + '.py'))
         entry = dict(entry, bundled=False)
         for folder in (home / entry.get('name', ''), home / module):
@@ -207,7 +268,10 @@ def module(entry):
     path = library_path(entry)
     spec = importlib.util.spec_from_file_location(name, path)
     if spec is None or spec.loader is None:
-        raise ImportError(f'library file missing: {path}')
+        # FileNotFoundError مش ImportError: مكتبة ملفها مش موجود بتتخطى (loaded)،
+        # ومكتبة حزمتها مش مسطّبة لازم تفضل تطلع بـModuleNotFoundError عشان
+        # رسالة «المكتبة مش قادرة تستورد حزمتها» تشتغل.
+        raise FileNotFoundError(f'library file missing: {path}')
     mod = importlib.util.module_from_spec(spec)
     sys.modules[name] = mod
     try:
@@ -225,6 +289,21 @@ def module(entry):
     entry['import_modules'] = (entry.get('import_modules')
                                or list(getattr(mod, 'IMPORT_MODULES', []) or []))
     return mod
+
+
+def loaded(entry):
+    """The module for one entry, or None when it cannot be loaded.
+
+    مكتبة واحدة مكسورة مايصحّش توقف كل البرامج: اللي بيستخدم كلمتها بياخد
+    خطأ، والباقي بيشتغل عادي.
+    """
+    try:
+        return module(entry)
+    except OSError:
+        # الملف نفسه مش موجود: مكتبة معطوبة، وماتوقفش الباقي. لو الحزمة بتاعتها
+        # ناقصة، module() بيرمي ModuleNotFoundError وده بيفضل طالع: رسالة
+        # «المكتبة مش قادرة تستورد حزمتها» بتعتمد عليه.
+        return None
 
 
 def _vocabulary(mod, prefix):
@@ -349,7 +428,9 @@ def substitute_all(text, user_names):
             return token
         text = pattern.sub(hide, text)
     for entry in ENTRIES:
-        mod = module(entry)
+        mod = loaded(entry)
+        if mod is None:
+            continue
         substitute = getattr(mod, entry['substitute'], None) if entry.get('substitute') else None
         full = entry['name'].upper() + '_'
         prefixes = [full] + _short_prefixes(mod, full)
@@ -414,7 +495,9 @@ def imports_for(code):
 def symbols():
     """Normalized vocabulary index for editor tools; empty without libraries."""
     for entry in ENTRIES:
-        mod = module(entry)
+        mod = loaded(entry)
+        if mod is None:
+            continue
         for attr in sorted(dir(mod)):
             value = getattr(mod, attr)
             if attr.isupper() and isinstance(value, dict):

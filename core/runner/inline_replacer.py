@@ -9,7 +9,7 @@ from core.runner.patterns import (
     _METHOD_ALIASES, _METHOD_PATTERN, _ATTRIBUTE_ALIASES, _ATTRIBUTE_PATTERN, _TYPE_NAMES, _CONSTANTS, _CONSTANT_PATTERN,
     _LOGICAL_PATTERNS, _KW_ALIASES, _KW_ALIASES_CALL, _IO_ALIASES, _IO_PATTERN
 )
-from core.libraries.registry import ENTRIES, module, substitute_all
+from core.libraries.registry import ENTRIES, loaded, module, substitute_all
 
 
 #: Pattern that matches nothing, so an absent library stays silent.
@@ -86,7 +86,11 @@ class _LibraryMap(dict):
         return stub
 
 
-_library_modules = _LibraryMap({entry['name']: module(entry) for entry in ENTRIES})
+# مكتبة واحدة مش قادرة تتحمّل (مانيفست بيشاور على ملف مش موجود) بتتخطى: كانت
+# بترمي FileNotFoundError وقت الاستيراد ده، فالبرنامج كله يقع قبل أول سطر —
+# حتى لو مابيستخدمش المكتبة دي.
+_library_modules = _LibraryMap({entry['name']: mod for entry in ENTRIES
+                                if (mod := loaded(entry)) is not None})
 globals().update({entry['module']: _library_modules[entry['name']] for entry in ENTRIES})
 
 # Arabic names usable both as methods (.علوي) and standalone (علوي("x"))
