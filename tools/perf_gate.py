@@ -16,6 +16,7 @@
 """
 import json
 import os
+import shutil
 import statistics
 import subprocess
 import sys
@@ -24,7 +25,6 @@ import tempfile
 BASELINE = "data/bench-baseline-ci.json"
 LIMIT = 0.20
 PASSES = 5
-WORKTREE = os.path.join(tempfile.gettempdir(), "perf-baseline")
 
 
 def run(cmd, cwd=None):
@@ -51,28 +51,37 @@ def main():
     if not commit:
         print("::error::%s مش فيه _commit، مش عارف أقيس أنهي كوميت" % BASELINE)
         return 1
-    print("الأساس: %s (worktree في %s)" % (commit[:7], WORKTREE), flush=True)
-    run(["git", "worktree", "remove", "--force", WORKTREE])
-    added = run(["git", "worktree", "add", "-f", WORKTREE, commit])
-    if added.returncode:
-        print(added.stderr)
-        return 1
+    # مسار الـworktree بيتعمل لكل تشغيل. المسار الثابت الواحد (gettempdir/
+    # perf-baseline) كان بيتخانق عليه تشغيلين في نفس الوقت، وبيفشل لو الجهاز
+    # فيه worktree قديم مسجّل لريبو تاني: الإزالة بتتنفّذ جوه الريبو اللي
+    # شغّل الأداة، فمابتقدرش تشيل worktree بتاع ريبو غيره، والإضافة بتقع
+    # بـ"already exists". الأداة لازم تشتغل مرتين مع بعض على نفس الجهاز.
+    holder = tempfile.mkdtemp(prefix="perf-baseline-")
+    worktree = os.path.join(holder, "tree")
+    try:
+        print("الأساس: %s (worktree في %s)" % (commit[:7], worktree), flush=True)
+        added = run(["git", "worktree", "add", "-f", worktree, commit])
+        if added.returncode:
+            print(added.stderr)
+            return 1
 
-    ratios, names, head_only, base_only = {}, {}, {}, {}
-    for i in range(PASSES):
-        print("جولة %d من %d: الأساس ثم الـHEAD..." % (i + 1, PASSES), flush=True)
-        base = measure(WORKTREE)
-        head = measure(".")
-        for key, row in head.items():
-            names[key] = row.get("name", key)
-            if key not in base:
-                head_only[key] = row["ratio"]
-                continue
-            ratios.setdefault(key, []).append(row["ratio"] / base[key]["ratio"])
-        for key in base:
-            if key not in head:
-                base_only[key] = base[key]["ratio"]
-    run(["git", "worktree", "remove", "--force", WORKTREE])
+        ratios, names, head_only, base_only = {}, {}, {}, {}
+        for i in range(PASSES):
+            print("جولة %d من %d: الأساس ثم الـHEAD..." % (i + 1, PASSES), flush=True)
+            base = measure(worktree)
+            head = measure(".")
+            for key, row in head.items():
+                names[key] = row.get("name", key)
+                if key not in base:
+                    head_only[key] = row["ratio"]
+                    continue
+                ratios.setdefault(key, []).append(row["ratio"] / base[key]["ratio"])
+            for key in base:
+                if key not in head:
+                    base_only[key] = base[key]["ratio"]
+    finally:
+        run(["git", "worktree", "remove", "--force", worktree])
+        shutil.rmtree(holder, ignore_errors=True)
 
     print("")
     print("بوابة الأداء (A/B في نفس الجولة، وسيط %d جولات، الحد %d%%):" % (PASSES, round(LIMIT * 100)))
