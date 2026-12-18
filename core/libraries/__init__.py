@@ -1,5 +1,5 @@
 """APL library compatibility API, backed by the unified registry."""
-from .registry import ENTRIES, module
+from .registry import ENTRIES, loaded, module
 from . import lazy
 lazy.install()
 
@@ -9,7 +9,9 @@ def __getattr__(name):
     """Load installed libraries on first use: a program that never touches one
     should not pay to import every library the user ever installed."""
     if name == 'LIBRARIES':
-        value = {entry['name']: module(entry) for entry in ENTRIES}
+        # مكتبة مش قادرة تتحمّل بتتخطى بدل ما توقف كل البرامج.
+        value = {entry['name']: mod for entry in ENTRIES
+                 if (mod := loaded(entry)) is not None}
     else:
         entry = next((item for item in ENTRIES if item['module'] == name), None)
         if entry is None:
