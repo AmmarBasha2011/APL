@@ -112,8 +112,10 @@ jobs:
           key: wordcache-${{ hashFiles('data/libraries.json', 'tools/build_word_index.py') }}
           restore-keys: wordcache-
 
+      # بيشتغل في البناء الأسبوعي كمان، مش في الإصدار بس: الخطوة دي بالظبط هي
+      # اللي وقفت إصدار alpha.28 (٣٠ مكتبة اسمها مش اسم ملفها)، والبناء الأسبوعي
+      # كان بيتخطاها بـ`if: release_tag != ''` فماكتشفهاش غير في يوم الإصدار.
       - name: فهرس البحث في الكلمات
-        if: inputs.release_tag != ''
         shell: bash
         run: |
           set -euo pipefail
