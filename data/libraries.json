@@ -43145,5 +43145,90 @@
     "name": "skilltotal",
     "repo": "AmmarBasha2011/apl-skilltotal",
     "title": "مكتبة skilltotal للغة APL"
+  },
+  {
+    "name": "cot_reports",
+    "repo": "AmmarBasha2011/apl-cot_reports",
+    "title": "مكتبة cot_reports للغة APL"
+  },
+  {
+    "name": "wavelink",
+    "repo": "AmmarBasha2011/apl-wavelink",
+    "title": "مكتبة wavelink للغة APL"
+  },
+  {
+    "name": "cloudstorage",
+    "repo": "AmmarBasha2011/apl-cloudstorage",
+    "title": "مكتبة cloudstorage للغة APL"
+  },
+  {
+    "name": "lucidlog",
+    "repo": "AmmarBasha2011/apl-lucidlog",
+    "title": "مكتبة lucidlog للغة APL"
+  },
+  {
+    "name": "rithm",
+    "repo": "AmmarBasha2011/apl-rithm",
+    "title": "مكتبة rithm للغة APL"
+  },
+  {
+    "name": "ablog",
+    "repo": "AmmarBasha2011/apl-ablog",
+    "title": "مكتبة ablog للغة APL"
+  },
+  {
+    "name": "pycentauri",
+    "repo": "AmmarBasha2011/apl-pycentauri",
+    "title": "مكتبة pycentauri للغة APL"
+  },
+  {
+    "name": "speach",
+    "repo": "AmmarBasha2011/apl-speach",
+    "title": "مكتبة speach للغة APL"
+  },
+  {
+    "name": "crowdkit",
+    "repo": "AmmarBasha2011/apl-crowdkit",
+    "title": "مكتبة crowdkit للغة APL"
+  },
+  {
+    "name": "nordigen",
+    "repo": "AmmarBasha2011/apl-nordigen",
+    "title": "مكتبة nordigen للغة APL"
+  },
+  {
+    "name": "nested_diff",
+    "repo": "AmmarBasha2011/apl-nested_diff",
+    "title": "مكتبة nested_diff للغة APL"
+  },
+  {
+    "name": "memcache",
+    "repo": "AmmarBasha2011/apl-memcache",
+    "title": "مكتبة memcache للغة APL"
+  },
+  {
+    "name": "audinterface",
+    "repo": "AmmarBasha2011/apl-audinterface",
+    "title": "مكتبة audinterface للغة APL"
+  },
+  {
+    "name": "schematizer",
+    "repo": "AmmarBasha2011/apl-schematizer",
+    "title": "مكتبة schematizer للغة APL"
+  },
+  {
+    "name": "mlperf_logging",
+    "repo": "AmmarBasha2011/apl-mlperf_logging",
+    "title": "مكتبة mlperf_logging للغة APL"
+  },
+  {
+    "name": "mkdocs_roamlinks_plugin",
+    "repo": "AmmarBasha2011/apl-mkdocs_roamlinks_plugin",
+    "title": "مكتبة mkdocs_roamlinks_plugin للغة APL"
+  },
+  {
+    "name": "contributors_txt",
+    "repo": "AmmarBasha2011/apl-contributors_txt",
+    "title": "مكتبة contributors_txt للغة APL"
   }
 ]
