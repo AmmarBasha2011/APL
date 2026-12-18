@@ -46,7 +46,9 @@ jobs:
       - name: Run Bandit with the repository's rule config
         run: |
           set -euo pipefail
-          python -m pip install --quiet "bandit==1.9.4" "bandit-sarif-formatter==1.1.1"
+          # --require-hashes مع .github/bandit-requirements.txt: كل حزمة
+          # بإصدارها وبصمتها، فالتثبيت بيفشل لو حاجة اتغيّرت.
+          python -m pip install --quiet --require-hashes -r .github/bandit-requirements.txt
           bandit -f sarif -o results.sarif -r . -c .bandit.yaml --exit-zero
           python - <<'COUNT'
           import json
