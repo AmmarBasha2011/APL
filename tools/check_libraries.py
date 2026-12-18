@@ -14,9 +14,10 @@
   2. خريطة الكلمات: كل كلمة بتشاور على مكتبة موجودة في الكتالوج، والكلمات عربية.
   3. تعارض مع كلمات اللغة نفسها: كلمة مكتبة بنفس كلمة في اللغة بتتكسر.
   4. تجربة حقيقية: برنامج بيستخدم كلمة من مكتبة مش مسطبة لازم الخطأ يقول اسم المكتبة.
-  5. أسماء جديدة: لازم تبدأ بحرف، مفيش شرطة، مفيش قوس. الأرقام بعد أول حرف
-     مسموحة (cdk8s_plus_37 اسم سليم). الأسماء القديمة اللي بتكسر القاعدة مش
-     بتتفحص، عشان تغييرها بيكسر روابط منشورة.
+  5. أسماء جديدة: نفس شروط المثبّت (حروف وأرقام و_ بس، من غير __، وبأقصى 64
+     حرف)، وزايد إن الاسم مش يبدأ برقم لأن «استورد <اسم>» بيتحوّل لـ`import <اسم>`.
+     الأرقام بعد أول حرف مسموحة (cdk8s_plus_37 اسم سليم). الأسماء القديمة اللي
+     بتكسر القاعدة مش بتتفحص، عشان تغييرها بيكسر روابط منشورة.
 """
 from __future__ import annotations
 
@@ -36,14 +37,15 @@ ARABIC_WORD = re.compile(r"^[\u0600-\u06FF][\u0600-\u06FF\s_0-9]*$")
 HAS_ARABIC = re.compile(r"[\u0600-\u06FF]")
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 REPO = re.compile(r"^[A-Za-z0-9_.-]+/apl-[A-Za-z0-9_.-]+$")
-#: الأسماء الجديدة بتحكمها قواعد أضيق من NAME، والقديمة بتفضل زي ما هي.
-#: القاعدة هي اللي اللغة نفسها بتفرضه: «استورد <اسم>» بيتحوّل لسطر `import <اسم>`،
-#: فبايثون لازم تقرا الاسم معرّف واحد. يعني يبدأ بحرف، والأرقام بعد أول حرف
-#: مسموحة في أي مكان (`import cdk8s_plus_37` بيتقرا)، والشرطة والقوس بيكسروا
-#: السطر نفسه.
+#: الأسماء الجديدة بتحكمها نفس شروط المثبّت (core/cli.py: _valid_library_name)،
+#: وزايد عليها شرط واحد من اللغة: الاسم بيدخل في «استورد <اسم>» اللي بيتحوّل
+#: لسطر `import <اسم>`، فمش ينفع يبدأ برقم. الأرقام بعد أول حرف مسموحة في أي
+#: مكان (`import cdk8s_plus_37` بيتقرا). الشرطة والنقطة والأقواس بتكسر واحد من
+#: الاتنين، فمرفوضة.
 BRACKETS = "()[]{}"
-STRICT_HINT = "لازم يبدأ بحرف، من غير شرطة (-)، ومن غير أقواس ( ) [ ] { }"
-NAME_CHARS = "._-"
+STRICT_HINT = ("لازم يبدأ بحرف أو _، من غير شرطة (-) أو نقطة (.) أو أقواس ( ) [ ] { }، "
+               "وبأقصى 64 حرف")
+MAX_NAME = 64
 
 
 def core_words():
@@ -134,27 +136,42 @@ def load(path):
 def name_problems(name):
     """عيوب الاسم الجديد، بالعربي، وقائمة فاضية معناه الاسم سليم.
 
-    القاعدة هي اللي اللغة نفسها بتفرضه: «استورد <اسم>» بيتحوّل لسطر `import <اسم>`،
-    فبايثون لازم تقرا الاسم معرّف واحد. يعني الاسم يبدأ بحرف، والأرقام مسموحة بعد
-    أول حرف في أي مقطع (cdk8s_plus_37: `import cdk8s_plus_37` بيتقرا وبيفشل بس لو
-    المكتبة مش مسطبة). والشرطة والقوس بيكسروا السطر نفسه، فمرفوضين.
+    القاعدة هي اللي المثبّت واللغة بيفرضوها، مش أكتر: الاسم بيدخل في
+    `عمار مكتبة تحميل <اسم>`، وفي مجلد `~/.apl/libraries/<الاسم>/`، وفي سطر
+    «استورد <اسم>» اللي بيتحوّل لـ`import <اسم>`. يعني شروط المثبّت نفسها
+    (core/cli.py: _valid_library_name: اسم واحد حروف وأرقام و_ بس، مش بيبدأ
+    بـ__، وبأقصى 64 حرف)، وزايد إنه مش يبدأ برقم، لأن `import 2captcha_python`
+    مش سطر بايثون صالح. الأرقام بعد أول حرف مسموحة في أي مكان.
     """
     if not isinstance(name, str) or not name:
         return ["الاسم فاضي"]
     problems = []
+    if len(name) > MAX_NAME:
+        problems.append(f"أطول من {MAX_NAME} حرف ({len(name)})")
+    if name.startswith("__"):
+        problems.append("بيبدأ بـ__ (اسم محجوز)")
     if "-" in name:
         problems.append("فيه شرطة (-)")
+    if "." in name:
+        problems.append("فيه نقطة (.)، والاسم ملف واحد مش مسار")
     found = [ch for ch in BRACKETS if ch in name]
     if found:
         problems.append("فيه قوس (" + " ".join(found) + ")")
     first = name[0]
     if first.isdigit():
         problems.append(f"بيبدأ برقم ({first})، و«استورد {name}» مش سطر بايثون صالح")
-    elif not (first.isascii() and first.isalpha()):
-        problems.append(f"بيبدأ بـ«{first}» مش بحرف إنجليزي")
-    bad = [ch for ch in name if not (ch.isascii() and (ch.isalnum() or ch in NAME_CHARS))]
+    elif not (first.isalpha() or first == "_"):
+        problems.append(f"بيبدأ بـ«{first}»، والاسم لازم يبدأ بحرف أو _")
+    bad = [ch for ch in name if not (ch.isalnum() or ch == "_")]
     if bad:
         problems.append("فيه حرف مش مسموح (" + " ".join(dict.fromkeys(bad)) + ")")
+    if not problems:
+        # المثبّت هو الحكم الأخير: لو شروطي فوّتت حاجة، حكمه هو اللي بيمشي.
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from core.cli import _valid_library_name
+        if not _valid_library_name(name):
+            problems.append("المثبّت بيرفضه (core/cli.py: _valid_library_name)")
     return problems
 
 
