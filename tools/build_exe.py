@@ -52,6 +52,11 @@ def command():
     separator = ';' if sys.platform == 'win32' else ':'
     command = [sys.executable, '-m', 'PyInstaller', '--onefile', '--console',
                '--name', 'apl', '--paths', str(ROOT), '--noconfirm']
+    # مصادر core/ بتتشحن كملفات: core/webexport.py بيقراها كنص وقت التشغيل
+    # (عمار ويب و عمار شارك بيحطوا المترجم جوه الصفحة). من غير السطر ده الملف
+    # التنفيذي بيفشل بـFileNotFoundError على /tmp/_MEI.../core/__init__.py،
+    # وده حصل في alpha.27. build_program.py بيشحنها بنفس الشكل.
+    command += ['--add-data', f'core{separator}core']
     for name in ('registry.json', 'index.json'):
         if (DATA / name).is_file():
             command += ['--add-data', f'core/libraries/{name}{separator}core/libraries']
