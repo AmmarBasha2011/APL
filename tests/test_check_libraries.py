@@ -148,6 +148,38 @@ errors = [e for e in errors if "اسم جديد" in e]
 check("an old name with a hyphen is grandfathered", not any("old-lib" in e for e in errors), errors)
 check("a new name with a hyphen is an error", any("new-lib" in e for e in errors), errors)
 
+# 10ب. الأسماء القديمة من ملف متتبَّع، والفحص بيفشل مش بيتخطّى لو الملف مش موجود.
+allowed = tool.grandfathered()
+check("the committed grandfather list is readable", isinstance(allowed, dict) and len(allowed) >= 10,
+      allowed)
+check("the ten digit-segment names are in it",
+      {"flash_attn_4", "mt_940", "2captcha_python", "cdk8s_plus_37"} <= set(allowed or {}), sorted(allowed or {}))
+
+saved = tool.CATALOG
+saved_words = tool.WORDS
+saved_list = tool.GRANDFATHER
+digit_catalog = Path(tempfile.mkdtemp(prefix="aplcheck-digits")) / "libraries.json"
+digit_catalog.write_text(json.dumps(
+    [{"name": "flash_attn_4", "repo": "AmmarBasha2011/apl-flash-attn-4", "title": "مكتبة قديمة"},
+     {"name": "new_thing_2", "repo": "AmmarBasha2011/apl-new-thing-2", "title": "مكتبة جديدة"}],
+    ensure_ascii=False), encoding="utf-8")
+tool.CATALOG, tool.WORDS = digit_catalog, Path(tempfile.mkdtemp()) / "none.json"
+try:
+    errors, _warnings, _facts = tool.check(quiet=True)
+    name_errors = [e for e in errors if "اسم جديد" in e]
+    check("a grandfathered digit name passes", not any("flash_attn_4" in e for e in name_errors), name_errors)
+    check("a new digit name fails", any("new_thing_2" in e for e in name_errors), name_errors)
+
+    # القايمة مش موجودة: فشل، مش تخطّي.
+    tool.GRANDFATHER = Path(tempfile.mkdtemp()) / "missing.json"
+    errors, _warnings, _facts = tool.check(quiet=True)
+    check("a missing grandfather list fails the check",
+          any("known_names.json" in e and "مش موجود" in e for e in errors), errors)
+    check("a missing grandfather list does not skip the name rule silently",
+          not any("ماتفحصتش" in w for w in _warnings), _warnings)
+finally:
+    tool.CATALOG, tool.WORDS, tool.GRANDFATHER = saved, saved_words, saved_list
+
 # 11. --base ملف بيشتغل، و--no-strict بيطفي الفحص.
 saved = tool.CATALOG
 saved_words = tool.WORDS

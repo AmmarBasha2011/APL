@@ -6,7 +6,7 @@
     python tools/check_libraries.py            # فحص كامل
     python tools/check_libraries.py --quiet    # الأخطاء بس
     python tools/check_libraries.py --json     # للبرامج
-    python tools/check_libraries.py --base f   # قارن بأساس معيّن (افتراضيًا نسخة git)
+    python tools/check_libraries.py --base f   # قايمة أسماء قديمة تانية (نادرة: للاختبار)
     python tools/check_libraries.py --rows     # كل صفوف جداول كل المكتبات مقابل كلمات اللغة (بيحتاج نت)
 
 بيفحص:
@@ -27,6 +27,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+GRANDFATHER = ROOT / "tools" / "known_names.json"
 CATALOG = ROOT / "data" / "libraries.json"
 WORDS = ROOT / "data" / "library_words.json"
 SOURCES = ROOT / "data" / "library_word_sources.json"
@@ -148,33 +149,27 @@ def name_problems(name):
     return problems
 
 
-def baseline_names(path=None):
-    """أسماء الكتالوج اللي قبل التغيير: دول مش بيتفحصوا بالقواعد الجديدة.
+def grandfathered(path=None):
+    """الأسماء القديمة المسموح لها تكسر قاعدة الاسم، من ملف متتبَّع في الريبو.
 
-    المصدر إما ملف معيّن (--base) أو نسخة git من data/libraries.json.
-    لو معرفناش نجيبها، بنرجّع None والفحص الجديد بيتخطّى بدل ما يفشل غلط.
+    الملف ده هو المصدر الوحيد: مفيش قراءة من git وقت التشغيل، فالفحص بيعمل نفس
+    الحاجة في CI وعلى جهاز المطوّر. ولو الملف مش موجود أو مش بيتقرا، الفحص
+    بيرجّع None وصاحبه بيفشل: السكوت هنا معناه إن أسماء ممنوعة بتعدّي.
     """
-    if path:
-        try:
-            data = load(Path(path))
-        except (OSError, ValueError):
-            return None
-    else:
-        try:
-            shown = subprocess.run(
-                ["git", "-C", str(ROOT), "show", "HEAD:data/libraries.json"],
-                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
-        except (OSError, subprocess.SubprocessError):
-            return None
-        if shown.returncode != 0 or not shown.stdout.strip():
-            return None
-        try:
-            data = json.loads(shown.stdout)
-        except ValueError:
-            return None
-    if not isinstance(data, list):
+    source = Path(path) if path else GRANDFATHER
+    try:
+        data = load(source)
+    except (OSError, ValueError):
         return None
-    return {str(item.get("name", "")).lower() for item in data if isinstance(item, dict)}
+    # الشكل المتتبَّع {"names": {الاسم: السبب}}. ولو حد مرّر ملف كتالوج كامل
+    # (قايمة فيها name) بنقراه كمان، عشان --base يفضل شغال زي ما كان.
+    if isinstance(data, list):
+        return {str(item.get("name", "")).lower(): "من ملف أساس"
+                for item in data if isinstance(item, dict) and item.get("name")}
+    rows = data.get("names") if isinstance(data, dict) else None
+    if not isinstance(rows, dict):
+        return None
+    return {str(name).lower(): str(reason) for name, reason in rows.items()}
 
 
 def check(quiet=False, base=None, strict=True):
@@ -215,22 +210,22 @@ def check(quiet=False, base=None, strict=True):
     # قواعد الأسماء الجديدة: بتتطبّق على الأسماء اللي اتضافت بعد الأساس بس،
     # لأن الكتالوج فيه أسماء قديمة فيها شرطة أو نقطة، وتغييرها بيكسر روابط منشورة.
     if strict:
-        before = baseline_names(base)
-        if before is None:
-            warnings.append("معرفتش أقرا نسخة الأساس من data/libraries.json، "
-                            "فالأسماء الجديدة مش اتفحصت (استخدم --base ملف)")
+        allowed = grandfathered(base)
+        if allowed is None:
+            # فشل مقصود، مش تخطّي: لو القايمة مش موجودة أو مش بتتقرا، مفيش حاجة
+            # تمنع اسم ممنوع من إنه يعدّي، فالسكوت هنا أسوأ من الفشل.
+            errors.append("ملف الأسماء القديمة tools/known_names.json مش موجود أو مش بيتقرا، "
+                          "فالفحص مرفوض: قاعدة الاسم مابتتخطّاش في السكوت")
         else:
-            added = sorted(name for name in names if name.lower() not in before)
+            checked = sorted(name for name in names if name.lower() not in allowed)
             bad = []
-            for name in added:
+            for name in checked:
                 problems = name_problems(name)
                 if problems:
                     bad.append(f"اسم جديد «{name}»: " + "، ".join(problems) + " — " + STRICT_HINT)
             errors.extend(bad)
-            if added:
-                facts.append(f"أسماء جديدة: {len(added)}، سليمة: {len(added) - len(bad)}")
-            else:
-                facts.append("مفيش أسماء جديدة في الكتالوج")
+            facts.append(f"أسماء قديمة مسموح لها: {len(allowed)}، "
+                         f"أسماء بتتفحص: {len(checked)}، سليمة: {len(checked) - len(bad)}")
 
     # كل كلمة في الكتالوج لازم تكون موجودة فعلاً في المكتبة اللي الكتالوج بينسبها لها.
     # data/library_word_sources.json هي الدليل: بيتولّد من المكتبات نفسها
