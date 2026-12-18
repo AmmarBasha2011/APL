@@ -203,6 +203,56 @@ def library_pages_case(work):
              "--catalog", str(catalog), "--words", str(words), "--out", str(work / "out")], work)
 
 
+def perf_gate_twice_case(work):
+    """بوابتين في نفس الوقت: كل تشغيل بيعمل مسار الـworktree بتاعه.
+
+    الأداة كانت بتستخدم مسار ثابت (gettempdir/perf-baseline)، والإزالة بتتنفّذ
+    جوه الريبو اللي شغّل الأداة، فلو الجهاز فيه worktree مسجّل لريبو تاني
+    الإضافة بتقع بـ"already exists" — وتشغيلين مع بعض بيتخانقوا على نفس المسار.
+    الحالة دي بتشغّل نسختين في نفس اللحظة وتستنى الاتنين.
+    """
+    def repo_at(index):
+        repo = work / f"repo{index}"
+        (repo / "data").mkdir(parents=True)
+        (repo / "apl.py").write_text(
+            "import json\n"
+            "print(json.dumps({'tests': [{'id': 'x', 'ok': True, 'ratio': 1.0}]}))\n",
+            encoding="utf-8")
+
+        def git(*args):
+            return subprocess.run(["git", *args], cwd=str(repo), capture_output=True,
+                                  text=True, encoding="utf-8")
+
+        git("init", "-q")
+        git("config", "user.email", "t@example.com")
+        git("config", "user.name", "t")
+        git("add", "-A")
+        git("commit", "-q", "-m", "base")
+        sha = git("rev-parse", "HEAD").stdout.strip()
+        (repo / "data" / "bench-baseline-ci.json").write_text(
+            json.dumps({"_commit": sha}), encoding="utf-8")
+        git("add", "-A")
+        git("commit", "-q", "-m", "baseline")
+        return repo
+
+    def self_check():
+        repos = [repo_at(1), repo_at(2)]
+        procs = [subprocess.Popen([sys.executable, str(ROOT / "tools" / "perf_gate.py")],
+                                  cwd=str(repo), stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE, env=cp1252_env())
+                 for repo in repos]
+        results = []
+        for proc in procs:
+            out, err = proc.communicate(timeout=600)
+            results.append((proc.returncode, out.decode("utf-8", "replace"),
+                            err.decode("utf-8", "replace")))
+        bad = [(code, out[-300:], err[-300:]) for code, out, err in results
+               if code != 0 or "بوابة الأداء" not in out]
+        check("بوابتا أداء في نفس الوقت على cp1252", not bad, repr(bad))
+
+    return self_check
+
+
 def inline_index_check_case(work):
     """فحص الفهرس اللي جوه build.yml نفسه، مش الأداة اللي جنبه.
 
@@ -250,6 +300,7 @@ CASES = [
     ("أرقام التوثيق على cp1252", build_doc_facts_case, 1, "أرقام مش مطابقة للكتالوج"),
     ("فحص المكتبات على cp1252", check_libraries_case, 0, "الملفات سليمة"),
     ("صفحات المكتبات على cp1252", library_pages_case, 0, "كتبت 2 صفحة"),
+    ("بوابتا أداء في نفس الوقت على cp1252", perf_gate_twice_case, 0, ""),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
 ]
 
@@ -260,6 +311,10 @@ def main() -> int:
         prepared = build(work)
         if prepared is None:
             check(name, False, "السكربت مش موجود في build.yml")
+            continue
+        if callable(prepared):
+            # حالة بتدير نفسها: بتشغّل أكتر من عملية وبتسجّل نتيجتها بنفسها.
+            prepared()
             continue
         argv, cwd = prepared
         run(argv, cwd, expect_code, token, name)
