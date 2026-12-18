@@ -160,9 +160,16 @@ if meta.is_file():
     check("every row carries a licence", not no_license, no_license[:5])
     missing_words = [name for name, row in data.items() if row.get("words") is None]
     check("every row carries a word count", not missing_words, missing_words[:5])
+    # الصفوف اللي جت من غير توكن بتقرا الملفات العامة بس، فمفيش عندها آخر دفع
+    # ولا نجوم. دي بتقول عن نفسها `source: raw` بدل ما تبدو صفوف ناقصة.
     bad_dates = [name for name, row in data.items()
-                 if not (row.get("pushed_at") or "").startswith("20")]
-    check("every row carries a last update date", not bad_dates, bad_dates[:5])
+                 if row.get("source") != "raw"
+                 and not (row.get("pushed_at") or "").startswith("20")]
+    check("every row read through GitHub carries a last update date",
+          not bad_dates, bad_dates[:5])
+    raw_rows = [name for name, row in data.items() if row.get("source") == "raw"]
+    silent = [name for name in raw_rows if data[name].get("pushed_at")]
+    check("rows read without a token say so", not silent, silent[:5])
 else:
     print("SKIP  data/library_meta.json is not there yet")
 
