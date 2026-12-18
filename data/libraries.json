@@ -43230,5 +43230,50 @@
     "name": "contributors_txt",
     "repo": "AmmarBasha2011/apl-contributors_txt",
     "title": "مكتبة contributors_txt للغة APL"
+  },
+  {
+    "name": "livekit",
+    "repo": "AmmarBasha2011/apl-livekit",
+    "title": "مكتبة livekit للغة APL"
+  },
+  {
+    "name": "litestar_mcp",
+    "repo": "AmmarBasha2011/apl-litestar_mcp",
+    "title": "مكتبة litestar_mcp للغة APL"
+  },
+  {
+    "name": "picologging",
+    "repo": "AmmarBasha2011/apl-picologging",
+    "title": "مكتبة picologging للغة APL"
+  },
+  {
+    "name": "parsec_html",
+    "repo": "AmmarBasha2011/apl-parsec_html",
+    "title": "مكتبة parsec_html للغة APL"
+  },
+  {
+    "name": "tickerall",
+    "repo": "AmmarBasha2011/apl-tickerall",
+    "title": "مكتبة tickerall للغة APL"
+  },
+  {
+    "name": "adios2",
+    "repo": "AmmarBasha2011/apl-adios2",
+    "title": "مكتبة adios2 للغة APL"
+  },
+  {
+    "name": "fruxon",
+    "repo": "AmmarBasha2011/apl-fruxon",
+    "title": "مكتبة fruxon للغة APL"
+  },
+  {
+    "name": "spacetrack",
+    "repo": "AmmarBasha2011/apl-spacetrack",
+    "title": "مكتبة spacetrack للغة APL"
+  },
+  {
+    "name": "async_retrying_ng",
+    "repo": "AmmarBasha2011/apl-async_retrying_ng",
+    "title": "مكتبة async_retrying_ng للغة APL"
   }
 ]
