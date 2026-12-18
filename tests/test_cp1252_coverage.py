@@ -46,6 +46,7 @@ COVERS = {
     "build_library_pages": "صفحات المكتبات على cp1252",
     "build_pages_site": "موقع الصفحات على cp1252",
     "build_playground": "الـplayground على cp1252",
+    "build_tutorials": "الدروس على cp1252",
     "build_program": "بناء برنامج على cp1252",
     "build_search_page": "صفحة البحث على cp1252",
     "build_word_index": "فهرس الكلمات على cp1252",
@@ -54,20 +55,18 @@ COVERS = {
     "make_package_manifests": "ملفات مديري الحزم على cp1252",
     "perf_gate": "بوابة الأداء على cp1252",
     "prepublish_check": "فحص ما قبل النشر على cp1252",
+    "verify_examples": "الأمثلة على cp1252",
     "release_notes": "ملاحظات الإصدار على cp1252",
 }
 
 # الأدوات اللي بتطبع عربي ومفيش لها حالة، والسبب. كل سبب بيقول إيه اللي ناقص
 # عشان الحالة تتكتب، مش إن الأداة مش محتاجة تغطية.
 ALLOWED = {
-    "build_tutorials": "بتظبط ترميز خرجه خلاص، وناقصها حالة بس: كل بلوك كود "
-                       "بيتشنّغّل على المترجم الحقيقي، فمحتاجة فيكستشر خاص بيها",
     "build_first_calls": "بتنادي GitHub بـurllib وبتسطّب مكتبات في APL home مؤقت، "
                          "فمحتاجة ردود مسجّلة زي APL_STALE_FIXTURES مش نداء شبكة",
     "catalog_deps_scan": "بتكلم PyPI وOSV على الشبكة، ومحتاجة ردود مسجّلة "
                          "(core/library_stale.py فيه نفس النمط)",
     "library_smoke": "بتسطّب مكتبات حقيقية بـapl.py، فمحتاجة مكتبة فيكستشر ومن غير شبكة",
-    "verify_examples": "بتشغّل كل مثال مرتين على apl.py، فمحتاجة مجلد أمثلة مؤقت و--limit 1",
     "feature_audit": "بتقرا تاريخ git ومجموعة ملفات من origin/main، فمحتاجة مستودع مؤقت",
     "build_exe": "مابتطبعش عربي خالص (سطرها الوحيد إنجليزي)، فمفيش حاجة تتكسر على cp1252",
 }
