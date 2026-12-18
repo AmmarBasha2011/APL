@@ -1,0 +1,8 @@
+# إعداد Pyrefly على الريبو ده.
+#
+# Pyre اتأرشف في 26 يونيو 2026 والتطوير اتنقل لـPyrefly. الإعداد ده بيخلّي
+# Pyrefly يشوف نفس اللي Pyre كان بيشوفه: core/ وtools/ وtests/، والاستيرادات
+# بالاسم المجرد لأدوات الريبو بتتحل من tools/ وtests/ بدل ما تطلع
+# missing-import وهمية.
+project_includes = ["core", "tools", "tests"]
+search_path = ["tools", "tests", "."]
