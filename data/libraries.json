@@ -43340,5 +43340,20 @@
     "name": "colabfold_kernels",
     "repo": "AmmarBasha2011/apl-colabfold_kernels",
     "title": "مكتبة colabfold_kernels للغة APL"
+  },
+  {
+    "name": "rich_pyfiglet",
+    "repo": "AmmarBasha2011/apl-rich_pyfiglet",
+    "title": "مكتبة rich_pyfiglet للغة APL"
+  },
+  {
+    "name": "zephon",
+    "repo": "AmmarBasha2011/apl-zephon",
+    "title": "مكتبة zephon للغة APL"
+  },
+  {
+    "name": "aws_profile_manager",
+    "repo": "AmmarBasha2011/apl-aws_profile_manager",
+    "title": "مكتبة aws_profile_manager للغة APL"
   }
 ]
