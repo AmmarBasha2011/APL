@@ -27,7 +27,7 @@ jobs:
       # مثبّت على إصدار: الأرقام اللي في الوصف اتقاست بـ1.5.3، وترقية الأداة
       # تبقى تغيير مقصود مش حاجة بتحصل لوحدها.
       - name: تسطيب Pyrefly
-        run: python -m pip install "pyrefly==1.5.3"
+        run: python -m pip install --quiet --require-hashes -r .github/pyrefly-requirements.txt
       - name: قياس Pyrefly (مش بوابة)
         continue-on-error: true
         run: |
