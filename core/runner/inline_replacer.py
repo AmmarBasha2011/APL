@@ -9,7 +9,7 @@ from core.runner.patterns import (
     _METHOD_ALIASES, _METHOD_PATTERN, _ATTRIBUTE_ALIASES, _ATTRIBUTE_PATTERN, _TYPE_NAMES, _CONSTANTS, _CONSTANT_PATTERN,
     _LOGICAL_PATTERNS, _KW_ALIASES, _KW_ALIASES_CALL, _IO_ALIASES, _IO_PATTERN
 )
-from core.libraries.registry import ENTRIES, loaded, module, substitute_all
+from core.libraries.registry import ENTRIES, loaded, substitute_all
 
 
 #: Pattern that matches nothing, so an absent library stays silent.
