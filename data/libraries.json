@@ -43400,5 +43400,35 @@
     "name": "provedown",
     "repo": "AmmarBasha2011/apl-provedown",
     "title": "مكتبة provedown للغة APL"
+  },
+  {
+    "name": "pytest_parallex",
+    "repo": "AmmarBasha2011/apl-pytest_parallex",
+    "title": "مكتبة pytest_parallex للغة APL"
+  },
+  {
+    "name": "whestbench",
+    "repo": "AmmarBasha2011/apl-whestbench",
+    "title": "مكتبة whestbench للغة APL"
+  },
+  {
+    "name": "pytest_xflaky",
+    "repo": "AmmarBasha2011/apl-pytest_xflaky",
+    "title": "مكتبة pytest_xflaky للغة APL"
+  },
+  {
+    "name": "py20305",
+    "repo": "AmmarBasha2011/apl-py20305",
+    "title": "مكتبة py20305 للغة APL"
+  },
+  {
+    "name": "caproto",
+    "repo": "AmmarBasha2011/apl-caproto",
+    "title": "مكتبة caproto للغة APL"
+  },
+  {
+    "name": "batcharray",
+    "repo": "AmmarBasha2011/apl-batcharray",
+    "title": "مكتبة batcharray للغة APL"
   }
 ]
