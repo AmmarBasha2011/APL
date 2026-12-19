@@ -43430,5 +43430,35 @@
     "name": "batcharray",
     "repo": "AmmarBasha2011/apl-batcharray",
     "title": "مكتبة batcharray للغة APL"
+  },
+  {
+    "name": "tencentcloud_sdk_python_iotexplorer",
+    "repo": "AmmarBasha2011/apl-tencentcloud_sdk_python_iotexplorer",
+    "title": "مكتبة tencentcloud_sdk_python_iotexplorer للغة APL"
+  },
+  {
+    "name": "tsam",
+    "repo": "AmmarBasha2011/apl-tsam",
+    "title": "مكتبة tsam للغة APL"
+  },
+  {
+    "name": "helpscout",
+    "repo": "AmmarBasha2011/apl-helpscout",
+    "title": "مكتبة helpscout للغة APL"
+  },
+  {
+    "name": "era5cli",
+    "repo": "AmmarBasha2011/apl-era5cli",
+    "title": "مكتبة era5cli للغة APL"
+  },
+  {
+    "name": "padam",
+    "repo": "AmmarBasha2011/apl-padam",
+    "title": "مكتبة padam للغة APL"
+  },
+  {
+    "name": "pyvcloud",
+    "repo": "AmmarBasha2011/apl-pyvcloud",
+    "title": "مكتبة pyvcloud للغة APL"
   }
 ]
