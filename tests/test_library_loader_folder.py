@@ -123,10 +123,10 @@ code, out = run(broken, program)
 check("a real program still runs with a broken library installed",
       code == 0 and "شغال" in out, out[-500:])
 plain = base / "plain.apl"
-plain.write_text('اطبع 1\n', encoding="utf-8")
+plain.write_text('اطبع "الناتج=1"\n', encoding="utf-8")
 code, out = run(broken, plain)
 check("a program that uses no library words still runs",
-      code == 0 and out.strip().endswith("1"), out[-500:])
+      code == 0 and "الناتج=1" in out, out[-500:])
 
 # 5. على مستوى الـregistry: المجلد والموديول من المانيفست.
 from core.libraries import registry  # noqa: E402
