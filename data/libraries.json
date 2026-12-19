@@ -43355,5 +43355,50 @@
     "name": "aws_profile_manager",
     "repo": "AmmarBasha2011/apl-aws_profile_manager",
     "title": "مكتبة aws_profile_manager للغة APL"
+  },
+  {
+    "name": "libapi",
+    "repo": "AmmarBasha2011/apl-libapi",
+    "title": "مكتبة libapi للغة APL"
+  },
+  {
+    "name": "cpex_secrets_detection",
+    "repo": "AmmarBasha2011/apl-cpex_secrets_detection",
+    "title": "مكتبة cpex_secrets_detection للغة APL"
+  },
+  {
+    "name": "MCP_Server",
+    "repo": "AmmarBasha2011/apl-MCP_Server",
+    "title": "مكتبة MCP_Server للغة APL"
+  },
+  {
+    "name": "pywemo",
+    "repo": "AmmarBasha2011/apl-pywemo",
+    "title": "مكتبة pywemo للغة APL"
+  },
+  {
+    "name": "memori",
+    "repo": "AmmarBasha2011/apl-memori",
+    "title": "مكتبة memori للغة APL"
+  },
+  {
+    "name": "discogs_client",
+    "repo": "AmmarBasha2011/apl-discogs_client",
+    "title": "مكتبة discogs_client للغة APL"
+  },
+  {
+    "name": "myokit",
+    "repo": "AmmarBasha2011/apl-myokit",
+    "title": "مكتبة myokit للغة APL"
+  },
+  {
+    "name": "llm_confidence",
+    "repo": "AmmarBasha2011/apl-llm_confidence",
+    "title": "مكتبة llm_confidence للغة APL"
+  },
+  {
+    "name": "provedown",
+    "repo": "AmmarBasha2011/apl-provedown",
+    "title": "مكتبة provedown للغة APL"
   }
 ]
