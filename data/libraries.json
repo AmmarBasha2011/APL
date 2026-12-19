@@ -43275,5 +43275,25 @@
     "name": "async_retrying_ng",
     "repo": "AmmarBasha2011/apl-async_retrying_ng",
     "title": "مكتبة async_retrying_ng للغة APL"
+  },
+  {
+    "name": "aiohttp_prometheus_exporter",
+    "repo": "AmmarBasha2011/apl-aiohttp_prometheus_exporter",
+    "title": "مكتبة aiohttp_prometheus_exporter للغة APL"
+  },
+  {
+    "name": "diffcp",
+    "repo": "AmmarBasha2011/apl-diffcp",
+    "title": "مكتبة diffcp للغة APL"
+  },
+  {
+    "name": "higra",
+    "repo": "AmmarBasha2011/apl-higra",
+    "title": "مكتبة higra للغة APL"
+  },
+  {
+    "name": "ptemcee",
+    "repo": "AmmarBasha2011/apl-ptemcee",
+    "title": "مكتبة ptemcee للغة APL"
   }
 ]
