@@ -43295,5 +43295,50 @@
     "name": "ptemcee",
     "repo": "AmmarBasha2011/apl-ptemcee",
     "title": "مكتبة ptemcee للغة APL"
+  },
+  {
+    "name": "stickler",
+    "repo": "AmmarBasha2011/apl-stickler",
+    "title": "مكتبة stickler للغة APL"
+  },
+  {
+    "name": "bottlenose",
+    "repo": "AmmarBasha2011/apl-bottlenose",
+    "title": "مكتبة bottlenose للغة APL"
+  },
+  {
+    "name": "ketrs",
+    "repo": "AmmarBasha2011/apl-ketrs",
+    "title": "مكتبة ketrs للغة APL"
+  },
+  {
+    "name": "sound_rs",
+    "repo": "AmmarBasha2011/apl-sound_rs",
+    "title": "مكتبة sound_rs للغة APL"
+  },
+  {
+    "name": "latch_data_validation",
+    "repo": "AmmarBasha2011/apl-latch_data_validation",
+    "title": "مكتبة latch_data_validation للغة APL"
+  },
+  {
+    "name": "ipytablewidgets",
+    "repo": "AmmarBasha2011/apl-ipytablewidgets",
+    "title": "مكتبة ipytablewidgets للغة APL"
+  },
+  {
+    "name": "forecastio",
+    "repo": "AmmarBasha2011/apl-forecastio",
+    "title": "مكتبة forecastio للغة APL"
+  },
+  {
+    "name": "codacy",
+    "repo": "AmmarBasha2011/apl-codacy",
+    "title": "مكتبة codacy للغة APL"
+  },
+  {
+    "name": "colabfold_kernels",
+    "repo": "AmmarBasha2011/apl-colabfold_kernels",
+    "title": "مكتبة colabfold_kernels للغة APL"
   }
 ]
