@@ -299,11 +299,44 @@ def loaded(entry):
     """
     try:
         return module(entry)
-    except OSError:
-        # الملف نفسه مش موجود: مكتبة معطوبة، وماتوقفش الباقي. لو الحزمة بتاعتها
-        # ناقصة، module() بيرمي ModuleNotFoundError وده بيفضل طالع: رسالة
-        # «المكتبة مش قادرة تستورد حزمتها» بتعتمد عليه.
+    except ImportError:
+        # حزمة المكتبة مش مسطّبة: رسالة «المكتبة مش عارفة تستورد حزمتها»
+        # بتعتمد على الاستثناء ده، فبيفضل طالع زي ما هو.
+        raise
+    except Exception as error:
+        # الملف مش موجود أو فيه غلطة صياغة أو وقع وهو بيتحمّل: مكتبة معطوبة،
+        # وماتوقفش البرنامج وماتتحسبش غلطة في برنامج المستخدم. كانت بتطلع
+        # APL-SyntaxError على سطر المستخدم، والبرنامج سليم — ده اللي اتصلّح هنا.
+        note_broken(entry, error)
         return None
+
+
+#: المكتبات اللي مانفعش تتحمّل: الاسم ← السبب. البداية بتحذّر بيها مرة واحدة
+#: في كل عملية، والبرنامج بيكمل من غيرها.
+BROKEN = {}
+_WARNED = set()
+
+
+def _reason(error, path):
+    """سبب مقروء لملف مكتبة مانفعش يتحمّل."""
+    if isinstance(error, SyntaxError):
+        return 'ملف المكتبة فيه غلطة صياغة في بايثون عند السطر %s' % (error.lineno or '?')
+    if isinstance(error, OSError):
+        return 'ملف المكتبة مش موجود: %s' % path
+    return '%s: %s' % (type(error).__name__, error)
+
+
+def note_broken(entry, error):
+    """سجّل مكتبة معطوبة، وحذّر منها مرة واحدة على stderr."""
+    name = entry.get('name') or entry.get('module') or '?'
+    reason = _reason(error, library_path(entry))
+    BROKEN[name] = reason
+    if name in _WARNED:
+        return
+    _WARNED.add(name)
+    print('تحذير: مكتبة «%s» مش قادرة تتحمّل (%s)، وAPL شغال من غيرها.\n'
+          '  ده مش خطأ في برنامجك. شيلها أو حمّلها تاني: عمار مكتبة حذف %s'
+          % (name, reason, name), file=sys.stderr)
 
 
 def _vocabulary(mod, prefix):
