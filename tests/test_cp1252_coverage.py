@@ -58,6 +58,7 @@ COVERS = {
     "library_smoke": "فحص المكتبات الشامل على cp1252",
     "make_package_manifests": "ملفات مديري الحزم على cp1252",
     "perf_gate": "بوابة الأداء على cp1252",
+    "pyrefly_ratchet": "بوابة فحص الأنواع على cp1252",
     "prepublish_check": "فحص ما قبل النشر على cp1252",
     "verify_examples": "الأمثلة على cp1252",
     "release_notes": "ملاحظات الإصدار على cp1252",

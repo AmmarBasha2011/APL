@@ -49,13 +49,14 @@ def cp1252_env():
     return env
 
 
-def run(argv, cwd, expect_code, token, name, extra_env=None):
+def run(argv, cwd, expect_code, token, name, extra_env=None, stdin_text=None):
     """بيشغّل الأداة على cp1252 ويقرا اللي كتبته كـUTF-8."""
     env = cp1252_env()
     if extra_env:
         env.update(extra_env)
     done = subprocess.run(argv, cwd=str(cwd), capture_output=True, env=env,
-                          timeout=600)
+                          timeout=600,
+                          input=(stdin_text.encode("utf-8") if stdin_text is not None else None))
     printed = (done.stdout or b"").decode("utf-8", "replace")
     errors = (done.stderr or b"").decode("utf-8", "replace")
     check(name,
@@ -498,6 +499,20 @@ def inline_index_check_case(work):
 # مش كل أداة بتطبع عربي ليها حالة هنا: اللي محتاج شبكة أو PyInstaller مش ممكن
 # يتشغّل في اختبار وحدة من غير بناء حقيقي أو نداء شبكة. دول برّه الجدول عن قصد:
 # build_exe.
+def pyrefly_ratchet_case(work):
+    """بوابة فحص الأنواع: بتطبع عربي على cp1252 من غير ما تقع.
+
+    بتقرا من خرج محفوظ (--from-log) عشان الحالة متحتاجش pyrefly مثبّت، والأرقام
+    بتيجي من السقف نفسه عشان الحالة تفضل عن الترميز مش عن قيمة السقف.
+    """
+    baseline = json.loads((ROOT / ".github" / "pyrefly-baseline.json")
+                          .read_text(encoding="utf-8"))
+    report = ("ERROR شيء\n INFO %d errors (%d warnings)\n"
+              % (baseline["errors"], baseline["warnings"]))
+    return ([sys.executable, str(ROOT / "tools" / "pyrefly_ratchet.py"), "--from-stdin"],
+            work, None, report)
+
+
 CASES = [
     ("فهرس الكلمات على cp1252", word_index_case, 0, "مقطع عربي"),
     ("بناء برنامج على cp1252", build_program_case, 1, "حدد ملف"),
@@ -523,6 +538,7 @@ CASES = [
     ("فحص ثغرات الحزم على cp1252", deps_scan_case, 0, "OK الفحص كمل"),
     ("أول نداء لكل مكتبة على cp1252", first_calls_case, 0, "math: 1 كلمة"),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
+    ("بوابة فحص الأنواع على cp1252", pyrefly_ratchet_case, 0, "السقف"),
 ]
 
 
@@ -539,7 +555,8 @@ def main() -> int:
             continue
         argv, cwd = prepared[0], prepared[1]
         extra = prepared[2] if len(prepared) > 2 else None
-        run(argv, cwd, expect_code, token, name, extra)
+        stdin_text = prepared[3] if len(prepared) > 3 else None
+        run(argv, cwd, expect_code, token, name, extra, stdin_text)
 
     print()
     total = len(CHECKS)
