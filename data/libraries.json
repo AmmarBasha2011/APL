@@ -43550,5 +43550,55 @@
     "name": "backpack",
     "repo": "AmmarBasha2011/apl-backpack",
     "title": "مكتبة backpack للغة APL"
+  },
+  {
+    "name": "fuzzy_matcher",
+    "repo": "AmmarBasha2011/apl-fuzzy_matcher",
+    "title": "مكتبة fuzzy_matcher للغة APL"
+  },
+  {
+    "name": "pyopenuv",
+    "repo": "AmmarBasha2011/apl-pyopenuv",
+    "title": "مكتبة pyopenuv للغة APL"
+  },
+  {
+    "name": "taskiq_faststream",
+    "repo": "AmmarBasha2011/apl-taskiq_faststream",
+    "title": "مكتبة taskiq_faststream للغة APL"
+  },
+  {
+    "name": "pyicat_plus",
+    "repo": "AmmarBasha2011/apl-pyicat_plus",
+    "title": "مكتبة pyicat_plus للغة APL"
+  },
+  {
+    "name": "browsergym_miniwob",
+    "repo": "AmmarBasha2011/apl-browsergym_miniwob",
+    "title": "مكتبة browsergym_miniwob للغة APL"
+  },
+  {
+    "name": "hikaru",
+    "repo": "AmmarBasha2011/apl-hikaru",
+    "title": "مكتبة hikaru للغة APL"
+  },
+  {
+    "name": "sc_lint",
+    "repo": "AmmarBasha2011/apl-sc_lint",
+    "title": "مكتبة sc_lint للغة APL"
+  },
+  {
+    "name": "datatailr",
+    "repo": "AmmarBasha2011/apl-datatailr",
+    "title": "مكتبة datatailr للغة APL"
+  },
+  {
+    "name": "pettrace",
+    "repo": "AmmarBasha2011/apl-pettrace",
+    "title": "مكتبة pettrace للغة APL"
+  },
+  {
+    "name": "searcharray",
+    "repo": "AmmarBasha2011/apl-searcharray",
+    "title": "مكتبة searcharray للغة APL"
   }
 ]
