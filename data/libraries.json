@@ -43680,5 +43680,25 @@
     "name": "tdm_loader",
     "repo": "AmmarBasha2011/apl-tdm_loader",
     "title": "مكتبة tdm_loader للغة APL"
+  },
+  {
+    "name": "sorcery",
+    "repo": "AmmarBasha2011/apl-sorcery",
+    "title": "مكتبة sorcery للغة APL"
+  },
+  {
+    "name": "mns",
+    "repo": "AmmarBasha2011/apl-mns",
+    "title": "مكتبة mns للغة APL"
+  },
+  {
+    "name": "palabra_ai",
+    "repo": "AmmarBasha2011/apl-palabra_ai",
+    "title": "مكتبة palabra_ai للغة APL"
+  },
+  {
+    "name": "tac",
+    "repo": "AmmarBasha2011/apl-tac",
+    "title": "مكتبة tac للغة APL"
   }
 ]
