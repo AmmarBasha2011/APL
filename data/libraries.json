@@ -43700,5 +43700,50 @@
     "name": "tac",
     "repo": "AmmarBasha2011/apl-tac",
     "title": "مكتبة tac للغة APL"
+  },
+  {
+    "name": "pytickersymbols",
+    "repo": "AmmarBasha2011/apl-pytickersymbols",
+    "title": "مكتبة pytickersymbols للغة APL"
+  },
+  {
+    "name": "riichienv",
+    "repo": "AmmarBasha2011/apl-riichienv",
+    "title": "مكتبة riichienv للغة APL"
+  },
+  {
+    "name": "swat",
+    "repo": "AmmarBasha2011/apl-swat",
+    "title": "مكتبة swat للغة APL"
+  },
+  {
+    "name": "pelix",
+    "repo": "AmmarBasha2011/apl-pelix",
+    "title": "مكتبة pelix للغة APL"
+  },
+  {
+    "name": "graftpunk",
+    "repo": "AmmarBasha2011/apl-graftpunk",
+    "title": "مكتبة graftpunk للغة APL"
+  },
+  {
+    "name": "hiro",
+    "repo": "AmmarBasha2011/apl-hiro",
+    "title": "مكتبة hiro للغة APL"
+  },
+  {
+    "name": "term",
+    "repo": "AmmarBasha2011/apl-term",
+    "title": "مكتبة term للغة APL"
+  },
+  {
+    "name": "colcon_cargo_ros2",
+    "repo": "AmmarBasha2011/apl-colcon_cargo_ros2",
+    "title": "مكتبة colcon_cargo_ros2 للغة APL"
+  },
+  {
+    "name": "datapi",
+    "repo": "AmmarBasha2011/apl-datapi",
+    "title": "مكتبة datapi للغة APL"
   }
 ]
