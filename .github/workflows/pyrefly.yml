@@ -1,10 +1,19 @@
 name: Pyrefly
 
-# Pyre اتأرشف في 26 يونيو 2026 (facebook/pyre-check بقى read-only) والتطوير
-# اتنقل لـPyrefly. الوركفلو ده بيقيس Pyrefly على الكود كله، ومابيوقفش أي حاجة:
-# continue-on-error، فالفشل بيبان في اللوج والملخص من غير ما يحمّر PR. ليه:
-# الأرقام لسه ماتقرتش، وتحويل فحص لكود عربي كله لبوابة محتاج قرار مش تغيير
-# صامت في CI.
+# فحص الأنواع بقى على Pyrefly، وده بوابته.
+#
+# Pyre اتأرشف في 26 يونيو 2026 (facebook/pyre-check بقى read-only)، والتطوير
+# اتنقل لـPyrefly. كان فيه سبب تاني أهم من الأرشيف: Pyre 0.10 ماكانش بيقدر يقرا
+# 31 ملف فيها معرّفات عربية، فكان بيرمي «CPython runtime raised a non-syntax
+# exception» ويسيبهم بره الفحص من غير ما حد ياخد باله. Pyrefly بيقرا الـ31 كلهم.
+#
+# البوابة سقف مش صفر: الدين القديم مسجّل في .github/pyrefly-baseline.json، وأي
+# زيادة جديدة بتفشل الـCI، والنقص بيمشي عادي. السقف بيتقاس على الـhead اللي
+# التغيير بيتدمج بيه، وتحديثه (لو الزيادة مقصودة) بـ:
+#   python tools/pyrefly_ratchet.py --update --reason "ليه الزيادة"
+#
+# إعداد Pyrefly في pyrefly.toml، وإصداره مثبّت ببصمة في
+# .github/pyrefly-requirements.txt، فترقية الأداة تغيير مقصود مش رقم بيتغيّر لوحده.
 on:
   push:
     branches: [main]
@@ -24,15 +33,23 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
-      # مثبّت على إصدار: الأرقام اللي في الوصف اتقاست بـ1.5.3، وترقية الأداة
-      # تبقى تغيير مقصود مش حاجة بتحصل لوحدها.
       - name: تسطيب Pyrefly
         run: python -m pip install --quiet --require-hashes -r .github/pyrefly-requirements.txt
-      - name: قياس Pyrefly (مش بوابة)
-        continue-on-error: true
+      # الخطوة دي بتفشل لو الأخطاء أو التحذيرات زادت عن السقف. الخرج الكامل
+      # بيتحفظ ويتشال في الآخر، عشان اللي بصلّح يقدر يشوف كل خطأ مش العدد بس.
+      - name: بوابة فحص الأنواع (سقف محفوظ)
+        run: python tools/pyrefly_ratchet.py --log pyrefly-report.txt
+      - name: خرج Pyrefly الكامل
+        if: always()
         run: |
-          set -o pipefail
-          pyrefly check > /tmp/pyrefly.txt 2>&1 || true
-          cat /tmp/pyrefly.txt
-          echo "### Pyrefly" >> "$GITHUB_STEP_SUMMARY"
-          grep -E "INFO [0-9]+ errors?" /tmp/pyrefly.txt | tail -1 >> "$GITHUB_STEP_SUMMARY" || echo "no summary line" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f pyrefly-report.txt ]; then
+            tail -c 60000 pyrefly-report.txt
+            echo "### Pyrefly" >> "$GITHUB_STEP_SUMMARY"
+            grep -E "INFO [0-9]+ errors?" pyrefly-report.txt | tail -1 >> "$GITHUB_STEP_SUMMARY" || true
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: pyrefly-report
+          path: pyrefly-report.txt
+          if-no-files-found: ignore

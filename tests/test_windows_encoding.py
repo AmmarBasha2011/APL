@@ -498,6 +498,21 @@ def inline_index_check_case(work):
 # مش كل أداة بتطبع عربي ليها حالة هنا: اللي محتاج شبكة أو PyInstaller مش ممكن
 # يتشغّل في اختبار وحدة من غير بناء حقيقي أو نداء شبكة. دول برّه الجدول عن قصد:
 # build_exe.
+def pyrefly_ratchet_case(work):
+    """بوابة فحص الأنواع: بتطبع عربي على cp1252 من غير ما تقع.
+
+    بتقرا من خرج محفوظ (--from-log) عشان الحالة متحتاجش pyrefly مثبّت، والأرقام
+    بتيجي من السقف نفسه عشان الحالة تفضل عن الترميز مش عن قيمة السقف.
+    """
+    baseline = json.loads((ROOT / ".github" / "pyrefly-baseline.json")
+                          .read_text(encoding="utf-8"))
+    log = work / "pyrefly.txt"
+    log.write_text("ERROR شيء\n INFO %d errors (%d warnings)\n"
+                   % (baseline["errors"], baseline["warnings"]), encoding="utf-8")
+    return ([sys.executable, str(ROOT / "tools" / "pyrefly_ratchet.py"),
+             "--from-log", str(log)], work)
+
+
 CASES = [
     ("فهرس الكلمات على cp1252", word_index_case, 0, "مقطع عربي"),
     ("بناء برنامج على cp1252", build_program_case, 1, "حدد ملف"),
@@ -523,6 +538,7 @@ CASES = [
     ("فحص ثغرات الحزم على cp1252", deps_scan_case, 0, "OK الفحص كمل"),
     ("أول نداء لكل مكتبة على cp1252", first_calls_case, 0, "math: 1 كلمة"),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
+    ("بوابة فحص الأنواع على cp1252", pyrefly_ratchet_case, 0, "السقف"),
 ]
 
 

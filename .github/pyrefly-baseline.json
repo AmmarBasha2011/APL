@@ -1,0 +1,22 @@
+{
+  "tool": "pyrefly",
+  "tool_version": "1.5.3",
+  "errors": 491,
+  "warnings": 73,
+  "measured_at": "2026-12-20",
+  "commit": "c97e00f",
+  "note": "سقف فحص الأنواع على main: أي زيادة عنه بتفشل الـCI، والنقص مايحتاجش تحديث إلا لو عايزين نثبّت التقدم. الرقم مقاس بـpyrefly 1.5.3 بإعداد pyrefly.toml (core/ وtools/ وtests/) على c97e00f زائد التغيير ده نفسه، فالملفات الجديدة محسوبة فيه. الأرقام اللي اتقالت قبل كده (489 خطأ و61 تحذير) اتقاست على head أقدم، واللي هنا هو اللي البوابة بتقارن بيه. سقف مش صفر: الدين القديم مسجّل والجديد بيفشل.",
+  "retired": {
+    "tool": "pyre",
+    "why": "Pyre اتأرشف في 26 يونيو 2026 (facebook/pyre-check بقى read-only) والتطوير اتنقل لـPyrefly. وكمان Pyre 0.10 ماكانش بيقدر يقرا 31 ملف فيها معرّفات عربية (يرمي «CPython runtime raised a non-syntax exception»)، يعني 31 ملف كانوا بره الفحص أصلًا.",
+    "last_measurement": {
+      "errors": 135,
+      "files": 89,
+      "unparsed_files": 31,
+      "measured_at": "2026-12-17",
+      "commit": "3437ba3"
+    },
+    "frozen_at": "frozen/pyre/",
+    "undo": "الرجوع كوميت واحد: استرجع .pyre_configuration و.github/pyre-baseline.json و.github/workflows/pyre.yml من frozen/pyre/، وامسح خطوة Pyrefly من .github/workflows/pyrefly.yml."
+  }
+}
