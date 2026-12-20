@@ -43600,5 +43600,10 @@
     "name": "searcharray",
     "repo": "AmmarBasha2011/apl-searcharray",
     "title": "مكتبة searcharray للغة APL"
+  },
+  {
+    "name": "mrtparse",
+    "repo": "AmmarBasha2011/apl-mrtparse",
+    "title": "مكتبة mrtparse للغة APL"
   }
 ]
