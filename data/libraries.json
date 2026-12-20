@@ -43650,5 +43650,35 @@
     "name": "certbot_dns_aliyun",
     "repo": "AmmarBasha2011/apl-certbot_dns_aliyun",
     "title": "مكتبة certbot_dns_aliyun للغة APL"
+  },
+  {
+    "name": "fileperms",
+    "repo": "AmmarBasha2011/apl-fileperms",
+    "title": "مكتبة fileperms للغة APL"
+  },
+  {
+    "name": "funasr_onnx",
+    "repo": "AmmarBasha2011/apl-funasr_onnx",
+    "title": "مكتبة funasr_onnx للغة APL"
+  },
+  {
+    "name": "motionmount",
+    "repo": "AmmarBasha2011/apl-motionmount",
+    "title": "مكتبة motionmount للغة APL"
+  },
+  {
+    "name": "istype",
+    "repo": "AmmarBasha2011/apl-istype",
+    "title": "مكتبة istype للغة APL"
+  },
+  {
+    "name": "licenseid",
+    "repo": "AmmarBasha2011/apl-licenseid",
+    "title": "مكتبة licenseid للغة APL"
+  },
+  {
+    "name": "tdm_loader",
+    "repo": "AmmarBasha2011/apl-tdm_loader",
+    "title": "مكتبة tdm_loader للغة APL"
   }
 ]
