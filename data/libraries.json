@@ -43460,5 +43460,50 @@
     "name": "pyvcloud",
     "repo": "AmmarBasha2011/apl-pyvcloud",
     "title": "مكتبة pyvcloud للغة APL"
+  },
+  {
+    "name": "typechecks",
+    "repo": "AmmarBasha2011/apl-typechecks",
+    "title": "مكتبة typechecks للغة APL"
+  },
+  {
+    "name": "flask_resources",
+    "repo": "AmmarBasha2011/apl-flask_resources",
+    "title": "مكتبة flask_resources للغة APL"
+  },
+  {
+    "name": "fluentqt",
+    "repo": "AmmarBasha2011/apl-fluentqt",
+    "title": "مكتبة fluentqt للغة APL"
+  },
+  {
+    "name": "mozart_api",
+    "repo": "AmmarBasha2011/apl-mozart_api",
+    "title": "مكتبة mozart_api للغة APL"
+  },
+  {
+    "name": "scalesec_gcp_workload_identity",
+    "repo": "AmmarBasha2011/apl-scalesec_gcp_workload_identity",
+    "title": "مكتبة scalesec_gcp_workload_identity للغة APL"
+  },
+  {
+    "name": "graph_notebook",
+    "repo": "AmmarBasha2011/apl-graph_notebook",
+    "title": "مكتبة graph_notebook للغة APL"
+  },
+  {
+    "name": "recombee_api_client",
+    "repo": "AmmarBasha2011/apl-recombee_api_client",
+    "title": "مكتبة recombee_api_client للغة APL"
+  },
+  {
+    "name": "rapidbm25",
+    "repo": "AmmarBasha2011/apl-rapidbm25",
+    "title": "مكتبة rapidbm25 للغة APL"
+  },
+  {
+    "name": "breez_sdk_liquid",
+    "repo": "AmmarBasha2011/apl-breez_sdk_liquid",
+    "title": "مكتبة breez_sdk_liquid للغة APL"
   }
 ]
