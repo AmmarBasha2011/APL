@@ -43505,5 +43505,50 @@
     "name": "breez_sdk_liquid",
     "repo": "AmmarBasha2011/apl-breez_sdk_liquid",
     "title": "مكتبة breez_sdk_liquid للغة APL"
+  },
+  {
+    "name": "cyndilib",
+    "repo": "AmmarBasha2011/apl-cyndilib",
+    "title": "مكتبة cyndilib للغة APL"
+  },
+  {
+    "name": "yacron",
+    "repo": "AmmarBasha2011/apl-yacron",
+    "title": "مكتبة yacron للغة APL"
+  },
+  {
+    "name": "sqlalchemy_solr",
+    "repo": "AmmarBasha2011/apl-sqlalchemy_solr",
+    "title": "مكتبة sqlalchemy_solr للغة APL"
+  },
+  {
+    "name": "hawdb",
+    "repo": "AmmarBasha2011/apl-hawdb",
+    "title": "مكتبة hawdb للغة APL"
+  },
+  {
+    "name": "asposecellscloud",
+    "repo": "AmmarBasha2011/apl-asposecellscloud",
+    "title": "مكتبة asposecellscloud للغة APL"
+  },
+  {
+    "name": "spello",
+    "repo": "AmmarBasha2011/apl-spello",
+    "title": "مكتبة spello للغة APL"
+  },
+  {
+    "name": "duplicate_url_discarder",
+    "repo": "AmmarBasha2011/apl-duplicate_url_discarder",
+    "title": "مكتبة duplicate_url_discarder للغة APL"
+  },
+  {
+    "name": "pymbtiles",
+    "repo": "AmmarBasha2011/apl-pymbtiles",
+    "title": "مكتبة pymbtiles للغة APL"
+  },
+  {
+    "name": "backpack",
+    "repo": "AmmarBasha2011/apl-backpack",
+    "title": "مكتبة backpack للغة APL"
   }
 ]
