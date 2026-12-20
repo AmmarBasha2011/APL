@@ -43605,5 +43605,50 @@
     "name": "mrtparse",
     "repo": "AmmarBasha2011/apl-mrtparse",
     "title": "مكتبة mrtparse للغة APL"
+  },
+  {
+    "name": "pyefergy",
+    "repo": "AmmarBasha2011/apl-pyefergy",
+    "title": "مكتبة pyefergy للغة APL"
+  },
+  {
+    "name": "plantweb",
+    "repo": "AmmarBasha2011/apl-plantweb",
+    "title": "مكتبة plantweb للغة APL"
+  },
+  {
+    "name": "aether",
+    "repo": "AmmarBasha2011/apl-aether",
+    "title": "مكتبة aether للغة APL"
+  },
+  {
+    "name": "plantumlcli",
+    "repo": "AmmarBasha2011/apl-plantumlcli",
+    "title": "مكتبة plantumlcli للغة APL"
+  },
+  {
+    "name": "phrasedml",
+    "repo": "AmmarBasha2011/apl-phrasedml",
+    "title": "مكتبة phrasedml للغة APL"
+  },
+  {
+    "name": "google_weather_api",
+    "repo": "AmmarBasha2011/apl-google_weather_api",
+    "title": "مكتبة google_weather_api للغة APL"
+  },
+  {
+    "name": "pynordpool",
+    "repo": "AmmarBasha2011/apl-pynordpool",
+    "title": "مكتبة pynordpool للغة APL"
+  },
+  {
+    "name": "queria",
+    "repo": "AmmarBasha2011/apl-queria",
+    "title": "مكتبة queria للغة APL"
+  },
+  {
+    "name": "certbot_dns_aliyun",
+    "repo": "AmmarBasha2011/apl-certbot_dns_aliyun",
+    "title": "مكتبة certbot_dns_aliyun للغة APL"
   }
 ]
