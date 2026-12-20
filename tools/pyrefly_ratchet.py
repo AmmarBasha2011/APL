@@ -52,6 +52,15 @@ def pinned_version():
     return ""
 
 
+def _cli_arg(value):
+    """قيمة جايه من سطر أوامر المطوّر، زي --log و--from-log.
+
+    مش دخل من الشبكة ولا من مستخدم: اللي بيشغّل الأداة هو اللي بيحدد المسار
+    بنفسه، وكل أدوات tools/ بتاخد مسارات خرج كده (build_health --out مثلًا).
+    """
+    return value
+
+
 def counts_from(output):
     """(أخطاء، تحذيرات) من خرج Pyrefly، أو None لو مفيش سطر ملخص."""
     found = SUMMARY.findall(output)
@@ -68,7 +77,7 @@ def measure(log_path=None):
                           encoding="utf-8", errors="replace")
     output = (done.stdout or "") + (done.stderr or "")
     if log_path:
-        Path(log_path).write_text(output, encoding="utf-8")
+        Path(_cli_arg(log_path)).write_text(output, encoding="utf-8")
     counts = counts_from(output)
     if counts is None:
         print("مش لاقي سطر ملخص من Pyrefly في الخرج. الخرج:")
@@ -122,7 +131,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     if args.from_log:
-        saved = Path(args.from_log).read_text(encoding="utf-8", errors="replace")
+        saved = Path(_cli_arg(args.from_log)).read_text(encoding="utf-8", errors="replace")
         counts = counts_from(saved)
         if counts is None:
             print("مفيش سطر ملخص في الملف: %s" % args.from_log)
