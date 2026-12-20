@@ -70,6 +70,13 @@ check("سقف Pyre القديم محفوظ", (ROOT / "frozen" / "pyre" / "pyre-b
 check("فيه README بيقول ليه ولإيه", "Pyre" in (ROOT / "frozen" / "pyre" / "README.md")
       .read_text(encoding="utf-8"))
 
+# 4ب. السقف مربوط بالبيئة كمان، والملاحظة لازم تقول كده: تحديث صورة الرانر بيحرّك
+#     الرقم من غير سطر كود، واللي بيشوف زيادة صغيرة لازم يشك في البيئة الأول.
+check("السقف مسجّل فين اتقاس", bool(baseline.get("measured_where")),
+      baseline.get("measured_where"))
+check("الملاحظة بتقول إن السقف مربوط بالبيئة",
+      "البيئة" in baseline.get("note", "") and "الرانر" in baseline.get("note", ""))
+
 # 5. أرقام Pyre المحفوظة هي آخر قياس معروف، مش صفر ولا تخمين.
 old = json.loads((ROOT / "frozen" / "pyre" / "pyre-baseline.json").read_text(encoding="utf-8"))
 check("آخر قياس Pyre محفوظ في السقف الجديد",

@@ -144,6 +144,14 @@ def main(argv=None):
     if problems:
         for line in problems:
             print("::error::" + line)
+        # الرقمين مع بعض، ومكان قياس السقف، عشان اللي بيصلّح يشوف الفرق من غير
+        # ما يدوّر: السقف مربوط بالبيئة كمان، وتحديث صورة الرانر بيحرّك الرقم.
+        print("المقاس دلوقتي: %d خطأ، %d تحذير. السقف: %d خطأ، %d تحذير (%s، كوميت %s)."
+              % (errors, warnings, baseline["errors"], baseline["warnings"],
+                 baseline.get("measured_where", "مكان القياس مش مسجّل"),
+                 baseline.get("commit", "?")))
+        print("لو الزيادة صغيرة وموزّعة على ملفات كتير، أو في كود ملمستهوش، شك في تغيّر "
+              "بيئة الرانر قبل ما تدوّر على أخطاء جديدة: قارن الرقمين فوق.")
         print("صلّح الزيادة، أو ارفع السقف في .github/pyrefly-baseline.json بسبب مكتوب "
               "في نفس التغيير (tools/pyrefly_ratchet.py --update --reason \"...\").")
         return 1
