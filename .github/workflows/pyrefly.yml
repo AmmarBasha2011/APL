@@ -38,7 +38,14 @@ jobs:
       # الخطوة دي بتفشل لو الأخطاء أو التحذيرات زادت عن السقف. الخرج الكامل
       # بيتحفظ ويتشال في الآخر، عشان اللي بصلّح يقدر يشوف كل خطأ مش العدد بس.
       - name: بوابة فحص الأنواع (سقف محفوظ)
-        run: python tools/pyrefly_ratchet.py --log pyrefly-report.txt
+        # الخرج الكامل بيتحفظ بالتحويل هنا، مش بمسار بتاخده الأداة: مفيش مسار
+        # ملف في واجهة الأداة أصلًا.
+        run: |
+          set +e
+          python tools/pyrefly_ratchet.py > pyrefly-report.txt 2>&1
+          rc=$?
+          cat pyrefly-report.txt
+          exit $rc
       - name: خرج Pyrefly الكامل
         if: always()
         run: |
