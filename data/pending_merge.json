@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T19:06:04Z",
+ "generated_at": "2026-12-21T20:35:45Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -31,6 +31,12 @@
    "repo": "AmmarBasha2011/apl-taskito",
    "title": "مكتبة taskito للغة APL",
    "row": 938
+  },
+  {
+   "name": "nlup",
+   "repo": "AmmarBasha2011/apl-nlup",
+   "title": "مكتبة nlup للغة APL",
+   "row": 940
   }
  ]
 }
