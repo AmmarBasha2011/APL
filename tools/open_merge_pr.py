@@ -75,18 +75,23 @@ def main():
         print('CANNOT TELL: %s' % e)
         return 2
 
-    if generated <= merged:
-        print('CANNOT TELL: %s was written %s, before the last merge at %s. A flip since then '
-              'would be missing from it, so opening now could ship a merge that skips rows.'
-              % (PENDING, generated.strftime('%Y-%m-%dT%H:%M:%SZ'), merged.strftime('%Y-%m-%dT%H:%M:%SZ')))
-        return 2
-
     rows = [r for r in pending.get('rows', [])
             if r.get('name') and ('apl-' + r['name']).lower() not in catalog]
     if not rows:
         print('nothing to merge: the file lists %d row(s) and the catalog already holds every one'
               % len(pending.get('rows', [])))
         return 0
+
+    # Only a file that still has work in it can hide work: if it was written before the last
+    # merge, a flip since then would be missing from it. With nothing left in it there is
+    # nothing to hide, and refusing there would raise an alarm after every merge.
+    if generated <= merged:
+        print('CANNOT TELL: %s was written %s, before the last merge at %s, and still lists %d '
+              'row(s) the catalog lacks. A flip since then would be missing from it, so opening '
+              'now could ship a merge that skips rows.'
+              % (PENDING, generated.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                 merged.strftime('%Y-%m-%dT%H:%M:%SZ'), len(rows)))
+        return 2
 
     rows = rows[:a.max_rows]
     with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as fh:
