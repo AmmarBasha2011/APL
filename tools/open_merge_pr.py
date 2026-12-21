@@ -63,7 +63,13 @@ def main():
             pending = json.load(fh)
         generated = parse_iso(pending['generated_at'])
         with open(CATALOG, encoding='utf-8') as fh:
-            catalog = {row['name'] for row in json.load(fh)}
+            # Repo pointer, never the name: the catalog is keyed by module name while a row's
+            # repo carries the distribution name, so a name test would re-open rows that are
+            # already merged. Same rule as pypi/CATALOG_GAP.md.
+            catalog = set()
+            for row in json.load(fh):
+                tail = (row.get('repo') or '').rstrip('/').split('/')[-1]
+                catalog.add((tail or ('apl-' + (row.get('name') or ''))).lower())
     except Exception as e:
         print('CANNOT TELL: %s' % e)
         return 2
@@ -74,7 +80,8 @@ def main():
               % (PENDING, generated.strftime('%Y-%m-%dT%H:%M:%SZ'), merged.strftime('%Y-%m-%dT%H:%M:%SZ')))
         return 2
 
-    rows = [r for r in pending.get('rows', []) if r.get('name') and r['name'] not in catalog]
+    rows = [r for r in pending.get('rows', [])
+            if r.get('name') and ('apl-' + r['name']).lower() not in catalog]
     if not rows:
         print('nothing to merge: the file lists %d row(s) and the catalog already holds every one'
               % len(pending.get('rows', [])))
