@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T18:49:35Z",
+ "generated_at": "2026-12-21T19:05:18Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -13,6 +13,12 @@
    "repo": "AmmarBasha2011/apl-marshmallow_objects",
    "title": "مكتبة marshmallow_objects للغة APL",
    "row": 935
+  },
+  {
+   "name": "fsb5",
+   "repo": "AmmarBasha2011/apl-fsb5",
+   "title": "مكتبة fsb5 للغة APL",
+   "row": 936
   }
  ]
 }
