@@ -21,6 +21,7 @@ import datetime as dt
 import json
 import os
 import subprocess
+import tempfile
 import sys
 
 PENDING = 'data/pending_merge.json'
@@ -88,11 +89,12 @@ def main():
         return 0
 
     rows = rows[:a.max_rows]
-    with open('/tmp/merge_rows.json', 'w', encoding='utf-8') as fh:
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as fh:
         json.dump(rows, fh, ensure_ascii=False)
+        rows_path = fh.name
     print('opening a merge of %d row(s) at merge age %.1f h: %s'
           % (len(rows), age, ', '.join(r['name'] for r in rows[:10]) + (' ...' if len(rows) > 10 else '')))
-    print(sh('python3', 'pipeline/4_catalog_pr.py', 'open', '/tmp/merge_rows.json'))
+    print(sh('python3', 'pipeline/4_catalog_pr.py', 'open', rows_path))
     print(sh('python3', 'pipeline/4_catalog_pr.py', 'push'))
     return 0
 
