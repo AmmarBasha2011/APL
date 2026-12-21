@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T19:05:18Z",
+ "generated_at": "2026-12-21T19:05:40Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -19,6 +19,12 @@
    "repo": "AmmarBasha2011/apl-fsb5",
    "title": "مكتبة fsb5 للغة APL",
    "row": 936
+  },
+  {
+   "name": "proxylists",
+   "repo": "AmmarBasha2011/apl-proxylists",
+   "title": "مكتبة proxylists للغة APL",
+   "row": 937
   }
  ]
 }
