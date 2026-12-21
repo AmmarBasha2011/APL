@@ -30,6 +30,7 @@
     عمار مكتبة استعادة        تنزيل المكتبات المسجّلة في القفل بإصداراتها
     عمار مكتبة تحقق <اسم>     المكتبة اللي عندك قديمة ولا لأ، وأمر التحديث
     عمار مكتبة صلّح [اسم]     يصلّح تسطيب مكسور (ملف ناقص، حزمة اتشالت) بالبصمة المسجّلة
+    عمار مكتبة ليه-مش-مقروءة <اسم>  ليه المكتبة مش بتتقرا، ومين المسؤول، والخطوة الجاية
     عمار مكتبة جرّب <اسم>     نداء حقيقي واحد من المكتبة في مجلد مؤقت
     عمار مكتبة ناقص <اسم>     أسماء في الحزمة اللي المكتبة بتلفها ومفيش كلمة بتوصلها
     عمار مكتبة ثغرات [اسم]    ثغرات معروفة في حزم Python اللي جت مع المكتبات
@@ -175,6 +176,8 @@ LIBRARY_ALIASES = {
     'جرّب': 'try', 'جرب': 'try', 'try': 'try',
     'صلّح': 'repair', 'صلح': 'repair', 'إصلاح': 'repair', 'اصلاح': 'repair',
     'repair': 'repair', 'fix': 'repair',
+    'ليه-مش-مقروءة': 'unreadable', 'ليه مش مقروءة': 'unreadable',
+    'مش-مقروءة': 'unreadable', 'unreadable': 'unreadable',
     'ناقص': 'gaps', 'ناقصة': 'gaps', 'الناقص': 'gaps', 'gaps': 'gaps', 'missing': 'gaps',
     'ثغرات': 'audit', 'ثغرة': 'audit', 'تدقيق': 'audit', 'audit': 'audit', 'vulns': 'audit',
     'ولّد': 'scaffold', 'ولد': 'scaffold', 'توليد': 'scaffold', 'scaffold': 'scaffold', 'generate': 'scaffold',
@@ -785,6 +788,7 @@ def _library_usage():
     print('  عمار مكتبة استعادة                تنزيل المكتبات المسجّلة في القفل')
     print('  عمار مكتبة تحقق <اسم>             المكتبة اللي عندك قديمة ولا لأ، وأمر التحديث')
     print('  عمار مكتبة جرّب <اسم>             نداء حقيقي واحد من المكتبة في مجلد مؤقت')
+    print('  عمار مكتبة ليه-مش-مقروءة <اسم>     ليه المكتبة مش بتتقرا، ومين المسؤول، والخطوة الجاية')
     print('  عمار مكتبة صلّح [اسم] [--جاف]     يصلّح تسطيب مكسور: ملف ناقص، حزمة بايثون اتشالت،'
           ' أو محتوى اتغيّر')
     print('  عمار مكتبة ناقص <اسم>             أسماء في الحزمة اللي المكتبة بتلفها ومفيش كلمة عربية بتوصلها')
@@ -2956,6 +2960,9 @@ def _library(rest):
     if action == 'repair':
         from core import library_repair
         return library_repair.main(args)
+    if action == 'unreadable':
+        from core import library_unreadable
+        return library_unreadable.main(args)
     if action == 'gaps':
         from core import library_gaps
         return library_gaps.main(args)
