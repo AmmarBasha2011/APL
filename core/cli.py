@@ -29,6 +29,7 @@
     عمار مكتبة قفل            إصدارات المكتبات المثبتة (lockfile)
     عمار مكتبة استعادة        تنزيل المكتبات المسجّلة في القفل بإصداراتها
     عمار مكتبة تحقق <اسم>     المكتبة اللي عندك قديمة ولا لأ، وأمر التحديث
+    عمار مكتبة صلّح [اسم]     يصلّح تسطيب مكسور (ملف ناقص، حزمة اتشالت) بالبصمة المسجّلة
     عمار مكتبة جرّب <اسم>     نداء حقيقي واحد من المكتبة في مجلد مؤقت
     عمار مكتبة ناقص <اسم>     أسماء في الحزمة اللي المكتبة بتلفها ومفيش كلمة بتوصلها
     عمار مكتبة ثغرات [اسم]    ثغرات معروفة في حزم Python اللي جت مع المكتبات
@@ -172,6 +173,8 @@ LIBRARY_ALIASES = {
     'جودة': 'quality', 'quality': 'quality',
     'تحقق': 'stale', 'قديمة': 'stale', 'stale': 'stale', 'verify': 'stale',
     'جرّب': 'try', 'جرب': 'try', 'try': 'try',
+    'صلّح': 'repair', 'صلح': 'repair', 'إصلاح': 'repair', 'اصلاح': 'repair',
+    'repair': 'repair', 'fix': 'repair',
     'ناقص': 'gaps', 'ناقصة': 'gaps', 'الناقص': 'gaps', 'gaps': 'gaps', 'missing': 'gaps',
     'ثغرات': 'audit', 'ثغرة': 'audit', 'تدقيق': 'audit', 'audit': 'audit', 'vulns': 'audit',
     'ولّد': 'scaffold', 'ولد': 'scaffold', 'توليد': 'scaffold', 'scaffold': 'scaffold', 'generate': 'scaffold',
@@ -782,6 +785,8 @@ def _library_usage():
     print('  عمار مكتبة استعادة                تنزيل المكتبات المسجّلة في القفل')
     print('  عمار مكتبة تحقق <اسم>             المكتبة اللي عندك قديمة ولا لأ، وأمر التحديث')
     print('  عمار مكتبة جرّب <اسم>             نداء حقيقي واحد من المكتبة في مجلد مؤقت')
+    print('  عمار مكتبة صلّح [اسم] [--جاف]     يصلّح تسطيب مكسور: ملف ناقص، حزمة بايثون اتشالت،'
+          ' أو محتوى اتغيّر')
     print('  عمار مكتبة ناقص <اسم>             أسماء في الحزمة اللي المكتبة بتلفها ومفيش كلمة عربية بتوصلها')
     print('  عمار مكتبة ثغرات [اسم]            ثغرات معروفة في حزم Python اللي جت مع المكتبات (قاعدة OSV)')
     print('  عمار مكتبة ولّد <حزمة>            مكتبة APL كاملة من حزمة بايثون: apl-library.json وجدول كلمات وREADME')
@@ -1323,11 +1328,15 @@ def _install_from_folder(source, name_hint=None, origin=None, deps=True, collect
     shutil.copytree(source, target, ignore=shutil.ignore_patterns('.git', '__pycache__'))
     registry.refresh()
     version = meta.get('version') or '؟'
+    from core.library_repair import tree_hash
     _write_lock(name, {
         'version': meta.get('version'),
         'source': origin or str(source),
         'requires': meta.get('requires') or [],
         'libraries': meta.get('libraries') or [],
+        # بصمة المحتوى اللي اتسطّب فعلًا: بيها `عمار مكتبة صلّح` يعرف إن المصدر
+        # لسه بيقدّم نفس الحاجة قبل ما يعيد التسطيب، ويرفض لو اتغيّر.
+        'hash': tree_hash(target),
     })
     title = registry.tidy_title(name, meta.get('title'))
     requires = meta.get('requires') or []
@@ -2944,6 +2953,9 @@ def _library(rest):
     if action == 'try':
         from core import library_try
         return library_try.main(args)
+    if action == 'repair':
+        from core import library_repair
+        return library_repair.main(args)
     if action == 'gaps':
         from core import library_gaps
         return library_gaps.main(args)
