@@ -2473,6 +2473,9 @@ def _lesson(rest):
         # `--حلّي ملف.apl`: المستخدم كتب حله، والأمر بيقارنه بناتج المثال المتوقع.
         if '--حلّي' in rest or '--answer' in rest:
             return _lesson_answer(rest)
+        # `--تلميح`: المثال بيعلم إيه، بكلام الدرس نفسه.
+        if '--تلميح' in rest or '--hint' in rest:
+            return _lesson_hint(rest)
         return _lesson_run(words[1:])
     if not words:
         print('دروس APL القصيرة. اختار رقم: عمار درس <رقم>')
@@ -2604,7 +2607,51 @@ def _lesson_answer(rest):
     print('  أول سطر مختلف: %d، العمود: %d' % (line_no, column))
     print('  متوقع: %s' % want)
     print('  وجالك: %s' % have)
+    if '--تلميح' in rest or '--hint' in rest:
+        _print_hint(numbers[0], exercise)
     return 1
+
+
+def _print_hint(number, exercise):
+    """يطبع تلميح المثال: كلام الدرس نفسه عنه، وأول كلمة فيه."""
+    from core import tutorials
+    try:
+        found = tutorials.hint(number, exercise)
+    except KeyError:
+        return _error('الدرس %d مش موجود. الدروس المكتوبة: %s'
+                      % (number, '، '.join(str(item) for item in sorted(dict(tutorials.lesson_paths())))))
+    except (IndexError, ValueError) as error:
+        return _error(str(error))
+    print()
+    print('تلميح — الدرس %d، المثال %d:' % (number, exercise))
+    if found['intro']:
+        print('  الدرس بيقول: %s' % found['intro'])
+    if found['word']:
+        print('  المثال بيبدأ بكلمة «%s».' % found['word'])
+    return 0
+
+
+def _lesson_hint(rest):
+    """عمار درس شغّل <رقم> --تلميح [--مثال رقم]: تلميح من غير تصحيح."""
+    numbers = []
+    exercise = 1
+    items = list(rest[1:])
+    index = 0
+    while index < len(items):
+        item = items[index]
+        if item in ('--مثال', '--example'):
+            try:
+                exercise = int(items[index + 1])
+            except (IndexError, ValueError):
+                return _error('اكتب رقم المثال بعد --مثال. مثال: --مثال 2')
+            index += 2
+            continue
+        if item.isdigit():
+            numbers.append(int(item))
+        index += 1
+    if not numbers:
+        return _error('اكتب رقم الدرس. مثال: عمار درس شغّل 1 --تلميح')
+    return _print_hint(numbers[0], exercise)
 
 
 def _dissect(rest):
