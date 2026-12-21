@@ -176,6 +176,9 @@
       "path": "core/library_try.py"
     },
     {
+      "path": "core/library_update.py"
+    },
+    {
       "path": "core/library_words.py"
     },
     {

@@ -29,6 +29,7 @@
     عمار مكتبة قفل            إصدارات المكتبات المثبتة (lockfile)
     عمار مكتبة استعادة        تنزيل المكتبات المسجّلة في القفل بإصداراتها
     عمار مكتبة تحقق <اسم>     المكتبة اللي عندك قديمة ولا لأ، وأمر التحديث
+    عمار مكتبة حدّث <اسم>|--الكل  ينزّل النسخة المنشورة، ويرجّع القديمة لو فشل
     عمار مكتبة جرّب <اسم>     نداء حقيقي واحد من المكتبة في مجلد مؤقت
     عمار مكتبة ناقص <اسم>     أسماء في الحزمة اللي المكتبة بتلفها ومفيش كلمة بتوصلها
     عمار مكتبة ثغرات [اسم]    ثغرات معروفة في حزم Python اللي جت مع المكتبات
@@ -172,6 +173,7 @@ LIBRARY_ALIASES = {
     'جودة': 'quality', 'quality': 'quality',
     'تحقق': 'stale', 'قديمة': 'stale', 'stale': 'stale', 'verify': 'stale',
     'جرّب': 'try', 'جرب': 'try', 'try': 'try',
+    'حدّث': 'update', 'حدث': 'update', 'تحديث': 'update', 'update': 'update',
     'ناقص': 'gaps', 'ناقصة': 'gaps', 'الناقص': 'gaps', 'gaps': 'gaps', 'missing': 'gaps',
     'ثغرات': 'audit', 'ثغرة': 'audit', 'تدقيق': 'audit', 'audit': 'audit', 'vulns': 'audit',
     'ولّد': 'scaffold', 'ولد': 'scaffold', 'توليد': 'scaffold', 'scaffold': 'scaffold', 'generate': 'scaffold',
@@ -782,6 +784,7 @@ def _library_usage():
     print('  عمار مكتبة استعادة                تنزيل المكتبات المسجّلة في القفل')
     print('  عمار مكتبة تحقق <اسم>             المكتبة اللي عندك قديمة ولا لأ، وأمر التحديث')
     print('  عمار مكتبة جرّب <اسم>             نداء حقيقي واحد من المكتبة في مجلد مؤقت')
+    print('  عمار مكتبة حدّث <اسم>|--الكل [--جاف]  ينزّل النسخة المنشورة، ويرجّع القديمة لو فشل')
     print('  عمار مكتبة ناقص <اسم>             أسماء في الحزمة اللي المكتبة بتلفها ومفيش كلمة عربية بتوصلها')
     print('  عمار مكتبة ثغرات [اسم]            ثغرات معروفة في حزم Python اللي جت مع المكتبات (قاعدة OSV)')
     print('  عمار مكتبة ولّد <حزمة>            مكتبة APL كاملة من حزمة بايثون: apl-library.json وجدول كلمات وREADME')
@@ -2944,6 +2947,9 @@ def _library(rest):
     if action == 'try':
         from core import library_try
         return library_try.main(args)
+    if action == 'update':
+        from core import library_update
+        return library_update.main(args)
     if action == 'gaps':
         from core import library_gaps
         return library_gaps.main(args)
