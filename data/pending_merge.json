@@ -1,37 +1,7 @@
 {
- "generated_at": "2026-12-21T20:36:37Z",
+ "generated_at": "2026-12-21T22:06:21Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
-  {
-   "name": "ailu",
-   "repo": "AmmarBasha2011/apl-ailu",
-   "title": "مكتبة ailu للغة APL",
-   "row": 934
-  },
-  {
-   "name": "marshmallow_objects",
-   "repo": "AmmarBasha2011/apl-marshmallow_objects",
-   "title": "مكتبة marshmallow_objects للغة APL",
-   "row": 935
-  },
-  {
-   "name": "fsb5",
-   "repo": "AmmarBasha2011/apl-fsb5",
-   "title": "مكتبة fsb5 للغة APL",
-   "row": 936
-  },
-  {
-   "name": "proxylists",
-   "repo": "AmmarBasha2011/apl-proxylists",
-   "title": "مكتبة proxylists للغة APL",
-   "row": 937
-  },
-  {
-   "name": "taskito",
-   "repo": "AmmarBasha2011/apl-taskito",
-   "title": "مكتبة taskito للغة APL",
-   "row": 938
-  },
   {
    "name": "confget",
    "repo": "AmmarBasha2011/apl-confget",
@@ -49,6 +19,12 @@
    "repo": "AmmarBasha2011/apl-matlab_proxy",
    "title": "مكتبة matlab_proxy للغة APL",
    "row": 941
+  },
+  {
+   "name": "jcloud",
+   "repo": "AmmarBasha2011/apl-jcloud",
+   "title": "مكتبة jcloud للغة APL",
+   "row": 942
   }
  ]
 }
