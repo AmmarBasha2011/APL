@@ -255,3 +255,57 @@ def progress(numbers=None):
             first_failure=failed[0].describe(number) if failed else "",
         ))
     return rows
+def compare_with_column(expected, output):
+    """زي compare، وكمان عمود أول حرف مختلف في أول سطر مختلف.
+
+    العمود مهم للي بيحل: «متوقع 5 وجالك 6» مش زي «الفرق في الحرف الخامس من
+    السطر التاني»، وخصوصًا في سطر فيه نص عربي طويل.
+    """
+    ok, line_no, want, have = compare(expected, output)
+    if ok:
+        return True, 0, 0, "", ""
+    column = 0
+    for position, (left, right) in enumerate(zip(want, have), 1):
+        if left != right:
+            column = position
+            break
+    if column == 0:
+        column = min(len(want), len(have)) + 1
+    return False, line_no, column, want, have
+
+
+def run_file(path):
+    """يشغّل ملف APL بتاع المستخدم بنفس المحرّك اللي `عمار شغل` بيستخدمه.
+
+    مفيش عملية جديدة ولا أوامر نظام: الملف بيتنفّذ في نفس العملية وخرجه بيتجمع،
+    وده نفس اللي بيحصل لما المستخدم بيشغّل برنامجه بنفسه.
+    """
+    import contextlib
+    import io
+    from core.runner.execution import execute_file
+    buffer = io.StringIO()
+    code = 0
+    try:
+        with contextlib.redirect_stdout(buffer):
+            code = execute_file(str(path)) or 0
+    except SystemExit as exit_error:
+        code = exit_error.code if isinstance(exit_error.code, int) else 1
+    except Exception as error:  # noqa: BLE001 - خطأ في حل المستخدم، بنقارنه مش بنموت
+        buffer.write("%s: %s\n" % (type(error).__name__, error))
+        code = 1
+    return buffer.getvalue(), code
+
+
+def check_answer(number, exercise, answer_path):
+    """يقارن حل المستخدم بناتج مثال في درس.
+
+    بيرجّع (عدّى؟، رقم السطر، العمود، المتوقع، اللي جالنا).
+    """
+    examples = parse(dict(lesson_paths())[int(number)].read_text(encoding="utf-8"))
+    if not 1 <= int(exercise) <= len(examples):
+        raise IndexError('الدرس %d فيه %d مثال' % (int(number), len(examples)))
+    expected = examples[int(exercise) - 1].expected
+    if expected is None:
+        raise ValueError('المثال %d في الدرس %d مالوش ناتج متوقع' % (int(exercise), int(number)))
+    output, _code = run_file(answer_path)
+    return compare_with_column(expected, output)
