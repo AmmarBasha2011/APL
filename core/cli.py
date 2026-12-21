@@ -2470,6 +2470,9 @@ def _lesson(rest):
     if words and words[0] in ('شغّل', 'شغل', 'جرّب', 'جرب', 'run', 'تحقق', 'تحقّق'):
         if '--تقدّم' in rest or '--progress' in rest:
             return _lesson_progress(words[1:])
+        # `--حلّي ملف.apl`: المستخدم كتب حله، والأمر بيقارنه بناتج المثال المتوقع.
+        if '--حلّي' in rest or '--answer' in rest:
+            return _lesson_answer(rest)
         return _lesson_run(words[1:])
     if not words:
         print('دروس APL القصيرة. اختار رقم: عمار درس <رقم>')
@@ -2558,6 +2561,50 @@ def _lesson_progress(numbers):
         print('دروس فيها أمثلة واقعة: %s' % '، '.join(str(row.number) for row in broken))
         return 1
     return 0
+def _lesson_answer(rest):
+    """عمار درس شغّل <رقم> --حلّي ملف.apl [--مثال رقم]: يصحّح حل المستخدم."""
+    from core import tutorials
+    value = None
+    exercise = 1
+    numbers = []
+    items = list(rest[1:])
+    index = 0
+    while index < len(items):
+        item = items[index]
+        if item in ('--حلّي', '--answer'):
+            value = items[index + 1] if index + 1 < len(items) else None
+            index += 2
+            continue
+        if item in ('--مثال', '--example'):
+            try:
+                exercise = int(items[index + 1])
+            except (IndexError, ValueError):
+                return _error('اكتب رقم المثال بعد --مثال. مثال: --مثال 2')
+            index += 2
+            continue
+        if item.isdigit():
+            numbers.append(int(item))
+        index += 1
+    if value is None:
+        return _error('اكتب ملف حلك بعد --حلّي. مثال: عمار درس شغّل 1 --حلّي حلي.apl')
+    if not numbers:
+        return _error('اكتب رقم الدرس. مثال: عمار درس شغّل 1 --حلّي حلي.apl')
+    if not Path(value).is_file():
+        return _error(f'مفيش ملف بالمسار ده: {value}')
+    try:
+        ok, line_no, column, want, have = tutorials.check_answer(numbers[0], exercise, value)
+    except KeyError:
+        return _error('الدرس %d مش موجود.' % numbers[0])
+    except (IndexError, ValueError) as error:
+        return _error(str(error))
+    if ok:
+        print('الدرس %d، المثال %d: حلّك طابق الناتج المتوقع. تمام.' % (numbers[0], exercise))
+        return 0
+    print('الدرس %d، المثال %d: لسه فيه فرق.' % (numbers[0], exercise))
+    print('  أول سطر مختلف: %d، العمود: %d' % (line_no, column))
+    print('  متوقع: %s' % want)
+    print('  وجالك: %s' % have)
+    return 1
 
 
 def _dissect(rest):
