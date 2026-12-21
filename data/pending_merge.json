@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T23:36:53Z",
+ "generated_at": "2026-12-21T23:37:17Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -43,6 +43,12 @@
    "repo": "AmmarBasha2011/apl-textworld_express",
    "title": "مكتبة textworld_express للغة APL",
    "row": 945
+  },
+  {
+   "name": "cdk_glue_iceberg_table",
+   "repo": "AmmarBasha2011/apl-cdk_glue_iceberg_table",
+   "title": "مكتبة cdk_glue_iceberg_table للغة APL",
+   "row": 946
   }
  ]
 }
