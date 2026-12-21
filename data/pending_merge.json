@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T22:06:46Z",
+ "generated_at": "2026-12-21T22:07:21Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,12 @@
    "repo": "AmmarBasha2011/apl-jcloud",
    "title": "مكتبة jcloud للغة APL",
    "row": 942
+  },
+  {
+   "name": "zeusdb_vector_database",
+   "repo": "AmmarBasha2011/apl-zeusdb_vector_database",
+   "title": "مكتبة zeusdb_vector_database للغة APL",
+   "row": 943
   },
   {
    "name": "docsible",
