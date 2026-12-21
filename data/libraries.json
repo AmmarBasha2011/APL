@@ -43770,5 +43770,45 @@
     "name": "skhep_testdata",
     "repo": "AmmarBasha2011/apl-skhep_testdata",
     "title": "مكتبة skhep_testdata للغة APL"
+  },
+  {
+    "name": "degiro_connector",
+    "repo": "AmmarBasha2011/apl-degiro_connector",
+    "title": "مكتبة degiro_connector للغة APL"
+  },
+  {
+    "name": "pancakekit",
+    "repo": "AmmarBasha2011/apl-pancakekit",
+    "title": "مكتبة pancakekit للغة APL"
+  },
+  {
+    "name": "agent_builder_agentic_mcp",
+    "repo": "AmmarBasha2011/apl-agent_builder_agentic_mcp",
+    "title": "مكتبة agent_builder_agentic_mcp للغة APL"
+  },
+  {
+    "name": "fiobank",
+    "repo": "AmmarBasha2011/apl-fiobank",
+    "title": "مكتبة fiobank للغة APL"
+  },
+  {
+    "name": "cripser",
+    "repo": "AmmarBasha2011/apl-cripser",
+    "title": "مكتبة cripser للغة APL"
+  },
+  {
+    "name": "graphql_api",
+    "repo": "AmmarBasha2011/apl-graphql_api",
+    "title": "مكتبة graphql_api للغة APL"
+  },
+  {
+    "name": "py3dotplus",
+    "repo": "AmmarBasha2011/apl-py3dotplus",
+    "title": "مكتبة py3dotplus للغة APL"
+  },
+  {
+    "name": "arsenal_core",
+    "repo": "AmmarBasha2011/apl-arsenal_core",
+    "title": "مكتبة arsenal_core للغة APL"
   }
 ]
