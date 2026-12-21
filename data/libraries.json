@@ -43810,5 +43810,35 @@
     "name": "arsenal_core",
     "repo": "AmmarBasha2011/apl-arsenal_core",
     "title": "مكتبة arsenal_core للغة APL"
+  },
+  {
+    "name": "richuru",
+    "repo": "AmmarBasha2011/apl-richuru",
+    "title": "مكتبة richuru للغة APL"
+  },
+  {
+    "name": "django_serverside_datatable",
+    "repo": "AmmarBasha2011/apl-django_serverside_datatable",
+    "title": "مكتبة django_serverside_datatable للغة APL"
+  },
+  {
+    "name": "biopipen",
+    "repo": "AmmarBasha2011/apl-biopipen",
+    "title": "مكتبة biopipen للغة APL"
+  },
+  {
+    "name": "euno",
+    "repo": "AmmarBasha2011/apl-euno",
+    "title": "مكتبة euno للغة APL"
+  },
+  {
+    "name": "boto3_refresh_session",
+    "repo": "AmmarBasha2011/apl-boto3_refresh_session",
+    "title": "مكتبة boto3_refresh_session للغة APL"
+  },
+  {
+    "name": "citylearn",
+    "repo": "AmmarBasha2011/apl-citylearn",
+    "title": "مكتبة citylearn للغة APL"
   }
 ]
