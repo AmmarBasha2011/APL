@@ -308,6 +308,9 @@
       "path": "core/testreports.py"
     },
     {
+      "path": "core/tutorials.py"
+    },
+    {
       "path": "core/verify_download.py"
     },
     {
