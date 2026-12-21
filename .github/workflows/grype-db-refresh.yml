@@ -67,9 +67,15 @@ jobs:
           m = re.search(r"vulnerability-db_v([0-9.]+)_", cur_url or "")
           cur_schema = m.group(1) if m else None
 
-          if schema != cur_schema:
+          # المقارنة على major.minor بس: grype المثبت بيقرا نفس السلسلة حتى لو
+          # رقم الـpatch اتحرك (اتأكد فعليًا: v0.122.1 قرا 6.1.11 وفحص ونشر SARIF).
+          # لو السلسلة نفسها اتغيّرت، دي مسألة نسخة grype مش مسألة قيمة.
+          def series(v):
+              return ".".join((v or "").split(".")[:2])
+
+          if series(schema) != series(cur_schema):
               print(f"::error::the vendor now publishes schema v{schema} but the pin is v{cur_schema}. "
-                    "That needs a GRYPE_VERSION decision, not a pin bump.")
+                    "A change in the major.minor series needs a GRYPE_VERSION decision, not a pin bump.")
               raise SystemExit(1)
 
           if (url, sha, built) == (cur_url, cur_sha, cur_built):
