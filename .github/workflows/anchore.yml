@@ -83,6 +83,7 @@ jobs:
         {
           echo "### Grype database"
           echo ""
+          echo "- grype: $GRYPE_VERSION"
           echo "- pinned build: $GRYPE_DB_BUILT"
           echo "- age: ${age_days} days (grype rejects anything older than 30 days)"
         } >> "$GITHUB_STEP_SUMMARY"
