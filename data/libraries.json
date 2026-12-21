@@ -43840,5 +43840,65 @@
     "name": "citylearn",
     "repo": "AmmarBasha2011/apl-citylearn",
     "title": "مكتبة citylearn للغة APL"
+  },
+  {
+    "name": "george",
+    "repo": "AmmarBasha2011/apl-george",
+    "title": "مكتبة george للغة APL"
+  },
+  {
+    "name": "dagster_wandb",
+    "repo": "AmmarBasha2011/apl-dagster_wandb",
+    "title": "مكتبة dagster_wandb للغة APL"
+  },
+  {
+    "name": "enterprise_gateway",
+    "repo": "AmmarBasha2011/apl-enterprise_gateway",
+    "title": "مكتبة enterprise_gateway للغة APL"
+  },
+  {
+    "name": "shardx",
+    "repo": "AmmarBasha2011/apl-shardx",
+    "title": "مكتبة shardx للغة APL"
+  },
+  {
+    "name": "dagster_looker",
+    "repo": "AmmarBasha2011/apl-dagster_looker",
+    "title": "مكتبة dagster_looker للغة APL"
+  },
+  {
+    "name": "checkbox",
+    "repo": "AmmarBasha2011/apl-checkbox",
+    "title": "مكتبة checkbox للغة APL"
+  },
+  {
+    "name": "freezerclient",
+    "repo": "AmmarBasha2011/apl-freezerclient",
+    "title": "مكتبة freezerclient للغة APL"
+  },
+  {
+    "name": "imap_data_access",
+    "repo": "AmmarBasha2011/apl-imap_data_access",
+    "title": "مكتبة imap_data_access للغة APL"
+  },
+  {
+    "name": "pymediaroom",
+    "repo": "AmmarBasha2011/apl-pymediaroom",
+    "title": "مكتبة pymediaroom للغة APL"
+  },
+  {
+    "name": "ipythonblocks",
+    "repo": "AmmarBasha2011/apl-ipythonblocks",
+    "title": "مكتبة ipythonblocks للغة APL"
+  },
+  {
+    "name": "qalprit",
+    "repo": "AmmarBasha2011/apl-qalprit",
+    "title": "مكتبة qalprit للغة APL"
+  },
+  {
+    "name": "d2to1",
+    "repo": "AmmarBasha2011/apl-d2to1",
+    "title": "مكتبة d2to1 للغة APL"
   }
 ]
