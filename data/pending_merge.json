@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T20:35:45Z",
+ "generated_at": "2026-12-21T20:36:09Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -37,6 +37,12 @@
    "repo": "AmmarBasha2011/apl-nlup",
    "title": "مكتبة nlup للغة APL",
    "row": 940
+  },
+  {
+   "name": "matlab_proxy",
+   "repo": "AmmarBasha2011/apl-matlab_proxy",
+   "title": "مكتبة matlab_proxy للغة APL",
+   "row": 941
   }
  ]
 }
