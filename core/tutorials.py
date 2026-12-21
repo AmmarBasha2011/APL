@@ -168,9 +168,16 @@ def compare(expected, output):
     return True, 0, "", ""
 
 
-def check_lesson(path):
-    """نتايج أمثلة درس واحد، من غير أي كتابة في الملف."""
-    text = Path(path).read_text(encoding="utf-8")
+def check_lesson(number):
+    """نتايج أمثلة درس واحد، من غير أي كتابة في الملف.
+
+    بتيجي برقم الدرس مش بمسار: المسار بيتحدد جوه من مجلد الدروس، فالأداة
+    مابتقراش ملف بره الدروس حتى لو حد بعتلها مسار.
+    """
+    path = dict(lesson_paths()).get(int(number))
+    if path is None:
+        raise KeyError('الدرس %s مش موجود' % number)
+    text = path.read_text(encoding="utf-8")
     results = []
     for example in parse(text):
         output, _ = run_code(example.code)
@@ -190,8 +197,8 @@ def run_lessons(numbers=None):
         wanted = {int(number) for number in numbers}
         picked = [(number, path) for number, path in picked if number in wanted]
     report = []
-    for number, path in picked:
-        report.append((number, check_lesson(path)))
+    for number, _path in picked:
+        report.append((number, check_lesson(number)))
     return report
 
 

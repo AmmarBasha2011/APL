@@ -77,10 +77,10 @@ check("علامات الاتجاه مش بتعمل فرق", tutorials.compare("�
 paths = dict(tutorials.lesson_paths())
 check("الدروس المكتوبة موجودة", bool(paths), paths)
 if paths:
-    first = paths[min(paths)]
-    before = hashlib.sha256(first.read_bytes()).hexdigest()
+    first = min(paths)
+    before = hashlib.sha256(paths[first].read_bytes()).hexdigest()
     results = tutorials.check_lesson(first)
-    after = hashlib.sha256(first.read_bytes()).hexdigest()
+    after = hashlib.sha256(paths[first].read_bytes()).hexdigest()
     check("الدرس الأول فيه أمثلة", len(results) >= 1, len(results))
     check("أمثلة الدرس الأول كلها عدّت", all(result.ok for result in results),
           [result.describe(1) for result in results if not result.ok])
@@ -102,7 +102,7 @@ done = subprocess.run([sys.executable, str(ROOT / "apl.py"), "درس", "شغّل
 check("درس مش موجود بيقول كده", done.returncode != 0 and "مش موجود" in done.stdout + done.stderr,
       (done.returncode, (done.stdout + done.stderr)[-300:]))
 
-if failures:
+if failures != 0:
     print("\n%d فشل" % failures)
     raise SystemExit(1)
 print("\nكله نجح")
