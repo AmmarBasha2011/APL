@@ -35,7 +35,9 @@ if sys.argv[1] == 'open':
         oldc = re.search(r'مكتباتنا المنشورة: (\d+) مكتبة', fh.read()).group(1)
     assert int(oldc) == old, (oldc, old)  # nosec B101
     sh(f"sed -i 's/{oldc}/{len(d)}/g' core/library_quality.py core/store_page.py README.md editors/lsp/README.md")
-    for f in ('refresh_library_words', 'build_grammar', 'check_libraries', 'build_playground'): print(f, sh(f'python3 tools/{f}.py', 110).splitlines()[-1:])
+    # build_doc_facts first: adding rows changes the library count the docs carry, and a
+    # merge that leaves the docs behind fails its own coverage test.
+    for f in ('build_doc_facts', 'refresh_library_words', 'build_grammar', 'check_libraries', 'build_playground'): print(f, sh(f'python3 tools/{f}.py', 110).splitlines()[-1:])
     print(sh('git -c user.email=ammarbasha2011@users.noreply.github.com -c user.name=AmmarBasha2011 commit -qam "Add %d Arabized libraries, wave 3 (catalog %d)"' % (len(add), len(d))))
     print('added', len(add), 'catalog', len(d), 'names', [r['name'] for r in add][:3], '...')
     with open(os.path.expanduser('~/w3/pending.json'), 'w') as fh:

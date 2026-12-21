@@ -1,0 +1,89 @@
+name: Catalog merge open
+
+# The merge lane used to depend on an agent waking up: nothing in this repository opened a
+# catalog merge PR on a clock, so a missed wake left published rows sitting for hours. This
+# opens it on APL's scheduler, which demonstrably fires.
+#
+# Why the rows come from data/pending_merge.json and not from the queue itself: the queue is
+# in a private repository, and this repository is public. Putting a personal token into its
+# Actions secrets would put every workflow here behind that token, to read one file. So the
+# flipper writes that file in the same commit as every flip, and this workflow refuses to
+# act on a file older than the last merge. Do not "fix" this by adding a token.
+#
+# Opening is automatic. Merging is not: a person or a lane merges on green, and
+# catalog-merge-stall.yml is the backstop when this workflow itself breaks.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: catalog-merge-open
+  cancel-in-progress: false
+
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: open the merge when it is due
+        id: open
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APL_DIR: ${{ github.workspace }}
+        run: |
+          set +e
+          python3 tools/open_merge_pr.py | tee /tmp/open.txt
+          CODE=${PIPESTATUS[0]}
+          set -e
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          exit $CODE
+
+      - name: say it where a person will see it
+        if: steps.open.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          {
+            echo "The scheduled merge opener could not act at $(date -u +%FT%TZ)."
+            echo
+            echo '```'
+            cat /tmp/open.txt
+            echo '```'
+            echo
+            echo "Exit 2 means the published-row file could not be trusted: it is older than the last merge, or missing. The flipper writes it in the same commit as every flip, so a stale file means the flip side is broken, not the opener."
+          } > /tmp/issue.md
+          NUM=$(gh issue list --state open --search 'in:title "Catalog merge opener blocked"' --json number --jq '.[0].number // empty')
+          if [ -z "$NUM" ]; then gh issue create --title "Catalog merge opener blocked" --body-file /tmp/issue.md
+          else gh issue comment "$NUM" --body-file /tmp/issue.md; fi
+
+      - name: clear the alarm when it works again
+        if: steps.open.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          NUM=$(gh issue list --state open --search 'in:title "Catalog merge opener blocked"' --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then gh issue close "$NUM" --comment "Working again: $(cat /tmp/open.txt)"; fi
+
+      - name: fail the run when the opener could not act
+        if: steps.open.outputs.code != '0'
+        run: |
+          cat /tmp/open.txt
+          echo "::error::merge opener exit ${{ steps.open.outputs.code }}"
+          exit 1
