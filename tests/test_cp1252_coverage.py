@@ -47,6 +47,7 @@ COVERS = {
     "build_pages_site": "موقع الصفحات على cp1252",
     "build_playground": "الـplayground على cp1252",
     "build_tutorials": "الدروس على cp1252",
+    "build_tutorial_manifest": "مانيفست الدروس على cp1252",
     "build_program": "بناء برنامج على cp1252",
     "build_search_page": "صفحة البحث على cp1252",
     "build_word_index": "فهرس الكلمات على cp1252",
