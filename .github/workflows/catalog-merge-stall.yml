@@ -1,0 +1,87 @@
+name: Catalog merge stall
+
+# A merge that should have fired and did not is a defect, and it fails here instead of
+# waiting for someone's read to notice hours later. This runs on APL's scheduler because
+# APL's scheduled workflows demonstrably fire, and it reads the catalog state rather than
+# living in the repository it watches.
+#   late fire   due 3 h ago and nothing opened
+#   sat         a merge-* branch ahead of main for more than 1 h
+#   stall       the catalog has not moved for 4 h
+# The queue-side view (rows waiting, by repo pointer) stays in oss-pool: pypi/merge_watch.py.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      simulate_defect:
+        description: 'Prove the alarm end to end: shift now by 6 h so the check must fail'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: catalog-merge-stall
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: check the catalog clock
+        id: gate
+        continue-on-error: true
+        run: |
+          set +e
+          NOWARG=""
+          if [ "${{ inputs.simulate_defect }}" = "true" ]; then
+            NOWARG="--now $(date -u -d '+6 hours' +%Y-%m-%dT%H:%M:%SZ)"
+            echo "simulate_defect: checking at $NOWARG"
+          fi
+          python3 tools/check_merge_stall.py $NOWARG | tee /tmp/gate.txt
+          CODE=${PIPESTATUS[0]}
+          set -e
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          exit $CODE
+
+      - name: say it where a person will see it
+        if: steps.gate.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          {
+            echo "The scheduled merge check failed at $(date -u +%FT%TZ)."
+            echo
+            echo '```'
+            cat /tmp/gate.txt
+            echo '```'
+            echo
+            echo "Rule: a merge that should have fired and did not is a defect. The check is tools/check_merge_stall.py, every 30 minutes. This issue closes itself on the next healthy run."
+          } > /tmp/issue.md
+          NUM=$(gh issue list --state open --search 'in:title "Catalog merge overdue"' --json number --jq '.[0].number // empty')
+          if [ -z "$NUM" ]; then gh issue create --title "Catalog merge overdue" --body-file /tmp/issue.md
+          else gh issue comment "$NUM" --body-file /tmp/issue.md; fi
+
+      - name: clear the alarm when healthy again
+        if: steps.gate.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          NUM=$(gh issue list --state open --search 'in:title "Catalog merge overdue"' --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then gh issue close "$NUM" --comment "Healthy again: $(cat /tmp/gate.txt)"; fi
+
+      - name: fail the run on a defect or on cannot-tell
+        if: steps.gate.outputs.code != '0'
+        run: |
+          cat /tmp/gate.txt
+          echo "::error::merge check exit ${{ steps.gate.outputs.code }}"
+          exit 1
