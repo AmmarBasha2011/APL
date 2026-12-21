@@ -1,37 +1,7 @@
 {
- "generated_at": "2026-12-21T17:40:46Z",
+ "generated_at": "2026-12-21T18:49:35Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
-  {
-   "name": "aliyunsdkelasticsearch",
-   "repo": "AmmarBasha2011/apl-aliyunsdkelasticsearch",
-   "title": "مكتبة aliyunsdkelasticsearch للغة APL",
-   "row": 928
-  },
-  {
-   "name": "uvarint",
-   "repo": "AmmarBasha2011/apl-uvarint",
-   "title": "مكتبة uvarint للغة APL",
-   "row": 929
-  },
-  {
-   "name": "eggp",
-   "repo": "AmmarBasha2011/apl-eggp",
-   "title": "مكتبة eggp للغة APL",
-   "row": 930
-  },
-  {
-   "name": "pigeonhole",
-   "repo": "AmmarBasha2011/apl-pigeonhole",
-   "title": "مكتبة pigeonhole للغة APL",
-   "row": 931
-  },
-  {
-   "name": "pythinkingcleaner",
-   "repo": "AmmarBasha2011/apl-pythinkingcleaner",
-   "title": "مكتبة pythinkingcleaner للغة APL",
-   "row": 932
-  },
   {
    "name": "ailu",
    "repo": "AmmarBasha2011/apl-ailu",
