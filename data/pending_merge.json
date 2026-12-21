@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T23:37:17Z",
+ "generated_at": "2026-12-21T23:37:41Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -49,6 +49,12 @@
    "repo": "AmmarBasha2011/apl-cdk_glue_iceberg_table",
    "title": "مكتبة cdk_glue_iceberg_table للغة APL",
    "row": 946
+  },
+  {
+   "name": "trolley",
+   "repo": "AmmarBasha2011/apl-trolley",
+   "title": "مكتبة trolley للغة APL",
+   "row": 947
   }
  ]
 }
