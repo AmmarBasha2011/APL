@@ -31,13 +31,19 @@ if sys.argv[1] == 'open':
     with open(A + '/data/libraries.json', 'w', encoding='utf-8') as fh:
         json.dump(d, fh, ensure_ascii=False, indent=2)
         fh.write('\n')
+    # The count moved behind <!--عدد_المكتبات--> markers when the docs started generating it,
+    # so the old literal no longer exists and this script crashed on its first automatic run.
+    # Read the marker here, and let build_doc_facts write the new number everywhere after.
     with open(A + '/README.md', encoding='utf-8') as fh:
-        oldc = re.search(r'مكتباتنا المنشورة: (\d+) مكتبة', fh.read()).group(1)
+        m = re.search(r'<!--عدد_المكتبات-->(\d+)<!--/عدد_المكتبات-->', fh.read())
+    assert m, 'README.md carries no عدد_المكتبات marker'
+    oldc = m.group(1)
     assert int(oldc) == old, (oldc, old)  # nosec B101
-    sh(f"sed -i 's/{oldc}/{len(d)}/g' core/library_quality.py core/store_page.py README.md editors/lsp/README.md")
     # build_doc_facts first: adding rows changes the library count the docs carry, and a
     # merge that leaves the docs behind fails its own coverage test.
-    for f in ('build_doc_facts', 'refresh_library_words', 'build_grammar', 'check_libraries', 'build_playground'): print(f, sh(f'python3 tools/{f}.py', 110).splitlines()[-1:])
+    # 110 s was enough for a handful of libraries; the word refresh reads every library in the
+    # catalog, so it gets its own budget rather than failing a merge on the clock.
+    for f in ('build_doc_facts', 'refresh_library_words', 'build_grammar', 'check_libraries', 'build_playground'): print(f, sh(f'python3 tools/{f}.py', 900).splitlines()[-1:])
     print(sh('git -c user.email=ammarbasha2011@users.noreply.github.com -c user.name=AmmarBasha2011 commit -qam "Add %d Arabized libraries, wave 3 (catalog %d)"' % (len(add), len(d))))
     print('added', len(add), 'catalog', len(d), 'names', [r['name'] for r in add][:3], '...')
     with open(os.path.expanduser('~/w3/pending.json'), 'w') as fh:
