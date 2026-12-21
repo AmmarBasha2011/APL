@@ -88,6 +88,24 @@ def table_words(source: str) -> set[str]:
     return words
 
 
+def _funcs_names(repo: str, name: str) -> list[str]:
+    """The funcs file names to try for one library.
+
+    The catalog is keyed by MODULE name while the repo and its funcs file are
+    named after the DISTRIBUTION: catalog name `rpds` lives in repo
+    `apl-rpds_py` as `rpds_py_funcs.py`, and `quicksect` lives in
+    `apl-quicksectx` as `quicksectx_funcs.py`. Looking only for
+    `<module>_funcs.py` read 30 libraries as having no words at all.
+    """
+    tail = repo.rstrip("/").split("/")[-1]
+    if tail.startswith("apl-"):
+        tail = tail[len("apl-"):]
+    names = [name + "_funcs.py"]
+    if tail and tail != name:
+        names.append(tail + "_funcs.py")
+    return names
+
+
 def fetch(repo: str, name: str) -> tuple[str, set[str]]:
     """("ok", words), ("missing", set()) or ("error", set()) for one library.
 
@@ -99,25 +117,26 @@ def fetch(repo: str, name: str) -> tuple[str, set[str]]:
     from the map, so the caller refuses to write on it.
     """
     missing = False
-    for branch in ("main", "master"):
-        url = RAW.format(repo=repo, branch=branch, name=name)
-        for attempt in range(3):
-            try:
-                with urllib.request.urlopen(url, timeout=20) as response:
-                    return "ok", table_words(response.read().decode("utf-8", "replace"))
-            except urllib.error.HTTPError as error:
-                if error.code == 404:
-                    missing = True
-                    break
-                if error.code in (403, 429) or error.code >= 500:
+    for filename in _funcs_names(repo, name):
+        for branch in ("main", "master"):
+            url = RAW.format(repo=repo, branch=branch, name=filename[: -len("_funcs.py")])
+            for attempt in range(3):
+                try:
+                    with urllib.request.urlopen(url, timeout=20) as response:
+                        return "ok", table_words(response.read().decode("utf-8", "replace"))
+                except urllib.error.HTTPError as error:
+                    if error.code == 404:
+                        missing = True
+                        break
+                    if error.code in (403, 429) or error.code >= 500:
+                        import time
+                        time.sleep(2 * (attempt + 1))
+                        continue
+                    return "error", set()
+                except (urllib.error.URLError, TimeoutError, OSError):
                     import time
                     time.sleep(2 * (attempt + 1))
                     continue
-                return "error", set()
-            except (urllib.error.URLError, TimeoutError, OSError):
-                import time
-                time.sleep(2 * (attempt + 1))
-                continue
     return ("missing" if missing else "error"), set()
 
 
@@ -246,6 +265,7 @@ def main(argv: list[str]) -> int:
     from datetime import datetime, timezone
     SCAN.write_text(json.dumps({"libraries_read": len(provided),
                                 "libraries_without_file": len(missing),
+                                "without_file": sorted(missing),
                                 "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
                                ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"wrote {WORDS.relative_to(ROOT)} and {SOURCES.relative_to(ROOT)}")
