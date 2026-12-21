@@ -18,8 +18,11 @@ env:
   GRYPE_VERSION: v0.122.1
   # قاعدة البيانات المثبتة: v6.1.10 مبنية 2026-12-16T06:19:50Z.
   # حدّثها بقرار واعٍ (وشوف الفرق في النتائج)، مش كل رن.
-  # قاعدة البيانات بتبقى صالحة 5 أيام من تاريخ البناء، فالتثبيت ده بيحتاج
-  # تحديث قبل 2026-12-21T06:19:50Z وإلا البوابة هتفشل قبل ما تفحص حاجة.
+  # grype بيرفض أي قاعدة أقدم من 120 ساعة (5 أيام) بشكل افتراضي، وده كان
+  # بيخلّي البوابة تحمرّ يوم 21 ديسمبر قبل ما تفحص أي حاجة — حمرة مالهاش علاقة
+  # بثغرة. رفعنا السقف لـ30 يوم: التثبيت بيفضل هو اللي بيشتغل، والتقادم بيظهر
+  # كتحذير في الملخص، والفشل الحقيقي بيفضل على الثغرة بس.
+  GRYPE_DB_MAX_ALLOWED_BUILT_AGE: "720h"
   # التحديث الدوري بيعمله .github/workflows/grype-db-refresh.yml، والدمج لسه بإيد إنسان.
   GRYPE_DB_URL: "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-16T00:22:14Z_1797401990.tar.zst"
   GRYPE_DB_SHA256: "b652f900ed9d0be778d34dd788c8fbb4f0f4930feb44163492fee811181e3170"
@@ -41,15 +44,51 @@ jobs:
     - name: Install grype (pinned)
       run: curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin "$GRYPE_VERSION"
 
+    # كل فشل هنا بيقول نوعه في العنوان، عشان حمرة main تفرّق بين "مش قادر
+    # أنزّل القاعدة" و"القاعدة مش هي المثبتة" و"في ثغرة".
     - name: Download the pinned database and record it
       run: |
-        curl -sSfL -o /tmp/grype-db.tar.zst "$GRYPE_DB_URL"
-        echo "$GRYPE_DB_SHA256  /tmp/grype-db.tar.zst" | sha256sum -c -
+        set -uo pipefail
+
+        if ! curl -sSfL --retry 3 --retry-delay 5 -o /tmp/grype-db.tar.zst "$GRYPE_DB_URL"; then
+          echo "::error title=Pinned database download failed::could not fetch the pinned database from the vendor mirror after 3 tries. This is a mirror or network problem, not a finding; nothing was scanned."
+          exit 1
+        fi
+
+        if ! echo "$GRYPE_DB_SHA256  /tmp/grype-db.tar.zst" | sha256sum -c -; then
+          echo "::error title=Pinned database checksum mismatch::the downloaded file does not match GRYPE_DB_SHA256. Not scanning with it; check the mirror and the pin."
+          exit 1
+        fi
+
         grype db import /tmp/grype-db.tar.zst
-        grype db status
+
+        if ! status="$(grype db status 2>&1)"; then
+          echo "$status"
+          echo "::error title=Pinned database rejected::grype refused the pinned database. If the message is about its age, the pin is older than 30 days and the refresh PR needs merging."
+          exit 1
+        fi
+        echo "$status"
+
         # البوابة لازم تشتغل على نفس القاعدة كل مرة، وإلا النتيجة مش قابلة للتكرار.
-        grype db status | grep -q "Built:     $GRYPE_DB_BUILT" || {
-          echo "::error::the vulnerability database is not the pinned build $GRYPE_DB_BUILT"; grype db status; exit 1; }
+        if ! grep -qE "Built: +$GRYPE_DB_BUILT" <<< "$status"; then
+          echo "::error title=Wrong database build::the imported database is not the pinned build $GRYPE_DB_BUILT"
+          exit 1
+        fi
+
+        age_days=$(( ( $(date -u +%s) - $(date -u -d "$GRYPE_DB_BUILT" +%s) ) / 86400 ))
+        {
+          echo "### Grype database"
+          echo ""
+          echo "- pinned build: $GRYPE_DB_BUILT"
+          echo "- age: ${age_days} days (grype rejects anything older than 30 days)"
+        } >> "$GITHUB_STEP_SUMMARY"
+
+        if [ "$age_days" -ge 30 ]; then
+          echo "::error title=Pinned database is stale::${age_days} days old, past the 30-day limit. Merge the refresh PR from grype-db-refresh.yml."
+          exit 1
+        elif [ "$age_days" -ge 7 ]; then
+          echo "::warning title=Pinned database is ${age_days} days old::the scan still runs against the pin, but it is drifting. The weekly refresh proposes a bump."
+        fi
 
     - name: Scan and write SARIF (fixable only)
       run: grype -o sarif --only-fixed localbuild/testimage:latest > grype.sarif || true
