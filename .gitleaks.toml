@@ -1,0 +1,29 @@
+# جداول الكلمات المولّدة بتسمّي مفاتيح curses زي KEY_A1، والقيمة مسار استيراد
+# بايثون (curses.KEY_A1)، وregistry.json فيه جداول توكنز بترميز base64.
+# gitleaks بيقرا الاسم اللي فيه KEY كأنه مفتاح سرّي، والتنبيه بيرجع كل أسبوع من
+# الـcommits اللي الجداول دخلت فيها، مش من الكود الحالي.
+#
+# كل استثناء هنا على القاعدة نفسها وبشرطين مع بعض (condition = "AND"): المسار
+# المولّد، وشكل القيمة. مفيش استثناء على المسار لوحده: مفتاح حقيقي جوه الجدول
+# شكله مش مسار استيراد ولا base64، فبيفضل يتنشر. الاختبار اللي بيثبت ده في وصف
+# الـPR.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "generated library tables: the value is a Python import path"
+condition = "AND"
+paths = [
+  '''^core/libraries/stdfull_funcs\.py$''',
+  '''^core/libraries/datadeep_funcs\.py$''',
+]
+regexes = ['''^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)+$''']
+
+[[rules.allowlists]]
+description = "generated registry: token tables are base64 blobs"
+condition = "AND"
+paths = ['''^core/libraries/registry\.json$''']
+regexes = ['''^[A-Za-z0-9+/]{16,}={0,2}$''']
