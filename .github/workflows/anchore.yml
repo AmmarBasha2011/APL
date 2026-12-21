@@ -16,7 +16,7 @@ permissions:
 
 env:
   GRYPE_VERSION: v0.122.1
-  # قاعدة البيانات المثبتة: v6.1.10 مبنية 2026-12-16T06:19:50Z.
+  # قاعدة البيانات المثبتة: v6.1.11 مبنية 2026-12-21T06:26:26Z.
   # حدّثها بقرار واعٍ (وشوف الفرق في النتائج)، مش كل رن.
   # grype بيرفض أي قاعدة أقدم من 120 ساعة (5 أيام) بشكل افتراضي، وده كان
   # بيخلّي البوابة تحمرّ يوم 21 ديسمبر قبل ما تفحص أي حاجة — حمرة مالهاش علاقة
@@ -28,9 +28,9 @@ env:
   # قافلينه، فالتحديث ليه طريق واحد بس: grype-db-refresh.yml.
   GRYPE_DB_AUTO_UPDATE: "false"
   # التحديث الدوري بيعمله .github/workflows/grype-db-refresh.yml، والدمج لسه بإيد إنسان.
-  GRYPE_DB_URL: "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-16T00:22:14Z_1797401990.tar.zst"
-  GRYPE_DB_SHA256: "b652f900ed9d0be778d34dd788c8fbb4f0f4930feb44163492fee811181e3170"
-  GRYPE_DB_BUILT: "2026-12-16T06:19:50Z"
+  GRYPE_DB_URL: "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2026-12-21T00:21:05Z_1797834386.tar.zst"
+  GRYPE_DB_SHA256: "c764ad6126cd795ff56473ebb9cfcf6dfcd7ba91ddd48ac04a0eefd5dce322f5"
+  GRYPE_DB_BUILT: "2026-12-21T06:26:26Z"
 
 jobs:
   Anchore-Build-Scan:
