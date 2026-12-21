@@ -29,7 +29,10 @@ env:
   GRYPE_DB_AUTO_UPDATE: "false"
   # التحديث الدوري بيعمله .github/workflows/grype-db-refresh.yml، والدمج لسه بإيد إنسان.
   GRYPE_DB_URL: "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2026-12-21T00:21:05Z_1797834386.tar.zst"
-  GRYPE_DB_SHA256: "c764ad6126cd795ff56473ebb9cfcf6dfcd7ba91ddd48ac04a0eefd5dce322f5"
+  # البصمة دي checksum معلن على موقع الشركة، مش سر. DevSkim بيقرا الـhex
+  # كأنه مفتاح (DS173237)، وكل تحديث للقاعدة بيعمل تنبيه جديد يتقفل يدوي؛
+  # التثبيط هنا على السطر ده لوحده عشان يفضل قرار مقروء في مكانه.
+  GRYPE_DB_SHA256: "c764ad6126cd795ff56473ebb9cfcf6dfcd7ba91ddd48ac04a0eefd5dce322f5" # devskim: ignore DS173237
   GRYPE_DB_BUILT: "2026-12-21T06:26:26Z"
 
 jobs:
