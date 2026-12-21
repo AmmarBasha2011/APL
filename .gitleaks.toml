@@ -27,3 +27,9 @@ description = "generated registry: token tables are base64 blobs"
 condition = "AND"
 paths = ['''^core/libraries/registry\.json$''']
 regexes = ['''^[A-Za-z0-9+/]{16,}={0,2}$''']
+
+[[rules.allowlists]]
+description = "generated word scan: the value is a library name, a bare lowercase identifier"
+condition = "AND"
+paths = ['''^data/library_word_scan\.json$''']
+regexes = ['''^[a-z0-9_]+$''']

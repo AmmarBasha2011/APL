@@ -43900,5 +43900,30 @@
     "name": "d2to1",
     "repo": "AmmarBasha2011/apl-d2to1",
     "title": "مكتبة d2to1 للغة APL"
+  },
+  {
+    "name": "aliyunsdkelasticsearch",
+    "repo": "AmmarBasha2011/apl-aliyunsdkelasticsearch",
+    "title": "مكتبة aliyunsdkelasticsearch للغة APL"
+  },
+  {
+    "name": "uvarint",
+    "repo": "AmmarBasha2011/apl-uvarint",
+    "title": "مكتبة uvarint للغة APL"
+  },
+  {
+    "name": "eggp",
+    "repo": "AmmarBasha2011/apl-eggp",
+    "title": "مكتبة eggp للغة APL"
+  },
+  {
+    "name": "pigeonhole",
+    "repo": "AmmarBasha2011/apl-pigeonhole",
+    "title": "مكتبة pigeonhole للغة APL"
+  },
+  {
+    "name": "pythinkingcleaner",
+    "repo": "AmmarBasha2011/apl-pythinkingcleaner",
+    "title": "مكتبة pythinkingcleaner للغة APL"
   }
 ]
