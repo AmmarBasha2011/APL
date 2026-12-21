@@ -15,7 +15,11 @@ permissions:
   contents: read
 
 env:
+  # نسخة grype والبصمة بتاعتها جنب بعض عن قصد: اللي بيرفع النسخة لازم يرفع
+  # البصمة معاها، وإلا الفحص بيفشل بعنوان واضح بدل ما يثق في أي حاجة وصلت.
+  # البصمة من grype_0.122.1_checksums.txt المنشور مع الإصدار.
   GRYPE_VERSION: v0.122.1
+  GRYPE_SHA256: "f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538" # devskim: ignore DS173237
   # قاعدة البيانات المثبتة: v6.1.11 مبنية 2026-12-21T06:26:26Z.
   # حدّثها بقرار واعٍ (وشوف الفرق في النتائج)، مش كل رن.
   # grype بيرفض أي قاعدة أقدم من 120 ساعة (5 أيام) بشكل افتراضي، وده كان
@@ -48,8 +52,32 @@ jobs:
     - name: Build the Docker image
       run: docker build --pull . --file Dockerfile --tag localbuild/testimage:latest
 
-    - name: Install grype (pinned)
-      run: curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin "$GRYPE_VERSION"
+    # التحميل من صفحة الإصدار نفسه بالنسخة المثبتة، والبصمة بتتحقق قبل أي تشغيل.
+    # مفيش fallback على install.sh ولا على curl لو البصمة ناقصة: الأول إننا نوقف
+    # بعنوان واضح أحسن من إننا نشغّل حاجة مش متحقق منها.
+    - name: Install grype (pinned release + checksum)
+      run: |
+        set -uo pipefail
+
+        if [ -z "${GRYPE_SHA256:-}" ]; then
+          echo "::error title=grype checksum missing::GRYPE_SHA256 is empty, so the download cannot be verified. Set it next to GRYPE_VERSION; there is no unverified fallback."
+          exit 1
+        fi
+
+        url="https://github.com/anchore/grype/releases/download/${GRYPE_VERSION}/grype_${GRYPE_VERSION#v}_linux_amd64.tar.gz"
+        if ! curl -sSfL --retry 3 --retry-delay 5 -o /tmp/grype.tar.gz "$url"; then
+          echo "::error title=grype release download failed::could not fetch ${url} after 3 tries. This is a network or release-asset problem, not a finding; nothing was scanned."
+          exit 1
+        fi
+
+        if ! echo "$GRYPE_SHA256  /tmp/grype.tar.gz" | sha256sum -c -; then
+          echo "::error title=grype checksum mismatch::the downloaded archive does not match GRYPE_SHA256. GRYPE_VERSION and GRYPE_SHA256 have to be bumped together; nothing was installed."
+          exit 1
+        fi
+
+        tar -xzf /tmp/grype.tar.gz -C /tmp grype
+        install -m 0755 /tmp/grype /usr/local/bin/grype
+        grype version
 
     # كل فشل هنا بيقول نوعه في العنوان، عشان حمرة main تفرّق بين "مش قادر
     # أنزّل القاعدة" و"القاعدة مش هي المثبتة" و"في ثغرة".
