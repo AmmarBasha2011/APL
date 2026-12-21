@@ -196,7 +196,22 @@ def main() -> int:
             check("pip فشل = كود خروج 1", code == 1, out[-500:])
             check("pip فشل = بيقول الحزم لسه ناقصة", "لسه ناقصة" in out, out[-500:])
 
-    # 10. اسم مش موجود، واسم سليم مطلوب بالاسم.
+    # 10. بيان المكتبة بيشاور على ملف بره مجلدها: مابيتفتحش.
+    with tempfile.TemporaryDirectory(prefix="apl-repair-") as work:
+        work = Path(work)
+        source = make_source(work)
+        run(work, "مكتبة", "تحميل", str(source))
+        # البيان المثبّت بيتعدّل لملف بره المجلد، والملف ده موجود فعلًا جانب المجلد.
+        (work / "libs" / "evil.py").write_text("EVIL = 1\n", encoding="utf-8")
+        installed_manifest = work / "libs" / "mylib" / "apl-library.json"
+        installed_manifest.write_text(json.dumps({
+            "name": "mylib", "version": "1.0.0", "entry": "../evil.py",
+        }, ensure_ascii=False), encoding="utf-8")
+        code, out = run(work, "مكتبة", "صلّح")
+        check("بيان بيشاور بره المجلد = مابيتفتحش", "evil.py" in out and "مش موجود" in out,
+              out[-500:])
+
+    # 11. اسم مش موجود، واسم سليم مطلوب بالاسم.
     with tempfile.TemporaryDirectory(prefix="apl-repair-") as work:
         work = Path(work)
         code, out = run(work, "مكتبة", "صلّح", "ghost")

@@ -87,17 +87,22 @@ def problems(folder, name=None):
         found.append('مفيش apl-library.json (المكتبة ناقصة أو الملف اتشال)')
         return found, True, []
     entry = entry_name(name, meta)
-    path = folder / entry
-    if not path.is_file():
+    from core import cli
+    # المسار اللي بنقراه جايب من محتوى المجلد نفسه (glob) مش من نص البيان:
+    # البيان دخل خارجي، وبنستخدمه للمطابقة بس. ملف بره المجلد أو اسم فيه مسار
+    # مش هيتطابق مع أي ملف في القائمة، فبيتقال إنه مش موجود بدل ما يتفتح.
+    present = sorted(item for item in folder.glob('*.py')
+                     if item.is_file() and not item.is_symlink())
+    entry_path = next((item for item in present if item.name == entry), None)
+    if entry_path is None:
         found.append(f'ملف المكتبة {entry} مش موجود')
     else:
         try:
-            compile(path.read_text(encoding='utf-8'), str(path), 'exec')
+            compile(entry_path.read_text(encoding='utf-8'), str(entry_path), 'exec')
         except SyntaxError as error:
             found.append(f'كود المكتبة فيه خطأ صياغة في {entry} سطر {error.lineno}: {error.msg}')
         except OSError as error:
             found.append(f'مش قادر أقرا {entry}: {error}')
-    from core import cli
     requires = meta.get('requires') or []
     missing = []
     if isinstance(requires, list) and requires and not cli._deps_present(requires):
