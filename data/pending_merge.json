@@ -1,0 +1,228 @@
+{
+ "generated_at": "2026-12-21T17:40:27Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
+  {
+   "name": "rpds_py",
+   "repo": "AmmarBasha2011/apl-rpds_py",
+   "title": "مكتبة rpds للغة APL",
+   "row": 326
+  },
+  {
+   "name": "pytidylib",
+   "repo": "AmmarBasha2011/apl-pytidylib",
+   "title": "مكتبة tidylib للغة APL",
+   "row": 343
+  },
+  {
+   "name": "sumologic_sdk",
+   "repo": "AmmarBasha2011/apl-sumologic_sdk",
+   "title": "مكتبة sumologic للغة APL",
+   "row": 347
+  },
+  {
+   "name": "ai_dynamo",
+   "repo": "AmmarBasha2011/apl-ai_dynamo",
+   "title": "مكتبة dynamo للغة APL",
+   "row": 351
+  },
+  {
+   "name": "idaes_pse",
+   "repo": "AmmarBasha2011/apl-idaes_pse",
+   "title": "مكتبة idaes للغة APL",
+   "row": 363
+  },
+  {
+   "name": "biscuit_python",
+   "repo": "AmmarBasha2011/apl-biscuit_python",
+   "title": "مكتبة biscuit_auth للغة APL",
+   "row": 366
+  },
+  {
+   "name": "quicksectx",
+   "repo": "AmmarBasha2011/apl-quicksectx",
+   "title": "مكتبة quicksect للغة APL",
+   "row": 371
+  },
+  {
+   "name": "python_pskc",
+   "repo": "AmmarBasha2011/apl-python_pskc",
+   "title": "مكتبة pskc للغة APL",
+   "row": 372
+  },
+  {
+   "name": "robotpy_wpimath",
+   "repo": "AmmarBasha2011/apl-robotpy_wpimath",
+   "title": "مكتبة wpimath للغة APL",
+   "row": 374
+  },
+  {
+   "name": "dex_python_sdk",
+   "repo": "AmmarBasha2011/apl-dex_python_sdk",
+   "title": "مكتبة dex للغة APL",
+   "row": 616
+  },
+  {
+   "name": "hf_doc_builder",
+   "repo": "AmmarBasha2011/apl-hf_doc_builder",
+   "title": "مكتبة doc_builder للغة APL",
+   "row": 618
+  },
+  {
+   "name": "sigma_cli",
+   "repo": "AmmarBasha2011/apl-sigma_cli",
+   "title": "مكتبة sigma للغة APL",
+   "row": 622
+  },
+  {
+   "name": "piper",
+   "repo": "AmmarBasha2011/apl-piper",
+   "title": "مكتبة pypiper للغة APL",
+   "row": 632
+  },
+  {
+   "name": "anaconda_client",
+   "repo": "AmmarBasha2011/apl-anaconda_client",
+   "title": "مكتبة binstar_client للغة APL",
+   "row": 638
+  },
+  {
+   "name": "vellum_ai",
+   "repo": "AmmarBasha2011/apl-vellum_ai",
+   "title": "مكتبة vellum للغة APL",
+   "row": 639
+  },
+  {
+   "name": "soundcloud_lib",
+   "repo": "AmmarBasha2011/apl-soundcloud_lib",
+   "title": "مكتبة sclib للغة APL",
+   "row": 641
+  },
+  {
+   "name": "plone_session",
+   "repo": "AmmarBasha2011/apl-plone_session",
+   "title": "مكتبة plone_session للغة APL",
+   "row": 647
+  },
+  {
+   "name": "erpbrasil_transmissao",
+   "repo": "AmmarBasha2011/apl-erpbrasil_transmissao",
+   "title": "مكتبة erpbrasil للغة APL",
+   "row": 660
+  },
+  {
+   "name": "z3c_relationfield",
+   "repo": "AmmarBasha2011/apl-z3c_relationfield",
+   "title": "مكتبة z3c للغة APL",
+   "row": 664
+  },
+  {
+   "name": "arcade_mcp",
+   "repo": "AmmarBasha2011/apl-arcade_mcp",
+   "title": "مكتبة arcade_cli للغة APL",
+   "row": 665
+  },
+  {
+   "name": "agent_governance_toolkit_core",
+   "repo": "AmmarBasha2011/apl-agent_governance_toolkit_core",
+   "title": "مكتبة agent_control_plane للغة APL",
+   "row": 668
+  },
+  {
+   "name": "py_datastruct",
+   "repo": "AmmarBasha2011/apl-py_datastruct",
+   "title": "مكتبة datastruct للغة APL",
+   "row": 675
+  },
+  {
+   "name": "google_metrax",
+   "repo": "AmmarBasha2011/apl-google_metrax",
+   "title": "مكتبة metrax للغة APL",
+   "row": 685
+  },
+  {
+   "name": "luzmo_sdk",
+   "repo": "AmmarBasha2011/apl-luzmo_sdk",
+   "title": "مكتبة luzmo للغة APL",
+   "row": 691
+  },
+  {
+   "name": "nonebot_adapter_onebot",
+   "repo": "AmmarBasha2011/apl-nonebot_adapter_onebot",
+   "title": "مكتبة nonebot للغة APL",
+   "row": 693
+  },
+  {
+   "name": "hermes_plugin_qdrant_memory",
+   "repo": "AmmarBasha2011/apl-hermes_plugin_qdrant_memory",
+   "title": "مكتبة hermes_plugin_qdrant_memory للغة APL",
+   "row": 708
+  },
+  {
+   "name": "iree_base_compiler",
+   "repo": "AmmarBasha2011/apl-iree_base_compiler",
+   "title": "مكتبة iree_base_compiler للغة APL",
+   "row": 714
+  },
+  {
+   "name": "kestrel_sovereign_sdk",
+   "repo": "AmmarBasha2011/apl-kestrel_sovereign_sdk",
+   "title": "مكتبة kestrel_sovereign_sdk للغة APL",
+   "row": 715
+  },
+  {
+   "name": "logmatic_python",
+   "repo": "AmmarBasha2011/apl-logmatic_python",
+   "title": "مكتبة logmatic_python للغة APL",
+   "row": 722
+  },
+  {
+   "name": "mangopay4_python_sdk",
+   "repo": "AmmarBasha2011/apl-mangopay4_python_sdk",
+   "title": "مكتبة mangopay4_python_sdk للغة APL",
+   "row": 724
+  },
+  {
+   "name": "aliyunsdkelasticsearch",
+   "repo": "AmmarBasha2011/apl-aliyunsdkelasticsearch",
+   "title": "مكتبة aliyunsdkelasticsearch للغة APL",
+   "row": 928
+  },
+  {
+   "name": "uvarint",
+   "repo": "AmmarBasha2011/apl-uvarint",
+   "title": "مكتبة uvarint للغة APL",
+   "row": 929
+  },
+  {
+   "name": "eggp",
+   "repo": "AmmarBasha2011/apl-eggp",
+   "title": "مكتبة eggp للغة APL",
+   "row": 930
+  },
+  {
+   "name": "pigeonhole",
+   "repo": "AmmarBasha2011/apl-pigeonhole",
+   "title": "مكتبة pigeonhole للغة APL",
+   "row": 931
+  },
+  {
+   "name": "pythinkingcleaner",
+   "repo": "AmmarBasha2011/apl-pythinkingcleaner",
+   "title": "مكتبة pythinkingcleaner للغة APL",
+   "row": 932
+  },
+  {
+   "name": "ailu",
+   "repo": "AmmarBasha2011/apl-ailu",
+   "title": "مكتبة ailu للغة APL",
+   "row": 934
+  },
+  {
+   "name": "marshmallow_objects",
+   "repo": "AmmarBasha2011/apl-marshmallow_objects",
+   "title": "مكتبة marshmallow_objects للغة APL",
+   "row": 935
+  }
+ ]
+}
