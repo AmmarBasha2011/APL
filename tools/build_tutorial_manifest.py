@@ -5,10 +5,14 @@
     python tools/build_tutorial_manifest.py --check         يفشل لو المانيفست قديم
     python tools/build_tutorial_manifest.py --lessons DIR   يقرا دروس من مجلد تاني
 
-المانيفست بيقول أنهي دروس وأنهي أمثلة موجودة بالظبط، وبصمة كل ملف وكل مثال.
-الاختبار في الريبو (tests/test_tutorial_manifest.py) بيقارن الدروس بالمانيفست
-عشان يلاحظ إن درس اتغيّر أو مثال اتشال من غير ما حد ياخد باله، وبيشغّل كل مثال
-على الناتج المكتوب في المانيفست.
+المانيفست بيقول أنهي دروس وأنهي أمثلة موجودة بالظبط: الكود والناتج المتوقع لكل
+مثال زي ما هما في الدرس. الاختبار في الريبو (tests/test_tutorial_manifest.py)
+بيقارن الدروس بالمانيفست عشان يلاحظ إن مثال اتغيّر أو اتشال من غير ما حد ياخد
+باله، وبيشغّل كل مثال على الناتج المكتوب في المانيفست.
+
+مفيش بصمات (sha256) هنا عن قصد: سلسلة hex طويلة في ملف في المستودع بتتقري
+كمفتاح مسرّب في فحص devskim، والمانيفست مالوش لازمة بيهم — مقارنة الكود والناتج
+نفسهم بتلقط أي تغيير يهم.
 
 المانيفست مابيخترعش ناتج: الناتج المتوقع بيتاخد من ملف الدرس زي ما هو. يعني
 تجديد المانيفست بعد درس غلط بينقل الغلط زي ما هو، والاختبار بيفضل أحمر — التجديد
@@ -16,7 +20,6 @@
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -28,11 +31,6 @@ from core import tutorials  # noqa: E402
 
 MANIFEST = ROOT / "docs" / "tutorials" / "manifest.json"
 VERSION = 1
-
-
-def digest(text: str) -> str:
-    """بصمة نص: بنقارن بيها الملفات والأمثلة."""
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def heading(text: str, number: int) -> str:
@@ -61,7 +59,6 @@ def build(folder: Path | None = None) -> dict:
             examples.append({
                 "index": example.index,
                 "line": example.line,
-                "sha256": digest(example.code + "\x00" + (example.expected or "")),
                 "code": example.code,
                 "expected": example.expected,
             })
@@ -69,7 +66,6 @@ def build(folder: Path | None = None) -> dict:
             "number": number,
             "title": heading(text, number),
             "file": path.name,
-            "sha256": digest(text),
             "examples": examples,
         })
     return {"version": VERSION, "lessons": lessons}

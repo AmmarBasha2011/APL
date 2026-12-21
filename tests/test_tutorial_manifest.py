@@ -4,13 +4,15 @@
 الجَرْي جزء من الـCI على المانيفست المرفوع مع الكود:
 
 1. المانيفست بيغطي الدروس اللي على الديسك بالظبط: مفيش درس ناقص ولا زيادة.
-2. بصمة كل ملف وبصمة كل مثال مطابقة، فأي تعديل في درس من غير تجديد المانيفست
-   بيتلقط — وكمان مثال اتشال من درس بيتلقط.
+2. كود كل مثال وناتجه وترتيبه مطابقين للدرس، فأي تعديل في مثال من غير تجديد
+   المانيفست بيتلقط — وكمان مثال اتشال من درس بيتلقط.
 3. كل مثال بيتشغّل فعلًا، وناتجه بيتقارن بالناتج المكتوب في المانيفست، والفحص
    بيسمّي الدرس وترتيب المثال وأول سطر مختلف.
 
 المانيفست مابيخترعش ناتج: الناتج بييجي من ملف الدرس، فتجديده بعد درس غلط بينقل
-الغلط زي ما هو والفحص بيفضل أحمر.
+الغلط زي ما هو والفحص بيفضل أحمر. ومفيش فيه بصمات (sha256) عن قصد: سلسلة hex
+طويلة في ملف في المستودع بتتقري كمفتاح مسرّب في فحص devskim، ومقارنة الكود
+والناتج نفسهم بتلقط أي تغيير يهم.
 
 Usage:  python tests/test_tutorial_manifest.py
 """
@@ -80,9 +82,10 @@ def main() -> int:
     for lesson in manifest["lessons"]:
         number = lesson["number"]
         path, content = by_number[number]
-        if builder.digest(content) != lesson["sha256"] or path.name != lesson["file"]:
+        if path.name != lesson["file"]:
             files_ok = False
-            detail_file = detail_file or "الدرس %d: الملف اتغيّر من غير تجديد المانيفست" % number
+            detail_file = detail_file or "الدرس %d: الملف «%s» مش «%s»" % (
+                number, path.name, lesson["file"])
         if builder.heading(content, number) != lesson["title"]:
             titles_ok = False
             detail_title = detail_title or "الدرس %d: العنوان «%s» مش «%s»" % (
@@ -94,15 +97,16 @@ def main() -> int:
                 number, len(lesson["examples"]), len(parsed))
             continue
         for example, saved in zip(parsed, lesson["examples"]):
-            same = (example.code == saved["code"]
-                    and (example.expected or None) == saved["expected"]
-                    and builder.digest(example.code + "\x00" + (example.expected or "")) == saved["sha256"])
+            same = (example.index == saved["index"]
+                    and example.line == saved["line"]
+                    and example.code == saved["code"]
+                    and (example.expected or None) == saved["expected"])
             if not same:
                 examples_ok = False
                 detail_example = detail_example or "الدرس %d، المثال %d: الكود أو الناتج اتغيّر" % (
                     number, example.index)
                 break
-    check("بصمة كل ملف درس زي المانيفست", files_ok, detail_file)
+    check("اسم ملف كل درس زي المانيفست", files_ok, detail_file)
     check("عناوين الدروس زي المانيفست", titles_ok, detail_title)
     check("كل مثال في المانيفست زي اللي في الدرس", examples_ok, detail_example)
 
@@ -138,7 +142,7 @@ def main() -> int:
         changed.write_text(changed.read_text(encoding="utf-8").replace(
             "```text", "```text\n", 1), encoding="utf-8")
         moved = builder.render(builder.build(folder))
-        check("تعديل درس بيلقطه المانيفست", moved != text,
+        check("تعديل مثال في الدرس بيلقطه المانيفست", moved != text,
               "درس اتغيّر والمانيفست ماحسّش")
 
     # مثال اتشال من درس بيلقطه عدد الأمثلة.
