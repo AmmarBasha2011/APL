@@ -167,6 +167,9 @@
       "path": "core/library_quality.py"
     },
     {
+      "path": "core/library_repair.py"
+    },
+    {
       "path": "core/library_scaffold.py"
     },
     {
