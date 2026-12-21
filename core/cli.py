@@ -2464,11 +2464,19 @@ def _lesson(rest):
     """عمار درس [رقم]: بدون رقم يعرض الدروس، ومعاه رقم يشرح الدرس ويشغّل مثاله."""
     from core.runner import lessons
     words = [item for item in rest if not item.startswith('-')]
+    # `عمار درس شغّل [أرقام]`: الدروس المكتوبة في docs/tutorials بتتجرّب فعلًا —
+    # كل مثال بيتشغّل وناتجه بيتقارن باللي الدرس بيقوله. ده مش نفس الدروس
+    # المدمجة فوق: دي الملفات اللي بيتعلم منها الناس على الموقع.
+    if words and words[0] in ('شغّل', 'شغل', 'جرّب', 'جرب', 'run', 'تحقق', 'تحقّق'):
+        return _lesson_run(words[1:])
     if not words:
         print('دروس APL القصيرة. اختار رقم: عمار درس <رقم>')
         print()
         for number, title in enumerate(lessons.titles(), 1):
             print(f'  {number:>2}. {title}')
+        print()
+        print('الدروس المكتوبة على الموقع (docs/tutorials): عمار درس شغّل [أرقام]')
+        print('  بيشغّل كل مثال في الدرس ويقارن ناتجه باللي الدرس بيقوله، مثال مثال.')
         return 0
     try:
         number = int(words[0])
@@ -2494,6 +2502,37 @@ def _lesson(rest):
     if number < len(lessons.LESSONS):
         print(f'الدرس الجاي: عمار درس {number + 1}')
     return code or 0
+
+
+def _lesson_run(numbers):
+    """يشغّل أمثلة الدروس المكتوبة ويقارنها بالناتج المتوقع، مثال مثال."""
+    from core import tutorials
+    paths = tutorials.lesson_paths()
+    if not paths:
+        return _error('مفيش دروس مكتوبة في docs/tutorials.')
+    try:
+        picked = [int(item) for item in numbers]
+    except ValueError:
+        return _error('اكتب أرقام الدروس. مثال: عمار درس شغّل 1 2')
+    known = {number for number, _ in paths}
+    for number in picked:
+        if number not in known:
+            return _error('الدرس %d مش موجود. الدروس المكتوبة: %s'
+                          % (number, '، '.join(str(item) for item in sorted(known))))
+    report = tutorials.run_lessons(picked or None)
+    failed = 0
+    for number, results in report:
+        print('الدرس %d: %d مثال' % (number, len(results)))
+        for result in results:
+            print('  ' + result.describe(number))
+            failed += 0 if result.ok else 1
+    total, passed = tutorials.summary(report)
+    print()
+    print('%d من %d مثال عدّى.' % (passed, total))
+    if failed:
+        print('الأداة دي بتقرا الدروس وبتشغّلها بس؛ التصليح بيتعمل بإيد في كوميت لوحده.')
+        return 1
+    return 0
 
 
 def _dissect(rest):
