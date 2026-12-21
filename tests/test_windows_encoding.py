@@ -343,6 +343,15 @@ def tutorials_case(work):
     return ([sys.executable, str(ROOT / "tools" / "build_tutorials.py"), "--check"], ROOT)
 
 
+def tutorial_manifest_case(work):
+    """مانيفست الدروس: --check بيقارن الدروس بالملف المرفوع ويطبع سطر عربي.
+
+    زي حالة الدروس: --check مش بيكتب في المستودع، فالحالة آمنة؛ ولو المانيفست
+    قديم الأداة بترجع 1 وبتطبع «قديم»، وده فشل حقيقي مش عيب في الفحص.
+    """
+    return ([sys.executable, str(ROOT / "tools" / "build_tutorial_manifest.py"), "--check"], ROOT)
+
+
 def examples_case(work):
     """الأمثلة: بيشغّل مثال واحد على المترجم الحقيقي ويطبع «1/1 سليم» في الآخر.
 
@@ -531,6 +540,7 @@ CASES = [
     ("ملفات مديري الحزم على cp1252", manifests_case, 0, "اتولّد في"),
     ("الـplayground على cp1252", playground_case, 0, "دروس"),
     ("الدروس على cp1252", tutorials_case, 0, "محدّث"),
+    ("مانيفست الدروس على cp1252", tutorial_manifest_case, 0, "مانيفست الدروس محدّث"),
     ("الأمثلة على cp1252", examples_case, 0, "1/1 سليم"),
     ("جرد الميزات على cp1252", feature_audit_case, 0, "على origin/main: أيوه"),
     ("فحص المكتبات الشامل على cp1252", library_smoke_case, 0,

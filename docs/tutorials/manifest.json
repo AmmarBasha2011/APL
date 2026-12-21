@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "number": 1,
+      "title": "أول برنامج",
+      "file": "01.md",
+      "sha256": "51259adb01cde66215ed05ed6f8114dfc2ca5d1a003732fc863a0d98fff5b598",
+      "examples": [
+        {
+          "index": 1,
+          "line": 8,
+          "sha256": "e87c8140f3cdf91c2e015f2519d7e4bd65cab4ae41d3438403f62914e9b2ea85",
+          "code": "اطبع \"أهلا يا عالم\"",
+          "expected": "أهلا يا عالم"
+        },
+        {
+          "index": 2,
+          "line": 22,
+          "sha256": "dc4cf8be231bbd2271c38ef059370164ba8b648fd3faee0bd4c56f231cc48c74",
+          "code": "اطبع 2 + 3\nاطبع 10 / 4",
+          "expected": "5\n2.5"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "المتغيرات",
+      "file": "02.md",
+      "sha256": "bc12e35d2cc9766ed1f34979a6923d1e3dce6bd998b12eff74612b4be0d314c3",
+      "examples": [
+        {
+          "index": 1,
+          "line": 8,
+          "sha256": "8d9de755b962a0f5f77fbfc668c5fec4be1fbae9f54d5b9ac0a69050381bded2",
+          "code": "المتغير اسم = \"عمار\"\nالمتغير سنة = 2026\nاطبع اسم\nاطبع سنة + 1",
+          "expected": "عمار\n2027"
+        },
+        {
+          "index": 2,
+          "line": 26,
+          "sha256": "c4d2db8a8a72e2c49a3393edb6f358b16153085ece22be602f672dc88c110b8e",
+          "code": "المتغير كلمة = \"apl\"\nاطبع كلمة.upper()\nاطبع طول(كلمة)",
+          "expected": "APL\n3"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "الشروط",
+      "file": "03.md",
+      "sha256": "26ba4959cb658300c79af8af292800c647a124ef818bf7aeb1ffab0a5f729af7",
+      "examples": [
+        {
+          "index": 1,
+          "line": 8,
+          "sha256": "1f1cf1526b98b29c9afe218d2fc875aef29810fcfe9dc079e7dd55f6acbfaae6",
+          "code": "المتغير درجة = 75\nلو درجة >= 50:\n    اطبع \"نجح\"\nوالا:\n    اطبع \"رسب\"",
+          "expected": "نجح"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "التكرار",
+      "file": "04.md",
+      "sha256": "9f056222adacf04b3bd744957c575db9445692bde2f9a72348d748a6932654a7",
+      "examples": [
+        {
+          "index": 1,
+          "line": 8,
+          "sha256": "00dd7c674f7b827431ef4ce8f5f8278f82a2e937335276bdd33856331d66cc26",
+          "code": "لكل ع في نطاق(1, 4):\n    اطبع ع",
+          "expected": "1\n2\n3"
+        },
+        {
+          "index": 2,
+          "line": 25,
+          "sha256": "7c6f55c38171a6d47eeb6bee89af8ae1fa12fb499657869908e4f49a75912d40",
+          "code": "المتغير ن = 3\nطالما ن > 0:\n    اطبع ن\n    ن -= 1",
+          "expected": "3\n2\n1"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "القوائم والقواميس",
+      "file": "05.md",
+      "sha256": "b5c7d88621b268a8775955f79b750ec5f4b674cd9c4fd29b49964eb52ba12f82",
+      "examples": [
+        {
+          "index": 1,
+          "line": 8,
+          "sha256": "77c24fbcb0976dbf5b9e947b910025abe78215490426aaff38bb00167949f693",
+          "code": "المتغير قائمة = [3, 1, 2]\nقائمة.append(0)\nاطبع قائمة\nاطبع طول(قائمة)",
+          "expected": "[3, 1, 2, 0]\n4"
+        },
+        {
+          "index": 2,
+          "line": 26,
+          "sha256": "7a105b94c60bd031bac95fd4e28a0bd1689ffc25bfa5f360be1e4bd78ad3b3e9",
+          "code": "المتغير شخص = {\"اسم\": \"منى\"}\nشخص[\"سن\"] = 30\nاطبع شخص[\"اسم\"]\nاطبع شخص",
+          "expected": "منى\n{'اسم': 'منى', 'سن': 30}"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "الدوال",
+      "file": "06.md",
+      "sha256": "d39a59f24a9e290683b6f5cb9b2851012f9f678600e49817e470f3335acc5f7f",
+      "examples": [
+        {
+          "index": 1,
+          "line": 8,
+          "sha256": "093d0860052d06e72451048fb48939e822258019c6e8022c1515339429fe9f88",
+          "code": "دالة جمع(أ, ب):\n    ارجع أ + ب\n\nاطبع جمع(2, 3)\nاطبع جمع(10, 20)",
+          "expected": "5\n30"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "الأخطاء",
+      "file": "07.md",
+      "sha256": "ff289151b5cd15a85d0bb12b2289d89a9d2b0d263fad2cc5544824be51ef438b",
+      "examples": [
+        {
+          "index": 1,
+          "line": 10,
+          "sha256": "2e77e0a5bb92587a5eead28d0ce88cd65848b1f580c68cdce31e3f20f86422fb",
+          "code": "حاول:\n    اطبع 1 / 0\nامسك مثل خطأ:\n    اطبع \"مش ممكن نقسم على صفر\"",
+          "expected": "مش ممكن نقسم على صفر"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "الأصناف",
+      "file": "08.md",
+      "sha256": "9d6a4561d393e01dfee33893fb8aed95bb8409c9c90f68f2639334e2e476af37",
+      "examples": [
+        {
+          "index": 1,
+          "line": 8,
+          "sha256": "7ce2d805524413ac9331e39cee5645638040dd8d75f743dfd1fe87a53597949b",
+          "code": "صنف حيوان:\n    دالة __init__(ذاتي, اسم):\n        ذاتي.اسم = اسم\n\n    دالة صوت(ذاتي):\n        ارجع ذاتي.اسم + \" بيصوّت\"\n\nح = حيوان(\"القط\")\nاطبع ح.صوت()",
+          "expected": "القط بيصوّت"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "المكتبات",
+      "file": "09.md",
+      "sha256": "0b6fd72a05de1b30a349a7bba43adfa7b0a2677f575e3faea91a58cdbedbdde4",
+      "examples": [
+        {
+          "index": 1,
+          "line": 8,
+          "sha256": "97f4f387443ac8e19a11b604a64a43ccb94ad86e4d39dd22e5553ad2df032665",
+          "code": "استورد math\nاطبع جذر(16)\nاطبع قوة(2, 10)",
+          "expected": "4.0\n1024"
+        }
+      ]
+    }
+  ]
+}
