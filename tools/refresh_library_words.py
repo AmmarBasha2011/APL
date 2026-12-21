@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data" / "libraries.json"
 WORDS = ROOT / "data" / "library_words.json"
 SOURCES = ROOT / "data" / "library_word_sources.json"
+SCAN = ROOT / "data" / "library_word_scan.json"
 # Table names that carry library words. KWARGS is here because some libraries put
 # named-argument words in their own table (apl-logging's LOGGING_KWARGS holds
 # «صيغة»), and a reader that skipped those tables dropped a word the library
@@ -215,6 +216,24 @@ def main(argv: list[str]) -> int:
         print("\nno drift: the word map matches the published libraries.")
         return 0
 
+    # How many libraries the previous run could read. A big drop between runs is
+    # the signature of a fetch problem pretending to be a smaller map, and it is
+    # not visible in the word diff when the libraries it lost had few words.
+    previous = {}
+    if SCAN.is_file():
+        try:
+            previous = json.loads(SCAN.read_text(encoding="utf-8"))
+        except ValueError:
+            previous = {}
+    was = previous.get("libraries_read")
+    if isinstance(was, int) and "force" not in " ".join(argv):
+        if len(provided) < was - 10:
+            print(f"\nREFUSING TO WRITE: only {len(provided)} libraries could be read, "
+                  f"and the last run read {was}.")
+            print("A drop of more than a handful is a fetch problem, not a smaller catalog.")
+            print("Re-run with --force only after checking why the reads failed.")
+            return 2
+
     # A partial read can only lose words, so a large drop means something broke
     # rather than that the libraries changed. Refuse and make a person look.
     if "--force" not in argv and len(removed) > max(50, len(catalog) // 10):
@@ -224,6 +243,11 @@ def main(argv: list[str]) -> int:
 
     dump(WORDS, words)
     dump(SOURCES, sources)
+    from datetime import datetime, timezone
+    SCAN.write_text(json.dumps({"libraries_read": len(provided),
+                                "libraries_without_file": len(missing),
+                                "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
+                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"wrote {WORDS.relative_to(ROOT)} and {SOURCES.relative_to(ROOT)}")
     return 0
 

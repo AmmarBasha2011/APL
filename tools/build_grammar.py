@@ -148,6 +148,24 @@ grammar = {
 }
 
 out = ROOT / "editors/vscode/syntaxes/apl.tmLanguage.json"
+
+
+def render() -> str:
+    return json.dumps(grammar, ensure_ascii=False, indent=1) + "\n"
+
+
 if __name__ == "__main__":
-    out.write_text(json.dumps(grammar, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # --check compares without writing. A generator that always rewrites hides a
+    # stale committed file: the run that would have failed instead silently fixes
+    # it, and the next run passes. Checks and tests use --check; only an explicit
+    # build writes.
+    if "--check" in sys.argv[1:]:
+        current = out.read_text(encoding="utf-8") if out.is_file() else ""
+        if current != render():
+            print("STALE: editors/vscode/syntaxes/apl.tmLanguage.json does not match the generator.")
+            print("Run python tools/build_grammar.py and commit the result.")
+            raise SystemExit(1)
+        print("ok:", out.relative_to(ROOT), "matches the generator;", len(LIB_WORDS), "library words")
+        raise SystemExit(0)
+    out.write_text(render(), encoding="utf-8")
     print(out, out.stat().st_size, "bytes;", len(LIB_WORDS), "library words")
