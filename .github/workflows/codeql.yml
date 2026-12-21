@@ -21,10 +21,24 @@ jobs:
       actions: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: github/codeql-action/init@bd1677e6543e453c6fa94c1e3b3227af5a7d69d6 # v3
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           languages: python
           config-file: ./.github/codeql/codeql-config.yml
-      - uses: github/codeql-action/analyze@bd1677e6543e453c6fa94c1e3b3227af5a7d69d6 # v3
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           category: "/language:python"
+
+      # السطر ده بيسجّل النسخة اللي اشتغلت فعلًا، عشان اللي بيقرا الملخص ما يدوّرش
+      # في SHA ويخمّن. المجموعة نفسها مش بتتغيّر هنا: security-and-quality،
+      # وpy/cyclic-import مستبعدة من .github/codeql/codeql-config.yml.
+      - name: Record which CodeQL ran
+        if: always()
+        run: |
+          {
+            echo "### CodeQL"
+            echo ""
+            echo "- action: github/codeql-action v4 (536ab0cf)"
+            echo "- queries: security-and-quality"
+            echo "- exclusions: py/cyclic-import, from .github/codeql/codeql-config.yml"
+          } >> "$GITHUB_STEP_SUMMARY"
