@@ -12,6 +12,11 @@ against.
     python tools/refresh_library_words.py --check    # compare only, exit 1 on drift
     python tools/refresh_library_words.py --local DIR  # read <name>_funcs.py from DIR
 
+Exit 2 means the map could not be rebuilt honestly: some library could not be
+read, or the result would delete a large slice of the map. Nothing is written in
+that case, so a caller that runs this before committing stops instead of
+shipping a map with words missing.
+
 The transliteration filter is deliberate: the libraries also carry tens of
 thousands of transliterated Python names ("إيبلي_ريست_اوث_اوث"), which say
 nothing a user would type. Only plain Arabic words go in.
@@ -31,7 +36,11 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data" / "libraries.json"
 WORDS = ROOT / "data" / "library_words.json"
 SOURCES = ROOT / "data" / "library_word_sources.json"
-SUFFIXES = ("FUNCS", "CONSTANTS", "CONSTS", "METHODS", "PROPS")
+# Table names that carry library words. KWARGS is here because some libraries put
+# named-argument words in their own table (apl-logging's LOGGING_KWARGS holds
+# «صيغة»), and a reader that skipped those tables dropped a word the library
+# still provides.
+SUFFIXES = ("FUNCS", "CONSTANTS", "CONSTS", "METHODS", "PROPS", "KWARGS")
 ARABIC_WORD = re.compile(r"^[\u0600-\u06FF][\u0600-\u06FF\s]*$")
 HAS_ARABIC = re.compile(r"[\u0600-\u06FF]")
 RAW = "https://raw.githubusercontent.com/{repo}/{branch}/{name}_funcs.py"
@@ -78,40 +87,62 @@ def table_words(source: str) -> set[str]:
     return words
 
 
-def fetch(repo: str, name: str) -> set[str]:
+def fetch(repo: str, name: str) -> tuple[str, set[str]]:
+    """("ok", words), ("missing", set()) or ("error", set()) for one library.
+
+    The three cases must stay apart. "missing" is a file that is not there on
+    main or master: that library really has no words we can read, and a job that
+    refused on it would stay red forever. "error" is a fetch that failed for any
+    other reason (network, timeout, server error): it says nothing about the
+    library, and treating it as empty is how a bad minute quietly deletes words
+    from the map, so the caller refuses to write on it.
+    """
+    missing = False
     for branch in ("main", "master"):
         url = RAW.format(repo=repo, branch=branch, name=name)
         for attempt in range(3):
             try:
                 with urllib.request.urlopen(url, timeout=20) as response:
-                    return table_words(response.read().decode("utf-8", "replace"))
+                    return "ok", table_words(response.read().decode("utf-8", "replace"))
             except urllib.error.HTTPError as error:
-                if error.code in (403, 429):
+                if error.code == 404:
+                    missing = True
+                    break
+                if error.code in (403, 429) or error.code >= 500:
                     import time
                     time.sleep(2 * (attempt + 1))
                     continue
-                break
+                return "error", set()
             except (urllib.error.URLError, TimeoutError, OSError):
-                break
-    return set()
+                import time
+                time.sleep(2 * (attempt + 1))
+                continue
+    return ("missing" if missing else "error"), set()
 
 
-def collect(folders=None) -> dict[str, set[str]]:
-    """library name -> the words it really defines."""
+def collect(folders=None) -> tuple[dict[str, set[str]], list[str], list[str]]:
+    """(library name -> words it defines, names with no readable file, names that failed)."""
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     found: dict[str, set[str]] = {}
+    missing: list[str] = []
+    failed: list[str] = []
     if folders:
         for folder in folders:
             for path in sorted(Path(folder).glob("*_funcs.py")):
                 found[path.stem[: -len("_funcs")]] = table_words(
                     path.read_text(encoding="utf-8"))
-        return found
+        return found, missing, failed
     def work(entry):
         return entry["name"], fetch(entry["repo"], entry["name"])
     with ThreadPoolExecutor(max_workers=12) as pool:
-        for name, words in pool.map(work, catalog):
-            found[name] = words
-    return found
+        for name, (status, words) in pool.map(work, catalog):
+            if status == "error":
+                failed.append(name)
+            elif status == "missing":
+                missing.append(name)
+            else:
+                found[name] = words
+    return found, missing, failed
 
 
 def build(provided: dict[str, set[str]], catalog: dict[str, str]):
@@ -147,7 +178,7 @@ def main(argv: list[str]) -> int:
     if "--local" in argv:
         folders = argv[argv.index("--local") + 1:]
     catalog = json.loads(WORDS.read_text(encoding="utf-8"))
-    provided = collect(folders or None)
+    provided, missing, failed = collect(folders or None)
     words, sources = build(provided, catalog)
     old_sources = json.loads(SOURCES.read_text(encoding="utf-8")) if SOURCES.is_file() else {}
 
@@ -165,6 +196,16 @@ def main(argv: list[str]) -> int:
     if empty:
         print("  libraries with no words:", ", ".join(empty[:10]))
 
+    if missing:
+        print(f"  catalog rows whose repo has no <name>_funcs.py: {len(missing)} ("
+              + ", ".join(missing[:10]) + (" ..." if len(missing) > 10 else "") + ")")
+    if failed:
+        print(f"\nCOULD NOT READ {len(failed)} librar{'y' if len(failed) == 1 else 'ies'}: "
+              + ", ".join(failed[:20]) + (" ..." if len(failed) > 20 else ""))
+        print("The map cannot be rebuilt from an incomplete read: a failed fetch looks exactly")
+        print("like a library with no words, so writing now would delete words that still exist.")
+        return 2
+
     if check:
         drift = bool(removed or added or changed or sources != old_sources)
         if drift:
@@ -173,6 +214,13 @@ def main(argv: list[str]) -> int:
             return 1
         print("\nno drift: the word map matches the published libraries.")
         return 0
+
+    # A partial read can only lose words, so a large drop means something broke
+    # rather than that the libraries changed. Refuse and make a person look.
+    if "--force" not in argv and len(removed) > max(50, len(catalog) // 10):
+        print(f"\nREFUSING TO WRITE: {len(removed)} of {len(catalog)} words would disappear.")
+        print("That is a broken read, not drift. Re-run with --force after reviewing the list.")
+        return 2
 
     dump(WORDS, words)
     dump(SOURCES, sources)

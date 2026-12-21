@@ -5,10 +5,21 @@ name: Library word map drift
 # libraries that no longer have the word. This job compares the committed map
 # with the libraries as they are published today and fails loudly with the diff.
 # It never rewrites anything: the fix is a reviewed pull request.
+#
+# It also runs on a pull request that touches the catalog or the map, so a change
+# that publishes libraries without regenerating the map fails before it merges
+# instead of turning next Monday red. The refresh belongs in the publish path:
+# pipeline/4_catalog_pr.py already runs tools/refresh_library_words.py, and so
+# must any other path that appends to data/libraries.json.
 on:
   schedule:
     - cron: "0 4 * * 1"   # every Monday, 04:00 UTC
   workflow_dispatch:
+  pull_request:
+    paths:
+      - "data/libraries.json"
+      - "data/library_words.json"
+      - "data/library_word_sources.json"
 
 permissions:
   contents: read
@@ -24,4 +35,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: قارن الخريطة بالمكتبات المنشورة
+        # Exit 1 = the map drifted (run tools/refresh_library_words.py and review the diff).
+        # Exit 2 = the libraries could not all be read, so the map cannot be rebuilt honestly.
         run: python tools/refresh_library_words.py --check
