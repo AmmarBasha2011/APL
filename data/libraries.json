@@ -43925,5 +43925,30 @@
     "name": "pythinkingcleaner",
     "repo": "AmmarBasha2011/apl-pythinkingcleaner",
     "title": "مكتبة pythinkingcleaner للغة APL"
+  },
+  {
+    "name": "ailu",
+    "repo": "AmmarBasha2011/apl-ailu",
+    "title": "مكتبة ailu للغة APL"
+  },
+  {
+    "name": "marshmallow_objects",
+    "repo": "AmmarBasha2011/apl-marshmallow_objects",
+    "title": "مكتبة marshmallow_objects للغة APL"
+  },
+  {
+    "name": "fsb5",
+    "repo": "AmmarBasha2011/apl-fsb5",
+    "title": "مكتبة fsb5 للغة APL"
+  },
+  {
+    "name": "proxylists",
+    "repo": "AmmarBasha2011/apl-proxylists",
+    "title": "مكتبة proxylists للغة APL"
+  },
+  {
+    "name": "taskito",
+    "repo": "AmmarBasha2011/apl-taskito",
+    "title": "مكتبة taskito للغة APL"
   }
 ]
