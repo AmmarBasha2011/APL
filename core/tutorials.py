@@ -27,16 +27,16 @@ FENCE = re.compile(r"^```(\w*)\s*$")
 
 
 def lessons_dir():
-    """مجلد الدروس: من نسخة المصدر، أو من APL-Docs في النسخة المسطّبة."""
+    """مجلد الدروس: APL_TUTORIALS لو اتحدد، وإلا من نسخة المصدر أو APL-Docs."""
+    override = os.environ.get("APL_TUTORIALS")
+    if override and Path(override).is_dir():
+        return Path(override)
     here = Path(__file__).resolve().parent.parent
     for candidate in (here / "docs" / "tutorials",
                       here / "APL-Docs" / "docs" / "tutorials",
                       here / "package" / "APL-Docs" / "docs" / "tutorials"):
         if candidate.is_dir():
             return candidate
-    env = os.environ.get("APL_TUTORIALS")
-    if env and Path(env).is_dir():
-        return Path(env)
     return None
 
 
@@ -207,3 +207,51 @@ def summary(report):
     total = sum(len(results) for _, results in report)
     passed = sum(1 for _, results in report for result in results if result.ok)
     return total, passed
+
+
+@dataclass
+class LessonProgress:
+    """سطر تقدّم لدرس: كام مثال، كام عدّى، وأول مثال وقع."""
+
+    number: int
+    title: str
+    total: int
+    passed: int
+    first_failure: str = ""
+
+    @property
+    def ok(self):
+        return self.total == self.passed
+
+    def line(self):
+        if self.ok:
+            return "الدرس %d: %d/%d ✓" % (self.number, self.passed, self.total)
+        return "الدرس %d: %d/%d ✗ — %s" % (self.number, self.passed, self.total,
+                                            self.first_failure)
+
+
+def lesson_title(number):
+    """عنوان الدرس من أول سطر في الملف."""
+    path = dict(lesson_paths()).get(int(number))
+    if path is None:
+        return ""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("#"):
+            return line.lstrip("#").strip()
+    return ""
+
+
+def progress(numbers=None):
+    """تقدّم كل درس: العدّاد وأول مثال وقع، من غير ما تتوقف عند أول فشل."""
+    report = run_lessons(numbers)
+    rows = []
+    for number, results in report:
+        failed = [result for result in results if not result.ok]
+        rows.append(LessonProgress(
+            number=number,
+            title=lesson_title(number),
+            total=len(results),
+            passed=len(results) - len(failed),
+            first_failure=failed[0].describe(number) if failed else "",
+        ))
+    return rows

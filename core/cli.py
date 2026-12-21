@@ -2468,6 +2468,8 @@ def _lesson(rest):
     # كل مثال بيتشغّل وناتجه بيتقارن باللي الدرس بيقوله. ده مش نفس الدروس
     # المدمجة فوق: دي الملفات اللي بيتعلم منها الناس على الموقع.
     if words and words[0] in ('شغّل', 'شغل', 'جرّب', 'جرب', 'run', 'تحقق', 'تحقّق'):
+        if '--تقدّم' in rest or '--progress' in rest:
+            return _lesson_progress(words[1:])
         return _lesson_run(words[1:])
     if not words:
         print('دروس APL القصيرة. اختار رقم: عمار درس <رقم>')
@@ -2531,6 +2533,29 @@ def _lesson_run(numbers):
     print('%d من %d مثال عدّى.' % (passed, total))
     if failed:
         print('الأداة دي بتقرا الدروس وبتشغّلها بس؛ التصليح بيتعمل بإيد في كوميت لوحده.')
+        return 1
+    return 0
+
+
+def _lesson_progress(numbers):
+    """سطر لكل درس: كام مثال عدّى من كام، وأول مثال وقع لو فيه."""
+    from core import tutorials
+    try:
+        picked = [int(item) for item in numbers]
+    except ValueError:
+        return _error('اكتب أرقام الدروس. مثال: عمار درس شغّل --تقدّم 1 2')
+    rows = tutorials.progress(picked or None)
+    if not rows:
+        return _error('مفيش دروس مكتوبة في docs/tutorials.')
+    for row in rows:
+        print(row.line())
+    total = sum(row.total for row in rows)
+    passed = sum(row.passed for row in rows)
+    broken = [row for row in rows if not row.ok]
+    print()
+    print('%d من %d مثال عدّى في %d درس.' % (passed, total, len(rows)))
+    if broken:
+        print('دروس فيها أمثلة واقعة: %s' % '، '.join(str(row.number) for row in broken))
         return 1
     return 0
 
