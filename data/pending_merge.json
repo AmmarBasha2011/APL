@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T19:05:40Z",
+ "generated_at": "2026-12-21T19:06:04Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,12 @@
    "repo": "AmmarBasha2011/apl-proxylists",
    "title": "مكتبة proxylists للغة APL",
    "row": 937
+  },
+  {
+   "name": "taskito",
+   "repo": "AmmarBasha2011/apl-taskito",
+   "title": "مكتبة taskito للغة APL",
+   "row": 938
   }
  ]
 }
