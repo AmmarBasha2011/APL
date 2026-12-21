@@ -58,8 +58,15 @@ jobs:
           text = wf.read_text(encoding="utf-8")
 
           def current(name):
-              m = re.search(rf'^  {name}: "([^"]+)"$', text, re.M)
+              # التعليق اللي في آخر السطر (زي تثبيط DevSkim على البصمة) جزء من
+              # السطر ومش جزء من القيمة، فلازم يتقري ويتساب زي ما هو.
+              m = re.search(rf'^  {name}: "([^"]+)"(?:\s*#.*)?$', text, re.M)
               return m.group(1) if m else None
+
+          def replaced(name, value):
+              # بيبدّل القيمة اللي بين علامتي التنصيص بس، وأي تعليق بعدها بيفضل.
+              return re.sub(rf'^(  {name}: ")[^"]+(")', lambda m: m.group(1) + value + m.group(2),
+                            text, flags=re.M)
 
           cur_url = current("GRYPE_DB_URL")
           cur_sha = current("GRYPE_DB_SHA256")
@@ -85,9 +92,9 @@ jobs:
           expiry = datetime.fromisoformat(built.replace("Z", "+00:00")) + timedelta(days=5)
           expiry = expiry.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-          text = re.sub(r'^  GRYPE_DB_URL: "[^"]+"$', f'  GRYPE_DB_URL: "{url}"', text, flags=re.M)
-          text = re.sub(r'^  GRYPE_DB_SHA256: "[^"]+"$', f'  GRYPE_DB_SHA256: "{sha}"', text, flags=re.M)
-          text = re.sub(r'^  GRYPE_DB_BUILT: "[^"]+"$', f'  GRYPE_DB_BUILT: "{built}"', text, flags=re.M)
+          text = replaced("GRYPE_DB_URL", url)
+          text = replaced("GRYPE_DB_SHA256", sha)
+          text = replaced("GRYPE_DB_BUILT", built)
           text = re.sub(r"# قاعدة البيانات المثبتة: v[0-9.]+ مبنية \S+\.",
                         f"# قاعدة البيانات المثبتة: v{schema} مبنية {built}.", text)
           text = re.sub(r"# تحديث قبل \S+ وإلا البوابة",
