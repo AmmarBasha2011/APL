@@ -60,6 +60,7 @@ class Example:
     code: str
     expected: str | None
     line: int
+    intro: str = ""
 
 
 @dataclass
@@ -81,6 +82,39 @@ class Result:
                 lesson, self.example.index)
         return ("الدرس %d، المثال %d: فشل — أول سطر مختلف %d: متوقع «%s» وجالك «%s»"
                 % (lesson, self.example.index, self.line_no, self.wanted, self.got))
+
+
+def _paragraph_before(lines, index):
+    """الفقرة اللي قبل سطر الكود: الشرح اللي الدرس بيقول فيه المثال بيعمل إيه."""
+    collected = []
+    position = index - 1
+    # الفقرة في الدروس بتفصلها سطور فاضية عن بلوك الكود، فبنعدّيها الأول.
+    while position >= 0 and not lines[position].strip():
+        position -= 1
+    while position >= 0:
+        line = lines[position].strip()
+        if not line or line.startswith("#") or line.startswith("```"):
+            break
+        if line.startswith("[") and "](" in line:
+            position -= 1
+            continue
+        collected.append(line)
+        position -= 1
+    return " ".join(reversed(collected)).strip()
+
+
+def hint(number, exercise=1):
+    """تلميح لمثال: كلام الدرس نفسه عن المثال، وأول كلمة في الكود.
+
+    اللي بيحل عايز يعرف المثال بيعلم إيه، مش بس إن ناتجه مختلف. التلميح بياخد
+    شرح الدرس (مش كلام من عندنا) وأول كلمة في المثال، عشان يعرف يبص فين.
+    """
+    examples = parse(dict(lesson_paths())[int(number)].read_text(encoding="utf-8"))
+    if not 1 <= int(exercise) <= len(examples):
+        raise IndexError('الدرس %d فيه %d مثال' % (int(number), len(examples)))
+    example = examples[int(exercise) - 1]
+    first = example.code.split("(")[0].split()[0].strip().rstrip(":") if example.code.strip() else ""
+    return {"intro": example.intro, "word": first, "code": example.code}
 
 
 def parse(text):
@@ -117,7 +151,8 @@ def parse(text):
                 break
             j += 1
         examples.append(Example(index=len(examples) + 1, code=code,
-                                expected=expected, line=start + 1))
+                                expected=expected, line=start + 1,
+                                intro=_paragraph_before(lines, start - 1)))
         i = max(i, start)
     return examples
 
