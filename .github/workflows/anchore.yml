@@ -23,6 +23,10 @@ env:
   # بثغرة. رفعنا السقف لـ30 يوم: التثبيت بيفضل هو اللي بيشتغل، والتقادم بيظهر
   # كتحذير في الملخص، والفشل الحقيقي بيفضل على الثغرة بس.
   GRYPE_DB_MAX_ALLOWED_BUILT_AGE: "720h"
+  # grype بيسأل على قاعدة أحدث وبيستخدمها من نفسه قبل الفحص (auto-update)، وده
+  # بيكسر التثبيت: البصمة اللي في الملخص بتبقى مش اللي الفحص اشتغل عليها.
+  # قافلينه، فالتحديث ليه طريق واحد بس: grype-db-refresh.yml.
+  GRYPE_DB_AUTO_UPDATE: "false"
   # التحديث الدوري بيعمله .github/workflows/grype-db-refresh.yml، والدمج لسه بإيد إنسان.
   GRYPE_DB_URL: "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-16T00:22:14Z_1797401990.tar.zst"
   GRYPE_DB_SHA256: "b652f900ed9d0be778d34dd788c8fbb4f0f4930feb44163492fee811181e3170"
