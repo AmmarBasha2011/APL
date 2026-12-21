@@ -43745,5 +43745,30 @@
     "name": "datapi",
     "repo": "AmmarBasha2011/apl-datapi",
     "title": "مكتبة datapi للغة APL"
+  },
+  {
+    "name": "tencentcloud_sdk_python_cmq",
+    "repo": "AmmarBasha2011/apl-tencentcloud_sdk_python_cmq",
+    "title": "مكتبة tencentcloud_sdk_python_cmq للغة APL"
+  },
+  {
+    "name": "tencentcloud_sdk_python_tsw",
+    "repo": "AmmarBasha2011/apl-tencentcloud_sdk_python_tsw",
+    "title": "مكتبة tencentcloud_sdk_python_tsw للغة APL"
+  },
+  {
+    "name": "awslabs_postgres_mcp_server",
+    "repo": "AmmarBasha2011/apl-awslabs_postgres_mcp_server",
+    "title": "مكتبة awslabs_postgres_mcp_server للغة APL"
+  },
+  {
+    "name": "mcpgawk",
+    "repo": "AmmarBasha2011/apl-mcpgawk",
+    "title": "مكتبة mcpgawk للغة APL"
+  },
+  {
+    "name": "skhep_testdata",
+    "repo": "AmmarBasha2011/apl-skhep_testdata",
+    "title": "مكتبة skhep_testdata للغة APL"
   }
 ]
