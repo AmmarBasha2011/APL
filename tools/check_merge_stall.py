@@ -62,6 +62,8 @@ def main():
         try:
             sh('git', 'fetch', '--quiet', 'origin', '+refs/heads/merge-*:refs/remotes/origin/merge-*')
         except RuntimeError:
+            # No merge-* branches on the remote, or offline: the branch list below is
+            # then empty and the run reports the catalog age on its own.
             pass
         refs = [r for r in sh('git', 'for-each-ref', '--format=%(refname)', 'refs/remotes/origin/merge-*').split() if r]
         open_branches = []

@@ -17,7 +17,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 #: علامات الاتجاه اللي APL بيحطها حوالين كل سطر؛ بتتشال قبل المقارنة.
