@@ -13,7 +13,9 @@ against.
     python tools/refresh_library_words.py --local DIR  # read <name>_funcs.py from DIR
 
 Exit 2 means the map could not be rebuilt honestly: some library could not be
-read, or the result would delete a large slice of the map. Nothing is written in
+read, the number of libraries that read with no words jumped (a file that was
+found but yielded nothing is not a library without words), or the result would
+delete a large slice of the map. Nothing is written in
 that case, so a caller that runs this before committing stops instead of
 shipping a map with words missing.
 
@@ -198,6 +200,12 @@ def main(argv: list[str]) -> int:
     if "--local" in argv:
         folders = argv[argv.index("--local") + 1:]
     catalog = json.loads(WORDS.read_text(encoding="utf-8"))
+    previous = {}
+    if SCAN.is_file():
+        try:
+            previous = json.loads(SCAN.read_text(encoding="utf-8"))
+        except ValueError:
+            previous = {}
     provided, missing, failed = collect(folders or None)
     words, sources = build(provided, catalog)
     old_sources = json.loads(SOURCES.read_text(encoding="utf-8")) if SOURCES.is_file() else {}
@@ -226,6 +234,20 @@ def main(argv: list[str]) -> int:
         print("like a library with no words, so writing now would delete words that still exist.")
         return 2
 
+    # A jump in libraries that read as having no words is the signature of files that were
+    # found but not understood (a stub, a renamed table, a placeholder header). The word map
+    # can stay identical while that happens, because a library with no words adds none.
+    was_no_words = previous.get("libraries_with_no_words")
+    no_words_limit = None
+    if isinstance(was_no_words, int):
+        no_words_limit = was_no_words + max(10, was_no_words // 10)
+        if len(empty) > no_words_limit and "--force" not in argv:
+            print(f"\nREFUSING: {len(empty)} libraries read as having no words, and the last run "
+                  f"recorded {was_no_words} (line {no_words_limit}).")
+            print("A file that was found but yielded nothing is not a library without words.")
+            print("Re-run with --force only after checking why the reads came back empty.")
+            return 2
+
     if check:
         drift = bool(removed or added or changed or sources != old_sources)
         if drift:
@@ -238,12 +260,6 @@ def main(argv: list[str]) -> int:
     # How many libraries the previous run could read. A big drop between runs is
     # the signature of a fetch problem pretending to be a smaller map, and it is
     # not visible in the word diff when the libraries it lost had few words.
-    previous = {}
-    if SCAN.is_file():
-        try:
-            previous = json.loads(SCAN.read_text(encoding="utf-8"))
-        except ValueError:
-            previous = {}
     was = previous.get("libraries_read")
     if isinstance(was, int) and "force" not in " ".join(argv):
         if len(provided) < was - 10:
@@ -263,9 +279,16 @@ def main(argv: list[str]) -> int:
     dump(WORDS, words)
     dump(SOURCES, sources)
     from datetime import datetime, timezone
+    # libraries_with_no_words is recorded, not just printed. "0 without a file" says every
+    # library's funcs file was found; it says nothing about whether the file held a word.
+    # A file that is found but reads as empty would otherwise move "we could not read this
+    # library" into "this library has no words" and then into nothing at all, so the count
+    # is kept here and a jump in it refuses to write.
     SCAN.write_text(json.dumps({"libraries_read": len(provided),
                                 "libraries_without_file": len(missing),
                                 "without_file": sorted(missing),
+                                "libraries_with_no_words": len(empty),
+                                "no_words": empty[:500],
                                 "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
                                ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"wrote {WORDS.relative_to(ROOT)} and {SOURCES.relative_to(ROOT)}")
