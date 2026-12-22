@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T17:58:09Z",
+ "generated_at": "2026-12-22T17:59:06Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -49,6 +49,12 @@
    "repo": "AmmarBasha2011/apl-fast_html",
    "title": "مكتبة fast_html للغة APL",
    "row": 988
+  },
+  {
+   "name": "morpheus",
+   "repo": "AmmarBasha2011/apl-morpheus",
+   "title": "مكتبة morpheus للغة APL",
+   "row": 989
   }
  ]
 }
