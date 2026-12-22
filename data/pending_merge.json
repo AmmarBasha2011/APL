@@ -1,72 +1,12 @@
 {
- "generated_at": "2026-12-22T13:22:43Z",
+ "generated_at": "2026-12-22T14:46:23Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
-   "name": "llama_index_alloydb_pg",
-   "repo": "AmmarBasha2011/apl-llama_index_alloydb_pg",
-   "title": "مكتبة llama_index_alloydb_pg للغة APL",
-   "row": 969
-  },
-  {
-   "name": "calmlens",
-   "repo": "AmmarBasha2011/apl-calmlens",
-   "title": "مكتبة calmlens للغة APL",
-   "row": 970
-  },
-  {
-   "name": "jangada_ai",
-   "repo": "AmmarBasha2011/apl-jangada_ai",
-   "title": "مكتبة jangada_ai للغة APL",
-   "row": 971
-  },
-  {
-   "name": "hexdb",
-   "repo": "AmmarBasha2011/apl-hexdb",
-   "title": "مكتبة hexdb للغة APL",
-   "row": 972
-  },
-  {
-   "name": "MEArec",
-   "repo": "AmmarBasha2011/apl-MEArec",
-   "title": "مكتبة MEArec للغة APL",
-   "row": 973
-  },
-  {
-   "name": "open61850_rt",
-   "repo": "AmmarBasha2011/apl-open61850_rt",
-   "title": "مكتبة open61850_rt للغة APL",
-   "row": 974
-  },
-  {
-   "name": "multiline",
-   "repo": "AmmarBasha2011/apl-multiline",
-   "title": "مكتبة multiline للغة APL",
-   "row": 976
-  },
-  {
-   "name": "boston_logger",
-   "repo": "AmmarBasha2011/apl-boston_logger",
-   "title": "مكتبة boston_logger للغة APL",
-   "row": 977
-  },
-  {
-   "name": "faker_security",
-   "repo": "AmmarBasha2011/apl-faker_security",
-   "title": "مكتبة faker_security للغة APL",
-   "row": 978
-  },
-  {
-   "name": "parsita",
-   "repo": "AmmarBasha2011/apl-parsita",
-   "title": "مكتبة parsita للغة APL",
-   "row": 979
-  },
-  {
-   "name": "durable",
-   "repo": "AmmarBasha2011/apl-durable",
-   "title": "مكتبة durable للغة APL",
-   "row": 980
+   "name": "proteus",
+   "repo": "AmmarBasha2011/apl-proteus",
+   "title": "مكتبة proteus للغة APL",
+   "row": 981
   }
  ]
 }
