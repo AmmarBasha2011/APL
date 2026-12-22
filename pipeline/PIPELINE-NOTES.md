@@ -123,3 +123,36 @@ lane merged happily through its own code and nobody saw it. If the script is slo
 make it faster or clearer, do not go around it. A timeout that fails a merge on the clock
 rather than on its content is the same mistake in miniature: the word refresh reads every
 library in the catalog and needs a budget that fits that, not one sized for a handful.
+
+**6. Which trigger is primary.** The lane's own wake is the primary trigger for a merge; the
+scheduled workflow is the backstop. Observed on the night of 21-22 Dec: the lane opened its
+merges at 00:18Z and 03:37:59Z, the second three minutes after the three-hour line; GitHub's
+cron produced one scheduled run of `catalog-merge-open` (01:12Z) and one of
+`catalog-merge-stall` (23:59Z) across roughly six and a half hours of half-hourly slots. So a
+`*/30` cron in this repository is closer to "roughly hourly, when the queue allows it", and a
+tighter cron would buy more skipped slots rather than more runs.
+
+Consequences, in order of importance. The lane's read is the real monitor, because it is the
+thing that actually runs on time. The stall alarm is a backstop that may itself skip slots,
+so a quiet alarm is weak evidence that nothing is wrong; treat a quiet alarm plus a stale
+catalog as the case it cannot see. And the opener is worth having because when it does run it
+exercises the same `4_catalog_pr.py` a person does, which is how the count-marker bug and the
+missing `~/w3` were found at all.
+
+The final shape, written down so the note describes what is in place rather than what was
+intended at two in the morning. Four layers, in the order they act:
+
+1. The lane's wake merges on time. It is the mechanism: it opened the catalog at 00:18Z and
+   again at 03:37:59Z, three minutes after the three-hour line.
+2. The scheduled opener fires every few hours and exercises `4_catalog_pr.py` on a clean
+   checkout, which is how the count-marker bug and the missing `~/w3` were found.
+3. The stall alarm catches a late fire when its own slot lands. It went red at 23:59Z on a
+   real one, and green at 06:30Z.
+4. A daily read catches the day all three stay quiet: the 07:00 library backstop reads the
+   catalog's last merge time and its size and raises it with main when the catalog has not
+   moved for more than eight hours while rows are waiting, naming the merge age and the
+   waiting count. It merges nothing.
+
+The eight-hour line is deliberately longer than the three-hour and four-hour lines above it:
+it is not a second alarm for a late merge, it is the last one, for when the mechanism and both
+backstops have all failed to run.
