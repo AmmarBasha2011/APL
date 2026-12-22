@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T17:57:12Z",
+ "generated_at": "2026-12-22T17:58:09Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -43,6 +43,12 @@
    "repo": "AmmarBasha2011/apl-aliyunsdkcloudauth",
    "title": "مكتبة aliyunsdkcloudauth للغة APL",
    "row": 987
+  },
+  {
+   "name": "fast_html",
+   "repo": "AmmarBasha2011/apl-fast_html",
+   "title": "مكتبة fast_html للغة APL",
+   "row": 988
   }
  ]
 }
