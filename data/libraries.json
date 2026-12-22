@@ -44200,5 +44200,35 @@
     "name": "morpheus",
     "repo": "AmmarBasha2011/apl-morpheus",
     "title": "مكتبة morpheus للغة APL"
+  },
+  {
+    "name": "aliyunsdkdyplsapi",
+    "repo": "AmmarBasha2011/apl-aliyunsdkdyplsapi",
+    "title": "مكتبة aliyunsdkdyplsapi للغة APL"
+  },
+  {
+    "name": "ariadne_graphql_modules",
+    "repo": "AmmarBasha2011/apl-ariadne_graphql_modules",
+    "title": "مكتبة ariadne_graphql_modules للغة APL"
+  },
+  {
+    "name": "hpe3parclient",
+    "repo": "AmmarBasha2011/apl-hpe3parclient",
+    "title": "مكتبة hpe3parclient للغة APL"
+  },
+  {
+    "name": "huaweicloudsdkbms",
+    "repo": "AmmarBasha2011/apl-huaweicloudsdkbms",
+    "title": "مكتبة huaweicloudsdkbms للغة APL"
+  },
+  {
+    "name": "tensornetwork",
+    "repo": "AmmarBasha2011/apl-tensornetwork",
+    "title": "مكتبة tensornetwork للغة APL"
+  },
+  {
+    "name": "squidcloud",
+    "repo": "AmmarBasha2011/apl-squidcloud",
+    "title": "مكتبة squidcloud للغة APL"
   }
 ]
