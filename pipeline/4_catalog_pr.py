@@ -36,7 +36,10 @@ if sys.argv[1] == 'open':
     # Read the marker here, and let build_doc_facts write the new number everywhere after.
     with open(A + '/README.md', encoding='utf-8') as fh:
         m = re.search(r'<!--عدد_المكتبات-->(\d+)<!--/عدد_المكتبات-->', fh.read())
-    assert m, 'README.md carries no عدد_المكتبات marker'
+    if not m:
+        # An assert here would vanish under -O and turn a clear message into an
+        # AttributeError on m.group below.
+        raise SystemExit('README.md carries no عدد_المكتبات marker')
     oldc = m.group(1)
     assert int(oldc) == old, (oldc, old)  # nosec B101
     # build_doc_facts first: adding rows changes the library count the docs carry, and a
