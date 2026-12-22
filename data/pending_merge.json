@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T22:19:37Z",
+ "generated_at": "2026-12-22T22:19:56Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -7,6 +7,12 @@
    "repo": "AmmarBasha2011/apl-exception",
    "title": "مكتبة exception للغة APL",
    "row": 996
+  },
+  {
+   "name": "caveclient",
+   "repo": "AmmarBasha2011/apl-caveclient",
+   "title": "مكتبة caveclient للغة APL",
+   "row": 997
   }
  ]
 }
