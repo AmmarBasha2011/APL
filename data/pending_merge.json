@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T20:49:05Z",
+ "generated_at": "2026-12-22T20:49:29Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,12 @@
    "repo": "AmmarBasha2011/apl-huaweicloudsdkbms",
    "title": "مكتبة huaweicloudsdkbms للغة APL",
    "row": 993
+  },
+  {
+   "name": "tensornetwork",
+   "repo": "AmmarBasha2011/apl-tensornetwork",
+   "title": "مكتبة tensornetwork للغة APL",
+   "row": 994
   }
  ]
 }
