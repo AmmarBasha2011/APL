@@ -44100,5 +44100,60 @@
     "name": "dataproc_jupyter_plugin",
     "repo": "AmmarBasha2011/apl-dataproc_jupyter_plugin",
     "title": "مكتبة dataproc_jupyter_plugin للغة APL"
+  },
+  {
+    "name": "llama_index_alloydb_pg",
+    "repo": "AmmarBasha2011/apl-llama_index_alloydb_pg",
+    "title": "مكتبة llama_index_alloydb_pg للغة APL"
+  },
+  {
+    "name": "calmlens",
+    "repo": "AmmarBasha2011/apl-calmlens",
+    "title": "مكتبة calmlens للغة APL"
+  },
+  {
+    "name": "jangada_ai",
+    "repo": "AmmarBasha2011/apl-jangada_ai",
+    "title": "مكتبة jangada_ai للغة APL"
+  },
+  {
+    "name": "hexdb",
+    "repo": "AmmarBasha2011/apl-hexdb",
+    "title": "مكتبة hexdb للغة APL"
+  },
+  {
+    "name": "MEArec",
+    "repo": "AmmarBasha2011/apl-MEArec",
+    "title": "مكتبة MEArec للغة APL"
+  },
+  {
+    "name": "open61850_rt",
+    "repo": "AmmarBasha2011/apl-open61850_rt",
+    "title": "مكتبة open61850_rt للغة APL"
+  },
+  {
+    "name": "multiline",
+    "repo": "AmmarBasha2011/apl-multiline",
+    "title": "مكتبة multiline للغة APL"
+  },
+  {
+    "name": "boston_logger",
+    "repo": "AmmarBasha2011/apl-boston_logger",
+    "title": "مكتبة boston_logger للغة APL"
+  },
+  {
+    "name": "faker_security",
+    "repo": "AmmarBasha2011/apl-faker_security",
+    "title": "مكتبة faker_security للغة APL"
+  },
+  {
+    "name": "parsita",
+    "repo": "AmmarBasha2011/apl-parsita",
+    "title": "مكتبة parsita للغة APL"
+  },
+  {
+    "name": "durable",
+    "repo": "AmmarBasha2011/apl-durable",
+    "title": "مكتبة durable للغة APL"
   }
 ]
