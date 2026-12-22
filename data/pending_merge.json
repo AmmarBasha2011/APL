@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T13:15:55Z",
+ "generated_at": "2026-12-22T13:16:20Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -31,6 +31,12 @@
    "repo": "AmmarBasha2011/apl-MEArec",
    "title": "مكتبة MEArec للغة APL",
    "row": 973
+  },
+  {
+   "name": "open61850_rt",
+   "repo": "AmmarBasha2011/apl-open61850_rt",
+   "title": "مكتبة open61850_rt للغة APL",
+   "row": 974
   }
  ]
 }
