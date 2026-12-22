@@ -44025,5 +44025,35 @@
     "name": "mayatk",
     "repo": "AmmarBasha2011/apl-mayatk",
     "title": "مكتبة mayatk للغة APL"
+  },
+  {
+    "name": "ovos_gui_api_client",
+    "repo": "AmmarBasha2011/apl-ovos_gui_api_client",
+    "title": "مكتبة ovos_gui_api_client للغة APL"
+  },
+  {
+    "name": "admin_scripts",
+    "repo": "AmmarBasha2011/apl-admin_scripts",
+    "title": "مكتبة admin_scripts للغة APL"
+  },
+  {
+    "name": "nose_htmloutput",
+    "repo": "AmmarBasha2011/apl-nose_htmloutput",
+    "title": "مكتبة nose_htmloutput للغة APL"
+  },
+  {
+    "name": "har2locust",
+    "repo": "AmmarBasha2011/apl-har2locust",
+    "title": "مكتبة har2locust للغة APL"
+  },
+  {
+    "name": "struct_writer",
+    "repo": "AmmarBasha2011/apl-struct_writer",
+    "title": "مكتبة struct_writer للغة APL"
+  },
+  {
+    "name": "opendatasets",
+    "repo": "AmmarBasha2011/apl-opendatasets",
+    "title": "مكتبة opendatasets للغة APL"
   }
 ]
