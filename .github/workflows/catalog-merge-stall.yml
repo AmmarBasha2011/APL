@@ -19,9 +19,13 @@ on:
         type: boolean
         default: false
 
+# Read-only on purpose. The repository does not grant Actions the right to create issues or pull
+# requests (main, 22 Dec: the workflow token is the widest thing here and the least specific, so it
+# is not widened for a cron). An alarm step that calls `gh issue create` therefore fails with
+# "Resource not accessible by integration", and the failure of the failure path is silence. The
+# alarm is the lane's: it posts the issue with its own token when this run goes red.
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: catalog-merge-stall
@@ -50,34 +54,6 @@ jobs:
           set -e
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
           exit $CODE
-
-      - name: say it where a person will see it
-        if: steps.gate.outputs.code == '1'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          {
-            echo "The scheduled merge check failed at $(date -u +%FT%TZ)."
-            echo
-            echo '```'
-            cat /tmp/gate.txt
-            echo '```'
-            echo
-            echo "Rule: a merge that should have fired and did not is a defect. The check is tools/check_merge_stall.py, every 30 minutes. This issue closes itself on the next healthy run."
-          } > /tmp/issue.md
-          NUM=$(gh issue list --state open --search 'in:title "Catalog merge overdue"' --json number --jq '.[0].number // empty')
-          if [ -z "$NUM" ]; then gh issue create --title "Catalog merge overdue" --body-file /tmp/issue.md
-          else gh issue comment "$NUM" --body-file /tmp/issue.md; fi
-
-      - name: clear the alarm when healthy again
-        if: steps.gate.outputs.code == '0'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          NUM=$(gh issue list --state open --search 'in:title "Catalog merge overdue"' --json number --jq '.[0].number // empty')
-          if [ -n "$NUM" ]; then gh issue close "$NUM" --comment "Healthy again: $(cat /tmp/gate.txt)"; fi
 
       - name: fail the run on a defect or on cannot-tell
         if: steps.gate.outputs.code != '0'
