@@ -46,6 +46,9 @@ if sys.argv[1] == 'open':
     for f in ('build_doc_facts', 'refresh_library_words', 'build_grammar', 'check_libraries', 'build_playground'): print(f, sh(f'python3 tools/{f}.py', 900).splitlines()[-1:])
     print(sh('git -c user.email=ammarbasha2011@users.noreply.github.com -c user.name=AmmarBasha2011 commit -qam "Add %d Arabized libraries, wave 3 (catalog %d)"' % (len(add), len(d))))
     print('added', len(add), 'catalog', len(d), 'names', [r['name'] for r in add][:3], '...')
+    os.makedirs(os.path.expanduser('~/w3'), exist_ok=True)  # a fresh runner has no ~/w3; this
+    # crashed the opener's first successful run at the last step, after the rows were appended
+    # and every tool had run
     with open(os.path.expanduser('~/w3/pending.json'), 'w') as fh:
         json.dump({'branch': br, 'n': len(add), 'catalog': len(d), 'names': [r['name'] for r in add]}, fh, ensure_ascii=False)
 elif sys.argv[1] == 'push':
