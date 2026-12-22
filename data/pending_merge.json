@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T02:38:54Z",
+ "generated_at": "2026-12-22T02:39:18Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -49,6 +49,12 @@
    "repo": "AmmarBasha2011/apl-cashu",
    "title": "مكتبة cashu للغة APL",
    "row": 952
+  },
+  {
+   "name": "mayatk",
+   "repo": "AmmarBasha2011/apl-mayatk",
+   "title": "مكتبة mayatk للغة APL",
+   "row": 953
   }
  ]
 }
