@@ -26,7 +26,11 @@ if sys.argv[1] == 'open':
     for r in rows:
         if r['name'] not in names and r['name'] not in seen: add.append(r); seen.add(r['name'])
     add = add[:BATCH]; assert add, 'nothing new to add'  # nosec B101
-    br = f'wave3-{old + 1}'; sh(f'git checkout -q -B {br} origin/main')
+    # The branch carries the catalog size AND the minute it was cut. `wave3-<n>` alone collides
+    # with a branch left on the remote by an earlier run, and a rejected push used to be printed
+    # and ignored, so the PR pointed at whatever that old branch held.
+    import time as _t
+    br = f'wave3-{old + 1}-{_t.strftime("%m%d%H%M")}'; sh(f'git checkout -q -B {br} origin/main')
     for r in add: d.append({'name': r['name'], 'repo': r['repo'], 'title': r['title']})
     with open(A + '/data/libraries.json', 'w', encoding='utf-8') as fh:
         json.dump(d, fh, ensure_ascii=False, indent=2)
@@ -57,7 +61,17 @@ if sys.argv[1] == 'open':
 elif sys.argv[1] == 'push':
     with open(os.path.expanduser('~/w3/pending.json')) as fh:
         p = json.load(fh)
-    print(sh(f'git push -q "https://x-access-token:{T}@github.com/AmmarBasha2011/APL.git" {p["branch"]}'))
+    out = sh(f'git push "https://x-access-token:{T}@github.com/AmmarBasha2011/APL.git" {p["branch"]}')
+    print(out)
+    # A push that is rejected (the branch already exists on the remote) exits non-zero and
+    # changes nothing, but this script used to go on and open a PR anyway: on 2026-12-22 the
+    # opener cut `wave3-8131`, the push was rejected, and PR #807 pointed at a stale branch
+    # while the 11 rows sat in the local commit. Read the remote back and stop.
+    head = sh('git rev-parse HEAD').strip().splitlines()[-1]
+    remote = sh(f'git ls-remote origin refs/heads/{p["branch"]}').strip().split()
+    if not remote or remote[0] != head:
+        raise SystemExit(f'push did not land: remote {remote[0] if remote else "(missing)"} != HEAD {head}. '
+                         'Nothing was opened; re-run `open` so a fresh branch is cut.')
     pr = api('/pulls', 'POST', {'title': f'Add {p["n"]} Arabized libraries, wave 3 (catalog {p["catalog"]})', 'head': p['branch'], 'base': 'main', 'body': 'Wave 3 batch. Each library smoke-tested through the APL runtime by its worker.'})
     print(pr.get('html_url'), pr.get('number'), sh('git rev-parse HEAD').strip(), pr.get('message'))
 elif sys.argv[1] == 'wait':
