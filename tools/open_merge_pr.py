@@ -23,6 +23,7 @@ import os
 import subprocess
 import tempfile
 import sys
+import urllib.request
 
 PENDING = 'data/pending_merge.json'
 CATALOG = 'data/libraries.json'
@@ -33,6 +34,14 @@ def sh(*args, check=True):
     if check and r.returncode:
         raise RuntimeError(' '.join(args) + ': ' + (r.stderr or r.stdout).strip()[:300])
     return (r.stdout + r.stderr)
+
+
+def api_json(path):
+    req = urllib.request.Request('https://api.github.com/repos/AmmarBasha2011/APL' + path,
+                                 headers={'Authorization': 'token ' + os.environ['GH_TOKEN'],
+                                          'Accept': 'application/vnd.github+json'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
 
 
 def parse_iso(s):
@@ -92,6 +101,25 @@ def main():
               % (PENDING, generated.strftime('%Y-%m-%dT%H:%M:%SZ'),
                  merged.strftime('%Y-%m-%dT%H:%M:%SZ'), len(rows)))
         return 2
+
+    # One catalog batch PR at a time (main, 22 Dec). On 22 Dec two PRs carried the same eleven
+    # rows: #807 was opened at 14:21 pointing at a branch whose push had been rejected, the lane
+    # opened #808 at 14:23 on a fresh branch because #807 looked stale, and both were merged. The
+    # row test above cannot catch that - when #808 was opened the rows were not in the catalog
+    # yet - so the guard has to be the open PR itself. Refuse, name it, and let the lane merge or
+    # close it first; a refused open is visible, a second PR is not.
+    try:
+        open_prs = api_json('/pulls?state=open&per_page=50')
+    except Exception as e:
+        print('CANNOT TELL: could not list open pull requests: %s' % e)
+        return 2
+    blocking = [q for q in open_prs if ((q.get('head') or {}).get('ref') or '').startswith('wave3-')]
+    if blocking:
+        q = blocking[0]
+        print('REFUSING: #%d "%s" is already open with a catalog batch (%s). One at a time: merge '
+              'or close it, then open the next.' % (q['number'], (q.get('title') or '')[:60],
+                                                    (q.get('head') or {}).get('ref')))
+        return 3
 
     rows = rows[:a.max_rows]
     with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as fh:
