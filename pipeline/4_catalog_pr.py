@@ -105,7 +105,15 @@ elif sys.argv[1] == 'push':
     print(pr.get('html_url'), pr.get('number'), sh('git rev-parse HEAD').strip(), pr.get('message'))
 elif sys.argv[1] == 'wait':
     pr, sha = sys.argv[2:4]
-    cr = api(f'/commits/{sha}/check-runs')['check_runs']; print([(c['name'], c['status'], c['conclusion']) for c in cr])
+    # The default page is 30. PR #816 carried 48 check-runs and the Windows job was the 48th:
+    # it was still in_progress when the merge went through, and this step reported a clean green
+    # because it never saw it. Ask for a full page and refuse when the API says there are more
+    # than it returned - a check you cannot see is not a check that passed.
+    d = api(f'/commits/{sha}/check-runs?per_page=100')
+    cr = d['check_runs']; print([(c['name'], c['status'], c['conclusion']) for c in cr])
+    if d.get('total_count', len(cr)) > len(cr):
+        print('NOT READY: %s has %d check-runs and only %d came back: cannot see them all'
+              % (sha, d['total_count'], len(cr))); sys.exit(2)
     # A check that found nothing to report (neutral) or did not apply to a pull request (skipped)
     # is not a failure. PR 807 on 22 Dec had 30 check-runs, all completed: 27 success, 2 neutral
     # (ESLint, Bandit) and 1 skipped (the GHCR publish). The old rule here demanded every
