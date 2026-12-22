@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T23:50:09Z",
+ "generated_at": "2026-12-22T23:50:31Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,12 @@
    "repo": "AmmarBasha2011/apl-kcwarden",
    "title": "مكتبة kcwarden للغة APL",
    "row": 999
+  },
+  {
+   "name": "altruan_agenten",
+   "repo": "AmmarBasha2011/apl-altruan_agenten",
+   "title": "مكتبة altruan_agenten للغة APL",
+   "row": 1001
   }
  ]
 }
