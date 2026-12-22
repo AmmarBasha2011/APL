@@ -123,3 +123,18 @@ lane merged happily through its own code and nobody saw it. If the script is slo
 make it faster or clearer, do not go around it. A timeout that fails a merge on the clock
 rather than on its content is the same mistake in miniature: the word refresh reads every
 library in the catalog and needs a budget that fits that, not one sized for a handful.
+
+**6. Which trigger is primary.** The lane's own wake is the primary trigger for a merge; the
+scheduled workflow is the backstop. Observed on the night of 21-22 Dec: the lane opened its
+merges at 00:18Z and 03:37:59Z, the second three minutes after the three-hour line; GitHub's
+cron produced one scheduled run of `catalog-merge-open` (01:12Z) and one of
+`catalog-merge-stall` (23:59Z) across roughly six and a half hours of half-hourly slots. So a
+`*/30` cron in this repository is closer to "roughly hourly, when the queue allows it", and a
+tighter cron would buy more skipped slots rather than more runs.
+
+Consequences, in order of importance. The lane's read is the real monitor, because it is the
+thing that actually runs on time. The stall alarm is a backstop that may itself skip slots,
+so a quiet alarm is weak evidence that nothing is wrong; treat a quiet alarm plus a stale
+catalog as the case it cannot see. And the opener is worth having because when it does run it
+exercises the same `4_catalog_pr.py` a person does, which is how the count-marker bug and the
+missing `~/w3` were found at all.
