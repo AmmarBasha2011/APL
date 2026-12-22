@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T05:40:56Z",
+ "generated_at": "2026-12-22T05:41:21Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,12 @@
    "repo": "AmmarBasha2011/apl-har2locust",
    "title": "مكتبة har2locust للغة APL",
    "row": 957
+  },
+  {
+   "name": "struct_writer",
+   "repo": "AmmarBasha2011/apl-struct_writer",
+   "title": "مكتبة struct_writer للغة APL",
+   "row": 958
   }
  ]
 }
