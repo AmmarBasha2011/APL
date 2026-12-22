@@ -61,6 +61,28 @@ if sys.argv[1] == 'open':
 elif sys.argv[1] == 'push':
     with open(os.path.expanduser('~/w3/pending.json')) as fh:
         p = json.load(fh)
+    # Two runs four minutes apart can both cut a branch for the same rows: on 2026-12-22 the
+    # opener's own PR call failed silently, a second run opened #814 with the same six rows that
+    # #812 already carried, and both sat open. Read the open wave3 PRs' catalog patches and stop
+    # when any of our names is already in one, instead of relying on whoever runs this to notice.
+    ours = set(p['names'])
+    for other in api('/pulls?state=open&per_page=100') or []:
+        ref = str((other.get('head') or {}).get('ref') or '')
+        if not ref.startswith('wave3-') or ref == p['branch']:
+            continue
+        theirs = set()
+        for f in api(f"/pulls/{other['number']}/files?per_page=100") or []:
+            if f.get('filename') != 'data/libraries.json':
+                continue
+            for line in (f.get('patch') or '').splitlines():
+                m = re.match(r'\+\s*"name":\s*"([^"]+)"', line)
+                if m:
+                    theirs.add(m.group(1))
+        both = sorted(ours & theirs)
+        if both:
+            raise SystemExit(f"not opening: PR #{other['number']} ({ref}) is already open with "
+                             f"{len(both)} of these rows: {', '.join(both[:10])}. "
+                             "Wait for it to merge or close, then re-run `open`.")
     out = sh(f'git push "https://x-access-token:{T}@github.com/AmmarBasha2011/APL.git" {p["branch"]}')
     print(out)
     # A push that is rejected (the branch already exists on the remote) exits non-zero and
