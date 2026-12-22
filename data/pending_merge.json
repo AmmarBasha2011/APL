@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T08:43:10Z",
+ "generated_at": "2026-12-22T08:43:35Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,12 @@
    "repo": "AmmarBasha2011/apl-imouapi",
    "title": "مكتبة imouapi للغة APL",
    "row": 963
+  },
+  {
+   "name": "motrixsim",
+   "repo": "AmmarBasha2011/apl-motrixsim",
+   "title": "مكتبة motrixsim للغة APL",
+   "row": 964
   }
  ]
 }
