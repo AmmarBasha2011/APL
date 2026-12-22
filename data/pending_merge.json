@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T10:14:38Z",
+ "generated_at": "2026-12-22T10:15:05Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -49,6 +49,12 @@
    "repo": "AmmarBasha2011/apl-caikit",
    "title": "مكتبة caikit للغة APL",
    "row": 967
+  },
+  {
+   "name": "dataproc_jupyter_plugin",
+   "repo": "AmmarBasha2011/apl-dataproc_jupyter_plugin",
+   "title": "مكتبة dataproc_jupyter_plugin للغة APL",
+   "row": 968
   }
  ]
 }
