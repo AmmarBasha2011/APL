@@ -73,6 +73,13 @@ elif sys.argv[1] == 'push':
         raise SystemExit(f'push did not land: remote {remote[0] if remote else "(missing)"} != HEAD {head}. '
                          'Nothing was opened; re-run `open` so a fresh branch is cut.')
     pr = api('/pulls', 'POST', {'title': f'Add {p["n"]} Arabized libraries, wave 3 (catalog {p["catalog"]})', 'head': p['branch'], 'base': 'main', 'body': 'Wave 3 batch. Each library smoke-tested through the APL runtime by its worker.'})
+    # A failed POST used to print three Nones and exit 0: on 22 Dec the opener pushed
+    # wave3-8142-12221739, the pull-request call came back an error, and the workflow went green
+    # with no PR and nothing for the merger to find. The same six rows then had to be opened by
+    # hand. Print the API's own answer and fail.
+    if not pr.get('number'):
+        raise SystemExit('pull request not created: %s. The branch %s is pushed; open it again or '
+                         'create the PR for that branch.' % (pr, p['branch']))
     print(pr.get('html_url'), pr.get('number'), sh('git rev-parse HEAD').strip(), pr.get('message'))
 elif sys.argv[1] == 'wait':
     pr, sha = sys.argv[2:4]
