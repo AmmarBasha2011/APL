@@ -63,6 +63,19 @@ elif sys.argv[1] == 'push':
 elif sys.argv[1] == 'wait':
     pr, sha = sys.argv[2:4]
     cr = api(f'/commits/{sha}/check-runs')['check_runs']; print([(c['name'], c['status'], c['conclusion']) for c in cr])
-    if len(cr) >= 6 and all(c['status'] == 'completed' and c['conclusion'] == 'success' for c in cr):
-        r = api(f'/pulls/{pr}/merge', 'PUT', {'merge_method': 'squash'}); print(r.get('merged'), r.get('sha'), r.get('message'))
-    else: print('NOT READY')
+    # A check that found nothing to report (neutral) or did not apply to a pull request (skipped)
+    # is not a failure. PR 807 on 22 Dec had 30 check-runs, all completed: 27 success, 2 neutral
+    # (ESLint, Bandit) and 1 skipped (the GHCR publish). The old rule here demanded every
+    # conclusion be exactly 'success' and answered NOT READY, so a merge that should have fired
+    # did not - the same defect family as the count literal and the missing ~/w3: a rule that was
+    # never true in the environment it runs in. Only a non-completed run or a conclusion outside
+    # PASS blocks, and every blocking check is named; NOT READY also exits non-zero so the caller
+    # cannot read it as 'nothing to do'.
+    PASS = {'success', 'neutral', 'skipped'}
+    if len(cr) < 6:
+        print('NOT READY: %d check-runs on %s, too few to trust' % (len(cr), sha)); sys.exit(2)
+    blocking = [(c['name'], c['status'], c['conclusion']) for c in cr
+                if c['status'] != 'completed' or (c['conclusion'] or '') not in PASS]
+    if blocking:
+        print('NOT READY: %d blocking check(s): %s' % (len(blocking), blocking[:10])); sys.exit(2)
+    r = api(f'/pulls/{pr}/merge', 'PUT', {'merge_method': 'squash'}); print(r.get('merged'), r.get('sha'), r.get('message'))
