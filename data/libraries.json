@@ -44155,5 +44155,35 @@
     "name": "durable",
     "repo": "AmmarBasha2011/apl-durable",
     "title": "مكتبة durable للغة APL"
+  },
+  {
+    "name": "proteus",
+    "repo": "AmmarBasha2011/apl-proteus",
+    "title": "مكتبة proteus للغة APL"
+  },
+  {
+    "name": "streamlit_ext",
+    "repo": "AmmarBasha2011/apl-streamlit_ext",
+    "title": "مكتبة streamlit_ext للغة APL"
+  },
+  {
+    "name": "ai2thor",
+    "repo": "AmmarBasha2011/apl-ai2thor",
+    "title": "مكتبة ai2thor للغة APL"
+  },
+  {
+    "name": "log2d",
+    "repo": "AmmarBasha2011/apl-log2d",
+    "title": "مكتبة log2d للغة APL"
+  },
+  {
+    "name": "aliyunsdkfnf",
+    "repo": "AmmarBasha2011/apl-aliyunsdkfnf",
+    "title": "مكتبة aliyunsdkfnf للغة APL"
+  },
+  {
+    "name": "text_chipper",
+    "repo": "AmmarBasha2011/apl-text_chipper",
+    "title": "مكتبة text_chipper للغة APL"
   }
 ]
