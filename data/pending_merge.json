@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T01:07:30Z",
+ "generated_at": "2026-12-22T01:07:53Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,12 @@
    "repo": "AmmarBasha2011/apl-itofin",
    "title": "مكتبة itofin للغة APL",
    "row": 948
+  },
+  {
+   "name": "browsers",
+   "repo": "AmmarBasha2011/apl-browsers",
+   "title": "مكتبة browsers للغة APL",
+   "row": 949
   }
  ]
 }
