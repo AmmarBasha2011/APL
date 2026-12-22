@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T05:41:21Z",
+ "generated_at": "2026-12-22T05:41:48Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -31,6 +31,12 @@
    "repo": "AmmarBasha2011/apl-struct_writer",
    "title": "مكتبة struct_writer للغة APL",
    "row": 958
+  },
+  {
+   "name": "opendatasets",
+   "repo": "AmmarBasha2011/apl-opendatasets",
+   "title": "مكتبة opendatasets للغة APL",
+   "row": 959
   }
  ]
 }
