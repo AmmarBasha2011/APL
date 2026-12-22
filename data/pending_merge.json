@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T05:41:48Z",
+ "generated_at": "2026-12-22T07:13:13Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -37,6 +37,12 @@
    "repo": "AmmarBasha2011/apl-opendatasets",
    "title": "مكتبة opendatasets للغة APL",
    "row": 959
+  },
+  {
+   "name": "kitten_text_processing",
+   "repo": "AmmarBasha2011/apl-kitten_text_processing",
+   "title": "مكتبة kitten_text_processing للغة APL",
+   "row": 960
   }
  ]
 }
