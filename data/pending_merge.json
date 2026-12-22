@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T16:17:27Z",
+ "generated_at": "2026-12-22T16:17:50Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,12 @@
    "repo": "AmmarBasha2011/apl-log2d",
    "title": "مكتبة log2d للغة APL",
    "row": 984
+  },
+  {
+   "name": "aliyunsdkfnf",
+   "repo": "AmmarBasha2011/apl-aliyunsdkfnf",
+   "title": "مكتبة aliyunsdkfnf للغة APL",
+   "row": 985
   }
  ]
 }
