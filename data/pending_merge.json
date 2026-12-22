@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T14:46:23Z",
+ "generated_at": "2026-12-22T14:46:47Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -7,6 +7,12 @@
    "repo": "AmmarBasha2011/apl-proteus",
    "title": "مكتبة proteus للغة APL",
    "row": 981
+  },
+  {
+   "name": "streamlit_ext",
+   "repo": "AmmarBasha2011/apl-streamlit_ext",
+   "title": "مكتبة streamlit_ext للغة APL",
+   "row": 982
   }
  ]
 }
