@@ -43950,5 +43950,35 @@
     "name": "taskito",
     "repo": "AmmarBasha2011/apl-taskito",
     "title": "مكتبة taskito للغة APL"
+  },
+  {
+    "name": "confget",
+    "repo": "AmmarBasha2011/apl-confget",
+    "title": "مكتبة confget للغة APL"
+  },
+  {
+    "name": "nlup",
+    "repo": "AmmarBasha2011/apl-nlup",
+    "title": "مكتبة nlup للغة APL"
+  },
+  {
+    "name": "matlab_proxy",
+    "repo": "AmmarBasha2011/apl-matlab_proxy",
+    "title": "مكتبة matlab_proxy للغة APL"
+  },
+  {
+    "name": "jcloud",
+    "repo": "AmmarBasha2011/apl-jcloud",
+    "title": "مكتبة jcloud للغة APL"
+  },
+  {
+    "name": "zeusdb_vector_database",
+    "repo": "AmmarBasha2011/apl-zeusdb_vector_database",
+    "title": "مكتبة zeusdb_vector_database للغة APL"
+  },
+  {
+    "name": "docsible",
+    "repo": "AmmarBasha2011/apl-docsible",
+    "title": "مكتبة docsible للغة APL"
   }
 ]
