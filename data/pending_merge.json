@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T07:13:41Z",
+ "generated_at": "2026-12-22T07:14:09Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -49,6 +49,12 @@
    "repo": "AmmarBasha2011/apl-xerparser",
    "title": "مكتبة xerparser للغة APL",
    "row": 961
+  },
+  {
+   "name": "uploadserver",
+   "repo": "AmmarBasha2011/apl-uploadserver",
+   "title": "مكتبة uploadserver للغة APL",
+   "row": 962
   }
  ]
 }
