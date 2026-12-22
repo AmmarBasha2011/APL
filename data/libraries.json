@@ -44055,5 +44055,50 @@
     "name": "opendatasets",
     "repo": "AmmarBasha2011/apl-opendatasets",
     "title": "مكتبة opendatasets للغة APL"
+  },
+  {
+    "name": "kitten_text_processing",
+    "repo": "AmmarBasha2011/apl-kitten_text_processing",
+    "title": "مكتبة kitten_text_processing للغة APL"
+  },
+  {
+    "name": "xerparser",
+    "repo": "AmmarBasha2011/apl-xerparser",
+    "title": "مكتبة xerparser للغة APL"
+  },
+  {
+    "name": "uploadserver",
+    "repo": "AmmarBasha2011/apl-uploadserver",
+    "title": "مكتبة uploadserver للغة APL"
+  },
+  {
+    "name": "imouapi",
+    "repo": "AmmarBasha2011/apl-imouapi",
+    "title": "مكتبة imouapi للغة APL"
+  },
+  {
+    "name": "motrixsim",
+    "repo": "AmmarBasha2011/apl-motrixsim",
+    "title": "مكتبة motrixsim للغة APL"
+  },
+  {
+    "name": "readable_password",
+    "repo": "AmmarBasha2011/apl-readable_password",
+    "title": "مكتبة readable_password للغة APL"
+  },
+  {
+    "name": "galaxy_utils",
+    "repo": "AmmarBasha2011/apl-galaxy_utils",
+    "title": "مكتبة galaxy_utils للغة APL"
+  },
+  {
+    "name": "caikit",
+    "repo": "AmmarBasha2011/apl-caikit",
+    "title": "مكتبة caikit للغة APL"
+  },
+  {
+    "name": "dataproc_jupyter_plugin",
+    "repo": "AmmarBasha2011/apl-dataproc_jupyter_plugin",
+    "title": "مكتبة dataproc_jupyter_plugin للغة APL"
   }
 ]
