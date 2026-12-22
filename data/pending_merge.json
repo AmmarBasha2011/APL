@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T08:43:35Z",
+ "generated_at": "2026-12-22T08:44:02Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -31,6 +31,12 @@
    "repo": "AmmarBasha2011/apl-motrixsim",
    "title": "مكتبة motrixsim للغة APL",
    "row": 964
+  },
+  {
+   "name": "readable_password",
+   "repo": "AmmarBasha2011/apl-readable_password",
+   "title": "مكتبة readable_password للغة APL",
+   "row": 965
   }
  ]
 }
