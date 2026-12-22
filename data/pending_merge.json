@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T13:18:56Z",
+ "generated_at": "2026-12-22T13:21:44Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -49,6 +49,12 @@
    "repo": "AmmarBasha2011/apl-boston_logger",
    "title": "مكتبة boston_logger للغة APL",
    "row": 977
+  },
+  {
+   "name": "faker_security",
+   "repo": "AmmarBasha2011/apl-faker_security",
+   "title": "مكتبة faker_security للغة APL",
+   "row": 978
   }
  ]
 }
