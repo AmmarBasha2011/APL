@@ -112,3 +112,14 @@ independently. Rule: blocked means the package genuinely fails to import or run,
 exception recorded. Anything that dies at the probe or parse stage is a generator bug, it is
 excluded from the catalog, and it must never sit in the blocked count, because a false blocked
 entry hides a tooling problem behind what looks like a library problem.
+
+**5. One merge path.** `pipeline/4_catalog_pr.py` is the only way a batch reaches the catalog.
+The scheduled opener (`.github/workflows/catalog-merge-open.yml` → `tools/open_merge_pr.py`)
+runs it, and a person or a lane runs it too. A second, faster path kept for one lane is a path
+that stops being exercised, and this file's own history is the proof: the count literal this
+script looked for in `README.md` had been gone for days behind the `<!--عدد_المكتبات-->`
+markers, so the script crashed the first time a clock ran it, at 23:49Z on 21 Dec, while the
+lane merged happily through its own code and nobody saw it. If the script is slow or awkward,
+make it faster or clearer, do not go around it. A timeout that fails a merge on the clock
+rather than on its content is the same mistake in miniature: the word refresh reads every
+library in the catalog and needs a budget that fits that, not one sized for a handful.
