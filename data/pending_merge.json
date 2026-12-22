@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T02:38:29Z",
+ "generated_at": "2026-12-22T02:38:54Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -43,6 +43,12 @@
    "repo": "AmmarBasha2011/apl-bluetti_bt_lib",
    "title": "مكتبة bluetti_bt_lib للغة APL",
    "row": 951
+  },
+  {
+   "name": "cashu",
+   "repo": "AmmarBasha2011/apl-cashu",
+   "title": "مكتبة cashu للغة APL",
+   "row": 952
   }
  ]
 }
