@@ -1,16 +1,17 @@
 # جرد فحوص الأمان المجدولة
 
-كل مستودع عنده `security.yml` بجدولة أسبوعية، وآخر نتيجة جدولة ليه. الجرد ده هو
-المصدر: بيتم إعادة توليده في الفحص الليلي بدل ما مستودع جديد يظهر من غير ما نعرف.
+كل مستودع عنده `security.yml` بجدولة أسبوعية، وآخر نتيجة جدولة ليه وحالة الـworkflow.
+الجرد ده هو المصدر: بيتم إعادة توليده في الفحص الليلي بدل ما مستودع جديد يظهر من غير ما نعرف.
 
-المصدر: بحث الكود في GitHub عن `schedule` جوه `.github/workflows` على حساب
-`AmmarBasha2011`، وبعدها آخر تشغيل بـ`event=schedule` لكل مستودع. التاريخ: 2026-12-21.
+المصدر: بحث الكود في GitHub عن `schedule` جوه `.github/workflows` على حساب `AmmarBasha2011`،
+وبعدها آخر تشغيل بـ`event=schedule` وحالة الـworkflow لكل مستودع. آخر توليد: 2026-12-22.
 
-الإجمالي: **109** مستودع — **102** أخضر على الجدولة، **7** كانوا أحمر واتصلحوا في 2026-12-21.
+الإجمالي: **110** مستودع — **103** أخضر على الجدولة، **7** اتصلحوا في 2026-12-21
+وسجل الجدولة عندهم لسه بيوري فشل 21 ديسمبر لحد تشغيل الاثنين 04:41 UTC (اتأكدوا أخضر بـworkflow_dispatch).
 
 | المستودع | آخر نتيجة جدولة | التاريخ | الحالة |
 | --- | --- | --- | --- |
-| `AmmarBasha2011/APL` | failure | 2026-12-21 | كان أحمر — اتصلح 2026-12-21 |
+| `AmmarBasha2011/APL` | failure | 2026-12-21 | اتصلح 2026-12-21 — الجدولة الجاية بتأكد |
 | `AmmarBasha2011/APL-Docs` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/APL-Examples` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-acp` | success | 2026-12-21 | أخضر |
@@ -29,11 +30,11 @@
 | `AmmarBasha2011/apl-celery` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-collections` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-configparser` | success | 2026-12-21 | أخضر |
-| `AmmarBasha2011/apl-crypto_ext` | failure | 2026-12-21 | كان أحمر — اتصلح 2026-12-21 |
+| `AmmarBasha2011/apl-crypto_ext` | failure | 2026-12-21 | اتصلح 2026-12-21 — الجدولة الجاية بتأكد |
 | `AmmarBasha2011/apl-csv` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-cv2_ext` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-dataclasses` | success | 2026-12-21 | أخضر |
-| `AmmarBasha2011/apl-datadeep` | failure | 2026-12-21 | كان أحمر — اتصلح 2026-12-21 |
+| `AmmarBasha2011/apl-datadeep` | failure | 2026-12-21 | اتصلح 2026-12-21 — الجدولة الجاية بتأكد |
 | `AmmarBasha2011/apl-datafiles` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-datetime` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-decimal` | success | 2026-12-21 | أخضر |
@@ -50,7 +51,7 @@
 | `AmmarBasha2011/apl-humanize` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-idlelib` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-ijd` | success | 2026-12-21 | أخضر |
-| `AmmarBasha2011/apl-inex` | failure | 2026-12-21 | كان أحمر — اتصلح 2026-12-21 |
+| `AmmarBasha2011/apl-inex` | failure | 2026-12-21 | اتصلح 2026-12-21 — الجدولة الجاية بتأكد |
 | `AmmarBasha2011/apl-itertools` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-json` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-lightgbm` | success | 2026-12-21 | أخضر |
@@ -76,7 +77,7 @@
 | `AmmarBasha2011/apl-plotly_ext` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-polars` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-pprint` | success | 2026-12-21 | أخضر |
-| `AmmarBasha2011/apl-pydantic` | failure | 2026-12-21 | كان أحمر — اتصلح 2026-12-21 |
+| `AmmarBasha2011/apl-pydantic` | failure | 2026-12-21 | اتصلح 2026-12-21 — الجدولة الجاية بتأكد |
 | `AmmarBasha2011/apl-pygdeep` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-random` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-re` | success | 2026-12-21 | أخضر |
@@ -94,7 +95,7 @@
 | `AmmarBasha2011/apl-sqlite3` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-statistics` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-statsmodels_ext` | success | 2026-12-21 | أخضر |
-| `AmmarBasha2011/apl-stdfull` | failure | 2026-12-21 | كان أحمر — اتصلح 2026-12-21 |
+| `AmmarBasha2011/apl-stdfull` | failure | 2026-12-21 | اتصلح 2026-12-21 — الجدولة الجاية بتأكد |
 | `AmmarBasha2011/apl-stdlib_ext` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-storedeep` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-string` | success | 2026-12-21 | أخضر |
@@ -114,16 +115,20 @@
 | `AmmarBasha2011/apl-uuid` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-web` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-webdeep` | success | 2026-12-21 | أخضر |
+| `AmmarBasha2011/apl-weblibs` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-webserver` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-xgboost` | success | 2026-12-21 | أخضر |
 | `AmmarBasha2011/apl-xml` | success | 2026-12-21 | أخضر |
-| `AmmarBasha2011/apl-ywp` | failure | 2026-12-21 | كان أحمر — اتصلح 2026-12-21 |
+| `AmmarBasha2011/apl-ywp` | failure | 2026-12-21 | اتصلح 2026-12-21 — الجدولة الجاية بتأكد |
 | `AmmarBasha2011/apl-zoneinfo` | success | 2026-12-21 | أخضر |
 
 ## إعادة التوليد
 
 1. بحث الكود: `q=schedule user:AmmarBasha2011 path:.github/workflows` (كل الصفحات).
-2. لكل مستودع فيه `security.yml`: `GET /repos/{owner}/{repo}/actions/workflows/security.yml/runs?event=schedule&per_page=1`.
-3. أي مستودع نتيجته مش `success` يتحط في الجدول بحالته، ويتفتح له تذكرة في تقرير الفحص الليلي.
+2. لكل مستودع فيه `security.yml`: `GET /repos/{owner}/{repo}/actions/workflows/security.yml` للحالة،
+   و`.../runs?event=schedule&per_page=1` لآخر نتيجة جدولة.
+3. أي مستودع مش `success` أو حالته مش `active` يتحط في الجدول بحالته ويتفتح له بند في تقرير الفحص الليلي.
+   الـworkflow اللي GitHub بيوقفه بـ`disabled_inactivity` بيترجع بـ`PUT .../actions/workflows/{id}/enable`.
 
-الفحوص التانية المجدولة (codeql وغيره) مش في الجدول ده: 138 ملف، 130 أخضر وقت التوليد.
+الفحوص التانية المجدولة (codeql وغيره) مش في الجدول ده.
+
