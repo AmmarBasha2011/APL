@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T01:07:53Z",
+ "generated_at": "2026-12-22T01:08:16Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -31,6 +31,12 @@
    "repo": "AmmarBasha2011/apl-browsers",
    "title": "مكتبة browsers للغة APL",
    "row": 949
+  },
+  {
+   "name": "obsidian_wiki",
+   "repo": "AmmarBasha2011/apl-obsidian_wiki",
+   "title": "مكتبة obsidian_wiki للغة APL",
+   "row": 950
   }
  ]
 }
