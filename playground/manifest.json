@@ -182,6 +182,9 @@
       "path": "core/library_unreadable.py"
     },
     {
+      "path": "core/library_update.py"
+    },
+    {
       "path": "core/library_words.py"
     },
     {
