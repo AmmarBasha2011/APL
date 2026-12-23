@@ -44300,5 +44300,20 @@
     "name": "memnos_sdk",
     "repo": "AmmarBasha2011/apl-memnos_sdk",
     "title": "مكتبة memnos_sdk للغة APL"
+  },
+  {
+    "name": "core",
+    "repo": "AmmarBasha2011/apl-core",
+    "title": "مكتبة core للغة APL"
+  },
+  {
+    "name": "ddxdb",
+    "repo": "AmmarBasha2011/apl-ddxdb",
+    "title": "مكتبة ddxdb للغة APL"
+  },
+  {
+    "name": "aliyunsdksaf",
+    "repo": "AmmarBasha2011/apl-aliyunsdksaf",
+    "title": "مكتبة aliyunsdksaf للغة APL"
   }
 ]
