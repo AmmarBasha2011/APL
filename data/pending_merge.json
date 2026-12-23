@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T07:27:06Z",
+ "generated_at": "2026-12-23T07:27:28Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -31,6 +31,12 @@
    "repo": "AmmarBasha2011/apl-value_object_pattern",
    "title": "مكتبة value_object_pattern للغة APL",
    "row": 1019
+  },
+  {
+   "name": "aliyunsdkmoguan_sdk",
+   "repo": "AmmarBasha2011/apl-aliyunsdkmoguan_sdk",
+   "title": "مكتبة aliyunsdkmoguan_sdk للغة APL",
+   "row": 1020
   }
  ]
 }
