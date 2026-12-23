@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T01:20:41Z",
+ "generated_at": "2026-12-23T01:21:07Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -43,6 +43,12 @@
    "repo": "AmmarBasha2011/apl-genomicranges",
    "title": "مكتبة genomicranges للغة APL",
    "row": 1003
+  },
+  {
+   "name": "dtool_cli",
+   "repo": "AmmarBasha2011/apl-dtool_cli",
+   "title": "مكتبة dtool_cli للغة APL",
+   "row": 1004
   }
  ]
 }
