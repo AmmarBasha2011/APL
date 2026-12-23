@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T19:29:18Z",
+ "generated_at": "2026-12-23T20:59:03Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,24 @@
    "repo": "AmmarBasha2011/apl-visa",
    "title": "مكتبة visa للغة APL",
    "row": 1047
+  },
+  {
+   "name": "agento11y_langchain",
+   "repo": "AmmarBasha2011/apl-agento11y_langchain",
+   "title": "مكتبة agento11y_langchain للغة APL",
+   "row": 1048
+  },
+  {
+   "name": "bookkeeper",
+   "repo": "AmmarBasha2011/apl-bookkeeper",
+   "title": "مكتبة bookkeeper للغة APL",
+   "row": 1049
+  },
+  {
+   "name": "statefun",
+   "repo": "AmmarBasha2011/apl-statefun",
+   "title": "مكتبة statefun للغة APL",
+   "row": 1050
   }
  ]
 }
