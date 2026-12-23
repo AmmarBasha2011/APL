@@ -44260,5 +44260,30 @@
     "name": "altruan_agenten",
     "repo": "AmmarBasha2011/apl-altruan_agenten",
     "title": "مكتبة altruan_agenten للغة APL"
+  },
+  {
+    "name": "genomicranges",
+    "repo": "AmmarBasha2011/apl-genomicranges",
+    "title": "مكتبة genomicranges للغة APL"
+  },
+  {
+    "name": "dtool_cli",
+    "repo": "AmmarBasha2011/apl-dtool_cli",
+    "title": "مكتبة dtool_cli للغة APL"
+  },
+  {
+    "name": "plures",
+    "repo": "AmmarBasha2011/apl-plures",
+    "title": "مكتبة plures للغة APL"
+  },
+  {
+    "name": "prestring",
+    "repo": "AmmarBasha2011/apl-prestring",
+    "title": "مكتبة prestring للغة APL"
+  },
+  {
+    "name": "britive",
+    "repo": "AmmarBasha2011/apl-britive",
+    "title": "مكتبة britive للغة APL"
   }
 ]
