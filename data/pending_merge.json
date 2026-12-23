@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T13:27:07Z",
+ "generated_at": "2026-12-23T14:57:30Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -37,6 +37,18 @@
    "repo": "AmmarBasha2011/apl-pylogctx",
    "title": "مكتبة pylogctx للغة APL",
    "row": 1035
+  },
+  {
+   "name": "rapid_api_client",
+   "repo": "AmmarBasha2011/apl-rapid_api_client",
+   "title": "مكتبة rapid_api_client للغة APL",
+   "row": 1037
+  },
+  {
+   "name": "hive_builder",
+   "repo": "AmmarBasha2011/apl-hive_builder",
+   "title": "مكتبة hive_builder للغة APL",
+   "row": 1038
   }
  ]
 }
