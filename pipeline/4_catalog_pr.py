@@ -79,10 +79,18 @@ elif sys.argv[1] == 'push':
                 if m:
                     theirs.add(m.group(1))
         both = sorted(ours & theirs)
+        # One catalog PR at a time, even when the rows do not overlap (main, 23 Dec): every batch
+        # edits data/libraries.json and the README marker, so two open PRs conflict in the file
+        # whatever their rows are, and the second needs a rebase nobody planned for. The row test
+        # stays as the second half of the guard: it names the rows when they do collide.
         if both:
             raise SystemExit(f"not opening: PR #{other['number']} ({ref}) is already open with "
-                             f"{len(both)} of these rows: {', '.join(both[:10])}. "
-                             "Wait for it to merge or close, then re-run `open`.")
+                             f"{len(both)} of these rows: {', '.join(both[:10])}. One catalog PR at "
+                             "a time - merge or close it, then re-run `open`.")
+        raise SystemExit(f"not opening: PR #{other['number']} ({ref}) is already open. One catalog "
+                         "PR at a time, whatever the rows: every batch edits data/libraries.json "
+                         "and the README marker, so two open PRs conflict in the file. Merge or "
+                         "close it, then re-run `open`.")
     out = sh(f'git push "https://x-access-token:{T}@github.com/AmmarBasha2011/APL.git" {p["branch"]}')
     print(out)
     # A push that is rejected (the branch already exists on the remote) exits non-zero and
