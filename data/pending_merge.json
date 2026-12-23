@@ -1,43 +1,7 @@
 {
- "generated_at": "2026-12-23T01:21:07Z",
+ "generated_at": "2026-12-23T02:51:30Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
-  {
-   "name": "exception",
-   "repo": "AmmarBasha2011/apl-exception",
-   "title": "مكتبة exception للغة APL",
-   "row": 996
-  },
-  {
-   "name": "caveclient",
-   "repo": "AmmarBasha2011/apl-caveclient",
-   "title": "مكتبة caveclient للغة APL",
-   "row": 997
-  },
-  {
-   "name": "predictygraph",
-   "repo": "AmmarBasha2011/apl-predictygraph",
-   "title": "مكتبة predictygraph للغة APL",
-   "row": 998
-  },
-  {
-   "name": "kcwarden",
-   "repo": "AmmarBasha2011/apl-kcwarden",
-   "title": "مكتبة kcwarden للغة APL",
-   "row": 999
-  },
-  {
-   "name": "configmypy",
-   "repo": "AmmarBasha2011/apl-configmypy",
-   "title": "مكتبة configmypy للغة APL",
-   "row": 1000
-  },
-  {
-   "name": "altruan_agenten",
-   "repo": "AmmarBasha2011/apl-altruan_agenten",
-   "title": "مكتبة altruan_agenten للغة APL",
-   "row": 1001
-  },
   {
    "name": "genomicranges",
    "repo": "AmmarBasha2011/apl-genomicranges",
@@ -49,6 +13,12 @@
    "repo": "AmmarBasha2011/apl-dtool_cli",
    "title": "مكتبة dtool_cli للغة APL",
    "row": 1004
+  },
+  {
+   "name": "plures",
+   "repo": "AmmarBasha2011/apl-plures",
+   "title": "مكتبة plures للغة APL",
+   "row": 1005
   }
  ]
 }
