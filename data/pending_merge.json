@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T02:51:30Z",
+ "generated_at": "2026-12-23T02:51:53Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -19,6 +19,12 @@
    "repo": "AmmarBasha2011/apl-plures",
    "title": "مكتبة plures للغة APL",
    "row": 1005
+  },
+  {
+   "name": "prestring",
+   "repo": "AmmarBasha2011/apl-prestring",
+   "title": "مكتبة prestring للغة APL",
+   "row": 1006
   }
  ]
 }
