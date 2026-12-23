@@ -44375,5 +44375,35 @@
     "name": "huaweicloudsdkfrs",
     "repo": "AmmarBasha2011/apl-huaweicloudsdkfrs",
     "title": "مكتبة huaweicloudsdkfrs للغة APL"
+  },
+  {
+    "name": "merlin",
+    "repo": "AmmarBasha2011/apl-merlin",
+    "title": "مكتبة merlin للغة APL"
+  },
+  {
+    "name": "jquants_mcp",
+    "repo": "AmmarBasha2011/apl-jquants_mcp",
+    "title": "مكتبة jquants_mcp للغة APL"
+  },
+  {
+    "name": "mkdocs_drawio_exporter",
+    "repo": "AmmarBasha2011/apl-mkdocs_drawio_exporter",
+    "title": "مكتبة mkdocs_drawio_exporter للغة APL"
+  },
+  {
+    "name": "alibabacloud_cloudauth20190307",
+    "repo": "AmmarBasha2011/apl-alibabacloud_cloudauth20190307",
+    "title": "مكتبة alibabacloud_cloudauth20190307 للغة APL"
+  },
+  {
+    "name": "minevent",
+    "repo": "AmmarBasha2011/apl-minevent",
+    "title": "مكتبة minevent للغة APL"
+  },
+  {
+    "name": "pylogctx",
+    "repo": "AmmarBasha2011/apl-pylogctx",
+    "title": "مكتبة pylogctx للغة APL"
   }
 ]
