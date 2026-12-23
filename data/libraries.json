@@ -44330,5 +44330,50 @@
     "name": "aliyunsdkmoguan_sdk",
     "repo": "AmmarBasha2011/apl-aliyunsdkmoguan_sdk",
     "title": "مكتبة aliyunsdkmoguan_sdk للغة APL"
+  },
+  {
+    "name": "dependency_injector",
+    "repo": "AmmarBasha2011/apl-dependency_injector",
+    "title": "مكتبة dependency_injector للغة APL"
+  },
+  {
+    "name": "thalovant",
+    "repo": "AmmarBasha2011/apl-thalovant",
+    "title": "مكتبة thalovant للغة APL"
+  },
+  {
+    "name": "bsedata",
+    "repo": "AmmarBasha2011/apl-bsedata",
+    "title": "مكتبة bsedata للغة APL"
+  },
+  {
+    "name": "spinel",
+    "repo": "AmmarBasha2011/apl-spinel",
+    "title": "مكتبة spinel للغة APL"
+  },
+  {
+    "name": "unittest_mixins",
+    "repo": "AmmarBasha2011/apl-unittest_mixins",
+    "title": "مكتبة unittest_mixins للغة APL"
+  },
+  {
+    "name": "try_professional",
+    "repo": "AmmarBasha2011/apl-try_professional",
+    "title": "مكتبة try_professional للغة APL"
+  },
+  {
+    "name": "vehicle_lang",
+    "repo": "AmmarBasha2011/apl-vehicle_lang",
+    "title": "مكتبة vehicle_lang للغة APL"
+  },
+  {
+    "name": "yahoofantasy",
+    "repo": "AmmarBasha2011/apl-yahoofantasy",
+    "title": "مكتبة yahoofantasy للغة APL"
+  },
+  {
+    "name": "huaweicloudsdkfrs",
+    "repo": "AmmarBasha2011/apl-huaweicloudsdkfrs",
+    "title": "مكتبة huaweicloudsdkfrs للغة APL"
   }
 ]
