@@ -1,60 +1,24 @@
 {
- "generated_at": "2026-12-23T10:24:33Z",
+ "generated_at": "2026-12-23T11:55:24Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
-   "name": "dependency_injector",
-   "repo": "AmmarBasha2011/apl-dependency_injector",
-   "title": "مكتبة dependency_injector للغة APL",
-   "row": 1021
+   "name": "merlin",
+   "repo": "AmmarBasha2011/apl-merlin",
+   "title": "مكتبة merlin للغة APL",
+   "row": 1030
   },
   {
-   "name": "thalovant",
-   "repo": "AmmarBasha2011/apl-thalovant",
-   "title": "مكتبة thalovant للغة APL",
-   "row": 1022
+   "name": "jquants_mcp",
+   "repo": "AmmarBasha2011/apl-jquants_mcp",
+   "title": "مكتبة jquants_mcp للغة APL",
+   "row": 1031
   },
   {
-   "name": "bsedata",
-   "repo": "AmmarBasha2011/apl-bsedata",
-   "title": "مكتبة bsedata للغة APL",
-   "row": 1023
-  },
-  {
-   "name": "spinel",
-   "repo": "AmmarBasha2011/apl-spinel",
-   "title": "مكتبة spinel للغة APL",
-   "row": 1024
-  },
-  {
-   "name": "unittest_mixins",
-   "repo": "AmmarBasha2011/apl-unittest_mixins",
-   "title": "مكتبة unittest_mixins للغة APL",
-   "row": 1025
-  },
-  {
-   "name": "try_professional",
-   "repo": "AmmarBasha2011/apl-try_professional",
-   "title": "مكتبة try_professional للغة APL",
-   "row": 1026
-  },
-  {
-   "name": "vehicle_lang",
-   "repo": "AmmarBasha2011/apl-vehicle_lang",
-   "title": "مكتبة vehicle_lang للغة APL",
-   "row": 1027
-  },
-  {
-   "name": "yahoofantasy",
-   "repo": "AmmarBasha2011/apl-yahoofantasy",
-   "title": "مكتبة yahoofantasy للغة APL",
-   "row": 1028
-  },
-  {
-   "name": "huaweicloudsdkfrs",
-   "repo": "AmmarBasha2011/apl-huaweicloudsdkfrs",
-   "title": "مكتبة huaweicloudsdkfrs للغة APL",
-   "row": 1029
+   "name": "mkdocs_drawio_exporter",
+   "repo": "AmmarBasha2011/apl-mkdocs_drawio_exporter",
+   "title": "مكتبة mkdocs_drawio_exporter للغة APL",
+   "row": 1032
   }
  ]
 }
