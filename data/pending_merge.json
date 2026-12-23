@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T13:26:08Z",
+ "generated_at": "2026-12-23T13:27:07Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,12 @@
    "repo": "AmmarBasha2011/apl-alibabacloud_cloudauth20190307",
    "title": "مكتبة alibabacloud_cloudauth20190307 للغة APL",
    "row": 1033
+  },
+  {
+   "name": "minevent",
+   "repo": "AmmarBasha2011/apl-minevent",
+   "title": "مكتبة minevent للغة APL",
+   "row": 1034
   },
   {
    "name": "pylogctx",
