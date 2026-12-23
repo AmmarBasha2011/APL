@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T02:51:53Z",
+ "generated_at": "2026-12-23T02:52:17Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,12 @@
    "repo": "AmmarBasha2011/apl-prestring",
    "title": "مكتبة prestring للغة APL",
    "row": 1006
+  },
+  {
+   "name": "britive",
+   "repo": "AmmarBasha2011/apl-britive",
+   "title": "مكتبة britive للغة APL",
+   "row": 1008
   }
  ]
 }
