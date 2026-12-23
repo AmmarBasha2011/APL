@@ -44285,5 +44285,20 @@
     "name": "britive",
     "repo": "AmmarBasha2011/apl-britive",
     "title": "مكتبة britive للغة APL"
+  },
+  {
+    "name": "autocrop",
+    "repo": "AmmarBasha2011/apl-autocrop",
+    "title": "مكتبة autocrop للغة APL"
+  },
+  {
+    "name": "benchit",
+    "repo": "AmmarBasha2011/apl-benchit",
+    "title": "مكتبة benchit للغة APL"
+  },
+  {
+    "name": "memnos_sdk",
+    "repo": "AmmarBasha2011/apl-memnos_sdk",
+    "title": "مكتبة memnos_sdk للغة APL"
   }
 ]
