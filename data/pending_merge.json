@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T17:57:42Z",
+ "generated_at": "2026-12-23T17:58:40Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -37,6 +37,12 @@
    "repo": "AmmarBasha2011/apl-lightmotif",
    "title": "مكتبة lightmotif للغة APL",
    "row": 1042
+  },
+  {
+   "name": "diffctx",
+   "repo": "AmmarBasha2011/apl-diffctx",
+   "title": "مكتبة diffctx للغة APL",
+   "row": 1044
   }
  ]
 }
