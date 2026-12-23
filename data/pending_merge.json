@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T08:56:25Z",
+ "generated_at": "2026-12-23T10:24:33Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -37,6 +37,24 @@
    "repo": "AmmarBasha2011/apl-try_professional",
    "title": "مكتبة try_professional للغة APL",
    "row": 1026
+  },
+  {
+   "name": "vehicle_lang",
+   "repo": "AmmarBasha2011/apl-vehicle_lang",
+   "title": "مكتبة vehicle_lang للغة APL",
+   "row": 1027
+  },
+  {
+   "name": "yahoofantasy",
+   "repo": "AmmarBasha2011/apl-yahoofantasy",
+   "title": "مكتبة yahoofantasy للغة APL",
+   "row": 1028
+  },
+  {
+   "name": "huaweicloudsdkfrs",
+   "repo": "AmmarBasha2011/apl-huaweicloudsdkfrs",
+   "title": "مكتبة huaweicloudsdkfrs للغة APL",
+   "row": 1029
   }
  ]
 }
