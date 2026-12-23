@@ -44440,5 +44440,40 @@
     "name": "diffctx",
     "repo": "AmmarBasha2011/apl-diffctx",
     "title": "مكتبة diffctx للغة APL"
+  },
+  {
+    "name": "aliyunsdkiotcc",
+    "repo": "AmmarBasha2011/apl-aliyunsdkiotcc",
+    "title": "مكتبة aliyunsdkiotcc للغة APL"
+  },
+  {
+    "name": "islamic_times",
+    "repo": "AmmarBasha2011/apl-islamic_times",
+    "title": "مكتبة islamic_times للغة APL"
+  },
+  {
+    "name": "yousleep_common",
+    "repo": "AmmarBasha2011/apl-yousleep_common",
+    "title": "مكتبة yousleep_common للغة APL"
+  },
+  {
+    "name": "visa",
+    "repo": "AmmarBasha2011/apl-visa",
+    "title": "مكتبة visa للغة APL"
+  },
+  {
+    "name": "agento11y_langchain",
+    "repo": "AmmarBasha2011/apl-agento11y_langchain",
+    "title": "مكتبة agento11y_langchain للغة APL"
+  },
+  {
+    "name": "bookkeeper",
+    "repo": "AmmarBasha2011/apl-bookkeeper",
+    "title": "مكتبة bookkeeper للغة APL"
+  },
+  {
+    "name": "statefun",
+    "repo": "AmmarBasha2011/apl-statefun",
+    "title": "مكتبة statefun للغة APL"
   }
 ]
