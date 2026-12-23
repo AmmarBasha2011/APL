@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T08:55:01Z",
+ "generated_at": "2026-12-23T08:56:25Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -19,6 +19,24 @@
    "repo": "AmmarBasha2011/apl-bsedata",
    "title": "مكتبة bsedata للغة APL",
    "row": 1023
+  },
+  {
+   "name": "spinel",
+   "repo": "AmmarBasha2011/apl-spinel",
+   "title": "مكتبة spinel للغة APL",
+   "row": 1024
+  },
+  {
+   "name": "unittest_mixins",
+   "repo": "AmmarBasha2011/apl-unittest_mixins",
+   "title": "مكتبة unittest_mixins للغة APL",
+   "row": 1025
+  },
+  {
+   "name": "try_professional",
+   "repo": "AmmarBasha2011/apl-try_professional",
+   "title": "مكتبة try_professional للغة APL",
+   "row": 1026
   }
  ]
 }
