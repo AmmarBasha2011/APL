@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T11:55:24Z",
+ "generated_at": "2026-12-23T13:26:08Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -19,6 +19,18 @@
    "repo": "AmmarBasha2011/apl-mkdocs_drawio_exporter",
    "title": "مكتبة mkdocs_drawio_exporter للغة APL",
    "row": 1032
+  },
+  {
+   "name": "alibabacloud_cloudauth20190307",
+   "repo": "AmmarBasha2011/apl-alibabacloud_cloudauth20190307",
+   "title": "مكتبة alibabacloud_cloudauth20190307 للغة APL",
+   "row": 1033
+  },
+  {
+   "name": "pylogctx",
+   "repo": "AmmarBasha2011/apl-pylogctx",
+   "title": "مكتبة pylogctx للغة APL",
+   "row": 1035
   }
  ]
 }
