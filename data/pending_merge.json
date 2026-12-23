@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T05:52:54Z",
+ "generated_at": "2026-12-23T07:26:45Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -19,6 +19,12 @@
    "repo": "AmmarBasha2011/apl-aliyunsdksaf",
    "title": "مكتبة aliyunsdksaf للغة APL",
    "row": 1016
+  },
+  {
+   "name": "pythrottle",
+   "repo": "AmmarBasha2011/apl-pythrottle",
+   "title": "مكتبة pythrottle للغة APL",
+   "row": 1018
   }
  ]
 }
