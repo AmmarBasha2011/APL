@@ -3,9 +3,13 @@
 # separate terms of service, privacy policy, and support
 # documentation.
 
+# ملاحظة عن الإقفالات: أي تنبيه هنا اتقفل "won't fix" لأن Debian لسه مانزّلتش
+# إصلاح (زي CVE-2026-146838 في libc) بيرجع يظهر من جديد أول ما الإصلاح ينزل
+# للنسخة اللي الصورة بتشغلها. وقتها بيتاخد ويتصلح، ومش بيتقفل تاني.
 name: trivy
 
 on:
+  workflow_dispatch:
   push:
     branches: [ "main" ]
   pull_request:
@@ -33,8 +37,11 @@ jobs:
         run: |
           docker build -t docker.io/my-organization/my-app:${{ github.sha }} .
 
+      # v0.36.0 (commit ed142fd0...), which runs Trivy v0.70.0. The previous pin was
+      # 7b7aa264... from June 2022 and ran Trivy 0.29.1, old enough that its fix-version
+      # reporting was the weakest of the three scanners here.
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@7b7aa264d83dc58691451798b4d117d53d21edfe
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: 'docker.io/my-organization/my-app:${{ github.sha }}'
           format: 'template'
