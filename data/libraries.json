@@ -44230,5 +44230,35 @@
     "name": "squidcloud",
     "repo": "AmmarBasha2011/apl-squidcloud",
     "title": "مكتبة squidcloud للغة APL"
+  },
+  {
+    "name": "exception",
+    "repo": "AmmarBasha2011/apl-exception",
+    "title": "مكتبة exception للغة APL"
+  },
+  {
+    "name": "caveclient",
+    "repo": "AmmarBasha2011/apl-caveclient",
+    "title": "مكتبة caveclient للغة APL"
+  },
+  {
+    "name": "predictygraph",
+    "repo": "AmmarBasha2011/apl-predictygraph",
+    "title": "مكتبة predictygraph للغة APL"
+  },
+  {
+    "name": "kcwarden",
+    "repo": "AmmarBasha2011/apl-kcwarden",
+    "title": "مكتبة kcwarden للغة APL"
+  },
+  {
+    "name": "configmypy",
+    "repo": "AmmarBasha2011/apl-configmypy",
+    "title": "مكتبة configmypy للغة APL"
+  },
+  {
+    "name": "altruan_agenten",
+    "repo": "AmmarBasha2011/apl-altruan_agenten",
+    "title": "مكتبة altruan_agenten للغة APL"
   }
 ]
