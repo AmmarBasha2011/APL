@@ -44405,5 +44405,40 @@
     "name": "pylogctx",
     "repo": "AmmarBasha2011/apl-pylogctx",
     "title": "مكتبة pylogctx للغة APL"
+  },
+  {
+    "name": "rapid_api_client",
+    "repo": "AmmarBasha2011/apl-rapid_api_client",
+    "title": "مكتبة rapid_api_client للغة APL"
+  },
+  {
+    "name": "hive_builder",
+    "repo": "AmmarBasha2011/apl-hive_builder",
+    "title": "مكتبة hive_builder للغة APL"
+  },
+  {
+    "name": "interlap",
+    "repo": "AmmarBasha2011/apl-interlap",
+    "title": "مكتبة interlap للغة APL"
+  },
+  {
+    "name": "Eva",
+    "repo": "AmmarBasha2011/apl-Eva",
+    "title": "مكتبة Eva للغة APL"
+  },
+  {
+    "name": "aliyunsdkmseap",
+    "repo": "AmmarBasha2011/apl-aliyunsdkmseap",
+    "title": "مكتبة aliyunsdkmseap للغة APL"
+  },
+  {
+    "name": "lightmotif",
+    "repo": "AmmarBasha2011/apl-lightmotif",
+    "title": "مكتبة lightmotif للغة APL"
+  },
+  {
+    "name": "diffctx",
+    "repo": "AmmarBasha2011/apl-diffctx",
+    "title": "مكتبة diffctx للغة APL"
   }
 ]
