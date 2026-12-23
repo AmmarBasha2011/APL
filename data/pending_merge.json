@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T04:21:49Z",
+ "generated_at": "2026-12-23T05:52:29Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -7,6 +7,12 @@
    "repo": "AmmarBasha2011/apl-core",
    "title": "مكتبة core للغة APL",
    "row": 1013
+  },
+  {
+   "name": "ddxdb",
+   "repo": "AmmarBasha2011/apl-ddxdb",
+   "title": "مكتبة ddxdb للغة APL",
+   "row": 1015
   }
  ]
 }
