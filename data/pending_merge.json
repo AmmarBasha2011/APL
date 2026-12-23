@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T16:31:28Z",
+ "generated_at": "2026-12-23T17:57:42Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -31,6 +31,12 @@
    "repo": "AmmarBasha2011/apl-aliyunsdkmseap",
    "title": "مكتبة aliyunsdkmseap للغة APL",
    "row": 1041
+  },
+  {
+   "name": "lightmotif",
+   "repo": "AmmarBasha2011/apl-lightmotif",
+   "title": "مكتبة lightmotif للغة APL",
+   "row": 1042
   }
  ]
 }
