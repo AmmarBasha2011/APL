@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T16:40:31Z",
+ "generated_at": "2026-12-24T16:41:52Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -37,6 +37,24 @@
    "repo": "AmmarBasha2011/apl-mon_module",
    "title": "مكتبة mon_module للغة APL",
    "row": 1149
+  },
+  {
+   "name": "A4Shape",
+   "repo": "AmmarBasha2011/apl-A4Shape",
+   "title": "مكتبة A4Shape للغة APL",
+   "row": 1150
+  },
+  {
+   "name": "ADBWrapper",
+   "repo": "AmmarBasha2011/apl-ADBWrapper",
+   "title": "مكتبة ADBWrapper للغة APL",
+   "row": 1151
+  },
+  {
+   "name": "Aditzak",
+   "repo": "AmmarBasha2011/apl-Aditzak",
+   "title": "مكتبة Aditzak للغة APL",
+   "row": 1152
   }
  ]
 }
