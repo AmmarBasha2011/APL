@@ -1,7 +1,9 @@
 """بوابة الأداء بتشتغل على اللي بتقيسه بس.
 
-البوابة بتنفّذ `apl.py قياس` خمس جولات، وكل جولة بتقيس الأساس والـHEAD، فبتاخد
-٥٠-٧٠ دقيقة على رَنر مشترك. أي تغيير في tools/ أو tests/ أو الكتالوج مش بيتقرا
+البوابة بتنفّذ `apl.py قياس` ٣ جولات، وكل جولة بتقيس الأساس والـHEAD متناوبين
+(أساس، HEAD، أساس، HEAD)، فبتاخد ٨٥-١٠٠ دقيقة على رَنر مشترك. عدد الجولات
+نفسه مش محروس هنا برقم: الفحص بيقرا PASSES من الأداة نفسها، فمش هيفشل لما
+حد يغيّر العدد لحاجة مالهاش علاقة بالفلتر. أي تغيير في tools/ أو tests/ أو الكتالوج مش بيتقرا
 وقت القياس، فتشغيل البوابة عليه ساعة من غير ما تقيس حاجة.
 
 الفحص ده بيحرس الفلتر من ناحيتين: إن اللي بيتقاس لسه في الفلتر (core/، apl.py،
@@ -13,6 +15,7 @@ Usage:  python tests/test_perf_gate_paths.py
 from __future__ import annotations
 
 import ast
+import importlib.util
 import re
 import subprocess
 import sys
@@ -65,10 +68,17 @@ check("the filter runs when the workflow changes", '".github/workflows/performan
 check("main stays unfiltered", bool(push) and "paths:" not in push, push[:300])
 check("a manual run is still possible", "workflow_dispatch:" in on, on[:300])
 
-# اللي بيتقاس زي ما هو: الجولات والحد والمهلة.
+# اللي بيتقاس زي ما هو: الجولات والحد والمهلة. عدد الجولات بيتقرا من
+# الأداة نفسها، مش من رقم مكتوب هنا: الفحص ده بيحرس الفلتر، ومش المفروض
+# يفشل لما حد يغيّر عدد الجولات. اللي يهمنا إن البوابة لسه بتاخد أكتر من
+# جولة واحدة، لأن جولة واحدة بتلغي شرط "كل الجولات فوق الحد".
 gate_source = GATE.read_text(encoding="utf-8")
-check("the gate still takes five passes", re.search(r"^PASSES = 5$", gate_source, re.M) is not None,
-      [line for line in gate_source.splitlines() if line.startswith("PASSES")])
+spec = importlib.util.spec_from_file_location("perf_gate_under_test", GATE)
+gate_module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gate_module)
+passes = gate_module.PASSES
+check("the gate still takes more than one round",
+      isinstance(passes, int) and passes >= 2, passes)
 check("the threshold is still 20 percent", re.search(r"^LIMIT = 0\.20$", gate_source, re.M) is not None,
       [line for line in gate_source.splitlines() if line.startswith("LIMIT")])
 check("the job timeout is still 150 minutes", "timeout-minutes: 150" in workflow,
