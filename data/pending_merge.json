@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T18:09:35Z",
+ "generated_at": "2026-12-24T18:14:58Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -91,6 +91,54 @@
    "repo": "AmmarBasha2011/apl-acad",
    "title": "مكتبة acad للغة APL",
    "row": 1158
+  },
+  {
+   "name": "accessor",
+   "repo": "AmmarBasha2011/apl-accessor",
+   "title": "مكتبة accessor للغة APL",
+   "row": 1159
+  },
+  {
+   "name": "accesspath",
+   "repo": "AmmarBasha2011/apl-accesspath",
+   "title": "مكتبة accesspath للغة APL",
+   "row": 1160
+  },
+  {
+   "name": "accesspdf",
+   "repo": "AmmarBasha2011/apl-accesspdf",
+   "title": "مكتبة accesspdf للغة APL",
+   "row": 1161
+  },
+  {
+   "name": "lomap",
+   "repo": "AmmarBasha2011/apl-lomap",
+   "title": "مكتبة lomap للغة APL",
+   "row": 1162
+  },
+  {
+   "name": "acmclient",
+   "repo": "AmmarBasha2011/apl-acmclient",
+   "title": "مكتبة acmclient للغة APL",
+   "row": 1164
+  },
+  {
+   "name": "acyclePy",
+   "repo": "AmmarBasha2011/apl-acyclePy",
+   "title": "مكتبة acyclePy للغة APL",
+   "row": 1165
+  },
+  {
+   "name": "adapktools",
+   "repo": "AmmarBasha2011/apl-adapktools",
+   "title": "مكتبة adapktools للغة APL",
+   "row": 1166
+  },
+  {
+   "name": "adafruit_midi_parser",
+   "repo": "AmmarBasha2011/apl-adafruit_midi_parser",
+   "title": "مكتبة adafruit_midi_parser للغة APL",
+   "row": 1167
   }
  ]
 }
