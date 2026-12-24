@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T19:44:50Z",
+ "generated_at": "2026-12-24T21:09:09Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -67,6 +67,24 @@
    "repo": "AmmarBasha2011/apl-adix",
    "title": "مكتبة adix للغة APL",
    "row": 1179
+  },
+  {
+   "name": "adiyogi_weather",
+   "repo": "AmmarBasha2011/apl-adiyogi_weather",
+   "title": "مكتبة adiyogi_weather للغة APL",
+   "row": 1180
+  },
+  {
+   "name": "adv_optm",
+   "repo": "AmmarBasha2011/apl-adv_optm",
+   "title": "مكتبة adv_optm للغة APL",
+   "row": 1181
+  },
+  {
+   "name": "adv_prodcon",
+   "repo": "AmmarBasha2011/apl-adv_prodcon",
+   "title": "مكتبة adv_prodcon للغة APL",
+   "row": 1182
   }
  ]
 }
