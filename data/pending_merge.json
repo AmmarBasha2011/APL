@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T05:26:58Z",
+ "generated_at": "2026-12-24T06:03:33Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -109,6 +109,24 @@
    "repo": "AmmarBasha2011/apl-academia_dl",
    "title": "مكتبة academia_dl للغة APL",
    "row": 1080
+  },
+  {
+   "name": "adyghe_latin_utils",
+   "repo": "AmmarBasha2011/apl-adyghe_latin_utils",
+   "title": "مكتبة adyghe_latin_utils للغة APL",
+   "row": 1081
+  },
+  {
+   "name": "adbutils_async",
+   "repo": "AmmarBasha2011/apl-adbutils_async",
+   "title": "مكتبة adbutils_async للغة APL",
+   "row": 1082
+  },
+  {
+   "name": "a4x",
+   "repo": "AmmarBasha2011/apl-a4x",
+   "title": "مكتبة a4x للغة APL",
+   "row": 1083
   }
  ]
 }
