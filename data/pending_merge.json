@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T15:10:42Z",
+ "generated_at": "2026-12-24T15:11:43Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -97,6 +97,18 @@
    "repo": "AmmarBasha2011/apl-digimat_crypto",
    "title": "مكتبة digimat_crypto للغة APL",
    "row": 1137
+  },
+  {
+   "name": "mongodb_connect",
+   "repo": "AmmarBasha2011/apl-mongodb_connect",
+   "title": "مكتبة mongodb_connect للغة APL",
+   "row": 1138
+  },
+  {
+   "name": "snipepy",
+   "repo": "AmmarBasha2011/apl-snipepy",
+   "title": "مكتبة snipepy للغة APL",
+   "row": 1139
   },
   {
    "name": "zeroos",
