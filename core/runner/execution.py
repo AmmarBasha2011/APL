@@ -403,6 +403,19 @@ def execute_file(filepath, args=(), debug=False, safety_gate=False, strict=False
                 raise SystemExit(blocked)
         sys.argv = [str(path), *args]
         sys.path.insert(0, str(path.parent))
+        # Python 3.14 makes forkserver the default start method on Linux. A
+        # forkserver child re-imports __main__ with runpy, and a .apl source
+        # is not Python, so a program that opens a Pool dies with a
+        # SyntaxError inside the child instead of running its function. fork
+        # inherits the already-compiled main module instead of re-importing
+        # it, which is what a .apl program needs. A caller that set a start
+        # method itself keeps it: set_start_method refuses to overwrite.
+        if path.suffix != '.py':
+            import multiprocessing
+            try:
+                multiprocessing.set_start_method('fork')
+            except (RuntimeError, ValueError):
+                pass
         # A real module registered as __main__, not a bare dict: multiprocessing
         # pickles a function by looking it up on its module, so a program that
         # uses a process pool needs __main__ to actually hold the function.
