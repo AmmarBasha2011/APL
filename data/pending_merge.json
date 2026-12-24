@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T12:11:58Z",
+ "generated_at": "2026-12-24T12:26:54Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -163,6 +163,18 @@
    "repo": "AmmarBasha2011/apl-adc_appkit",
    "title": "مكتبة adc_appkit للغة APL",
    "row": 1123
+  },
+  {
+   "name": "actipyme",
+   "repo": "AmmarBasha2011/apl-actipyme",
+   "title": "مكتبة actipyme للغة APL",
+   "row": 1124
+  },
+  {
+   "name": "ABuilder",
+   "repo": "AmmarBasha2011/apl-ABuilder",
+   "title": "مكتبة ABuilder للغة APL",
+   "row": 1125
   }
  ]
 }
