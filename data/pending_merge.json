@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T19:38:43Z",
+ "generated_at": "2026-12-24T19:39:56Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -19,6 +19,24 @@
    "repo": "AmmarBasha2011/apl-adapay_merchant",
    "title": "مكتبة adapay_merchant للغة APL",
    "row": 1170
+  },
+  {
+   "name": "adbtvremote",
+   "repo": "AmmarBasha2011/apl-adbtvremote",
+   "title": "مكتبة adbtvremote للغة APL",
+   "row": 1171
+  },
+  {
+   "name": "adbuart",
+   "repo": "AmmarBasha2011/apl-adbuart",
+   "title": "مكتبة adbuart للغة APL",
+   "row": 1172
+  },
+  {
+   "name": "adbui",
+   "repo": "AmmarBasha2011/apl-adbui",
+   "title": "مكتبة adbui للغة APL",
+   "row": 1173
   }
  ]
 }
