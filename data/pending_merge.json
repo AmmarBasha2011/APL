@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T06:03:33Z",
+ "generated_at": "2026-12-24T06:05:23Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -127,6 +127,24 @@
    "repo": "AmmarBasha2011/apl-a4x",
    "title": "مكتبة a4x للغة APL",
    "row": 1083
+  },
+  {
+   "name": "aadr_resolve",
+   "repo": "AmmarBasha2011/apl-aadr_resolve",
+   "title": "مكتبة aadr_resolve للغة APL",
+   "row": 1084
+  },
+  {
+   "name": "aehf",
+   "repo": "AmmarBasha2011/apl-aehf",
+   "title": "مكتبة aehf للغة APL",
+   "row": 1085
+  },
+  {
+   "name": "adapay",
+   "repo": "AmmarBasha2011/apl-adapay",
+   "title": "مكتبة adapay للغة APL",
+   "row": 1086
   }
  ]
 }
