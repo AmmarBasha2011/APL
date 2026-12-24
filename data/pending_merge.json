@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T05:22:35Z",
+ "generated_at": "2026-12-24T05:24:42Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -73,6 +73,12 @@
    "repo": "AmmarBasha2011/apl-aew",
    "title": "مكتبة aew للغة APL",
    "row": 1074
+  },
+  {
+   "name": "a5_fast",
+   "repo": "AmmarBasha2011/apl-a5_fast",
+   "title": "مكتبة a5_fast للغة APL",
+   "row": 1075
   },
   {
    "name": "abstract_chatshare",
