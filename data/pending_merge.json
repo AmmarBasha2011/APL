@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T15:07:04Z",
+ "generated_at": "2026-12-24T15:07:42Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -91,6 +91,12 @@
    "repo": "AmmarBasha2011/apl-mongodbrdg",
    "title": "مكتبة mongodbrdg للغة APL",
    "row": 1136
+  },
+  {
+   "name": "digimat_crypto",
+   "repo": "AmmarBasha2011/apl-digimat_crypto",
+   "title": "مكتبة digimat_crypto للغة APL",
+   "row": 1137
   }
  ]
 }
