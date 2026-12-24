@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T05:25:50Z",
+ "generated_at": "2026-12-24T05:26:58Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -97,6 +97,18 @@
    "repo": "AmmarBasha2011/apl-scopeguard",
    "title": "مكتبة scopeguard للغة APL",
    "row": 1078
+  },
+  {
+   "name": "brain",
+   "repo": "AmmarBasha2011/apl-brain",
+   "title": "مكتبة brain للغة APL",
+   "row": 1079
+  },
+  {
+   "name": "academia_dl",
+   "repo": "AmmarBasha2011/apl-academia_dl",
+   "title": "مكتبة academia_dl للغة APL",
+   "row": 1080
   }
  ]
 }
