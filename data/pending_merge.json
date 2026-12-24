@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T10:36:52Z",
+ "generated_at": "2026-12-24T10:38:21Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -109,6 +109,24 @@
    "repo": "AmmarBasha2011/apl-aevyra_verdict",
    "title": "مكتبة aevyra_verdict للغة APL",
    "row": 1113
+  },
+  {
+   "name": "activate_aiida",
+   "repo": "AmmarBasha2011/apl-activate_aiida",
+   "title": "مكتبة activate_aiida للغة APL",
+   "row": 1114
+  },
+  {
+   "name": "aeglis",
+   "repo": "AmmarBasha2011/apl-aeglis",
+   "title": "مكتبة aeglis للغة APL",
+   "row": 1115
+  },
+  {
+   "name": "aex",
+   "repo": "AmmarBasha2011/apl-aex",
+   "title": "مكتبة aex للغة APL",
+   "row": 1116
   }
  ]
 }
