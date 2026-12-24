@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T09:05:05Z",
+ "generated_at": "2026-12-24T09:06:38Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -19,6 +19,24 @@
    "repo": "AmmarBasha2011/apl-adc_aios3",
    "title": "مكتبة adc_aios3 للغة APL",
    "row": 1098
+  },
+  {
+   "name": "adapapi",
+   "repo": "AmmarBasha2011/apl-adapapi",
+   "title": "مكتبة adapapi للغة APL",
+   "row": 1099
+  },
+  {
+   "name": "adz",
+   "repo": "AmmarBasha2011/apl-adz",
+   "title": "مكتبة adz للغة APL",
+   "row": 1100
+  },
+  {
+   "name": "acmc",
+   "repo": "AmmarBasha2011/apl-acmc",
+   "title": "مكتبة acmc للغة APL",
+   "row": 1101
   }
  ]
 }
