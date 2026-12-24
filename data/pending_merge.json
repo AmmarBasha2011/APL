@@ -1,145 +1,7 @@
 {
- "generated_at": "2026-12-24T12:27:33Z",
+ "generated_at": "2026-12-24T13:37:00Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
-  {
-   "name": "formsmarts",
-   "repo": "AmmarBasha2011/apl-formsmarts",
-   "title": "مكتبة formsmarts للغة APL",
-   "row": 1096
-  },
-  {
-   "name": "a_toad_emo",
-   "repo": "AmmarBasha2011/apl-a_toad_emo",
-   "title": "مكتبة a_toad_emo للغة APL",
-   "row": 1097
-  },
-  {
-   "name": "adc_aios3",
-   "repo": "AmmarBasha2011/apl-adc_aios3",
-   "title": "مكتبة adc_aios3 للغة APL",
-   "row": 1098
-  },
-  {
-   "name": "adapapi",
-   "repo": "AmmarBasha2011/apl-adapapi",
-   "title": "مكتبة adapapi للغة APL",
-   "row": 1099
-  },
-  {
-   "name": "adz",
-   "repo": "AmmarBasha2011/apl-adz",
-   "title": "مكتبة adz للغة APL",
-   "row": 1100
-  },
-  {
-   "name": "acmc",
-   "repo": "AmmarBasha2011/apl-acmc",
-   "title": "مكتبة acmc للغة APL",
-   "row": 1101
-  },
-  {
-   "name": "aeyvision",
-   "repo": "AmmarBasha2011/apl-aeyvision",
-   "title": "مكتبة aeyvision للغة APL",
-   "row": 1102
-  },
-  {
-   "name": "abstract_builder",
-   "repo": "AmmarBasha2011/apl-abstract_builder",
-   "title": "مكتبة abstract_builder للغة APL",
-   "row": 1103
-  },
-  {
-   "name": "a_stock_mcp_server",
-   "repo": "AmmarBasha2011/apl-a_stock_mcp_server",
-   "title": "مكتبة a_stock_mcp_server للغة APL",
-   "row": 1104
-  },
-  {
-   "name": "adbshellexecuter",
-   "repo": "AmmarBasha2011/apl-adbshellexecuter",
-   "title": "مكتبة adbshellexecuter للغة APL",
-   "row": 1105
-  },
-  {
-   "name": "adbs",
-   "repo": "AmmarBasha2011/apl-adbs",
-   "title": "مكتبة adbs للغة APL",
-   "row": 1106
-  },
-  {
-   "name": "adolos",
-   "repo": "AmmarBasha2011/apl-adolos",
-   "title": "مكتبة adolos للغة APL",
-   "row": 1107
-  },
-  {
-   "name": "aex_sdk",
-   "repo": "AmmarBasha2011/apl-aex_sdk",
-   "title": "مكتبة aex_sdk للغة APL",
-   "row": 1108
-  },
-  {
-   "name": "adbtv",
-   "repo": "AmmarBasha2011/apl-adbtv",
-   "title": "مكتبة adbtv للغة APL",
-   "row": 1109
-  },
-  {
-   "name": "adiumsh",
-   "repo": "AmmarBasha2011/apl-adiumsh",
-   "title": "مكتبة adiumsh للغة APL",
-   "row": 1110
-  },
-  {
-   "name": "acme_commerce",
-   "repo": "AmmarBasha2011/apl-acme_commerce",
-   "title": "مكتبة acme_commerce للغة APL",
-   "row": 1111
-  },
-  {
-   "name": "ab_bayes_test",
-   "repo": "AmmarBasha2011/apl-ab_bayes_test",
-   "title": "مكتبة ab_bayes_test للغة APL",
-   "row": 1112
-  },
-  {
-   "name": "aevyra_verdict",
-   "repo": "AmmarBasha2011/apl-aevyra_verdict",
-   "title": "مكتبة aevyra_verdict للغة APL",
-   "row": 1113
-  },
-  {
-   "name": "activate_aiida",
-   "repo": "AmmarBasha2011/apl-activate_aiida",
-   "title": "مكتبة activate_aiida للغة APL",
-   "row": 1114
-  },
-  {
-   "name": "aeglis",
-   "repo": "AmmarBasha2011/apl-aeglis",
-   "title": "مكتبة aeglis للغة APL",
-   "row": 1115
-  },
-  {
-   "name": "aex",
-   "repo": "AmmarBasha2011/apl-aex",
-   "title": "مكتبة aex للغة APL",
-   "row": 1116
-  },
-  {
-   "name": "acad_iot",
-   "repo": "AmmarBasha2011/apl-acad_iot",
-   "title": "مكتبة acad_iot للغة APL",
-   "row": 1117
-  },
-  {
-   "name": "acmdrunner",
-   "repo": "AmmarBasha2011/apl-acmdrunner",
-   "title": "مكتبة acmdrunner للغة APL",
-   "row": 1118
-  },
   {
    "name": "adzuki",
    "repo": "AmmarBasha2011/apl-adzuki",
@@ -181,6 +43,30 @@
    "repo": "AmmarBasha2011/apl-aexaroton",
    "title": "مكتبة aexaroton للغة APL",
    "row": 1126
+  },
+  {
+   "name": "adzip",
+   "repo": "AmmarBasha2011/apl-adzip",
+   "title": "مكتبة adzip للغة APL",
+   "row": 1127
+  },
+  {
+   "name": "adze",
+   "repo": "AmmarBasha2011/apl-adze",
+   "title": "مكتبة adze للغة APL",
+   "row": 1129
+  },
+  {
+   "name": "aevyra_reflex",
+   "repo": "AmmarBasha2011/apl-aevyra_reflex",
+   "title": "مكتبة aevyra_reflex للغة APL",
+   "row": 1130
+  },
+  {
+   "name": "aevyra_origin",
+   "repo": "AmmarBasha2011/apl-aevyra_origin",
+   "title": "مكتبة aevyra_origin للغة APL",
+   "row": 1131
   }
  ]
 }
