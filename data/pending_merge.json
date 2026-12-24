@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T10:38:21Z",
+ "generated_at": "2026-12-24T10:40:22Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -127,6 +127,18 @@
    "repo": "AmmarBasha2011/apl-aex",
    "title": "مكتبة aex للغة APL",
    "row": 1116
+  },
+  {
+   "name": "acad_iot",
+   "repo": "AmmarBasha2011/apl-acad_iot",
+   "title": "مكتبة acad_iot للغة APL",
+   "row": 1117
+  },
+  {
+   "name": "acmdrunner",
+   "repo": "AmmarBasha2011/apl-acmdrunner",
+   "title": "مكتبة acmdrunner للغة APL",
+   "row": 1118
   }
  ]
 }
