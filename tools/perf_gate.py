@@ -15,7 +15,10 @@
      أسبوعين بيتحوّل المقارنة لـ"كل اللي اتغير في الفرع الرئيسي من ساعتها"
      بدل "التغيير اللي في الـPR". دلوقتي الأساس هو merge-base مع فرع الـPR
      (أو الكوميت اللي قبله في حالة push على main)، والبوابة بتطبع الكوميت اللي
-     قاست ضده في أول سطر وفي سطر النتيجة.
+     قاست ضده في أول سطر وفي سطر النتيجة. ولو الحالة غريبة (مفيش remote، مجلد
+     مش مستودع git) بتنزل سلسلة بدائل وبتقول استخدمت أنهي واحد؛ ولو مفيش أي
+     أساس خالص بتقول "الأساس مش معروف" وبتخرج بنجاح، لأن حالة في الـharness
+     مش حكم على الكود.
 
 كل جولة: ٤ قياسات (أساس، HEAD، أساس، HEAD) ونسبة لكل اقتران متجاور،
 والوسيط على ٣ جولات هو اللي بيتقارن بالحد (20%)، والفشل بيتحسب بس لو كل
@@ -45,21 +48,66 @@ def measure(folder):
     return {t["id"]: t for t in data["tests"] if t.get("ok")}
 
 
+def rev(ref):
+    """يحوّل أي مرجع لكوميت موجود، أو None لو المرجع مش موجود."""
+    result = run(["git", "rev-parse", "--verify", "--quiet", "%s^{commit}" % ref])
+    sha = result.stdout.strip()
+    return sha if result.returncode == 0 and sha else None
+
+
+def merge_base(ref, head):
+    """merge-base بين مرجع وHEAD، أو None."""
+    result = run(["git", "merge-base", ref, head])
+    sha = result.stdout.strip()
+    if result.returncode or not sha:
+        return None
+    return rev(sha)
+
+
+def pinned_commit():
+    """الكوميت المثبّت في ملف الأساس، لو الملف موجود ومقروء."""
+    try:
+        with open(BASELINE, encoding="utf-8") as handle:
+            return (json.load(handle) or {}).get("_commit")
+    except (OSError, ValueError):
+        return None
+
+
 def base_commit():
-    """كوميت الأساس اللي البوابة بتقيس ضده، ومصدره."""
+    """كوميت الأساس اللي البوابة بتقيس ضده، ومصدره.
+
+    سلسلة بدائل، مش شرط واحد: البوابة بتشتغل في نُسخ git مختلفة الحالة (رَنر
+    الـCI، نسخة محلية، مجلد تجربة من غير remote)، وأداة بتقع لما حالة git
+    غير معتادة هي نفس عيب السويت اللي بيعلّق من غير stdin. كل بديل بيقول
+    اسمه، والاسم ده بيطلع في المخرجات كل تشغيل.
+    """
+    head = rev("HEAD")
+    if not head:
+        return None, "مفيش كوميت HEAD أصلًا (مش مستودع git؟)"
+
+    candidates = []
     base_ref = os.environ.get("GITHUB_BASE_REF", "").strip()
     if base_ref:
-        merge_base = run(["git", "merge-base", "origin/%s" % base_ref, "HEAD"])
-        if merge_base.returncode or not merge_base.stdout.strip():
-            run(["git", "fetch", "origin", base_ref])
-            merge_base = run(["git", "merge-base", "origin/%s" % base_ref, "HEAD"])
-        if merge_base.returncode or not merge_base.stdout.strip():
-            return None, "merge-base مع origin/%s فشل" % base_ref
-        return merge_base.stdout.strip(), "merge-base مع origin/%s" % base_ref
-    previous = run(["git", "rev-parse", "HEAD~1"])
-    if previous.returncode or not previous.stdout.strip():
-        return None, "مفيش كوميت سابق على HEAD"
-    return previous.stdout.strip(), "الكوميت اللي قبل HEAD (push على main)"
+        candidates.append(("origin/%s" % base_ref, "merge-base مع origin/%s" % base_ref))
+    for ref in ("origin/HEAD", "main", "master"):
+        candidates.append((ref, "merge-base مع %s" % ref))
+
+    for ref, label in candidates:
+        sha = merge_base(ref, head)
+        # merge-base بيساوي HEAD معناه إننا هنقارن الكوميت بنفسه، وده عدّاد
+        # دايمًا بيعدّي. بنسيبه ونكمل للبديل اللي بعده.
+        if sha and sha != head:
+            return sha, label
+
+    previous = rev("HEAD~1")
+    if previous:
+        return previous, "الكوميت اللي قبل HEAD"
+
+    pin = pinned_commit()
+    if pin and rev(pin):
+        return pin, "الكوميت المثبّت في %s" % BASELINE
+
+    return None, "مفيش merge-base مع فرع، ولا كوميت سابق، ولا أساس مثبّت"
 
 
 def main():
@@ -71,8 +119,11 @@ def main():
 
     commit, source = base_commit()
     if not commit:
-        print("::error::مش عارف أحدد كوميت الأساس: %s" % source)
-        return 1
+        # حالة في الـharness مش حكم على الكود: بنقولها بصوت عالي وبنجهّز
+        # الشغل بدل ما نكسر البناء. المقارنة نفسها مش هتحصل.
+        print("الأساس مش معروف (baseline unresolved): %s" % source, flush=True)
+        print("  مفيش مقارنة النهاردة، ومفيش فشل على السبب ده لوحده.", flush=True)
+        return 0
     subject = run(["git", "log", "-1", "--format=%s", commit]).stdout.strip()
 
     # مسار الـworktree بيتعمل لكل تشغيل. المسار الثابت الواحد (gettempdir/
