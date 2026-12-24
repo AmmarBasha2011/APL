@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T16:41:52Z",
+ "generated_at": "2026-12-24T16:43:19Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -55,6 +55,24 @@
    "repo": "AmmarBasha2011/apl-Aditzak",
    "title": "مكتبة Aditzak للغة APL",
    "row": 1152
+  },
+  {
+   "name": "Adv2",
+   "repo": "AmmarBasha2011/apl-Adv2",
+   "title": "مكتبة Adv2 للغة APL",
+   "row": 1153
+  },
+  {
+   "name": "abdm_ecdh",
+   "repo": "AmmarBasha2011/apl-abdm_ecdh",
+   "title": "مكتبة abdm_ecdh للغة APL",
+   "row": 1154
+  },
+  {
+   "name": "abdm_fhir_check",
+   "repo": "AmmarBasha2011/apl-abdm_fhir_check",
+   "title": "مكتبة abdm_fhir_check للغة APL",
+   "row": 1155
   }
  ]
 }
