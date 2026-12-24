@@ -32,6 +32,7 @@ import subprocess
 import sys
 import tempfile
 
+BASELINE = "data/bench-baseline-ci.json"  # آخر بديل للأساس، ومُجرّد عيّنة لخطوة اختبار البوابة
 LIMIT = 0.20
 PASSES = 3
 
