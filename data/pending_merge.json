@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T15:07:42Z",
+ "generated_at": "2026-12-24T15:08:23Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -97,6 +97,12 @@
    "repo": "AmmarBasha2011/apl-digimat_crypto",
    "title": "مكتبة digimat_crypto للغة APL",
    "row": 1137
+  },
+  {
+   "name": "zeroos",
+   "repo": "AmmarBasha2011/apl-zeroos",
+   "title": "مكتبة zeroos للغة APL",
+   "row": 1140
   }
  ]
 }
