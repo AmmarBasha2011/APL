@@ -74,9 +74,13 @@ check("a manual run is still possible", "workflow_dispatch:" in on, on[:300])
 # جولة واحدة، لأن جولة واحدة بتلغي شرط "كل الجولات فوق الحد".
 gate_source = GATE.read_text(encoding="utf-8")
 spec = importlib.util.spec_from_file_location("perf_gate_under_test", GATE)
-gate_module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(gate_module)
-passes = gate_module.PASSES
+passes = None
+if spec is None or spec.loader is None:
+    check("the gate module can be loaded", False, GATE)
+else:
+    gate_module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate_module)
+    passes = gate_module.PASSES
 check("the gate still takes more than one round",
       isinstance(passes, int) and passes >= 2, passes)
 check("the threshold is still 20 percent", re.search(r"^LIMIT = 0\.20$", gate_source, re.M) is not None,
