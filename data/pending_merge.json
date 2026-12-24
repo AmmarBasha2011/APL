@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T21:11:49Z",
+ "generated_at": "2026-12-24T21:15:10Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -115,6 +115,18 @@
    "repo": "AmmarBasha2011/apl-alibabacloud_tea_openapi",
    "title": "مكتبة alibabacloud_tea_openapi للغة APL",
    "row": 1187
+  },
+  {
+   "name": "aws_cdk",
+   "repo": "AmmarBasha2011/apl-aws_cdk",
+   "title": "مكتبة aws_cdk للغة APL",
+   "row": 1188
+  },
+  {
+   "name": "aws_cdk_aws_cognito_identitypool_alpha",
+   "repo": "AmmarBasha2011/apl-aws_cdk_aws_cognito_identitypool_alpha",
+   "title": "مكتبة aws_cdk_aws_cognito_identitypool_alpha للغة APL",
+   "row": 1191
   }
  ]
 }
