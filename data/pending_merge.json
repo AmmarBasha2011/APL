@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T05:03:42Z",
+ "generated_at": "2026-12-24T05:04:13Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -43,6 +43,12 @@
    "repo": "AmmarBasha2011/apl-adafruit_mcp2515",
    "title": "مكتبة adafruit_mcp2515 للغة APL",
    "row": 1064
+  },
+  {
+   "name": "a5client",
+   "repo": "AmmarBasha2011/apl-a5client",
+   "title": "مكتبة a5client للغة APL",
+   "row": 1065
   }
  ]
 }
