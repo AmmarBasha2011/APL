@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T05:04:13Z",
+ "generated_at": "2026-12-24T05:04:39Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -49,6 +49,12 @@
    "repo": "AmmarBasha2011/apl-a5client",
    "title": "مكتبة a5client للغة APL",
    "row": 1065
+  },
+  {
+   "name": "ad_cli",
+   "repo": "AmmarBasha2011/apl-ad_cli",
+   "title": "مكتبة ad_cli للغة APL",
+   "row": 1066
   }
  ]
 }
