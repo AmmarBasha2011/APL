@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T09:09:28Z",
+ "generated_at": "2026-12-24T10:35:17Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -73,6 +73,24 @@
    "repo": "AmmarBasha2011/apl-adolos",
    "title": "مكتبة adolos للغة APL",
    "row": 1107
+  },
+  {
+   "name": "aex_sdk",
+   "repo": "AmmarBasha2011/apl-aex_sdk",
+   "title": "مكتبة aex_sdk للغة APL",
+   "row": 1108
+  },
+  {
+   "name": "adbtv",
+   "repo": "AmmarBasha2011/apl-adbtv",
+   "title": "مكتبة adbtv للغة APL",
+   "row": 1109
+  },
+  {
+   "name": "adiumsh",
+   "repo": "AmmarBasha2011/apl-adiumsh",
+   "title": "مكتبة adiumsh للغة APL",
+   "row": 1110
   }
  ]
 }
