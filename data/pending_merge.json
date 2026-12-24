@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T06:05:23Z",
+ "generated_at": "2026-12-24T06:07:06Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -145,6 +145,24 @@
    "repo": "AmmarBasha2011/apl-adapay",
    "title": "مكتبة adapay للغة APL",
    "row": 1086
+  },
+  {
+   "name": "aadhar_masker",
+   "repo": "AmmarBasha2011/apl-aadhar_masker",
+   "title": "مكتبة aadhar_masker للغة APL",
+   "row": 1087
+  },
+  {
+   "name": "aadil_nazar_sindhi_nlp",
+   "repo": "AmmarBasha2011/apl-aadil_nazar_sindhi_nlp",
+   "title": "مكتبة aadil_nazar_sindhi_nlp للغة APL",
+   "row": 1088
+  },
+  {
+   "name": "genesis",
+   "repo": "AmmarBasha2011/apl-genesis",
+   "title": "مكتبة genesis للغة APL",
+   "row": 1089
   }
  ]
 }
