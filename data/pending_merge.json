@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T15:10:08Z",
+ "generated_at": "2026-12-24T15:10:42Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -109,6 +109,12 @@
    "repo": "AmmarBasha2011/apl-ob1",
    "title": "مكتبة ob1 للغة APL",
    "row": 1141
+  },
+  {
+   "name": "zerobit",
+   "repo": "AmmarBasha2011/apl-zerobit",
+   "title": "مكتبة zerobit للغة APL",
+   "row": 1143
   }
  ]
 }
