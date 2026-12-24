@@ -44810,5 +44810,110 @@
     "name": "acmdrunner",
     "repo": "AmmarBasha2011/apl-acmdrunner",
     "title": "مكتبة acmdrunner للغة APL"
+  },
+  {
+    "name": "adzuki",
+    "repo": "AmmarBasha2011/apl-adzuki",
+    "title": "مكتبة adzuki للغة APL"
+  },
+  {
+    "name": "accesswatch",
+    "repo": "AmmarBasha2011/apl-accesswatch",
+    "title": "مكتبة accesswatch للغة APL"
+  },
+  {
+    "name": "project",
+    "repo": "AmmarBasha2011/apl-project",
+    "title": "مكتبة project للغة APL"
+  },
+  {
+    "name": "adc_appkit",
+    "repo": "AmmarBasha2011/apl-adc_appkit",
+    "title": "مكتبة adc_appkit للغة APL"
+  },
+  {
+    "name": "actipyme",
+    "repo": "AmmarBasha2011/apl-actipyme",
+    "title": "مكتبة actipyme للغة APL"
+  },
+  {
+    "name": "ABuilder",
+    "repo": "AmmarBasha2011/apl-ABuilder",
+    "title": "مكتبة ABuilder للغة APL"
+  },
+  {
+    "name": "aexaroton",
+    "repo": "AmmarBasha2011/apl-aexaroton",
+    "title": "مكتبة aexaroton للغة APL"
+  },
+  {
+    "name": "adzip",
+    "repo": "AmmarBasha2011/apl-adzip",
+    "title": "مكتبة adzip للغة APL"
+  },
+  {
+    "name": "adze",
+    "repo": "AmmarBasha2011/apl-adze",
+    "title": "مكتبة adze للغة APL"
+  },
+  {
+    "name": "aevyra_reflex",
+    "repo": "AmmarBasha2011/apl-aevyra_reflex",
+    "title": "مكتبة aevyra_reflex للغة APL"
+  },
+  {
+    "name": "aevyra_origin",
+    "repo": "AmmarBasha2011/apl-aevyra_origin",
+    "title": "مكتبة aevyra_origin للغة APL"
+  },
+  {
+    "name": "mongodbplus",
+    "repo": "AmmarBasha2011/apl-mongodbplus",
+    "title": "مكتبة mongodbplus للغة APL"
+  },
+  {
+    "name": "mongodbm",
+    "repo": "AmmarBasha2011/apl-mongodbm",
+    "title": "مكتبة mongodbm للغة APL"
+  },
+  {
+    "name": "digimat_danfossally",
+    "repo": "AmmarBasha2011/apl-digimat_danfossally",
+    "title": "مكتبة digimat_danfossally للغة APL"
+  },
+  {
+    "name": "mongodbrdg",
+    "repo": "AmmarBasha2011/apl-mongodbrdg",
+    "title": "مكتبة mongodbrdg للغة APL"
+  },
+  {
+    "name": "digimat_crypto",
+    "repo": "AmmarBasha2011/apl-digimat_crypto",
+    "title": "مكتبة digimat_crypto للغة APL"
+  },
+  {
+    "name": "mongodb_connect",
+    "repo": "AmmarBasha2011/apl-mongodb_connect",
+    "title": "مكتبة mongodb_connect للغة APL"
+  },
+  {
+    "name": "snipepy",
+    "repo": "AmmarBasha2011/apl-snipepy",
+    "title": "مكتبة snipepy للغة APL"
+  },
+  {
+    "name": "zeroos",
+    "repo": "AmmarBasha2011/apl-zeroos",
+    "title": "مكتبة zeroos للغة APL"
+  },
+  {
+    "name": "ob1",
+    "repo": "AmmarBasha2011/apl-ob1",
+    "title": "مكتبة ob1 للغة APL"
+  },
+  {
+    "name": "zerobit",
+    "repo": "AmmarBasha2011/apl-zerobit",
+    "title": "مكتبة zerobit للغة APL"
   }
 ]
