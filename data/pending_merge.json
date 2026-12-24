@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T10:35:17Z",
+ "generated_at": "2026-12-24T10:36:52Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -91,6 +91,24 @@
    "repo": "AmmarBasha2011/apl-adiumsh",
    "title": "مكتبة adiumsh للغة APL",
    "row": 1110
+  },
+  {
+   "name": "acme_commerce",
+   "repo": "AmmarBasha2011/apl-acme_commerce",
+   "title": "مكتبة acme_commerce للغة APL",
+   "row": 1111
+  },
+  {
+   "name": "ab_bayes_test",
+   "repo": "AmmarBasha2011/apl-ab_bayes_test",
+   "title": "مكتبة ab_bayes_test للغة APL",
+   "row": 1112
+  },
+  {
+   "name": "aevyra_verdict",
+   "repo": "AmmarBasha2011/apl-aevyra_verdict",
+   "title": "مكتبة aevyra_verdict للغة APL",
+   "row": 1113
   }
  ]
 }
