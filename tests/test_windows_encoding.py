@@ -117,7 +117,11 @@ def perf_gate_case(work):
 
     عشان تشتغل بسرعة، الـrepo المؤقت فيه apl.py بيرجّع قياس واحد ثابت،
     والأساس بيشاور على كوميت الـrepo نفسه — فالبوابة بتعمل شغلها الحقيقي
-    (worktree، ٥ جولات، نسبة، حد) من غير ما تقيس لغة كاملة.
+    (worktree، جولات، نسبة، حد) من غير ما تقيس لغة كاملة.
+
+    الـrepo ده مقصود إنه من غير remote: الحالة دي بتثبّت مسار البدائل في
+    الأداة (merge-base مع فرع، وإلا الكوميت اللي قبل HEAD). البوابة لازم
+    تقول استخدمت أنهي أساس، والحالة بتتأكد من الاسم ده في المخرجات.
     """
     repo = work / "repo"
     (repo / "data").mkdir(parents=True)
@@ -141,6 +145,18 @@ def perf_gate_case(work):
     git("add", "-A")
     git("commit", "-q", "-m", "baseline")
     return ([sys.executable, str(ROOT / "tools" / "perf_gate.py")], repo)
+
+
+def perf_gate_nogit_case(work):
+    """بوابة الأداء في مجلد مش مستودع git: بتقول "الأساس مش معروف" وبتنجح.
+
+    ده مش تفصيلة نظرية: البوابة بتشتغل في نسخ git مختلفة الحالة، وأداة بتقع
+    لما الحالة غريبة هي نفس عيب السويت اللي بيعلّق من غير stdin. غياب أساس
+    للمقارنة حالة في الـharness، مش حكم على الكود، فمش بيكسر البناء.
+    """
+    plain = work / "plain"
+    plain.mkdir(parents=True)
+    return ([sys.executable, str(ROOT / "tools" / "perf_gate.py")], plain)
 
 
 def build_doc_facts_case(work):
@@ -528,7 +544,8 @@ CASES = [
     ("فحص ما قبل النشر على cp1252", prepublish_case, 2, "الاستخدام"),
     ("تقرير الصحة على cp1252", build_health_case, 0, "كتبت"),
     ("ملاحظات الإصدار على cp1252", release_notes_case, 0, "الجديد في"),
-    ("بوابة الأداء على cp1252", perf_gate_case, 0, "بوابة الأداء"),
+    ("بوابة الأداء على cp1252", perf_gate_case, 0, "الكوميت اللي قبل HEAD"),
+    ("بوابة الأداء من غير git على cp1252", perf_gate_nogit_case, 0, "الأساس مش معروف"),
     ("أرقام التوثيق على cp1252", build_doc_facts_case, 1, "أرقام مش مطابقة للكتالوج"),
     ("فحص المكتبات على cp1252", check_libraries_case, 0, "الملفات سليمة"),
     ("صفحات المكتبات على cp1252", library_pages_case, 0, "كتبت 2 صفحة"),
