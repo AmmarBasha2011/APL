@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T05:24:42Z",
+ "generated_at": "2026-12-24T05:25:50Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -85,6 +85,18 @@
    "repo": "AmmarBasha2011/apl-abstract_chatshare",
    "title": "مكتبة abstract_chatshare للغة APL",
    "row": 1076
+  },
+  {
+   "name": "a4sx_mcp",
+   "repo": "AmmarBasha2011/apl-a4sx_mcp",
+   "title": "مكتبة a4sx_mcp للغة APL",
+   "row": 1077
+  },
+  {
+   "name": "scopeguard",
+   "repo": "AmmarBasha2011/apl-scopeguard",
+   "title": "مكتبة scopeguard للغة APL",
+   "row": 1078
   }
  ]
 }
