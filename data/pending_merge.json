@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T16:43:19Z",
+ "generated_at": "2026-12-24T18:09:35Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -73,6 +73,24 @@
    "repo": "AmmarBasha2011/apl-abdm_fhir_check",
    "title": "مكتبة abdm_fhir_check للغة APL",
    "row": 1155
+  },
+  {
+   "name": "odin_prompt_toolkit_native",
+   "repo": "AmmarBasha2011/apl-odin_prompt_toolkit_native",
+   "title": "مكتبة odin_prompt_toolkit_native للغة APL",
+   "row": 1156
+  },
+  {
+   "name": "abstract_block_dumper",
+   "repo": "AmmarBasha2011/apl-abstract_block_dumper",
+   "title": "مكتبة abstract_block_dumper للغة APL",
+   "row": 1157
+  },
+  {
+   "name": "acad",
+   "repo": "AmmarBasha2011/apl-acad",
+   "title": "مكتبة acad للغة APL",
+   "row": 1158
   }
  ]
 }
