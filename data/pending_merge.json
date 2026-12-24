@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T05:19:23Z",
+ "generated_at": "2026-12-24T05:20:31Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -49,6 +49,18 @@
    "repo": "AmmarBasha2011/apl-acmax24",
    "title": "مكتبة acmax24 للغة APL",
    "row": 1070
+  },
+  {
+   "name": "adbscripts",
+   "repo": "AmmarBasha2011/apl-adbscripts",
+   "title": "مكتبة adbscripts للغة APL",
+   "row": 1071
+  },
+  {
+   "name": "aegrail",
+   "repo": "AmmarBasha2011/apl-aegrail",
+   "title": "مكتبة aegrail للغة APL",
+   "row": 1072
   }
  ]
 }
