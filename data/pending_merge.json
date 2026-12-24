@@ -1,42 +1,24 @@
 {
- "generated_at": "2026-12-24T00:00:21Z",
+ "generated_at": "2026-12-24T03:01:27Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
-   "name": "nac_validate",
-   "repo": "AmmarBasha2011/apl-nac_validate",
-   "title": "مكتبة nac_validate للغة APL",
-   "row": 1051
+   "name": "aegro",
+   "repo": "AmmarBasha2011/apl-aegro",
+   "title": "مكتبة aegro للغة APL",
+   "row": 1057
   },
   {
-   "name": "codesigs",
-   "repo": "AmmarBasha2011/apl-codesigs",
-   "title": "مكتبة codesigs للغة APL",
-   "row": 1052
+   "name": "a4sx",
+   "repo": "AmmarBasha2011/apl-a4sx",
+   "title": "مكتبة a4sx للغة APL",
+   "row": 1058
   },
   {
-   "name": "adafruit_mcp230xx",
-   "repo": "AmmarBasha2011/apl-adafruit_mcp230xx",
-   "title": "مكتبة adafruit_mcp230xx للغة APL",
-   "row": 1053
-  },
-  {
-   "name": "aaz_dev",
-   "repo": "AmmarBasha2011/apl-aaz_dev",
-   "title": "مكتبة aaz_dev للغة APL",
-   "row": 1054
-  },
-  {
-   "name": "aegon",
-   "repo": "AmmarBasha2011/apl-aegon",
-   "title": "مكتبة aegon للغة APL",
-   "row": 1055
-  },
-  {
-   "name": "abstract_bots",
-   "repo": "AmmarBasha2011/apl-abstract_bots",
-   "title": "مكتبة abstract_bots للغة APL",
-   "row": 1056
+   "name": "adafruit_miniqr",
+   "repo": "AmmarBasha2011/apl-adafruit_miniqr",
+   "title": "مكتبة adafruit_miniqr للغة APL",
+   "row": 1059
   }
  ]
 }
