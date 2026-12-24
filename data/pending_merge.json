@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T21:10:20Z",
+ "generated_at": "2026-12-24T21:11:49Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -103,6 +103,18 @@
    "repo": "AmmarBasha2011/apl-agent_eval_harness",
    "title": "مكتبة agent_eval_harness للغة APL",
    "row": 1185
+  },
+  {
+   "name": "alibabacloud_dingtalk",
+   "repo": "AmmarBasha2011/apl-alibabacloud_dingtalk",
+   "title": "مكتبة alibabacloud_dingtalk للغة APL",
+   "row": 1186
+  },
+  {
+   "name": "alibabacloud_tea_openapi",
+   "repo": "AmmarBasha2011/apl-alibabacloud_tea_openapi",
+   "title": "مكتبة alibabacloud_tea_openapi للغة APL",
+   "row": 1187
   }
  ]
 }
