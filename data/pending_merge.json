@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T05:20:31Z",
+ "generated_at": "2026-12-24T05:21:36Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -61,6 +61,18 @@
    "repo": "AmmarBasha2011/apl-aegrail",
    "title": "مكتبة aegrail للغة APL",
    "row": 1072
+  },
+  {
+   "name": "aadml_training",
+   "repo": "AmmarBasha2011/apl-aadml_training",
+   "title": "مكتبة aadml_training للغة APL",
+   "row": 1073
+  },
+  {
+   "name": "aew",
+   "repo": "AmmarBasha2011/apl-aew",
+   "title": "مكتبة aew للغة APL",
+   "row": 1074
   }
  ]
 }
