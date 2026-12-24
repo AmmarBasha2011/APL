@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T06:11:21Z",
+ "generated_at": "2026-12-24T06:13:08Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -181,6 +181,24 @@
    "repo": "AmmarBasha2011/apl-adc_aiopg",
    "title": "مكتبة adc_aiopg للغة APL",
    "row": 1092
+  },
+  {
+   "name": "a4x_pegasus_wms",
+   "repo": "AmmarBasha2011/apl-a4x_pegasus_wms",
+   "title": "مكتبة a4x_pegasus_wms للغة APL",
+   "row": 1093
+  },
+  {
+   "name": "aadioptimize",
+   "repo": "AmmarBasha2011/apl-aadioptimize",
+   "title": "مكتبة aadioptimize للغة APL",
+   "row": 1094
+  },
+  {
+   "name": "aadinspector",
+   "repo": "AmmarBasha2011/apl-aadinspector",
+   "title": "مكتبة aadinspector للغة APL",
+   "row": 1095
   }
  ]
 }
