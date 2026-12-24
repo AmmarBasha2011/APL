@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T09:08:01Z",
+ "generated_at": "2026-12-24T09:09:28Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -55,6 +55,24 @@
    "repo": "AmmarBasha2011/apl-a_stock_mcp_server",
    "title": "مكتبة a_stock_mcp_server للغة APL",
    "row": 1104
+  },
+  {
+   "name": "adbshellexecuter",
+   "repo": "AmmarBasha2011/apl-adbshellexecuter",
+   "title": "مكتبة adbshellexecuter للغة APL",
+   "row": 1105
+  },
+  {
+   "name": "adbs",
+   "repo": "AmmarBasha2011/apl-adbs",
+   "title": "مكتبة adbs للغة APL",
+   "row": 1106
+  },
+  {
+   "name": "adolos",
+   "repo": "AmmarBasha2011/apl-adolos",
+   "title": "مكتبة adolos للغة APL",
+   "row": 1107
   }
  ]
 }
