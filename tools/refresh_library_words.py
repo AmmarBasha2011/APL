@@ -27,8 +27,10 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import re
 import sys
+import threading
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -47,6 +49,17 @@ SUFFIXES = ("FUNCS", "CONSTANTS", "CONSTS", "METHODS", "PROPS", "KWARGS")
 ARABIC_WORD = re.compile(r"^[\u0600-\u06FF][\u0600-\u06FF\s]*$")
 HAS_ARABIC = re.compile(r"[\u0600-\u06FF]")
 RAW = "https://raw.githubusercontent.com/{repo}/{branch}/{name}_funcs.py"
+# A run fetches a funcs file for every library in the catalog, which is minutes of network
+# work: too long for one bounded call, and a run that could not finish used to start over
+# from nothing. The checkpoint holds what this catalog has already read, so a run that stops
+# picks up where it stopped. It is deleted the moment the run writes its map, so the next
+# full run reads everything fresh and a stale entry cannot outlive a single run.
+# Both the path and the worker count are env-overridable so a caller can point the checkpoint
+# elsewhere or raise the workers deliberately. The default stays at 12 (main, 24 Dec: 48
+# workers is how a run meets a rate limit or gets throttled halfway through a merge).
+PROGRESS = Path(os.environ.get("RLW_PROGRESS")
+                or (Path.home() / ".cache" / "apl" / "library_word_progress.json"))
+WORKERS = int(os.environ.get("RLW_WORKERS") or "12")
 
 
 def core_words() -> set[str]:
@@ -154,16 +167,61 @@ def collect(folders=None) -> tuple[dict[str, set[str]], list[str], list[str]]:
                 found[path.stem[: -len("_funcs")]] = table_words(
                     path.read_text(encoding="utf-8"))
         return found, missing, failed
+    # Resume from the checkpoint: only the libraries this catalog has not read yet are fetched.
+    done: dict[str, dict] = {}
+    if PROGRESS.is_file():
+        try:
+            state = json.loads(PROGRESS.read_text(encoding="utf-8"))
+            if state.get("catalog_size") == len(catalog):
+                done = {k: v for k, v in (state.get("results") or {}).items()}
+        except (ValueError, OSError):
+            done = {}
+    todo = [entry for entry in catalog if entry["name"] not in done]
+    print(f"checkpoint: {len(done)} of {len(catalog)} libraries already read, "
+          f"{len(todo)} to fetch ({WORKERS} workers)")
+    results: dict[str, dict] = dict(done)
+    lock = threading.Lock()
+
+    def save() -> None:
+        PROGRESS.parent.mkdir(parents=True, exist_ok=True)
+        tmp = PROGRESS.with_name(PROGRESS.name + ".tmp")
+        tmp.write_text(json.dumps({"catalog_size": len(catalog), "results": results},
+                                  ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, PROGRESS)
+
     def work(entry):
-        return entry["name"], fetch(entry["repo"], entry["name"])
-    with ThreadPoolExecutor(max_workers=12) as pool:
-        for name, (status, words) in pool.map(work, catalog):
-            if status == "error":
-                failed.append(name)
-            elif status == "missing":
-                missing.append(name)
-            else:
-                found[name] = words
+        name, (status, words) = entry["name"], fetch(entry["repo"], entry["name"])
+        with lock:
+            results[name] = {"status": status, "words": sorted(words)}
+            if len(results) % 200 == 0:
+                save()
+        return name, (status, words)
+
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        for _ in pool.map(work, todo):
+            pass
+    # Rebuild the three result lists in CATALOG order, never in the order the checkpoint and
+    # the fetches happened to finish. build() gives a contested word to the first library that
+    # provides it, so an order that depends on what was resumed would move words between
+    # libraries: the proof run after a resume reported "changed library 4" against a
+    # single-pass run of the same catalog.
+    found, missing, failed = {}, [], []
+    for entry in catalog:
+        rec = results.get(entry["name"])
+        if not rec:
+            continue
+        if rec.get("status") == "ok":
+            found[entry["name"]] = set(rec.get("words") or [])
+        elif rec.get("status") == "missing":
+            missing.append(entry["name"])
+        else:
+            failed.append(entry["name"])
+    # A run that could not read everything keeps its checkpoint so the next one resumes;
+    # a run that read everything drops it, so nothing stale survives into the next run.
+    if todo:
+        save()
+    if failed:
+        print(f"kept the checkpoint at {PROGRESS} so the next run resumes from it")
     return found, missing, failed
 
 
@@ -292,6 +350,14 @@ def main(argv: list[str]) -> int:
                                 "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
                                ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"wrote {WORDS.relative_to(ROOT)} and {SOURCES.relative_to(ROOT)}")
+    # The map is written, so the checkpoint has done its job. Keeping it would let a library
+    # whose funcs file changed later still be read from an old copy.
+    try:
+        if PROGRESS.is_file():
+            PROGRESS.unlink()
+            print(f"cleared the checkpoint {PROGRESS}")
+    except OSError:
+        pass
     return 0
 
 
