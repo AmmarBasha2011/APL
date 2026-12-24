@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T04:32:07Z",
+ "generated_at": "2026-12-24T05:01:54Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -31,6 +31,12 @@
    "repo": "AmmarBasha2011/apl-snipe",
    "title": "مكتبة snipe للغة APL",
    "row": 1062
+  },
+  {
+   "name": "adafruit_mcp4728",
+   "repo": "AmmarBasha2011/apl-adafruit_mcp4728",
+   "title": "مكتبة adafruit_mcp4728 للغة APL",
+   "row": 1063
   }
  ]
 }
