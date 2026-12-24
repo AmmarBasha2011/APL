@@ -44505,5 +44505,30 @@
     "name": "abstract_bots",
     "repo": "AmmarBasha2011/apl-abstract_bots",
     "title": "مكتبة abstract_bots للغة APL"
+  },
+  {
+    "name": "aegro",
+    "repo": "AmmarBasha2011/apl-aegro",
+    "title": "مكتبة aegro للغة APL"
+  },
+  {
+    "name": "a4sx",
+    "repo": "AmmarBasha2011/apl-a4sx",
+    "title": "مكتبة a4sx للغة APL"
+  },
+  {
+    "name": "adafruit_miniqr",
+    "repo": "AmmarBasha2011/apl-adafruit_miniqr",
+    "title": "مكتبة adafruit_miniqr للغة APL"
+  },
+  {
+    "name": "abkit",
+    "repo": "AmmarBasha2011/apl-abkit",
+    "title": "مكتبة abkit للغة APL"
+  },
+  {
+    "name": "snipe",
+    "repo": "AmmarBasha2011/apl-snipe",
+    "title": "مكتبة snipe للغة APL"
   }
 ]
