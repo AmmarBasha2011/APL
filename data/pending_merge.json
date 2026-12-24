@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T21:09:09Z",
+ "generated_at": "2026-12-24T21:10:20Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -85,6 +85,24 @@
    "repo": "AmmarBasha2011/apl-adv_prodcon",
    "title": "مكتبة adv_prodcon للغة APL",
    "row": 1182
+  },
+  {
+   "name": "advanced_speedtest_cli",
+   "repo": "AmmarBasha2011/apl-advanced_speedtest_cli",
+   "title": "مكتبة advanced_speedtest_cli للغة APL",
+   "row": 1183
+  },
+  {
+   "name": "advai",
+   "repo": "AmmarBasha2011/apl-advai",
+   "title": "مكتبة advai للغة APL",
+   "row": 1184
+  },
+  {
+   "name": "agent_eval_harness",
+   "repo": "AmmarBasha2011/apl-agent_eval_harness",
+   "title": "مكتبة agent_eval_harness للغة APL",
+   "row": 1185
   }
  ]
 }
