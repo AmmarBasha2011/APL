@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T05:04:39Z",
+ "generated_at": "2026-12-24T05:05:16Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -55,6 +55,12 @@
    "repo": "AmmarBasha2011/apl-ad_cli",
    "title": "مكتبة ad_cli للغة APL",
    "row": 1066
+  },
+  {
+   "name": "hotkey_engine",
+   "repo": "AmmarBasha2011/apl-hotkey_engine",
+   "title": "مكتبة hotkey_engine للغة APL",
+   "row": 1067
   }
  ]
 }
