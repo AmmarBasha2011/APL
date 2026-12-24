@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T09:06:38Z",
+ "generated_at": "2026-12-24T09:08:01Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -37,6 +37,24 @@
    "repo": "AmmarBasha2011/apl-acmc",
    "title": "مكتبة acmc للغة APL",
    "row": 1101
+  },
+  {
+   "name": "aeyvision",
+   "repo": "AmmarBasha2011/apl-aeyvision",
+   "title": "مكتبة aeyvision للغة APL",
+   "row": 1102
+  },
+  {
+   "name": "abstract_builder",
+   "repo": "AmmarBasha2011/apl-abstract_builder",
+   "title": "مكتبة abstract_builder للغة APL",
+   "row": 1103
+  },
+  {
+   "name": "a_stock_mcp_server",
+   "repo": "AmmarBasha2011/apl-a_stock_mcp_server",
+   "title": "مكتبة a_stock_mcp_server للغة APL",
+   "row": 1104
   }
  ]
 }
