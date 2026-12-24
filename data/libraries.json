@@ -44475,5 +44475,35 @@
     "name": "statefun",
     "repo": "AmmarBasha2011/apl-statefun",
     "title": "مكتبة statefun للغة APL"
+  },
+  {
+    "name": "nac_validate",
+    "repo": "AmmarBasha2011/apl-nac_validate",
+    "title": "مكتبة nac_validate للغة APL"
+  },
+  {
+    "name": "codesigs",
+    "repo": "AmmarBasha2011/apl-codesigs",
+    "title": "مكتبة codesigs للغة APL"
+  },
+  {
+    "name": "adafruit_mcp230xx",
+    "repo": "AmmarBasha2011/apl-adafruit_mcp230xx",
+    "title": "مكتبة adafruit_mcp230xx للغة APL"
+  },
+  {
+    "name": "aaz_dev",
+    "repo": "AmmarBasha2011/apl-aaz_dev",
+    "title": "مكتبة aaz_dev للغة APL"
+  },
+  {
+    "name": "aegon",
+    "repo": "AmmarBasha2011/apl-aegon",
+    "title": "مكتبة aegon للغة APL"
+  },
+  {
+    "name": "abstract_bots",
+    "repo": "AmmarBasha2011/apl-abstract_bots",
+    "title": "مكتبة abstract_bots للغة APL"
   }
 ]
