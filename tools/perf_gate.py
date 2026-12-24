@@ -2,17 +2,24 @@
 
 ليه كده: ملف أساس ثابت بيتقاس على رَنر، والبوابة بتشتغل على رَنر تاني. في اختبارات
 زي sha وأكرمان الفرق بين رَنرين لنفس الكوميت بيوصل 26% — وده مش حاجة تتظبط بعتبة
-أوسع، ده عيب في التصميم. الحل إننا نقيس الاتنين في نفس اللحظة على نفس الجهاز:
+أوسع، ده عيب في التصميم. الحل إننا نقيس الاتنين في نفس اللحظة على نفس الجهاز.
 
-  كل جولة: قياس الأساس (worktree لكوميت الأساس) وقياس الـHEAD ورا بعض،
-  وبعدين نسبة الـHEAD للأساس في نفس الجولة.
-  الوسيط على ٥ جولات (١٠ قياسات لكل اختبار) هو اللي بيتقارن بالحد (20%)،
-  والفشل بيتحسب بس لو كل الجولات فوق الحد. السبب: القياس نفسه بيتذبذب.
-  شوفنا جولات لنفس الاختبار في نفس الـjob بين 1.08 و1.31، يعني فرق 20%+،
-  والبوابة كانت بتفشل على الوسيط لوحده. البطء الحقيقي بيبان في كل جولة،
-  فالقاعدة دي بتفشل عليه وبتسيب الضوضاء.
+عيبين اتصلحوا هنا (2026-12-24):
 
-نسبة اتقاست على نفس الجهاز في نفس اللحظة بتشيل فرق الرَنر خالص.
+  ١. الترتيب: كل جولة كانت بتقيس الأساس كتلة كاملة الأول وبعدين الـHEAD كتلة
+     كاملة، فأي انحراف في الجهاز (حرارة، جيران على الرَنر، cache) بييجي على
+     الجولة التانية لوحدها. دلوقتي الاتنين بيتناوبوا جوه الجولة نفسها:
+     أساس، HEAD، أساس، HEAD. الانحراف بييجي على الاتنين بالتساوي.
+
+  ٢. الأساس: كان كوميت مثبّت في data/bench-baseline-ci.json، ولما بيفضل ثابت
+     أسبوعين بيتحوّل المقارنة لـ"كل اللي اتغير في الفرع الرئيسي من ساعتها"
+     بدل "التغيير اللي في الـPR". دلوقتي الأساس هو merge-base مع فرع الـPR
+     (أو الكوميت اللي قبله في حالة push على main)، والبوابة بتطبع الكوميت اللي
+     قاست ضده في أول سطر وفي سطر النتيجة.
+
+كل جولة: ٤ قياسات (أساس، HEAD، أساس، HEAD) ونسبة لكل اقتران متجاور،
+والوسيط على ٣ جولات هو اللي بيتقارن بالحد (20%)، والفشل بيتحسب بس لو كل
+الجولات فوق الحد. السبب: القياس نفسه بيتذبذب، والبطء الحقيقي بيبان في كل جولة.
 """
 import json
 import os
@@ -22,9 +29,8 @@ import subprocess
 import sys
 import tempfile
 
-BASELINE = "data/bench-baseline-ci.json"
 LIMIT = 0.20
-PASSES = 5
+PASSES = 3
 
 
 def run(cmd, cwd=None):
@@ -39,18 +45,36 @@ def measure(folder):
     return {t["id"]: t for t in data["tests"] if t.get("ok")}
 
 
+def base_commit():
+    """كوميت الأساس اللي البوابة بتقيس ضده، ومصدره."""
+    base_ref = os.environ.get("GITHUB_BASE_REF", "").strip()
+    if base_ref:
+        merge_base = run(["git", "merge-base", "origin/%s" % base_ref, "HEAD"])
+        if merge_base.returncode or not merge_base.stdout.strip():
+            run(["git", "fetch", "origin", base_ref])
+            merge_base = run(["git", "merge-base", "origin/%s" % base_ref, "HEAD"])
+        if merge_base.returncode or not merge_base.stdout.strip():
+            return None, "merge-base مع origin/%s فشل" % base_ref
+        return merge_base.stdout.strip(), "merge-base مع origin/%s" % base_ref
+    previous = run(["git", "rev-parse", "HEAD~1"])
+    if previous.returncode or not previous.stdout.strip():
+        return None, "مفيش كوميت سابق على HEAD"
+    return previous.stdout.strip(), "الكوميت اللي قبل HEAD (push على main)"
+
+
 def main():
     # كونسول ويندوز بترميز cp1252 بيرمي UnicodeEncodeError على أي طباعة عربي
     # ويوقف البوابة قبل ما تقيس. نفس الحل اللي باقي أدوات الريبو بتستخدمه.
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
-    with open(BASELINE, encoding="utf-8") as handle:
-        meta = json.load(handle)
-    commit = meta.get("_commit")
+
+    commit, source = base_commit()
     if not commit:
-        print("::error::%s مش فيه _commit، مش عارف أقيس أنهي كوميت" % BASELINE)
+        print("::error::مش عارف أحدد كوميت الأساس: %s" % source)
         return 1
+    subject = run(["git", "log", "-1", "--format=%s", commit]).stdout.strip()
+
     # مسار الـworktree بيتعمل لكل تشغيل. المسار الثابت الواحد (gettempdir/
     # perf-baseline) كان بيتخانق عليه تشغيلين في نفس الوقت، وبيفشل لو الجهاز
     # فيه worktree قديم مسجّل لريبو تاني: الإزالة بتتنفّذ جوه الريبو اللي
@@ -59,7 +83,7 @@ def main():
     holder = tempfile.mkdtemp(prefix="perf-baseline-")
     worktree = os.path.join(holder, "tree")
     try:
-        print("الأساس: %s (worktree في %s)" % (commit[:7], worktree), flush=True)
+        print("الأساس: %s %s (%s) — worktree في %s" % (commit[:7], subject, source, worktree), flush=True)
         added = run(["git", "worktree", "add", "-f", worktree, commit])
         if added.returncode:
             print(added.stderr)
@@ -67,24 +91,35 @@ def main():
 
         ratios, names, head_only, base_only = {}, {}, {}, {}
         for i in range(PASSES):
-            print("جولة %d من %d: الأساس ثم الـHEAD..." % (i + 1, PASSES), flush=True)
-            base = measure(worktree)
-            head = measure(".")
-            for key, row in head.items():
+            print("جولة %d من %d: أساس، HEAD، أساس، HEAD..." % (i + 1, PASSES), flush=True)
+            base_one = measure(worktree)
+            head_one = measure(".")
+            base_two = measure(worktree)
+            head_two = measure(".")
+            for key, row in head_two.items():
                 names[key] = row.get("name", key)
-                if key not in base:
+            for key, row in head_one.items():
+                names[key] = row.get("name", key)
+                if key not in base_one:
                     head_only[key] = row["ratio"]
                     continue
-                ratios.setdefault(key, []).append(row["ratio"] / base[key]["ratio"])
-            for key in base:
-                if key not in head:
-                    base_only[key] = base[key]["ratio"]
+                if key in head_two and key in base_two:
+                    ratios.setdefault(key, []).append(statistics.median(
+                        [row["ratio"] / base_one[key]["ratio"],
+                         head_two[key]["ratio"] / base_two[key]["ratio"]]))
+                else:
+                    ratios.setdefault(key, []).append(row["ratio"] / base_one[key]["ratio"])
+            for key in base_one:
+                if key not in head_one:
+                    base_only[key] = base_one[key]["ratio"]
     finally:
         run(["git", "worktree", "remove", "--force", worktree])
         shutil.rmtree(holder, ignore_errors=True)
 
     print("")
-    print("بوابة الأداء (A/B في نفس الجولة، وسيط %d جولات، الحد %d%%):" % (PASSES, round(LIMIT * 100)))
+    print("بوابة الأداء (نفس الجولة: أساس/HEAD متناوبين، وسيط %d جولات، الحد %d%%):"
+          % (PASSES, round(LIMIT * 100)))
+    print("الأساس المقاس: %s %s (%s)" % (commit[:7], subject, source))
     print("%-40s %12s %10s" % ("الاختبار", "الوسيط A/B", "الفرق"))
     slow = []
     for key in names:
@@ -109,9 +144,11 @@ def main():
     if slow:
         for name, median, raw in slow:
             print("  فشلت: %s — نسبة الـHEAD للأساس %.2fx (الجولات: %s)" % (name, median, raw))
-        print("  فشلت: %d اختبار بطّأ في كل الجولات أكتر من %d%% عن الأساس على نفس الجهاز." % (len(slow), round(LIMIT * 100)))
+        print("  فشلت: %d اختبار بطّأ في كل الجولات أكتر من %d%% عن الأساس (%s) على نفس الجهاز."
+              % (len(slow), round(LIMIT * 100), commit[:7]))
         return 1
-    print("  عدّت: مفيش اختبار بطّأ أكتر من %d%% عن الأساس على نفس الجهاز." % round(LIMIT * 100))
+    print("  عدّت: مفيش اختبار بطّأ أكتر من %d%% عن الأساس (%s) على نفس الجهاز."
+          % (round(LIMIT * 100), commit[:7]))
     return 0
 
 
