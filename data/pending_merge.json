@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T12:26:54Z",
+ "generated_at": "2026-12-24T12:27:33Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -175,6 +175,12 @@
    "repo": "AmmarBasha2011/apl-ABuilder",
    "title": "مكتبة ABuilder للغة APL",
    "row": 1125
+  },
+  {
+   "name": "aexaroton",
+   "repo": "AmmarBasha2011/apl-aexaroton",
+   "title": "مكتبة aexaroton للغة APL",
+   "row": 1126
   }
  ]
 }
