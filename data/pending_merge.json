@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T16:39:11Z",
+ "generated_at": "2026-12-24T16:40:31Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -19,6 +19,24 @@
    "repo": "AmmarBasha2011/apl-odin_prompt_toolkit",
    "title": "مكتبة odin_prompt_toolkit للغة APL",
    "row": 1146
+  },
+  {
+   "name": "zerog_py_sdk",
+   "repo": "AmmarBasha2011/apl-zerog_py_sdk",
+   "title": "مكتبة zerog_py_sdk للغة APL",
+   "row": 1147
+  },
+  {
+   "name": "zgm_memory",
+   "repo": "AmmarBasha2011/apl-zgm_memory",
+   "title": "مكتبة zgm_memory للغة APL",
+   "row": 1148
+  },
+  {
+   "name": "mon_module",
+   "repo": "AmmarBasha2011/apl-mon_module",
+   "title": "مكتبة mon_module للغة APL",
+   "row": 1149
   }
  ]
 }
