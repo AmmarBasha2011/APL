@@ -44915,5 +44915,120 @@
     "name": "zerobit",
     "repo": "AmmarBasha2011/apl-zerobit",
     "title": "مكتبة zerobit للغة APL"
+  },
+  {
+    "name": "zerobull",
+    "repo": "AmmarBasha2011/apl-zerobull",
+    "title": "مكتبة zerobull للغة APL"
+  },
+  {
+    "name": "litellm_shield",
+    "repo": "AmmarBasha2011/apl-litellm_shield",
+    "title": "مكتبة litellm_shield للغة APL"
+  },
+  {
+    "name": "odin_prompt_toolkit",
+    "repo": "AmmarBasha2011/apl-odin_prompt_toolkit",
+    "title": "مكتبة odin_prompt_toolkit للغة APL"
+  },
+  {
+    "name": "zerog_py_sdk",
+    "repo": "AmmarBasha2011/apl-zerog_py_sdk",
+    "title": "مكتبة zerog_py_sdk للغة APL"
+  },
+  {
+    "name": "zgm_memory",
+    "repo": "AmmarBasha2011/apl-zgm_memory",
+    "title": "مكتبة zgm_memory للغة APL"
+  },
+  {
+    "name": "mon_module",
+    "repo": "AmmarBasha2011/apl-mon_module",
+    "title": "مكتبة mon_module للغة APL"
+  },
+  {
+    "name": "A4Shape",
+    "repo": "AmmarBasha2011/apl-A4Shape",
+    "title": "مكتبة A4Shape للغة APL"
+  },
+  {
+    "name": "ADBWrapper",
+    "repo": "AmmarBasha2011/apl-ADBWrapper",
+    "title": "مكتبة ADBWrapper للغة APL"
+  },
+  {
+    "name": "Aditzak",
+    "repo": "AmmarBasha2011/apl-Aditzak",
+    "title": "مكتبة Aditzak للغة APL"
+  },
+  {
+    "name": "Adv2",
+    "repo": "AmmarBasha2011/apl-Adv2",
+    "title": "مكتبة Adv2 للغة APL"
+  },
+  {
+    "name": "abdm_ecdh",
+    "repo": "AmmarBasha2011/apl-abdm_ecdh",
+    "title": "مكتبة abdm_ecdh للغة APL"
+  },
+  {
+    "name": "abdm_fhir_check",
+    "repo": "AmmarBasha2011/apl-abdm_fhir_check",
+    "title": "مكتبة abdm_fhir_check للغة APL"
+  },
+  {
+    "name": "odin_prompt_toolkit_native",
+    "repo": "AmmarBasha2011/apl-odin_prompt_toolkit_native",
+    "title": "مكتبة odin_prompt_toolkit_native للغة APL"
+  },
+  {
+    "name": "abstract_block_dumper",
+    "repo": "AmmarBasha2011/apl-abstract_block_dumper",
+    "title": "مكتبة abstract_block_dumper للغة APL"
+  },
+  {
+    "name": "acad",
+    "repo": "AmmarBasha2011/apl-acad",
+    "title": "مكتبة acad للغة APL"
+  },
+  {
+    "name": "accessor",
+    "repo": "AmmarBasha2011/apl-accessor",
+    "title": "مكتبة accessor للغة APL"
+  },
+  {
+    "name": "accesspath",
+    "repo": "AmmarBasha2011/apl-accesspath",
+    "title": "مكتبة accesspath للغة APL"
+  },
+  {
+    "name": "accesspdf",
+    "repo": "AmmarBasha2011/apl-accesspdf",
+    "title": "مكتبة accesspdf للغة APL"
+  },
+  {
+    "name": "lomap",
+    "repo": "AmmarBasha2011/apl-lomap",
+    "title": "مكتبة lomap للغة APL"
+  },
+  {
+    "name": "acmclient",
+    "repo": "AmmarBasha2011/apl-acmclient",
+    "title": "مكتبة acmclient للغة APL"
+  },
+  {
+    "name": "acyclePy",
+    "repo": "AmmarBasha2011/apl-acyclePy",
+    "title": "مكتبة acyclePy للغة APL"
+  },
+  {
+    "name": "adapktools",
+    "repo": "AmmarBasha2011/apl-adapktools",
+    "title": "مكتبة adapktools للغة APL"
+  },
+  {
+    "name": "adafruit_midi_parser",
+    "repo": "AmmarBasha2011/apl-adafruit_midi_parser",
+    "title": "مكتبة adafruit_midi_parser للغة APL"
   }
 ]
