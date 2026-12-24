@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T19:39:56Z",
+ "generated_at": "2026-12-24T19:43:34Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -37,6 +37,18 @@
    "repo": "AmmarBasha2011/apl-adbui",
    "title": "مكتبة adbui للغة APL",
    "row": 1173
+  },
+  {
+   "name": "address_ping_system",
+   "repo": "AmmarBasha2011/apl-address_ping_system",
+   "title": "مكتبة address_ping_system للغة APL",
+   "row": 1174
+  },
+  {
+   "name": "address",
+   "repo": "AmmarBasha2011/apl-address",
+   "title": "مكتبة address للغة APL",
+   "row": 1175
   }
  ]
 }
