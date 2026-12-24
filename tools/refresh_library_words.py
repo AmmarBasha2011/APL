@@ -357,6 +357,8 @@ def main(argv: list[str]) -> int:
             PROGRESS.unlink()
             print(f"cleared the checkpoint {PROGRESS}")
     except OSError:
+        # The map is already written, so the checkpoint has done its job. Failing here
+        # would throw away a finished run over a file that is only an optimisation.
         pass
     return 0
 

@@ -415,6 +415,8 @@ def execute_file(filepath, args=(), debug=False, safety_gate=False, strict=False
             try:
                 multiprocessing.set_start_method('fork')
             except (RuntimeError, ValueError):
+                # A caller that already chose a start method keeps it: set_start_method
+                # refuses to overwrite, and that refusal is the outcome we want.
                 pass
         # A real module registered as __main__, not a bare dict: multiprocessing
         # pickles a function by looking it up on its module, so a program that
