@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T12:10:44Z",
+ "generated_at": "2026-12-24T12:11:58Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -151,6 +151,18 @@
    "repo": "AmmarBasha2011/apl-accesswatch",
    "title": "مكتبة accesswatch للغة APL",
    "row": 1121
+  },
+  {
+   "name": "project",
+   "repo": "AmmarBasha2011/apl-project",
+   "title": "مكتبة project للغة APL",
+   "row": 1122
+  },
+  {
+   "name": "adc_appkit",
+   "repo": "AmmarBasha2011/apl-adc_appkit",
+   "title": "مكتبة adc_appkit للغة APL",
+   "row": 1123
   }
  ]
 }
