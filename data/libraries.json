@@ -44530,5 +44530,170 @@
     "name": "snipe",
     "repo": "AmmarBasha2011/apl-snipe",
     "title": "مكتبة snipe للغة APL"
+  },
+  {
+    "name": "adafruit_mcp4728",
+    "repo": "AmmarBasha2011/apl-adafruit_mcp4728",
+    "title": "مكتبة adafruit_mcp4728 للغة APL"
+  },
+  {
+    "name": "adafruit_mcp2515",
+    "repo": "AmmarBasha2011/apl-adafruit_mcp2515",
+    "title": "مكتبة adafruit_mcp2515 للغة APL"
+  },
+  {
+    "name": "a5client",
+    "repo": "AmmarBasha2011/apl-a5client",
+    "title": "مكتبة a5client للغة APL"
+  },
+  {
+    "name": "ad_cli",
+    "repo": "AmmarBasha2011/apl-ad_cli",
+    "title": "مكتبة ad_cli للغة APL"
+  },
+  {
+    "name": "hotkey_engine",
+    "repo": "AmmarBasha2011/apl-hotkey_engine",
+    "title": "مكتبة hotkey_engine للغة APL"
+  },
+  {
+    "name": "aadhaarguard",
+    "repo": "AmmarBasha2011/apl-aadhaarguard",
+    "title": "مكتبة aadhaarguard للغة APL"
+  },
+  {
+    "name": "adafruit_max7219",
+    "repo": "AmmarBasha2011/apl-adafruit_max7219",
+    "title": "مكتبة adafruit_max7219 للغة APL"
+  },
+  {
+    "name": "acmax24",
+    "repo": "AmmarBasha2011/apl-acmax24",
+    "title": "مكتبة acmax24 للغة APL"
+  },
+  {
+    "name": "adbscripts",
+    "repo": "AmmarBasha2011/apl-adbscripts",
+    "title": "مكتبة adbscripts للغة APL"
+  },
+  {
+    "name": "aegrail",
+    "repo": "AmmarBasha2011/apl-aegrail",
+    "title": "مكتبة aegrail للغة APL"
+  },
+  {
+    "name": "aadml_training",
+    "repo": "AmmarBasha2011/apl-aadml_training",
+    "title": "مكتبة aadml_training للغة APL"
+  },
+  {
+    "name": "aew",
+    "repo": "AmmarBasha2011/apl-aew",
+    "title": "مكتبة aew للغة APL"
+  },
+  {
+    "name": "a5_fast",
+    "repo": "AmmarBasha2011/apl-a5_fast",
+    "title": "مكتبة a5_fast للغة APL"
+  },
+  {
+    "name": "abstract_chatshare",
+    "repo": "AmmarBasha2011/apl-abstract_chatshare",
+    "title": "مكتبة abstract_chatshare للغة APL"
+  },
+  {
+    "name": "a4sx_mcp",
+    "repo": "AmmarBasha2011/apl-a4sx_mcp",
+    "title": "مكتبة a4sx_mcp للغة APL"
+  },
+  {
+    "name": "scopeguard",
+    "repo": "AmmarBasha2011/apl-scopeguard",
+    "title": "مكتبة scopeguard للغة APL"
+  },
+  {
+    "name": "brain",
+    "repo": "AmmarBasha2011/apl-brain",
+    "title": "مكتبة brain للغة APL"
+  },
+  {
+    "name": "academia_dl",
+    "repo": "AmmarBasha2011/apl-academia_dl",
+    "title": "مكتبة academia_dl للغة APL"
+  },
+  {
+    "name": "adyghe_latin_utils",
+    "repo": "AmmarBasha2011/apl-adyghe_latin_utils",
+    "title": "مكتبة adyghe_latin_utils للغة APL"
+  },
+  {
+    "name": "adbutils_async",
+    "repo": "AmmarBasha2011/apl-adbutils_async",
+    "title": "مكتبة adbutils_async للغة APL"
+  },
+  {
+    "name": "a4x",
+    "repo": "AmmarBasha2011/apl-a4x",
+    "title": "مكتبة a4x للغة APL"
+  },
+  {
+    "name": "aadr_resolve",
+    "repo": "AmmarBasha2011/apl-aadr_resolve",
+    "title": "مكتبة aadr_resolve للغة APL"
+  },
+  {
+    "name": "aehf",
+    "repo": "AmmarBasha2011/apl-aehf",
+    "title": "مكتبة aehf للغة APL"
+  },
+  {
+    "name": "adapay",
+    "repo": "AmmarBasha2011/apl-adapay",
+    "title": "مكتبة adapay للغة APL"
+  },
+  {
+    "name": "aadhar_masker",
+    "repo": "AmmarBasha2011/apl-aadhar_masker",
+    "title": "مكتبة aadhar_masker للغة APL"
+  },
+  {
+    "name": "aadil_nazar_sindhi_nlp",
+    "repo": "AmmarBasha2011/apl-aadil_nazar_sindhi_nlp",
+    "title": "مكتبة aadil_nazar_sindhi_nlp للغة APL"
+  },
+  {
+    "name": "genesis",
+    "repo": "AmmarBasha2011/apl-genesis",
+    "title": "مكتبة genesis للغة APL"
+  },
+  {
+    "name": "aadish",
+    "repo": "AmmarBasha2011/apl-aadish",
+    "title": "مكتبة aadish للغة APL"
+  },
+  {
+    "name": "premium",
+    "repo": "AmmarBasha2011/apl-premium",
+    "title": "مكتبة premium للغة APL"
+  },
+  {
+    "name": "adc_aiopg",
+    "repo": "AmmarBasha2011/apl-adc_aiopg",
+    "title": "مكتبة adc_aiopg للغة APL"
+  },
+  {
+    "name": "a4x_pegasus_wms",
+    "repo": "AmmarBasha2011/apl-a4x_pegasus_wms",
+    "title": "مكتبة a4x_pegasus_wms للغة APL"
+  },
+  {
+    "name": "aadioptimize",
+    "repo": "AmmarBasha2011/apl-aadioptimize",
+    "title": "مكتبة aadioptimize للغة APL"
+  },
+  {
+    "name": "aadinspector",
+    "repo": "AmmarBasha2011/apl-aadinspector",
+    "title": "مكتبة aadinspector للغة APL"
   }
 ]
