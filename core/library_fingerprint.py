@@ -36,14 +36,6 @@ def _wheel_fixture():
 
 
 
-def _sha256_file(path):
-    digest = hashlib.sha256()
-    with open(path, 'rb') as handle:
-        for chunk in iter(lambda: handle.read(65536), b''):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def _record_hash(data):
     return base64.urlsafe_b64encode(hashlib.sha256(data).digest()).rstrip(b'=').decode('ascii')
 
@@ -188,7 +180,7 @@ def inspect(name):
     why = _download(str(wheel.get('url') or ''), target)
     if why:
         return {'name': name, 'state': 'unreachable', 'message': f'مش متحقق منه: {why}'}
-    actual = _sha256_file(target)
+    actual = hashlib.sha256(target.read_bytes()).hexdigest()
     if actual != expected:
         target.unlink(missing_ok=True)
         return {'name': name, 'state': 'wheel-mismatch',
