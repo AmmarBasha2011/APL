@@ -45375,5 +45375,30 @@
     "name": "langchain_google_alloydb_pg",
     "repo": "AmmarBasha2011/apl-langchain_google_alloydb_pg",
     "title": "مكتبة langchain_google_alloydb_pg للغة APL"
+  },
+  {
+    "name": "ldlite",
+    "repo": "AmmarBasha2011/apl-ldlite",
+    "title": "مكتبة ldlite للغة APL"
+  },
+  {
+    "name": "logfire_sdk",
+    "repo": "AmmarBasha2011/apl-logfire_sdk",
+    "title": "مكتبة logfire_sdk للغة APL"
+  },
+  {
+    "name": "mamasight",
+    "repo": "AmmarBasha2011/apl-mamasight",
+    "title": "مكتبة mamasight للغة APL"
+  },
+  {
+    "name": "mpesa",
+    "repo": "AmmarBasha2011/apl-mpesa",
+    "title": "مكتبة mpesa للغة APL"
+  },
+  {
+    "name": "mypy_boto3_accessanalyzer",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_accessanalyzer",
+    "title": "مكتبة mypy_boto3_accessanalyzer للغة APL"
   }
 ]
