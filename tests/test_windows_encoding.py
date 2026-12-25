@@ -556,7 +556,7 @@ def survey_paths_case(work):
     root = work / "root"
     root.mkdir(parents=True, exist_ok=True)
     (root / "mod.py").write_text(
-        "from pathlib import Path\n\n\ndef read(raw):\n    return Path(raw).read_text()\n",
+        "from pathlib import Path\n\n\ndef read():\n    return Path(pasted).read_text()\n",
         encoding="utf-8")
     return ([sys.executable, str(ROOT / "tools" / "survey_paths.py"), "--root", str(root)],
             work, {})
