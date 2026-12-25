@@ -23,6 +23,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 
 VERSION = 1
@@ -35,9 +36,23 @@ def config_path(folder: str | Path) -> Path:
     return Path(folder) / CONFIG_NAME
 
 
-def _read_json(path: str | Path):
+def _read_json(path: str | Path, root: str | Path):
+    """اقرا JSON من مسار لازم يكون جوه `root`.
+
+    Bearer بيعلّم أي مسار متغيّر بيروح لقراءة ملف. المسار هنا بيتولّد إحنا
+    (مجلد الكاش + بصمة hex)، بس الشرط مكتوب صريح: realpath لازم يفضل جوه
+    `root`، وأي مسار بيخرج برّه بيرجع None بدل ما يتقرا.
+    """
     try:
-        return json.loads(Path(path).read_text(encoding='utf-8'))
+        base = os.path.realpath(str(root))
+        target = os.path.realpath(str(path))
+    except (OSError, ValueError):
+        return None
+    if not target.startswith(base + os.sep):
+        return None
+    try:
+        with open(target, encoding='utf-8') as handle:
+            return json.load(handle)
     except (OSError, ValueError):
         return None
 
@@ -66,6 +81,10 @@ def scan(store: str | Path) -> dict:
 
 def _index_path(store: str | Path, cache_dir: str | Path) -> Path:
     digest = hashlib.sha256(str(Path(store)).encode('utf-8')).hexdigest()[:16]
+    # البصمة hex بس. الشرط ده مش تزيّد: لو اتغيّر مصدر الاسم يوم، مسار فيه
+    # `..` أو سلاش كان هيتقري من برّه مجلد الكاش.
+    if not re.fullmatch(r'[0-9a-f]{16}', digest):
+        raise ValueError('بصمة فهرس مش hex: %r' % digest)
     return Path(cache_dir) / ('libraries-%s.json' % digest)
 
 
@@ -118,7 +137,7 @@ def package_meta(store: str | Path, cache_dir: str | Path) -> tuple[dict, str]:
     يقدر يقول أي مسار اشتغل بدل ما يخمّن.
     """
     store = Path(store)
-    stored = _read_json(_index_path(store, cache_dir))
+    stored = _read_json(_index_path(store, cache_dir), cache_dir)
     if stored and _valid(store, stored):
         packages = stored['packages']
         return ({name: row.get('meta') or {} for name, row in packages.items()}, 'index')

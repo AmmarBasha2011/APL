@@ -142,6 +142,19 @@ check("فهرس بيذكر مكتبة مش موجودة بيرجع للقراء�
 check("القائمة مع مكتبة شبح زي المحسوبة", after_ghost == expected(store),
       (after_ghost[:5], expected(store)[:5]))
 
+# 9. قراءة الفهرس ما تقراش ملف برّه مجلد الكاش.
+from core.libraries import index_cache
+
+cache_root = cache_home / "guard"
+cache_root.mkdir(parents=True, exist_ok=True)
+inside = cache_root / "libraries-0123456789abcdef.json"
+inside.write_text(json.dumps({"version": 1}, ensure_ascii=False), encoding="utf-8")
+outside = cache_home / "outside.json"
+outside.write_text(json.dumps({"version": 1}, ensure_ascii=False), encoding="utf-8")
+check("الفهرس بيتقري من جوه مجلد الكاش", index_cache._read_json(inside, cache_root) == {"version": 1})
+check("مسار برّه مجلد الكاش بيترفض", index_cache._read_json(outside, cache_root) is None)
+check("مسار فيه .. بيترفض", index_cache._read_json(cache_root / ".." / "outside.json", cache_root) is None)
+
 print()
 if FAILURES:
     print("%d فشل" % len(FAILURES))
