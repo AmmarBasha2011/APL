@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T20:04:04Z",
+ "generated_at": "2026-12-25T21:18:17Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -109,6 +109,24 @@
    "repo": "AmmarBasha2011/apl-pytest_impacted",
    "title": "مكتبة pytest_impacted للغة APL",
    "row": 1267
+  },
+  {
+   "name": "langchain_quickjs",
+   "repo": "AmmarBasha2011/apl-langchain_quickjs",
+   "title": "مكتبة langchain_quickjs للغة APL",
+   "row": 1268
+  },
+  {
+   "name": "langchain_weaviate",
+   "repo": "AmmarBasha2011/apl-langchain_weaviate",
+   "title": "مكتبة langchain_weaviate للغة APL",
+   "row": 1269
+  },
+  {
+   "name": "mypy_boto3_bedrock_agentcore",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_agentcore",
+   "title": "مكتبة mypy_boto3_bedrock_agentcore للغة APL",
+   "row": 1270
   }
  ]
 }
