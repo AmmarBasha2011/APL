@@ -1,38 +1,24 @@
 {
- "generated_at": "2026-12-25T19:51:54Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-25T19:53:28Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1244,
-   "name": "ldlite",
-   "title": "مكتبة ldlite للغة APL",
-   "repo": "AmmarBasha2011/apl-ldlite"
+   "name": "ai_gcm",
+   "repo": "AmmarBasha2011/apl-ai_gcm",
+   "title": "مكتبة ai_gcm للغة APL",
+   "row": 1250
   },
   {
-   "row": 1246,
-   "name": "logfire_sdk",
-   "title": "مكتبة logfire_sdk للغة APL",
-   "repo": "AmmarBasha2011/apl-logfire_sdk"
+   "name": "langchain_graph_retriever",
+   "repo": "AmmarBasha2011/apl-langchain_graph_retriever",
+   "title": "مكتبة langchain_graph_retriever للغة APL",
+   "row": 1251
   },
   {
-   "row": 1247,
-   "name": "mamasight",
-   "title": "مكتبة mamasight للغة APL",
-   "repo": "AmmarBasha2011/apl-mamasight"
-  },
-  {
-   "row": 1248,
-   "name": "mpesa",
-   "title": "مكتبة mpesa للغة APL",
-   "repo": "AmmarBasha2011/apl-mpesa"
-  },
-  {
-   "row": 1249,
-   "name": "mypy_boto3_accessanalyzer",
-   "title": "مكتبة mypy_boto3_accessanalyzer للغة APL",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_accessanalyzer"
+   "name": "langchain_ibm",
+   "repo": "AmmarBasha2011/apl-langchain_ibm",
+   "title": "مكتبة langchain_ibm للغة APL",
+   "row": 1252
   }
- ],
- "closed_from": "2026-12-25T18:17:45Z"
+ ]
 }
