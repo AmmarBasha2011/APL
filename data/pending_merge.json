@@ -1,54 +1,56 @@
 {
- "generated_at": "2026-12-25T12:15:11Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-25T12:53:08Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1226,
    "name": "docling_core",
-   "repo": "AmmarBasha2011/apl-docling_core",
    "title": "مكتبة docling_core للغة APL",
-   "row": 1226
+   "repo": "AmmarBasha2011/apl-docling_core"
   },
   {
+   "row": 1227,
    "name": "docling_parse",
-   "repo": "AmmarBasha2011/apl-docling_parse",
    "title": "مكتبة docling_parse للغة APL",
-   "row": 1227
+   "repo": "AmmarBasha2011/apl-docling_parse"
   },
   {
+   "row": 1228,
    "name": "formscribe",
-   "repo": "AmmarBasha2011/apl-formscribe",
    "title": "مكتبة formscribe للغة APL",
-   "row": 1228
+   "repo": "AmmarBasha2011/apl-formscribe"
   },
   {
+   "row": 1229,
    "name": "google_cloud_pipeline_components",
-   "repo": "AmmarBasha2011/apl-google_cloud_pipeline_components",
    "title": "مكتبة google_cloud_pipeline_components للغة APL",
-   "row": 1229
+   "repo": "AmmarBasha2011/apl-google_cloud_pipeline_components"
   },
   {
+   "row": 1230,
    "name": "illufly",
-   "repo": "AmmarBasha2011/apl-illufly",
    "title": "مكتبة illufly للغة APL",
-   "row": 1230
+   "repo": "AmmarBasha2011/apl-illufly"
   },
   {
+   "row": 1231,
    "name": "kfp",
-   "repo": "AmmarBasha2011/apl-kfp",
    "title": "مكتبة kfp للغة APL",
-   "row": 1231
+   "repo": "AmmarBasha2011/apl-kfp"
   },
   {
+   "row": 1232,
    "name": "DeepExperimentManager",
-   "repo": "AmmarBasha2011/apl-DeepExperimentManager",
    "title": "مكتبة DeepExperimentManager للغة APL",
-   "row": 1232
+   "repo": "AmmarBasha2011/apl-DeepExperimentManager"
   },
   {
+   "row": 1233,
    "name": "anrt_checker",
-   "repo": "AmmarBasha2011/apl-anrt_checker",
    "title": "مكتبة anrt_checker للغة APL",
-   "row": 1233
+   "repo": "AmmarBasha2011/apl-anrt_checker"
   }
- ]
+ ],
+ "closed_from": "2026-12-25T12:15:11Z"
 }
