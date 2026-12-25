@@ -175,6 +175,7 @@ LIBRARY_ALIASES = {
     'lock': 'lock', 'lockfile': 'lock', 'sync': 'sync', 'restore': 'sync',
     'جودة': 'quality', 'quality': 'quality',
     'تحقق': 'stale', 'قديمة': 'stale', 'stale': 'stale', 'verify': 'stale',
+    'بصمة': 'fingerprint', 'البصمة': 'fingerprint', 'fingerprint': 'fingerprint',
     'جرّب': 'try', 'جرب': 'try', 'try': 'try',
     'اعرض': 'show', 'عرض': 'show', 'show': 'show', 'about': 'show',
     'حدّث': 'update', 'حدث': 'update', 'تحديث': 'update', 'update': 'update',
@@ -2960,6 +2961,9 @@ def _library(rest):
     if action == 'stale':
         from core import library_stale
         return library_stale.main(args)
+    if action == 'fingerprint':
+        from core import library_fingerprint
+        return library_fingerprint.main(args)
     if action == 'try':
         from core import library_try
         return library_try.main(args)
