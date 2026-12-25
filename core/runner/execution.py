@@ -142,6 +142,21 @@ def _موضع_فريد(سطر, إبرة, كلمة_كاملة=False):
     return مواضع[0] + 1 if مواضع else None
 
 
+def _missing_name(error):
+    """اسم المتغير الناقص في NameError، من غير ما نفترض نسخة بايثون.
+
+    `NameError.name` اتضاف في 3.10، وAPL بتشتغل من 3.9 (CONTRIBUTING)، فلو
+    الخاصية مش موجودة بنقرا الاسم من رسالة الخطأ نفسها بدل ما نوقع بـ
+    AttributeError جوانا.
+    """
+    name = getattr(error, 'name', None)
+    if name:
+        return name
+    import re
+    match = re.search(r"name '([^']+)' is not defined", str(error))
+    return match.group(1) if match else None
+
+
 def _عمود_الخطأ(error, سطر):
     """عمود الخطأ في السطر العربي، أو None لو مفيش مرشّح واحد واضح.
 
@@ -152,7 +167,7 @@ def _عمود_الخطأ(error, سطر):
     حرف في السطر بدل ما يخمّن.
     """
     مقنّع = _سطر_مقنّع(سطر)
-    اسم = getattr(error, 'name', None)
+    اسم = _missing_name(error)
     نوع = type(error).__name__
     if نوع == 'ZeroDivisionError':
         # عمليات القسمة اللي ممكن ترمي: / و // و %
@@ -202,15 +217,16 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
     else:
         محدد = _عمود_الخطأ(error, excerpt)
         column = محدد if محدد else len(excerpt) - len(excerpt.lstrip()) + 1
+    missing = _missing_name(error)
     hint = fix_hint(error)
-    if isinstance(error, NameError) and error.name:
-        owner = library_word_owner(error.name)
+    if isinstance(error, NameError) and missing:
+        owner = library_word_owner(missing)
         if owner and owner[2].endswith('_KWARGS'):
-            hint = (f"الحل: «{error.name}» كلمة وسيط مسمّى في مكتبة {owner[0]}، "
-                    f"بتتكتب {error.name}=\"...\" جوه نداء، مش لوحدها.")
+            hint = (f"الحل: «{missing}» كلمة وسيط مسمّى في مكتبة {owner[0]}، "
+                    f"بتتكتب {missing}=\"...\" جوه نداء، مش لوحدها.")
         elif owner:
-            hint = (f"الحل: «{error.name}» كلمة من مكتبة {owner[0]}، وبتتنادى زي الدالة: "
-                    f"{error.name}(...). الحل هنا إنك تناديها بأقواس أو تسند ناتج النداء لمتغير.")
+            hint = (f"الحل: «{missing}» كلمة من مكتبة {owner[0]}، وبتتنادى زي الدالة: "
+                    f"{missing}(...). الحل هنا إنك تناديها بأقواس أو تسند ناتج النداء لمتغير.")
     try:
         from core import error_counts
         error_counts.bump(code_for(error))
@@ -221,9 +237,9 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
     if hint:
         text += hint + '\n'
     text += f'{excerpt}\n' + ' ' * (column - 1) + '^'
-    if isinstance(error, NameError) and error.name:
+    if isinstance(error, NameError) and missing:
         import re
-        names = set(re.findall(r'[^\W\d]\w*', source)) - {error.name}
+        names = set(re.findall(r'[^\W\d]\w*', source)) - {missing}
         # Words of the language itself and the program's own names, so a typo of اطبع is caught.
         from core.runner.interactive import KEYWORDS
         names |= set(KEYWORDS)
@@ -241,8 +257,8 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         except Exception:
             # مقصود: الاقتراح بس، ومش لازم يوقف عرض الخطأ.
             pass
-        names -= {error.name}
-        matches = difflib.get_close_matches(error.name, names, n=1, cutoff=.65)
+        names -= {missing}
+        matches = difflib.get_close_matches(missing, names, n=1, cutoff=.65)
         if matches:
             text += '\n' + _dym(_preferred_word(matches[0]))
     # Did-you-mean for a misspelled attribute or a missing local module.
@@ -301,8 +317,9 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
     # rather than a rewrite. The language itself ships no vocabulary.
     from core.library_words import hint as _library_hint
     missing = None
-    if isinstance(error, NameError) and error.name:
-        missing = _library_hint(error.name)
+    name = _missing_name(error)
+    if isinstance(error, NameError) and name:
+        missing = _library_hint(name)
     elif isinstance(error, AttributeError):
         import re
         match = re.search(r"has no attribute '([^']+)'", str(error))

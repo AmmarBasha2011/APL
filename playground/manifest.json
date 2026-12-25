@@ -140,6 +140,9 @@
       "path": "core/libraries/__init__.py"
     },
     {
+      "path": "core/libraries/index_cache.py"
+    },
+    {
       "path": "core/libraries/lazy.py"
     },
     {

@@ -12,6 +12,28 @@ workflow فيها `python-version: "3.11"`، و`build.yml:80` اللي بيحز�
 `python3.11` بالاسم)، و`pipeline/1_screen.py` (`uv venv --python 3.11`)،
 والتوثيق (`README.md`، `CONTRIBUTING.md`، `APL-for-AI-agents.md`).
 
+## الأرضية: 3.9 (مقاسة 2026-12-25 على CPython 3.9.25)
+
+`CONTRIBUTING.md` بتقول إن اللغة بتشتغل من 3.9، و`core/project.py` مكتوب فيه
+نفس الحاجة. لكن مفيش وظيفة CI بتشغّل 3.9: كل الوظايف على 3.11، واللي بيمسك
+كود 3.10+ بالغلط هو ماك، لأن `tests/test_coverage.py` بينادي `python3` من
+`PATH=/usr/bin:/bin` واللي على ماك هو 3.9. يعني التغطية بقت اختبار 3.9 بالصدفة
+ومن غير ما حد يعلنها.
+
+اللي اتقاس على الفرع `fix/library-index` بمفسّر 3.9.25:
+
+- `python apl.py نسخة` و`import core, core.cli, core.coverage,
+  core.libraries.registry, core.libraries.index_cache` بيشتغلوا.
+- `tests/run_tests.py` لسه بيفشل في حاجات حقيقية على 3.9: عمود السهم في
+  أخطاء الاسم (كان `NameError.name`، اتصلح)، فحص المكتبات 17/18، وفحصين من
+  فحوص ترميز cp1252 (25/26).
+- `NameError.name` و`AttributeError.name` اتضافوا في 3.10. أي كود بيقرا
+  `error.name` على 3.9 بيرمي `AttributeError` جوه معالج الخطأ نفسه.
+
+الخطوة الجاية: وظيفة CI على 3.9 (استيراد `core`، تشغيل `apl.py نسخة`،
+`tests/run_tests.py`) بعد ما الفجوات اللي فوق تتقفل. وظيفة حمرا على main مش
+بوابة.
+
 ## العقدة الحقيقية
 
 `core/pyenv.py` فيه `DEFAULT_PYTHON = '3.11'`، والتعليق فوقه بيقول السبب:
