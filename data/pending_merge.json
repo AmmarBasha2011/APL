@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-25T09:17:19Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
+ "generated_at": "2026-12-25T10:44:43Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
    "name": "docling_core",
@@ -19,75 +19,24 @@
    "repo": "AmmarBasha2011/apl-formscribe",
    "title": "مكتبة formscribe للغة APL",
    "row": 1228
+  },
+  {
+   "name": "google_cloud_pipeline_components",
+   "repo": "AmmarBasha2011/apl-google_cloud_pipeline_components",
+   "title": "مكتبة google_cloud_pipeline_components للغة APL",
+   "row": 1229
+  },
+  {
+   "name": "illufly",
+   "repo": "AmmarBasha2011/apl-illufly",
+   "title": "مكتبة illufly للغة APL",
+   "row": 1230
+  },
+  {
+   "name": "kfp",
+   "repo": "AmmarBasha2011/apl-kfp",
+   "title": "مكتبة kfp للغة APL",
+   "row": 1231
   }
- ],
- "closed": [
-  {
-   "row": 1214,
-   "name": "alibabacloud_bailian20231229",
-   "title": "مكتبة alibabacloud_bailian20231229 للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_bailian20231229"
-  },
-  {
-   "row": 1215,
-   "name": "alibabacloud_dysmsapi20170525",
-   "title": "مكتبة alibabacloud_dysmsapi20170525 للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_dysmsapi20170525"
-  },
-  {
-   "row": 1216,
-   "name": "alibabacloud_gpdb20160503",
-   "title": "مكتبة alibabacloud_gpdb20160503 للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_gpdb20160503"
-  },
-  {
-   "row": 1217,
-   "name": "aws_cdk_github_oidc",
-   "title": "مكتبة aws_cdk_github_oidc للغة APL",
-   "repo": "AmmarBasha2011/apl-aws_cdk_github_oidc"
-  },
-  {
-   "row": 1218,
-   "name": "composio_gemini",
-   "title": "مكتبة composio_gemini للغة APL",
-   "repo": "AmmarBasha2011/apl-composio_gemini"
-  },
-  {
-   "row": 1219,
-   "name": "dbt_common",
-   "title": "مكتبة dbt_common للغة APL",
-   "repo": "AmmarBasha2011/apl-dbt_common"
-  },
-  {
-   "row": 1220,
-   "name": "dbt_core_interface",
-   "title": "مكتبة dbt_core_interface للغة APL",
-   "repo": "AmmarBasha2011/apl-dbt_core_interface"
-  },
-  {
-   "row": 1221,
-   "name": "dbt_metricflow",
-   "title": "مكتبة dbt_metricflow للغة APL",
-   "repo": "AmmarBasha2011/apl-dbt_metricflow"
-  },
-  {
-   "row": 1223,
-   "name": "ProgressPal",
-   "title": "مكتبة ProgressPal للغة APL",
-   "repo": "AmmarBasha2011/apl-ProgressPal"
-  },
-  {
-   "row": 1224,
-   "name": "alibabacloud_green20220302",
-   "title": "مكتبة alibabacloud_green20220302 للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_green20220302"
-  },
-  {
-   "row": 1225,
-   "name": "channelintensities",
-   "title": "مكتبة channelintensities للغة APL",
-   "repo": "AmmarBasha2011/apl-channelintensities"
-  }
- ],
- "closed_from": "2026-12-25T09:13:35Z"
+ ]
 }
