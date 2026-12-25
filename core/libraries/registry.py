@@ -16,6 +16,7 @@ from pathlib import Path
 import sys
 import types
 from core.homedir import home
+from core.libraries import index_cache
 
 _HERE = Path(__file__).resolve().parent
 
@@ -74,6 +75,35 @@ def _discovered(path):
             'import_modules': [], 'docs': None, 'bundled': False}
 
 
+_PACKAGES = None
+
+
+def packages():
+    """إعدادات مكتبات المخزن: (الخريطة, المصدر) والمصدر 'index' أو 'scan'.
+
+    قراءة كل `apl-library.json` مرة لكل عملية، مرتين في الاستيراد الواحد،
+    بتكلّف على مخزن فيه آلاف المكتبات. الفهرس بيحفظ النتيجة، والمسار السريع
+    بيتحقق منها قبل ما يثق فيها (شوف core/libraries/index_cache.py).
+    """
+    global _PACKAGES
+    if _PACKAGES is None:
+        cache_dir = home() / '.apl' / 'cache'
+        mapping, source = index_cache.package_meta(library_home(), cache_dir)
+        index_cache.announce(source)
+        _PACKAGES = (mapping, source)
+    return _PACKAGES
+
+
+def _config_for(folder, mapping):
+    """إعداد مجلد مكتبة: من الخريطة لو جوه المخزن، وإلا قراءة مباشرة."""
+    folder = Path(folder)
+    if folder.parent == Path(library_home()):
+        found = mapping.get(folder.name)
+        if found is not None:
+            return found
+    return read_config(folder)
+
+
 def installed_folders():
     """Folders of installed package libraries, sorted.
 
@@ -86,7 +116,7 @@ def installed_folders():
     return sorted(config.parent for config in home.glob('*/apl-library.json'))
 
 
-def folder_entry(folder):
+def folder_entry(folder, meta=None):
     """Registry entry for one installed package folder, from its own manifest.
 
     الموديول من المانيفست مش من اسم الملف: مكتبة زي tidylib ملف كلماتها اسمه
@@ -95,7 +125,8 @@ def folder_entry(folder):
     ملف مش موجود ويرمي استثناء بيوقف كل البرامج، مش المكتبة لوحدها.
     """
     folder = Path(folder)
-    meta = read_config(folder)
+    if meta is None:
+        meta = read_config(folder)
     name = str(meta.get('name') or folder.name)
     declared = meta.get('entry') or ''
     module = (Path(declared).stem if isinstance(declared, str) and declared.endswith('.py')
@@ -128,8 +159,9 @@ def installed_modules():
         for path in sorted(home.glob('*_funcs.py')):
             if path.stem not in found:
                 found.append(path.stem)
+        mapping = packages()[0]
         for config in sorted(home.glob('*/apl-library.json')):
-            module = package_module(config.parent)
+            module = package_module(config.parent, mapping.get(config.parent.name))
             if module and module not in found:
                 found.append(module)
     return found
@@ -144,9 +176,14 @@ def read_config(folder):
         return {}
 
 
-def package_module(folder):
-    """Module name of a package folder, taken from its config."""
-    meta = read_config(folder)
+def package_module(folder, meta=None):
+    """Module name of a package folder, taken from its config.
+
+    `meta` هو الإعداد لو اللي بيستدعي عنده بالفعل (من الفهرس)، عشان مايتقراش
+    الملف تاني.
+    """
+    if meta is None:
+        meta = read_config(folder)
     entry = meta.get('entry') or ''
     if entry.endswith('.py'):
         return Path(entry).stem
@@ -221,9 +258,10 @@ def entries():
     # المجلدات الأول: كل مكتبة مسطّبة كمجلد بتتقري من مانيفستها، فالاسم
     # والموديول مش مستنتجين من اسم ملف.
     folders = installed_folders()
+    mapping = packages()[0]
     seen = set()
     for folder in folders:
-        entry = folder_entry(folder)
+        entry = folder_entry(folder, mapping.get(Path(folder).name))
         if entry['module'] in seen:
             continue
         seen.add(entry['module'])
@@ -234,7 +272,7 @@ def entries():
         entry = _META.get(module) or _discovered(home / (module + '.py'))
         entry = dict(entry, bundled=False)
         for folder in (home / entry.get('name', ''), home / module):
-            meta = read_config(folder)
+            meta = _config_for(folder, mapping)
             if meta:
                 entry.setdefault('name', meta.get('name') or entry['name'])
                 entry['version'] = meta.get('version')
@@ -251,7 +289,8 @@ ENTRIES = entries()
 
 def refresh():
     """Re-read the library folder after an install, without a new process."""
-    global ENTRIES
+    global ENTRIES, _PACKAGES
+    _PACKAGES = None
     ENTRIES = entries()
     return ENTRIES
 
