@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T21:22:05Z",
+ "generated_at": "2026-12-25T22:51:33Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -163,6 +163,24 @@
    "repo": "AmmarBasha2011/apl-qwen_payslip_processor",
    "title": "مكتبة qwen_payslip_processor للغة APL",
    "row": 1276
+  },
+  {
+   "name": "mypy_boto3_cloudtrail",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_cloudtrail",
+   "title": "مكتبة mypy_boto3_cloudtrail للغة APL",
+   "row": 1277
+  },
+  {
+   "name": "mypy_boto3_codeartifact",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_codeartifact",
+   "title": "مكتبة mypy_boto3_codeartifact للغة APL",
+   "row": 1278
+  },
+  {
+   "name": "mypy_boto3_codepipeline",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_codepipeline",
+   "title": "مكتبة mypy_boto3_codepipeline للغة APL",
+   "row": 1279
   }
  ]
 }
