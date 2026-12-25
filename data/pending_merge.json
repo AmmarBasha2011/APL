@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T00:11:03Z",
+ "generated_at": "2026-12-25T01:41:41Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -13,6 +13,24 @@
    "repo": "AmmarBasha2011/apl-awscli",
    "title": "مكتبة awscli للغة APL",
    "row": 1193
+  },
+  {
+   "name": "alibabacloud_actiontrail20200706",
+   "repo": "AmmarBasha2011/apl-alibabacloud_actiontrail20200706",
+   "title": "مكتبة alibabacloud_actiontrail20200706 للغة APL",
+   "row": 1194
+  },
+  {
+   "name": "alibabacloud_adb20211201",
+   "repo": "AmmarBasha2011/apl-alibabacloud_adb20211201",
+   "title": "مكتبة alibabacloud_adb20211201 للغة APL",
+   "row": 1195
+  },
+  {
+   "name": "alibabacloud_cs20151215",
+   "repo": "AmmarBasha2011/apl-alibabacloud_cs20151215",
+   "title": "مكتبة alibabacloud_cs20151215 للغة APL",
+   "row": 1196
   }
  ]
 }
