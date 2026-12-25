@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T07:43:09Z",
+ "generated_at": "2026-12-25T09:13:35Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -67,6 +67,24 @@
    "repo": "AmmarBasha2011/apl-channelintensities",
    "title": "مكتبة channelintensities للغة APL",
    "row": 1225
+  },
+  {
+   "name": "docling_core",
+   "repo": "AmmarBasha2011/apl-docling_core",
+   "title": "مكتبة docling_core للغة APL",
+   "row": 1226
+  },
+  {
+   "name": "docling_parse",
+   "repo": "AmmarBasha2011/apl-docling_parse",
+   "title": "مكتبة docling_parse للغة APL",
+   "row": 1227
+  },
+  {
+   "name": "formscribe",
+   "repo": "AmmarBasha2011/apl-formscribe",
+   "title": "مكتبة formscribe للغة APL",
+   "row": 1228
   }
  ]
 }
