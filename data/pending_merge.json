@@ -1,132 +1,18 @@
 {
- "generated_at": "2026-12-24T21:15:10Z",
+ "generated_at": "2026-12-25T00:11:03Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
-   "name": "adafruit_minimqtt",
-   "repo": "AmmarBasha2011/apl-adafruit_minimqtt",
-   "title": "مكتبة adafruit_minimqtt للغة APL",
-   "row": 1168
+   "name": "samtranslator",
+   "repo": "AmmarBasha2011/apl-samtranslator",
+   "title": "مكتبة samtranslator للغة APL",
+   "row": 1192
   },
   {
-   "name": "adapay_core",
-   "repo": "AmmarBasha2011/apl-adapay_core",
-   "title": "مكتبة adapay_core للغة APL",
-   "row": 1169
-  },
-  {
-   "name": "adapay_merchant",
-   "repo": "AmmarBasha2011/apl-adapay_merchant",
-   "title": "مكتبة adapay_merchant للغة APL",
-   "row": 1170
-  },
-  {
-   "name": "adbtvremote",
-   "repo": "AmmarBasha2011/apl-adbtvremote",
-   "title": "مكتبة adbtvremote للغة APL",
-   "row": 1171
-  },
-  {
-   "name": "adbuart",
-   "repo": "AmmarBasha2011/apl-adbuart",
-   "title": "مكتبة adbuart للغة APL",
-   "row": 1172
-  },
-  {
-   "name": "adbui",
-   "repo": "AmmarBasha2011/apl-adbui",
-   "title": "مكتبة adbui للغة APL",
-   "row": 1173
-  },
-  {
-   "name": "address_ping_system",
-   "repo": "AmmarBasha2011/apl-address_ping_system",
-   "title": "مكتبة address_ping_system للغة APL",
-   "row": 1174
-  },
-  {
-   "name": "address",
-   "repo": "AmmarBasha2011/apl-address",
-   "title": "مكتبة address للغة APL",
-   "row": 1175
-  },
-  {
-   "name": "address_templeter",
-   "repo": "AmmarBasha2011/apl-address_templeter",
-   "title": "مكتبة address_templeter للغة APL",
-   "row": 1177
-  },
-  {
-   "name": "address_to_line",
-   "repo": "AmmarBasha2011/apl-address_to_line",
-   "title": "مكتبة address_to_line للغة APL",
-   "row": 1178
-  },
-  {
-   "name": "adix",
-   "repo": "AmmarBasha2011/apl-adix",
-   "title": "مكتبة adix للغة APL",
-   "row": 1179
-  },
-  {
-   "name": "adiyogi_weather",
-   "repo": "AmmarBasha2011/apl-adiyogi_weather",
-   "title": "مكتبة adiyogi_weather للغة APL",
-   "row": 1180
-  },
-  {
-   "name": "adv_optm",
-   "repo": "AmmarBasha2011/apl-adv_optm",
-   "title": "مكتبة adv_optm للغة APL",
-   "row": 1181
-  },
-  {
-   "name": "adv_prodcon",
-   "repo": "AmmarBasha2011/apl-adv_prodcon",
-   "title": "مكتبة adv_prodcon للغة APL",
-   "row": 1182
-  },
-  {
-   "name": "advanced_speedtest_cli",
-   "repo": "AmmarBasha2011/apl-advanced_speedtest_cli",
-   "title": "مكتبة advanced_speedtest_cli للغة APL",
-   "row": 1183
-  },
-  {
-   "name": "advai",
-   "repo": "AmmarBasha2011/apl-advai",
-   "title": "مكتبة advai للغة APL",
-   "row": 1184
-  },
-  {
-   "name": "agent_eval_harness",
-   "repo": "AmmarBasha2011/apl-agent_eval_harness",
-   "title": "مكتبة agent_eval_harness للغة APL",
-   "row": 1185
-  },
-  {
-   "name": "alibabacloud_dingtalk",
-   "repo": "AmmarBasha2011/apl-alibabacloud_dingtalk",
-   "title": "مكتبة alibabacloud_dingtalk للغة APL",
-   "row": 1186
-  },
-  {
-   "name": "alibabacloud_tea_openapi",
-   "repo": "AmmarBasha2011/apl-alibabacloud_tea_openapi",
-   "title": "مكتبة alibabacloud_tea_openapi للغة APL",
-   "row": 1187
-  },
-  {
-   "name": "aws_cdk",
-   "repo": "AmmarBasha2011/apl-aws_cdk",
-   "title": "مكتبة aws_cdk للغة APL",
-   "row": 1188
-  },
-  {
-   "name": "aws_cdk_aws_cognito_identitypool_alpha",
-   "repo": "AmmarBasha2011/apl-aws_cdk_aws_cognito_identitypool_alpha",
-   "title": "مكتبة aws_cdk_aws_cognito_identitypool_alpha للغة APL",
-   "row": 1191
+   "name": "awscli",
+   "repo": "AmmarBasha2011/apl-awscli",
+   "title": "مكتبة awscli للغة APL",
+   "row": 1193
   }
  ]
 }
