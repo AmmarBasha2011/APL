@@ -71,6 +71,7 @@ class Scope(ast.NodeVisitor):
         self.names = names
         self.findings = findings
         self.stack = [set()]
+        self.source = ''
 
     def visit_FunctionDef(self, node):
         params = {arg.arg for arg in node.args.args + node.args.kwonlyargs}
