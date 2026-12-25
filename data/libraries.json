@@ -45295,5 +45295,45 @@
     "name": "channelintensities",
     "repo": "AmmarBasha2011/apl-channelintensities",
     "title": "مكتبة channelintensities للغة APL"
+  },
+  {
+    "name": "docling_core",
+    "repo": "AmmarBasha2011/apl-docling_core",
+    "title": "مكتبة docling_core للغة APL"
+  },
+  {
+    "name": "docling_parse",
+    "repo": "AmmarBasha2011/apl-docling_parse",
+    "title": "مكتبة docling_parse للغة APL"
+  },
+  {
+    "name": "formscribe",
+    "repo": "AmmarBasha2011/apl-formscribe",
+    "title": "مكتبة formscribe للغة APL"
+  },
+  {
+    "name": "google_cloud_pipeline_components",
+    "repo": "AmmarBasha2011/apl-google_cloud_pipeline_components",
+    "title": "مكتبة google_cloud_pipeline_components للغة APL"
+  },
+  {
+    "name": "illufly",
+    "repo": "AmmarBasha2011/apl-illufly",
+    "title": "مكتبة illufly للغة APL"
+  },
+  {
+    "name": "kfp",
+    "repo": "AmmarBasha2011/apl-kfp",
+    "title": "مكتبة kfp للغة APL"
+  },
+  {
+    "name": "DeepExperimentManager",
+    "repo": "AmmarBasha2011/apl-DeepExperimentManager",
+    "title": "مكتبة DeepExperimentManager للغة APL"
+  },
+  {
+    "name": "anrt_checker",
+    "repo": "AmmarBasha2011/apl-anrt_checker",
+    "title": "مكتبة anrt_checker للغة APL"
   }
 ]
