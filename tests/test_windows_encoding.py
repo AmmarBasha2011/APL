@@ -538,6 +538,19 @@ def pyrefly_ratchet_case(work):
             work, None, report)
 
 
+def check_claims_case(work):
+    """حارس CLAIMS: شجرة فيها مخالفة مزروعة، والفحص لازم يطبع عربي ويخرج بـ1."""
+    root = work / "root"
+    (root / "core").mkdir(parents=True)
+    for mod in ("library_repair", "library_unreadable", "library_update",
+                "library_show", "library_owner"):
+        (root / "core" / (mod + ".py")).write_text("", encoding="utf-8")
+    (root / "core" / "library_repair.py").write_text(
+        "home = 1\nname = 'x'\ntarget = home / name\n", encoding="utf-8")
+    return ([sys.executable, str(ROOT / "tools" / "check_claims.py"),
+             "--root", str(root)], work, {})
+
+
 CASES = [
     ("فهرس الكلمات على cp1252", word_index_case, 0, "مقطع عربي"),
     ("بناء برنامج على cp1252", build_program_case, 1, "حدد ملف"),
@@ -566,6 +579,7 @@ CASES = [
     ("أول نداء لكل مكتبة على cp1252", first_calls_case, 0, "math: 1 كلمة"),
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
     ("بوابة فحص الأنواع على cp1252", pyrefly_ratchet_case, 0, "السقف"),
+    ("حارس CLAIMS على cp1252", check_claims_case, 1, "مسارات بتتركّب"),
 ]
 
 

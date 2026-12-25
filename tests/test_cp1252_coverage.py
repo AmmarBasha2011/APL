@@ -55,6 +55,7 @@ COVERS = {
     "build_first_calls": "أول نداء لكل مكتبة على cp1252",
     "catalog_deps_scan": "فحص ثغرات الحزم على cp1252",
     "check_libraries": "فحص المكتبات على cp1252",
+    "check_claims": "حارس CLAIMS على cp1252",
     "feature_audit": "جرد الميزات على cp1252",
     "library_smoke": "فحص المكتبات الشامل على cp1252",
     "make_package_manifests": "ملفات مديري الحزم على cp1252",
