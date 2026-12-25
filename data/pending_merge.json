@@ -1,56 +1,18 @@
 {
- "generated_at": "2026-12-25T16:21:36Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-25T16:46:43Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1235,
-   "name": "cenclave",
-   "title": "مكتبة cenclave للغة APL",
-   "repo": "AmmarBasha2011/apl-cenclave"
+   "name": "ldlite",
+   "repo": "AmmarBasha2011/apl-ldlite",
+   "title": "مكتبة ldlite للغة APL",
+   "row": 1244
   },
   {
-   "row": 1236,
-   "name": "cruiz",
-   "title": "مكتبة cruiz للغة APL",
-   "repo": "AmmarBasha2011/apl-cruiz"
-  },
-  {
-   "row": 1237,
-   "name": "femupy",
-   "title": "مكتبة femupy للغة APL",
-   "repo": "AmmarBasha2011/apl-femupy"
-  },
-  {
-   "row": 1238,
-   "name": "gcop",
-   "title": "مكتبة gcop للغة APL",
-   "repo": "AmmarBasha2011/apl-gcop"
-  },
-  {
-   "row": 1239,
-   "name": "langchain_agentcore_codeinterpreter",
-   "title": "مكتبة langchain_agentcore_codeinterpreter للغة APL",
-   "repo": "AmmarBasha2011/apl-langchain_agentcore_codeinterpreter"
-  },
-  {
-   "row": 1240,
-   "name": "langchain_chroma",
-   "title": "مكتبة langchain_chroma للغة APL",
-   "repo": "AmmarBasha2011/apl-langchain_chroma"
-  },
-  {
-   "row": 1241,
-   "name": "langchain_cli",
-   "title": "مكتبة langchain_cli للغة APL",
-   "repo": "AmmarBasha2011/apl-langchain_cli"
-  },
-  {
-   "row": 1242,
-   "name": "langchain_google_alloydb_pg",
-   "title": "مكتبة langchain_google_alloydb_pg للغة APL",
-   "repo": "AmmarBasha2011/apl-langchain_google_alloydb_pg"
+   "name": "logfire_sdk",
+   "repo": "AmmarBasha2011/apl-logfire_sdk",
+   "title": "مكتبة logfire_sdk للغة APL",
+   "row": 1246
   }
- ],
- "closed_from": "2026-12-25T15:19:50Z"
+ ]
 }
