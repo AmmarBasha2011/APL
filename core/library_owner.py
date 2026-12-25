@@ -57,6 +57,13 @@ def installed_packages():
     return found
 
 
+def _parts(filename):
+    """أجزاء مسار الملف كنص — من غير بناء مسار من قيمة جوه رسالة خطأ."""
+    if not isinstance(filename, str):
+        return ()
+    return tuple(part for part in filename.replace('\\', '/').split('/') if part)
+
+
 def owner(error):
     """(اسم المكتبة، نوع الملكية) أو (None، '')."""
     from core import importerrors
@@ -70,7 +77,7 @@ def owner(error):
     if not packages:
         return None, ''
     for filename in _frames(error):
-        for part in Path(filename).parts:
+        for part in _parts(filename):
             key = part.lower().replace('-', '_')
             if key.endswith('.py'):
                 key = key[:-3]
