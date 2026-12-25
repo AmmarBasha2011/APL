@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T19:55:38Z",
+ "generated_at": "2026-12-25T19:58:45Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -43,6 +43,12 @@
    "repo": "AmmarBasha2011/apl-mypy_boto3_apigatewayv2",
    "title": "مكتبة mypy_boto3_apigatewayv2 للغة APL",
    "row": 1256
+  },
+  {
+   "name": "nvidia_dali_cuda120",
+   "repo": "AmmarBasha2011/apl-nvidia_dali_cuda120",
+   "title": "مكتبة nvidia_dali_cuda120 للغة APL",
+   "row": 1257
   },
   {
    "name": "pulumi_policy",
