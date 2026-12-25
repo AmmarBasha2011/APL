@@ -45335,5 +45335,45 @@
     "name": "anrt_checker",
     "repo": "AmmarBasha2011/apl-anrt_checker",
     "title": "مكتبة anrt_checker للغة APL"
+  },
+  {
+    "name": "cenclave",
+    "repo": "AmmarBasha2011/apl-cenclave",
+    "title": "مكتبة cenclave للغة APL"
+  },
+  {
+    "name": "cruiz",
+    "repo": "AmmarBasha2011/apl-cruiz",
+    "title": "مكتبة cruiz للغة APL"
+  },
+  {
+    "name": "femupy",
+    "repo": "AmmarBasha2011/apl-femupy",
+    "title": "مكتبة femupy للغة APL"
+  },
+  {
+    "name": "gcop",
+    "repo": "AmmarBasha2011/apl-gcop",
+    "title": "مكتبة gcop للغة APL"
+  },
+  {
+    "name": "langchain_agentcore_codeinterpreter",
+    "repo": "AmmarBasha2011/apl-langchain_agentcore_codeinterpreter",
+    "title": "مكتبة langchain_agentcore_codeinterpreter للغة APL"
+  },
+  {
+    "name": "langchain_chroma",
+    "repo": "AmmarBasha2011/apl-langchain_chroma",
+    "title": "مكتبة langchain_chroma للغة APL"
+  },
+  {
+    "name": "langchain_cli",
+    "repo": "AmmarBasha2011/apl-langchain_cli",
+    "title": "مكتبة langchain_cli للغة APL"
+  },
+  {
+    "name": "langchain_google_alloydb_pg",
+    "repo": "AmmarBasha2011/apl-langchain_google_alloydb_pg",
+    "title": "مكتبة langchain_google_alloydb_pg للغة APL"
   }
 ]
