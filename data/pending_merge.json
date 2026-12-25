@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T01:43:08Z",
+ "generated_at": "2026-12-25T01:44:57Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -55,6 +55,24 @@
    "repo": "AmmarBasha2011/apl-alibabacloud_ram20150501",
    "title": "مكتبة alibabacloud_ram20150501 للغة APL",
    "row": 1200
+  },
+  {
+   "name": "alibabacloud_rds20140815",
+   "repo": "AmmarBasha2011/apl-alibabacloud_rds20140815",
+   "title": "مكتبة alibabacloud_rds20140815 للغة APL",
+   "row": 1201
+  },
+  {
+   "name": "alibabacloud_sts20150401",
+   "repo": "AmmarBasha2011/apl-alibabacloud_sts20150401",
+   "title": "مكتبة alibabacloud_sts20150401 للغة APL",
+   "row": 1202
+  },
+  {
+   "name": "alibabacloud_vpc20160428",
+   "repo": "AmmarBasha2011/apl-alibabacloud_vpc20160428",
+   "title": "مكتبة alibabacloud_vpc20160428 للغة APL",
+   "row": 1203
   }
  ]
 }
