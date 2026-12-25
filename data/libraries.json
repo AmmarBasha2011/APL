@@ -45195,5 +45195,50 @@
     "name": "alibabacloud_vpc20160428",
     "repo": "AmmarBasha2011/apl-alibabacloud_vpc20160428",
     "title": "مكتبة alibabacloud_vpc20160428 للغة APL"
+  },
+  {
+    "name": "alibabacloud_dypnsapi20170525",
+    "repo": "AmmarBasha2011/apl-alibabacloud_dypnsapi20170525",
+    "title": "مكتبة alibabacloud_dypnsapi20170525 للغة APL"
+  },
+  {
+    "name": "aws_advanced_python_wrapper",
+    "repo": "AmmarBasha2011/apl-aws_advanced_python_wrapper",
+    "title": "مكتبة aws_advanced_python_wrapper للغة APL"
+  },
+  {
+    "name": "aws_durable_execution_sdk_python_testing",
+    "repo": "AmmarBasha2011/apl-aws_durable_execution_sdk_python_testing",
+    "title": "مكتبة aws_durable_execution_sdk_python_testing للغة APL"
+  },
+  {
+    "name": "aws_solutions_constructs",
+    "repo": "AmmarBasha2011/apl-aws_solutions_constructs",
+    "title": "مكتبة aws_solutions_constructs للغة APL"
+  },
+  {
+    "name": "awsiot",
+    "repo": "AmmarBasha2011/apl-awsiot",
+    "title": "مكتبة awsiot للغة APL"
+  },
+  {
+    "name": "dbt",
+    "repo": "AmmarBasha2011/apl-dbt",
+    "title": "مكتبة dbt للغة APL"
+  },
+  {
+    "name": "dbt_athena",
+    "repo": "AmmarBasha2011/apl-dbt_athena",
+    "title": "مكتبة dbt_athena للغة APL"
+  },
+  {
+    "name": "dbt_bigquery",
+    "repo": "AmmarBasha2011/apl-dbt_bigquery",
+    "title": "مكتبة dbt_bigquery للغة APL"
+  },
+  {
+    "name": "dbt_clickhouse",
+    "repo": "AmmarBasha2011/apl-dbt_clickhouse",
+    "title": "مكتبة dbt_clickhouse للغة APL"
   }
 ]
