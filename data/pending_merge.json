@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T13:47:09Z",
+ "generated_at": "2026-12-25T15:19:50Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -37,6 +37,18 @@
    "repo": "AmmarBasha2011/apl-langchain_chroma",
    "title": "مكتبة langchain_chroma للغة APL",
    "row": 1240
+  },
+  {
+   "name": "langchain_cli",
+   "repo": "AmmarBasha2011/apl-langchain_cli",
+   "title": "مكتبة langchain_cli للغة APL",
+   "row": 1241
+  },
+  {
+   "name": "langchain_google_alloydb_pg",
+   "repo": "AmmarBasha2011/apl-langchain_google_alloydb_pg",
+   "title": "مكتبة langchain_google_alloydb_pg للغة APL",
+   "row": 1242
   }
  ]
 }
