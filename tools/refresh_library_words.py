@@ -135,7 +135,7 @@ def fetch(repo: str, name: str) -> tuple[str, set[str]]:
     for filename in _funcs_names(repo, name):
         for branch in ("main", "master"):
             url = RAW.format(repo=repo, branch=branch, name=filename[: -len("_funcs.py")])
-            for attempt in range(3):
+            for attempt in range(5):
                 try:
                     with urllib.request.urlopen(url, timeout=20) as response:
                         return "ok", table_words(response.read().decode("utf-8", "replace"))
@@ -200,6 +200,18 @@ def collect(folders=None) -> tuple[dict[str, set[str]], list[str], list[str]]:
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         for _ in pool.map(work, todo):
             pass
+    # A single bad fetch used to fail the whole read, which is how the merge gate went red on
+    # 25 Dec for a map that had not drifted (PR #844: exit 2, "could not read", a re-run green).
+    # Retry the failures once here, inside the same run, before anything is called unreadable.
+    # The checkpoint already holds the successes, so this second pass touches only what failed,
+    # and a fetch that still fails is reported as unreadable rather than retried forever.
+    retry = [e for e in catalog if (results.get(e["name"]) or {}).get("status") == "error"]
+    if retry:
+        print("retrying %d failed fetch(es) before calling them unreadable: %s"
+              % (len(retry), ", ".join(e["name"] for e in retry[:10])))
+        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+            for _ in pool.map(work, retry):
+                pass
     # Rebuild the three result lists in CATALOG order, never in the order the checkpoint and
     # the fetches happened to finish. build() gives a contested word to the first library that
     # provides it, so an order that depends on what was resumed would move words between
