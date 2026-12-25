@@ -4,8 +4,14 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / 'pipeline'))
-from safe_paths import identifier, under  # noqa: E402  # pyrefly: ignore[missing-import]
+import importlib.util  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location('safe_paths', ROOT / 'pipeline' / 'safe_paths.py')
+assert _spec and _spec.loader
+safe_paths = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(safe_paths)
+under = safe_paths.under
+identifier = safe_paths.identifier
 
 failures = 0
 

@@ -190,18 +190,12 @@ def inspect(name):
         return {'name': name, 'state': 'unreachable', 'message': f'مش متحقق منه: {why}'}
     actual = _sha256_file(target)
     if actual != expected:
-        try:
-            target.unlink()
-        except OSError:
-            pass
+        target.unlink(missing_ok=True)
         return {'name': name, 'state': 'wheel-mismatch',
                 'message': (f'الويل اللي نزل مش زي اللي PyPI قالت: المتوقع {expected}، '
                             f'اللي نزل {actual}. مفيش مقارنة، والويل مترمي.')}
     rows, why = record_rows(target)
-    try:
-        target.unlink()
-    except OSError:
-        pass
+    target.unlink(missing_ok=True)
     if rows is None:
         return {'name': name, 'state': 'no-record', 'message': f'مش متحقق منه: {why}'}
     hashed = [row for row in rows if row[1]]
