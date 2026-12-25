@@ -45240,5 +45240,60 @@
     "name": "dbt_clickhouse",
     "repo": "AmmarBasha2011/apl-dbt_clickhouse",
     "title": "مكتبة dbt_clickhouse للغة APL"
+  },
+  {
+    "name": "alibabacloud_bailian20231229",
+    "repo": "AmmarBasha2011/apl-alibabacloud_bailian20231229",
+    "title": "مكتبة alibabacloud_bailian20231229 للغة APL"
+  },
+  {
+    "name": "alibabacloud_dysmsapi20170525",
+    "repo": "AmmarBasha2011/apl-alibabacloud_dysmsapi20170525",
+    "title": "مكتبة alibabacloud_dysmsapi20170525 للغة APL"
+  },
+  {
+    "name": "alibabacloud_gpdb20160503",
+    "repo": "AmmarBasha2011/apl-alibabacloud_gpdb20160503",
+    "title": "مكتبة alibabacloud_gpdb20160503 للغة APL"
+  },
+  {
+    "name": "aws_cdk_github_oidc",
+    "repo": "AmmarBasha2011/apl-aws_cdk_github_oidc",
+    "title": "مكتبة aws_cdk_github_oidc للغة APL"
+  },
+  {
+    "name": "composio_gemini",
+    "repo": "AmmarBasha2011/apl-composio_gemini",
+    "title": "مكتبة composio_gemini للغة APL"
+  },
+  {
+    "name": "dbt_common",
+    "repo": "AmmarBasha2011/apl-dbt_common",
+    "title": "مكتبة dbt_common للغة APL"
+  },
+  {
+    "name": "dbt_core_interface",
+    "repo": "AmmarBasha2011/apl-dbt_core_interface",
+    "title": "مكتبة dbt_core_interface للغة APL"
+  },
+  {
+    "name": "dbt_metricflow",
+    "repo": "AmmarBasha2011/apl-dbt_metricflow",
+    "title": "مكتبة dbt_metricflow للغة APL"
+  },
+  {
+    "name": "ProgressPal",
+    "repo": "AmmarBasha2011/apl-ProgressPal",
+    "title": "مكتبة ProgressPal للغة APL"
+  },
+  {
+    "name": "alibabacloud_green20220302",
+    "repo": "AmmarBasha2011/apl-alibabacloud_green20220302",
+    "title": "مكتبة alibabacloud_green20220302 للغة APL"
+  },
+  {
+    "name": "channelintensities",
+    "repo": "AmmarBasha2011/apl-channelintensities",
+    "title": "مكتبة channelintensities للغة APL"
   }
 ]
