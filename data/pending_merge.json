@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T22:52:27Z",
+ "generated_at": "2026-12-25T22:53:33Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -199,6 +199,24 @@
    "repo": "AmmarBasha2011/apl-pytest_opentelemetry",
    "title": "مكتبة pytest_opentelemetry للغة APL",
    "row": 1282
+  },
+  {
+   "name": "pytest_playwright_asyncio",
+   "repo": "AmmarBasha2011/apl-pytest_playwright_asyncio",
+   "title": "مكتبة pytest_playwright_asyncio للغة APL",
+   "row": 1283
+  },
+  {
+   "name": "recoma",
+   "repo": "AmmarBasha2011/apl-recoma",
+   "title": "مكتبة recoma للغة APL",
+   "row": 1284
+  },
+  {
+   "name": "recommenders",
+   "repo": "AmmarBasha2011/apl-recommenders",
+   "title": "مكتبة recommenders للغة APL",
+   "row": 1285
   }
  ]
 }
