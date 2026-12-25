@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T13:45:58Z",
+ "generated_at": "2026-12-25T13:47:09Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -19,6 +19,24 @@
    "repo": "AmmarBasha2011/apl-femupy",
    "title": "مكتبة femupy للغة APL",
    "row": 1237
+  },
+  {
+   "name": "gcop",
+   "repo": "AmmarBasha2011/apl-gcop",
+   "title": "مكتبة gcop للغة APL",
+   "row": 1238
+  },
+  {
+   "name": "langchain_agentcore_codeinterpreter",
+   "repo": "AmmarBasha2011/apl-langchain_agentcore_codeinterpreter",
+   "title": "مكتبة langchain_agentcore_codeinterpreter للغة APL",
+   "row": 1239
+  },
+  {
+   "name": "langchain_chroma",
+   "repo": "AmmarBasha2011/apl-langchain_chroma",
+   "title": "مكتبة langchain_chroma للغة APL",
+   "row": 1240
   }
  ]
 }
