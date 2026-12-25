@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T20:00:52Z",
+ "generated_at": "2026-12-25T20:03:16Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -73,6 +73,24 @@
    "repo": "AmmarBasha2011/apl-langchain_qdrant",
    "title": "مكتبة langchain_qdrant للغة APL",
    "row": 1261
+  },
+  {
+   "name": "mypy_boto3_autoscaling",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_autoscaling",
+   "title": "مكتبة mypy_boto3_autoscaling للغة APL",
+   "row": 1262
+  },
+  {
+   "name": "mypy_boto3_bedrock_agent",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_agent",
+   "title": "مكتبة mypy_boto3_bedrock_agent للغة APL",
+   "row": 1263
+  },
+  {
+   "name": "mypy_boto3_bedrock_agent_runtime",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_agent_runtime",
+   "title": "مكتبة mypy_boto3_bedrock_agent_runtime للغة APL",
+   "row": 1264
   }
  ]
 }
