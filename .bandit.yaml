@@ -10,3 +10,6 @@ skips:
   - B404
   - B603
   - B607
+  # assert is how a test fails; B101 stays on everywhere outside tests/.
+assert_used:
+  skips: ['*/tests/*']
