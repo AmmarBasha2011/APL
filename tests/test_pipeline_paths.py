@@ -1,5 +1,4 @@
 """خط الأنابيب: عضو من ملفات حزمة مابيقراش بره مجلد التسطيب."""
-import sys
 import tempfile
 from pathlib import Path
 

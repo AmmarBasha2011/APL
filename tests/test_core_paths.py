@@ -12,7 +12,6 @@
 عشان مسح مكسور مايبقاش أخضر.
 """
 import importlib.util
-import sys
 import tempfile
 from pathlib import Path
 
