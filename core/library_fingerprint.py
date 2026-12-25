@@ -34,6 +34,21 @@ def _wheel_fixture():
     return os.environ.get('APL_FINGERPRINT_WHEEL') or ''
 
 
+def _fixture_path(value):
+    """مسار ملف إجابات، أو None. لازم يكون مسار مطلق لملف موجود."""
+    if not value:
+        return None
+    candidate = Path(value)
+    if not candidate.is_absolute():
+        return None
+    try:
+        if not candidate.is_file():
+            return None
+    except OSError:
+        return None
+    return candidate
+
+
 def _sha256_file(path):
     digest = hashlib.sha256()
     with open(path, 'rb') as handle:
@@ -48,10 +63,13 @@ def _record_hash(data):
 
 def release(package, version):
     """(رد PyPI، أو None، وسبب مش لاقيينه)."""
-    fixture = _pypi_fixture()
-    if fixture:
+    wanted = _pypi_fixture()
+    fixture = _fixture_path(wanted)
+    if wanted and fixture is None:
+        return None, f'ملف إجابات PyPI مش موجود: {wanted}'
+    if fixture is not None:
         try:
-            return json.loads(Path(fixture).read_text(encoding='utf-8')), ''
+            return json.loads(fixture.read_text(encoding='utf-8')), ''
         except (OSError, ValueError) as error:
             return None, f'ملف إجابات PyPI مش مقروء: {error}'
     url = PYPI.format(package=package, version=version)
@@ -81,9 +99,12 @@ def pick_wheel(files):
 
 
 def _download(url, target):
-    fixture = _wheel_fixture()
-    if fixture:
-        target.write_bytes(Path(fixture).read_bytes())
+    wanted = _wheel_fixture()
+    fixture = _fixture_path(wanted)
+    if wanted and fixture is None:
+        return f'ملف الويل المحلي مش موجود: {wanted}'
+    if fixture is not None:
+        target.write_bytes(fixture.read_bytes())
         return ''
     try:
         with urllib.request.urlopen(url, timeout=60) as response:

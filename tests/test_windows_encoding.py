@@ -543,7 +543,7 @@ def check_claims_case(work):
     root = work / "root"
     (root / "core").mkdir(parents=True)
     for mod in ("library_repair", "library_unreadable", "library_update",
-                "library_show", "library_owner"):
+                "library_show", "library_owner", "library_fingerprint"):
         (root / "core" / (mod + ".py")).write_text("", encoding="utf-8")
     (root / "core" / "library_repair.py").write_text(
         "home = 1\nname = 'x'\ntarget = home / name\n", encoding="utf-8")

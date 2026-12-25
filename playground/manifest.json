@@ -158,6 +158,9 @@
       "path": "core/library_collisions.py"
     },
     {
+      "path": "core/library_fingerprint.py"
+    },
+    {
       "path": "core/library_gaps.py"
     },
     {
