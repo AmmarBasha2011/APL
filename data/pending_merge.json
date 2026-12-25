@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T10:44:43Z",
+ "generated_at": "2026-12-25T12:15:11Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -37,6 +37,18 @@
    "repo": "AmmarBasha2011/apl-kfp",
    "title": "مكتبة kfp للغة APL",
    "row": 1231
+  },
+  {
+   "name": "DeepExperimentManager",
+   "repo": "AmmarBasha2011/apl-DeepExperimentManager",
+   "title": "مكتبة DeepExperimentManager للغة APL",
+   "row": 1232
+  },
+  {
+   "name": "anrt_checker",
+   "repo": "AmmarBasha2011/apl-anrt_checker",
+   "title": "مكتبة anrt_checker للغة APL",
+   "row": 1233
   }
  ]
 }
