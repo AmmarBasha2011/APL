@@ -233,7 +233,17 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
     except Exception:
         # مقصود: عدّ الأخطاء مش مهم للدرجة اللي تمنع طباعة الخطأ نفسه.
         pass
-    text = f'APL-{type(error).__name__}: {filename}:{line}:{column}\n{describe(error)}\n'
+    # لو الخطأ وقع جوه مكتبة، السطر بيقول كده فوق الرسالة. الرسالة القديمة
+    # زي ما هي تحته: اللي اتعوّد عليها مايتغيّرش عليه حاجة.
+    owner_note = ''
+    try:
+        from core import library_owner
+        owner_note = library_owner.note(error)
+    except Exception:
+        # مقصود: تحديد صاحب الخطأ إضافة، ومش سبب لسقوط رسالة الخطأ نفسها.
+        owner_note = ''
+    text = (owner_note + '\n' if owner_note else '') + \
+        f'APL-{type(error).__name__}: {filename}:{line}:{column}\n{describe(error)}\n'
     if hint:
         text += hint + '\n'
     text += f'{excerpt}\n' + ' ' * (column - 1) + '^'
