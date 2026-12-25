@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-25T23:13:03Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
+ "generated_at": "2026-12-25T23:14:05Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
    "name": "mypy_boto3_cloudtrail",
@@ -55,171 +55,24 @@
    "repo": "AmmarBasha2011/apl-recommenders",
    "title": "مكتبة recommenders للغة APL",
    "row": 1285
+  },
+  {
+   "name": "agentdojo_core",
+   "repo": "AmmarBasha2011/apl-agentdojo_core",
+   "title": "مكتبة agentdojo_core للغة APL",
+   "row": 1286
+  },
+  {
+   "name": "dynamodblock",
+   "repo": "AmmarBasha2011/apl-dynamodblock",
+   "title": "مكتبة dynamodblock للغة APL",
+   "row": 1287
+  },
+  {
+   "name": "homestock",
+   "repo": "AmmarBasha2011/apl-homestock",
+   "title": "مكتبة homestock للغة APL",
+   "row": 1288
   }
- ],
- "closed": [
-  {
-   "row": 1250,
-   "name": "ai_gcm",
-   "title": "مكتبة ai_gcm للغة APL",
-   "repo": "AmmarBasha2011/apl-ai_gcm"
-  },
-  {
-   "row": 1251,
-   "name": "langchain_graph_retriever",
-   "title": "مكتبة langchain_graph_retriever للغة APL",
-   "repo": "AmmarBasha2011/apl-langchain_graph_retriever"
-  },
-  {
-   "row": 1252,
-   "name": "langchain_ibm",
-   "title": "مكتبة langchain_ibm للغة APL",
-   "repo": "AmmarBasha2011/apl-langchain_ibm"
-  },
-  {
-   "row": 1253,
-   "name": "langchain_neo4j",
-   "title": "مكتبة langchain_neo4j للغة APL",
-   "repo": "AmmarBasha2011/apl-langchain_neo4j"
-  },
-  {
-   "row": 1254,
-   "name": "mypy_boto3_account",
-   "title": "مكتبة mypy_boto3_account للغة APL",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_account"
-  },
-  {
-   "row": 1255,
-   "name": "mypy_boto3_apigatewaymanagementapi",
-   "title": "مكتبة mypy_boto3_apigatewaymanagementapi للغة APL",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_apigatewaymanagementapi"
-  },
-  {
-   "row": 1256,
-   "name": "mypy_boto3_apigatewayv2",
-   "title": "مكتبة mypy_boto3_apigatewayv2 للغة APL",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_apigatewayv2"
-  },
-  {
-   "row": 1257,
-   "name": "nvidia_dali_cuda120",
-   "title": "مكتبة nvidia_dali_cuda120 للغة APL",
-   "repo": "AmmarBasha2011/apl-nvidia_dali_cuda120"
-  },
-  {
-   "row": 1258,
-   "name": "pulumi_policy",
-   "title": "مكتبة pulumi_policy للغة APL",
-   "repo": "AmmarBasha2011/apl-pulumi_policy"
-  },
-  {
-   "row": 1259,
-   "name": "langchain_parallel",
-   "title": "مكتبة langchain_parallel للغة APL",
-   "repo": "AmmarBasha2011/apl-langchain_parallel"
-  },
-  {
-   "row": 1260,
-   "name": "langchain_pinecone",
-   "title": "مكتبة langchain_pinecone للغة APL",
-   "repo": "AmmarBasha2011/apl-langchain_pinecone"
-  },
-  {
-   "row": 1261,
-   "name": "langchain_qdrant",
-   "title": "مكتبة langchain_qdrant للغة APL",
-   "repo": "AmmarBasha2011/apl-langchain_qdrant"
-  },
-  {
-   "row": 1262,
-   "name": "mypy_boto3_autoscaling",
-   "title": "مكتبة mypy_boto3_autoscaling للغة APL",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_autoscaling"
-  },
-  {
-   "row": 1263,
-   "name": "mypy_boto3_bedrock_agent",
-   "title": "مكتبة mypy_boto3_bedrock_agent للغة APL",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_agent"
-  },
-  {
-   "row": 1264,
-   "name": "mypy_boto3_bedrock_agent_runtime",
-   "title": "مكتبة mypy_boto3_bedrock_agent_runtime للغة APL",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_agent_runtime"
-  },
-  {
-   "row": 1265,
-   "name": "ai_cli",
-   "title": "مكتبة ai_cli للغة APL",
-   "repo": "AmmarBasha2011/apl-ai_cli"
-  },
-  {
-   "row": 1266,
-   "name": "pytest_gremlins",
-   "title": "مكتبة pytest_gremlins للغة APL",
-   "repo": "AmmarBasha2011/apl-pytest_gremlins"
-  },
-  {
-   "row": 1267,
-   "name": "pytest_impacted",
-   "title": "مكتبة pytest_impacted للغة APL",
-   "repo": "AmmarBasha2011/apl-pytest_impacted"
-  },
-  {
-   "row": 1268,
-   "name": "langchain_quickjs",
-   "title": "مكتبة langchain_quickjs للغة APL",
-   "repo": "AmmarBasha2011/apl-langchain_quickjs"
-  },
-  {
-   "row": 1269,
-   "name": "langchain_weaviate",
-   "title": "مكتبة langchain_weaviate للغة APL",
-   "repo": "AmmarBasha2011/apl-langchain_weaviate"
-  },
-  {
-   "row": 1270,
-   "name": "mypy_boto3_bedrock_agentcore",
-   "title": "مكتبة mypy_boto3_bedrock_agentcore للغة APL",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_agentcore"
-  },
-  {
-   "row": 1271,
-   "name": "mypy_boto3_bedrock_runtime",
-   "title": "مكتبة mypy_boto3_bedrock_runtime للغة APL",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_runtime"
-  },
-  {
-   "row": 1272,
-   "name": "mypy_boto3_ce",
-   "title": "مكتبة mypy_boto3_ce للغة APL",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_ce"
-  },
-  {
-   "row": 1273,
-   "name": "pytest_manual_marker",
-   "title": "مكتبة pytest_manual_marker للغة APL",
-   "repo": "AmmarBasha2011/apl-pytest_manual_marker"
-  },
-  {
-   "row": 1274,
-   "name": "pytest_markdown_docs",
-   "title": "مكتبة pytest_markdown_docs للغة APL",
-   "repo": "AmmarBasha2011/apl-pytest_markdown_docs"
-  },
-  {
-   "row": 1275,
-   "name": "pytest_md_report",
-   "title": "مكتبة pytest_md_report للغة APL",
-   "repo": "AmmarBasha2011/apl-pytest_md_report"
-  },
-  {
-   "row": 1276,
-   "name": "qwen_payslip_processor",
-   "title": "مكتبة qwen_payslip_processor للغة APL",
-   "repo": "AmmarBasha2011/apl-qwen_payslip_processor"
-  }
- ],
- "closed_from": "2026-12-25T22:53:33Z"
+ ]
 }
