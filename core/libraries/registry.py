@@ -16,7 +16,6 @@ from pathlib import Path
 import sys
 import types
 from core.homedir import home
-from core.libraries import index_cache
 
 _HERE = Path(__file__).resolve().parent
 
@@ -87,6 +86,11 @@ def packages():
     """
     global _PACKAGES
     if _PACKAGES is None:
+        # استيراد جوه الدالة وبالمسار الكامل: core.libraries نفسها بتستورد
+        # registry وهي لسه بتتظبط، فـ"from core.libraries import index_cache"
+        # بيرمي "partially initialized module". استيراد الوحدة الفرعية
+        # بالمسار الكامل بيشتغل في الحالة دي.
+        import core.libraries.index_cache as index_cache
         cache_dir = home() / '.apl' / 'cache'
         mapping, source = index_cache.package_meta(library_home(), cache_dir)
         index_cache.announce(source)

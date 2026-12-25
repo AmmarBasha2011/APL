@@ -38,6 +38,7 @@ MODULES = (
     'core/homedir.py',
     'core/library_words.py',
     'core/libraries/__init__.py',
+    'core/libraries/index_cache.py',
     'core/libraries/lazy.py',
     'core/libraries/registry.py',
     'core/project.py',
