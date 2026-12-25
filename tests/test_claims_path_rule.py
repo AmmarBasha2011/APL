@@ -56,7 +56,7 @@ def main() -> int:
     check("الوحدات اللي القاعدة بتحكمها كلها موجودة", not missing, "، ".join(missing))
     check("المستودع نضيف من المسارات المركّبة", not problems,
           "\n".join(f"{label}:{number}: {line}" for label, number, line in problems))
-    check("القاعدة بتحكم خمس وحدات على الأقل", len(check_claims.MODULES) >= 5,
+    check("القاعدة بتحكم ست وحدات على الأقل", len(check_claims.MODULES) >= 6,
           check_claims.MODULES)
 
     # مخالفة مزروعة: لازم الفحص يمسكها.

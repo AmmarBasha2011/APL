@@ -12,6 +12,8 @@ Outputs: $W3_HOME/spec_ok.txt (top|pfx|lib|title|pip), $W3_HOME/screen_stats.jso
 No GitHub writes; at most one repo-exists GET per surviving candidate (skipped without GH_TOKEN).
 """
 import json, os, re, subprocess, sys, urllib.request, urllib.error, importlib.metadata as md
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from safe_paths import under, identifier  # noqa: E402
 from concurrent.futures import ThreadPoolExecutor
 
 
@@ -100,6 +102,8 @@ for pip in ok:
     top, pfx, lib, title, dist = ln.split('|')
     if norm(lib) in exclude: L('drop-dup', pip, lib); continue
     if top in NS_TOPS: L('drop-namespace', pip, lib); continue
+    if not identifier(lib):
+        L('drop-name', pip, lib[:60]); continue
     p = f'{NEW}/{lib}/{lib}.meta.json'
     if not os.path.exists(p):
         sh(f'cd {GEN} && PYTHONPATH={GEN}:. MPLBACKEND=Agg timeout 30 {PY} gen_lib2.py "{top}" "{pfx}" "{lib}" "{title}" "{NEW}/{lib}" {seen} </dev/null 2>&1 | tail -1', 40)
@@ -125,8 +129,11 @@ for pip in ok:
     hits = tot = 0
     d = md.distribution(dist); root = d.locate_file('')
     for fp in [str(x) for x in (d.files or []) if str(x).endswith('.py')][:250]:
+        target, why = under(root, fp)
+        if target is None:
+            L('drop-outside', pip, why[:80]); continue
         try:
-            with open(os.path.join(root, fp), errors='ignore') as fh:
+            with open(target, errors='ignore') as fh:
                 t = fh.read(6000)
         except Exception: continue  # nosec B112
         tot += 1; hits += bool(GEN_SRC.search(t))

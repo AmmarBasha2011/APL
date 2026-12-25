@@ -543,12 +543,23 @@ def check_claims_case(work):
     root = work / "root"
     (root / "core").mkdir(parents=True)
     for mod in ("library_repair", "library_unreadable", "library_update",
-                "library_show", "library_owner"):
+                "library_show", "library_owner", "library_fingerprint"):
         (root / "core" / (mod + ".py")).write_text("", encoding="utf-8")
     (root / "core" / "library_repair.py").write_text(
         "home = 1\nname = 'x'\ntarget = home / name\n", encoding="utf-8")
     return ([sys.executable, str(ROOT / "tools" / "check_claims.py"),
              "--root", str(root)], work, {})
+
+
+def survey_paths_case(work):
+    """مسح المسارات: ملف صغير فيه مسار مبني من قيمة مش معروفة، والمطلوب عربي مقروء."""
+    root = work / "root"
+    root.mkdir(parents=True, exist_ok=True)
+    (root / "mod.py").write_text(
+        "from pathlib import Path\n\n\ndef read():\n    return Path(pasted).read_text()\n",
+        encoding="utf-8")
+    return ([sys.executable, str(ROOT / "tools" / "survey_paths.py"), "--root", str(root)],
+            work, {})
 
 
 CASES = [
@@ -580,6 +591,7 @@ CASES = [
     ("فحص الفهرس اللي في build.yml على cp1252", inline_index_check_case, 0, "الفهرس:"),
     ("بوابة فحص الأنواع على cp1252", pyrefly_ratchet_case, 0, "السقف"),
     ("حارس CLAIMS على cp1252", check_claims_case, 1, "مسارات بتتركّب"),
+    ("مسح المسارات على cp1252", survey_paths_case, 0, "مواضع: 1"),
 ]
 
 

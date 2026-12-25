@@ -10,6 +10,7 @@ Bearer وقف على نفس الشكل خمس مرات في ثيمة المكت�
   core/library_update.py     التحديث
   core/library_show.py       المكتبة بتضيف إيه
   core/library_owner.py      مين صاحب الخطأ
+  core/library_fingerprint.py بصمة ملفات المكتبة
 
 حدود الفحص، واقرأها قبل ما تعتمد على أخضر:
 
@@ -46,6 +47,7 @@ MODULES = (
     'core/library_update.py',
     'core/library_show.py',
     'core/library_owner.py',
+    'core/library_fingerprint.py',
 )
 
 #: الأسماء اللي بتيجي من بره: بيان مكتبة، كتالوج، ملف مستخدم.
