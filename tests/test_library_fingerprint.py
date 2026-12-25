@@ -55,7 +55,9 @@ def make_library(home, name, version, files, package=None):
     for relative, data in files.items():
         target = folder / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(data, encoding='utf-8')
+        # بايتات مش نص: write_text بيحوّل \n لـ\r\n على ويندوز، والويل فيه \n،
+        # فالهاش كان بيختلف على ويندوز بس.
+        target.write_bytes(data.encode('utf-8'))
     return folder
 
 
@@ -98,13 +100,13 @@ def main():
         check('مابيقولش سليم من غير تفاصيل', 'متحقق منه' in result.stdout, result.stdout)
 
         # ملف اتغيّر على الديسك
-        (home / 'requests' / 'requests' / 'api.py').write_text('def get(): return 1\n', encoding='utf-8')
+        (home / 'requests' / 'requests' / 'api.py').write_bytes(b'def get(): return 1\n')
         result = run(home, pypi, wheel)
         check('اختلاف: بيرجع 1', result.returncode == 1, result.stdout)
         check('بيسمّي الملف اللي اتغيّر', 'requests/api.py' in result.stdout, result.stdout)
         check('بيقول المتوقع والموجود', 'المتوقع' in result.stdout and 'على الديسك' in result.stdout, result.stdout)
         check('بيدي أمر الإصلاح', 'عمار مكتبة صلّح requests' in result.stdout, result.stdout)
-        check('مابيصلّحش بنفسه', (home / 'requests' / 'requests' / 'api.py').read_text(encoding='utf-8') == 'def get(): return 1\n')
+        check('مابيصلّحش بنفسه', (home / 'requests' / 'requests' / 'api.py').read_bytes() == b'def get(): return 1\n')
 
         # ملف ناقص
         (home / 'requests' / 'requests' / 'api.py').unlink()
