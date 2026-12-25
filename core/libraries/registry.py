@@ -77,7 +77,7 @@ def _discovered(path):
 _PACKAGES = None
 
 
-def packages():
+def packages() -> tuple[dict, str]:
     """إعدادات مكتبات المخزن: (الخريطة, المصدر) والمصدر 'index' أو 'scan'.
 
     قراءة كل `apl-library.json` مرة لكل عملية، مرتين في الاستيراد الواحد،
@@ -98,7 +98,7 @@ def packages():
     return _PACKAGES
 
 
-def _config_for(folder, mapping):
+def _config_for(folder, mapping: dict):
     """إعداد مجلد مكتبة: من الخريطة لو جوه المخزن، وإلا قراءة مباشرة."""
     folder = Path(folder)
     if folder.parent == Path(library_home()):
@@ -120,7 +120,7 @@ def installed_folders():
     return sorted(config.parent for config in home.glob('*/apl-library.json'))
 
 
-def folder_entry(folder, meta=None):
+def folder_entry(folder, meta: dict | None = None):
     """Registry entry for one installed package folder, from its own manifest.
 
     الموديول من المانيفست مش من اسم الملف: مكتبة زي tidylib ملف كلماتها اسمه
@@ -180,7 +180,7 @@ def read_config(folder):
         return {}
 
 
-def package_module(folder, meta=None):
+def package_module(folder, meta: dict | None = None):
     """Module name of a package folder, taken from its config.
 
     `meta` هو الإعداد لو اللي بيستدعي عنده بالفعل (من الفهرس)، عشان مايتقراش

@@ -61,7 +61,12 @@ def expected(store):
 def registry_now(store, cache_home):
     """استيراد جديد لـregistry بمخزن وبيت مؤقتين، وبيرجّع (القائمة, المصدر)."""
     os.environ["APL_LIBRARIES"] = str(store)
+    # Path.home() on Windows reads USERPROFILE, not HOME: without this the index
+    # is written to the real user profile and the checks look in the wrong place.
     os.environ["HOME"] = str(cache_home)
+    os.environ["USERPROFILE"] = str(cache_home)
+    os.environ.pop("HOMEDRIVE", None)
+    os.environ.pop("HOMEPATH", None)
     for name in [n for n in list(sys.modules) if n.startswith("core.libraries.registry")
                  or n == "core.libraries"]:
         del sys.modules[name]

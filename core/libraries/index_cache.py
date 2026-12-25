@@ -30,19 +30,19 @@ CONFIG_NAME = 'apl-library.json'
 DEBUG_ENV = 'APL_LIBRARY_INDEX_DEBUG'
 
 
-def config_path(folder):
+def config_path(folder: str | Path) -> Path:
     """مسار إعداد مكتبة جوه مجلدها."""
     return Path(folder) / CONFIG_NAME
 
 
-def _read_json(path):
+def _read_json(path: str | Path):
     try:
         return json.loads(Path(path).read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return None
 
 
-def scan(store):
+def scan(store: str | Path) -> dict:
     """المسار البطيء: اقرا كل إعداد مكتبة في المخزن.
 
     بيرجّع {اسم المجلد: {'meta': ..., 'mtime_ns': ..., 'size': ...}}.
@@ -64,12 +64,12 @@ def scan(store):
     return found
 
 
-def _index_path(store, cache_dir):
+def _index_path(store: str | Path, cache_dir: str | Path) -> Path:
     digest = hashlib.sha256(str(Path(store)).encode('utf-8')).hexdigest()[:16]
     return Path(cache_dir) / ('libraries-%s.json' % digest)
 
 
-def _valid(store, stored):
+def _valid(store: str | Path, stored) -> bool:
     """هل الفهرس لسه بيوصف المخزن زي ما هو دلوقتي؟"""
     if not isinstance(stored, dict) or stored.get('version') != VERSION:
         return False
@@ -93,7 +93,7 @@ def _valid(store, stored):
     return True
 
 
-def _write(store, cache_dir, packages):
+def _write(store: str | Path, cache_dir: str | Path, packages: dict) -> None:
     """اكتب الفهرس، وبابتلاع أخطاء الكتابة: الكاش مش شرط للتشغيل."""
     try:
         store_stat = Path(store).stat()
@@ -111,7 +111,7 @@ def _write(store, cache_dir, packages):
         pass
 
 
-def package_meta(store, cache_dir):
+def package_meta(store: str | Path, cache_dir: str | Path) -> tuple[dict, str]:
     """{اسم المجلد: الإعداد} من الفهرس لو صالح، وإلا من القراءة الكاملة.
 
     بيرجّع (الخريطة, المصدر) والمصدر 'index' أو 'scan' عشان اللي بيستدعي
@@ -127,7 +127,7 @@ def package_meta(store, cache_dir):
     return ({name: row['meta'] for name, row in packages.items()}, 'scan')
 
 
-def announce(source):
+def announce(source: str) -> None:
     """سطر واحد على stderr لما APL_LIBRARY_INDEX_DEBUG=1، وإلا سكوت."""
     if os.environ.get(DEBUG_ENV):
         import sys
