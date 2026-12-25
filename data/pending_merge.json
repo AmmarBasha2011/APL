@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T19:58:45Z",
+ "generated_at": "2026-12-25T20:00:52Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -55,6 +55,24 @@
    "repo": "AmmarBasha2011/apl-pulumi_policy",
    "title": "مكتبة pulumi_policy للغة APL",
    "row": 1258
+  },
+  {
+   "name": "langchain_parallel",
+   "repo": "AmmarBasha2011/apl-langchain_parallel",
+   "title": "مكتبة langchain_parallel للغة APL",
+   "row": 1259
+  },
+  {
+   "name": "langchain_pinecone",
+   "repo": "AmmarBasha2011/apl-langchain_pinecone",
+   "title": "مكتبة langchain_pinecone للغة APL",
+   "row": 1260
+  },
+  {
+   "name": "langchain_qdrant",
+   "repo": "AmmarBasha2011/apl-langchain_qdrant",
+   "title": "مكتبة langchain_qdrant للغة APL",
+   "row": 1261
   }
  ]
 }
