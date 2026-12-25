@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T03:11:17Z",
+ "generated_at": "2026-12-25T03:12:41Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -19,6 +19,24 @@
    "repo": "AmmarBasha2011/apl-aws_durable_execution_sdk_python_testing",
    "title": "مكتبة aws_durable_execution_sdk_python_testing للغة APL",
    "row": 1206
+  },
+  {
+   "name": "aws_solutions_constructs",
+   "repo": "AmmarBasha2011/apl-aws_solutions_constructs",
+   "title": "مكتبة aws_solutions_constructs للغة APL",
+   "row": 1207
+  },
+  {
+   "name": "awsiot",
+   "repo": "AmmarBasha2011/apl-awsiot",
+   "title": "مكتبة awsiot للغة APL",
+   "row": 1208
+  },
+  {
+   "name": "dbt",
+   "repo": "AmmarBasha2011/apl-dbt",
+   "title": "مكتبة dbt للغة APL",
+   "row": 1209
   }
  ]
 }
