@@ -127,6 +127,8 @@ def _write(store: str | Path, cache_dir: str | Path, packages: dict) -> None:
         temporary.write_text(json.dumps(payload, ensure_ascii=False), encoding='utf-8')
         os.replace(temporary, path)
     except OSError:
+        # مقصود: الفهرس كاش. قرص ممتلئ أو مجلد كاش مقفول مش سبب يوقف تشغيل
+        # برنامج؛ المسار البطيء هيشتغل في المرة الجاية زي المرة دي.
         pass
 
 
