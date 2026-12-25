@@ -18,7 +18,10 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "refresh_library_words.py"
+# The tool lives in tools/, not next to the test. Resolving it as HERE / "refresh_library_words.py"
+# worked only because the local run had both files in one directory, and CI failed on it with
+# FileNotFoundError - the test was hiding the layout it actually runs in.
+SOURCE = HERE.parent / "tools" / "refresh_library_words.py"
 
 
 def _load():
