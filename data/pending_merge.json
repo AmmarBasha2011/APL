@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T05:48:50Z",
+ "generated_at": "2026-12-25T06:12:46Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,24 @@
    "repo": "AmmarBasha2011/apl-aws_cdk_github_oidc",
    "title": "مكتبة aws_cdk_github_oidc للغة APL",
    "row": 1217
+  },
+  {
+   "name": "composio_gemini",
+   "repo": "AmmarBasha2011/apl-composio_gemini",
+   "title": "مكتبة composio_gemini للغة APL",
+   "row": 1218
+  },
+  {
+   "name": "dbt_common",
+   "repo": "AmmarBasha2011/apl-dbt_common",
+   "title": "مكتبة dbt_common للغة APL",
+   "row": 1219
+  },
+  {
+   "name": "dbt_core_interface",
+   "repo": "AmmarBasha2011/apl-dbt_core_interface",
+   "title": "مكتبة dbt_core_interface للغة APL",
+   "row": 1220
   }
  ]
 }
