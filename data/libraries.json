@@ -45400,5 +45400,140 @@
     "name": "mypy_boto3_accessanalyzer",
     "repo": "AmmarBasha2011/apl-mypy_boto3_accessanalyzer",
     "title": "مكتبة mypy_boto3_accessanalyzer للغة APL"
+  },
+  {
+    "name": "ai_gcm",
+    "repo": "AmmarBasha2011/apl-ai_gcm",
+    "title": "مكتبة ai_gcm للغة APL"
+  },
+  {
+    "name": "langchain_graph_retriever",
+    "repo": "AmmarBasha2011/apl-langchain_graph_retriever",
+    "title": "مكتبة langchain_graph_retriever للغة APL"
+  },
+  {
+    "name": "langchain_ibm",
+    "repo": "AmmarBasha2011/apl-langchain_ibm",
+    "title": "مكتبة langchain_ibm للغة APL"
+  },
+  {
+    "name": "langchain_neo4j",
+    "repo": "AmmarBasha2011/apl-langchain_neo4j",
+    "title": "مكتبة langchain_neo4j للغة APL"
+  },
+  {
+    "name": "mypy_boto3_account",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_account",
+    "title": "مكتبة mypy_boto3_account للغة APL"
+  },
+  {
+    "name": "mypy_boto3_apigatewaymanagementapi",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_apigatewaymanagementapi",
+    "title": "مكتبة mypy_boto3_apigatewaymanagementapi للغة APL"
+  },
+  {
+    "name": "mypy_boto3_apigatewayv2",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_apigatewayv2",
+    "title": "مكتبة mypy_boto3_apigatewayv2 للغة APL"
+  },
+  {
+    "name": "nvidia_dali_cuda120",
+    "repo": "AmmarBasha2011/apl-nvidia_dali_cuda120",
+    "title": "مكتبة nvidia_dali_cuda120 للغة APL"
+  },
+  {
+    "name": "pulumi_policy",
+    "repo": "AmmarBasha2011/apl-pulumi_policy",
+    "title": "مكتبة pulumi_policy للغة APL"
+  },
+  {
+    "name": "langchain_parallel",
+    "repo": "AmmarBasha2011/apl-langchain_parallel",
+    "title": "مكتبة langchain_parallel للغة APL"
+  },
+  {
+    "name": "langchain_pinecone",
+    "repo": "AmmarBasha2011/apl-langchain_pinecone",
+    "title": "مكتبة langchain_pinecone للغة APL"
+  },
+  {
+    "name": "langchain_qdrant",
+    "repo": "AmmarBasha2011/apl-langchain_qdrant",
+    "title": "مكتبة langchain_qdrant للغة APL"
+  },
+  {
+    "name": "mypy_boto3_autoscaling",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_autoscaling",
+    "title": "مكتبة mypy_boto3_autoscaling للغة APL"
+  },
+  {
+    "name": "mypy_boto3_bedrock_agent",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_agent",
+    "title": "مكتبة mypy_boto3_bedrock_agent للغة APL"
+  },
+  {
+    "name": "mypy_boto3_bedrock_agent_runtime",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_agent_runtime",
+    "title": "مكتبة mypy_boto3_bedrock_agent_runtime للغة APL"
+  },
+  {
+    "name": "ai_cli",
+    "repo": "AmmarBasha2011/apl-ai_cli",
+    "title": "مكتبة ai_cli للغة APL"
+  },
+  {
+    "name": "pytest_gremlins",
+    "repo": "AmmarBasha2011/apl-pytest_gremlins",
+    "title": "مكتبة pytest_gremlins للغة APL"
+  },
+  {
+    "name": "pytest_impacted",
+    "repo": "AmmarBasha2011/apl-pytest_impacted",
+    "title": "مكتبة pytest_impacted للغة APL"
+  },
+  {
+    "name": "langchain_quickjs",
+    "repo": "AmmarBasha2011/apl-langchain_quickjs",
+    "title": "مكتبة langchain_quickjs للغة APL"
+  },
+  {
+    "name": "langchain_weaviate",
+    "repo": "AmmarBasha2011/apl-langchain_weaviate",
+    "title": "مكتبة langchain_weaviate للغة APL"
+  },
+  {
+    "name": "mypy_boto3_bedrock_agentcore",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_agentcore",
+    "title": "مكتبة mypy_boto3_bedrock_agentcore للغة APL"
+  },
+  {
+    "name": "mypy_boto3_bedrock_runtime",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_runtime",
+    "title": "مكتبة mypy_boto3_bedrock_runtime للغة APL"
+  },
+  {
+    "name": "mypy_boto3_ce",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_ce",
+    "title": "مكتبة mypy_boto3_ce للغة APL"
+  },
+  {
+    "name": "pytest_manual_marker",
+    "repo": "AmmarBasha2011/apl-pytest_manual_marker",
+    "title": "مكتبة pytest_manual_marker للغة APL"
+  },
+  {
+    "name": "pytest_markdown_docs",
+    "repo": "AmmarBasha2011/apl-pytest_markdown_docs",
+    "title": "مكتبة pytest_markdown_docs للغة APL"
+  },
+  {
+    "name": "pytest_md_report",
+    "repo": "AmmarBasha2011/apl-pytest_md_report",
+    "title": "مكتبة pytest_md_report للغة APL"
+  },
+  {
+    "name": "qwen_payslip_processor",
+    "repo": "AmmarBasha2011/apl-qwen_payslip_processor",
+    "title": "مكتبة qwen_payslip_processor للغة APL"
   }
 ]
