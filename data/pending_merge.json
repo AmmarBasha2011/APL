@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T06:12:46Z",
+ "generated_at": "2026-12-25T06:13:55Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -43,6 +43,12 @@
    "repo": "AmmarBasha2011/apl-dbt_core_interface",
    "title": "مكتبة dbt_core_interface للغة APL",
    "row": 1220
+  },
+  {
+   "name": "dbt_metricflow",
+   "repo": "AmmarBasha2011/apl-dbt_metricflow",
+   "title": "مكتبة dbt_metricflow للغة APL",
+   "row": 1221
   }
  ]
 }
