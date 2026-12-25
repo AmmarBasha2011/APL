@@ -176,6 +176,9 @@
       "path": "core/library_scaffold.py"
     },
     {
+      "path": "core/library_show.py"
+    },
+    {
       "path": "core/library_stale.py"
     },
     {
