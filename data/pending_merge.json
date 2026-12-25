@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T04:46:36Z",
+ "generated_at": "2026-12-25T04:49:06Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -43,6 +43,12 @@
    "repo": "AmmarBasha2011/apl-dbt_athena",
    "title": "مكتبة dbt_athena للغة APL",
    "row": 1210
+  },
+  {
+   "name": "dbt_bigquery",
+   "repo": "AmmarBasha2011/apl-dbt_bigquery",
+   "title": "مكتبة dbt_bigquery للغة APL",
+   "row": 1212
   },
   {
    "name": "dbt_clickhouse",
