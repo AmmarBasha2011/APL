@@ -138,10 +138,12 @@ elif sys.argv[1] == 'wait':
     # fails on main for every PR and nothing in a PR can change that; anything else is a gate.
     # The alternative - merging past a red check by hand - is an exception nobody can audit, and
     # a merger that can never merge is a broken rule, not a strict one (main, 25 Dec).
-    EXEMPT = {
-        'pyrefly': 'repo-wide baseline: 674 errors on main at 91bf441f, none introduced by a PR; '
-                   'measured 25 Dec 2026, re-check when the baseline is brought down',
-    }
+    # Empty on purpose, 25 Dec: the 674-error baseline this table was written for is gone. pyrefly
+    # is green on four consecutive main commits (b1dc3c19d7, 500b4c63e2, 8ef1beb59b, 0dd7241778)
+    # and on PRs #852 and #855, so it gates again. The mechanism stays with no names in it: a check
+    # belongs here only while it fails on main for every PR, and the next one to need it must bring
+    # that evidence with it.
+    EXEMPT = {}
 
     pr, sha = sys.argv[2:4]
     # The default page is 30. PR #816 carried 48 check-runs and the Windows job was the 48th:

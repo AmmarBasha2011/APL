@@ -64,6 +64,14 @@ def main():
     if not blocking4:
         failures.append("a cancelled run was waved through by the exemption")
 
+    # With the table empty, pyrefly must block like any other failure: the exemption was retired
+    # on 25 Dec once pyrefly went green on main, and the mechanism must not carry a name it no
+    # longer has evidence for.
+    blocking5, exempted5 = split(runs, {}, PASS)
+    if [b[0] for b in blocking5] != ['pyrefly'] or exempted5:
+        failures.append("an empty exemption table did not block pyrefly: %r %r"
+                        % (blocking5, exempted5))
+
     if failures:
         for f in failures:
             print("FAIL %s" % f)
