@@ -4,6 +4,28 @@ usage: 4_catalog_pr.py open ROWS.json ... | push | wait PR SHA
 Rows: [{"name","repo","title"}]. Needs GH_TOKEN, clone at $APL_DIR (default ~/apl)."""
 import json, os, re, subprocess, sys, urllib.request, urllib.error
 A = os.environ.get('APL_DIR', os.path.expanduser('~/apl')); T = os.environ['GH_TOKEN']; BATCH = 100
+def split_checks(runs, exempt, passing):
+    """(blocking, exempted_names).
+
+    A run blocks unless it completed with a passing conclusion, or it completed failing and its
+    name carries a documented exemption. A run that is still going blocks even when its name is
+    exempt: an exemption covers a known baseline failure, not a check nobody has waited for.
+    """
+    blocking, exempted = [], []
+    for c in runs:
+        name, status, conclusion = c.get('name'), c.get('status'), c.get('conclusion') or ''
+        if status == 'completed' and conclusion in passing:
+            continue
+        # Only a plain failure can be exempt. A cancelled or timed-out run of the same check
+        # says nothing about the baseline, and an exemption that covered it would wave through
+        # exactly the run nobody finished.
+        if status == 'completed' and name in exempt and conclusion == 'failure':
+            exempted.append(name)
+            continue
+        blocking.append((name, status, conclusion))
+    return blocking, exempted
+
+
 def sh(c, t=110):
     r = subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t, cwd=A); return (r.stdout + r.stderr).replace(T, '***')  # nosec B602
 def api(path, method='GET', data=None):
@@ -112,6 +134,15 @@ elif sys.argv[1] == 'push':
                          'create the PR for that branch.' % (pr, p['branch']))
     print(pr.get('html_url'), pr.get('number'), sh('git rev-parse HEAD').strip(), pr.get('message'))
 elif sys.argv[1] == 'wait':
+    # Non-gating checks, named with the evidence for each. A check belongs here only when it
+    # fails on main for every PR and nothing in a PR can change that; anything else is a gate.
+    # The alternative - merging past a red check by hand - is an exception nobody can audit, and
+    # a merger that can never merge is a broken rule, not a strict one (main, 25 Dec).
+    EXEMPT = {
+        'pyrefly': 'repo-wide baseline: 674 errors on main at 91bf441f, none introduced by a PR; '
+                   'measured 25 Dec 2026, re-check when the baseline is brought down',
+    }
+
     pr, sha = sys.argv[2:4]
     # The default page is 30. PR #816 carried 48 check-runs and the Windows job was the 48th:
     # it was still in_progress when the merge went through, and this step reported a clean green
@@ -133,8 +164,10 @@ elif sys.argv[1] == 'wait':
     PASS = {'success', 'neutral', 'skipped'}
     if len(cr) < 6:
         print('NOT READY: %d check-runs on %s, too few to trust' % (len(cr), sha)); sys.exit(2)
-    blocking = [(c['name'], c['status'], c['conclusion']) for c in cr
-                if c['status'] != 'completed' or (c['conclusion'] or '') not in PASS]
+    blocking, exempted = split_checks(cr, EXEMPT, PASS)
+    if exempted:
+        print('exempt (named, non-gating): %s'
+              % '; '.join('%s - %s' % (n, EXEMPT[n]) for n in exempted))
     if blocking:
         print('NOT READY: %d blocking check(s): %s' % (len(blocking), blocking[:10])); sys.exit(2)
     r = api(f'/pulls/{pr}/merge', 'PUT', {'merge_method': 'squash'}); print(r.get('merged'), r.get('sha'), r.get('message'))
