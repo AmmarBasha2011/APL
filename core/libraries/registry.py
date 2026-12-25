@@ -9,6 +9,8 @@ tables for one Python module. It carries its own IMPORT_CHECK,
 IMPORT_STATEMENT and `<NAME>_SUBSTITUTE`, so a file dropped into the library
 folder is usable without any index. Nothing is bundled with the language.
 """
+from __future__ import annotations
+
 import importlib.util
 import json
 import os
