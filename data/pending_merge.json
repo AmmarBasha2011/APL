@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T21:19:45Z",
+ "generated_at": "2026-12-25T21:22:05Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -157,6 +157,12 @@
    "repo": "AmmarBasha2011/apl-pytest_md_report",
    "title": "مكتبة pytest_md_report للغة APL",
    "row": 1275
+  },
+  {
+   "name": "qwen_payslip_processor",
+   "repo": "AmmarBasha2011/apl-qwen_payslip_processor",
+   "title": "مكتبة qwen_payslip_processor للغة APL",
+   "row": 1276
   }
  ]
 }
