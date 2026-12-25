@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T16:46:43Z",
+ "generated_at": "2026-12-25T18:17:45Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -13,6 +13,24 @@
    "repo": "AmmarBasha2011/apl-logfire_sdk",
    "title": "مكتبة logfire_sdk للغة APL",
    "row": 1246
+  },
+  {
+   "name": "mamasight",
+   "repo": "AmmarBasha2011/apl-mamasight",
+   "title": "مكتبة mamasight للغة APL",
+   "row": 1247
+  },
+  {
+   "name": "mpesa",
+   "repo": "AmmarBasha2011/apl-mpesa",
+   "title": "مكتبة mpesa للغة APL",
+   "row": 1248
+  },
+  {
+   "name": "mypy_boto3_accessanalyzer",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_accessanalyzer",
+   "title": "مكتبة mypy_boto3_accessanalyzer للغة APL",
+   "row": 1249
   }
  ]
 }
