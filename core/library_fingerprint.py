@@ -35,18 +35,18 @@ def _wheel_fixture():
 
 
 def _fixture_path(value):
-    """مسار ملف إجابات، أو None. لازم يكون مسار مطلق لملف موجود."""
+    """(المسار، سبب الرفض). لازم مسار مطلق لملف موجود، والسبب بيقول أنهي شرط وقع."""
     if not value:
-        return None
+        return None, 'مفيش مسار'
     candidate = Path(value)
     if not candidate.is_absolute():
-        return None
+        return None, f'المسار مش مطلق: {value}'
     try:
         if not candidate.is_file():
-            return None
-    except OSError:
-        return None
-    return candidate
+            return None, f'مفيش ملف بالمسار ده: {value}'
+    except OSError as error:
+        return None, f'المسار مش مقروء: {value} ({error})'
+    return candidate, ''
 
 
 def _sha256_file(path):
@@ -64,9 +64,9 @@ def _record_hash(data):
 def release(package, version):
     """(رد PyPI، أو None، وسبب مش لاقيينه)."""
     wanted = _pypi_fixture()
-    fixture = _fixture_path(wanted)
+    fixture, refusal = _fixture_path(wanted)
     if wanted and fixture is None:
-        return None, f'ملف إجابات PyPI مش موجود: {wanted}'
+        return None, f'ملف إجابات PyPI: {refusal}'
     if fixture is not None:
         try:
             return json.loads(fixture.read_text(encoding='utf-8')), ''
@@ -100,9 +100,9 @@ def pick_wheel(files):
 
 def _download(url, target):
     wanted = _wheel_fixture()
-    fixture = _fixture_path(wanted)
+    fixture, refusal = _fixture_path(wanted)
     if wanted and fixture is None:
-        return f'ملف الويل المحلي مش موجود: {wanted}'
+        return f'ملف الويل المحلي: {refusal}'
     if fixture is not None:
         target.write_bytes(fixture.read_bytes())
         return ''
