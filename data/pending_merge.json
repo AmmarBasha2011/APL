@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T06:13:55Z",
+ "generated_at": "2026-12-25T07:43:09Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -49,6 +49,24 @@
    "repo": "AmmarBasha2011/apl-dbt_metricflow",
    "title": "مكتبة dbt_metricflow للغة APL",
    "row": 1221
+  },
+  {
+   "name": "ProgressPal",
+   "repo": "AmmarBasha2011/apl-ProgressPal",
+   "title": "مكتبة ProgressPal للغة APL",
+   "row": 1223
+  },
+  {
+   "name": "alibabacloud_green20220302",
+   "repo": "AmmarBasha2011/apl-alibabacloud_green20220302",
+   "title": "مكتبة alibabacloud_green20220302 للغة APL",
+   "row": 1224
+  },
+  {
+   "name": "channelintensities",
+   "repo": "AmmarBasha2011/apl-channelintensities",
+   "title": "مكتبة channelintensities للغة APL",
+   "row": 1225
   }
  ]
 }
