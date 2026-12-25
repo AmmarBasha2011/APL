@@ -25,28 +25,15 @@ PYPI = 'https://pypi.org/pypi/{package}/{version}/json'
 
 
 def _pypi_fixture():
-    """مسار ملف فيه رد PyPI جاهز، للاختبار من غير نت."""
+    """رد PyPI جاهز كنص JSON، للاختبار من غير نت. مفيش مسار هنا خالص."""
     return os.environ.get('APL_FINGERPRINT_PYPI') or ''
 
 
 def _wheel_fixture():
-    """مسار ويل محلي بيتحسب مكان التنزيل، للاختبار من غير نت."""
+    """ويل محلي بصيغة base64، بيتحسب مكان التنزيل، للاختبار من غير نت."""
     return os.environ.get('APL_FINGERPRINT_WHEEL') or ''
 
 
-def _fixture_path(value):
-    """(المسار، سبب الرفض). لازم مسار مطلق لملف موجود، والسبب بيقول أنهي شرط وقع."""
-    if not value:
-        return None, 'مفيش مسار'
-    candidate = Path(value)
-    if not candidate.is_absolute():
-        return None, f'المسار مش مطلق: {value}'
-    try:
-        if not candidate.is_file():
-            return None, f'مفيش ملف بالمسار ده: {value}'
-    except OSError as error:
-        return None, f'المسار مش مقروء: {value} ({error})'
-    return candidate, ''
 
 
 def _sha256_file(path):
@@ -64,14 +51,11 @@ def _record_hash(data):
 def release(package, version):
     """(رد PyPI، أو None، وسبب مش لاقيينه)."""
     wanted = _pypi_fixture()
-    fixture, refusal = _fixture_path(wanted)
-    if wanted and fixture is None:
-        return None, f'ملف إجابات PyPI: {refusal}'
-    if fixture is not None:
+    if wanted:
         try:
-            return json.loads(fixture.read_text(encoding='utf-8')), ''
-        except (OSError, ValueError) as error:
-            return None, f'ملف إجابات PyPI مش مقروء: {error}'
+            return json.loads(wanted), ''
+        except ValueError as error:
+            return None, f'إجابات PyPI في البيئة مش JSON: {error}'
     url = PYPI.format(package=package, version=version)
     try:
         with urllib.request.urlopen(url, timeout=20) as response:
@@ -100,11 +84,11 @@ def pick_wheel(files):
 
 def _download(url, target):
     wanted = _wheel_fixture()
-    fixture, refusal = _fixture_path(wanted)
-    if wanted and fixture is None:
-        return f'ملف الويل المحلي: {refusal}'
-    if fixture is not None:
-        target.write_bytes(fixture.read_bytes())
+    if wanted:
+        try:
+            target.write_bytes(base64.b64decode(wanted, validate=True))
+        except ValueError as error:
+            return f'الويل في البيئة مش base64 سليم: {error}'
         return ''
     try:
         with urllib.request.urlopen(url, timeout=60) as response:

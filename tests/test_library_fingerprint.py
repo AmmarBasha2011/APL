@@ -64,9 +64,7 @@ def pypi_json(folder, name, version, wheel, digest, extra=None):
               'digests': {'sha256': digest}}]
     if extra:
         files = extra + files
-    path = folder / 'pypi.json'
-    path.write_text(json.dumps({'info': {'name': name, 'version': version}, 'urls': files}), encoding='utf-8')
-    return path
+    return json.dumps({'info': {'name': name, 'version': version}, 'urls': files})
 
 
 def run(home, pypi=None, wheel=None, args=('requests',)):
@@ -75,9 +73,9 @@ def run(home, pypi=None, wheel=None, args=('requests',)):
     env.pop('APL_FINGERPRINT_PYPI', None)
     env.pop('APL_FINGERPRINT_WHEEL', None)
     if pypi:
-        env['APL_FINGERPRINT_PYPI'] = str(pypi)
+        env['APL_FINGERPRINT_PYPI'] = pypi
     if wheel:
-        env['APL_FINGERPRINT_WHEEL'] = str(wheel)
+        env['APL_FINGERPRINT_WHEEL'] = base64.b64encode(Path(wheel).read_bytes()).decode('ascii')
     return subprocess.run([sys.executable, '-m', 'apl', 'مكتبة', 'بصمة', *args],
                           cwd=str(ROOT), env=env, capture_output=True, text=True)
 
@@ -117,15 +115,14 @@ def main():
         make_library(home, 'requests', '2.31.0', files)
         sdist = [{'filename': 'requests-2.31.0.tar.gz', 'url': 'https://files.example/r.tar.gz',
                   'digests': {'sha256': 'a' * 64}}]
-        only_sdist = work / 'sdist.json'
-        only_sdist.write_text(json.dumps({'urls': sdist}), encoding='utf-8')
+        only_sdist = json.dumps({'urls': sdist})
         result = run(home, only_sdist, wheel)
         check('sdist بس: بيقول مش متحقق', result.returncode == 1 and 'sdist' in result.stdout, result.stdout)
         check('sdist بس: مابيدّعيش إنه سليم',
               'التسطيب متحقق منه' not in result.stdout and 'مش متأكد' in result.stdout, result.stdout)
 
         # PyPI مش متاحة
-        result = run(home, work / 'missing.json', wheel)
+        result = run(home, '{not json', wheel)
         check('PyPI مش متاحة: بيرجع 1', result.returncode == 1, result.stdout)
         check('PyPI مش متاحة: بيقول مش متحقق منه', 'مش متحقق منه' in result.stdout, result.stdout)
 
