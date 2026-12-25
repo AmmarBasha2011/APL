@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T21:18:59Z",
+ "generated_at": "2026-12-25T21:19:45Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -145,6 +145,18 @@
    "repo": "AmmarBasha2011/apl-pytest_manual_marker",
    "title": "مكتبة pytest_manual_marker للغة APL",
    "row": 1273
+  },
+  {
+   "name": "pytest_markdown_docs",
+   "repo": "AmmarBasha2011/apl-pytest_markdown_docs",
+   "title": "مكتبة pytest_markdown_docs للغة APL",
+   "row": 1274
+  },
+  {
+   "name": "pytest_md_report",
+   "repo": "AmmarBasha2011/apl-pytest_md_report",
+   "title": "مكتبة pytest_md_report للغة APL",
+   "row": 1275
   }
  ]
 }
