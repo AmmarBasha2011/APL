@@ -1,80 +1,24 @@
 {
- "generated_at": "2026-12-25T03:03:57Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-25T03:11:17Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1192,
-   "name": "samtranslator",
-   "title": "مكتبة samtranslator للغة APL",
-   "repo": "AmmarBasha2011/apl-samtranslator"
+   "name": "alibabacloud_dypnsapi20170525",
+   "repo": "AmmarBasha2011/apl-alibabacloud_dypnsapi20170525",
+   "title": "مكتبة alibabacloud_dypnsapi20170525 للغة APL",
+   "row": 1204
   },
   {
-   "row": 1193,
-   "name": "awscli",
-   "title": "مكتبة awscli للغة APL",
-   "repo": "AmmarBasha2011/apl-awscli"
+   "name": "aws_advanced_python_wrapper",
+   "repo": "AmmarBasha2011/apl-aws_advanced_python_wrapper",
+   "title": "مكتبة aws_advanced_python_wrapper للغة APL",
+   "row": 1205
   },
   {
-   "row": 1194,
-   "name": "alibabacloud_actiontrail20200706",
-   "title": "مكتبة alibabacloud_actiontrail20200706 للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_actiontrail20200706"
-  },
-  {
-   "row": 1195,
-   "name": "alibabacloud_adb20211201",
-   "title": "مكتبة alibabacloud_adb20211201 للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_adb20211201"
-  },
-  {
-   "row": 1196,
-   "name": "alibabacloud_cs20151215",
-   "title": "مكتبة alibabacloud_cs20151215 للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_cs20151215"
-  },
-  {
-   "row": 1197,
-   "name": "alibabacloud_ecs20140526",
-   "title": "مكتبة alibabacloud_ecs20140526 للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_ecs20140526"
-  },
-  {
-   "row": 1198,
-   "name": "alibabacloud_gateway_pop",
-   "title": "مكتبة alibabacloud_gateway_pop للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_gateway_pop"
-  },
-  {
-   "row": 1199,
-   "name": "alibabacloud_gateway_sls",
-   "title": "مكتبة alibabacloud_gateway_sls للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_gateway_sls"
-  },
-  {
-   "row": 1200,
-   "name": "alibabacloud_ram20150501",
-   "title": "مكتبة alibabacloud_ram20150501 للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_ram20150501"
-  },
-  {
-   "row": 1201,
-   "name": "alibabacloud_rds20140815",
-   "title": "مكتبة alibabacloud_rds20140815 للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_rds20140815"
-  },
-  {
-   "row": 1202,
-   "name": "alibabacloud_sts20150401",
-   "title": "مكتبة alibabacloud_sts20150401 للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_sts20150401"
-  },
-  {
-   "row": 1203,
-   "name": "alibabacloud_vpc20160428",
-   "title": "مكتبة alibabacloud_vpc20160428 للغة APL",
-   "repo": "AmmarBasha2011/apl-alibabacloud_vpc20160428"
+   "name": "aws_durable_execution_sdk_python_testing",
+   "repo": "AmmarBasha2011/apl-aws_durable_execution_sdk_python_testing",
+   "title": "مكتبة aws_durable_execution_sdk_python_testing للغة APL",
+   "row": 1206
   }
- ],
- "closed_from": "2026-12-25T01:44:57Z"
+ ]
 }
