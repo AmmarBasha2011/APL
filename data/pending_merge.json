@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T19:53:28Z",
+ "generated_at": "2026-12-25T19:54:16Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -19,6 +19,24 @@
    "repo": "AmmarBasha2011/apl-langchain_ibm",
    "title": "مكتبة langchain_ibm للغة APL",
    "row": 1252
+  },
+  {
+   "name": "langchain_neo4j",
+   "repo": "AmmarBasha2011/apl-langchain_neo4j",
+   "title": "مكتبة langchain_neo4j للغة APL",
+   "row": 1253
+  },
+  {
+   "name": "mypy_boto3_account",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_account",
+   "title": "مكتبة mypy_boto3_account للغة APL",
+   "row": 1254
+  },
+  {
+   "name": "mypy_boto3_apigatewaymanagementapi",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_apigatewaymanagementapi",
+   "title": "مكتبة mypy_boto3_apigatewaymanagementapi للغة APL",
+   "row": 1255
   }
  ]
 }
