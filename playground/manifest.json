@@ -164,6 +164,9 @@
       "path": "core/library_meta.py"
     },
     {
+      "path": "core/library_owner.py"
+    },
+    {
       "path": "core/library_permissions.py"
     },
     {
