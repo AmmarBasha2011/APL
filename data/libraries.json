@@ -45135,5 +45135,65 @@
     "name": "aws_cdk_aws_cognito_identitypool_alpha",
     "repo": "AmmarBasha2011/apl-aws_cdk_aws_cognito_identitypool_alpha",
     "title": "مكتبة aws_cdk_aws_cognito_identitypool_alpha للغة APL"
+  },
+  {
+    "name": "samtranslator",
+    "repo": "AmmarBasha2011/apl-samtranslator",
+    "title": "مكتبة samtranslator للغة APL"
+  },
+  {
+    "name": "awscli",
+    "repo": "AmmarBasha2011/apl-awscli",
+    "title": "مكتبة awscli للغة APL"
+  },
+  {
+    "name": "alibabacloud_actiontrail20200706",
+    "repo": "AmmarBasha2011/apl-alibabacloud_actiontrail20200706",
+    "title": "مكتبة alibabacloud_actiontrail20200706 للغة APL"
+  },
+  {
+    "name": "alibabacloud_adb20211201",
+    "repo": "AmmarBasha2011/apl-alibabacloud_adb20211201",
+    "title": "مكتبة alibabacloud_adb20211201 للغة APL"
+  },
+  {
+    "name": "alibabacloud_cs20151215",
+    "repo": "AmmarBasha2011/apl-alibabacloud_cs20151215",
+    "title": "مكتبة alibabacloud_cs20151215 للغة APL"
+  },
+  {
+    "name": "alibabacloud_ecs20140526",
+    "repo": "AmmarBasha2011/apl-alibabacloud_ecs20140526",
+    "title": "مكتبة alibabacloud_ecs20140526 للغة APL"
+  },
+  {
+    "name": "alibabacloud_gateway_pop",
+    "repo": "AmmarBasha2011/apl-alibabacloud_gateway_pop",
+    "title": "مكتبة alibabacloud_gateway_pop للغة APL"
+  },
+  {
+    "name": "alibabacloud_gateway_sls",
+    "repo": "AmmarBasha2011/apl-alibabacloud_gateway_sls",
+    "title": "مكتبة alibabacloud_gateway_sls للغة APL"
+  },
+  {
+    "name": "alibabacloud_ram20150501",
+    "repo": "AmmarBasha2011/apl-alibabacloud_ram20150501",
+    "title": "مكتبة alibabacloud_ram20150501 للغة APL"
+  },
+  {
+    "name": "alibabacloud_rds20140815",
+    "repo": "AmmarBasha2011/apl-alibabacloud_rds20140815",
+    "title": "مكتبة alibabacloud_rds20140815 للغة APL"
+  },
+  {
+    "name": "alibabacloud_sts20150401",
+    "repo": "AmmarBasha2011/apl-alibabacloud_sts20150401",
+    "title": "مكتبة alibabacloud_sts20150401 للغة APL"
+  },
+  {
+    "name": "alibabacloud_vpc20160428",
+    "repo": "AmmarBasha2011/apl-alibabacloud_vpc20160428",
+    "title": "مكتبة alibabacloud_vpc20160428 للغة APL"
   }
 ]
