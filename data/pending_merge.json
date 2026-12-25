@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T20:03:16Z",
+ "generated_at": "2026-12-25T20:04:04Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -91,6 +91,24 @@
    "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_agent_runtime",
    "title": "مكتبة mypy_boto3_bedrock_agent_runtime للغة APL",
    "row": 1264
+  },
+  {
+   "name": "ai_cli",
+   "repo": "AmmarBasha2011/apl-ai_cli",
+   "title": "مكتبة ai_cli للغة APL",
+   "row": 1265
+  },
+  {
+   "name": "pytest_gremlins",
+   "repo": "AmmarBasha2011/apl-pytest_gremlins",
+   "title": "مكتبة pytest_gremlins للغة APL",
+   "row": 1266
+  },
+  {
+   "name": "pytest_impacted",
+   "repo": "AmmarBasha2011/apl-pytest_impacted",
+   "title": "مكتبة pytest_impacted للغة APL",
+   "row": 1267
   }
  ]
 }
