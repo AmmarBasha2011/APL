@@ -13,14 +13,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from core.cli import _install_with_head_fallback, _pip_spec_head
 
-failures = 0
+FAILURES = []
 
 
 def check(name, got, want):
-    global failures
     ok = got == want
     print(("PASS  " if ok else "FAIL  ") + name + ("" if ok else "  got %r want %r" % (got, want)))
-    failures += 0 if ok else 1
+    if not ok:
+        FAILURES.append(name)
 
 
 class Result:
@@ -75,7 +75,7 @@ ok, _ = _install_with_head_fallback('numpy.char', run, say=lambda *a: None)
 check('both failing is a failure', ok, False)
 check('both were tried, in order', calls, ['numpy.char', 'numpy'])
 
-if failures:
-    print('%d check(s) failed' % failures)
+if FAILURES:
+    print('%d check(s) failed' % len(FAILURES))
     sys.exit(1)
 sys.exit(0)
