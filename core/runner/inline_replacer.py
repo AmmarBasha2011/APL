@@ -424,6 +424,13 @@ def _inline_replace(text: str) -> str:
 
     for ar, en in _KW_ALIASES.items():
         text = re.sub(rf"(?<!\w){ar}(?=\s*=(?!=))", en, text)
+    # الدالة المدمجة بالاسم، من غير أقواس: `مرتب(ق, مفتاح=طول)` — هنا `طول`
+    # قيمة بتتبعت، مش نداء، وكانت بتوصل بايثون بالعربي فتقول «متغير غير
+    # معروف». الكلمات دي محجوزة في اللغة، فمفيش متغير بنفس الاسم يتأثر.
+    _bare = "|".join(_INLINE_FUNCS)
+    text = re.sub(r"(?<![\w.])(" + _bare + r")(?!\s*\()",
+                  lambda m: _INLINE_FUNCS[m.group(1)], text)
+
     # حجج النداءات الشائعة: بتترجم بس بعد ( أو , عشان متغيّر بنفس الاسم يفضل سليم.
     for ar, en in _KW_ALIASES_CALL.items():
         text = re.sub(rf"(?<=[,(])(\s*){ar}(?=\s*=(?!=))",
