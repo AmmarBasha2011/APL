@@ -20,16 +20,26 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 failures = 0
 
-#: البيئة اللي البرنامج بيتشغّل فيها: أسماء معروفة بس، مش نسخة من بيئة الـCI.
-#: النسخة الكاملة كانت بتودّي أي توكن موجود في بيئة الـCI للبرنامج اللي تحت
-#: الاختبار، وخرج البرنامج بيتطبع في تقرير الفشل (CodeQL 2752). والأسماء دي
-#: مبنية على قراءة الكود اللي بيقرا البيئة، مش على اللي شكله آمن:
-#: `pathlib.Path.home()` على ويندوز بيقرا USERPROFILE (أو HOMEDRIVE+HOMEPATH)،
-#: و`core/homedir.py` بيجرّب نفس الأسماء دي كبدائل، و`tempfile` بيقرا TMPDIR على
-#: لينكس وTEMP/TMP على ويندوز. من غيرهم الطفل على ويندوز كان بيقع بـE113.
-CHILD_ENV = ('PATH', 'HOME', 'USERPROFILE', 'HOMEDRIVE', 'HOMEPATH',
-             'TMPDIR', 'TEMP', 'TMP', 'SYSTEMROOT',
-             'LANG', 'LC_ALL', 'PYTHONIOENCODING', 'PYTHONUTF8')
+#: البيئة اللي البرنامج بيتشغّل فيها: مبنية هنا بالكامل، مش منقولة من بيئة الـCI.
+#: النسخة الكاملة من البيئة كانت بتودّي أي توكن موجود فيها للبرنامج اللي تحت
+#: الاختبار، وخرج البرنامج بيتطبع في تقرير الفشل (CodeQL 2752). وحتى نسخة
+#: بأسماء مختارة فضلت تخلّي نفس المسار موجود، فمفيش قراءة لبيئة العملية هنا خالص.
+#: البيت اللي الطفل بيشوفه جوه مجلد الاختبار المؤقت، فالاختبار مستقل عن بيت
+#: الـrunner أصلًا: على ويندوز `pathlib.Path.home()` بيقرا USERPROFILE (أو
+#: HOMEDRIVE+HOMEPATH)، وعلى لينكس HOME، و`tempfile` بيقرا TMPDIR وTEMP/TMP.
+def child_env(work):
+    home = work / 'home'
+    home.mkdir(parents=True, exist_ok=True)
+    return {
+        'HOME': str(home),
+        'USERPROFILE': str(home),
+        'HOMEDRIVE': home.drive or '',
+        'HOMEPATH': str(home)[len(home.drive):] if home.drive else str(home),
+        'TMPDIR': str(work), 'TEMP': str(work), 'TMP': str(work),
+        'PATH': os.defpath,
+        'PYTHONIOENCODING': 'utf-8', 'PYTHONUTF8': '1',
+    }
+
 
 #: أي سلسلة طويلة من حروف/أرقام زي دي هي شكل توكن أو مفتاح، مش خرج عادي.
 _TOKEN_SHAPE = re.compile(r'[A-Za-z0-9_\-]{24,}')
@@ -50,8 +60,7 @@ def check(label, ok, detail=''):
 def run(work, name, source):
     path = work / f'{name}.apl'
     path.write_text(source, encoding='utf-8')
-    env = {name: os.environ[name] for name in CHILD_ENV if name in os.environ}
-    env.pop('APL_LANG', None)
+    env = child_env(work)
     result = subprocess.run([sys.executable, str(ROOT / 'apl.py'), str(path)],
                             capture_output=True, text=True, encoding='utf-8',
                             env=env, timeout=120)
