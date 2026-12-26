@@ -202,7 +202,7 @@ def print_help():
         "صحيح/نص/عشري/منطق   - int/str/float/bool",
         "قائمة/مجموعة/مصفوفة/قاموس - list/tuple/set/dict",
         "نطاق/طول            - range/len",
-        "عدد                  - enumerate",
+        "عدد(ق)               - enumerate   |   س.عدد(ش) - س.count(ش)",
         "ط/ه/تاو/لانهائي_موجب - pi/e/tau/inf",
         ".تقسيم/.أضف/.ضم     - .split/.append/.join",
         ".علوي/.سفلي/.تقليم  - .upper/.lower/.strip",
