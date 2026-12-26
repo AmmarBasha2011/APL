@@ -3,7 +3,7 @@ APL - Transpile Dispatch
 """
 
 import re
-from core.runner.patterns import _TYPE_NAMES
+from core.runner.patterns import _TYPE_NAMES, _CONSTANTS, _CONSTANT_PATTERN
 from core.runner.inline_replacer import _inline_replace, decorator_target, replace_bare_word
 
 # Arabic decorator names -> Python decorators
@@ -135,6 +135,15 @@ def _kw(line: str, kw: str) -> bool:
     return True
 
 
+def _signature_defaults(rest):
+    """الثوابت في توقيع الدالة: `ق=لا_شيء` و`@dataclass(order=صواب)`.
+
+    التوقيع بيتبني هنا مش في `_inline_replace`، فـ`لا_شيء` و`صواب` كانوا بيوصلوا
+    بايثون بالعربي ويرفعوا E009، وهم شغالين في أي تعبير عادي.
+    """
+    return _CONSTANT_PATTERN.sub(lambda m: _CONSTANTS[m.group(1)], rest)
+
+
 def transpile_line(line: str) -> str:
     """Translate a single line of APL code to Python"""
     global _IN_MATCH
@@ -260,7 +269,7 @@ def transpile_line(line: str) -> str:
             mapped = _DECORATOR_ALIASES.get(head, head)
             if mapped == head:
                 mapped = decorator_target(head) or head
-            return f"{indent}@{mapped}({tail.rstrip(')')})"
+            return f"{indent}@{mapped}({_signature_defaults(tail.rstrip(')'))})"
         _lib_dec = decorator_target(name)
         if _lib_dec:
             return f"{indent}@{_lib_dec}"
@@ -306,7 +315,7 @@ def transpile_line(line: str) -> str:
         for arabic_type, english_type in _TYPE_NAMES.items():
             rest = re.sub(rf':\s*{arabic_type}(?=[^\w])', f': {english_type}', rest)
             rest = re.sub(rf'->\s*{arabic_type}(?=[^\w])', f'-> {english_type}', rest)
-        return f"{indent}async def {rest}"
+        return f"{indent}async def {_signature_defaults(rest)}"
     if ((stripped.startswith("دالة_") or stripped.startswith("_apl_udf_دالة_"))
             and "(" in stripped) or stripped.startswith("دالة ") \
             or (stripped.startswith("دالة(") and False):
@@ -332,7 +341,7 @@ def transpile_line(line: str) -> str:
         for arabic_type, english_type in _TYPE_NAMES.items():
             rest = re.sub(rf':\s*{arabic_type}(?=[^\w])', f': {english_type}', rest)
             rest = re.sub(rf'->\s*{arabic_type}(?=[^\w])', f'-> {english_type}', rest)
-        return f"{indent}def {rest}"
+        return f"{indent}def {_signature_defaults(rest)}"
     if stripped.startswith("ارجع"):
         rest = stripped[4:].strip()
         return f"{indent}return {_inline_replace(rest)}" if rest else f"{indent}return"
