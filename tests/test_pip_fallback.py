@@ -60,7 +60,7 @@ ok, _ = _install_with_head_fallback('numpy.char', run, owner='numpy_char', say=l
 check('order is full name then head', calls, ['numpy.char', 'numpy'])
 check('the fallback still installs the library', ok, True)
 check('the fallback is announced',
-      bool(len(lines) == 1 and 'numpy.char' in lines[0] and 'numpy' in lines[0]), True)
+      len(lines) == 1 and 'numpy.char' in lines[0] and 'numpy' in lines[0], True)
 check('the fallback names the library', bool(lines) and 'numpy_char' in lines[0], True)
 
 # A plain name that fails is not retried at all: there is nothing to retry to.
@@ -75,4 +75,7 @@ ok, _ = _install_with_head_fallback('numpy.char', run, say=lambda *a: None)
 check('both failing is a failure', ok, False)
 check('both were tried, in order', calls, ['numpy.char', 'numpy'])
 
-sys.exit(1 if failures else 0)
+if failures:
+    print('%d check(s) failed' % failures)
+    sys.exit(1)
+sys.exit(0)
