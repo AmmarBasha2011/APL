@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T03:20:30Z",
+ "generated_at": "2026-12-26T03:21:15Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -19,6 +19,24 @@
    "repo": "AmmarBasha2011/apl-autoapi",
    "title": "مكتبة autoapi للغة APL",
    "row": 1306
+  },
+  {
+   "name": "sphinx_automodapi",
+   "repo": "AmmarBasha2011/apl-sphinx_automodapi",
+   "title": "مكتبة sphinx_automodapi للغة APL",
+   "row": 1307
+  },
+  {
+   "name": "sphinx_gallery",
+   "repo": "AmmarBasha2011/apl-sphinx_gallery",
+   "title": "مكتبة sphinx_gallery للغة APL",
+   "row": 1308
+  },
+  {
+   "name": "sphinxawesome_theme",
+   "repo": "AmmarBasha2011/apl-sphinxawesome_theme",
+   "title": "مكتبة sphinxawesome_theme للغة APL",
+   "row": 1309
   }
  ]
 }
