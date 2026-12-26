@@ -45547,5 +45547,20 @@
     "name": "sphinx_sitemap",
     "repo": "AmmarBasha2011/apl-sphinx_sitemap",
     "title": "مكتبة sphinx_sitemap للغة APL"
+  },
+  {
+    "name": "ssb_jordbruk_fagfunksjoner",
+    "repo": "AmmarBasha2011/apl-ssb_jordbruk_fagfunksjoner",
+    "title": "مكتبة ssb_jordbruk_fagfunksjoner للغة APL"
+  },
+  {
+    "name": "vulpai",
+    "repo": "AmmarBasha2011/apl-vulpai",
+    "title": "مكتبة vulpai للغة APL"
+  },
+  {
+    "name": "zipline",
+    "repo": "AmmarBasha2011/apl-zipline",
+    "title": "مكتبة zipline للغة APL"
   }
 ]
