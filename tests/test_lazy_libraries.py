@@ -14,7 +14,9 @@ pin the behaviour:
 """
 from __future__ import annotations
 
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,6 +25,18 @@ sys.path.insert(0, str(ROOT))
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
         _stream.reconfigure(encoding="utf-8", errors="replace")
+
+# مكتبتين وهميتين في مجلد مؤقت: الاختبار بيقيس التحميل الكسول نفسه، مش حالة
+# الصندوق. قبل كده كان بيفترض إن فيه مكتبات مسطّبة على الجهاز، فوقع على
+# الـrunners (مفيش ولا مكتبة عليها) أول ما بقى بيتشغل في CI.
+FAKE_LIBRARIES = Path(tempfile.mkdtemp(prefix="apl-lazy-libs-"))
+for _name in ("alpha", "beta"):
+    (FAKE_LIBRARIES / f"{_name}_funcs.py").write_text(
+        f'"""مكتبة وهمية للاختبار: {_name}."""\n'
+        f'{_name.upper()}_FUNCS = {{}}\n'
+        f'{_name.upper()}_SUBSTITUTE = {{}}\n',
+        encoding="utf-8")
+os.environ["APL_LIBRARIES"] = str(FAKE_LIBRARIES)
 
 FAILURES = []
 
@@ -34,10 +48,11 @@ def check(name, ok, detail=""):
 
 
 from core.libraries import lazy
-from core.libraries.registry import ENTRIES
+from core.libraries import registry
 from core.runner import inline_replacer
 
-installed = [entry["name"] for entry in ENTRIES]
+registry.refresh()
+installed = [entry["name"] for entry in registry.ENTRIES]
 check("فيه مكتبات مسطّبة على الصندوق", len(installed) > 0, len(installed))
 
 loaded_at_import = set(lazy.loaded_modules())
