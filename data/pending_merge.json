@@ -1,168 +1,170 @@
 {
- "generated_at": "2026-12-26T01:53:43Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-26T02:49:18Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1277,
    "name": "mypy_boto3_cloudtrail",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_cloudtrail",
    "title": "مكتبة mypy_boto3_cloudtrail للغة APL",
-   "row": 1277
+   "repo": "AmmarBasha2011/apl-mypy_boto3_cloudtrail"
   },
   {
+   "row": 1278,
    "name": "mypy_boto3_codeartifact",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_codeartifact",
    "title": "مكتبة mypy_boto3_codeartifact للغة APL",
-   "row": 1278
+   "repo": "AmmarBasha2011/apl-mypy_boto3_codeartifact"
   },
   {
+   "row": 1279,
    "name": "mypy_boto3_codepipeline",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_codepipeline",
    "title": "مكتبة mypy_boto3_codepipeline للغة APL",
-   "row": 1279
+   "repo": "AmmarBasha2011/apl-mypy_boto3_codepipeline"
   },
   {
+   "row": 1280,
    "name": "pifunc",
-   "repo": "AmmarBasha2011/apl-pifunc",
    "title": "مكتبة pifunc للغة APL",
-   "row": 1280
+   "repo": "AmmarBasha2011/apl-pifunc"
   },
   {
+   "row": 1281,
    "name": "pytest_mysql",
-   "repo": "AmmarBasha2011/apl-pytest_mysql",
    "title": "مكتبة pytest_mysql للغة APL",
-   "row": 1281
+   "repo": "AmmarBasha2011/apl-pytest_mysql"
   },
   {
+   "row": 1282,
    "name": "pytest_opentelemetry",
-   "repo": "AmmarBasha2011/apl-pytest_opentelemetry",
    "title": "مكتبة pytest_opentelemetry للغة APL",
-   "row": 1282
+   "repo": "AmmarBasha2011/apl-pytest_opentelemetry"
   },
   {
+   "row": 1283,
    "name": "pytest_playwright_asyncio",
-   "repo": "AmmarBasha2011/apl-pytest_playwright_asyncio",
    "title": "مكتبة pytest_playwright_asyncio للغة APL",
-   "row": 1283
+   "repo": "AmmarBasha2011/apl-pytest_playwright_asyncio"
   },
   {
+   "row": 1284,
    "name": "recoma",
-   "repo": "AmmarBasha2011/apl-recoma",
    "title": "مكتبة recoma للغة APL",
-   "row": 1284
+   "repo": "AmmarBasha2011/apl-recoma"
   },
   {
+   "row": 1285,
    "name": "recommenders",
-   "repo": "AmmarBasha2011/apl-recommenders",
    "title": "مكتبة recommenders للغة APL",
-   "row": 1285
+   "repo": "AmmarBasha2011/apl-recommenders"
   },
   {
+   "row": 1286,
    "name": "agentdojo_core",
-   "repo": "AmmarBasha2011/apl-agentdojo_core",
    "title": "مكتبة agentdojo_core للغة APL",
-   "row": 1286
+   "repo": "AmmarBasha2011/apl-agentdojo_core"
   },
   {
+   "row": 1287,
    "name": "dynamodblock",
-   "repo": "AmmarBasha2011/apl-dynamodblock",
    "title": "مكتبة dynamodblock للغة APL",
-   "row": 1287
+   "repo": "AmmarBasha2011/apl-dynamodblock"
   },
   {
+   "row": 1288,
    "name": "homestock",
-   "repo": "AmmarBasha2011/apl-homestock",
    "title": "مكتبة homestock للغة APL",
-   "row": 1288
+   "repo": "AmmarBasha2011/apl-homestock"
   },
   {
+   "row": 1289,
    "name": "litests",
-   "repo": "AmmarBasha2011/apl-litests",
    "title": "مكتبة litests للغة APL",
-   "row": 1289
+   "repo": "AmmarBasha2011/apl-litests"
   },
   {
+   "row": 1290,
    "name": "multicloud_storage",
-   "repo": "AmmarBasha2011/apl-multicloud_storage",
    "title": "مكتبة multicloud_storage للغة APL",
-   "row": 1290
+   "repo": "AmmarBasha2011/apl-multicloud_storage"
   },
   {
+   "row": 1291,
    "name": "mypy_boto3_cognito_idp",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_cognito_idp",
    "title": "مكتبة mypy_boto3_cognito_idp للغة APL",
-   "row": 1291
+   "repo": "AmmarBasha2011/apl-mypy_boto3_cognito_idp"
   },
   {
+   "row": 1292,
    "name": "mypy_boto3_compute_optimizer",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_compute_optimizer",
    "title": "مكتبة mypy_boto3_compute_optimizer للغة APL",
-   "row": 1292
+   "repo": "AmmarBasha2011/apl-mypy_boto3_compute_optimizer"
   },
   {
+   "row": 1293,
    "name": "mypy_boto3_config",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_config",
    "title": "مكتبة mypy_boto3_config للغة APL",
-   "row": 1293
+   "repo": "AmmarBasha2011/apl-mypy_boto3_config"
   },
   {
+   "row": 1294,
    "name": "pytest_print",
-   "repo": "AmmarBasha2011/apl-pytest_print",
    "title": "مكتبة pytest_print للغة APL",
-   "row": 1294
+   "repo": "AmmarBasha2011/apl-pytest_print"
   },
   {
+   "row": 1295,
    "name": "gpu_cluster_monitor",
-   "repo": "AmmarBasha2011/apl-gpu_cluster_monitor",
    "title": "مكتبة gpu_cluster_monitor للغة APL",
-   "row": 1295
+   "repo": "AmmarBasha2011/apl-gpu_cluster_monitor"
   },
   {
+   "row": 1296,
    "name": "mypy_boto3_connect",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_connect",
    "title": "مكتبة mypy_boto3_connect للغة APL",
-   "row": 1296
+   "repo": "AmmarBasha2011/apl-mypy_boto3_connect"
   },
   {
+   "row": 1297,
    "name": "mypy_boto3_dataexchange",
-   "repo": "AmmarBasha2011/apl-mypy_boto3_dataexchange",
    "title": "مكتبة mypy_boto3_dataexchange للغة APL",
-   "row": 1297
+   "repo": "AmmarBasha2011/apl-mypy_boto3_dataexchange"
   },
   {
+   "row": 1298,
    "name": "pytest_redis",
-   "repo": "AmmarBasha2011/apl-pytest_redis",
    "title": "مكتبة pytest_redis للغة APL",
-   "row": 1298
+   "repo": "AmmarBasha2011/apl-pytest_redis"
   },
   {
+   "row": 1299,
    "name": "pytest_reportportal",
-   "repo": "AmmarBasha2011/apl-pytest_reportportal",
    "title": "مكتبة pytest_reportportal للغة APL",
-   "row": 1299
+   "repo": "AmmarBasha2011/apl-pytest_reportportal"
   },
   {
+   "row": 1300,
    "name": "pytest_test_categories",
-   "repo": "AmmarBasha2011/apl-pytest_test_categories",
    "title": "مكتبة pytest_test_categories للغة APL",
-   "row": 1300
+   "repo": "AmmarBasha2011/apl-pytest_test_categories"
   },
   {
+   "row": 1301,
    "name": "repo_reasoner",
-   "repo": "AmmarBasha2011/apl-repo_reasoner",
    "title": "مكتبة repo_reasoner للغة APL",
-   "row": 1301
+   "repo": "AmmarBasha2011/apl-repo_reasoner"
   },
   {
+   "row": 1302,
    "name": "setuptools_odoo",
-   "repo": "AmmarBasha2011/apl-setuptools_odoo",
    "title": "مكتبة setuptools_odoo للغة APL",
-   "row": 1302
+   "repo": "AmmarBasha2011/apl-setuptools_odoo"
   },
   {
+   "row": 1303,
    "name": "simple_prompts_mcp",
-   "repo": "AmmarBasha2011/apl-simple_prompts_mcp",
    "title": "مكتبة simple_prompts_mcp للغة APL",
-   "row": 1303
+   "repo": "AmmarBasha2011/apl-simple_prompts_mcp"
   }
- ]
+ ],
+ "closed_from": "2026-12-26T01:53:43Z"
 }
