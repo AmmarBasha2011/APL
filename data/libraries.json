@@ -45535,5 +45535,140 @@
     "name": "qwen_payslip_processor",
     "repo": "AmmarBasha2011/apl-qwen_payslip_processor",
     "title": "مكتبة qwen_payslip_processor للغة APL"
+  },
+  {
+    "name": "mypy_boto3_cloudtrail",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_cloudtrail",
+    "title": "مكتبة mypy_boto3_cloudtrail للغة APL"
+  },
+  {
+    "name": "mypy_boto3_codeartifact",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_codeartifact",
+    "title": "مكتبة mypy_boto3_codeartifact للغة APL"
+  },
+  {
+    "name": "mypy_boto3_codepipeline",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_codepipeline",
+    "title": "مكتبة mypy_boto3_codepipeline للغة APL"
+  },
+  {
+    "name": "pifunc",
+    "repo": "AmmarBasha2011/apl-pifunc",
+    "title": "مكتبة pifunc للغة APL"
+  },
+  {
+    "name": "pytest_mysql",
+    "repo": "AmmarBasha2011/apl-pytest_mysql",
+    "title": "مكتبة pytest_mysql للغة APL"
+  },
+  {
+    "name": "pytest_opentelemetry",
+    "repo": "AmmarBasha2011/apl-pytest_opentelemetry",
+    "title": "مكتبة pytest_opentelemetry للغة APL"
+  },
+  {
+    "name": "pytest_playwright_asyncio",
+    "repo": "AmmarBasha2011/apl-pytest_playwright_asyncio",
+    "title": "مكتبة pytest_playwright_asyncio للغة APL"
+  },
+  {
+    "name": "recoma",
+    "repo": "AmmarBasha2011/apl-recoma",
+    "title": "مكتبة recoma للغة APL"
+  },
+  {
+    "name": "recommenders",
+    "repo": "AmmarBasha2011/apl-recommenders",
+    "title": "مكتبة recommenders للغة APL"
+  },
+  {
+    "name": "agentdojo_core",
+    "repo": "AmmarBasha2011/apl-agentdojo_core",
+    "title": "مكتبة agentdojo_core للغة APL"
+  },
+  {
+    "name": "dynamodblock",
+    "repo": "AmmarBasha2011/apl-dynamodblock",
+    "title": "مكتبة dynamodblock للغة APL"
+  },
+  {
+    "name": "homestock",
+    "repo": "AmmarBasha2011/apl-homestock",
+    "title": "مكتبة homestock للغة APL"
+  },
+  {
+    "name": "litests",
+    "repo": "AmmarBasha2011/apl-litests",
+    "title": "مكتبة litests للغة APL"
+  },
+  {
+    "name": "multicloud_storage",
+    "repo": "AmmarBasha2011/apl-multicloud_storage",
+    "title": "مكتبة multicloud_storage للغة APL"
+  },
+  {
+    "name": "mypy_boto3_cognito_idp",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_cognito_idp",
+    "title": "مكتبة mypy_boto3_cognito_idp للغة APL"
+  },
+  {
+    "name": "mypy_boto3_compute_optimizer",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_compute_optimizer",
+    "title": "مكتبة mypy_boto3_compute_optimizer للغة APL"
+  },
+  {
+    "name": "mypy_boto3_config",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_config",
+    "title": "مكتبة mypy_boto3_config للغة APL"
+  },
+  {
+    "name": "pytest_print",
+    "repo": "AmmarBasha2011/apl-pytest_print",
+    "title": "مكتبة pytest_print للغة APL"
+  },
+  {
+    "name": "gpu_cluster_monitor",
+    "repo": "AmmarBasha2011/apl-gpu_cluster_monitor",
+    "title": "مكتبة gpu_cluster_monitor للغة APL"
+  },
+  {
+    "name": "mypy_boto3_connect",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_connect",
+    "title": "مكتبة mypy_boto3_connect للغة APL"
+  },
+  {
+    "name": "mypy_boto3_dataexchange",
+    "repo": "AmmarBasha2011/apl-mypy_boto3_dataexchange",
+    "title": "مكتبة mypy_boto3_dataexchange للغة APL"
+  },
+  {
+    "name": "pytest_redis",
+    "repo": "AmmarBasha2011/apl-pytest_redis",
+    "title": "مكتبة pytest_redis للغة APL"
+  },
+  {
+    "name": "pytest_reportportal",
+    "repo": "AmmarBasha2011/apl-pytest_reportportal",
+    "title": "مكتبة pytest_reportportal للغة APL"
+  },
+  {
+    "name": "pytest_test_categories",
+    "repo": "AmmarBasha2011/apl-pytest_test_categories",
+    "title": "مكتبة pytest_test_categories للغة APL"
+  },
+  {
+    "name": "repo_reasoner",
+    "repo": "AmmarBasha2011/apl-repo_reasoner",
+    "title": "مكتبة repo_reasoner للغة APL"
+  },
+  {
+    "name": "setuptools_odoo",
+    "repo": "AmmarBasha2011/apl-setuptools_odoo",
+    "title": "مكتبة setuptools_odoo للغة APL"
+  },
+  {
+    "name": "simple_prompts_mcp",
+    "repo": "AmmarBasha2011/apl-simple_prompts_mcp",
+    "title": "مكتبة simple_prompts_mcp للغة APL"
   }
 ]
