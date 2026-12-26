@@ -57,23 +57,44 @@ def run_case(program: Path) -> tuple[bool, str]:
     return False, f"exit={proc.returncode}\n--- expected ---\n{expected}\n--- got ---\n{out}\n--- stderr ---\n{clean(proc.stderr)}"
 
 
-def registry_extras() -> list[tuple[str, str]]:
-    """(label, script) for every extra test, one registry file each.
+#: اختبارات مش بتتاخد بالـglob، وسبب استثنائها مكتوب جنبها. القائمة دي
+#: استثناءات معلنة، مش الإفتراضي: أي `tests/test_*.py` بيتشغل من غير تسجيل.
+SKIP: dict[str, str] = {}
 
-    `tests/registry/<script stem>.txt` holds that test's label, and the script
-    is the same name with `.py`. Sorted by name so the run order is stable.
+
+def registry_labels() -> dict[str, str]:
+    """{script: label} من tests/registry/<script stem>.txt.
+
+    السجل بيدّي الاختبار اسمه العربي في التقرير، ومش بيحدد مين بيتشغل.
     """
     folder = Path(__file__).resolve().parent / "registry"
+    labels: dict[str, str] = {}
     if not folder.is_dir():
-        return []
-    pairs = []
+        return labels
     for entry in sorted(folder.glob("*.txt")):
         try:
             lines = entry.read_text(encoding="utf-8").strip().splitlines()
             label = lines[0].strip() if lines else ""
         except OSError:
             label = ""
-        pairs.append((label or entry.stem, entry.stem + ".py"))
+        labels[entry.stem + ".py"] = label or entry.stem
+    return labels
+
+
+def test_scripts() -> list[tuple[str, str]]:
+    """(label, script) لكل tests/test_*.py، مرتّب بالاسم.
+
+    الـglob هو الإفتراضي عن قصد: سكربت اسمه run_tests بيسيب اختبارات برّه
+    معناها إن اللي بيجرّب محليًا بيشوف أخضر ويطلع على CI أحمر. السجل في
+    tests/registry/ بيدّي الاسم بس، وSKIP فوق بيستثني اللي ليه سبب.
+    """
+    here = Path(__file__).resolve().parent
+    labels = registry_labels()
+    pairs = []
+    for path in sorted(here.glob("test_*.py")):
+        if path.name in SKIP:
+            continue
+        pairs.append((labels.get(path.name, path.stem), path.name))
     return pairs
 
 
@@ -98,11 +119,11 @@ def main(argv: list[str]) -> int:
     print()
     print(f"{len(programs) - failures}/{len(programs)} passed")
 
-    # Parts of the project are checked by their own scripts. Each one is
-    # registered by a small file in tests/registry/, so adding a test never
-    # edits a shared list (two features adding tests at once used to conflict
-    # here on every rebase).
-    for label, script in registry_extras():
+    # Parts of the project are checked by their own scripts. Every
+    # tests/test_*.py runs here, so `python tests/run_tests.py` means the whole
+    # suite; the registry only names a test in the report, and adding a test
+    # still never edits a shared list.
+    for label, script in test_scripts():
         path = Path(__file__).resolve().parent / script
         if not path.is_file():
             print(f"FAIL  {label}  (tests/registry/{path.stem}.txt names a missing {script})")
