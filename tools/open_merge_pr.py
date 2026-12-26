@@ -52,6 +52,39 @@ def parse_iso(s):
     return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
 
 
+def catalog_rows(rev):
+    """How many rows data/libraries.json holds at a revision, or None when it cannot be read."""
+    try:
+        return len(json.loads(sh('git', 'show', '%s:%s' % (rev, CATALOG))))
+    except Exception:
+        return None
+
+
+def last_adding_merge():
+    """The newest commit that ADDED rows to the catalog, with the counts either side.
+
+    Why not the last commit of any kind (main, 26 Dec): #872 removed two rows and added none, and
+    this guard then refused a pending file that was exactly right - a removal cannot leave the file
+    short of rows, so it cannot hide a flip. Only a merge that added rows can. The age that decides
+    "is a merge due" is still measured from the last merge of any kind, because a merge just landed.
+    """
+    lines = sh('git', 'log', '-n', '12', '--format=%H %cI', 'origin/main', '--',
+               CATALOG).strip().splitlines()
+    for line in lines:
+        parts = line.split()
+        if len(parts) != 2:
+            continue
+        sha, when = parts
+        now_rows, before_rows = catalog_rows(sha), catalog_rows(sha + '^')
+        if now_rows is None or before_rows is None:
+            continue
+        if now_rows > before_rows:
+            return parse_iso(when), now_rows, before_rows
+    if lines:
+        return parse_iso(lines[0].split()[1]), None, None
+    raise RuntimeError('no commit touches %s' % CATALOG)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--due-hours', type=float, default=3.0)
@@ -61,6 +94,7 @@ def main():
 
     try:
         merged = parse_iso(sh('git', 'log', '-1', '--format=%cI', 'origin/main', '--', CATALOG))
+        added_at, rows_now, rows_before = last_adding_merge()
         now = parse_iso(a.now) if a.now else dt.datetime.now(dt.timezone.utc)
         age = (now - merged).total_seconds() / 3600.0
         if age < a.due_hours:
@@ -94,12 +128,12 @@ def main():
     # Only a file that still has work in it can hide work: if it was written before the last
     # merge, a flip since then would be missing from it. With nothing left in it there is
     # nothing to hide, and refusing there would raise an alarm after every merge.
-    if generated <= merged:
-        print('CANNOT TELL: %s was written %s, before the last merge at %s, and still lists %d '
-              'row(s) the catalog lacks. A flip since then would be missing from it, so opening '
-              'now could ship a merge that skips rows.'
+    if generated <= added_at:
+        print('CANNOT TELL: %s was written %s, before the last merge that added rows at %s '
+              '(%s -> %s rows), and still lists %d row(s) the catalog lacks. A flip since then '
+              'would be missing from it, so opening now could ship a merge that skips rows.'
               % (PENDING, generated.strftime('%Y-%m-%dT%H:%M:%SZ'),
-                 merged.strftime('%Y-%m-%dT%H:%M:%SZ'), len(rows)))
+                 added_at.strftime('%Y-%m-%dT%H:%M:%SZ'), rows_before, rows_now, len(rows)))
         return 2
 
     # One catalog batch PR at a time (main, 22 Dec). On 22 Dec two PRs carried the same eleven
