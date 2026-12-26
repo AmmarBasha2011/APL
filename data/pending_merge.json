@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T00:20:09Z",
+ "generated_at": "2026-12-26T01:49:59Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -109,6 +109,24 @@
    "repo": "AmmarBasha2011/apl-pytest_print",
    "title": "مكتبة pytest_print للغة APL",
    "row": 1294
+  },
+  {
+   "name": "gpu_cluster_monitor",
+   "repo": "AmmarBasha2011/apl-gpu_cluster_monitor",
+   "title": "مكتبة gpu_cluster_monitor للغة APL",
+   "row": 1295
+  },
+  {
+   "name": "mypy_boto3_connect",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_connect",
+   "title": "مكتبة mypy_boto3_connect للغة APL",
+   "row": 1296
+  },
+  {
+   "name": "mypy_boto3_dataexchange",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_dataexchange",
+   "title": "مكتبة mypy_boto3_dataexchange للغة APL",
+   "row": 1297
   }
  ]
 }
