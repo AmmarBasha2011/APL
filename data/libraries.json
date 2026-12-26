@@ -45522,5 +45522,10 @@
     "name": "sphinx_needs",
     "repo": "AmmarBasha2011/apl-sphinx_needs",
     "title": "مكتبة sphinx_needs للغة APL"
+  },
+  {
+    "name": "setuptools_odoo",
+    "repo": "AmmarBasha2011/apl-setuptools_odoo",
+    "title": "مكتبة setuptools_odoo للغة APL"
   }
 ]
