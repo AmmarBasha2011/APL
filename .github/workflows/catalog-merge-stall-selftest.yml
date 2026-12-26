@@ -1,0 +1,32 @@
+name: Catalog merge stall selftest
+
+# Proves the catalog merge-stall alarm still fires, without faking a defect on main.
+#
+# `watch` in catalog-merge-stall.yml goes red only for a real defect. The proof that it
+# still catches one lives here, under its own check name, and is green when the alarm's
+# logic is intact: rows waiting plus an old catalog is a defect, nothing waiting plus an
+# old catalog is healthy, and an unreadable pending set is a cannot-tell.
+#
+# Manual only (main, 27 Dec): this must never run on a push or a schedule, because a run
+# here that is red would mean the alarm is broken, not that the catalog is behind.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-merge-stall-selftest
+  cancel-in-progress: false
+
+jobs:
+  watch-selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: prove the alarm still fires
+        run: python3 tools/selftest_merge_stall.py
