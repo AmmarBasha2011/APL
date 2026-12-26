@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """A merge that should have fired and did not is a defect.
 
-The catalog lane's own rule: a merge is due 3 h after the last commit touching
-data/libraries.json, and a catalog that has not moved for 4 h is a stall. This runs on
-APL's scheduler, which demonstrably fires, and reads the catalog state instead of living
-in the repository it watches.
+This runs on APL's scheduler and reads the catalog state instead of living in the
+repository it watches.
 
-  late fire   rows are waiting and the merge came due 3 h ago with nothing opened
+  late fire   rows are waiting and the merge came due 10 h ago with nothing opened
   sat         a merge-* branch has been ahead of main for more than 1 h
-  stall       rows are waiting and the catalog has not moved for 4 h
+  stall       rows are waiting and the catalog has not moved for 16 h
+
+The lines are 10 h and 16 h because GitHub throttles the cron: this workflow asks for every
+30 minutes and actually runs about four times a day, so the real detection window is 10-16 h
+(main, 27 Dec). The merge itself is due at 3 h and is driven by the pool lane; this is the
+safety net that catches it when the lane is stuck, not the mechanism that lands it.
 
 Rows waiting come from data/pending_merge.json (the flip's own pending set). With nothing
 waiting there is nothing to merge, so an old catalog is healthy, not late: the age lines
@@ -61,9 +64,11 @@ def pending_rows(ref, path):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--due-hours', type=float, default=3.0)
-    p.add_argument('--stall-hours', type=float, default=4.0)
+    p.add_argument('--due-hours', type=float, default=10.0)
+    p.add_argument('--stall-hours', type=float, default=16.0)
     p.add_argument('--sit-hours', type=float, default=1.0)
+    p.add_argument('--schedule-hours', type=float, default=6.0,
+                   help='worst-case gap to the next scheduled run, printed with the status')
     p.add_argument('--now', default=None)
     p.add_argument('--pending-file', default='data/pending_merge.json')
     p.add_argument('--pending-count', type=int, default=None,
@@ -96,10 +101,11 @@ def main():
 
     age = (now - merged).total_seconds() / 3600.0
     sat = (now - open_branches[0][0]).total_seconds() / 3600.0 if open_branches else None
-    print('catalog %d rows | merge age %.1f h (last %s) | open merge branches %d%s | rows waiting %d'
+    print('catalog %d rows | merge age %.1f h (last %s) | open merge branches %d%s | rows waiting %d | '
+          'next scheduled ~%.0f h (GitHub throttles the cron: detection window %.0f-%.0f h)'
           % (main_rows, age, merged.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
              len(open_branches), '' if sat is None else ' (oldest %.1f h: %s)' % (sat, open_branches[0][1]),
-             pending))
+             pending, a.schedule_hours, a.due_hours, a.stall_hours))
 
     if sat is not None and sat >= a.sit_hours:
         print('DEFECT opened and sat: %s has been ahead of main for %.1f h, past the %.0f h line. '

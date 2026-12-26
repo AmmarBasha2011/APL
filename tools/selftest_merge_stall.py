@@ -6,8 +6,8 @@ runs tools/check_merge_stall.py against a clock and a pending count it chooses, 
 asserts the verdict it is supposed to reach. Green here means the alarm's logic is intact;
 red here means the alarm is broken, and the watch would miss a real stall.
 
-  rows waiting + past the due line  -> defect (late fire)
-  rows waiting + past the stall line -> defect (stall)
+  rows waiting + past the due line (10 h)   -> defect (late fire)
+  rows waiting + past the stall line (16 h) -> defect (stall)
   nothing waiting + old catalog     -> healthy
   pending set unreadable            -> cannot tell
 
@@ -40,10 +40,10 @@ def run(now, pending=None, pending_file=None):
 def main():
     merged = merged_at()
     cases = [
-        ('late fire', merged + dt.timedelta(hours=3.5), 5, None, 1, 'late fire'),
-        ('stall', merged + dt.timedelta(hours=5), 5, None, 1, 'stall'),
-        ('nothing waiting', merged + dt.timedelta(hours=6), 0, None, 0, 'nothing waiting'),
-        ('cannot tell', merged + dt.timedelta(hours=6), None, 'data/no_such_pending.json', 2, 'CANNOT TELL'),
+        ('late fire', merged + dt.timedelta(hours=10.5), 5, None, 1, 'late fire'),
+        ('stall', merged + dt.timedelta(hours=16.5), 5, None, 1, 'stall'),
+        ('nothing waiting', merged + dt.timedelta(hours=20), 0, None, 0, 'nothing waiting'),
+        ('cannot tell', merged + dt.timedelta(hours=20), None, 'data/no_such_pending.json', 2, 'CANNOT TELL'),
     ]
     bad = 0
     for name, now, pending, pending_file, want_code, want_text in cases:

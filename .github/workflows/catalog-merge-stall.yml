@@ -4,9 +4,13 @@ name: Catalog merge stall
 # waiting for someone's read to notice hours later. This runs on APL's scheduler because
 # APL's scheduled workflows demonstrably fire, and it reads the catalog state rather than
 # living in the repository it watches.
-#   late fire   rows waiting and the merge came due 3 h ago with nothing opened
+#   late fire   rows waiting and the merge came due 10 h ago with nothing opened
 #   sat         a merge-* branch ahead of main for more than 1 h
-#   stall       rows waiting and the catalog has not moved for 4 h
+#   stall       rows waiting and the catalog has not moved for 16 h
+# The lines are 10 h and 16 h because GitHub throttles this cron: it asks for every 30
+# minutes and actually runs about four times a day, so the real detection window is 10-16 h
+# (main, 27 Dec). The merge is due at 3 h and is the pool lane's job; this is the net that
+# catches a stuck lane, not the mechanism that lands the merge.
 # Rows waiting come from data/pending_merge.json, the flip's own pending set: with nothing
 # waiting there is nothing to merge, so an old catalog is healthy rather than late
 # (main, 27 Dec). A pending set that cannot be read is a cannot-tell, never a quiet pass.
