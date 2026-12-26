@@ -5,10 +5,11 @@ name: الأمثلة
 on:
   push:
     branches: [main]
-  # على الـPR كمان: الكسر اللي دخل main في 2026-12-26 (#869) كان بيتوقف عند الـPR نفسه
-      pull_request:
-          branches: [main]
-          schedule:
+  # على الـPR كمان: الكسر اللي دخل main في 2026-12-26 (#869) كان بيتوقف عند الـPR
+  # نفسه لو الفحص ده كان شغال عليه. على main كان بيمسكه بعد الدمج، وحدش ببيبص عليه.
+  pull_request:
+    branches: [main]
+  schedule:
     - cron: "0 3 * * 1"
   workflow_dispatch:
 
