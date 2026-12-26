@@ -29,10 +29,15 @@ def split_checks(runs, exempt, passing):
 def sh(c, t=110):
     r = subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t, cwd=A); return (r.stdout + r.stderr).replace(T, '***')  # nosec B602
 
-def shrc(c, t=110):
+def shrc(argv, t=110):
     """Like sh(), but the caller gets the exit code: a step that fails and a step that never
-    ran must not look the same from outside (26 Dec)."""
-    r = subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t, cwd=A)  # nosec B602
+    ran must not look the same from outside (26 Dec).
+
+    No shell: the generators are a fixed argv, so there is no command string for anything to be
+    injected into. The first version of this copied sh() and kept shell=True, and Bearer put a
+    real "unsanitized user input in OS command" alert on that line on PR #893 - the fix is to not
+    have a shell, not to suppress the finding."""
+    r = subprocess.run(argv, capture_output=True, text=True, timeout=t, cwd=A)  # nosec B603
     return r.returncode, (r.stdout + r.stderr).replace(T, '***')
 def api(path, method='GET', data=None):
     req = urllib.request.Request('https://api.github.com/repos/AmmarBasha2011/APL' + path, method=method,
@@ -86,7 +91,7 @@ if sys.argv[1] == 'open':
     # defects, both recorded here rather than in a note: (1) a failing generator passed,
     # (2) a generated file looked merely "not updated". Print the last 40 lines and exit.
     for f in ('build_doc_facts', 'refresh_library_words', 'build_grammar', 'check_libraries', 'build_playground'):
-        rc, out = shrc(f'python3 tools/{f}.py', 900)
+        rc, out = shrc(['python3', f'tools/{f}.py'], 900)
         if rc:
             print(f'GENERATOR FAILED: {f} exited {rc}')
             print('\n'.join(out.splitlines()[-40:]))
