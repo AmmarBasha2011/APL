@@ -183,7 +183,12 @@ def _inline_replace(text: str) -> str:
         text = re.sub(rf'->\s*{arabic_type}\b', f'-> {english_type}', text)
 
     # List comprehensions: [expr لكل var in iterable]
-    text = re.sub(r'\[(.+?)\sلكل\s(\w+)\sفي\s(.+?)\]', lambda m: f'[{m.group(1)} for {m.group(2)} in {m.group(3)}]', text)
+    # الهدف ممكن يكون أكتر من اسم: `[أ لكل أ, ب في ق]` بيفكك كل عنصر،
+    # زي `لكل أ, ب في ق:` في الحلقة العادية. `\w+` كان بيمسك اسم واحد
+    # بس، فالفاصلة كانت بتخلي السطر كله يقع في E027.
+    _target = r'([^\W\d]\w*(?:\s*,\s*[^\W\d]\w*)*)'
+    text = re.sub(r'\[(.+?)\sلكل\s' + _target + r'\sفي\s(.+?)\]',
+                  lambda m: f'[{m.group(1)} for {m.group(2)} in {m.group(3)}]', text)
 
     # Decorator with args: @مزخرف(حجة1, حجة2)
     if text.strip().startswith('مزخرف('):
