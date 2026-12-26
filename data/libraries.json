@@ -45532,5 +45532,20 @@
     "name": "reclaim_python_sdk",
     "repo": "AmmarBasha2011/apl-reclaim_python_sdk",
     "title": "مكتبة reclaim_python_sdk للغة APL"
+  },
+  {
+    "name": "notfound",
+    "repo": "AmmarBasha2011/apl-notfound",
+    "title": "مكتبة notfound للغة APL"
+  },
+  {
+    "name": "sphinx_reredirects",
+    "repo": "AmmarBasha2011/apl-sphinx_reredirects",
+    "title": "مكتبة sphinx_reredirects للغة APL"
+  },
+  {
+    "name": "sphinx_sitemap",
+    "repo": "AmmarBasha2011/apl-sphinx_sitemap",
+    "title": "مكتبة sphinx_sitemap للغة APL"
   }
 ]
