@@ -75,6 +75,20 @@ def suggest(word: str, limit: int = 3) -> list:
     return [by_normal[item] for item in close]
 
 
+#: كلمات بيكتبها الناس بمعنى، والكلمة اللي اللغة نفسها فيها للمعنى ده.
+#: مش قاموس مرادفات ومش كلمات جديدة: كل سطر هنا اتشاف في بلاغ حقيقي
+#: (#624: واحد عايز continue كتب `استمر`، والكلمة مسجّلة لمكتبة apl-web،
+#: فراح يستقر مكتبة مالهاش علاقة بالحلقة).
+_INTENT_WORDS = {
+    'استمر': ('اكمل', 'continue'),
+}
+
+
+def language_word(word: str) -> tuple:
+    """(كلمة اللغة، معناها في بايثون) للكلمة دي، أو () لو مفيش معنى معروف."""
+    return _INTENT_WORDS.get((word or '').strip(), ())
+
+
 def hint(word: str) -> str:
     """One Arabic line naming the library that provides the word, or ''.
 
@@ -102,5 +116,10 @@ def hint(word: str) -> str:
         return '\n'.join(lines[:3])
     if installed(library):
         return ''
-    return (f'الكلمة "{word}" من مكتبة apl-{library}. '
+    line = (f'الكلمة "{word}" من مكتبة apl-{library}. '
             f'سطّبها بـ: عمار مكتبة تحميل {library}')
+    language = language_word(word)
+    if language:
+        line += ('\nولو كنت بتكتب حلقة: كلمة اللغة هي '
+                 f'«{language[0]}» ({language[1]})، مش كلمة مكتبة.')
+    return line
