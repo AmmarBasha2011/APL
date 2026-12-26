@@ -32521,24 +32521,6 @@
     "words": 111,
     "words_plain": 0
   },
-  "earthengine": {
-    "archived": false,
-    "category": "غير مصنّف",
-    "ci": false,
-    "keywords": [
-      "apl",
-      "arabic",
-      "earthengine"
-    ],
-    "license": "PSF-2.0",
-    "package": "ee",
-    "pushed_at": "2026-12-09",
-    "repo": "AmmarBasha2011/apl-earthengine",
-    "stars": 0,
-    "tests": false,
-    "words": 1371,
-    "words_plain": 0
-  },
   "easy_jsonrpc": {
     "archived": false,
     "category": "غير مصنّف",
@@ -32568,24 +32550,6 @@
     "stars": 0,
     "tests": false,
     "words": 99,
-    "words_plain": 0
-  },
-  "easygui": {
-    "archived": false,
-    "category": "غير مصنّف",
-    "ci": false,
-    "keywords": [
-      "apl",
-      "arabic",
-      "easygui"
-    ],
-    "license": "PSF-2.0",
-    "package": "easygui",
-    "pushed_at": "2026-12-09",
-    "repo": "AmmarBasha2011/apl-easygui",
-    "stars": 0,
-    "tests": false,
-    "words": 270,
     "words_plain": 0
   },
   "easyhid": {
