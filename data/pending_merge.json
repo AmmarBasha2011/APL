@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T14:08:05Z",
+ "generated_at": "2026-12-26T14:08:28Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -13,6 +13,12 @@
    "repo": "AmmarBasha2011/apl-sphinx_reredirects",
    "title": "مكتبة sphinx_reredirects للغة APL",
    "row": 1335
+  },
+  {
+   "name": "sphinx_sitemap",
+   "repo": "AmmarBasha2011/apl-sphinx_sitemap",
+   "title": "مكتبة sphinx_sitemap للغة APL",
+   "row": 1336
   }
  ]
 }
