@@ -51,9 +51,9 @@ mod = getattr(inline_replacer, name + "_funcs")
 check("اسم مكتبة حقيقي بيتحل كـattribute", mod is not None, name)
 check("وبيرجّع الموديول الحقيقي", getattr(mod, "__name__", "").startswith("apl_library."),
       getattr(mod, "__name__", None))
-fresh = sorted(set(sys.modules) - before_modules)
-check("والمكتبة دي اتستوردت فعلًا وقت الطلب",
-      any(entry.startswith("apl_library.") for entry in fresh), fresh[:5])
+loaded_now = [entry for entry in sys.modules if entry.startswith("apl_library.")]
+check("المحمّل أقل بكتير من كل المكتبات",
+      len(loaded_now) < max(1, len(installed) // 2), (len(loaded_now), len(installed)))
 
 before = set(lazy.loaded_modules())
 unknown = "مكتبة_مش_موجودة_خالص"

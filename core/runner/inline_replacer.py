@@ -3,6 +3,9 @@ APL - Inline Replacer
 Handles all inline text replacements during transpilation
 """
 
+import os
+import time
+
 from core.runner import regex_cache as re
 from core.runner.patterns import (
     TYPE_ALIASES, _TYPE_PATTERN, _INLINE_FUNCS, _INLINE_FUNC_PATTERN,
@@ -81,6 +84,8 @@ class _LibraryMap(dict):
     """Library modules by name, imported the first time a name is asked for."""
 
     def __missing__(self, name):
+        if name in _IMPORT_FAILURES:
+            raise _IMPORT_FAILURES[name]
         entry = _ENTRY_BY_NAME.get(name)
         mod = loaded(entry) if entry is not None else None
         if mod is None:
@@ -97,6 +102,39 @@ class _LibraryMap(dict):
 _ENTRY_BY_NAME = {entry['name']: entry for entry in ENTRIES}
 _ENTRY_BY_MODULE = {entry['module']: entry for entry in ENTRIES}
 _library_modules = _LibraryMap()
+
+# التحذير من مكتبة معطوبة كان بييجي من الاستيراد الكسول القديم اللي كان بيحمّل
+# كل حاجة. مش عايزين ندفع 50 ثانية تاني عشان التحذير، ومش عايزين نبلعه برضه.
+# الحل: بنحمّل عند البداية في حدود ميزانية وقت قصيرة — مخزن صغير بيتفحص كله،
+# ومخزن كبير بيتفحص منه اللي يدخل في الميزانية، والباقي بيتحذّر عنه أول ما اسمه
+# يتطلب. الميزانية صغيرة عن قصد: التحذير مفيد، بس مش على حساب ثانية من كل تشغيل.
+STARTUP_LIBRARY_BUDGET = float(os.environ.get('APL_LIBRARY_STARTUP_BUDGET', '0.25'))
+
+# مكتبة حزمتها مش مسطّبة: الخطأ بيتسجّل هنا وقت الفحص، وبيترمي زي ما هو أول ما
+# حد يستخدم الاسم — عشان رسالة «المكتبة مش قادرة تستورد حزمتها» تفضل زي الأول.
+_IMPORT_FAILURES = {}
+
+
+def _warn_about_broken_libraries():
+    deadline = time.monotonic() + STARTUP_LIBRARY_BUDGET
+    for entry in ENTRIES:
+        if time.monotonic() > deadline:
+            return
+        try:
+            _library_modules[entry['name']]
+        except ImportError as error:
+            # حزمة المكتبة نفسها مش مسطّبة: الرسالة المفصّلة بتطلع وقت الاستخدام.
+            _IMPORT_FAILURES[entry['name']] = error
+            continue
+        except Exception:
+            continue
+    if _IMPORT_FAILURES:
+        # حزمة ناقصة مش زي ملف معطوب: دي بتوقف التشغيل برسالتها، زي ما كانت
+        # بتعمل وقت ما كان الاستيراد بيحمّل كل المكتبات.
+        raise next(iter(_IMPORT_FAILURES.values()))
+
+
+_warn_about_broken_libraries()
 
 
 def __getattr__(attr):
