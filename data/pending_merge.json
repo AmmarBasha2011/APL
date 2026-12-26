@@ -1,24 +1,26 @@
 {
- "generated_at": "2026-12-26T14:08:28Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-26T15:29:29Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1334,
    "name": "notfound",
-   "repo": "AmmarBasha2011/apl-notfound",
    "title": "مكتبة notfound للغة APL",
-   "row": 1334
+   "repo": "AmmarBasha2011/apl-notfound"
   },
   {
+   "row": 1335,
    "name": "sphinx_reredirects",
-   "repo": "AmmarBasha2011/apl-sphinx_reredirects",
    "title": "مكتبة sphinx_reredirects للغة APL",
-   "row": 1335
+   "repo": "AmmarBasha2011/apl-sphinx_reredirects"
   },
   {
+   "row": 1336,
    "name": "sphinx_sitemap",
-   "repo": "AmmarBasha2011/apl-sphinx_sitemap",
    "title": "مكتبة sphinx_sitemap للغة APL",
-   "row": 1336
+   "repo": "AmmarBasha2011/apl-sphinx_sitemap"
   }
- ]
+ ],
+ "closed_from": "2026-12-26T14:08:28Z"
 }
