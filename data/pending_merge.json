@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T03:21:15Z",
+ "generated_at": "2026-12-26T03:22:35Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -37,6 +37,24 @@
    "repo": "AmmarBasha2011/apl-sphinxawesome_theme",
    "title": "مكتبة sphinxawesome_theme للغة APL",
    "row": 1309
+  },
+  {
+   "name": "sphinxemoji",
+   "repo": "AmmarBasha2011/apl-sphinxemoji",
+   "title": "مكتبة sphinxemoji للغة APL",
+   "row": 1310
+  },
+  {
+   "name": "sqlfluff_templater_dbt",
+   "repo": "AmmarBasha2011/apl-sqlfluff_templater_dbt",
+   "title": "مكتبة sqlfluff_templater_dbt للغة APL",
+   "row": 1311
+  },
+  {
+   "name": "srttranslatelocal",
+   "repo": "AmmarBasha2011/apl-srttranslatelocal",
+   "title": "مكتبة srttranslatelocal للغة APL",
+   "row": 1312
   }
  ]
 }
