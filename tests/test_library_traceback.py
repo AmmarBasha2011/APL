@@ -117,8 +117,8 @@ def main() -> int:
         (package / "__init__.py").write_text("", encoding="utf-8")
         (package / "api.py").write_text(
             "def اطلب():\n    raise RuntimeError('الحزمة نفسها وقعت')\n", encoding="utf-8")
-        wrapper = make_library(work, "weblib",
-                               "WEBLIB_SUBSTITUTE = {}\n", requires=["requests"])
+        make_library(work, "weblib",
+                     "WEBLIB_SUBSTITUTE = {}\n", requires=["requests"])
         os.environ["APL_LIBRARIES"] = str(work / "libs")
         error = raise_from(package / "api.py", "اطلب")
         note = library_owner.note(error)
