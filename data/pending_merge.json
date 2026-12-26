@@ -1,108 +1,110 @@
 {
- "generated_at": "2026-12-26T06:22:36Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-26T06:55:53Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1306,
    "name": "autoapi",
-   "repo": "AmmarBasha2011/apl-autoapi",
    "title": "مكتبة autoapi للغة APL",
-   "row": 1306
+   "repo": "AmmarBasha2011/apl-autoapi"
   },
   {
+   "row": 1307,
    "name": "sphinx_automodapi",
-   "repo": "AmmarBasha2011/apl-sphinx_automodapi",
    "title": "مكتبة sphinx_automodapi للغة APL",
-   "row": 1307
+   "repo": "AmmarBasha2011/apl-sphinx_automodapi"
   },
   {
+   "row": 1308,
    "name": "sphinx_gallery",
-   "repo": "AmmarBasha2011/apl-sphinx_gallery",
    "title": "مكتبة sphinx_gallery للغة APL",
-   "row": 1308
+   "repo": "AmmarBasha2011/apl-sphinx_gallery"
   },
   {
+   "row": 1309,
    "name": "sphinxawesome_theme",
-   "repo": "AmmarBasha2011/apl-sphinxawesome_theme",
    "title": "مكتبة sphinxawesome_theme للغة APL",
-   "row": 1309
+   "repo": "AmmarBasha2011/apl-sphinxawesome_theme"
   },
   {
+   "row": 1310,
    "name": "sphinxemoji",
-   "repo": "AmmarBasha2011/apl-sphinxemoji",
    "title": "مكتبة sphinxemoji للغة APL",
-   "row": 1310
+   "repo": "AmmarBasha2011/apl-sphinxemoji"
   },
   {
+   "row": 1311,
    "name": "sqlfluff_templater_dbt",
-   "repo": "AmmarBasha2011/apl-sqlfluff_templater_dbt",
    "title": "مكتبة sqlfluff_templater_dbt للغة APL",
-   "row": 1311
+   "repo": "AmmarBasha2011/apl-sqlfluff_templater_dbt"
   },
   {
+   "row": 1312,
    "name": "srttranslatelocal",
-   "repo": "AmmarBasha2011/apl-srttranslatelocal",
    "title": "مكتبة srttranslatelocal للغة APL",
-   "row": 1312
+   "repo": "AmmarBasha2011/apl-srttranslatelocal"
   },
   {
+   "row": 1313,
    "name": "filemeta",
-   "repo": "AmmarBasha2011/apl-filemeta",
    "title": "مكتبة filemeta للغة APL",
-   "row": 1313
+   "repo": "AmmarBasha2011/apl-filemeta"
   },
   {
+   "row": 1316,
    "name": "sphinx_immaterial",
-   "repo": "AmmarBasha2011/apl-sphinx_immaterial",
    "title": "مكتبة sphinx_immaterial للغة APL",
-   "row": 1316
+   "repo": "AmmarBasha2011/apl-sphinx_immaterial"
   },
   {
+   "row": 1317,
    "name": "sphinx_intl",
-   "repo": "AmmarBasha2011/apl-sphinx_intl",
    "title": "مكتبة sphinx_intl للغة APL",
-   "row": 1317
+   "repo": "AmmarBasha2011/apl-sphinx_intl"
   },
   {
+   "row": 1318,
    "name": "sphinx_issues",
-   "repo": "AmmarBasha2011/apl-sphinx_issues",
    "title": "مكتبة sphinx_issues للغة APL",
-   "row": 1318
+   "repo": "AmmarBasha2011/apl-sphinx_issues"
   },
   {
+   "row": 1319,
    "name": "storage_bridge",
-   "repo": "AmmarBasha2011/apl-storage_bridge",
    "title": "مكتبة storage_bridge للغة APL",
-   "row": 1319
+   "repo": "AmmarBasha2011/apl-storage_bridge"
   },
   {
+   "row": 1320,
    "name": "tamilocrx",
-   "repo": "AmmarBasha2011/apl-tamilocrx",
    "title": "مكتبة tamilocrx للغة APL",
-   "row": 1320
+   "repo": "AmmarBasha2011/apl-tamilocrx"
   },
   {
+   "row": 1321,
    "name": "evm_py",
-   "repo": "AmmarBasha2011/apl-evm_py",
    "title": "مكتبة evm_py للغة APL",
-   "row": 1321
+   "repo": "AmmarBasha2011/apl-evm_py"
   },
   {
+   "row": 1324,
    "name": "sphinx_llm",
-   "repo": "AmmarBasha2011/apl-sphinx_llm",
    "title": "مكتبة sphinx_llm للغة APL",
-   "row": 1324
+   "repo": "AmmarBasha2011/apl-sphinx_llm"
   },
   {
+   "row": 1325,
    "name": "sphinx_markdown_builder",
-   "repo": "AmmarBasha2011/apl-sphinx_markdown_builder",
    "title": "مكتبة sphinx_markdown_builder للغة APL",
-   "row": 1325
+   "repo": "AmmarBasha2011/apl-sphinx_markdown_builder"
   },
   {
+   "row": 1326,
    "name": "sphinx_needs",
-   "repo": "AmmarBasha2011/apl-sphinx_needs",
    "title": "مكتبة sphinx_needs للغة APL",
-   "row": 1326
+   "repo": "AmmarBasha2011/apl-sphinx_needs"
   }
- ]
+ ],
+ "closed_from": "2026-12-26T06:22:36Z"
 }
