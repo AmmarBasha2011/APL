@@ -99,9 +99,14 @@ def hint(word: str) -> str:
     if not library:
         # مش كلمة معروفة: لو قريبة من كلمة حقيقية نقولها، وإلا مفيش حاجة نقولها.
         lines = []
+        from core.runner.execution import _متشابه_على_الشاشة
         for candidate in suggest(word):
             owner = library_for(candidate)
             if not owner:
+                continue
+            # الاقتراح بس لما الفرق يبان على الشاشة: لو الاقتراح بيتفرق عن
+            # اللي اتكتب في تشكيل أو شكل حرف، القارئ شايفه مطابق ومش هيفهم.
+            if _متشابه_على_الشاشة(word, candidate):
                 continue
             if installed(owner):
                 lines.append(did_you_mean(
