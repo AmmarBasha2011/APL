@@ -384,6 +384,11 @@ def _inline_replace(text: str) -> str:
 
 
     # Standalone form of method aliases: علوي("x") -> "x".upper()
+    # «عدد» ليها معنيين حسب موقعها: `عدد(ق)` = enumerate، و`س.عدد(ش)` =
+    # `س.count(ش)`. القاعدة دي بتاخد الشكل الأول بس، والنقطة بتسيب الشكل
+    # التاني لـ_METHOD_PATTERN تحت. القاعدة القديمة كانت بتحوّل الاتنين
+    # لـ.count، فـ`عدد([10, 20])` كان بيقول list.count() takes 1 argument.
+    text = re.sub(r"(?<![\w.])عدد\s*\(", "enumerate(", text)
     for _ar, _en in _STANDALONE_METHODS.items():
         text = re.sub(rf"(?<![\w.\u0600-\u06FF]){_ar}\s*\(", f'_APL_SELF("{_en}", ', text)
 
