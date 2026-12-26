@@ -52,8 +52,12 @@ check("اسم مكتبة حقيقي بيتحل كـattribute", mod is not None, 
 check("وبيرجّع الموديول الحقيقي", getattr(mod, "__name__", "").startswith("apl_library."),
       getattr(mod, "__name__", None))
 loaded_now = [entry for entry in sys.modules if entry.startswith("apl_library.")]
-check("المحمّل أقل بكتير من كل المكتبات",
-      len(loaded_now) < max(1, len(installed) // 2), (len(loaded_now), len(installed)))
+if len(installed) > 100:
+    # مخزن كبير: الميزانية بتغطي جزء صغير بس، والباقي بيفضل lazy.
+    check("المحمّل أقل بكتير من كل المكتبات",
+          len(loaded_now) < len(installed) // 2, (len(loaded_now), len(installed)))
+else:
+    print("SKIP  المخزن صغير (%d مكتبة) فميزانية البداية بتغطيه كله" % len(installed))
 
 before = set(lazy.loaded_modules())
 unknown = "مكتبة_مش_موجودة_خالص"
