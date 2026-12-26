@@ -61,10 +61,16 @@ def pip_requirements(requires):
             continue
         elif top == 'google' and len(parts) > 1:
             package = GOOGLE_TO_PIP.get(parts[1], 'googleapis-common-protos')
-        elif len(parts) > 1 and not rest:
-            package = IMPORT_TO_PIP.get(top, top)       # a submodule path
+        elif len(parts) > 1:
+            # Keep the whole dotted name unless the first segment is an import name we know how to
+            # translate (PIL.Image -> pillow). Shortening a name we do not recognise is not a guess
+            # that helps: oslo.context -> oslo, Mastodon.py -> Mastodon, jaraco.collections ->
+            # jaraco are packages that do not exist, so pip finds no solution and the library never
+            # installs. All 88 distinct dotted requirement names in the catalog exist on PyPI as
+            # written (26 Dec).
+            package = IMPORT_TO_PIP.get(top, name)
         else:
-            package = IMPORT_TO_PIP.get(top, top) if len(parts) == 1 else name
+            package = IMPORT_TO_PIP.get(top, top)
         spec = package + extras + rest
         key = package.lower().replace('_', '-')
         if key in seen:
