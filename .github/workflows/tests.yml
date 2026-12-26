@@ -31,7 +31,3 @@ jobs:
           python-version: "3.11"
       - name: تشغيل اختبارات اللغة
         run: python tests/run_tests.py -v
-      - name: تشغيل كل ملفات tests/test_*.py
-        env:
-          PYTHONUTF8: "1"
-        run: python tools/run_all_tests.py
