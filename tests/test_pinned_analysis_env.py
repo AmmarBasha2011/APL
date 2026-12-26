@@ -62,11 +62,16 @@ def main() -> int:
             continue
         text = read(path)
         found = RUNNER.findall(text)
-        check("%s بيسمّي صورة رانر واحدة" % label, len(found) == 1, found)
+        # 26 Dec: كان بيلزم صورة واحدة بالظبط في الـworkflow. أداء بقى فيه job تاني
+        # (notify-failure) بيبعت إنذار لما المسح الليلي يفشل، فبقى فيه أكتر من
+        # runs-on. اللي يهم مش العدد: إن كل job بيسكّت صورة بإصدارها، وإنهم كلهم
+        # على نفس الصورة عشان القياس يفضل على نفس الجهاز.
+        check("%s كل job بيسكّت صورة رانر" % label, bool(found), found)
         image = found[0] if found else ""
         images[label] = image
-        check("%s مش -latest" % label, image != "ubuntu-latest" and bool(image), image)
-        check("%s صورة بإصدارها" % label, bool(re.fullmatch(r"ubuntu-\d+\.\d+", image)), image)
+        check("%s كل الـjobs على نفس الصورة" % label, len(set(found)) == 1, found)
+        check("%s مش -latest" % label, bool(found) and all(i != "ubuntu-latest" for i in found), found)
+        check("%s كل صورة بإصدارها" % label, bool(found) and all(re.fullmatch(r"ubuntu-\d+\.\d+", i) for i in found), found)
         versions = set(PYTHON.findall(text))
         check("%s بايثون مثبّت" % label, versions == {"3.11"}, versions)
 

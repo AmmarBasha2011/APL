@@ -64,8 +64,15 @@ check("a pull request run is filtered by path", "paths:" in pull and '"core/**"'
 check("the filter still covers the interpreter", '"core/**"' in paths and '"apl.py"' in paths, paths)
 check("the filter still covers the gate itself", '"tools/perf_gate.py"' in paths, paths)
 check("the filter still covers the baseline", '"data/bench-baseline-ci.json"' in paths, paths)
-check("the filter runs when the workflow changes", '".github/workflows/performance.yml"' in paths, paths)
-check("main stays unfiltered", bool(push) and "paths:" not in push, push[:300])
+# 26 Dec: الملف ده خرج من فلتره. تغيير الـworkflow مش بيغيّر أداء أي كود، فقياسه
+# على الـPR اللي بيغيّره قياس لمكانش مطلوب. الفحص بقى بيحرس الاتجاه التاني: لو
+# حد رجّع الملف للفلتر، الفحص بيفشل ويقوله ليه.
+check("the workflow file is not in its own filter", '".github/workflows/performance.yml"' not in paths, paths)
+# وmain مابقتش بتتقاس على كل دفع: كل دفع كان بيلغي المسح اللي قبله (concurrency
+# cancel-in-progress)، فالمسح على main كان عمره ما بيخلص. القياس بقى على جدولة.
+schedule = section(on, "schedule", indent=2)
+check("main is measured on a schedule, not on every push", bool(schedule) and "cron:" in schedule, schedule or on[:300])
+check("a push to main no longer starts a scan that a later push cancels", not bool(push), push[:300])
 check("a manual run is still possible", "workflow_dispatch:" in on, on[:300])
 
 # اللي بيتقاس زي ما هو: الجولات والحد والمهلة. عدد الجولات بيتقرا من
