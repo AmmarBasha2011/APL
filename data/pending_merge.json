@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T00:19:25Z",
+ "generated_at": "2026-12-26T00:20:09Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -91,6 +91,24 @@
    "repo": "AmmarBasha2011/apl-mypy_boto3_cognito_idp",
    "title": "مكتبة mypy_boto3_cognito_idp للغة APL",
    "row": 1291
+  },
+  {
+   "name": "mypy_boto3_compute_optimizer",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_compute_optimizer",
+   "title": "مكتبة mypy_boto3_compute_optimizer للغة APL",
+   "row": 1292
+  },
+  {
+   "name": "mypy_boto3_config",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_config",
+   "title": "مكتبة mypy_boto3_config للغة APL",
+   "row": 1293
+  },
+  {
+   "name": "pytest_print",
+   "repo": "AmmarBasha2011/apl-pytest_print",
+   "title": "مكتبة pytest_print للغة APL",
+   "row": 1294
   }
  ]
 }
