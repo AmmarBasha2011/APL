@@ -45272,11 +45272,6 @@
     "title": "مكتبة dbt_common للغة APL"
   },
   {
-    "name": "dbt_core_interface",
-    "repo": "AmmarBasha2011/apl-dbt_core_interface",
-    "title": "مكتبة dbt_core_interface للغة APL"
-  },
-  {
     "name": "dbt_metricflow",
     "repo": "AmmarBasha2011/apl-dbt_metricflow",
     "title": "مكتبة dbt_metricflow للغة APL"
@@ -45325,16 +45320,6 @@
     "name": "kfp",
     "repo": "AmmarBasha2011/apl-kfp",
     "title": "مكتبة kfp للغة APL"
-  },
-  {
-    "name": "DeepExperimentManager",
-    "repo": "AmmarBasha2011/apl-DeepExperimentManager",
-    "title": "مكتبة DeepExperimentManager للغة APL"
-  },
-  {
-    "name": "anrt_checker",
-    "repo": "AmmarBasha2011/apl-anrt_checker",
-    "title": "مكتبة anrt_checker للغة APL"
   },
   {
     "name": "cenclave",
@@ -45397,11 +45382,6 @@
     "title": "مكتبة mpesa للغة APL"
   },
   {
-    "name": "mypy_boto3_accessanalyzer",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_accessanalyzer",
-    "title": "مكتبة mypy_boto3_accessanalyzer للغة APL"
-  },
-  {
     "name": "ai_gcm",
     "repo": "AmmarBasha2011/apl-ai_gcm",
     "title": "مكتبة ai_gcm للغة APL"
@@ -45420,21 +45400,6 @@
     "name": "langchain_neo4j",
     "repo": "AmmarBasha2011/apl-langchain_neo4j",
     "title": "مكتبة langchain_neo4j للغة APL"
-  },
-  {
-    "name": "mypy_boto3_account",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_account",
-    "title": "مكتبة mypy_boto3_account للغة APL"
-  },
-  {
-    "name": "mypy_boto3_apigatewaymanagementapi",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_apigatewaymanagementapi",
-    "title": "مكتبة mypy_boto3_apigatewaymanagementapi للغة APL"
-  },
-  {
-    "name": "mypy_boto3_apigatewayv2",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_apigatewayv2",
-    "title": "مكتبة mypy_boto3_apigatewayv2 للغة APL"
   },
   {
     "name": "nvidia_dali_cuda120",
@@ -45462,21 +45427,6 @@
     "title": "مكتبة langchain_qdrant للغة APL"
   },
   {
-    "name": "mypy_boto3_autoscaling",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_autoscaling",
-    "title": "مكتبة mypy_boto3_autoscaling للغة APL"
-  },
-  {
-    "name": "mypy_boto3_bedrock_agent",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_agent",
-    "title": "مكتبة mypy_boto3_bedrock_agent للغة APL"
-  },
-  {
-    "name": "mypy_boto3_bedrock_agent_runtime",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_agent_runtime",
-    "title": "مكتبة mypy_boto3_bedrock_agent_runtime للغة APL"
-  },
-  {
     "name": "ai_cli",
     "repo": "AmmarBasha2011/apl-ai_cli",
     "title": "مكتبة ai_cli للغة APL"
@@ -45502,21 +45452,6 @@
     "title": "مكتبة langchain_weaviate للغة APL"
   },
   {
-    "name": "mypy_boto3_bedrock_agentcore",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_agentcore",
-    "title": "مكتبة mypy_boto3_bedrock_agentcore للغة APL"
-  },
-  {
-    "name": "mypy_boto3_bedrock_runtime",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_bedrock_runtime",
-    "title": "مكتبة mypy_boto3_bedrock_runtime للغة APL"
-  },
-  {
-    "name": "mypy_boto3_ce",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_ce",
-    "title": "مكتبة mypy_boto3_ce للغة APL"
-  },
-  {
     "name": "pytest_manual_marker",
     "repo": "AmmarBasha2011/apl-pytest_manual_marker",
     "title": "مكتبة pytest_manual_marker للغة APL"
@@ -45535,21 +45470,6 @@
     "name": "qwen_payslip_processor",
     "repo": "AmmarBasha2011/apl-qwen_payslip_processor",
     "title": "مكتبة qwen_payslip_processor للغة APL"
-  },
-  {
-    "name": "mypy_boto3_cloudtrail",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_cloudtrail",
-    "title": "مكتبة mypy_boto3_cloudtrail للغة APL"
-  },
-  {
-    "name": "mypy_boto3_codeartifact",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_codeartifact",
-    "title": "مكتبة mypy_boto3_codeartifact للغة APL"
-  },
-  {
-    "name": "mypy_boto3_codepipeline",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_codepipeline",
-    "title": "مكتبة mypy_boto3_codepipeline للغة APL"
   },
   {
     "name": "pifunc",
@@ -45587,11 +45507,6 @@
     "title": "مكتبة agentdojo_core للغة APL"
   },
   {
-    "name": "dynamodblock",
-    "repo": "AmmarBasha2011/apl-dynamodblock",
-    "title": "مكتبة dynamodblock للغة APL"
-  },
-  {
     "name": "homestock",
     "repo": "AmmarBasha2011/apl-homestock",
     "title": "مكتبة homestock للغة APL"
@@ -45607,21 +45522,6 @@
     "title": "مكتبة multicloud_storage للغة APL"
   },
   {
-    "name": "mypy_boto3_cognito_idp",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_cognito_idp",
-    "title": "مكتبة mypy_boto3_cognito_idp للغة APL"
-  },
-  {
-    "name": "mypy_boto3_compute_optimizer",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_compute_optimizer",
-    "title": "مكتبة mypy_boto3_compute_optimizer للغة APL"
-  },
-  {
-    "name": "mypy_boto3_config",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_config",
-    "title": "مكتبة mypy_boto3_config للغة APL"
-  },
-  {
     "name": "pytest_print",
     "repo": "AmmarBasha2011/apl-pytest_print",
     "title": "مكتبة pytest_print للغة APL"
@@ -45630,16 +45530,6 @@
     "name": "gpu_cluster_monitor",
     "repo": "AmmarBasha2011/apl-gpu_cluster_monitor",
     "title": "مكتبة gpu_cluster_monitor للغة APL"
-  },
-  {
-    "name": "mypy_boto3_connect",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_connect",
-    "title": "مكتبة mypy_boto3_connect للغة APL"
-  },
-  {
-    "name": "mypy_boto3_dataexchange",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_dataexchange",
-    "title": "مكتبة mypy_boto3_dataexchange للغة APL"
   },
   {
     "name": "pytest_redis",
@@ -45660,11 +45550,6 @@
     "name": "repo_reasoner",
     "repo": "AmmarBasha2011/apl-repo_reasoner",
     "title": "مكتبة repo_reasoner للغة APL"
-  },
-  {
-    "name": "setuptools_odoo",
-    "repo": "AmmarBasha2011/apl-setuptools_odoo",
-    "title": "مكتبة setuptools_odoo للغة APL"
   },
   {
     "name": "simple_prompts_mcp",
