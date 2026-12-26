@@ -60,6 +60,8 @@ _AR_MESSAGES = (
     ('APL-E046', "^local variable '(.+?)' referenced before assignment$", "المتغير '\\1' اتستخدم قبل ما ياخد قيمة"),
     ('APL-E046', "^cannot access local variable '(.+?)' where it is not associated with a value$", "المتغير '\\1' اتستخدم قبل ما ياخد قيمة"),
     ('APL-E047', "^No module named '(.+?)'$", "مفيش وحدة باسم '\\1'"),
+    ('APL-E048', "^unsupported format spec '(.+?)' in '(.+?)'$",
+     "مواصفة التنسيق '\\1' في '\\2' مش مدعومة. المدعوم زي >6 و03d و.2f و,.1%"),
 )
 
 #: Python type names in the Arabic words a beginner knows.

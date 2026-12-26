@@ -15,8 +15,26 @@ _INTERPOLATION = re.compile(r"(?<!\{)\{([^\W\d]\w*)\}(?!\})", re.UNICODE)
 # only and has to hold a real format character: Arabic prose after a colon
 # ("{ملاحظة: مهم}") and a quoted key ("{\"a\": 1}") stay ordinary text.
 _NAME = r"[^\W\d]\w*(?:\.[^\W\d]\w*)*"
-_FORMAT_SPEC = (r"(?:[<>=^+\- 0-9#_,.%]*[<>=^+\-0-9#,.%][<>=^+\- 0-9#_,.%]*"
-                r"|[bcdeEfFgGnosxX])")
+# Python's own format-spec grammar, in the order the mini-language defines it:
+# [[fill]align][sign][#][0][width][,][.precision][type]. Spelling it out is what
+# makes "03d" and ".2f" placeholders instead of text: the old pattern allowed a
+# single type character or a run of punctuation, so neither matched, and the
+# braces went to the user untouched.
+_SPEC_BODY = (r"(?:[^{}][<>=^]|[<>=^])?"   # fill + align, or align alone
+              r"[+\- ]?"               # sign
+              r"#?"                    # alternate form
+              r"0?"                    # zero padding
+              r"\d*"                   # width
+              r"[,_]?"                 # thousands grouping
+              r"(?:\.\d+)?"            # precision
+              r"[bcdeEfFgGnosxX%]?")   # type
+_FORMAT_SPEC = "(?:" + _SPEC_BODY + ")"
+# A placeholder that looks like a format spec but is not one. ASCII only, so
+# Arabic prose after a colon ("{ملاحظة: مهم}") stays ordinary text, and the
+# message can point at the spec the user actually typed.
+_MAYBE_SPEC = re.compile(
+    r"(?<!\{)\{(" + _NAME + r"):([^{}\u0600-\u06FF]*)\}(?!\})", re.UNICODE)
+_SPEC_ONLY = re.compile("^" + _SPEC_BODY + "$")
 _FORMAT_INTERPOLATION = re.compile(
     r"(?<!\{)\{" + _NAME + r":" + _FORMAT_SPEC + r"\}(?!\})", re.UNICODE)
 # Either kind of placeholder, in one pass over a promoted literal.
@@ -24,6 +42,26 @@ _PLACEHOLDER = re.compile(
     r"(?<!\{)(?:\{" + _NAME + r"\}|\{" + _NAME + r":" + _FORMAT_SPEC + r"\})(?!\})",
     re.UNICODE)
 
+
+def unsupported_spec(literal):
+    """First format spec in a plain literal that is not a Python format spec.
+
+    Returns (spec, placeholder) or None. "03d" and ".2f" are supported; "qq" is
+    not, and a plain string is not the place to leave it: the user would see
+    their own braces printed back at them with a zero exit code.
+    """
+    if len(literal) < 3 or literal[0] not in "\"'":
+        return None
+    if len(literal) > 5 and literal[:3] in ('"""', "'''"):
+        body = literal[3:-3]
+    else:
+        body = literal[1:-1]
+    for match in _MAYBE_SPEC.finditer(body):
+        spec = match.group(2)
+        if not spec.strip() or _SPEC_ONLY.match(spec):
+            continue
+        return spec, match.group(0)
+    return None
 
 def _wants_interpolation(literal_prefix, literal):
     """True when a plain literal holds a {identifier} placeholder."""
@@ -197,6 +235,11 @@ def protect(source):
                 out = [joined]
             key = prefix + str(len(values)) + '_END_'
             literal = source[i:j]
+            if not literal_prefix:
+                bad = unsupported_spec(literal)
+                if bad is not None:
+                    raise ValueError(
+                        f"unsupported format spec '{bad[0]}' in '{bad[1]}'")
             formatted = _promote_for_format(literal_prefix, literal)
             if formatted is not None:
                 literal_prefix = 'f'
