@@ -45517,5 +45517,20 @@
     "name": "setuptools_odoo",
     "repo": "AmmarBasha2011/apl-setuptools_odoo",
     "title": "مكتبة setuptools_odoo للغة APL"
+  },
+  {
+    "name": "SCINApy",
+    "repo": "AmmarBasha2011/apl-SCINApy",
+    "title": "مكتبة SCINApy للغة APL"
+  },
+  {
+    "name": "nex_face",
+    "repo": "AmmarBasha2011/apl-nex_face",
+    "title": "مكتبة nex_face للغة APL"
+  },
+  {
+    "name": "reclaim_python_sdk",
+    "repo": "AmmarBasha2011/apl-reclaim_python_sdk",
+    "title": "مكتبة reclaim_python_sdk للغة APL"
   }
 ]
