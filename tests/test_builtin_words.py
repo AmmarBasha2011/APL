@@ -1,11 +1,14 @@
 """أقصى/أدنى/مرتب: أكبر قيمة، أصغر قيمة، وقائمة مرتّبة.
 
-التلات كلمات مكتوبين في `core/library_scaffold.py` كأسماء بايثون المكافئة
-(`max`/`min`/`sorted`) للي بيولّد مكتبة، و`مجموع` شغالة فعلًا في اللغة — لكن
-التلاتة دول كانوا «متغير غير معروف»، و`data/library_word_sources.json` مفيهوش
-حد فيهم، يعني مكانش في مكتبة بتوفّرهم.
+الطريق اللي الكلمات دي بتعدّي عليه هو `_INLINE_FUNCS` في `core/runner/patterns.py`
+و`_INLINE_FUNC_PATTERN` اللي بيتنفّذ في `_inline_replace` (`inline_replacer.py`).
+`core/library_scaffold.py` عنده نفس الأسماء بس للي بيولّد مكتبة، مش للغة.
 
-الفحوص بتشغّل برامج حقيقية وتقرا الخرج.
+الفحوص بتشغّل برامج حقيقية وتقرا الخرج، وبعدين تتأكد من الطريق نفسه ومن حدوده:
+الكلمة بتتحوّل لما تيجي لوحدها، ومابتتحوّلش لما تكون جوه كلمة أطول — `تدفق_أقصى()`
+اسم دالة للمستخدم ومينفعش يبقى `تدفق_max()`. الحد ده هو اللي خلّى كسر متعمّد في
+الجدول (max بدل maxx) يعدّي على فحص الأمثلة من غير ما يبان: مفيش مثال بينادي
+`أقصى(` لوحده.
 """
 import os
 import subprocess
@@ -60,8 +63,36 @@ def main():
         check('مفيش متغير غير معروف', 'APL-E009' not in out, out)
         check('ومفيش Traceback', 'Traceback' not in out, out)
 
+    path_checks()
+
     print('كله نجح' if failures == 0 else f'{failures} فشل')
     return 1 if failures else 0
+
+
+#: الكلمة -> الاسم الداخلي، على الطريق اللي البرنامج بيمشي عليه فعلًا.
+PATH = [
+    ('أقصى', 'max'), ('أدنى', 'min'), ('مرتب', 'sorted'),
+    ('طول', 'len'), ('نطاق', 'range'), ('سوبر', 'super'),
+]
+
+#: كلمات فيها اسم مضمن جواها؛ لازم تفضل زي ما هي.
+BOUNDARY = [
+    'تدفق_أقصى()', 'أقصى_حجم', 'مرتب_سابق', 'طول_الموجة()', 'نطاق_زمني',
+]
+
+
+def path_checks():
+    """الطريق الحقيقي: `_inline_replace`، وحدوده."""
+    sys.path.insert(0, str(ROOT))
+    from core.runner.inline_replacer import _inline_replace
+
+    for word, target in PATH:
+        source = f'{word}(3, 5)'
+        check(f'{word}(...) -> {target}(...)',
+              _inline_replace(source) == f'{target}(3, 5)', _inline_replace(source))
+
+    for source in BOUNDARY:
+        check(f'{source} مابيتغيّرش', _inline_replace(source) == source, _inline_replace(source))
 
 
 if __name__ == '__main__':
