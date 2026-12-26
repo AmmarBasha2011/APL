@@ -29,16 +29,6 @@ def split_checks(runs, exempt, passing):
 def sh(c, t=110):
     r = subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t, cwd=A); return (r.stdout + r.stderr).replace(T, '***')  # nosec B602
 
-def shrc(argv, t=110):
-    """Like sh(), but the caller gets the exit code: a step that fails and a step that never
-    ran must not look the same from outside (26 Dec).
-
-    No shell: the generators are a fixed argv, so there is no command string for anything to be
-    injected into. The first version of this copied sh() and kept shell=True, and Bearer put a
-    real "unsanitized user input in OS command" alert on that line on PR #893 - the fix is to not
-    have a shell, not to suppress the finding."""
-    r = subprocess.run(argv, capture_output=True, text=True, timeout=t, cwd=A)  # nosec B603
-    return r.returncode, (r.stdout + r.stderr).replace(T, '***')
 def api(path, method='GET', data=None):
     req = urllib.request.Request('https://api.github.com/repos/AmmarBasha2011/APL' + path, method=method,
         data=json.dumps(data).encode() if data else None, headers={'Authorization': 'token ' + T, 'Accept': 'application/vnd.github+json'})
@@ -90,12 +80,18 @@ if sys.argv[1] == 'open':
     # from outside those two are identical when the step's exit code is thrown away. Two
     # defects, both recorded here rather than in a note: (1) a failing generator passed,
     # (2) a generated file looked merely "not updated". Print the last 40 lines and exit.
+    # Each generator runs as a fixed argv with no shell, and its exit code is read: a step that
+    # failed and a step that never ran must not look the same from outside (26 Dec). The names
+    # are the literal tuple below, so nothing here is built from user input.
     for f in ('build_doc_facts', 'refresh_library_words', 'build_grammar', 'check_libraries', 'build_playground'):
-        rc, out = shrc(['python3', f'tools/{f}.py'], 900)
-        if rc:
-            print(f'GENERATOR FAILED: {f} exited {rc}')
+        gen = subprocess.run(['python3', 'tools/%s.py' % f], capture_output=True, text=True,
+                             timeout=900, cwd=A)  # nosec B603
+        out = (gen.stdout + gen.stderr).replace(T, '***')
+        if gen.returncode:
+            print('GENERATOR FAILED: %s exited %d' % (f, gen.returncode))
             print('\n'.join(out.splitlines()[-40:]))
-            raise SystemExit(f'generator {f} exited {rc}: not opening a merge on a broken generator')
+            raise SystemExit('generator %s exited %d: not opening a merge on a broken generator'
+                             % (f, gen.returncode))
         print(f, out.splitlines()[-1:])
     print(sh('git -c user.email=ammarbasha2011@users.noreply.github.com -c user.name=AmmarBasha2011 commit -qam "Add %d Arabized libraries, wave 3 (catalog %d)"' % (len(add), len(d))))
     print('added', len(add), 'catalog', len(d), 'names', [r['name'] for r in add][:3], '...')
