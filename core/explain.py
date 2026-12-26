@@ -435,8 +435,28 @@ def key_for(error):
     return resolve(str(error))
 
 
+#: أكواد ليها سطر حل أدق من سطر النوع كله: الرسالة نفسها بتقول المشكلة،
+#: وسطر النوع (زي «نضّف النص») بيوديه في اتجاه تاني.
+_CODE_HINTS = {
+    "APL-E048": ("الحل: المدعوم في مواصفة التنسيق: عرض زي >6، أصفار زي 03d، "
+                 "دقة زي .2f، ونسبة زي .1%. لو محتاج غيرهم، استخدم format() من بايثون."),
+}
+_CODE_HINTS_EN = {
+    "APL-E048": ("Fix: supported format specs are width (>6), zero padding (03d), "
+                 "precision (.2f) and percent (.1%). For anything else, use Python's format()."),
+}
+
+
 def hint_for(error, lang="ar"):
     """سطر حل قصير للخطأ، أو '' لو الخطأ مش في الجدول."""
+    from core.runner import errors
+    code = ""
+    try:
+        code = errors.code_for(error) or ""
+    except Exception:  # noqa: BLE001 - سطر الحل مالوش لازمة لو الكود مش معروف
+        code = ""
+    if code in _CODE_HINTS:
+        return _CODE_HINTS_EN[code] if lang == "en" else _CODE_HINTS[code]
     key = key_for(error)
     if not key:
         return ""
