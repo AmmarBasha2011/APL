@@ -182,6 +182,18 @@ def _inline_replace(text: str) -> str:
     for arabic_type, english_type in _TYPE_NAMES.items():
         text = re.sub(rf'->\s*{arabic_type}\b', f'-> {english_type}', text)
 
+    # الاستيعاب جوه نداء دالة من غير أقواس مربعة: `any(ن > 1 لكل ن في ص)`.
+    # الحلقة العادية `لكل ... في ...:` مالهاش أقواس حوالينها، فالقاعدة دي
+    # مابتلمسهاش. بنلف على الداخل للخارج عشان النداء المتداخل يتظبط كله.
+    _target = r'([^\W\d]\w*(?:\s*,\s*[^\W\d]\w*)*)'
+    _call_comp = re.compile(r'\(([^()]*?)\sلكل\s' + _target + r'\s(?:في|in)\s([^()]*?)\)')
+    for _ in range(3):
+        _new = _call_comp.sub(
+            lambda m: f'({m.group(1)} for {m.group(2)} in {m.group(3)})', text)
+        if _new == text:
+            break
+        text = _new
+
     # List comprehensions: [expr لكل var in iterable]
     text = re.sub(r'\[(.+?)\sلكل\s(\w+)\sفي\s(.+?)\]', lambda m: f'[{m.group(1)} for {m.group(2)} in {m.group(3)}]', text)
 
