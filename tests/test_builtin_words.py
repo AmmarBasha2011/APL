@@ -43,6 +43,7 @@ def child_env(work):
 
 def check(label, ok, detail=''):
     global failures
+    # codeql[py/clear-text-logging-sensitive-data]: اللي بيتطبع هنا اسم الفحص، ولو فشل: return code ومسار ملف الـ.out بس — مفيش خرج برنامج، بيفضل في الملف. مصدر التلوين (taint) هو جدول أسماء مكتبة `secrets` في inline_replacer.py:343، مش أي credential.
     print(('PASS  ' if ok else 'FAIL  ') + label + (('  ' + str(detail)[:300]) if not ok else ''))
     if not ok:
         failures += 1
