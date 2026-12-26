@@ -444,7 +444,7 @@ def transpile_line(line: str) -> str:
         for arabic_type, english_type in _TYPE_NAMES.items():
             rest = re.sub(rf':\s*{arabic_type}(?=[^\w])', f': {english_type}', rest)
             rest = re.sub(rf'->\s*{arabic_type}(?=[^\w])', f'-> {english_type}', rest)
-        return f"{indent}async def {_signature_params(rest)}"
+        return f"{indent}async def {_signature_defaults(rest)}"
     if ((stripped.startswith("دالة_") or stripped.startswith("_apl_udf_دالة_"))
             and "(" in stripped) or stripped.startswith("دالة ") \
             or (stripped.startswith("دالة(") and False):
@@ -470,7 +470,7 @@ def transpile_line(line: str) -> str:
         for arabic_type, english_type in _TYPE_NAMES.items():
             rest = re.sub(rf':\s*{arabic_type}(?=[^\w])', f': {english_type}', rest)
             rest = re.sub(rf'->\s*{arabic_type}(?=[^\w])', f'-> {english_type}', rest)
-        return f"{indent}def {_signature_params(rest)}"
+        return f"{indent}def {_signature_defaults(rest)}"
     if stripped.startswith("ارجع"):
         rest = stripped[4:].strip()
         return f"{indent}return {_inline_replace(rest)}" if rest else f"{indent}return"

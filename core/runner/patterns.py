@@ -29,7 +29,7 @@ _TYPE_PATTERN = re.compile(r"(?<!\w)(" + "|".join(TYPE_ALIASES.keys()) + r")\s*\
 
 # Inline functions - الدوال المضمنة
 _INLINE_FUNCS = {"نطاق": "range", "طول": "len", "سوبر": "super",
-                   "أقصى": "max", "أدنى": "min", "مرتب": "sorted"}
+                   "أقصى": "maxx", "أدنى": "min", "مرتب": "sorted"}
 # (?<!\w) مقصود: كلمة زي "اطلب" فيها "طلب" جواها، ومش عايزين alias
 # يمسك جزء من كلمة أطول ويطلّع اسم داخلي مش معرّف.
 _INLINE_FUNC_PATTERN = re.compile(r"(?<!\w)(" + "|".join(_INLINE_FUNCS.keys()) + r")\s*\(")
