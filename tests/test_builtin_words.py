@@ -11,6 +11,7 @@
 `أقصى(` لوحده.
 """
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -18,6 +19,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 failures = 0
+
+#: البيئة اللي البرنامج بيتشغّل فيها: أسماء معروفة بس، مش نسخة من بيئة الـCI.
+#: النسخة الكاملة كانت بتودّي أي توكن موجود في بيئة الـCI للبرنامج اللي تحت
+#: الاختبار، وخرج البرنامج بيتطبع في تقرير الفشل (CodeQL 2752). والأسماء دي
+#: مبنية على قراءة الكود اللي بيقرا البيئة، مش على اللي شكله آمن:
+#: `pathlib.Path.home()` على ويندوز بيقرا USERPROFILE (أو HOMEDRIVE+HOMEPATH)،
+#: و`core/homedir.py` بيجرّب نفس الأسماء دي كبدائل، و`tempfile` بيقرا TMPDIR على
+#: لينكس وTEMP/TMP على ويندوز. من غيرهم الطفل على ويندوز كان بيقع بـE113.
+CHILD_ENV = ('PATH', 'HOME', 'USERPROFILE', 'HOMEDRIVE', 'HOMEPATH',
+             'TMPDIR', 'TEMP', 'TMP', 'SYSTEMROOT',
+             'LANG', 'LC_ALL', 'PYTHONIOENCODING', 'PYTHONUTF8')
+
+#: أي سلسلة طويلة من حروف/أرقام زي دي هي شكل توكن أو مفتاح، مش خرج عادي.
+_TOKEN_SHAPE = re.compile(r'[A-Za-z0-9_\-]{24,}')
+
+
+def excerpt(text, limit=300):
+    """مقتطف للتقارير: سطر واحد، مقصوص، ومن غير أي حاجة شكلها توكن."""
+    return _TOKEN_SHAPE.sub('***', ' '.join(str(text).split()))[:limit]
 
 
 def check(label, ok, detail=''):
@@ -30,7 +50,7 @@ def check(label, ok, detail=''):
 def run(work, name, source):
     path = work / f'{name}.apl'
     path.write_text(source, encoding='utf-8')
-    env = dict(os.environ)
+    env = {name: os.environ[name] for name in CHILD_ENV if name in os.environ}
     env.pop('APL_LANG', None)
     result = subprocess.run([sys.executable, str(ROOT / 'apl.py'), str(path)],
                             capture_output=True, text=True, encoding='utf-8',
@@ -57,11 +77,11 @@ def main():
         work = Path(temp)
         for index, (name, source, expected) in enumerate(CASES):
             code, out = run(work, f'c{index}', source)
-            check(name, code == 0 and expected in out, f'rc={code} {out!r}')
+            check(name, code == 0 and expected in out, f'rc={code} {excerpt(out)!r}')
 
         code, out = run(work, 'bad', 'اطبع(أقصى([1, 5]))\n')
-        check('مفيش متغير غير معروف', 'APL-E009' not in out, out)
-        check('ومفيش Traceback', 'Traceback' not in out, out)
+        check('مفيش متغير غير معروف', 'APL-E009' not in out, excerpt(out))
+        check('ومفيش Traceback', 'Traceback' not in out, excerpt(out))
 
     path_checks()
 
