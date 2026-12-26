@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T01:50:44Z",
+ "generated_at": "2026-12-26T01:51:33Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -145,6 +145,24 @@
    "repo": "AmmarBasha2011/apl-pytest_test_categories",
    "title": "مكتبة pytest_test_categories للغة APL",
    "row": 1300
+  },
+  {
+   "name": "source",
+   "repo": "AmmarBasha2011/apl-source",
+   "title": "مكتبة source للغة APL",
+   "row": 1301
+  },
+  {
+   "name": "setuptools_odoo",
+   "repo": "AmmarBasha2011/apl-setuptools_odoo",
+   "title": "مكتبة setuptools_odoo للغة APL",
+   "row": 1302
+  },
+  {
+   "name": "simple_prompts_mcp",
+   "repo": "AmmarBasha2011/apl-simple_prompts_mcp",
+   "title": "مكتبة simple_prompts_mcp للغة APL",
+   "row": 1303
   }
  ]
 }
