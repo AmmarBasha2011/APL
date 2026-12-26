@@ -184,6 +184,81 @@ def _عمود_الخطأ(error, سطر):
     return None
 
 
+# حروف بتتكتب بشكل قريب من بعض على الشاشة: التشكيل والتطويل، وأشكال الألف
+# والياء والتاء المربوطة والكاف الفارسية. لو الاقتراح بيختلف عن الاسم في دول
+# بس، الفرق مش باين للقارئ، والاقتراح بيقول له إنه غلط وهو شايفه صح.
+_تشكيل = dict.fromkeys(map(ord, '\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0670\u0640'), None)
+_أشكال = str.maketrans({'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي',
+                        'ی': 'ي', 'ک': 'ك', 'ة': 'ه'})
+
+
+def _بلا_تشكيل(اسم):
+    return اسم.translate(_تشكيل).translate(_أشكال)
+
+
+def _متشابه_على_الشاشة(اسم, اقتراح):
+    """الاسم والاقتراح بيتفرقوا في حاجة القارئ مش شايفها؟"""
+    return bool(اسم) and bool(اقتراح) and _بلا_تشكيل(اسم) == _بلا_تشكيل(اقتراح)
+
+
+def _حرف_من_نص_تاني(اسم):
+    """(رقم الحرف, الحرف) لأول حرف من نص مختلف عن نص الاسم، وإلا None.
+
+    `nظّف` (n لاتينية) و`نظّف` (ن عربية) ليهم نفس الشكل تقريبًا على الشاشة،
+    فالرسالة لازم تقول إن فيه حرف من نص تاني وتقول رقمه، بدل ما تقترح اسم
+    شكله مطابق للغلط.
+    """
+    عربي = [i for i, حرف in enumerate(اسم) if '\u0600' <= حرف <= '\u06ff' and حرف.isalpha()]
+    لاتيني = [i for i, حرف in enumerate(اسم) if حرف.isascii() and حرف.isalpha()]
+    if not عربي or not لاتيني:
+        return None
+    # الأقل هو الغريب، ولو الاتنين متساويين الغريب هو اللي مش في أول الاسم.
+    if len(عربي) <= len(لاتيني):
+        i = عربي[0]
+    else:
+        i = لاتيني[0]
+    return i + 1, اسم[i]
+
+
+def _داخل_نص(سطر, اسم):
+    """عمود الاسم (من 1) لو ظهر جوه نص بين قوسين، وإلا None.
+
+    النص في APL بيتفسّر زي f-string، فـ`{الاسم}` جوه نص بيتحوّل لمتغير. لو
+    المتغير مش موجود، الرسالة لازم تقول ده وتشاور على `{{ }}`، مش تدوّر على
+    مكتبة بالاسم.
+    """
+    if not اسم:
+        return None
+    i, طول = 0, len(سطر)
+    while i < طول:
+        حرف = سطر[i]
+        if حرف == '#':
+            return None
+        if حرف in ('"', "'"):
+            علامة = حرف * 3 if سطر[i:i + 3] == حرف * 3 else حرف
+            j = i + len(علامة)
+            while j < طول and not سطر.startswith(علامة, j):
+                if سطر[j] == '\\':
+                    j += 2
+                    continue
+                if سطر[j] == '{':
+                    k = j + 1
+                    while k < طول and سطر[k] == ' ':
+                        k += 1
+                    بعد = k + len(اسم)
+                    if سطر.startswith(اسم, k) and (
+                            بعد >= طول or not (سطر[بعد].isalnum() or سطر[بعد] == '_')):
+                        return k + 1
+                j += 1
+            i = j + len(علامة)
+            continue
+        if حرف == '»':
+            i += 1
+            continue
+        i += 1
+    return None
+
+
 def _preferred_word(word):
     """الكلمة المفضّلة في apl.toml لو المشروع اختار واحدة، وإلا الكلمة زي ما هي."""
     try:
@@ -216,11 +291,31 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         pass  # عمود بايثون صالح: الخطأ نحوي، والترجمة مش بتغيّر عرض السطر
     else:
         محدد = _عمود_الخطأ(error, excerpt)
+        if not محدد and isinstance(error, NameError):
+            # الاسم اللي جوه نص مش موجود في الكود المقنّع، فالسهم بيقع على
+            # أول السطر. الأفضل يشاور على الاسم نفسه جوه النص.
+            محدد = _داخل_نص(excerpt, _missing_name(error))
         column = محدد if محدد else len(excerpt) - len(excerpt.lstrip()) + 1
     missing = _missing_name(error)
     hint = fix_hint(error)
+    # رسالة الاسم غير المعروف: تقول الموضع والسبب. الاقتراح («هل تقصد») بيتشال
+    # لما الاسم جوه نص، أو فيه حرف من نص تاني، أو الاقتراح نفسه مش باين فرقه.
+    داخل_نص = _داخل_نص(excerpt, missing) if isinstance(error, NameError) else None
+    حرف_غريب = _حرف_من_نص_تاني(missing) if isinstance(error, NameError) and missing else None
     if isinstance(error, NameError) and missing:
         owner = library_word_owner(missing)
+        if داخل_نص:
+            hint = ("الحل: الأقواس { } جوه النص بتتفسّر كمتغير، زي f-string. "
+                    "لو عايز قوس حرفي اكتب {{ }}، ولو عايز تحط القيمة عرّف "
+                    f"«{missing}» قبل السطر.")
+            owner = None
+        elif حرف_غريب:
+            رقم, حرف = حرف_غريب
+            نص_الحرف = 'لاتيني' if حرف.isascii() else 'عربي'
+            hint = (f"الحل: الاسم «{missing}» فيه حرف {نص_الحرف} «{حرف}» (الحرف رقم "
+                    f"{رقم} في الاسم) وسط حروف من نص تاني. الحرفين شكلهم قريب على "
+                    "الشاشة، فالمشكلة في الحرف نفسه: اكتب الاسم كله بنفس النص.")
+            owner = None
         if owner and owner[2].endswith('_KWARGS'):
             hint = (f"الحل: «{missing}» كلمة وسيط مسمّى في مكتبة {owner[0]}، "
                     f"بتتكتب {missing}=\"...\" جوه نداء، مش لوحدها.")
@@ -236,12 +331,15 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
     # لو الخطأ وقع جوه مكتبة، السطر بيقول كده فوق الرسالة. الرسالة القديمة
     # زي ما هي تحته: اللي اتعوّد عليها مايتغيّرش عليه حاجة.
     owner_note = ''
-    try:
-        from core import library_owner
-        owner_note = library_owner.note(error)
-    except Exception:
-        # مقصود: تحديد صاحب الخطأ إضافة، ومش سبب لسقوط رسالة الخطأ نفسها.
-        owner_note = ''
+    # سطر المكتبة بيتشال لما الاسم جوه نص أو فيه حرف من نص تاني: الاسم في
+    # الحالتين دول مش كلمة مكتبة، والسطر بيودّي المستخدم يدوّر على مكتبة.
+    if not (داخل_نص or حرف_غريب):
+        try:
+            from core import library_owner
+            owner_note = library_owner.note(error)
+        except Exception:
+            # مقصود: تحديد صاحب الخطأ إضافة، ومش سبب لسقوط رسالة الخطأ نفسها.
+            owner_note = ''
     text = (owner_note + '\n' if owner_note else '') + \
         f'APL-{type(error).__name__}: {filename}:{line}:{column}\n{describe(error)}\n'
     if hint:
@@ -268,8 +366,13 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
             # مقصود: الاقتراح بس، ومش لازم يوقف عرض الخطأ.
             pass
         names -= {missing}
-        matches = difflib.get_close_matches(missing, names, n=1, cutoff=.65)
-        if matches:
+        matches = difflib.get_close_matches(missing, names, n=3, cutoff=.65)
+        # الاقتراح بس لما الفرق يبان على الشاشة. اسم جوه نص، أو فيه حرف من نص
+        # تاني، أو فيه اسم في البرنامج بيتفرق عن اللي اتكتب في تشكيل/شكل حرف
+        # (يعني القارئ شايفه مطابق): مفيش اقتراح.
+        if any(_متشابه_على_الشاشة(missing, m) for m in matches):
+            matches = []
+        if matches and not داخل_نص and not حرف_غريب:
             text += '\n' + _dym(_preferred_word(matches[0]))
     # Did-you-mean for a misspelled attribute or a missing local module.
     if isinstance(error, AttributeError) and getattr(error, 'name', None) \
@@ -328,7 +431,9 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
     from core.library_words import hint as _library_hint
     missing = None
     name = _missing_name(error)
-    if isinstance(error, NameError) and name:
+    if isinstance(error, NameError) and name and not (داخل_نص or حرف_غريب):
+        # الاسم جوه نص أو فيه حرف من نص تاني مش كلمة مكتبة: سطر المكتبة
+        # بيودّي المستخدم يدوّر على حاجة ملهاش لازمة.
         missing = _library_hint(name)
     elif isinstance(error, AttributeError):
         import re
