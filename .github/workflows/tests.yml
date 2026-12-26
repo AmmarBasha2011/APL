@@ -30,4 +30,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: تشغيل اختبارات اللغة
+        env:
+          # على ويندوز الأنابيب بتبقى cp1252، وأي اختبار بيطبع عربي بيرمي.
+          PYTHONUTF8: "1"
         run: python tests/run_tests.py -v
