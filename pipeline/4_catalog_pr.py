@@ -28,6 +28,12 @@ def split_checks(runs, exempt, passing):
 
 def sh(c, t=110):
     r = subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t, cwd=A); return (r.stdout + r.stderr).replace(T, '***')  # nosec B602
+
+def shrc(c, t=110):
+    """Like sh(), but the caller gets the exit code: a step that fails and a step that never
+    ran must not look the same from outside (26 Dec)."""
+    r = subprocess.run(c, shell=True, capture_output=True, text=True, timeout=t, cwd=A)  # nosec B602
+    return r.returncode, (r.stdout + r.stderr).replace(T, '***')
 def api(path, method='GET', data=None):
     req = urllib.request.Request('https://api.github.com/repos/AmmarBasha2011/APL' + path, method=method,
         data=json.dumps(data).encode() if data else None, headers={'Authorization': 'token ' + T, 'Accept': 'application/vnd.github+json'})
@@ -72,7 +78,20 @@ if sys.argv[1] == 'open':
     # merge that leaves the docs behind fails its own coverage test.
     # 110 s was enough for a handful of libraries; the word refresh reads every library in the
     # catalog, so it gets its own budget rather than failing a merge on the clock.
-    for f in ('build_doc_facts', 'refresh_library_words', 'build_grammar', 'check_libraries', 'build_playground'): print(f, sh(f'python3 tools/{f}.py', 900).splitlines()[-1:])
+    # A generator that fails must stop the merge, not print its last line and carry on.
+    # Defect, 26 Dec (#892): the PR merged with data/library_word_scan.json still saying
+    # libraries_read 8426 while the catalog said 8429. tools/refresh_library_words.py always
+    # rewrites that file, so its absence from the PR meant the step never ran or died - and
+    # from outside those two are identical when the step's exit code is thrown away. Two
+    # defects, both recorded here rather than in a note: (1) a failing generator passed,
+    # (2) a generated file looked merely "not updated". Print the last 40 lines and exit.
+    for f in ('build_doc_facts', 'refresh_library_words', 'build_grammar', 'check_libraries', 'build_playground'):
+        rc, out = shrc(f'python3 tools/{f}.py', 900)
+        if rc:
+            print(f'GENERATOR FAILED: {f} exited {rc}')
+            print('\n'.join(out.splitlines()[-40:]))
+            raise SystemExit(f'generator {f} exited {rc}: not opening a merge on a broken generator')
+        print(f, out.splitlines()[-1:])
     print(sh('git -c user.email=ammarbasha2011@users.noreply.github.com -c user.name=AmmarBasha2011 commit -qam "Add %d Arabized libraries, wave 3 (catalog %d)"' % (len(add), len(d))))
     print('added', len(add), 'catalog', len(d), 'names', [r['name'] for r in add][:3], '...')
     os.makedirs(os.path.expanduser('~/w3'), exist_ok=True)  # a fresh runner has no ~/w3; this
