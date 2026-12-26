@@ -1,24 +1,26 @@
 {
- "generated_at": "2026-12-26T18:40:00Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-26T18:58:01Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1337,
    "name": "ssb_jordbruk_fagfunksjoner",
-   "repo": "AmmarBasha2011/apl-ssb_jordbruk_fagfunksjoner",
    "title": "مكتبة ssb_jordbruk_fagfunksjoner للغة APL",
-   "row": 1337
+   "repo": "AmmarBasha2011/apl-ssb_jordbruk_fagfunksjoner"
   },
   {
+   "row": 1338,
    "name": "vulpai",
-   "repo": "AmmarBasha2011/apl-vulpai",
    "title": "مكتبة vulpai للغة APL",
-   "row": 1338
+   "repo": "AmmarBasha2011/apl-vulpai"
   },
   {
+   "row": 1339,
    "name": "zipline",
-   "repo": "AmmarBasha2011/apl-zipline",
    "title": "مكتبة zipline للغة APL",
-   "row": 1339
+   "repo": "AmmarBasha2011/apl-zipline"
   }
- ]
+ ],
+ "closed_from": "2026-12-26T18:40:00Z"
 }
