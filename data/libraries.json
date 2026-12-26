@@ -45670,5 +45670,90 @@
     "name": "simple_prompts_mcp",
     "repo": "AmmarBasha2011/apl-simple_prompts_mcp",
     "title": "مكتبة simple_prompts_mcp للغة APL"
+  },
+  {
+    "name": "autoapi",
+    "repo": "AmmarBasha2011/apl-autoapi",
+    "title": "مكتبة autoapi للغة APL"
+  },
+  {
+    "name": "sphinx_automodapi",
+    "repo": "AmmarBasha2011/apl-sphinx_automodapi",
+    "title": "مكتبة sphinx_automodapi للغة APL"
+  },
+  {
+    "name": "sphinx_gallery",
+    "repo": "AmmarBasha2011/apl-sphinx_gallery",
+    "title": "مكتبة sphinx_gallery للغة APL"
+  },
+  {
+    "name": "sphinxawesome_theme",
+    "repo": "AmmarBasha2011/apl-sphinxawesome_theme",
+    "title": "مكتبة sphinxawesome_theme للغة APL"
+  },
+  {
+    "name": "sphinxemoji",
+    "repo": "AmmarBasha2011/apl-sphinxemoji",
+    "title": "مكتبة sphinxemoji للغة APL"
+  },
+  {
+    "name": "sqlfluff_templater_dbt",
+    "repo": "AmmarBasha2011/apl-sqlfluff_templater_dbt",
+    "title": "مكتبة sqlfluff_templater_dbt للغة APL"
+  },
+  {
+    "name": "srttranslatelocal",
+    "repo": "AmmarBasha2011/apl-srttranslatelocal",
+    "title": "مكتبة srttranslatelocal للغة APL"
+  },
+  {
+    "name": "filemeta",
+    "repo": "AmmarBasha2011/apl-filemeta",
+    "title": "مكتبة filemeta للغة APL"
+  },
+  {
+    "name": "sphinx_immaterial",
+    "repo": "AmmarBasha2011/apl-sphinx_immaterial",
+    "title": "مكتبة sphinx_immaterial للغة APL"
+  },
+  {
+    "name": "sphinx_intl",
+    "repo": "AmmarBasha2011/apl-sphinx_intl",
+    "title": "مكتبة sphinx_intl للغة APL"
+  },
+  {
+    "name": "sphinx_issues",
+    "repo": "AmmarBasha2011/apl-sphinx_issues",
+    "title": "مكتبة sphinx_issues للغة APL"
+  },
+  {
+    "name": "storage_bridge",
+    "repo": "AmmarBasha2011/apl-storage_bridge",
+    "title": "مكتبة storage_bridge للغة APL"
+  },
+  {
+    "name": "tamilocrx",
+    "repo": "AmmarBasha2011/apl-tamilocrx",
+    "title": "مكتبة tamilocrx للغة APL"
+  },
+  {
+    "name": "evm_py",
+    "repo": "AmmarBasha2011/apl-evm_py",
+    "title": "مكتبة evm_py للغة APL"
+  },
+  {
+    "name": "sphinx_llm",
+    "repo": "AmmarBasha2011/apl-sphinx_llm",
+    "title": "مكتبة sphinx_llm للغة APL"
+  },
+  {
+    "name": "sphinx_markdown_builder",
+    "repo": "AmmarBasha2011/apl-sphinx_markdown_builder",
+    "title": "مكتبة sphinx_markdown_builder للغة APL"
+  },
+  {
+    "name": "sphinx_needs",
+    "repo": "AmmarBasha2011/apl-sphinx_needs",
+    "title": "مكتبة sphinx_needs للغة APL"
   }
 ]
