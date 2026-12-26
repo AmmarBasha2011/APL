@@ -1,8 +1,8 @@
 {
- "libraries_read": 8438,
+ "libraries_read": 8424,
  "libraries_without_file": 0,
  "without_file": [],
- "libraries_with_no_words": 276,
+ "libraries_with_no_words": 274,
  "no_words": [
   "aadil_nazar_sindhi_nlp",
   "abstract_block_dumper",
@@ -198,8 +198,6 @@
   "mongodb_connect",
   "monosmith",
   "multiviewstacking",
-  "mypy_boto3_cloudformation",
-  "mypy_boto3_secretsmanager",
   "native_sparse_attention_pytorch",
   "nominal_streaming",
   "nornir_utils",
@@ -281,5 +279,5 @@
   "wink_sdk_extranet_property_register",
   "yandex_query_client"
  ],
- "at": "2026-12-26T06:58:32Z"
+ "at": "2026-12-26T07:18:02Z"
 }
