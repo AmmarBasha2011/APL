@@ -142,6 +142,7 @@ _CODE_TOPICS = {
     "APL-E045": "TypeError",
     "APL-E046": "UnboundLocalError",
     "APL-E047": "ModuleNotFoundError",
+    "APL-E048": "ValueError",
     "APL-E101": "SyntaxError",
     "APL-E102": "NameError",
     "APL-E103": "TypeError",
