@@ -1,26 +1,24 @@
 {
- "generated_at": "2026-12-26T15:29:29Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-26T18:40:00Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1334,
-   "name": "notfound",
-   "title": "مكتبة notfound للغة APL",
-   "repo": "AmmarBasha2011/apl-notfound"
+   "name": "ssb_jordbruk_fagfunksjoner",
+   "repo": "AmmarBasha2011/apl-ssb_jordbruk_fagfunksjoner",
+   "title": "مكتبة ssb_jordbruk_fagfunksjoner للغة APL",
+   "row": 1337
   },
   {
-   "row": 1335,
-   "name": "sphinx_reredirects",
-   "title": "مكتبة sphinx_reredirects للغة APL",
-   "repo": "AmmarBasha2011/apl-sphinx_reredirects"
+   "name": "vulpai",
+   "repo": "AmmarBasha2011/apl-vulpai",
+   "title": "مكتبة vulpai للغة APL",
+   "row": 1338
   },
   {
-   "row": 1336,
-   "name": "sphinx_sitemap",
-   "title": "مكتبة sphinx_sitemap للغة APL",
-   "repo": "AmmarBasha2011/apl-sphinx_sitemap"
+   "name": "zipline",
+   "repo": "AmmarBasha2011/apl-zipline",
+   "title": "مكتبة zipline للغة APL",
+   "row": 1339
   }
- ],
- "closed_from": "2026-12-26T14:08:28Z"
+ ]
 }
