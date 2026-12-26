@@ -8905,11 +8905,6 @@
     "title": "مكتبة frictionless للغة APL"
   },
   {
-    "name": "wheel_stub",
-    "repo": "AmmarBasha2011/apl-wheel_stub",
-    "title": "مكتبة wheel_stub للغة APL"
-  },
-  {
     "name": "ngrok",
     "repo": "AmmarBasha2011/apl-ngrok",
     "title": "مكتبة ngrok للغة APL"
@@ -18208,11 +18203,6 @@
     "name": "opcua",
     "repo": "AmmarBasha2011/apl-opcua",
     "title": "مكتبة opcua للغة APL"
-  },
-  {
-    "name": "ansys_mechanical_stubs",
-    "repo": "AmmarBasha2011/apl-ansys_mechanical_stubs",
-    "title": "مكتبة ansys_mechanical_stubs للغة APL"
   },
   {
     "name": "diffsol_jax",
@@ -31467,105 +31457,6 @@
     ]
   },
   {
-    "name": "mypy_boto3_cloudformation",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_cloudformation",
-    "title": "مكتبة mypy_boto3_cloudformation للغة APL",
-    "package": "mypy-boto3-cloudformation",
-    "requires": [
-      "mypy-boto3-cloudformation"
-    ]
-  },
-  {
-    "name": "mypy_boto3_dynamodb",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_dynamodb",
-    "title": "مكتبة mypy_boto3_dynamodb للغة APL",
-    "package": "mypy-boto3-dynamodb",
-    "requires": [
-      "mypy-boto3-dynamodb"
-    ]
-  },
-  {
-    "name": "mypy_boto3_ec2",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_ec2",
-    "title": "مكتبة mypy_boto3_ec2 للغة APL",
-    "package": "mypy-boto3-ec2",
-    "requires": [
-      "mypy-boto3-ec2"
-    ]
-  },
-  {
-    "name": "mypy_boto3_glue",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_glue",
-    "title": "مكتبة mypy_boto3_glue للغة APL",
-    "package": "mypy-boto3-glue",
-    "requires": [
-      "mypy-boto3-glue"
-    ]
-  },
-  {
-    "name": "mypy_boto3_lambda",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_lambda",
-    "title": "مكتبة mypy_boto3_lambda للغة APL",
-    "package": "mypy-boto3-lambda",
-    "requires": [
-      "mypy-boto3-lambda"
-    ]
-  },
-  {
-    "name": "mypy_boto3_rds",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_rds",
-    "title": "مكتبة mypy_boto3_rds للغة APL",
-    "package": "mypy-boto3-rds",
-    "requires": [
-      "mypy-boto3-rds"
-    ]
-  },
-  {
-    "name": "mypy_boto3_s3",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_s3",
-    "title": "مكتبة mypy_boto3_s3 للغة APL",
-    "package": "mypy-boto3-s3",
-    "requires": [
-      "mypy-boto3-s3"
-    ]
-  },
-  {
-    "name": "mypy_boto3_secretsmanager",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_secretsmanager",
-    "title": "مكتبة mypy_boto3_secretsmanager للغة APL",
-    "package": "mypy-boto3-secretsmanager",
-    "requires": [
-      "mypy-boto3-secretsmanager"
-    ]
-  },
-  {
-    "name": "mypy_boto3_sqs",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_sqs",
-    "title": "مكتبة mypy_boto3_sqs للغة APL",
-    "package": "mypy-boto3-sqs",
-    "requires": [
-      "mypy-boto3-sqs"
-    ]
-  },
-  {
-    "name": "mypy_boto3_ssm",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_ssm",
-    "title": "مكتبة mypy_boto3_ssm للغة APL",
-    "package": "mypy-boto3-ssm",
-    "requires": [
-      "mypy-boto3-ssm"
-    ]
-  },
-  {
-    "name": "mypy_boto3_sts",
-    "repo": "AmmarBasha2011/apl-mypy_boto3_sts",
-    "title": "مكتبة mypy_boto3_sts للغة APL",
-    "package": "mypy-boto3-sts",
-    "requires": [
-      "mypy-boto3-sts"
-    ]
-  },
-  {
     "name": "naptha_automcp",
     "repo": "AmmarBasha2011/apl-naptha_automcp",
     "title": "مكتبة naptha_automcp للغة APL",
@@ -32292,15 +32183,6 @@
     "package": "tyba-client",
     "requires": [
       "tyba-client"
-    ]
-  },
-  {
-    "name": "types_boto3_s3",
-    "repo": "AmmarBasha2011/apl-types_boto3_s3",
-    "title": "مكتبة types_boto3_s3 للغة APL",
-    "package": "types-boto3-s3",
-    "requires": [
-      "types-boto3-s3"
     ]
   },
   {
