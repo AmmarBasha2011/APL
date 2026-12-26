@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T23:14:05Z",
+ "generated_at": "2026-12-26T00:19:25Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -73,6 +73,24 @@
    "repo": "AmmarBasha2011/apl-homestock",
    "title": "مكتبة homestock للغة APL",
    "row": 1288
+  },
+  {
+   "name": "litests",
+   "repo": "AmmarBasha2011/apl-litests",
+   "title": "مكتبة litests للغة APL",
+   "row": 1289
+  },
+  {
+   "name": "multicloud_storage",
+   "repo": "AmmarBasha2011/apl-multicloud_storage",
+   "title": "مكتبة multicloud_storage للغة APL",
+   "row": 1290
+  },
+  {
+   "name": "mypy_boto3_cognito_idp",
+   "repo": "AmmarBasha2011/apl-mypy_boto3_cognito_idp",
+   "title": "مكتبة mypy_boto3_cognito_idp للغة APL",
+   "row": 1291
   }
  ]
 }
