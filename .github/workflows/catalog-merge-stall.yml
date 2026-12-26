@@ -4,9 +4,12 @@ name: Catalog merge stall
 # waiting for someone's read to notice hours later. This runs on APL's scheduler because
 # APL's scheduled workflows demonstrably fire, and it reads the catalog state rather than
 # living in the repository it watches.
-#   late fire   due 3 h ago and nothing opened
+#   late fire   rows waiting and the merge came due 3 h ago with nothing opened
 #   sat         a merge-* branch ahead of main for more than 1 h
-#   stall       the catalog has not moved for 4 h
+#   stall       rows waiting and the catalog has not moved for 4 h
+# Rows waiting come from data/pending_merge.json, the flip's own pending set: with nothing
+# waiting there is nothing to merge, so an old catalog is healthy rather than late
+# (main, 27 Dec). A pending set that cannot be read is a cannot-tell, never a quiet pass.
 # The queue-side view (rows waiting, by repo pointer) stays in oss-pool: pypi/merge_watch.py.
 
 on:
@@ -15,9 +18,13 @@ on:
   workflow_dispatch:
     inputs:
       simulate_defect:
-        description: 'Prove the alarm end to end: shift now by 6 h so the check must fail'
+        description: 'Prove the alarm end to end: shift now by 6 h and assume 5 rows waiting, so the check must fail'
         type: boolean
         default: false
+      pending_count:
+        description: 'Override rows waiting (blank = read data/pending_merge.json)'
+        type: string
+        default: ''
 
 # Read-only on purpose. The repository does not grant Actions the right to create issues or pull
 # requests (main, 22 Dec: the workflow token is the widest thing here and the least specific, so it
@@ -45,11 +52,19 @@ jobs:
         run: |
           set +e
           NOWARG=""
+          PENDINGARG=""
+          if [ -n "${{ inputs.pending_count }}" ]; then
+            PENDINGARG="--pending-count ${{ inputs.pending_count }}"
+            echo "pending_count override: $PENDINGARG"
+          fi
           if [ "${{ inputs.simulate_defect }}" = "true" ]; then
             NOWARG="--now $(date -u -d '+6 hours' +%Y-%m-%dT%H:%M:%SZ)"
-            echo "simulate_defect: checking at $NOWARG"
+            if [ -z "$PENDINGARG" ]; then
+              PENDINGARG="--pending-count 5"
+            fi
+            echo "simulate_defect: checking at $NOWARG with $PENDINGARG"
           fi
-          python3 tools/check_merge_stall.py $NOWARG | tee /tmp/gate.txt
+          python3 tools/check_merge_stall.py $NOWARG $PENDINGARG | tee /tmp/gate.txt
           CODE=${PIPESTATUS[0]}
           set -e
           echo "code=$CODE" >> "$GITHUB_OUTPUT"

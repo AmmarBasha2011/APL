@@ -6,9 +6,14 @@ data/libraries.json, and a catalog that has not moved for 4 h is a stall. This r
 APL's scheduler, which demonstrably fires, and reads the catalog state instead of living
 in the repository it watches.
 
-  late fire   due 3 h ago and nothing was opened (no merge-* branch ahead of main)
+  late fire   rows are waiting and the merge came due 3 h ago with nothing opened
   sat         a merge-* branch has been ahead of main for more than 1 h
-  stall       the catalog has not moved for 4 h
+  stall       rows are waiting and the catalog has not moved for 4 h
+
+Rows waiting come from data/pending_merge.json (the flip's own pending set). With nothing
+waiting there is nothing to merge, so an old catalog is healthy, not late: the age lines
+only fire when at least one row is waiting. A pending set that cannot be read is a
+cannot-tell, never a quiet pass.
 
 A merge branch counts as open only while its data/libraries.json holds more rows than
 main's: the branch that produced a squash merge stays behind for ever, and counting it
@@ -45,12 +50,24 @@ def rows_at(ref):
         return None
 
 
+def pending_rows(ref, path):
+    """Rows waiting for a catalog merge, from the flip's pending set at ref."""
+    doc = json.loads(sh('git', 'show', '%s:%s' % (ref, path)))
+    rows = doc.get('rows') if isinstance(doc, dict) else doc
+    if rows is None:
+        raise RuntimeError('%s at %s has no rows' % (path, ref))
+    return len(rows)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--due-hours', type=float, default=3.0)
     p.add_argument('--stall-hours', type=float, default=4.0)
     p.add_argument('--sit-hours', type=float, default=1.0)
     p.add_argument('--now', default=None)
+    p.add_argument('--pending-file', default='data/pending_merge.json')
+    p.add_argument('--pending-count', type=int, default=None,
+                   help='override the pending count, to prove the alarm end to end')
     a = p.parse_args()
 
     try:
@@ -72,27 +89,33 @@ def main():
             if n and n > main_rows:
                 open_branches.append((parse_iso(sh('git', 'log', '-1', '--format=%cI', ref)), ref))
         open_branches.sort()
+        pending = a.pending_count if a.pending_count is not None else pending_rows('origin/main', a.pending_file)
     except Exception as e:
         print('CANNOT TELL: %s' % e)
         return 2
 
     age = (now - merged).total_seconds() / 3600.0
     sat = (now - open_branches[0][0]).total_seconds() / 3600.0 if open_branches else None
-    print('catalog %d rows | merge age %.1f h (last %s) | open merge branches %d%s'
+    print('catalog %d rows | merge age %.1f h (last %s) | open merge branches %d%s | rows waiting %d'
           % (main_rows, age, merged.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-             len(open_branches), '' if sat is None else ' (oldest %.1f h: %s)' % (sat, open_branches[0][1])))
+             len(open_branches), '' if sat is None else ' (oldest %.1f h: %s)' % (sat, open_branches[0][1]),
+             pending))
 
     if sat is not None and sat >= a.sit_hours:
         print('DEFECT opened and sat: %s has been ahead of main for %.1f h, past the %.0f h line. '
               'The merge opened; nobody landed it.' % (open_branches[0][1], sat, a.sit_hours))
         return 1
+    if not pending:
+        print('OK: nothing waiting for a merge (catalog age %.1f h, %d open merge branch(es)); the age lines do not '
+              'apply while rows waiting is 0.' % (age, len(open_branches)))
+        return 0
     if age >= a.stall_hours:
-        print('DEFECT stall: the catalog has not moved for %.1f h, past the %.0f h line, and %d merge branch(es) are open.'
-              % (age, a.stall_hours, len(open_branches)))
+        print('DEFECT stall: %d row(s) waiting and the catalog has not moved for %.1f h, past the %.0f h line, and '
+              '%d merge branch(es) are open.' % (pending, age, a.stall_hours, len(open_branches)))
         return 1
     if age >= a.due_hours and not open_branches:
-        print('DEFECT late fire: the merge was due %.1f h ago and nothing was opened (no merge-* branch ahead of main).'
-              % age)
+        print('DEFECT late fire: %d row(s) waiting and the merge was due %.1f h ago with nothing opened '
+              '(no merge-* branch ahead of main).' % (pending, age))
         return 1
     print('OK: below the lines, or a merge is in flight (due at %.0f h, sit at %.0f h, stall at %.0f h)'
           % (a.due_hours, a.sit_hours, a.stall_hours))
