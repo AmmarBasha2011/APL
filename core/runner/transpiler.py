@@ -136,12 +136,141 @@ def _kw(line: str, kw: str) -> bool:
 
 
 def _signature_defaults(rest):
-    """الثوابت في توقيع الدالة: `ق=لا_شيء` و`@dataclass(order=صواب)`.
+    """الثوابت في قيم الوسائط: `ق=لا_شيء` و`@dataclass(order=صواب)`.
 
     التوقيع بيتبني هنا مش في `_inline_replace`، فـ`لا_شيء` و`صواب` كانوا بيوصلوا
     بايثون بالعربي ويرفعوا E009، وهم شغالين في أي تعبير عادي.
+
+    دي بتتنادى على قيم بس: القيمة الافتراضية لوسيط، أو وسيط ديكوريتور. متتنداش
+    على توقيع كامل، لأن اسم الوسيط مش قيمة (شوف `_signature_params`).
     """
     return _CONSTANT_PATTERN.sub(lambda m: _CONSTANTS[m.group(1)], rest)
+
+
+def _split_signature(rest):
+    """`اسم(وسائط) ذيل` -> (الاسم، الوسائط، الذيل).
+
+    الأقواس جوه الوسائط متوازنة (`ق=نطاق(1, 2)` وسيط واحد مش اتنين)، فالقوس
+    القافل هو اللي بيرجّع العدّاد لصفر، مش أول `)` في السطر.
+    """
+    opened = rest.find("(")
+    if opened == -1:
+        return rest, None, ""
+    depth = 0
+    quote = None
+    i = opened
+    while i < len(rest):
+        ch = rest[i]
+        if quote:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch in "\"'":
+            quote = ch
+        elif ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                return rest[:opened], rest[opened + 1:i], rest[i + 1:]
+        i += 1
+    return rest, None, ""
+
+
+def _split_top_level(text, sep=","):
+    """يقسم على الفواصل اللي بره الأقواس والنصوص."""
+    parts = []
+    buf = []
+    depth = 0
+    quote = None
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            buf.append(ch)
+            if ch == "\\" and i + 1 < len(text):
+                buf.append(text[i + 1])
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch in "\"'":
+            quote = ch
+            buf.append(ch)
+        elif ch in "([{":
+            depth += 1
+            buf.append(ch)
+        elif ch in ")]}":
+            depth -= 1
+            buf.append(ch)
+        elif ch == sep and depth == 0:
+            parts.append("".join(buf))
+            buf = []
+        else:
+            buf.append(ch)
+        i += 1
+    parts.append("".join(buf))
+    return parts
+
+
+def _default_at(param):
+    """مكان `=` اللي بيبدأ القيمة الافتراضية في وسيط، أو -1.
+
+    `==` و`!=` و`<=` و`>=` و`:=` مش بداية قيمة افتراضية.
+    """
+    depth = 0
+    quote = None
+    i = 0
+    n = len(param)
+    while i < n:
+        ch = param[i]
+        if quote:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch in "\"'":
+            quote = ch
+        elif ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        elif ch == "=" and depth == 0:
+            prev = param[i - 1] if i else ""
+            nxt = param[i + 1] if i + 1 < n else ""
+            if nxt == "=":
+                i += 2
+                continue
+            if prev in "=!<>:":
+                i += 1
+                continue
+            return i
+        i += 1
+    return -1
+
+
+def _signature_params(rest):
+    """توقيع دالة، والثوابت بتتحوّل في القيم الافتراضية بس.
+
+    قبل كده كانت الثوابت بتتحوّل على التوقيع كله، فوسيط اسمه `ط` (أو `ه`) كان
+    بيطلع `def ف(math.pi):` — `SyntaxError` في دالة سليمة، والأمثلة اللي بتسمي
+    وسيط `ط` وقعت كلها. الاسم مش قيمة: `ط` في مكان الاسم اسم، و`ط` بعد `=` هي
+    الثابت. نفس الحكاية للتعليق النوعي `س: نص` والرجوع `-> نص`.
+    """
+    head, params, tail = _split_signature(rest)
+    if params is None:
+        return rest
+    translated = []
+    for param in _split_top_level(params):
+        cut = _default_at(param)
+        if cut == -1:
+            translated.append(param)
+        else:
+            translated.append(param[:cut + 1] + _signature_defaults(param[cut + 1:]))
+    return f"{head}({','.join(translated)}){tail}"
 
 
 def transpile_line(line: str) -> str:
@@ -315,7 +444,7 @@ def transpile_line(line: str) -> str:
         for arabic_type, english_type in _TYPE_NAMES.items():
             rest = re.sub(rf':\s*{arabic_type}(?=[^\w])', f': {english_type}', rest)
             rest = re.sub(rf'->\s*{arabic_type}(?=[^\w])', f'-> {english_type}', rest)
-        return f"{indent}async def {_signature_defaults(rest)}"
+        return f"{indent}async def {_signature_params(rest)}"
     if ((stripped.startswith("دالة_") or stripped.startswith("_apl_udf_دالة_"))
             and "(" in stripped) or stripped.startswith("دالة ") \
             or (stripped.startswith("دالة(") and False):
@@ -341,7 +470,7 @@ def transpile_line(line: str) -> str:
         for arabic_type, english_type in _TYPE_NAMES.items():
             rest = re.sub(rf':\s*{arabic_type}(?=[^\w])', f': {english_type}', rest)
             rest = re.sub(rf'->\s*{arabic_type}(?=[^\w])', f'-> {english_type}', rest)
-        return f"{indent}def {_signature_defaults(rest)}"
+        return f"{indent}def {_signature_params(rest)}"
     if stripped.startswith("ارجع"):
         rest = stripped[4:].strip()
         return f"{indent}return {_inline_replace(rest)}" if rest else f"{indent}return"
