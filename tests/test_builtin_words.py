@@ -11,7 +11,7 @@
 `أقصى(` لوحده.
 """
 import os
-import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -41,15 +41,6 @@ def child_env(work):
     }
 
 
-#: أي سلسلة طويلة من حروف/أرقام زي دي هي شكل توكن أو مفتاح، مش خرج عادي.
-_TOKEN_SHAPE = re.compile(r'[A-Za-z0-9_\-]{24,}')
-
-
-def excerpt(text, limit=300):
-    """مقتطف للتقارير: سطر واحد، مقصوص، ومن غير أي حاجة شكلها توكن."""
-    return _TOKEN_SHAPE.sub('***', ' '.join(str(text).split()))[:limit]
-
-
 def check(label, ok, detail=''):
     global failures
     print(('PASS  ' if ok else 'FAIL  ') + label + (('  ' + str(detail)[:300]) if not ok else ''))
@@ -64,7 +55,11 @@ def run(work, name, source):
     result = subprocess.run([sys.executable, str(ROOT / 'apl.py'), str(path)],
                             capture_output=True, text=True, encoding='utf-8',
                             env=env, timeout=120)
-    return result.returncode, result.stdout + result.stderr
+    # الخرج بيتكتب في ملف جوه مجلد الاختبار، والفحص بيقرا الملف. المحتوى نفسه
+    # مابيتبعتش لأي print: اللي بيتطبع هو المسار بس (CodeQL 2752).
+    out_file = work / f'{name}.out'
+    out_file.write_text(result.stdout + result.stderr, encoding='utf-8')
+    return result.returncode, out_file
 
 
 CASES = [
@@ -82,17 +77,25 @@ CASES = [
 
 
 def main():
-    with tempfile.TemporaryDirectory() as temp:
-        work = Path(temp)
-        for index, (name, source, expected) in enumerate(CASES):
-            code, out = run(work, f'c{index}', source)
-            check(name, code == 0 and expected in out, f'rc={code} {excerpt(out)!r}')
+    # مش TemporaryDirectory: لو الاختبار فشل بنسيب المجلد عشان مسار الخرج اللي
+    # بيتطبع يبقى مفيد فعلًا. التشغيل الناجح بينضّف نفسه في الآخر.
+    work = Path(tempfile.mkdtemp(prefix='apl-words-'))
+    for index, (name, source, expected) in enumerate(CASES):
+        code, out_file = run(work, f'c{index}', source)
+        out = out_file.read_text(encoding='utf-8')
+        check(name, code == 0 and expected in out, f'rc={code} out={out_file}')
 
-        code, out = run(work, 'bad', 'اطبع(أقصى([1, 5]))\n')
-        check('مفيش متغير غير معروف', 'APL-E009' not in out, excerpt(out))
-        check('ومفيش Traceback', 'Traceback' not in out, excerpt(out))
+    code, out_file = run(work, 'bad', 'اطبع(أقصى([1, 5]))\n')
+    out = out_file.read_text(encoding='utf-8')
+    check('مفيش متغير غير معروف', 'APL-E009' not in out, f'rc={code} out={out_file}')
+    check('ومفيش Traceback', 'Traceback' not in out, f'rc={code} out={out_file}')
 
     path_checks()
+
+    if failures == 0:
+        shutil.rmtree(work, ignore_errors=True)
+    else:
+        print(f'خرج البرامج زي ما هو في {work}')
 
     print('كله نجح' if failures == 0 else f'{failures} فشل')
     return 1 if failures else 0
