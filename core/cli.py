@@ -59,6 +59,7 @@ import json
 import os
 import re
 import sys
+from typing import Any, Callable
 from pathlib import Path
 
 from core.runner.source import read_source
@@ -1126,24 +1127,29 @@ def _quarantine_stdlib_shadows(folder=None, owner=None):
     return moved
 
 
-def _pip_spec_head(spec):
+def _pip_spec_head(spec: str) -> 'str | None':
     """The head of a dotted requirement, with its extras and version kept.
 
     'oslo.context' -> 'oslo', 'numpy.char>=1.20' -> 'numpy>=1.20'. None when the name has no dot,
     because then there is nothing to fall back to.
     """
-    match = _PIP_SPEC.match(spec.strip())
+    text = spec.strip()
+    if not _PIP_SPEC.match(text):
+        return None
+    match = re.match(r'^[A-Za-z0-9][A-Za-z0-9._-]*', text)
     if not match:
         return None
-    name = spec.strip().split('[')[0].split('>')[0].split('<')[0].split('=')[0].split('!')[0].split('~')[0]
+    name = match.group(0)
     if '.' not in name:
         return None
-    head = name.split('.')[0]
-    rest = spec.strip()[len(name):]
-    return head + rest
+    return name.split('.')[0] + text[len(name):]
 
 
-def _install_with_head_fallback(item, run_pip, owner=None, say=print, warn=None):
+def _install_with_head_fallback(item: str, run_pip: 'Callable[[str], Any]',
+                                owner: 'str | None' = None,
+                                say: 'Callable[[str], object] | None' = None,
+                                warn: 'Callable[[str], object] | None' = None,
+                                ) -> 'tuple[bool, Any]':
     """Install one requirement, retrying its head only if the full name fails.
 
     Full name first, always (main, 26 Dec): a package that exists under its full name must never be
@@ -1164,8 +1170,9 @@ def _install_with_head_fallback(item, run_pip, owner=None, say=print, warn=None)
     if retry.returncode != 0:
         return False, retry
     where = (' — ' + owner) if owner else ''
-    (say or (lambda *a, **k: None))(
-        '  تحذير: %s مش موجود على PyPI بالاسم الكامل، فاتسطّب %s بدله%s' % (item, head, where))
+    line = '  تحذير: %s مش موجود على PyPI بالاسم الكامل، فاتسطّب %s بدله%s' % (item, head, where)
+    if say is not None:
+        say(line)
     if warn is not None:
         warn('requirement %s fell back to %s%s' % (item, head, where))
     return True, retry
