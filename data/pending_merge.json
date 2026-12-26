@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T06:21:50Z",
+ "generated_at": "2026-12-26T06:22:36Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -121,6 +121,24 @@
    "repo": "AmmarBasha2011/apl-mypy_boto3_ebs",
    "title": "مكتبة mypy_boto3_ebs للغة APL",
    "row": 1323
+  },
+  {
+   "name": "sphinx_llm",
+   "repo": "AmmarBasha2011/apl-sphinx_llm",
+   "title": "مكتبة sphinx_llm للغة APL",
+   "row": 1324
+  },
+  {
+   "name": "sphinx_markdown_builder",
+   "repo": "AmmarBasha2011/apl-sphinx_markdown_builder",
+   "title": "مكتبة sphinx_markdown_builder للغة APL",
+   "row": 1325
+  },
+  {
+   "name": "sphinx_needs",
+   "repo": "AmmarBasha2011/apl-sphinx_needs",
+   "title": "مكتبة sphinx_needs للغة APL",
+   "row": 1326
   }
  ]
 }
