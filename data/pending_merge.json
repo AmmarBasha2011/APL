@@ -1,7 +1,14 @@
 {
  "generated_at": "2026-12-26T06:55:53Z",
  "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
+ "rows": [
+  {
+   "name": "SCINApy",
+   "repo": "AmmarBasha2011/apl-SCINApy",
+   "title": "مكتبة SCINApy للغة APL",
+   "row": 1331
+  }
+ ],
  "closed": [
   {
    "row": 1306,
