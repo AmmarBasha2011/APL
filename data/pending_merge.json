@@ -1,26 +1,12 @@
 {
- "generated_at": "2026-12-26T12:18:35Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-26T14:07:28Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1331,
-   "name": "SCINApy",
-   "title": "مكتبة SCINApy للغة APL",
-   "repo": "AmmarBasha2011/apl-SCINApy"
-  },
-  {
-   "row": 1332,
-   "name": "nex_face",
-   "title": "مكتبة nex_face للغة APL",
-   "repo": "AmmarBasha2011/apl-nex_face"
-  },
-  {
-   "row": 1333,
-   "name": "reclaim_python_sdk",
-   "title": "مكتبة reclaim_python_sdk للغة APL",
-   "repo": "AmmarBasha2011/apl-reclaim_python_sdk"
+   "name": "notfound",
+   "repo": "AmmarBasha2011/apl-notfound",
+   "title": "مكتبة notfound للغة APL",
+   "row": 1334
   }
- ],
- "closed_from": "2026-12-26T11:59:37Z"
+ ]
 }
