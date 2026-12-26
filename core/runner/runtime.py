@@ -42,6 +42,9 @@ class _apl_LazyMod:
         return repr(_apl_LazyMod._apl_load(self))
 
 
+# الثوابت المحجوزة (`ط` = pi، `ه` = e، `تاو`، `لانهائي_موجب`) بتتحوّل في
+# الترجمة لـ`math.pi` وشبهها، فالموديول لازم يكون موجود في مساحة البرنامج.
+math = _apl_LazyMod('math')
 zoneinfo = _apl_LazyMod('zoneinfo')
 decimal = _apl_LazyMod('decimal')
 fractions = _apl_LazyMod('fractions')
