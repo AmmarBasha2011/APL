@@ -59,6 +59,7 @@ import json
 import os
 import re
 import sys
+from typing import Any, Callable
 from pathlib import Path
 
 from core.runner.source import read_source
@@ -1126,6 +1127,57 @@ def _quarantine_stdlib_shadows(folder=None, owner=None):
     return moved
 
 
+def _pip_spec_head(spec: str) -> 'str | None':
+    """The head of a dotted requirement, with its extras and version kept.
+
+    'oslo.context' -> 'oslo', 'numpy.char>=1.20' -> 'numpy>=1.20'. None when the name has no dot,
+    because then there is nothing to fall back to.
+    """
+    text = spec.strip()
+    if not _PIP_SPEC.match(text):
+        return None
+    match = re.match(r'^[A-Za-z0-9][A-Za-z0-9._-]*', text)
+    if not match:
+        return None
+    name = match.group(0)
+    if '.' not in name:
+        return None
+    return name.split('.')[0] + text[len(name):]
+
+
+def _install_with_head_fallback(item: str, run_pip: 'Callable[[str], Any]',
+                                owner: 'str | None' = None,
+                                say: 'Callable[[str], object] | None' = None,
+                                warn: 'Callable[[str], object] | None' = None,
+                                ) -> 'tuple[bool, Any]':
+    """Install one requirement, retrying its head only if the full name fails.
+
+    Full name first, always (main, 26 Dec): a package that exists under its full name must never be
+    swapped for its head because the head installed more easily. The retry exists for the other
+    case - a manifest that names a submodule path of a real package (numpy.char) - and it is loud
+    on purpose: every fallback names the requirement, the head that worked and the library, because
+    a silent fallback is a bug that has learned to hide, and the row is what needs fixing.
+
+    Returns (ok, last_result). run_pip takes a spec and returns an object with .returncode.
+    """
+    result = run_pip(item)
+    if result.returncode == 0:
+        return True, result
+    head = _pip_spec_head(item)
+    if not head:
+        return False, result
+    retry = run_pip(head)
+    if retry.returncode != 0:
+        return False, retry
+    where = (' — ' + owner) if owner else ''
+    line = '  تحذير: %s مش موجود على PyPI بالاسم الكامل، فاتسطّب %s بدله%s' % (item, head, where)
+    if say is not None:
+        say(line)
+    if warn is not None:
+        warn('requirement %s fell back to %s%s' % (item, head, where))
+    return True, retry
+
+
 def _install_python_deps(requires, owner=None):
     """Install a library's Python packages.
 
@@ -1155,15 +1207,18 @@ def _install_python_deps(requires, owner=None):
         print(f'  تعذر تشغيل pip: {error}', file=sys.stderr)
         print('  سطّبها بنفسك: pip install ' + ' '.join(requires), file=sys.stderr)
         return list(requires)
+    def _run_pip(spec):
+        return subprocess.run(_pip_command() + [spec], capture_output=True, text=True,
+                              encoding='utf-8', errors='replace', env=pyenv.clean_env())
+
     if result.returncode != 0 and len(requires) > 1:
         # One package with no build for this Python must not block the rest:
-        # retry them one by one and name the ones that failed.
+        # retry them one by one and name the ones that failed. A dotted name that fails is retried
+        # under its head, loudly (see _install_with_head_fallback).
         failed = []
         for item in requires:
-            single = subprocess.run(_pip_command() + [item], capture_output=True,
-                                    text=True, encoding='utf-8', errors='replace',
-                                    env=pyenv.clean_env())
-            if single.returncode != 0:
+            ok, single = _install_with_head_fallback(item, _run_pip, owner=owner)
+            if not ok:
                 failed.append(item)
                 result = single
         if failed and len(failed) < len(requires):
@@ -1174,6 +1229,11 @@ def _install_python_deps(requires, owner=None):
                 print('  ' + line, file=sys.stderr)
             return list(failed)
         requires = failed or requires
+    elif result.returncode != 0:
+        ok, single = _install_with_head_fallback(requires[0], _run_pip, owner=owner)
+        if ok:
+            requires = []
+            result = single
     if result.returncode != 0:
         print('  فشل تثبيت حزم Python: ' + ' '.join(requires), file=sys.stderr)
         for line in (result.stderr or result.stdout or '').strip().splitlines()[-3:]:
