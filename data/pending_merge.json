@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T11:04:25Z",
+ "generated_at": "2026-12-27T11:06:12Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -19,6 +19,42 @@
    "repo": "AmmarBasha2011/apl-alloy",
    "title": "مكتبة alloy للغة APL",
    "row": 1342
+  },
+  {
+   "name": "bank_statement_separator",
+   "repo": "AmmarBasha2011/apl-bank_statement_separator",
+   "title": "مكتبة bank_statement_separator للغة APL",
+   "row": 1343
+  },
+  {
+   "name": "black_hole_solver",
+   "repo": "AmmarBasha2011/apl-black_hole_solver",
+   "title": "مكتبة black_hole_solver للغة APL",
+   "row": 1344
+  },
+  {
+   "name": "imgutils",
+   "repo": "AmmarBasha2011/apl-imgutils",
+   "title": "مكتبة imgutils للغة APL",
+   "row": 1345
+  },
+  {
+   "name": "faim_ipa",
+   "repo": "AmmarBasha2011/apl-faim_ipa",
+   "title": "مكتبة faim_ipa للغة APL",
+   "row": 1346
+  },
+  {
+   "name": "fast_bi_replication_control",
+   "repo": "AmmarBasha2011/apl-fast_bi_replication_control",
+   "title": "مكتبة fast_bi_replication_control للغة APL",
+   "row": 1347
+  },
+  {
+   "name": "fastembed",
+   "repo": "AmmarBasha2011/apl-fastembed",
+   "title": "مكتبة fastembed للغة APL",
+   "row": 1348
   }
  ]
 }
