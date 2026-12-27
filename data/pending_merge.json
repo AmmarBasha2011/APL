@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T11:09:40Z",
+ "generated_at": "2026-12-27T11:10:40Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -127,6 +127,12 @@
    "repo": "AmmarBasha2011/apl-petite",
    "title": "مكتبة petite للغة APL",
    "row": 1360
+  },
+  {
+   "name": "safetensors_dataset",
+   "repo": "AmmarBasha2011/apl-safetensors_dataset",
+   "title": "مكتبة safetensors_dataset للغة APL",
+   "row": 1361
   }
  ]
 }
