@@ -45562,5 +45562,115 @@
     "name": "zipline",
     "repo": "AmmarBasha2011/apl-zipline",
     "title": "مكتبة zipline للغة APL"
+  },
+  {
+    "name": "ai_proxy_core",
+    "repo": "AmmarBasha2011/apl-ai_proxy_core",
+    "title": "مكتبة ai_proxy_core للغة APL"
+  },
+  {
+    "name": "aider_lint_fixer",
+    "repo": "AmmarBasha2011/apl-aider_lint_fixer",
+    "title": "مكتبة aider_lint_fixer للغة APL"
+  },
+  {
+    "name": "alloy",
+    "repo": "AmmarBasha2011/apl-alloy",
+    "title": "مكتبة alloy للغة APL"
+  },
+  {
+    "name": "bank_statement_separator",
+    "repo": "AmmarBasha2011/apl-bank_statement_separator",
+    "title": "مكتبة bank_statement_separator للغة APL"
+  },
+  {
+    "name": "black_hole_solver",
+    "repo": "AmmarBasha2011/apl-black_hole_solver",
+    "title": "مكتبة black_hole_solver للغة APL"
+  },
+  {
+    "name": "imgutils",
+    "repo": "AmmarBasha2011/apl-imgutils",
+    "title": "مكتبة imgutils للغة APL"
+  },
+  {
+    "name": "faim_ipa",
+    "repo": "AmmarBasha2011/apl-faim_ipa",
+    "title": "مكتبة faim_ipa للغة APL"
+  },
+  {
+    "name": "fast_bi_replication_control",
+    "repo": "AmmarBasha2011/apl-fast_bi_replication_control",
+    "title": "مكتبة fast_bi_replication_control للغة APL"
+  },
+  {
+    "name": "fastembed",
+    "repo": "AmmarBasha2011/apl-fastembed",
+    "title": "مكتبة fastembed للغة APL"
+  },
+  {
+    "name": "fractionalcover3",
+    "repo": "AmmarBasha2011/apl-fractionalcover3",
+    "title": "مكتبة fractionalcover3 للغة APL"
+  },
+  {
+    "name": "iso18245",
+    "repo": "AmmarBasha2011/apl-iso18245",
+    "title": "مكتبة iso18245 للغة APL"
+  },
+  {
+    "name": "llm_1min",
+    "repo": "AmmarBasha2011/apl-llm_1min",
+    "title": "مكتبة llm_1min للغة APL"
+  },
+  {
+    "name": "macaw_auth",
+    "repo": "AmmarBasha2011/apl-macaw_auth",
+    "title": "مكتبة macaw_auth للغة APL"
+  },
+  {
+    "name": "mac_messages_mcp",
+    "repo": "AmmarBasha2011/apl-mac_messages_mcp",
+    "title": "مكتبة mac_messages_mcp للغة APL"
+  },
+  {
+    "name": "oscapify",
+    "repo": "AmmarBasha2011/apl-oscapify",
+    "title": "مكتبة oscapify للغة APL"
+  },
+  {
+    "name": "rotab",
+    "repo": "AmmarBasha2011/apl-rotab",
+    "title": "مكتبة rotab للغة APL"
+  },
+  {
+    "name": "sidepose",
+    "repo": "AmmarBasha2011/apl-sidepose",
+    "title": "مكتبة sidepose للغة APL"
+  },
+  {
+    "name": "sphinx_togglebutton",
+    "repo": "AmmarBasha2011/apl-sphinx_togglebutton",
+    "title": "مكتبة sphinx_togglebutton للغة APL"
+  },
+  {
+    "name": "sphinx_toolbox",
+    "repo": "AmmarBasha2011/apl-sphinx_toolbox",
+    "title": "مكتبة sphinx_toolbox للغة APL"
+  },
+  {
+    "name": "sphinx_external_toc",
+    "repo": "AmmarBasha2011/apl-sphinx_external_toc",
+    "title": "مكتبة sphinx_external_toc للغة APL"
+  },
+  {
+    "name": "petite",
+    "repo": "AmmarBasha2011/apl-petite",
+    "title": "مكتبة petite للغة APL"
+  },
+  {
+    "name": "safetensors_dataset",
+    "repo": "AmmarBasha2011/apl-safetensors_dataset",
+    "title": "مكتبة safetensors_dataset للغة APL"
   }
 ]
