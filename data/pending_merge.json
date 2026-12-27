@@ -1,26 +1,24 @@
 {
- "generated_at": "2026-12-26T18:58:01Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-27T11:04:25Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1337,
-   "name": "ssb_jordbruk_fagfunksjoner",
-   "title": "مكتبة ssb_jordbruk_fagfunksjoner للغة APL",
-   "repo": "AmmarBasha2011/apl-ssb_jordbruk_fagfunksjoner"
+   "name": "ai_proxy_core",
+   "repo": "AmmarBasha2011/apl-ai_proxy_core",
+   "title": "مكتبة ai_proxy_core للغة APL",
+   "row": 1340
   },
   {
-   "row": 1338,
-   "name": "vulpai",
-   "title": "مكتبة vulpai للغة APL",
-   "repo": "AmmarBasha2011/apl-vulpai"
+   "name": "aider_lint_fixer",
+   "repo": "AmmarBasha2011/apl-aider_lint_fixer",
+   "title": "مكتبة aider_lint_fixer للغة APL",
+   "row": 1341
   },
   {
-   "row": 1339,
-   "name": "zipline",
-   "title": "مكتبة zipline للغة APL",
-   "repo": "AmmarBasha2011/apl-zipline"
+   "name": "alloy",
+   "repo": "AmmarBasha2011/apl-alloy",
+   "title": "مكتبة alloy للغة APL",
+   "row": 1342
   }
- ],
- "closed_from": "2026-12-26T18:40:00Z"
+ ]
 }
