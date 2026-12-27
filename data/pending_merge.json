@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T11:07:44Z",
+ "generated_at": "2026-12-27T11:09:40Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -91,6 +91,42 @@
    "repo": "AmmarBasha2011/apl-oscapify",
    "title": "مكتبة oscapify للغة APL",
    "row": 1354
+  },
+  {
+   "name": "rotab",
+   "repo": "AmmarBasha2011/apl-rotab",
+   "title": "مكتبة rotab للغة APL",
+   "row": 1355
+  },
+  {
+   "name": "sidepose",
+   "repo": "AmmarBasha2011/apl-sidepose",
+   "title": "مكتبة sidepose للغة APL",
+   "row": 1356
+  },
+  {
+   "name": "sphinx_togglebutton",
+   "repo": "AmmarBasha2011/apl-sphinx_togglebutton",
+   "title": "مكتبة sphinx_togglebutton للغة APL",
+   "row": 1357
+  },
+  {
+   "name": "sphinx_toolbox",
+   "repo": "AmmarBasha2011/apl-sphinx_toolbox",
+   "title": "مكتبة sphinx_toolbox للغة APL",
+   "row": 1358
+  },
+  {
+   "name": "sphinx_external_toc",
+   "repo": "AmmarBasha2011/apl-sphinx_external_toc",
+   "title": "مكتبة sphinx_external_toc للغة APL",
+   "row": 1359
+  },
+  {
+   "name": "petite",
+   "repo": "AmmarBasha2011/apl-petite",
+   "title": "مكتبة petite للغة APL",
+   "row": 1360
   }
  ]
 }
