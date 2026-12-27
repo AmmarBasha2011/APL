@@ -47,7 +47,12 @@ def _collect_user_names(source: str) -> set:
         if match:
             for name in match.group(1).split(','):
                 names.add(name.strip().split()[-1])
+    # الاسم اللي بيتربط في "امسك": الشكل القديم "امسك مثل خطأ" بيربط الاسم اللي
+    # بعد "مثل"، والشكل المركّب "امسك مثل ValueError ك خطأ" بيربط اللي بعد "ك".
+    # الاسم لازم يتسجل قبل التحويل، وإلا "خطأ" بيتحوّل لـFalse في السطر اللي بعده.
     names.update(re.findall(r"(?:إمسك|امسك|except).*?(?:مثل|as)\s+([^\W\d]\w*)", source))
+    names.update(re.findall(r"(?:إمسك|امسك|except).*?(?:^|\s)(?:ك|كـ|as)\s+([^\W\d]\w*)",
+                            source, re.M))
     return names
 
 _COMPILE_LOCK = threading.RLock()
