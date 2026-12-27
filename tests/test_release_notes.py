@@ -161,6 +161,12 @@ try:
     commit("fix(build): إصلاح السكربت (#660)")
     commit("ci: تثبيت الأدوات (#649)")
     commit("Tests: --عمّال يشغّل الاختبارات متوازية (#16)")
+    # الأقسام دي بتتكتب بالعربي في كوميتات كتير، وكانت بتنزل في «تغييرات تانية».
+    commit("لغة: فراغ — كلمة البلوك الفاضي (#904)")
+    commit("أخطاء: ارفع ... من ... (#905)")
+    commit("أصناف: دالة_إنشاء كنداء (#901)")
+    commit("رسائل: اسم الخاصية بلغة المستخدم (#903)")
+    commit("اختبارات: run_tests.py يشغّل كل الملفات (#886)")
     g("tag", "v1")
 
     made = subprocess.run([sys.executable, str(ROOT / "tools" / "release_notes.py"), "v1", "v0"],
@@ -174,6 +180,18 @@ try:
     check("الإصلاح في مكانه", "### الإصلاحات" in notes and "إصلاح السكربت ([#660]" in notes, notes[:400])
     check("رقم الميزة مش لينك PR", "(ميزة 16)" in notes and "/pull/16)" not in notes, notes[:600])
     check("لينك PR الحقيقي موجود", "/pull/652)" in notes, notes[:400])
+    features_part = notes.split("### الإصلاحات")[0]
+    check("كوميت «لغة:» بينزل في الميزات من غير البادئة",
+          "فراغ — كلمة البلوك الفاضي ([#904]" in features_part, features_part[:600])
+    check("«أخطاء:» و«أصناف:» و«رسائل:» في الميزات",
+          all(item in features_part for item in (
+              "ارفع ... من ... ([#905]", "دالة_إنشاء كنداء ([#901]",
+              "اسم الخاصية بلغة المستخدم ([#903]")), features_part[:900])
+    tooling_part = ""
+    if "### الأدوات والـCI" in notes:
+        tooling_part = notes.split("### الأدوات والـCI")[-1].split("### تغييرات تانية")[0]
+    check("«اختبارات:» في الأدوات والـCI",
+          "اختبارات: run_tests.py يشغّل كل الملفات ([#886]" in tooling_part, tooling_part[:600])
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 

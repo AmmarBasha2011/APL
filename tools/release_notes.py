@@ -24,7 +24,8 @@ PREFIX = re.compile(r"^(feat|fix|ci|chore|docs|perf|pipeline|refactor|test|build
 CATALOG = re.compile(r"^(catalog:|Add \d+ Arabized librar|Add .*librar)", re.I)
 PR = re.compile(r"\(#(\d+)\)\s*$")
 LEAD = re.compile(r"^([^:：]{1,24})[:：]\s*")
-TOOLING = ("ci", "chore", "docs", "perf", "pipeline", "refactor", "test", "build", "style", "deps")
+TOOLING = ("ci", "chore", "docs", "perf", "pipeline", "refactor", "test", "build", "style", "deps",
+           "اختبارات")
 
 # Older merged work in this repo was titled "Language: ...", "Tests: ...",
 # "مكتبة: ..." and so on instead of a conventional-commit prefix. Those are the
@@ -38,6 +39,9 @@ FEATURE_LEADS = {
     "search", "site", "page", "web", "installer",
     "إكمال", "مكتبة", "الميزة", "الصفحة المصدرة", "الرمل", "التوثيق", "الموقع",
     "المختبر", "الأمثلة", "اللغة",
+    # نفس الأقسام دي مكتوبة بالعربي في كوميتات كتير: «لغة:»، «أخطاء:»، «أصناف:»،
+    # «رسائل:». من غيرهم كانوا بينزلوا في «تغييرات تانية» بدل «الميزات».
+    "لغة", "أخطاء", "أصناف", "رسائل",
 }
 
 # Feature numbers in this repo are written like "(#47)" or "(#24)" too, and
