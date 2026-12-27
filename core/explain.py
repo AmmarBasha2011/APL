@@ -440,10 +440,18 @@ def key_for(error):
 _CODE_HINTS = {
     "APL-E048": ("الحل: المدعوم في مواصفة التنسيق: عرض زي >6، أصفار زي 03d، "
                  "دقة زي .2f، ونسبة زي .1%. لو محتاج غيرهم، استخدم format() من بايثون."),
+    # البلوك الفاضي: من غير الكلمة دي مفيش شكل يكتبه المستخدم، والرسالة لازم
+    # تقولها له بدل ما تسيبه يخمّن.
+    "APL-E034": ("الحل: استخدم 4 مسافات لكل مستوى، وما تخلطش تابات ومسافات. "
+                 "ولو البلوك المفروض يبقى فاضي (زي كلاس بيرث ومش بيضيف حاجة)، "
+                 "اكتب «فراغ» في أول سطر جواه."),
 }
 _CODE_HINTS_EN = {
     "APL-E048": ("Fix: supported format specs are width (>6), zero padding (03d), "
                  "precision (.2f) and percent (.1%). For anything else, use Python's format()."),
+    "APL-E034": ("Fix: use 4 spaces per level and do not mix tabs and spaces. "
+                 "If the block is meant to be empty (a subclass that adds nothing), "
+                 "write «فراغ» as its first line."),
 }
 
 

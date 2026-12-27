@@ -471,6 +471,10 @@ def transpile_line(line: str) -> str:
             rest = re.sub(rf':\s*{arabic_type}(?=[^\w])', f': {english_type}', rest)
             rest = re.sub(rf'->\s*{arabic_type}(?=[^\w])', f'-> {english_type}', rest)
         return f"{indent}def {_signature_params(rest)}"
+    if stripped in ("فراغ", "فراغ:"):
+        # "فراغ" هي كلمة pass: بلوك مفيش فيه حاجة. من غيرها كلاس فاضي أو فرع
+        # مفيش فيه كود بيرمي IndentationError، والمستخدم مالوش شكل يكتبه.
+        return f"{indent}pass"
     if stripped.startswith("ارجع"):
         rest = stripped[4:].strip()
         return f"{indent}return {_inline_replace(rest)}" if rest else f"{indent}return"
