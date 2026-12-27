@@ -170,6 +170,10 @@ try:
     # عنوان إنجليزي ليه ترجمة، وعنوان مالوش ترجمة بيفضل إنجليزي.
     commit("feat(libraries): import a library when its name is used, not every one at startup (#882)")
     commit("Add 3 Arabized libraries, wave 3 (catalog 8429) (#892)")
+    commit("Add 1 Arabized libraries, wave 3 (catalog 8454) (#911)")
+    commit("Add 2 Arabized libraries, wave 3 (catalog 8450) (#910)")
+    commit("Add 7 Arabized libraries, wave 3 (catalog 8300) (#909)")
+    commit("Add 12 Arabized libraries, wave 3 (catalog 8200) (#908)")
     commit("feat(x): an unknown english title (#999)")
     g("tag", "v1")
 
@@ -199,7 +203,11 @@ try:
     check("عنوان إنجليزي ليه ترجمة بيتكتب عربي",
           "المكتبة بتتستورد لما اسمها يتستخدم" in features_part, features_part[:900])
     check("دفعة المكتبات بتتكتب عربي بأرقامها",
-          "إضافة 3 مكتبة معرّبة، موجة 3 (كتالوج 8429) ([#892]" in notes, notes[:1200])
+          "إضافة 3 مكتبات معرّبة، موجة 3 (كتالوج 8429) ([#892]" in notes, notes[:1200])
+    check("صيغة العدد: ١ مفرد و٢ مثنى و٣–١٠ جمع و١١+ مفرد",
+          "إضافة مكتبة واحدة معرّبة" in notes and "إضافة مكتبتين معرّبتين" in notes
+          and "إضافة 7 مكتبات معرّبة" in notes and "إضافة 12 مكتبة معرّبة" in notes,
+          notes[:1600])
     check("عنوان إنجليزي مالوش ترجمة بيفضل زي ما هو",
           "an unknown english title ([#999]" in notes, notes[:1200])
 finally:
