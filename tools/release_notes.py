@@ -158,14 +158,8 @@ TRANSLATIONS = {
         "الدمج المعلّق: شيل الـ6 صفوف stubs بتاعة mypy-boto3 (type stubs، واعتماد وقت تشغيل مش معلن)",
     "pending_merge: drop types-boto3-athena (undeclared runtime dependency)":
         "الدمج المعلّق: شيل types-boto3-athena (اعتماد وقت تشغيل مش معلن)",
-    "Remove 2 rows that do not import on the catalog's Python (catalog 8423)":
-        "شيل 2 صفوف مش بتستورد على بايثون الكتالوج (كتالوج 8423)",
     "Restore setuptools_odoo: it was removed on a false positive (catalog 8425)":
         "إرجاع setuptools_odoo: اتشال على إنذار كاذب (كتالوج 8425)",
-    "Remove 14 type-stub rows from the catalog (catalog 8424)":
-        "شيل 14 صف type-stub من الكتالوج (كتالوج 8424)",
-    "Remove 23 rows that import an undeclared distribution (catalog 8438)":
-        "شيل 23 صف بيستوردوا توزيعة مش معلنة (كتالوج 8438)",
     "merger: retire the pyrefly exemption, it has no evidence left":
         "أداة الدمج: إلغاء استثناء pyrefly، مابقاش له دليل",
     "merger: name the non-gating checks instead of merging past them by hand":
@@ -198,19 +192,59 @@ TRANSLATIONS = {
 
 # العائلات المتكررة (دفعات المكتبات وصفوف الكتالوج) مش قاموس: نمط بيتحوّل لعربي
 # وبياخد أرقامه زي ما هي.
+def arabic_number(count, one, two, few, many):
+    """صيغة العدد: ١ و٢ بالكلام، و٣–١٠ جمع، و١١+ مفرد منصوب. الرقم نفسه بيفضل رقم."""
+    number = int(count)
+    if number == 1:
+        return one
+    if number == 2:
+        return two
+    if 3 <= number <= 10:
+        return "%d %s" % (number, few)
+    return "%d %s" % (number, many)
+
+
+def library_count(count):
+    """«مكتبة واحدة معرّبة»، «مكتبتين معرّبتين»، «3 مكتبات معرّبة»، «22 مكتبة معرّبة»."""
+    return arabic_number(count, "مكتبة واحدة معرّبة", "مكتبتين معرّبتين",
+                         "مكتبات معرّبة", "مكتبة معرّبة")
+
+
+def published_count(count):
+    return arabic_number(count, "مكتبة واحدة منشورة", "مكتبتين منشورتين",
+                         "مكتبات منشورة", "مكتبة منشورة")
+
+
+def row_count(count):
+    return arabic_number(count, "صف واحد", "صفّين", "صفوف", "صف")
+
+
 TRANSLATION_PATTERNS = (
     (re.compile(r"^Add (\d+) Arabized librar(?:y|ies), wave (\d+) \(catalog (\d+)\)$"),
-     "إضافة %s مكتبة معرّبة، موجة %s (كتالوج %s)"),
+     lambda found: "إضافة %s، موجة %s (كتالوج %s)" % (
+         library_count(found.group(1)), found.group(2), found.group(3))),
     (re.compile(r"^data: add (\d+) published librar(?:y|ies) \(([\d,]+) -> ([\d,]+)\)$"),
-     "بيانات: إضافة %s مكتبة منشورة (%s ← %s)"),
+     lambda found: "بيانات: إضافة %s (%s ← %s)" % (
+         published_count(found.group(1)), found.group(2), found.group(3))),
     (re.compile(r"^data: add (\S+) \(([\d,]+) -> ([\d,]+)\)$"),
-     "بيانات: إضافة %s (%s ← %s)"),
+     lambda found: "بيانات: إضافة %s (%s ← %s)" % (
+         found.group(1), found.group(2), found.group(3))),
     (re.compile(r"^data: pending merge rows \((\d+)\) refreshed by the flip$"),
-     "بيانات: صفوف الدمج المعلّقة (%s) اتحدّثت بالقلب"),
+     lambda found: "بيانات: تحديث الدمج المعلّق (%s)" % row_count(found.group(1))),
     (re.compile(r"^merge closed: (\d+) row(?:s|\(s\))? verified in the catalog, (\d+) kept for the next line$"),
-     "دمج مقفول: %s صف اتأكد في الكتالوج، %s محجوز للسطر اللي بعده"),
+     lambda found: "دمج مقفول: الكتالوج اتأكد فيه %s؛ المحجوز للسطر اللي بعده: %s" % (
+         row_count(found.group(1)), row_count(found.group(2)))),
     (re.compile(r"^merge closed: (\d+) row(?:s|\(s\))? verified in the catalog, pending list emptied$"),
-     "دمج مقفول: %s صف اتأكد في الكتالوج، وقايمة المعلّق اتفرّغت"),
+     lambda found: "دمج مقفول: الكتالوج اتأكد فيه %s، وقايمة المعلّق اتفرّغت" % row_count(found.group(1))),
+    (re.compile(r"^Remove (\d+) rows that do not import on the catalog's Python \(catalog (\d+)\)$"),
+     lambda found: "شيل %s من الكتالوج — مش بتستورد على بايثون الكتالوج (كتالوج %s)" % (
+         row_count(found.group(1)), found.group(2))),
+    (re.compile(r"^Remove (\d+) type-stub rows from the catalog \(catalog (\d+)\)$"),
+     lambda found: "شيل %s type-stub من الكتالوج (كتالوج %s)" % (
+         row_count(found.group(1)), found.group(2))),
+    (re.compile(r"^Remove (\d+) rows that import an undeclared distribution \(catalog (\d+)\)$"),
+     lambda found: "شيل %s من الكتالوج — بتستورد توزيعة مش معلنة (كتالوج %s)" % (
+         row_count(found.group(1)), found.group(2))),
 )
 
 
@@ -219,7 +253,7 @@ def translated(text):
     for pattern, replacement in TRANSLATION_PATTERNS:
         found = pattern.match(text)
         if found:
-            return replacement % found.groups()
+            return replacement(found)
     return TRANSLATIONS.get(text, text)
 
 
