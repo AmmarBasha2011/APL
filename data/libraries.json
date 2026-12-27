@@ -45672,5 +45672,15 @@
     "name": "safetensors_dataset",
     "repo": "AmmarBasha2011/apl-safetensors_dataset",
     "title": "مكتبة safetensors_dataset للغة APL"
+  },
+  {
+    "name": "cogniweave",
+    "repo": "AmmarBasha2011/apl-cogniweave",
+    "title": "مكتبة cogniweave للغة APL"
+  },
+  {
+    "name": "track_flow",
+    "repo": "AmmarBasha2011/apl-track_flow",
+    "title": "مكتبة track_flow للغة APL"
   }
 ]
