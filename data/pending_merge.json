@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T11:06:12Z",
+ "generated_at": "2026-12-27T11:07:44Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -55,6 +55,42 @@
    "repo": "AmmarBasha2011/apl-fastembed",
    "title": "مكتبة fastembed للغة APL",
    "row": 1348
+  },
+  {
+   "name": "fractionalcover3",
+   "repo": "AmmarBasha2011/apl-fractionalcover3",
+   "title": "مكتبة fractionalcover3 للغة APL",
+   "row": 1349
+  },
+  {
+   "name": "iso18245",
+   "repo": "AmmarBasha2011/apl-iso18245",
+   "title": "مكتبة iso18245 للغة APL",
+   "row": 1350
+  },
+  {
+   "name": "llm_1min",
+   "repo": "AmmarBasha2011/apl-llm_1min",
+   "title": "مكتبة llm_1min للغة APL",
+   "row": 1351
+  },
+  {
+   "name": "macaw_auth",
+   "repo": "AmmarBasha2011/apl-macaw_auth",
+   "title": "مكتبة macaw_auth للغة APL",
+   "row": 1352
+  },
+  {
+   "name": "mac_messages_mcp",
+   "repo": "AmmarBasha2011/apl-mac_messages_mcp",
+   "title": "مكتبة mac_messages_mcp للغة APL",
+   "row": 1353
+  },
+  {
+   "name": "oscapify",
+   "repo": "AmmarBasha2011/apl-oscapify",
+   "title": "مكتبة oscapify للغة APL",
+   "row": 1354
   }
  ]
 }
