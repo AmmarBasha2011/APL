@@ -273,6 +273,40 @@ def _signature_params(rest):
     return f"{head}({','.join(translated)}){tail}"
 
 
+def _اقسم_السبب(نص):
+    """(الخطأ, السبب) لو فيه « من » على المستوى الأعلى، وإلا None.
+
+    `ارفع ValueError("س") من TypeError("أصل")` -> raise ... from ...
+    القسمة بتتجاهل اللي جوه الأقواس والنصوص، عشان `ValueError("من هنا")`
+    ميتقسمش غلط.
+    """
+    عمق = 0
+    علامة = ''
+    i = 0
+    while i < len(نص):
+        حرف = نص[i]
+        if علامة:
+            if حرف == '\\':
+                i += 2
+                continue
+            if حرف == علامة:
+                علامة = ''
+        elif حرف in ('"', "'"):
+            علامة = حرف
+        elif حرف in '([{':
+            عمق += 1
+        elif حرف in ')]}':
+            عمق = max(0, عمق - 1)
+        elif عمق == 0 and نص.startswith(' من ', i):
+            خطأ = نص[:i].strip()
+            سبب = نص[i + 4:].strip()
+            if خطأ and سبب:
+                return خطأ, سبب
+            return None
+        i += 1
+    return None
+
+
 def transpile_line(line: str) -> str:
     """Translate a single line of APL code to Python"""
     global _IN_MATCH
@@ -481,8 +515,15 @@ def transpile_line(line: str) -> str:
 
     if stripped.startswith("ارفع"):
         # رفع خطأ: `ارفع ValueError("رسالة")` -> raise ValueError("رسالة")
+        # ومع سبب: `ارفع ValueError("رسالة") من TypeError("أصل")` -> raise ... from ...
         rest = stripped[4:].strip()
-        return f"{indent}raise {_inline_replace(rest)}" if rest else f"{indent}raise"
+        if not rest:
+            return f"{indent}raise"
+        مقسوم = _اقسم_السبب(rest)
+        if مقسوم:
+            خطأ, سبب = مقسوم
+            return f"{indent}raise {_inline_replace(خطأ)} from {_inline_replace(سبب)}"
+        return f"{indent}raise {_inline_replace(rest)}"
 
     if stripped.startswith("توقف"):
         return f"{indent}break"

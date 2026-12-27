@@ -263,6 +263,9 @@ class _apl_error(Exception):
     def __init__(self, error):
         self.original = error
         super().__init__(_apl_ar_message(error))
+        # السبب (raise ... from ...) لازم يبان من الغلاف. `__cause__` خاصية
+        # حقيقية على الاستثناء، فـ__getattr__ مش بيتنادى عليها، وكانت بترجع None.
+        self.__cause__ = getattr(error, '__cause__', None)
 
     def __getattr__(self, name):
         return getattr(self.__dict__.get("original"), name)
