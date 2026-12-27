@@ -1,18 +1,20 @@
 {
- "generated_at": "2026-12-27T19:48:36Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-27T20:10:14Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1362,
    "name": "cogniweave",
-   "repo": "AmmarBasha2011/apl-cogniweave",
    "title": "مكتبة cogniweave للغة APL",
-   "row": 1362
+   "repo": "AmmarBasha2011/apl-cogniweave"
   },
   {
+   "row": 1363,
    "name": "track_flow",
-   "repo": "AmmarBasha2011/apl-track_flow",
    "title": "مكتبة track_flow للغة APL",
-   "row": 1363
+   "repo": "AmmarBasha2011/apl-track_flow"
   }
- ]
+ ],
+ "closed_from": "2026-12-27T19:48:36Z"
 }
