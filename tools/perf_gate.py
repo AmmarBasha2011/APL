@@ -36,6 +36,13 @@ BASELINE = "data/bench-baseline-ci.json"  # آخر بديل للأساس، وم�
 LIMIT = 0.20
 PASSES = 3
 
+# اختبارات مش داخلة الحكم: بتتقاس زي غيرها، بس نسبتِها مش بتتحوّل لقرار. السبب
+# مكتوب هنا وبيتطبع في المخرج كل تشغيل، عشان اللي بيقرأ الأرقام يعرف إن الاختبار
+# ده اتقاس واتساب من غير حكم.
+NOT_JUDGED = {
+    "concat": "اختبار صحة مش اختبار أداء: ضوضيته 1.7× على نفس الكوميت (تذبذب ذاكرة)، شوف #908",
+}
+
 
 def run(cmd, cwd=None):
     return subprocess.run(cmd, capture_output=True, text=True, cwd=cwd)
@@ -47,6 +54,17 @@ def measure(folder):
         capture_output=True, text=True, cwd=folder)
     data = json.loads(result.stdout)
     return {t["id"]: t for t in data["tests"] if t.get("ok")}
+
+
+def judgeable(rows, skipped):
+    """نتيجة القياس من غير الاختبارات اللي مش داخلة الحكم، ويسجّل إنها اتقاست."""
+    kept = {}
+    for key, row in rows.items():
+        if key in NOT_JUDGED:
+            skipped.add(key)
+        else:
+            kept[key] = row
+    return kept
 
 
 def rev(ref):
@@ -142,12 +160,13 @@ def main():
             return 1
 
         ratios, names, head_only, base_only = {}, {}, {}, {}
+        skipped = set()
         for i in range(PASSES):
             print("جولة %d من %d: أساس، HEAD، أساس، HEAD..." % (i + 1, PASSES), flush=True)
-            base_one = measure(worktree)
-            head_one = measure(".")
-            base_two = measure(worktree)
-            head_two = measure(".")
+            base_one = judgeable(measure(worktree), skipped)
+            head_one = judgeable(measure("."), skipped)
+            base_two = judgeable(measure(worktree), skipped)
+            head_two = judgeable(measure("."), skipped)
             for key, row in head_two.items():
                 names[key] = row.get("name", key)
             for key, row in head_one.items():
@@ -172,6 +191,8 @@ def main():
     print("بوابة الأداء (نفس الجولة: أساس/HEAD متناوبين، وسيط %d جولات، الحد %d%%):"
           % (PASSES, round(LIMIT * 100)))
     print("الأساس المقاس: %s %s (%s)" % (commit[:7], subject, source))
+    for key in sorted(skipped):
+        print("  مش داخل الحكم: %s — %s" % (key, NOT_JUDGED[key]))
     print("%-40s %12s %10s" % ("الاختبار", "الوسيط A/B", "الفرق"))
     slow = []
     for key in names:
