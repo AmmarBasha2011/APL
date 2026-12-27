@@ -270,6 +270,33 @@ def pick(ar, en, lang=None):
     return ar
 
 
+_ARABIC_WORD_CACHE = None
+
+
+def arabic_word(python_name):
+    """الكلمة العربية اللي بتتحوّل لـ`python_name`، أو '' لو مفيش.
+
+    المستخدم بيكتب `س.علوي()`، فلو الرسالة قالت «'upper'» فهو بيدوّر على حاجة
+    مش في كوده. الجدول العكسي بيتبني مرة واحدة من جداول اللغة نفسها.
+    """
+    global _ARABIC_WORD_CACHE
+    if _ARABIC_WORD_CACHE is None:
+        table = {}
+        try:
+            from core.runner import patterns as _patterns
+            tables = (_patterns._METHOD_ALIASES, _patterns._ATTRIBUTE_ALIASES,
+                      _patterns._INLINE_FUNCS, _patterns.TYPE_ALIASES,
+                      _patterns._CONSTANTS)
+            for source in tables:
+                for arabic, english in source.items():
+                    if isinstance(english, str) and english:
+                        table.setdefault(english, arabic)
+        except Exception:  # noqa: BLE001 - الرسالة نفسها مش سبب لسقوط الخطأ
+            table = {}
+        _ARABIC_WORD_CACHE = table
+    return _ARABIC_WORD_CACHE.get(python_name or '', '')
+
+
 def did_you_mean(word, note_ar="", note_en="", lang=None):
     """سطر «هل تقصد» حسب APL_LANG، ومعاه ملاحظة اختيارية بلغة كل سطر."""
     return pick(f"هل تقصد: {word}؟" + note_ar, f"Did you mean: {word}?" + note_en, lang)

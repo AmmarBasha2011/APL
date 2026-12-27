@@ -176,7 +176,13 @@ def _عمود_الخطأ(error, سطر):
     if نوع in ('IndexError', 'KeyError'):
         return _موضع_فريد(مقنّع, '[')
     if نوع == 'AttributeError' and اسم:
-        return _موضع_فريد(مقنّع, '.' + اسم, كلمة_كاملة=True)
+        موضع = _موضع_فريد(مقنّع, '.' + اسم, كلمة_كاملة=True)
+        if موضع:
+            return موضع
+        # المستخدم كتب الكلمة العربية، والاسم في الخطأ هو اللي بعد التحويل.
+        from core.runner.errors import arabic_word as _arabic_word
+        عربي = _arabic_word(اسم)
+        return _موضع_فريد(مقنّع, '.' + عربي, كلمة_كاملة=True) if عربي else None
     if نوع == 'NameError' and اسم:
         return _موضع_فريد(مقنّع, اسم, كلمة_كاملة=True)
     if نوع in ('ModuleNotFoundError', 'ImportError') and اسم:
@@ -260,6 +266,11 @@ def _داخل_نص(سطر, اسم):
     return None
 
 
+def _فيه_عربي(سطر):
+    """فيه حروف عربي في السطر؟ بيحدد لغة الاقتراح."""
+    return any('\u0600' <= حرف <= '\u06ff' and حرف.isalpha() for حرف in سطر or '')
+
+
 def _preferred_word(word):
     """الكلمة المفضّلة في apl.toml لو المشروع اختار واحدة، وإلا الكلمة زي ما هي."""
     try:
@@ -273,7 +284,7 @@ def _preferred_word(word):
 
 def diagnostic(error, compilation=None, source='', filename='<apl>'):
     import difflib
-    from core.runner.errors import code_for, describe, fix_hint
+    from core.runner.errors import arabic_word, code_for, describe, fix_hint
     line, column = 1, 1
     if compilation:
         source, filename = compilation.source, compilation.filename
@@ -341,8 +352,15 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         except Exception:
             # مقصود: تحديد صاحب الخطأ إضافة، ومش سبب لسقوط رسالة الخطأ نفسها.
             owner_note = ''
+    described = describe(error)
+    # الخاصية بتتسمّى بالكلمة اللي المستخدم كتبها. `س.علوي()` كانت بتطلع
+    # «'upper'» — اسم مش في كوده، فالرسالة بتدوّره على حاجة مش موجودة.
+    if isinstance(error, AttributeError) and getattr(error, 'name', None):
+        عربي = arabic_word(error.name)
+        if عربي and عربي in excerpt:
+            described = described.replace(f"'{error.name}'", f"'{عربي}'")
     text = (owner_note + '\n' if owner_note else '') + \
-        f'APL-{type(error).__name__}: {filename}:{line}:{column}\n{describe(error)}\n'
+        f'APL-{type(error).__name__}: {filename}:{line}:{column}\n{described}\n'
     if hint:
         text += hint + '\n'
     text += f'{excerpt}\n' + ' ' * (column - 1) + '^'
@@ -383,8 +401,21 @@ def diagnostic(error, compilation=None, source='', filename='<apl>'):
         except Exception:
             options = []
         found = difflib.get_close_matches(error.name, options, n=1, cutoff=.6)
+        if not found and _فيه_عربي(error.name):
+            # الاسم اللي المستخدم كتبه عربي: نقرّبه من الكلمات العربية
+            # للأتريبيوتس اللي النوع ده عنده، مش من الأسماء الإنجليزية.
+            عربيات = [arabic_word(اسم_ب) for اسم_ب in options]
+            عربيات = [كلمة for كلمة in عربيات if كلمة]
+            found = difflib.get_close_matches(error.name, عربيات, n=1, cutoff=.7)
         if found:
-            text += '\n' + _dym(found[0])
+            اقتراح = found[0]
+            # الاقتراح بيتقال بالكلمة العربية بس لو الاسم اللي المستخدم كتبه
+            # عربي. اللي كتب `uppr` عايز `upper`، مش `علوي`.
+            if _فيه_عربي(error.name):
+                عربي = arabic_word(اقتراح)
+                if عربي:
+                    اقتراح = عربي
+            text += '\n' + _dym(اقتراح)
     if isinstance(error, SyntaxError):
         # A misspelled keyword at the start of the line is the usual cause.
         import re
