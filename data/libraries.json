@@ -45667,10 +45667,5 @@
     "name": "petite",
     "repo": "AmmarBasha2011/apl-petite",
     "title": "مكتبة petite للغة APL"
-  },
-  {
-    "name": "safetensors_dataset",
-    "repo": "AmmarBasha2011/apl-safetensors_dataset",
-    "title": "مكتبة safetensors_dataset للغة APL"
   }
 ]
