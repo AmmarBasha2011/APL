@@ -1383,11 +1383,6 @@
     "title": "مكتبة dramatiq للغة APL"
   },
   {
-    "name": "draw",
-    "repo": "AmmarBasha2011/apl-draw",
-    "title": "مكتبة draw: رسم أشكال وألوان بالعربي (ملف SVG)"
-  },
-  {
     "name": "dropbox",
     "repo": "AmmarBasha2011/apl-dropbox",
     "title": "مكتبة dropbox للغة APL"
@@ -40964,19 +40959,9 @@
     "title": "مكتبة prefect_coiled للغة APL"
   },
   {
-    "name": "wpimath",
-    "repo": "AmmarBasha2011/apl-robotpy_wpimath",
-    "title": "مكتبة wpimath للغة APL"
-  },
-  {
     "name": "aodhclient",
     "repo": "AmmarBasha2011/apl-aodhclient",
     "title": "مكتبة aodhclient للغة APL"
-  },
-  {
-    "name": "pskc",
-    "repo": "AmmarBasha2011/apl-python_pskc",
-    "title": "مكتبة pskc للغة APL"
   },
   {
     "name": "quicksect",
@@ -41002,11 +40987,6 @@
     "name": "aiosocks",
     "repo": "AmmarBasha2011/apl-aiosocks",
     "title": "مكتبة aiosocks للغة APL"
-  },
-  {
-    "name": "biscuit_auth",
-    "repo": "AmmarBasha2011/apl-biscuit_python",
-    "title": "مكتبة biscuit_auth للغة APL"
   },
   {
     "name": "videomd",
@@ -41112,11 +41092,6 @@
     "name": "wily",
     "repo": "AmmarBasha2011/apl-wily",
     "title": "مكتبة wily للغة APL"
-  },
-  {
-    "name": "tidylib",
-    "repo": "AmmarBasha2011/apl-pytidylib",
-    "title": "مكتبة tidylib للغة APL"
   },
   {
     "name": "jsonmodels",
@@ -42329,11 +42304,6 @@
     "title": "مكتبة dex للغة APL"
   },
   {
-    "name": "doc_builder",
-    "repo": "AmmarBasha2011/apl-hf_doc_builder",
-    "title": "مكتبة doc_builder للغة APL"
-  },
-  {
     "name": "sigma",
     "repo": "AmmarBasha2011/apl-sigma_cli",
     "title": "مكتبة sigma للغة APL"
@@ -42604,11 +42574,6 @@
     "title": "مكتبة mcp_server_datahub للغة APL"
   },
   {
-    "name": "metrax",
-    "repo": "AmmarBasha2011/apl-google_metrax",
-    "title": "مكتبة metrax للغة APL"
-  },
-  {
     "name": "poi",
     "repo": "AmmarBasha2011/apl-poi",
     "title": "مكتبة poi للغة APL"
@@ -42632,11 +42597,6 @@
     "name": "percy",
     "repo": "AmmarBasha2011/apl-percy",
     "title": "مكتبة percy للغة APL"
-  },
-  {
-    "name": "luzmo",
-    "repo": "AmmarBasha2011/apl-luzmo_sdk",
-    "title": "مكتبة luzmo للغة APL"
   },
   {
     "name": "braintrust_api",
@@ -42884,16 +42844,6 @@
     "title": "مكتبة pindakaas للغة APL"
   },
   {
-    "name": "qdrant_memory",
-    "repo": "AmmarBasha2011/apl-hermes_plugin_qdrant_memory",
-    "title": "مكتبة qdrant_memory للغة APL"
-  },
-  {
-    "name": "iree",
-    "repo": "AmmarBasha2011/apl-iree_base_compiler",
-    "title": "مكتبة iree للغة APL"
-  },
-  {
     "name": "kestrel_sdk",
     "repo": "AmmarBasha2011/apl-kestrel_sovereign_sdk",
     "title": "مكتبة kestrel_sdk للغة APL"
@@ -42902,11 +42852,6 @@
     "name": "logmatic",
     "repo": "AmmarBasha2011/apl-logmatic_python",
     "title": "مكتبة logmatic للغة APL"
-  },
-  {
-    "name": "mangopay",
-    "repo": "AmmarBasha2011/apl-mangopay4_python_sdk",
-    "title": "مكتبة mangopay للغة APL"
   },
   {
     "name": "cdk8s_plus_37",
