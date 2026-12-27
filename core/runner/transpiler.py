@@ -500,6 +500,18 @@ def transpile_line(line: str) -> str:
             # Capture the Arabic name BEFORE inline replacement: خطأ is a core
             # constant (False), so _inline_replace would turn the binding name
             # into `except Exception as False` — a hard SyntaxError.
+            # "امسك مثل ValueError ك خطأ:" -> نوع معيّن + الاسم اللي بيتربط.
+            # قبل كده كان يا نوع من غير ربط، يا ربط لكل الأنواع، فـ
+            # `except ValueError as e` مكانش ليه شكل في اللغة.
+            m2 = re.match(
+                r"^مثل\s+(.+?)\s+(?:ك|كـ|اسـ|as)\s+([\w\u0600-\u06FF]+)\s*:?$", rest
+            )
+            if m2:
+                caught = m2.group(1).strip()
+                name = m2.group(2)
+                caught = "Exception" if caught in ("خطأ", "استثناء") else _inline_replace(caught)
+                return (f"{indent}except {caught} as _apl_caught:\n"
+                        f"{indent}    {name} = _apl_exception(_apl_caught)")
             m = re.match(
                 r"^(?:مثل|كـ|اسـ|as)\s+([\w\u0600-\u06FF]+)\s*:?$", rest
             )
