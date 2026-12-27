@@ -167,6 +167,10 @@ try:
     commit("أصناف: دالة_إنشاء كنداء (#901)")
     commit("رسائل: اسم الخاصية بلغة المستخدم (#903)")
     commit("اختبارات: run_tests.py يشغّل كل الملفات (#886)")
+    # عنوان إنجليزي ليه ترجمة، وعنوان مالوش ترجمة بيفضل إنجليزي.
+    commit("feat(libraries): import a library when its name is used, not every one at startup (#882)")
+    commit("Add 3 Arabized libraries, wave 3 (catalog 8429) (#892)")
+    commit("feat(x): an unknown english title (#999)")
     g("tag", "v1")
 
     made = subprocess.run([sys.executable, str(ROOT / "tools" / "release_notes.py"), "v1", "v0"],
@@ -192,6 +196,12 @@ try:
         tooling_part = notes.split("### الأدوات والـCI")[-1].split("### تغييرات تانية")[0]
     check("«اختبارات:» في الأدوات والـCI",
           "اختبارات: run_tests.py يشغّل كل الملفات ([#886]" in tooling_part, tooling_part[:600])
+    check("عنوان إنجليزي ليه ترجمة بيتكتب عربي",
+          "المكتبة بتتستورد لما اسمها يتستخدم" in features_part, features_part[:900])
+    check("دفعة المكتبات بتتكتب عربي بأرقامها",
+          "إضافة 3 مكتبة معرّبة، موجة 3 (كتالوج 8429) ([#892]" in notes, notes[:1200])
+    check("عنوان إنجليزي مالوش ترجمة بيفضل زي ما هو",
+          "an unknown english title ([#999]" in notes, notes[:1200])
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
