@@ -1,14 +1,18 @@
 {
- "generated_at": "2026-12-27T14:04:31Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-27T19:48:36Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1361,
-   "name": "safetensors_dataset",
-   "title": "مكتبة safetensors_dataset للغة APL",
-   "repo": "AmmarBasha2011/apl-safetensors_dataset"
+   "name": "cogniweave",
+   "repo": "AmmarBasha2011/apl-cogniweave",
+   "title": "مكتبة cogniweave للغة APL",
+   "row": 1362
+  },
+  {
+   "name": "track_flow",
+   "repo": "AmmarBasha2011/apl-track_flow",
+   "title": "مكتبة track_flow للغة APL",
+   "row": 1363
   }
- ],
- "closed_from": "2026-12-27T13:45:26Z"
+ ]
 }
