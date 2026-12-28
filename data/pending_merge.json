@@ -1,42 +1,44 @@
 {
- "generated_at": "2026-12-28T04:21:56Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-28T04:42:29Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1379,
    "name": "alphaquant_db",
-   "repo": "AmmarBasha2011/apl-alphaquant_db",
    "title": "مكتبة alphaquant_db للغة APL",
-   "row": 1379
+   "repo": "AmmarBasha2011/apl-alphaquant_db"
   },
   {
+   "row": 1380,
    "name": "bishnu",
-   "repo": "AmmarBasha2011/apl-bishnu",
    "title": "مكتبة bishnu للغة APL",
-   "row": 1380
+   "repo": "AmmarBasha2011/apl-bishnu"
   },
   {
+   "row": 1381,
    "name": "lifesaver_lite_llm",
-   "repo": "AmmarBasha2011/apl-lifesaver_lite_llm",
    "title": "مكتبة lifesaver_lite_llm للغة APL",
-   "row": 1381
+   "repo": "AmmarBasha2011/apl-lifesaver_lite_llm"
   },
   {
+   "row": 1382,
    "name": "proxyutils",
-   "repo": "AmmarBasha2011/apl-proxyutils",
    "title": "مكتبة proxyutils للغة APL",
-   "row": 1382
+   "repo": "AmmarBasha2011/apl-proxyutils"
   },
   {
+   "row": 1383,
    "name": "subhikshaImputeX",
-   "repo": "AmmarBasha2011/apl-subhikshaImputeX",
    "title": "مكتبة subhikshaImputeX للغة APL",
-   "row": 1383
+   "repo": "AmmarBasha2011/apl-subhikshaImputeX"
   },
   {
+   "row": 1384,
    "name": "times_ctr_optimizer",
-   "repo": "AmmarBasha2011/apl-times_ctr_optimizer",
    "title": "مكتبة times_ctr_optimizer للغة APL",
-   "row": 1384
+   "repo": "AmmarBasha2011/apl-times_ctr_optimizer"
   }
- ]
+ ],
+ "closed_from": "2026-12-28T04:21:56Z"
 }
