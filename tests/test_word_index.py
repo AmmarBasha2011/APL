@@ -23,7 +23,7 @@ cache = Path(tempfile.mkdtemp())
 (cache / "a.txt").write_text("قراءة_ملف\nكتابة_ملف", encoding="utf-8")
 (cache / "b.txt").write_text("قراءة_صورة", encoding="utf-8")
 cat = [{"name": "a", "repo": "o/apl-a", "title": "مكتبة a"}, {"name": "b", "repo": "o/apl-b", "title": "مكتبة b"}, {"name": "c", "repo": "o/apl-c", "title": "c"}]
-libs, index, bad = ix.build(cat, cache, offline=True)
+libs, index, bad, no_words = ix.build(cat, cache, offline=True)
 check("segment maps to the libraries that have it", sorted(index[normalize("قراءة")]) == [0, 1] and sorted(index[normalize("ملف")]) == [0], dict(index))
 check("an unreadable library is reported and counted as 0 words", bad == ["c"] and libs[2]["w"] == 0, (bad, libs))
 out = Path(tempfile.mkdtemp()); meta = ix.write(out, libs, index, bad)
