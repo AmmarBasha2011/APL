@@ -1,8 +1,8 @@
 {
- "libraries_read": 8485,
+ "libraries_read": 8494,
  "libraries_without_file": 0,
  "without_file": [],
- "libraries_with_no_words": 275,
+ "libraries_with_no_words": 274,
  "no_words": [
   "aadil_nazar_sindhi_nlp",
   "abstract_block_dumper",
@@ -223,7 +223,6 @@
   "pseudo_projector",
   "py_builder_signing_sdk",
   "py_openapi_schema_to_json_schema",
-  "pycaw",
   "pydantic_ai_tools_nory_x402",
   "pypdf2extractor",
   "pytest_asyncio_concurrent",
@@ -280,5 +279,5 @@
   "wink_sdk_extranet_property_register",
   "yandex_query_client"
  ],
- "at": "2026-12-28T04:50:30Z"
+ "at": "2026-12-28T14:30:52Z"
 }
