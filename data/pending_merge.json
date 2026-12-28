@@ -1,62 +1,48 @@
 {
- "generated_at": "2026-12-28T14:42:09Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-28T19:57:48Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1396,
-   "name": "bpcode",
-   "title": "مكتبة bpcode للغة APL",
-   "repo": "AmmarBasha2011/apl-bpcode"
+   "name": "context_portal_mcp",
+   "repo": "AmmarBasha2011/apl-context_portal_mcp",
+   "title": "مكتبة context_portal_mcp للغة APL",
+   "row": 1397
   },
   {
-   "row": 1398,
-   "name": "dedi_link",
-   "title": "مكتبة dedi_link للغة APL",
-   "repo": "AmmarBasha2011/apl-dedi_link"
+   "name": "async_mariadb_connector",
+   "repo": "AmmarBasha2011/apl-async_mariadb_connector",
+   "title": "مكتبة async_mariadb_connector للغة APL",
+   "row": 1408
   },
   {
-   "row": 1399,
-   "name": "domnode",
-   "title": "مكتبة domnode للغة APL",
-   "repo": "AmmarBasha2011/apl-domnode"
+   "name": "csmc",
+   "repo": "AmmarBasha2011/apl-csmc",
+   "title": "مكتبة csmc للغة APL",
+   "row": 1409
   },
   {
-   "row": 1400,
-   "name": "exbw",
-   "title": "مكتبة exbw للغة APL",
-   "repo": "AmmarBasha2011/apl-exbw"
+   "name": "django_opensearch_dsl_filtering",
+   "repo": "AmmarBasha2011/apl-django_opensearch_dsl_filtering",
+   "title": "مكتبة django_opensearch_dsl_filtering للغة APL",
+   "row": 1410
   },
   {
-   "row": 1402,
-   "name": "microforge",
-   "title": "مكتبة microforge للغة APL",
-   "repo": "AmmarBasha2011/apl-microforge"
+   "name": "flowline",
+   "repo": "AmmarBasha2011/apl-flowline",
+   "title": "مكتبة flowline للغة APL",
+   "row": 1411
   },
   {
-   "row": 1404,
-   "name": "nyckel",
-   "title": "مكتبة nyckel للغة APL",
-   "repo": "AmmarBasha2011/apl-nyckel"
+   "name": "open_compute",
+   "repo": "AmmarBasha2011/apl-open_compute",
+   "title": "مكتبة open_compute للغة APL",
+   "row": 1412
   },
   {
-   "row": 1405,
-   "name": "pydmnrules_mcp",
-   "title": "مكتبة pydmnrules_mcp للغة APL",
-   "repo": "AmmarBasha2011/apl-pydmnrules_mcp"
-  },
-  {
-   "row": 1406,
-   "name": "rabbitmq_json_sender",
-   "title": "مكتبة rabbitmq_json_sender للغة APL",
-   "repo": "AmmarBasha2011/apl-rabbitmq_json_sender"
-  },
-  {
-   "row": 1407,
-   "name": "robit",
-   "title": "مكتبة robit للغة APL",
-   "repo": "AmmarBasha2011/apl-robit"
+   "name": "wisent_plots",
+   "repo": "AmmarBasha2011/apl-wisent_plots",
+   "title": "مكتبة wisent_plots للغة APL",
+   "row": 1413
   }
- ],
- "closed_from": "2026-12-28T14:25:34Z"
+ ]
 }
