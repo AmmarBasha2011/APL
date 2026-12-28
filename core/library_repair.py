@@ -135,18 +135,21 @@ def _imports(folder, name, meta, entry):
         from core import cli
         modules = [m for m in cli._pip_modules(requires) if m]
     module = entry[:-3] if entry.endswith('.py') else entry
+    # الأسماء بتتمرر كـargv مش بتتحقن في نص السكربت (28 Dec). Bearer بيعلّم على أي نص
+    # متبني من مدخلات بيتبعت لـsubprocess كـ"OS command"؛ والتمرير كـargv بيشيل الشكل ده
+    # من غير ما يغيّر السلوك: السكربت ثابت، والأسماء بتتقرا منه.
     script = (
         'import importlib, sys\n'
-        'sys.path.insert(0, %r)\n'
-        'for m in %r:\n'
+        'sys.path.insert(0, sys.argv[1])\n'
+        'for m in sys.argv[2:-1]:\n'
         '    importlib.import_module(m)\n'
-        'importlib.import_module(%r)\n'
-        % (str(pyenv.site_dir()), modules, module)
+        'importlib.import_module(sys.argv[-1])\n'
     )
     python = pyenv.find_python() or sys.executable
     env = dict(os.environ, PYTHONIOENCODING='utf-8', APL_NO_CACHE='1')
+    args = [str(python), '-c', script, str(pyenv.site_dir()), *modules, module]
     try:
-        done = subprocess.run([str(python), '-c', script], capture_output=True, text=True,
+        done = subprocess.run(args, capture_output=True, text=True,
                               encoding='utf-8', errors='replace', cwd=str(folder),
                               env=env, timeout=60)
     except (OSError, subprocess.TimeoutExpired) as error:
@@ -155,6 +158,11 @@ def _imports(folder, name, meta, entry):
         return ''
     last = (done.stderr or done.stdout or '').strip().splitlines()
     detail = last[-1][:200] if last else 'خطأ من غير رسالة'
+    # حزمة ناقصة مش عيب في المكتبة: لو الاستيراد وقع على ModuleNotFoundError، السبب في
+    # البيئة (حزمة متسطّبتش) زي ما كان قبل الفحص الجديد بالظبط، والمسؤول يفضل انت.
+    # الفحص الجديد بيضيف الحالات التانية بس: المكتبة بترمي لسبب جوه كودها.
+    if 'ModuleNotFoundError' in detail or 'ImportError' in detail:
+        return 'حزم Python ناقصة: ' + detail
     return 'المكتبة مش بتستورد: ' + detail
 
 
