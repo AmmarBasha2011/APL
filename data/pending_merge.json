@@ -1,60 +1,62 @@
 {
- "generated_at": "2026-12-28T14:25:34Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-28T14:42:09Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1396,
    "name": "bpcode",
-   "repo": "AmmarBasha2011/apl-bpcode",
    "title": "مكتبة bpcode للغة APL",
-   "row": 1396
+   "repo": "AmmarBasha2011/apl-bpcode"
   },
   {
+   "row": 1398,
    "name": "dedi_link",
-   "repo": "AmmarBasha2011/apl-dedi_link",
    "title": "مكتبة dedi_link للغة APL",
-   "row": 1398
+   "repo": "AmmarBasha2011/apl-dedi_link"
   },
   {
+   "row": 1399,
    "name": "domnode",
-   "repo": "AmmarBasha2011/apl-domnode",
    "title": "مكتبة domnode للغة APL",
-   "row": 1399
+   "repo": "AmmarBasha2011/apl-domnode"
   },
   {
+   "row": 1400,
    "name": "exbw",
-   "repo": "AmmarBasha2011/apl-exbw",
    "title": "مكتبة exbw للغة APL",
-   "row": 1400
+   "repo": "AmmarBasha2011/apl-exbw"
   },
   {
+   "row": 1402,
    "name": "microforge",
-   "repo": "AmmarBasha2011/apl-microforge",
    "title": "مكتبة microforge للغة APL",
-   "row": 1402
+   "repo": "AmmarBasha2011/apl-microforge"
   },
   {
+   "row": 1404,
    "name": "nyckel",
-   "repo": "AmmarBasha2011/apl-nyckel",
    "title": "مكتبة nyckel للغة APL",
-   "row": 1404
+   "repo": "AmmarBasha2011/apl-nyckel"
   },
   {
+   "row": 1405,
    "name": "pydmnrules_mcp",
-   "repo": "AmmarBasha2011/apl-pydmnrules_mcp",
    "title": "مكتبة pydmnrules_mcp للغة APL",
-   "row": 1405
+   "repo": "AmmarBasha2011/apl-pydmnrules_mcp"
   },
   {
+   "row": 1406,
    "name": "rabbitmq_json_sender",
-   "repo": "AmmarBasha2011/apl-rabbitmq_json_sender",
    "title": "مكتبة rabbitmq_json_sender للغة APL",
-   "row": 1406
+   "repo": "AmmarBasha2011/apl-rabbitmq_json_sender"
   },
   {
+   "row": 1407,
    "name": "robit",
-   "repo": "AmmarBasha2011/apl-robit",
    "title": "مكتبة robit للغة APL",
-   "row": 1407
+   "repo": "AmmarBasha2011/apl-robit"
   }
- ]
+ ],
+ "closed_from": "2026-12-28T14:25:34Z"
 }
