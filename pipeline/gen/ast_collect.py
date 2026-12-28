@@ -18,10 +18,23 @@ import ast
 import importlib
 import inspect
 import pkgutil
+import re
 import sys
 from pathlib import Path
 
 SIMPLE = (int, float, str, bool, bytes, type(None))
+# A module name is checked before it is imported, resolved on disk or parsed. Bearer treats the
+# command line as untrusted input flowing into code generation, and it is right to: the name is
+# only ever a dotted Python identifier, so anything else is refused here instead of downstream.
+NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*\Z")
+
+
+def checked_name(top):
+    if not isinstance(top, str) or not NAME.match(top):
+        raise ValueError("not a module name: %r" % (top,))
+    return top
+
+
 BAD_MOD = {'test', 'tests', 'testing', 'doc', 'docs', 'example', 'examples', '__main__'}
 
 
@@ -41,6 +54,7 @@ def _find_on_disk(top):
 
 def _module_files(top):
     """{module name: path} for the package and its public submodules, from the filesystem."""
+    top = checked_name(top)
     try:
         root = importlib.import_module(top)
     except Exception:
@@ -138,6 +152,7 @@ def _literal(node):
 
 def collect_ast(top):
     """funcs, consts — the same shape as gen_lib.collect, read statically."""
+    top = checked_name(top)
     funcs, consts = {}, {}
     for mn, path in sorted(_module_files(top).items()):
         rel = mn.split('.')[1:]
@@ -178,6 +193,7 @@ def collect_ast(top):
 
 def collect_import(top):
     """The generator's own path, kept here so the two can be compared in one process."""
+    top = checked_name(top)
     import importlib as il
     root = il.import_module(top)
     mods = [root]
