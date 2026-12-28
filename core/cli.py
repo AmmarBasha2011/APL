@@ -2915,9 +2915,6 @@ def _build(rest):
     print(f'بيبني ملف تنفيذي من {target}… (بياخد دقيقة تقريبًا)')
     outcome = module.build(target, name=name)
     if not outcome.get('ok'):
-        if outcome.get('needs'):
-            print('بناء ملف تنفيذي محتاج PyInstaller. ثبّته بـ: pip install pyinstaller',
-                  file=sys.stderr)
         return _error(outcome.get('error') or 'البناء فشل')
     size = outcome.get('size') or 0
     print(f'تم: {outcome["path"]} ({size // 1024} كيلوبايت)')
