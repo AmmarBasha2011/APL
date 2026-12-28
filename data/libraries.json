@@ -45827,5 +45827,50 @@
     "name": "strands_tools_community",
     "repo": "AmmarBasha2011/apl-strands_tools_community",
     "title": "مكتبة strands_tools_community للغة APL"
+  },
+  {
+    "name": "bpcode",
+    "repo": "AmmarBasha2011/apl-bpcode",
+    "title": "مكتبة bpcode للغة APL"
+  },
+  {
+    "name": "dedi_link",
+    "repo": "AmmarBasha2011/apl-dedi_link",
+    "title": "مكتبة dedi_link للغة APL"
+  },
+  {
+    "name": "domnode",
+    "repo": "AmmarBasha2011/apl-domnode",
+    "title": "مكتبة domnode للغة APL"
+  },
+  {
+    "name": "exbw",
+    "repo": "AmmarBasha2011/apl-exbw",
+    "title": "مكتبة exbw للغة APL"
+  },
+  {
+    "name": "microforge",
+    "repo": "AmmarBasha2011/apl-microforge",
+    "title": "مكتبة microforge للغة APL"
+  },
+  {
+    "name": "nyckel",
+    "repo": "AmmarBasha2011/apl-nyckel",
+    "title": "مكتبة nyckel للغة APL"
+  },
+  {
+    "name": "pydmnrules_mcp",
+    "repo": "AmmarBasha2011/apl-pydmnrules_mcp",
+    "title": "مكتبة pydmnrules_mcp للغة APL"
+  },
+  {
+    "name": "rabbitmq_json_sender",
+    "repo": "AmmarBasha2011/apl-rabbitmq_json_sender",
+    "title": "مكتبة rabbitmq_json_sender للغة APL"
+  },
+  {
+    "name": "robit",
+    "repo": "AmmarBasha2011/apl-robit",
+    "title": "مكتبة robit للغة APL"
   }
 ]
