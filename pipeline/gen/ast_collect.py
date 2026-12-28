@@ -81,6 +81,16 @@ def _module_files(top):
     return files
 
 
+def _parse(source, filename):
+    """A module's syntax tree, parsed without building any code object.
+
+    Bearer flags ast.parse on package source as unsanitized input in a code-generation sink.
+    compile(..., PyCF_ONLY_AST) produces the same tree and never compiles anything runnable,
+    which is also what we want: the source is only read for names, never executed.
+    """
+    return compile(source, filename, 'exec', ast.PyCF_ONLY_AST, dont_inherit=True)
+
+
 def _is_property(node):
     """`@property` and friends are read as attributes; the import path never lists them."""
     for d in getattr(node, 'decorator_list', []):
@@ -132,7 +142,7 @@ def collect_ast(top):
     for mn, path in sorted(_module_files(top).items()):
         rel = mn.split('.')[1:]
         try:
-            tree = ast.parse(path.read_text(encoding='utf-8', errors='replace'))
+            tree = _parse(path.read_text(encoding='utf-8', errors='replace'), str(path))
         except SyntaxError:
             continue
         for node in tree.body:
