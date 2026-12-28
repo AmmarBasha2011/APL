@@ -45872,5 +45872,40 @@
     "name": "robit",
     "repo": "AmmarBasha2011/apl-robit",
     "title": "مكتبة robit للغة APL"
+  },
+  {
+    "name": "context_portal_mcp",
+    "repo": "AmmarBasha2011/apl-context_portal_mcp",
+    "title": "مكتبة context_portal_mcp للغة APL"
+  },
+  {
+    "name": "async_mariadb_connector",
+    "repo": "AmmarBasha2011/apl-async_mariadb_connector",
+    "title": "مكتبة async_mariadb_connector للغة APL"
+  },
+  {
+    "name": "csmc",
+    "repo": "AmmarBasha2011/apl-csmc",
+    "title": "مكتبة csmc للغة APL"
+  },
+  {
+    "name": "django_opensearch_dsl_filtering",
+    "repo": "AmmarBasha2011/apl-django_opensearch_dsl_filtering",
+    "title": "مكتبة django_opensearch_dsl_filtering للغة APL"
+  },
+  {
+    "name": "flowline",
+    "repo": "AmmarBasha2011/apl-flowline",
+    "title": "مكتبة flowline للغة APL"
+  },
+  {
+    "name": "open_compute",
+    "repo": "AmmarBasha2011/apl-open_compute",
+    "title": "مكتبة open_compute للغة APL"
+  },
+  {
+    "name": "wisent_plots",
+    "repo": "AmmarBasha2011/apl-wisent_plots",
+    "title": "مكتبة wisent_plots للغة APL"
   }
 ]
