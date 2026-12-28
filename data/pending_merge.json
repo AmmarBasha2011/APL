@@ -1,44 +1,60 @@
 {
- "generated_at": "2026-12-28T04:42:29Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-28T04:48:04Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1379,
-   "name": "alphaquant_db",
-   "title": "مكتبة alphaquant_db للغة APL",
-   "repo": "AmmarBasha2011/apl-alphaquant_db"
+   "name": "aiida_abacus",
+   "repo": "AmmarBasha2011/apl-aiida_abacus",
+   "title": "مكتبة aiida_abacus للغة APL",
+   "row": 1385
   },
   {
-   "row": 1380,
-   "name": "bishnu",
-   "title": "مكتبة bishnu للغة APL",
-   "repo": "AmmarBasha2011/apl-bishnu"
+   "name": "easyunfold",
+   "repo": "AmmarBasha2011/apl-easyunfold",
+   "title": "مكتبة easyunfold للغة APL",
+   "row": 1388
   },
   {
-   "row": 1381,
-   "name": "lifesaver_lite_llm",
-   "title": "مكتبة lifesaver_lite_llm للغة APL",
-   "repo": "AmmarBasha2011/apl-lifesaver_lite_llm"
+   "name": "mcp_standards",
+   "repo": "AmmarBasha2011/apl-mcp_standards",
+   "title": "مكتبة mcp_standards للغة APL",
+   "row": 1389
   },
   {
-   "row": 1382,
-   "name": "proxyutils",
-   "title": "مكتبة proxyutils للغة APL",
-   "repo": "AmmarBasha2011/apl-proxyutils"
+   "name": "os_fastapi_middleware",
+   "repo": "AmmarBasha2011/apl-os_fastapi_middleware",
+   "title": "مكتبة os_fastapi_middleware للغة APL",
+   "row": 1390
   },
   {
-   "row": 1383,
-   "name": "subhikshaImputeX",
-   "title": "مكتبة subhikshaImputeX للغة APL",
-   "repo": "AmmarBasha2011/apl-subhikshaImputeX"
+   "name": "protocols_dispatcher",
+   "repo": "AmmarBasha2011/apl-protocols_dispatcher",
+   "title": "مكتبة protocols_dispatcher للغة APL",
+   "row": 1391
   },
   {
-   "row": 1384,
-   "name": "times_ctr_optimizer",
-   "title": "مكتبة times_ctr_optimizer للغة APL",
-   "repo": "AmmarBasha2011/apl-times_ctr_optimizer"
+   "name": "recx",
+   "repo": "AmmarBasha2011/apl-recx",
+   "title": "مكتبة recx للغة APL",
+   "row": 1392
+  },
+  {
+   "name": "rolodex",
+   "repo": "AmmarBasha2011/apl-rolodex",
+   "title": "مكتبة rolodex للغة APL",
+   "row": 1393
+  },
+  {
+   "name": "strands_hubspot",
+   "repo": "AmmarBasha2011/apl-strands_hubspot",
+   "title": "مكتبة strands_hubspot للغة APL",
+   "row": 1394
+  },
+  {
+   "name": "strands_tools_community",
+   "repo": "AmmarBasha2011/apl-strands_tools_community",
+   "title": "مكتبة strands_tools_community للغة APL",
+   "row": 1395
   }
- ],
- "closed_from": "2026-12-28T04:21:56Z"
+ ]
 }
