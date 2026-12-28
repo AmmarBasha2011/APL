@@ -45752,5 +45752,35 @@
     "name": "voice_notes",
     "repo": "AmmarBasha2011/apl-voice_notes",
     "title": "مكتبة voice_notes للغة APL"
+  },
+  {
+    "name": "alphaquant_db",
+    "repo": "AmmarBasha2011/apl-alphaquant_db",
+    "title": "مكتبة alphaquant_db للغة APL"
+  },
+  {
+    "name": "bishnu",
+    "repo": "AmmarBasha2011/apl-bishnu",
+    "title": "مكتبة bishnu للغة APL"
+  },
+  {
+    "name": "lifesaver_lite_llm",
+    "repo": "AmmarBasha2011/apl-lifesaver_lite_llm",
+    "title": "مكتبة lifesaver_lite_llm للغة APL"
+  },
+  {
+    "name": "proxyutils",
+    "repo": "AmmarBasha2011/apl-proxyutils",
+    "title": "مكتبة proxyutils للغة APL"
+  },
+  {
+    "name": "subhikshaImputeX",
+    "repo": "AmmarBasha2011/apl-subhikshaImputeX",
+    "title": "مكتبة subhikshaImputeX للغة APL"
+  },
+  {
+    "name": "times_ctr_optimizer",
+    "repo": "AmmarBasha2011/apl-times_ctr_optimizer",
+    "title": "مكتبة times_ctr_optimizer للغة APL"
   }
 ]
