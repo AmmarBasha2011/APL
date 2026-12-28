@@ -24,9 +24,14 @@ pass here whatever the language does: it is reported as محتاج مكتبة / 
 in a baseline file are known-broken and tracked; anything not listed is new.
 
 --fast runs the whole folder inside one interpreter with a per-program alarm,
-which is the same compile-and-execute path without a process per example: the
-4105-example repository takes about 45 seconds instead of many minutes. It
-checks the interpreter only; the playground run still needs the normal mode.
+which is the same compile-and-execute path without a process per example, so a
+whole examples repository finishes in seconds instead of minutes. It checks the
+interpreter only; the playground run still needs the normal mode.
+
+--fast runs many programs in ONE process. If a program kills that process (an
+exit that bypasses the exception handler, or running out of memory), the programs
+after it never run. Those are re-run one by one, so the report never shows a
+program as broken just because the batch died under it.
 """
 from __future__ import annotations
 
@@ -246,7 +251,7 @@ def run_playground(path: Path, work: Path, timeout: float):
 
 
 FAST_DRIVER = '''
-import contextlib, io, json, signal, sys
+import contextlib, io, json, os, signal, sys
 sys.path.insert(0, {root!r})
 from core.runner.execution import Compilation, execute
 
@@ -261,9 +266,24 @@ def _alarm(signum, frame):
     raise _Timeout()
 
 signal.signal(signal.SIGALRM, _alarm)
+
+def _no_hard_exit(code=0):
+    # os._exit بيقتل العملية كلها من غير ما يعدي على except، وبعديها كل مثال
+    # بيتسجّل "فشل" وهو سليم. بنحوّله لاستثناء عادي بيتسجّل على المثال لوحده.
+    raise SystemExit(code)
+
+os._exit = _no_hard_exit
 sys.stdin = open("/dev/null", encoding="utf-8")
 for path in {paths!r}:
-    source = open(path, encoding="utf-8").read()
+    try:
+        source = open(path, encoding="utf-8").read()
+    except OSError as error:
+        # ملف مش مقروء مبيوقفش الدفعة: بيتسجّل على المثال نفسه.
+        results.write(json.dumps({{"file": path, "kind": "read",
+                                   "detail": "الملف مش مقروء: " + str(error)}},
+                                 ensure_ascii=False) + chr(10))
+        results.flush()
+        continue
     buffer = io.StringIO()
     kind, detail = "ok", ""
     signal.setitimer(signal.ITIMER_REAL, {timeout})
@@ -289,6 +309,18 @@ def run_fast(programs, timeout: float):
     same compile-and-execute path the command uses, without the startup.
     """
     work = Path(tempfile.mkdtemp(prefix="apl-fast-"))
+    outcomes = {}
+    # دفعة صغيرة في كل عملية: عملية واحدة على آلاف البرامج بتتقل وبتقف في
+    # النص، واللي بعدها كان بيتسجّل فاشل وهو سليم.
+    chunk = 400
+    for start in range(0, len(programs), chunk):
+        _fast_chunk(programs[start:start + chunk], work, timeout, outcomes)
+    return outcomes
+
+
+def _fast_chunk(programs, work: Path, timeout: float, outcomes: dict):
+    """يشغّل دفعة واحدة في عملية، ويضيف نتايجها لـ`outcomes`."""
+    before = len(outcomes)
     driver = work / "driver.py"
     results_file = work / "results.jsonl"
     driver.write_text(FAST_DRIVER.format(root=str(ROOT), paths=[str(p) for p in programs],
@@ -296,7 +328,6 @@ def run_fast(programs, timeout: float):
                       encoding="utf-8")
     result = subprocess.run([sys.executable, str(driver)], capture_output=True, text=True,
                             encoding="utf-8", stdin=subprocess.DEVNULL)
-    outcomes = {}
     try:
         text = results_file.read_text(encoding="utf-8")
     except OSError:
@@ -314,8 +345,10 @@ def run_fast(programs, timeout: float):
         else:
             outcomes[item["file"]] = {"ok": False, "stage": item.get("kind") or "run",
                                       "detail": item.get("detail") or ""}
-    if not outcomes:
-        print(result.stderr[-400:], file=sys.stderr)
+    if len(outcomes) <= before:
+        # الدفعة كلها مالهاش نتيجة: العملية ماتت قبل أول مثال. قولها بصوت عالي.
+        print("تحذير: الدفعة (%d مثال) مالهاش أي نتيجة. آخر اللي قاله المشغّل:\n%s"
+              % (len(programs), (result.stderr or "")[-400:]), file=sys.stderr)
     return outcomes
 
 
@@ -398,6 +431,14 @@ def main(argv=None) -> int:
             if args.limit is not None:
                 chosen = chosen[: args.limit]
             outcomes = run_fast(chosen, args.timeout)
+            missing = [p for p in chosen if str(p) not in outcomes]
+            if missing:
+                print("تحذير: المشغّل السريع وقف بعد %d مثال من %d. الـ%d الباقيين "
+                      "بيتشغّلوا واحد واحد، عشان مفيش مثال يتسجّل فاشل بسبب موت الدفعة."
+                      % (len(chosen) - len(missing), len(chosen), len(missing)),
+                      file=sys.stderr)
+                for program in missing:
+                    outcomes[str(program)] = run_interpreter(program, args.timeout)
             results = []
             for program in chosen:
                 interpreter = outcomes.get(str(program)) or {

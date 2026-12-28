@@ -33,6 +33,16 @@ def _python():
     if python:
         check.message = "شغال: %s" % python
         return check
+    host = '%d.%d' % sys.version_info[:2]
+    if not pyenv._frozen() and host != pyenv.DEFAULT_PYTHON:
+        # من الكود المصدري على إصدار مختلف: APL بينزّل نسخته لوحده أول ما
+        # تحتاج حزمة، فده مش عطل. قبل كده كان بيقول "مش لاقي بايثون" وده
+        # بيوهم إن التسطيب بايظ وهو سليم.
+        check.status = "warn"
+        check.message = ("إنت شغال على بايثون %s من الكود المصدري، وAPL بيستخدم %s. "
+                         "مش محتاج تعمل حاجة: أول `عمار مكتبة تحميل` بينزّل %s لوحده."
+                         % (host, pyenv.DEFAULT_PYTHON, pyenv.DEFAULT_PYTHON))
+        return check
     check.status = "bad"
     check.message = check.message or "مش لاقي بايثون شغال ومعاه pip"
 
@@ -300,5 +310,5 @@ def main(argv):
         for check in run_checks():
             print("[%s] %s: %s" % (MARK[check.status], check.title, check.message))
     elif any(c.status != "ok" for c in checks):
-        print("\nلإصلاح اللي ينفع يتصلح: عمار إصلاح --fix")
+        print("\nلإصلاح اللي ينفع يتصلح: عمار طبيب --fix   (نفس الأمر: عمار إصلاح --fix)")
     return 1 if any(c.status == "bad" for c in run_checks() if fix) else 0

@@ -16,6 +16,7 @@ from core.runner.debugger import _apl_line, line_map
 RULES = {
     'unused-import': 'الاستيراد ده مش مستخدم: {name}',
     'unused-variable': 'المتغير ده بياخد قيمة ومش بيتقرا أبداً: {name}',
+    'unused-variable-top': 'المتغير {name} على مستوى الملف بياخد قيمة ومش بيتقرا في الملف ده',
     'unreachable': 'الكود ده عمره ما هيتنفذ (بعد ارجع/توقف/اكمل/ارفع)',
     'duplicate-function': 'الدالة {name} متعرفة مرتين، التانية بتمسح الأولى',
     'mutable-default': 'قيمة افتراضية قابلة للتغيير في {name}: بتتشارك بين كل الاستدعاءات',
@@ -88,6 +89,18 @@ def lint(compilation, source: str):
             for op, right in zip(node.ops, node.comparators):
                 if isinstance(op, (ast.Eq, ast.NotEq)) and isinstance(right, ast.Constant) and right.value is None:
                     add(node, 'none-compare')
+
+    # متغيرات مستوى الملف: نفس القاعدة، بس الرسالة بتقول إن الحساب في الملف ده،
+    # لأن ملف تاني ممكن يستورد الملف ويقرا المتغير.
+    star_import = any(isinstance(n, ast.ImportFrom) and any(a.name == '*' for a in n.names)
+                      for n in tree.body)
+    if not star_import:
+        for node in tree.body:
+            if (isinstance(node, ast.Assign) and len(node.targets) == 1
+                    and isinstance(node.targets[0], ast.Name)):
+                name = node.targets[0].id
+                if name not in used and not name.startswith('_'):
+                    add(node, 'unused-variable-top', name=name)
 
     for block in _blocks(tree):
         seen = {}

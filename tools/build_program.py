@@ -61,6 +61,14 @@ if __name__ == "__main__":
 '''
 
 
+#: رسالة واحدة للحالتين: البناء من الكود المصدري، و`عمار بناء` اللي بيوقف قبل ما يبدأ.
+MISSING_PYINSTALLER = (
+    'بناء ملف تنفيذي من الكود المصدري محتاج PyInstaller، وده مش متسطّب.\n'
+    '  سطّبه: python -m pip install pyinstaller\n'
+    '  أو استخدم APL المثبّت (الـexe أو الـdeb أو الـpkg): عنده `عمار بناء`\n'
+    '  بينسخ الملف ويضم البرنامج، ومن غير PyInstaller خالص.')
+
+
 def pyinstaller_available() -> bool:
     try:
         import PyInstaller  # noqa: F401
@@ -103,7 +111,10 @@ def build(program: Path, name: str | None = None, dry_run: bool = False,
     entry = work / 'apl_program_entry.py'
     entry.write_text(ENTRY_TEMPLATE.format(source=source, filename=program.name),
                      encoding='utf-8')
-    dist = ROOT / 'dist'
+    # الناتج بيتحط في المجلد اللي إنت واقف فيه، مش في مجلد الريبو: اللي بيبني
+    # برنامجه من مشروعه بيدوّر على الملف جانبه. نفس اللي `عمار بناء` من نسخة
+    # مثبّتة بيعمله.
+    dist = Path.cwd()
     dist.mkdir(exist_ok=True)
     args = command(entry, target, work, dist)
 
@@ -112,8 +123,7 @@ def build(program: Path, name: str | None = None, dry_run: bool = False,
                 'entry': str(entry), 'target': str(dist / target)}
 
     if not pyinstaller_available():
-        return {'ok': False, 'needs': 'pyinstaller',
-                'error': 'بناء ملف تنفيذي محتاج PyInstaller، وده مش متسطّب.'}
+        return {'ok': False, 'needs': 'pyinstaller', 'error': MISSING_PYINSTALLER}
 
     result = subprocess.run(args, capture_output=True, text=True,
                             encoding='utf-8', errors='replace',
