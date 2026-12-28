@@ -1,62 +1,12 @@
 {
- "generated_at": "2026-12-28T05:06:39Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-28T14:05:11Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1385,
-   "name": "aiida_abacus",
-   "title": "مكتبة aiida_abacus للغة APL",
-   "repo": "AmmarBasha2011/apl-aiida_abacus"
-  },
-  {
-   "row": 1388,
-   "name": "easyunfold",
-   "title": "مكتبة easyunfold للغة APL",
-   "repo": "AmmarBasha2011/apl-easyunfold"
-  },
-  {
-   "row": 1389,
-   "name": "mcp_standards",
-   "title": "مكتبة mcp_standards للغة APL",
-   "repo": "AmmarBasha2011/apl-mcp_standards"
-  },
-  {
-   "row": 1390,
-   "name": "os_fastapi_middleware",
-   "title": "مكتبة os_fastapi_middleware للغة APL",
-   "repo": "AmmarBasha2011/apl-os_fastapi_middleware"
-  },
-  {
-   "row": 1391,
-   "name": "protocols_dispatcher",
-   "title": "مكتبة protocols_dispatcher للغة APL",
-   "repo": "AmmarBasha2011/apl-protocols_dispatcher"
-  },
-  {
-   "row": 1392,
-   "name": "recx",
-   "title": "مكتبة recx للغة APL",
-   "repo": "AmmarBasha2011/apl-recx"
-  },
-  {
-   "row": 1393,
-   "name": "rolodex",
-   "title": "مكتبة rolodex للغة APL",
-   "repo": "AmmarBasha2011/apl-rolodex"
-  },
-  {
-   "row": 1394,
-   "name": "strands_hubspot",
-   "title": "مكتبة strands_hubspot للغة APL",
-   "repo": "AmmarBasha2011/apl-strands_hubspot"
-  },
-  {
-   "row": 1395,
-   "name": "strands_tools_community",
-   "title": "مكتبة strands_tools_community للغة APL",
-   "repo": "AmmarBasha2011/apl-strands_tools_community"
+   "name": "bpcode",
+   "repo": "AmmarBasha2011/apl-bpcode",
+   "title": "مكتبة bpcode للغة APL",
+   "row": 1396
   }
- ],
- "closed_from": "2026-12-28T04:48:04Z"
+ ]
 }
