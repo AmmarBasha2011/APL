@@ -377,7 +377,11 @@ def _inline_replace(text: str) -> str:
     # additions must not turn conjunctions or the self alias into objects.
     _core_tokens = {}
     _core_words = {"ذات": "ذات", "و": "and", "أو": "or", "ليس": "not",
-                   "صواب": "True", "خطأ": "False", "لا_شيء": "None", "لو": "if"}
+                   "صواب": "True", "خطأ": "False", "لا_شيء": "None", "لو": "if",
+                   # `is` و`is not`. frompython.py بيطلّعهم «هو» و«مش هو»،
+                   # وbuild_grammar.py بيعتبر «هو» عامل، واللغة كانت بترفضهم
+                   # بـE027. «مش هو» قبل «هو» وإلا بيتقسم لنص غلط.
+                   "مش هو": "is not", "هو": "is"}
     # The call-form builtins and constants are core spellings too. A library
     # that exports one of these names (e.g. unittest mapping صحيح to
     # assertTrue) must not hijack the builtin: hide them from the library
