@@ -1,42 +1,44 @@
 {
- "generated_at": "2026-12-28T03:56:26Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-28T04:14:23Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1372,
    "name": "ctneat",
-   "repo": "AmmarBasha2011/apl-ctneat",
    "title": "مكتبة ctneat للغة APL",
-   "row": 1372
+   "repo": "AmmarBasha2011/apl-ctneat"
   },
   {
+   "row": 1373,
    "name": "focusstacker",
-   "repo": "AmmarBasha2011/apl-focusstacker",
    "title": "مكتبة focusstacker للغة APL",
-   "row": 1373
+   "repo": "AmmarBasha2011/apl-focusstacker"
   },
   {
+   "row": 1374,
    "name": "genai_processors_url_fetch",
-   "repo": "AmmarBasha2011/apl-genai_processors_url_fetch",
    "title": "مكتبة genai_processors_url_fetch للغة APL",
-   "row": 1374
+   "repo": "AmmarBasha2011/apl-genai_processors_url_fetch"
   },
   {
+   "row": 1375,
    "name": "lambda_dev_server",
-   "repo": "AmmarBasha2011/apl-lambda_dev_server",
    "title": "مكتبة lambda_dev_server للغة APL",
-   "row": 1375
+   "repo": "AmmarBasha2011/apl-lambda_dev_server"
   },
   {
+   "row": 1376,
    "name": "mcp_server_duckdb",
-   "repo": "AmmarBasha2011/apl-mcp_server_duckdb",
    "title": "مكتبة mcp_server_duckdb للغة APL",
-   "row": 1376
+   "repo": "AmmarBasha2011/apl-mcp_server_duckdb"
   },
   {
+   "row": 1377,
    "name": "voice_notes",
-   "repo": "AmmarBasha2011/apl-voice_notes",
    "title": "مكتبة voice_notes للغة APL",
-   "row": 1377
+   "repo": "AmmarBasha2011/apl-voice_notes"
   }
- ]
+ ],
+ "closed_from": "2026-12-28T03:56:26Z"
 }
