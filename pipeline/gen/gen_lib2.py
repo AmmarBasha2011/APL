@@ -24,7 +24,7 @@ def main():
         with open(seen_path, encoding="utf-8") as f:
             existing = set(json.load(f))
 
-    funcs, consts, mods, extraction = gen_lib.build(top, prefix, lib, title, existing)
+    funcs, consts, mods, extraction, ast_only = gen_lib.build(top, prefix, lib, title, existing)
 
     # Keep only paths that resolve by walking attributes from the top module,
     # which is how the APL runtime reaches them. Shadowed submodules (a package
@@ -52,9 +52,15 @@ def main():
     # When the words came from ast, the package cannot import on this machine at all (pycaw on a
     # Linux runner), so every path would fail this walk and the row would be built empty again.
     # The filter is skipped for ast only; import-built rows keep it exactly as before.
-    if extraction != "ast":
-        funcs = {k: v for k, v in funcs.items() if _resolves(v)}
-        consts = {k: v for k, v in consts.items() if _resolves(v)}
+    # A name that came from ast was never reachable by walking attributes here - the package
+    # either cannot import or imports only partly (pywinauto: 54 by import, 996 by ast). Those
+    # names keep their place; everything the import found still has to resolve.
+    if extraction == "ast":
+        pass
+    else:
+        # k is the Arabic name and v is the Python path; ast_only holds paths.
+        funcs = {k: v for k, v in funcs.items() if v in ast_only or _resolves(v)}
+        consts = {k: v for k, v in consts.items() if v in ast_only or _resolves(v)}
 
     U = lib.upper()
     lines = ['"""مولّد تلقائياً — مكتبة %s لـ APL.' % lib, "", title + ".", "",
