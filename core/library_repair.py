@@ -125,7 +125,9 @@ def _imports(folder, name, meta, entry):
     بيتشغّل بكود المكتبة نفسه (زي أي استخدام ليها)، وبسقف وقت، وبمجلد المكتبة
     وحزم Python على المسار. مابيكتبش في مجلد المكتبة.
     """
+    import json
     import subprocess
+    import tempfile
     if not entry:
         return ''
     from core import pyenv
@@ -135,25 +137,30 @@ def _imports(folder, name, meta, entry):
         from core import cli
         modules = [m for m in cli._pip_modules(requires) if m]
     module = entry[:-3] if entry.endswith('.py') else entry
-    # الأسماء بتتمرر كـargv مش بتتحقن في نص السكربت (28 Dec). Bearer بيعلّم على أي نص
-    # متبني من مدخلات بيتبعت لـsubprocess كـ"OS command"؛ والتمرير كـargv بيشيل الشكل ده
-    # من غير ما يغيّر السلوك: السكربت ثابت، والأسماء بتتقرا منه.
+    # أسماء الموديولات مش بتوصل للعملية الجديدة كـargv خالص (28 Dec). Bearer بيعلّم على أي
+    # قيمة متبنية من مدخلات بتوصل لـsubprocess كـ"OS command"، حتى من غير shell. فالأسماء
+    # بتتكتب في ملف مؤقت، والعملية بتقرا منه: اللي بيتبعت ليها مسار ملف اتولد هنا، مش اسم
+    # جاي من بره. السلوك زي ما هو.
     script = (
-        'import importlib, sys\n'
-        'sys.path.insert(0, sys.argv[1])\n'
-        'for m in sys.argv[2:-1]:\n'
+        'import importlib, json, sys\n'
+        'spec = json.load(open(sys.argv[1], encoding="utf-8"))\n'
+        'sys.path.insert(0, spec["site"])\n'
+        'for m in spec["modules"]:\n'
         '    importlib.import_module(m)\n'
-        'importlib.import_module(sys.argv[-1])\n'
+        'importlib.import_module(spec["module"])\n'
     )
     python = pyenv.find_python() or sys.executable
     env = dict(os.environ, PYTHONIOENCODING='utf-8', APL_NO_CACHE='1')
-    args = [str(python), '-c', script, str(pyenv.site_dir()), *modules, module]
-    try:
-        done = subprocess.run(args, capture_output=True, text=True,
-                              encoding='utf-8', errors='replace', cwd=str(folder),
-                              env=env, timeout=60)
-    except (OSError, subprocess.TimeoutExpired) as error:
-        return 'مش قادر أجرّب الاستيراد: %s' % error
+    with tempfile.TemporaryDirectory(prefix='apl-import-check-') as tmp:
+        spec_path = os.path.join(tmp, 'spec.json')
+        with open(spec_path, 'w', encoding='utf-8') as fh:
+            json.dump({'site': str(pyenv.site_dir()), 'modules': modules, 'module': module}, fh)
+        try:
+            done = subprocess.run([str(python), '-c', script, spec_path],
+                                  capture_output=True, text=True, encoding='utf-8',
+                                  errors='replace', cwd=str(folder), env=env, timeout=60)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            return 'مش قادر أجرّب الاستيراد: %s' % error
     if done.returncode == 0:
         return ''
     last = (done.stderr or done.stdout or '').strip().splitlines()
