@@ -310,5 +310,5 @@ def main(argv):
         for check in run_checks():
             print("[%s] %s: %s" % (MARK[check.status], check.title, check.message))
     elif any(c.status != "ok" for c in checks):
-        print("\nلإصلاح اللي ينفع يتصلح: عمار إصلاح --fix")
+        print("\nلإصلاح اللي ينفع يتصلح: عمار طبيب --fix   (نفس الأمر: عمار إصلاح --fix)")
     return 1 if any(c.status == "bad" for c in run_checks() if fix) else 0

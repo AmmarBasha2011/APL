@@ -2915,6 +2915,10 @@ def _build(rest):
     target = Path(args[0])
     if not target.is_file():
         return _error(f'مفيش ملف اسمه {target}')
+    # الفحص قبل رسالة "بيبني": قبل كده كانت الرسالة بتطلع وبعدها الخطأ،
+    # فيبان كأن البناء بدأ وهو لسه واقف.
+    if not module.pyinstaller_available():
+        return _error(module.MISSING_PYINSTALLER)
     print(f'بيبني ملف تنفيذي من {target}… (بياخد دقيقة تقريبًا)')
     outcome = module.build(target, name=name)
     if not outcome.get('ok'):
