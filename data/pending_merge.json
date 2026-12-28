@@ -1,36 +1,38 @@
 {
- "generated_at": "2026-12-28T03:34:43Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-28T03:53:06Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1367,
    "name": "gogs_cli",
-   "repo": "AmmarBasha2011/apl-gogs_cli",
    "title": "مكتبة gogs_cli للغة APL",
-   "row": 1367
+   "repo": "AmmarBasha2011/apl-gogs_cli"
   },
   {
+   "row": 1368,
    "name": "life3d_rgb",
-   "repo": "AmmarBasha2011/apl-life3d_rgb",
    "title": "مكتبة life3d_rgb للغة APL",
-   "row": 1368
+   "repo": "AmmarBasha2011/apl-life3d_rgb"
   },
   {
+   "row": 1369,
    "name": "aced_submission",
-   "repo": "AmmarBasha2011/apl-aced_submission",
    "title": "مكتبة aced_submission للغة APL",
-   "row": 1369
+   "repo": "AmmarBasha2011/apl-aced_submission"
   },
   {
+   "row": 1370,
    "name": "aie2e",
-   "repo": "AmmarBasha2011/apl-aie2e",
    "title": "مكتبة aie2e للغة APL",
-   "row": 1370
+   "repo": "AmmarBasha2011/apl-aie2e"
   },
   {
+   "row": 1371,
    "name": "energicast",
-   "repo": "AmmarBasha2011/apl-energicast",
    "title": "مكتبة energicast للغة APL",
-   "row": 1371
+   "repo": "AmmarBasha2011/apl-energicast"
   }
- ]
+ ],
+ "closed_from": "2026-12-28T03:34:43Z"
 }
