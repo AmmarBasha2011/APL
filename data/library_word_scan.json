@@ -1,8 +1,8 @@
 {
- "libraries_read": 8476,
+ "libraries_read": 8485,
  "libraries_without_file": 0,
  "without_file": [],
- "libraries_with_no_words": 274,
+ "libraries_with_no_words": 275,
  "no_words": [
   "aadil_nazar_sindhi_nlp",
   "abstract_block_dumper",
@@ -262,6 +262,7 @@
   "sqlalchemy_easy_softdelete",
   "sqlalchemy_vertica_python",
   "stagehand_middleware",
+  "strands_hubspot",
   "streamlit_cookies_controller",
   "supervisord_dependent_startup",
   "tabicl",
@@ -279,5 +280,5 @@
   "wink_sdk_extranet_property_register",
   "yandex_query_client"
  ],
- "at": "2026-12-28T04:24:34Z"
+ "at": "2026-12-28T04:50:30Z"
 }

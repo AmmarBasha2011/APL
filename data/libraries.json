@@ -45782,5 +45782,50 @@
     "name": "times_ctr_optimizer",
     "repo": "AmmarBasha2011/apl-times_ctr_optimizer",
     "title": "مكتبة times_ctr_optimizer للغة APL"
+  },
+  {
+    "name": "aiida_abacus",
+    "repo": "AmmarBasha2011/apl-aiida_abacus",
+    "title": "مكتبة aiida_abacus للغة APL"
+  },
+  {
+    "name": "easyunfold",
+    "repo": "AmmarBasha2011/apl-easyunfold",
+    "title": "مكتبة easyunfold للغة APL"
+  },
+  {
+    "name": "mcp_standards",
+    "repo": "AmmarBasha2011/apl-mcp_standards",
+    "title": "مكتبة mcp_standards للغة APL"
+  },
+  {
+    "name": "os_fastapi_middleware",
+    "repo": "AmmarBasha2011/apl-os_fastapi_middleware",
+    "title": "مكتبة os_fastapi_middleware للغة APL"
+  },
+  {
+    "name": "protocols_dispatcher",
+    "repo": "AmmarBasha2011/apl-protocols_dispatcher",
+    "title": "مكتبة protocols_dispatcher للغة APL"
+  },
+  {
+    "name": "recx",
+    "repo": "AmmarBasha2011/apl-recx",
+    "title": "مكتبة recx للغة APL"
+  },
+  {
+    "name": "rolodex",
+    "repo": "AmmarBasha2011/apl-rolodex",
+    "title": "مكتبة rolodex للغة APL"
+  },
+  {
+    "name": "strands_hubspot",
+    "repo": "AmmarBasha2011/apl-strands_hubspot",
+    "title": "مكتبة strands_hubspot للغة APL"
+  },
+  {
+    "name": "strands_tools_community",
+    "repo": "AmmarBasha2011/apl-strands_tools_community",
+    "title": "مكتبة strands_tools_community للغة APL"
   }
 ]
