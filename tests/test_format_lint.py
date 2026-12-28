@@ -35,7 +35,8 @@ proj = work / "proj"
 tidy = proj / "نظيف.apl"
 tidy.write_text("دالة جمع(أ, ب):\n    ارجع أ + ب\n", encoding="utf-8")
 messy = proj / "فرعي" / "مبعوج.apl"
-messy.write_text("# تعليق   \nالمتغير س = 5   \n", encoding="utf-8")
+# المتغير مستخدم في السطر اللي بعده، عشان الملف يبقى نضيف فعلًا للفحص
+messy.write_text("# تعليق   \nالمتغير س = 5   \nاطبع س\n", encoding="utf-8")
 (proj / "نotes.txt").write_text("مش كود", encoding="utf-8")
 
 # --- التنسيق
@@ -55,7 +56,7 @@ done = run("تنسيق", str(proj))
 check("مجلد من غير وضع واضح بيرفض", done.returncode == 1 and "--كتابة" in done.stdout + done.stderr, done.stdout + done.stderr)
 
 done = run("تنسيق", str(proj), "--كتابة")
-check("--كتابة بيحفظ الملفات", done.returncode == 0 and messy.read_text(encoding="utf-8") == "# تعليق\nالمتغير س = 5\n",
+check("--كتابة بيحفظ الملفات", done.returncode == 0 and messy.read_text(encoding="utf-8") == "# تعليق\nالمتغير س = 5\nاطبع س\n",
       messy.read_text(encoding="utf-8") + done.stdout)
 check("--كتابة بيقول العدد", "1 ملف" in done.stdout, done.stdout)
 

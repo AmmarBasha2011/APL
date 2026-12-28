@@ -1771,7 +1771,10 @@ def _library_search(word, filters=None):
     if filters:
         print('مفيش مكتبة مطابقة للفلتر ده.')
         return 1
-    url = ('https://api.github.com/search/repositories?q=' + word
+    # الكلمة لازم تتحوّل لصيغة URL: البحث بالعربي (وده الاستخدام الأساسي للغة)
+    # كان بيرمي UnicodeEncodeError وبيقول "تعذر البحث" وكأن الشبكة هي المشكلة.
+    from urllib.parse import quote
+    url = ('https://api.github.com/search/repositories?q=' + quote(word)
            + f'+user:{DEFAULT_OWNER}+in:name&per_page=10')
     request = urllib.request.Request(url, headers={'User-Agent': 'APL-package-manager',
                                                    'Accept': 'application/vnd.github+json'})
