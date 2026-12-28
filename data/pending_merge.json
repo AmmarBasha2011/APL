@@ -1,38 +1,42 @@
 {
- "generated_at": "2026-12-28T03:53:06Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-28T03:56:26Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1367,
-   "name": "gogs_cli",
-   "title": "مكتبة gogs_cli للغة APL",
-   "repo": "AmmarBasha2011/apl-gogs_cli"
+   "name": "ctneat",
+   "repo": "AmmarBasha2011/apl-ctneat",
+   "title": "مكتبة ctneat للغة APL",
+   "row": 1372
   },
   {
-   "row": 1368,
-   "name": "life3d_rgb",
-   "title": "مكتبة life3d_rgb للغة APL",
-   "repo": "AmmarBasha2011/apl-life3d_rgb"
+   "name": "focusstacker",
+   "repo": "AmmarBasha2011/apl-focusstacker",
+   "title": "مكتبة focusstacker للغة APL",
+   "row": 1373
   },
   {
-   "row": 1369,
-   "name": "aced_submission",
-   "title": "مكتبة aced_submission للغة APL",
-   "repo": "AmmarBasha2011/apl-aced_submission"
+   "name": "genai_processors_url_fetch",
+   "repo": "AmmarBasha2011/apl-genai_processors_url_fetch",
+   "title": "مكتبة genai_processors_url_fetch للغة APL",
+   "row": 1374
   },
   {
-   "row": 1370,
-   "name": "aie2e",
-   "title": "مكتبة aie2e للغة APL",
-   "repo": "AmmarBasha2011/apl-aie2e"
+   "name": "lambda_dev_server",
+   "repo": "AmmarBasha2011/apl-lambda_dev_server",
+   "title": "مكتبة lambda_dev_server للغة APL",
+   "row": 1375
   },
   {
-   "row": 1371,
-   "name": "energicast",
-   "title": "مكتبة energicast للغة APL",
-   "repo": "AmmarBasha2011/apl-energicast"
+   "name": "mcp_server_duckdb",
+   "repo": "AmmarBasha2011/apl-mcp_server_duckdb",
+   "title": "مكتبة mcp_server_duckdb للغة APL",
+   "row": 1376
+  },
+  {
+   "name": "voice_notes",
+   "repo": "AmmarBasha2011/apl-voice_notes",
+   "title": "مكتبة voice_notes للغة APL",
+   "row": 1377
   }
- ],
- "closed_from": "2026-12-28T03:34:43Z"
+ ]
 }
