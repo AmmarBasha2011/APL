@@ -1,24 +1,26 @@
 {
- "generated_at": "2026-12-28T01:51:05Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-28T02:26:24Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1364,
    "name": "aioallay",
-   "repo": "AmmarBasha2011/apl-aioallay",
    "title": "مكتبة aioallay للغة APL",
-   "row": 1364
+   "repo": "AmmarBasha2011/apl-aioallay"
   },
   {
+   "row": 1365,
    "name": "kitty_doc",
-   "repo": "AmmarBasha2011/apl-kitty_doc",
    "title": "مكتبة kitty_doc للغة APL",
-   "row": 1365
+   "repo": "AmmarBasha2011/apl-kitty_doc"
   },
   {
+   "row": 1366,
    "name": "pyramid_tasks",
-   "repo": "AmmarBasha2011/apl-pyramid_tasks",
    "title": "مكتبة pyramid_tasks للغة APL",
-   "row": 1366
+   "repo": "AmmarBasha2011/apl-pyramid_tasks"
   }
- ]
+ ],
+ "closed_from": "2026-12-28T01:51:05Z"
 }
