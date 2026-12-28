@@ -93,7 +93,10 @@ def main():
             "func_items": funcs, "const_items": consts}
     with open(os.path.join(outdir, f"{lib}.meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False)
-    print(lib, len(funcs), len(consts), len(mods), extraction)
+    # Keep the line at four fields: pipeline/1_screen.py and the lane's build_one.py parse it with
+    # ^<lib>\s+(\d+)\s+(\d+)\s+(\d+)$, and a fifth token made every build answer GENOUT (28 Dec).
+    # extraction travels in the meta json, where nothing parses it positionally.
+    print(lib, len(funcs), len(consts), len(mods))
 
 
 if __name__ == "__main__":
