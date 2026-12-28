@@ -1,44 +1,42 @@
 {
- "generated_at": "2026-12-28T04:14:23Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-28T04:21:56Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1372,
-   "name": "ctneat",
-   "title": "مكتبة ctneat للغة APL",
-   "repo": "AmmarBasha2011/apl-ctneat"
+   "name": "alphaquant_db",
+   "repo": "AmmarBasha2011/apl-alphaquant_db",
+   "title": "مكتبة alphaquant_db للغة APL",
+   "row": 1379
   },
   {
-   "row": 1373,
-   "name": "focusstacker",
-   "title": "مكتبة focusstacker للغة APL",
-   "repo": "AmmarBasha2011/apl-focusstacker"
+   "name": "bishnu",
+   "repo": "AmmarBasha2011/apl-bishnu",
+   "title": "مكتبة bishnu للغة APL",
+   "row": 1380
   },
   {
-   "row": 1374,
-   "name": "genai_processors_url_fetch",
-   "title": "مكتبة genai_processors_url_fetch للغة APL",
-   "repo": "AmmarBasha2011/apl-genai_processors_url_fetch"
+   "name": "lifesaver_lite_llm",
+   "repo": "AmmarBasha2011/apl-lifesaver_lite_llm",
+   "title": "مكتبة lifesaver_lite_llm للغة APL",
+   "row": 1381
   },
   {
-   "row": 1375,
-   "name": "lambda_dev_server",
-   "title": "مكتبة lambda_dev_server للغة APL",
-   "repo": "AmmarBasha2011/apl-lambda_dev_server"
+   "name": "proxyutils",
+   "repo": "AmmarBasha2011/apl-proxyutils",
+   "title": "مكتبة proxyutils للغة APL",
+   "row": 1382
   },
   {
-   "row": 1376,
-   "name": "mcp_server_duckdb",
-   "title": "مكتبة mcp_server_duckdb للغة APL",
-   "repo": "AmmarBasha2011/apl-mcp_server_duckdb"
+   "name": "subhikshaImputeX",
+   "repo": "AmmarBasha2011/apl-subhikshaImputeX",
+   "title": "مكتبة subhikshaImputeX للغة APL",
+   "row": 1383
   },
   {
-   "row": 1377,
-   "name": "voice_notes",
-   "title": "مكتبة voice_notes للغة APL",
-   "repo": "AmmarBasha2011/apl-voice_notes"
+   "name": "times_ctr_optimizer",
+   "repo": "AmmarBasha2011/apl-times_ctr_optimizer",
+   "title": "مكتبة times_ctr_optimizer للغة APL",
+   "row": 1384
   }
- ],
- "closed_from": "2026-12-28T03:56:26Z"
+ ]
 }
