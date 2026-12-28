@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import ast
 import gzip
+import time
 import json
 import re
 import sys
@@ -95,13 +96,23 @@ def segments(word):
 
 
 def get(url):
-    """نص الملف من الريبو، أو None لو مااتقريش."""
-    req = urllib.request.Request(url, headers={"User-Agent": "apl-index"})
-    try:
-        with urllib.request.urlopen(req, timeout=40) as r:
-            return r.read().decode("utf-8", "replace")
-    except Exception:  # noqa: BLE001 - unreadable library is reported, not fatal
-        return None
+    """نص الملف من الريبو، أو None لو مااتقريش بعد محاولتين.
+
+    محاولة تانية بـbackoff (28 Dec): الإصدار alpha.29 فشل على 144 مكتبة "مش مقروءة"،
+    ولما قسناها محليًا كانت ملفاتها موجودة وبترجع 200 — يعني ده فشل جلب في الـCI، مش
+    مكتبات ناقصة. محاولة واحدة إضافية بتفرّق بين عطل شبكة عابر وبين ملف مش موجود.
+    """
+    for attempt in range(2):
+        req = urllib.request.Request(url, headers={"User-Agent": "apl-index"})
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001 - reported as unreadable, not fatal
+            if attempt == 0:
+                time.sleep(2)
+                continue
+            return None
+    return None
 
 
 def declared_entry(item):
@@ -162,21 +173,25 @@ def build(catalog, cache=None, offline=False, workers=24):
     cache = Path(cache) if cache else None
     with ThreadPoolExecutor(workers) as pool:
         loaded = dict(pool.map(lambda i: load_words(i, cache, offline), catalog))
-    libs, index, unreadable = [], defaultdict(set), []
+    libs, index, unreadable, no_words = [], defaultdict(set), [], []
     for item in catalog:
         words = loaded.get(item["name"])
         if words is None:
             unreadable.append(item["name"])
             words = []
+        elif not words:
+            # اتقرت وطلعت فاضية: دي حقيقة عن الصف، مش فشل قراءة. الاتنين كانوا بيتسجلوا
+            # تحت اسم واحد "مش مقروءة"، والرسالة كانت بتقول "مافيش لها كلمات" عن فشل جلب.
+            no_words.append(item["name"])
         pos = len(libs)
         libs.append({"n": item["name"], "t": item.get("title") or "", "w": len(words)})
         for w in words:
             for s in segments(w):
                 index[s].add(pos)
-    return libs, index, unreadable
+    return libs, index, unreadable, no_words
 
 
-def write(out, libs, index, unreadable):
+def write(out, libs, index, unreadable, no_words=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     shards = defaultdict(dict)
@@ -187,7 +202,8 @@ def write(out, libs, index, unreadable):
         fn = f"shard-{ord(letter):04x}.json"
         (out / fn).write_text(json.dumps(table, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         names[letter] = fn
-    meta = {"libs": libs, "shards": names, "segments": len(index), "unreadable": unreadable}
+    meta = {"libs": libs, "shards": names, "segments": len(index),
+            "unreadable": unreadable, "no_words": no_words or []}
     (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return meta
 
@@ -207,19 +223,28 @@ def main(argv):
         print("--out مطلوب", file=sys.stderr)
         return 2
     catalog = json.loads(Path(opt("--catalog") or CATALOG).read_text(encoding="utf-8"))
-    libs, index, unreadable = build(catalog, opt("--cache"), "--offline" in argv)
-    meta = write(out, libs, index, unreadable)
+    libs, index, unreadable, no_words = build(catalog, opt("--cache"), "--offline" in argv)
+    meta = write(out, libs, index, unreadable, no_words)
     size = sum(f.stat().st_size for f in Path(out).iterdir())
     gz = sum(len(gzip.compress(f.read_bytes())) for f in Path(out).iterdir())
     print(f"{len(libs)} مكتبة، {meta['segments']} مقطع عربي، {len(meta['shards'])} ملف، "
           f"{size / 1e6:.1f} MB ({gz / 1e6:.1f} MB gzip)، {len(unreadable)} مكتبة مش مقروءة")
+    # سببان مختلفان، وراي كل واحد إجراء مختلف (28 Dec):
+    #   مش مقروءة  = فشل جلب بعد محاولتين. عطل عندنا أو في الشبكة، مش حكم على الصف.
+    #   بلا كلمات  = اتقرت وطلعت فاضية. دي حقيقة عن الصف.
     if unreadable:
-        print("مكتبات مش مقروءة: " + "، ".join(sorted(unreadable)[:40])
+        print(f"تحذير: {len(unreadable)} مكتبة مااتقريتش بعد محاولتين (فشل جلب، مش حكم على الصف): "
+              + "، ".join(sorted(unreadable)[:40])
               + (" ..." if len(unreadable) > 40 else ""), file=sys.stderr)
+    if no_words:
+        print(f"مكتبات بلا كلمات عربية: {len(no_words)}: "
+              + "، ".join(sorted(no_words)[:40])
+              + (" ..." if len(no_words) > 40 else ""), file=sys.stderr)
     # الفهرس الناقص أسوأ من مفيش فهرس: المستخدم بيدوّر في جزء من المكتبات ومافيش
     # علامة إن فيه ناقص. البناء اللي بيشحنه لازم يفشل بصوت عالي بدل ما يكمل.
-    if "--strict" in argv and unreadable:
-        print(f"فشل: {len(unreadable)} مكتبة مافيش لها كلمات، والفهرس الناقص مايتشحنش.", file=sys.stderr)
+    if "--strict" in argv and no_words:
+        print(f"فشل: {len(no_words)} مكتبة اتقرت ومفيهاش كلمة عربية واحدة، والفهرس الناقص مايتشحنش.",
+              file=sys.stderr)
         return 1
     return 0
 

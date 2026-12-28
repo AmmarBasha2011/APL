@@ -45,8 +45,8 @@ def build(out, catalog, status=None, cache=None, offline=False, say=print):
     index_dir = work / "index"
     words = Path(cache) if cache else index_dir / "words"
     cat = json.loads(Path(catalog).read_text(encoding="utf-8"))
-    libs, index, bad = ix.build(cat, words, offline=offline)
-    ix.write(index_dir, libs, index, bad)
+    libs, index, bad, no_words = ix.build(cat, words, offline=offline)
+    ix.write(index_dir, libs, index, bad, no_words)
     if Path(words).resolve() != (index_dir / "words").resolve():
         (index_dir / "words").symlink_to(Path(words).resolve(), target_is_directory=True)
     counts = {lib["n"]: lib["w"] for lib in libs}
@@ -65,8 +65,10 @@ def build(out, catalog, status=None, cache=None, offline=False, say=print):
     pages = lp.build(cat, words, out / "lib", health_by_name)
     word_pages = wp.pages(out / "word", say=say)
     say(f"search: {len(libs)} مكتبة، lib: {pages} صفحة، word: {word_pages} كلمة، "
-        f"health: {health['summary']['thin']} مكتبة رفيعة، {len(bad)} مش مقروءة")
-    return {"libs": len(libs), "pages": pages, "words": word_pages, "unreadable": bad}
+        f"health: {health['summary']['thin']} مكتبة رفيعة، {len(bad)} مش مقروءة، "
+        f"{len(no_words)} بلا كلمات عربية")
+    return {"libs": len(libs), "pages": pages, "words": word_pages,
+            "unreadable": bad, "no_words": no_words}
 
 
 def main(argv):

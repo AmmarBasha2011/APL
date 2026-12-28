@@ -19,7 +19,7 @@ for n, w in data.items(): (words / f"{n}.txt").write_text("\n".join(w), encoding
 cat = [{"name": "readxl", "repo": "o/apl-readxl", "title": "مكتبة readxl: قراءة إكسل"},
        {"name": "zipper", "repo": "o/apl-zipper", "title": "مكتبة zipper: ضغط"},
        {"name": "thin&x", "repo": "o/apl-thin", "title": "x"}]
-libs, index, bad = ix.build(cat, words, offline=True); ix.write(base / "index", libs, index, bad)
+libs, index, bad, no_words = ix.build(cat, words, offline=True); ix.write(base / "index", libs, index, bad, no_words)
 site = base / "site"
 sp.build(base / "index", site)
 check("search page and index files are written", (site / "index.html").is_file() and (site / "index" / "meta.json").is_file())

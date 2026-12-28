@@ -31,7 +31,7 @@ data = {"sqlite3": ["قاعدة_بيانات_افتح", "نفذ"], "bigdb": [f"�
         "other": ["بيانات_احفظ"]}
 for n, w in data.items(): (words / f"{n}.txt").write_text("\n".join(w), encoding="utf-8")
 cat = [{"name": n, "repo": f"o/apl-{n}", "title": f"مكتبة {n} للغة APL"} for n in data]
-libs, index, bad = ix.build(cat, words, offline=True); ix.write(base / "index", libs, index, bad)
+libs, index, bad, no_words = ix.build(cat, words, offline=True); ix.write(base / "index", libs, index, bad, no_words)
 site = base / "site"; sp.build(base / "index", site)
 idx = ws.Index(base / "index")
 qs = ["قاعدة بيانات", "بيانات", "افتح قاعدة"]

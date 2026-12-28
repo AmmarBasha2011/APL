@@ -32,7 +32,7 @@ for name, words in {"readxl": ["قراءة_اكسل", "كتابة_اكسل"], "b
     (cache / "words" / f"{name}.txt").write_text("\n".join(words), encoding="utf-8")
 cat = [{"name": n, "repo": f"o/apl-{n}", "title": t} for n, t in
        (("readxl", "مكتبة readxl: قراءة إكسل"), ("bigtool", "مكتبة bigtool للغة APL"), ("zipper", "مكتبة zipper: ضغط"))]
-libs, index, bad = ix.build(cat, cache / "words", offline=True)
+libs, index, bad, no_words = ix.build(cat, cache / "words", offline=True)
 ix.write(cache, libs, index, bad)
 idx = ws.Index(cache)
 r = ws.search(idx, "اقرأ ملف اكسل", 3, cache / "words")
