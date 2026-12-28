@@ -93,11 +93,37 @@ def _is_property(node):
 
 
 def _literal(node):
-    try:
-        v = ast.literal_eval(node)
-    except Exception:
-        return None, False
-    return v, isinstance(v, SIMPLE)
+    """A constant's value, read by walking the node - no eval-shaped call anywhere.
+
+    ast.literal_eval does the same job, but it is an eval-shaped sink and the repo's code
+    scanning (Bearer) flags it as unsanitized input in an eval. The whitelist below accepts
+    exactly the node types a constant is made of and nothing else.
+    """
+    if isinstance(node, ast.Constant):
+        return node.value, isinstance(node.value, SIMPLE)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+        v, ok = _literal(node.operand)
+        if not ok or not isinstance(v, (int, float)):
+            return None, False
+        return (-v if isinstance(node.op, ast.USub) else v), True
+    if isinstance(node, (ast.Tuple, ast.List)):
+        out = []
+        for el in node.elts:
+            v, ok = _literal(el)
+            if not ok:
+                return None, False
+            out.append(v)
+        return tuple(out) if isinstance(node, ast.Tuple) else out, True
+    if isinstance(node, ast.Dict):
+        d = {}
+        for k, val in zip(node.keys, node.values):
+            kk, ok1 = _literal(k)
+            vv, ok2 = _literal(val)
+            if not (ok1 and ok2):
+                return None, False
+            d[kk] = vv
+        return d, True
+    return None, False
 
 
 def collect_ast(top):
