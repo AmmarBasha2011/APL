@@ -1,60 +1,62 @@
 {
- "generated_at": "2026-12-28T04:48:04Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-28T05:06:39Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1385,
    "name": "aiida_abacus",
-   "repo": "AmmarBasha2011/apl-aiida_abacus",
    "title": "مكتبة aiida_abacus للغة APL",
-   "row": 1385
+   "repo": "AmmarBasha2011/apl-aiida_abacus"
   },
   {
+   "row": 1388,
    "name": "easyunfold",
-   "repo": "AmmarBasha2011/apl-easyunfold",
    "title": "مكتبة easyunfold للغة APL",
-   "row": 1388
+   "repo": "AmmarBasha2011/apl-easyunfold"
   },
   {
+   "row": 1389,
    "name": "mcp_standards",
-   "repo": "AmmarBasha2011/apl-mcp_standards",
    "title": "مكتبة mcp_standards للغة APL",
-   "row": 1389
+   "repo": "AmmarBasha2011/apl-mcp_standards"
   },
   {
+   "row": 1390,
    "name": "os_fastapi_middleware",
-   "repo": "AmmarBasha2011/apl-os_fastapi_middleware",
    "title": "مكتبة os_fastapi_middleware للغة APL",
-   "row": 1390
+   "repo": "AmmarBasha2011/apl-os_fastapi_middleware"
   },
   {
+   "row": 1391,
    "name": "protocols_dispatcher",
-   "repo": "AmmarBasha2011/apl-protocols_dispatcher",
    "title": "مكتبة protocols_dispatcher للغة APL",
-   "row": 1391
+   "repo": "AmmarBasha2011/apl-protocols_dispatcher"
   },
   {
+   "row": 1392,
    "name": "recx",
-   "repo": "AmmarBasha2011/apl-recx",
    "title": "مكتبة recx للغة APL",
-   "row": 1392
+   "repo": "AmmarBasha2011/apl-recx"
   },
   {
+   "row": 1393,
    "name": "rolodex",
-   "repo": "AmmarBasha2011/apl-rolodex",
    "title": "مكتبة rolodex للغة APL",
-   "row": 1393
+   "repo": "AmmarBasha2011/apl-rolodex"
   },
   {
+   "row": 1394,
    "name": "strands_hubspot",
-   "repo": "AmmarBasha2011/apl-strands_hubspot",
    "title": "مكتبة strands_hubspot للغة APL",
-   "row": 1394
+   "repo": "AmmarBasha2011/apl-strands_hubspot"
   },
   {
+   "row": 1395,
    "name": "strands_tools_community",
-   "repo": "AmmarBasha2011/apl-strands_tools_community",
    "title": "مكتبة strands_tools_community للغة APL",
-   "row": 1395
+   "repo": "AmmarBasha2011/apl-strands_tools_community"
   }
- ]
+ ],
+ "closed_from": "2026-12-28T04:48:04Z"
 }
