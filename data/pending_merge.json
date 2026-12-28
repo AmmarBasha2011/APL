@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T14:22:59Z",
+ "generated_at": "2026-12-28T14:23:59Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -31,6 +31,12 @@
    "repo": "AmmarBasha2011/apl-nyckel",
    "title": "مكتبة nyckel للغة APL",
    "row": 1404
+  },
+  {
+   "name": "rabbitmq_json_sender",
+   "repo": "AmmarBasha2011/apl-rabbitmq_json_sender",
+   "title": "مكتبة rabbitmq_json_sender للغة APL",
+   "row": 1406
   },
   {
    "name": "robit",
