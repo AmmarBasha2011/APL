@@ -24,7 +24,7 @@ def main():
         with open(seen_path, encoding="utf-8") as f:
             existing = set(json.load(f))
 
-    funcs, consts, mods = gen_lib.build(top, prefix, lib, title, existing)
+    funcs, consts, mods, extraction = gen_lib.build(top, prefix, lib, title, existing)
 
     # Keep only paths that resolve by walking attributes from the top module,
     # which is how the APL runtime reaches them. Shadowed submodules (a package
@@ -48,8 +48,13 @@ def main():
         except (Exception, SystemExit):
             return False
 
-    funcs = {k: v for k, v in funcs.items() if _resolves(v)}
-    consts = {k: v for k, v in consts.items() if _resolves(v)}
+    # The resolves filter keeps only paths reachable by walking attributes from the top module.
+    # When the words came from ast, the package cannot import on this machine at all (pycaw on a
+    # Linux runner), so every path would fail this walk and the row would be built empty again.
+    # The filter is skipped for ast only; import-built rows keep it exactly as before.
+    if extraction != "ast":
+        funcs = {k: v for k, v in funcs.items() if _resolves(v)}
+        consts = {k: v for k, v in consts.items() if _resolves(v)}
 
     U = lib.upper()
     lines = ['"""مولّد تلقائياً — مكتبة %s لـ APL.' % lib, "", title + ".", "",
@@ -77,12 +82,12 @@ def main():
         with open(seen_path, "w", encoding="utf-8") as f:
             json.dump(sorted(existing), f, ensure_ascii=False)
 
-    meta = {"lib": lib, "top": top, "title": title,
+    meta = {"lib": lib, "top": top, "title": title, "extraction": extraction,
             "funcs": len(funcs), "consts": len(consts), "mods": mods,
             "func_items": funcs, "const_items": consts}
     with open(os.path.join(outdir, f"{lib}.meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False)
-    print(lib, len(funcs), len(consts), len(mods))
+    print(lib, len(funcs), len(consts), len(mods), extraction)
 
 
 if __name__ == "__main__":

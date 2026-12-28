@@ -143,6 +143,34 @@ def walk_modules(top):
 SIMPLE = (int, float, str, bool, bytes)
 
 def collect(top):
+    """أسماء الحزمة الحقيقية: بالاستيراد، وبالـAST بديل لما الاستيراد يطلّع صفر.
+
+    الاستيراد هو الأساس لأنه بيشوف الحزمة وهي شغالة: الثوابت اللي بتتحسب وقت التشغيل
+    وإعادة التصدير بيشوفها، والـAST لأ. والـAST مش مكمّل — بديل بس لما الاستيراد يفشل
+    تمامًا (مكتبة ويندوز على رانر لينكس، زي pycaw: صفر دوال بالاستيراد و91 بالـAST).
+    الخلط بينهم كان هيغيّر صفوف شغالة كويس من غير مكسب، فمفيش خلط في نفس الصف.
+
+    بيرجع (funcs, consts, mods, extraction) وextraction بتتسجل في الصف نفسه.
+    """
+    try:
+        funcs, consts, mods = _collect_import(top)
+    except (Exception, SystemExit):
+        # الحزمة بترمي وقت الاستيراد (تبعية ويندوز ناقصة، أو Windows API) — ده مش عيب في
+        # الصف، وده بالظبط اللي الـAST بيتخطاه: comtypes بيرمي، adbutils ناقصه deprecation.
+        funcs, consts, mods = {}, {}, [top]
+    if funcs:
+        return funcs, consts, mods, "import"
+    try:
+        import ast_collect
+        af, ac = ast_collect.collect_ast(top)
+    except Exception:  # noqa: BLE001 - a broken fallback must not become a verdict about the row
+        af, ac = {}, {}
+    if af or ac:
+        return af, ac, mods or [top], "ast"
+    return funcs, consts, mods, "import"
+
+
+def _collect_import(top):
     import check_dups_shim as cd
     mods = walk_modules(top)
     funcs, consts, seen = {}, {}, {}
@@ -185,7 +213,7 @@ def collect(top):
     return funcs, consts, sorted(used_mods | {top})
 
 def build(top, prefix, libname, title, existing_keys):
-    funcs, consts, mods = collect(top)
+    funcs, consts, mods, extraction = collect(top)
     keys = set(existing_keys)
     def assign(src):
         out = {}
@@ -198,7 +226,7 @@ def build(top, prefix, libname, title, existing_keys):
             keys.add(k)
             out[k] = path
         return dict(sorted(out.items()))
-    return assign(funcs), assign(consts), mods
+    return assign(funcs), assign(consts), mods, extraction
 
 TEMPLATE_TAIL = '''
 IMPORT_MODULES = {mods!r}
@@ -287,6 +315,6 @@ if __name__ == "__main__":
             v = getattr(m, a)
             if a.isupper() and isinstance(v, dict):
                 existing |= set(v)
-    funcs, consts, mods = build(top, prefix, lib, title, existing)
+    funcs, consts, mods, extraction = build(top, prefix, lib, title, existing)
     write(top, prefix, lib, title, title, funcs, consts, mods)
-    print(lib, len(funcs), len(consts), len(mods))
+    print(lib, len(funcs), len(consts), len(mods), extraction)
