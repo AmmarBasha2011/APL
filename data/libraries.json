@@ -45697,5 +45697,30 @@
     "name": "pyramid_tasks",
     "repo": "AmmarBasha2011/apl-pyramid_tasks",
     "title": "مكتبة pyramid_tasks للغة APL"
+  },
+  {
+    "name": "gogs_cli",
+    "repo": "AmmarBasha2011/apl-gogs_cli",
+    "title": "مكتبة gogs_cli للغة APL"
+  },
+  {
+    "name": "life3d_rgb",
+    "repo": "AmmarBasha2011/apl-life3d_rgb",
+    "title": "مكتبة life3d_rgb للغة APL"
+  },
+  {
+    "name": "aced_submission",
+    "repo": "AmmarBasha2011/apl-aced_submission",
+    "title": "مكتبة aced_submission للغة APL"
+  },
+  {
+    "name": "aie2e",
+    "repo": "AmmarBasha2011/apl-aie2e",
+    "title": "مكتبة aie2e للغة APL"
+  },
+  {
+    "name": "energicast",
+    "repo": "AmmarBasha2011/apl-energicast",
+    "title": "مكتبة energicast للغة APL"
   }
 ]
