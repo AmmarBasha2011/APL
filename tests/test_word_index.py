@@ -32,6 +32,11 @@ check("the shard for the first letter holds the segment", shard[seg] == [0, 1], 
 check("meta lists libraries and counts", json.loads((out / "meta.json").read_text(encoding="utf-8"))["libs"][0] == {"n": "a", "t": "مكتبة a", "w": 2})
 # --strict: الفهرس الناقص مايتشحنش. البناء العادي بيكمّل وبيسجّل، والبناء اللي
 # بيشحن لازم يفشل، عشان المستخدم مايلاقيش بحث بيجاوب بناقص من غير ما ياخد باله.
+#
+# سببان مختلفان (28 Dec): مكتبة مااتقريتش (فشل جلب) مش حكم على الصف، فبتتقال
+# كتحذير ومابتوقفش --strict. مكتبة اتقرت وطلعت فاضية دي حقيقة عن الصف، ودي اللي
+# --strict بيفشل عليها. قبل كده الاتنين كانوا في قايمة واحدة، فبناء الإصدار وقف
+# على 144 مكتبة "مفيش لها كلمات" وهي في الحقيقة فشل جلب.
 cat_file = Path(tempfile.mkdtemp()) / "cat.json"
 cat_file.write_text(json.dumps(cat), encoding="utf-8")
 loose_out = Path(tempfile.mkdtemp()) / "out"
@@ -39,7 +44,22 @@ strict_out = Path(tempfile.mkdtemp()) / "out"
 loose = ix.main(["--out", str(loose_out), "--cache", str(Path(tempfile.mkdtemp())), "--catalog", str(cat_file), "--offline"])
 strict = ix.main(["--out", str(strict_out), "--cache", str(Path(tempfile.mkdtemp())), "--catalog", str(cat_file), "--offline", "--strict"])
 check("a build with an unreadable library still writes an index", loose == 0, loose)
-check("--strict fails instead of shipping a partial index", strict == 1, strict)
+check("--strict passes when the only problem is a fetch that failed", strict == 0, strict)
+
+# صف اتقرا وطلع فاضي: ده اللي --strict بيمسكه.
+empty_cat = Path(tempfile.mkdtemp()) / "cat.json"
+empty_cat.write_text(json.dumps(cat[:2] + [{"name": "e", "repo": "o/apl-e", "title": "e"}]), encoding="utf-8")
+empty_cache = Path(tempfile.mkdtemp())
+(empty_cache / "a.txt").write_text("قراءة_ملف", encoding="utf-8")
+(empty_cache / "b.txt").write_text("قراءة_صورة", encoding="utf-8")
+(empty_cache / "e.txt").write_text("", encoding="utf-8")
+empty_out = Path(tempfile.mkdtemp()) / "out"
+empty_strict = ix.main(["--out", str(empty_out), "--cache", str(empty_cache), "--catalog", str(empty_cat), "--offline", "--strict"])
+empty_meta = json.loads((empty_out / "meta.json").read_text(encoding="utf-8"))
+check("--strict fails on a library that was read and holds no Arabic words", empty_strict == 1, empty_strict)
+check("the empty library is named in meta as having no words, not as unreadable",
+      empty_meta.get("no_words") == ["e"] and empty_meta.get("unreadable") == [],
+      (empty_meta.get("no_words"), empty_meta.get("unreadable")))
 # كونسول ويندوز cp1252: الملخص العربي مايفشّلش البناء بعد ما الفهرس اتبنى.
 env = dict(os.environ, PYTHONIOENCODING="cp1252")
 cli_out = Path(tempfile.mkdtemp()) / "cli"
