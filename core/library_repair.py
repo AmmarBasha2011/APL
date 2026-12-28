@@ -103,6 +103,13 @@ def problems(folder, name=None):
             found.append(f'كود المكتبة فيه خطأ صياغة في {entry} سطر {error.lineno}: {error.msg}')
         except OSError as error:
             found.append(f'مش قادر أقرا {entry}: {error}')
+    # استيراد حقيقي: الملف بيترجم وممكن يبقى سليم وهو مش بيستورد خالص (كود
+    # المكتبة بيعتمد على حزمة اتغيّر شكلها، أو على وحدة مش موجودة). قبل كده
+    # كان الفحص بيقول "سليمة" على مكتبة `استورد` بيرمي عليها خطأ.
+    imports = _imports(folder, name, meta, entry)
+    if imports:
+        found.append(imports)
+
     requires = meta.get('requires') or []
     missing = []
     if isinstance(requires, list) and requires and not cli._deps_present(requires):
@@ -110,6 +117,45 @@ def problems(folder, name=None):
     if missing:
         found.append('حزم Python ناقصة: ' + '، '.join(missing))
     return found, bool([item for item in found if not item.startswith('حزم Python')]), missing
+
+
+def _imports(folder, name, meta, entry):
+    """استيراد المكتبة وحزمها في عملية منفصلة. بيرجّع وصف المشكلة أو ''.
+
+    بيتشغّل بكود المكتبة نفسه (زي أي استخدام ليها)، وبسقف وقت، وبمجلد المكتبة
+    وحزم Python على المسار. مابيكتبش في مجلد المكتبة.
+    """
+    import subprocess
+    if not entry:
+        return ''
+    from core import pyenv
+    modules = []
+    requires = meta.get('requires') or []
+    if isinstance(requires, list) and requires:
+        from core import cli
+        modules = [m for m in cli._pip_modules(requires) if m]
+    module = entry[:-3] if entry.endswith('.py') else entry
+    script = (
+        'import importlib, sys\n'
+        'sys.path.insert(0, %r)\n'
+        'for m in %r:\n'
+        '    importlib.import_module(m)\n'
+        'importlib.import_module(%r)\n'
+        % (str(pyenv.site_dir()), modules, module)
+    )
+    python = pyenv.find_python() or sys.executable
+    env = dict(os.environ, PYTHONIOENCODING='utf-8', APL_NO_CACHE='1')
+    try:
+        done = subprocess.run([str(python), '-c', script], capture_output=True, text=True,
+                              encoding='utf-8', errors='replace', cwd=str(folder),
+                              env=env, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return 'مش قادر أجرّب الاستيراد: %s' % error
+    if done.returncode == 0:
+        return ''
+    last = (done.stderr or done.stdout or '').strip().splitlines()
+    detail = last[-1][:200] if last else 'خطأ من غير رسالة'
+    return 'المكتبة مش بتستورد: ' + detail
 
 
 def _origin_folder(source, name):
