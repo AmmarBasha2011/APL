@@ -1,26 +1,36 @@
 {
- "generated_at": "2026-12-28T02:26:24Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-28T03:34:43Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1364,
-   "name": "aioallay",
-   "title": "مكتبة aioallay للغة APL",
-   "repo": "AmmarBasha2011/apl-aioallay"
+   "name": "gogs_cli",
+   "repo": "AmmarBasha2011/apl-gogs_cli",
+   "title": "مكتبة gogs_cli للغة APL",
+   "row": 1367
   },
   {
-   "row": 1365,
-   "name": "kitty_doc",
-   "title": "مكتبة kitty_doc للغة APL",
-   "repo": "AmmarBasha2011/apl-kitty_doc"
+   "name": "life3d_rgb",
+   "repo": "AmmarBasha2011/apl-life3d_rgb",
+   "title": "مكتبة life3d_rgb للغة APL",
+   "row": 1368
   },
   {
-   "row": 1366,
-   "name": "pyramid_tasks",
-   "title": "مكتبة pyramid_tasks للغة APL",
-   "repo": "AmmarBasha2011/apl-pyramid_tasks"
+   "name": "aced_submission",
+   "repo": "AmmarBasha2011/apl-aced_submission",
+   "title": "مكتبة aced_submission للغة APL",
+   "row": 1369
+  },
+  {
+   "name": "aie2e",
+   "repo": "AmmarBasha2011/apl-aie2e",
+   "title": "مكتبة aie2e للغة APL",
+   "row": 1370
+  },
+  {
+   "name": "energicast",
+   "repo": "AmmarBasha2011/apl-energicast",
+   "title": "مكتبة energicast للغة APL",
+   "row": 1371
   }
- ],
- "closed_from": "2026-12-28T01:51:05Z"
+ ]
 }
