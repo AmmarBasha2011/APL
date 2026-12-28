@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T14:05:11Z",
+ "generated_at": "2026-12-28T14:22:59Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -7,6 +7,36 @@
    "repo": "AmmarBasha2011/apl-bpcode",
    "title": "مكتبة bpcode للغة APL",
    "row": 1396
+  },
+  {
+   "name": "dedi_link",
+   "repo": "AmmarBasha2011/apl-dedi_link",
+   "title": "مكتبة dedi_link للغة APL",
+   "row": 1398
+  },
+  {
+   "name": "domnode",
+   "repo": "AmmarBasha2011/apl-domnode",
+   "title": "مكتبة domnode للغة APL",
+   "row": 1399
+  },
+  {
+   "name": "exbw",
+   "repo": "AmmarBasha2011/apl-exbw",
+   "title": "مكتبة exbw للغة APL",
+   "row": 1400
+  },
+  {
+   "name": "nyckel",
+   "repo": "AmmarBasha2011/apl-nyckel",
+   "title": "مكتبة nyckel للغة APL",
+   "row": 1404
+  },
+  {
+   "name": "robit",
+   "repo": "AmmarBasha2011/apl-robit",
+   "title": "مكتبة robit للغة APL",
+   "row": 1407
   }
  ]
 }
