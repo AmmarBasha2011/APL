@@ -45682,5 +45682,20 @@
     "name": "track_flow",
     "repo": "AmmarBasha2011/apl-track_flow",
     "title": "مكتبة track_flow للغة APL"
+  },
+  {
+    "name": "aioallay",
+    "repo": "AmmarBasha2011/apl-aioallay",
+    "title": "مكتبة aioallay للغة APL"
+  },
+  {
+    "name": "kitty_doc",
+    "repo": "AmmarBasha2011/apl-kitty_doc",
+    "title": "مكتبة kitty_doc للغة APL"
+  },
+  {
+    "name": "pyramid_tasks",
+    "repo": "AmmarBasha2011/apl-pyramid_tasks",
+    "title": "مكتبة pyramid_tasks للغة APL"
   }
 ]
