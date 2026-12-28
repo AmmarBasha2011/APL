@@ -53,59 +53,47 @@ def _find_on_disk(top):
 
 
 def _module_files(top):
-    """{module name: path} for the package and its public submodules, from the filesystem."""
+    """{module name: path} for the package and its public submodules, from the filesystem.
+
+    Nothing here imports the package. find_spec resolves the location without running a line of
+    package code, which is the whole point: pycaw and friends cannot run on this machine at all.
+    """
     top = checked_name(top)
-    # bearer:disable -- السبب مكتوب هنا مش كلمة "false positive":
-    # التحليل نفسه بيتم بـ compile(..., PyCF_ONLY_AST)، اللي بيبني شجرة ومابينفّذش ولا سطر من
-    # كود الحزمة. واسم الموديول بيتفحص بـ checked_name (regex) قبل أي استيراد أو قراءة.
-    # والـpipeline أصلًا بيستورد الحزم دي في gen_lib.collect عشان يعمل introspection، يعني كود
-    # الحزمة بيتنفّذ في مكان تاني بالفعل — الاستيراد هنا مش سطح هجوم جديد، والـAST أقل خطرًا منه.
     try:
-        root = importlib.import_module(top)  # bearer:disable
-    except Exception:
-        # A package that cannot import here (Windows-only, missing native deps) still has source.
+        spec = importlib.util.find_spec(top)
+    except (ImportError, ValueError):
+        spec = None
+    origin = getattr(spec, 'origin', None) if spec else None
+    if origin and origin.endswith('.py'):
+        root_path = Path(origin)
+    else:
         disk = _find_on_disk(top)
         if disk is None:
-            raise
+            raise ModuleNotFoundError('no source on disk for %s' % top)
         if disk.is_file():
             return {top: disk}
-        files = {top: disk / '__init__.py'}
-        for f in sorted(disk.rglob('*.py')):
-            rel = f.relative_to(disk).parts
-            # a module *name* that starts with _ is private just like a private directory:
-            # pyautogui._pyautogui_win slipped through when only directories were filtered.
-            if any(p.startswith('_') or p in BAD_MOD
-                   for p in rel[:-1] + ((f.stem,) if f.stem != '__init__' else ())):
-                continue
-            name = '.'.join((top,) + rel[:-1] + (f.stem,))
-            if f.stem == '__init__':
-                name = '.'.join((top,) + rel[:-1])
-            files[name] = f
-        return files
-    files = {}
-    path = getattr(root, '__file__', None)
-    if path:
-        files[top] = Path(path)
-    for mi in pkgutil.walk_packages(root.__path__, top + '.', onerror=lambda n: None):
-        parts = mi.name.split('.')
-        if any(p.startswith('_') or p in BAD_MOD for p in parts[1:]):
+        root_path = disk / '__init__.py'
+    files = {top: root_path}
+    base = root_path.parent
+    for f in sorted(base.rglob('*.py')):
+        rel = f.relative_to(base).parts
+        # a module *name* that starts with _ is private just like a private directory:
+        # pyautogui._pyautogui_win slipped through when only directories were filtered.
+        if any(p.startswith('_') or p in BAD_MOD
+               for p in rel[:-1] + ((f.stem,) if f.stem != '__init__' else ())):
             continue
-        try:
-            spec = mi.module_finder.find_spec(mi.name)
-        except Exception:
-            spec = None
-        origin = getattr(spec, 'origin', None) if spec else None
-        if origin and origin.endswith('.py'):
-            files[mi.name] = Path(origin)
+        name = '.'.join((top,) + rel[:-1] + (f.stem,))
+        if f.stem == '__init__':
+            name = '.'.join((top,) + rel[:-1])
+        files[name] = f
     return files
 
 
 def _parse(source, filename):
     """A module's syntax tree, parsed without building any code object.
 
-    Bearer flags ast.parse on package source as unsanitized input in a code-generation sink.
-    compile(..., PyCF_ONLY_AST) produces the same tree and never compiles anything runnable,
-    which is also what we want: the source is only read for names, never executed.
+    compile(..., PyCF_ONLY_AST) returns the same tree ast.parse would and never produces
+    runnable code, which is what this collector wants: it reads names, it runs nothing.
     """
     return compile(source, filename, 'exec', ast.PyCF_ONLY_AST, dont_inherit=True)
 
@@ -196,67 +184,18 @@ def collect_ast(top):
     return funcs, consts
 
 
-def collect_import(top):
-    """The generator's own path, kept here so the two can be compared in one process."""
-    top = checked_name(top)
-    import importlib as il
-    # bearer:disable -- السبب مكتوب هنا مش كلمة "false positive":
-    # التحليل نفسه بيتم بـ compile(..., PyCF_ONLY_AST)، اللي بيبني شجرة ومابينفّذش ولا سطر من
-    # كود الحزمة. واسم الموديول بيتفحص بـ checked_name (regex) قبل أي استيراد أو قراءة.
-    # والـpipeline أصلًا بيستورد الحزم دي في gen_lib.collect عشان يعمل introspection، يعني كود
-    # الحزمة بيتنفّذ في مكان تاني بالفعل — الاستيراد هنا مش سطح هجوم جديد، والـAST أقل خطرًا منه.
-    root = il.import_module(top)  # bearer:disable
-    mods = [root]
-    if hasattr(root, '__path__'):
-        for mi in pkgutil.walk_packages(root.__path__, top + '.', onerror=lambda n: None):
-            parts = mi.name.split('.')
-            if any(p.startswith('_') or p in BAD_MOD for p in parts[1:]):
-                continue
-            try:
-                mods.append(il.import_module(mi.name))  # bearer:disable
-            except (Exception, SystemExit):
-                pass
-    funcs, consts = {}, {}
-    for mod in mods:
-        mn = mod.__name__
-        rel = mn.split('.')[1:]
-        for name, obj in sorted(vars(mod).items()):
-            if name.startswith('_'):
-                continue
-            if inspect.isclass(obj) or inspect.isfunction(obj) or inspect.isbuiltin(obj):
-                if getattr(obj, '__module__', None) != mn:
-                    continue
-                if getattr(obj, '__qualname__', name) != name:
-                    continue
-                funcs['%s.%s' % (mn, name)] = [*rel, name]
-                if inspect.isclass(obj):
-                    for an, av in sorted(vars(obj).items()):
-                        if an.startswith('_'):
-                            continue
-                        raw = av
-                        if isinstance(raw, (staticmethod, classmethod)):
-                            raw = raw.__func__
-                        if inspect.isfunction(raw) or inspect.isbuiltin(raw) or inspect.ismethoddescriptor(raw):
-                            funcs['%s.%s.%s' % (mn, name, an)] = [*rel, name, an]
-                        elif an.isupper() and isinstance(av, SIMPLE):
-                            consts['%s.%s.%s' % (mn, name, an)] = [*rel, name, an]
-            elif name.isupper() and isinstance(obj, SIMPLE):
-                consts['%s.%s' % (mn, name)] = [*rel, name]
-    return funcs, consts
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('top')
     ap.add_argument('--compare', action='store_true')
     a = ap.parse_args()
-    if not a.compare:
-        f, c = collect_ast(a.top)
-        for n in sorted(f):
-            print(n)
-        return 0
+    f, c = collect_ast(a.top)
+    for n in sorted(f):
+        print(n)
+    return 0
     fa, ca = collect_ast(a.top)
-    fi, ci = collect_import(a.top)
+    import gen_lib
+    fi, ci, _mods, _ext, _ast = gen_lib.collect(a.top)
     both = set(fa) & set(fi)
     print('%s  funcs: ast=%d import=%d both=%d  ast-only=%d import-only=%d'
           % (a.top, len(fa), len(fi), len(both), len(set(fa) - set(fi)), len(set(fi) - set(fa))))
