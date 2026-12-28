@@ -15,9 +15,7 @@ usage:
 """
 import argparse
 import ast
-import importlib
-import inspect
-import pkgutil
+import importlib.util
 import re
 import sys
 from pathlib import Path
@@ -190,9 +188,10 @@ def main():
     ap.add_argument('--compare', action='store_true')
     a = ap.parse_args()
     f, c = collect_ast(a.top)
-    for n in sorted(f):
-        print(n)
-    return 0
+    if not a.compare:
+        for n in sorted(f):
+            print(n)
+        return 0
     fa, ca = collect_ast(a.top)
     import gen_lib
     fi, ci, _mods, _ext, _ast = gen_lib.collect(a.top)
