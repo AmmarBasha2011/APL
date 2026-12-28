@@ -151,9 +151,13 @@ def _imports(folder, name, meta, entry):
     )
     python = pyenv.find_python() or sys.executable
     env = dict(os.environ, PYTHONIOENCODING='utf-8', APL_NO_CACHE='1')
+    # TemporaryDirectory بيمسح المجلد وكل اللي جواه على الخروج، حتى لو العملية الجديدة رمت
+    # أو الوقت خلص: مفيش ملف فيه أسماء موديولات بيفضل في /tmp. والملف نفسه 0600 مش 0644 -
+    # مش سر، بس مفيش سبب إن مستخدم تاني على الجهاز يقراه.
     with tempfile.TemporaryDirectory(prefix='apl-import-check-') as tmp:
         spec_path = os.path.join(tmp, 'spec.json')
-        with open(spec_path, 'w', encoding='utf-8') as fh:
+        fd = os.open(spec_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, 'w', encoding='utf-8') as fh:
             json.dump({'site': str(pyenv.site_dir()), 'modules': modules, 'module': module}, fh)
         try:
             done = subprocess.run([str(python), '-c', script, spec_path],
