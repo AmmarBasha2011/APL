@@ -95,6 +95,11 @@ if sys.argv[1] == 'open':
         print(f, out.splitlines()[-1:])
     print(sh('git -c user.email=ammarbasha2011@users.noreply.github.com -c user.name=AmmarBasha2011 commit -qam "Add %d Arabized libraries, wave 3 (catalog %d)"' % (len(add), len(d))))
     print('added', len(add), 'catalog', len(d), 'names', [r['name'] for r in add][:3], '...')
+    # `open` writes the branch and ~/w3/pending.json; it does NOT push and does NOT open a PR.
+    # On 28 Dec the opener finished here with exit 0 and no PR existed, which reads exactly like
+    # success from outside. Say it on the console instead of leaving it to the next reader.
+    print('open: branch %s is written locally and NOT pushed. Next: '
+          'python3 pipeline/4_catalog_pr.py push   (that is what opens the PR)' % br)
     os.makedirs(os.path.expanduser('~/w3'), exist_ok=True)  # a fresh runner has no ~/w3; this
     # crashed the opener's first successful run at the last step, after the rows were appended
     # and every tool had run
