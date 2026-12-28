@@ -14,6 +14,7 @@
 """
 from __future__ import annotations
 
+import sys
 import traceback
 from pathlib import Path
 
@@ -86,11 +87,36 @@ def owner(error):
     return None, ''
 
 
+def _version_hint():
+    """تحذير لما تكون شغال على بايثون غير اللي الحزم اتسطّبت له.
+
+    حزم Python بتتسطّب لنسخة APL المدمجة. الحزم اللي فيها كود مِترجم
+    (numpy، pydantic، shapely...) مش بتتحمّل على نسخة بايثون تانية، والخطأ
+    بيطلع كأنه عيب في المكتبة. قبل كده المستخدم كان بيدوّر في المكان الغلط.
+    """
+    try:
+        from core import pyenv
+        host = '%d.%d' % sys.version_info[:2]
+        if pyenv._frozen() or host == pyenv.DEFAULT_PYTHON or not pyenv.site_dir().is_dir():
+            return ''
+        return (f'\n  ملاحظة: إنت شغال على بايثون {host}، وحزم المكتبات بتتسطّب '
+                f'لبايثون {pyenv.DEFAULT_PYTHON}. الحزم اللي فيها كود مِترجم مش '
+                f'بتتحمّل على نسخة تانية. جرّب: {pyenv.home()}/python/bin/python3 '
+                f'{Path(__file__).resolve().parents[1] / "apl.py"} شغل <ملفك>')
+    except Exception:  # noqa: BLE001 - التلميح مش أهم من رسالة الخطأ نفسها
+        return ''
+
+
 def note(error):
     """السطر اللي بيتحط فوق رسالة الخطأ، أو '' لو الخطأ في سطر المستخدم."""
     name, _kind = owner(error)
     if not name:
-        return ''
-    return (f'الخطأ جوه مكتبة {name}، مش في سطرك. '
+        # الاستيراد ممكن يفشل من غير ما يعدّي على سطر مكتبة (استورد في برنامجك)،
+        # وساعتها التلميح ده هو اللي بيوجّه المستخدم للمكان الصح.
+        return _version_hint() if isinstance(error, ImportError) else ''
+    text = (f'الخطأ جوه مكتبة {name}، مش في سطرك. '
             f'لو المكتبة مش شغالة صح: عمار مكتبة تحقق {name} — '
             f'ولو المحتوى اتغيّر عندك: عمار مكتبة صلّح {name}')
+    if isinstance(error, ImportError):
+        text += _version_hint()
+    return text

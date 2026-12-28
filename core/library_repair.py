@@ -103,6 +103,13 @@ def problems(folder, name=None):
             found.append(f'كود المكتبة فيه خطأ صياغة في {entry} سطر {error.lineno}: {error.msg}')
         except OSError as error:
             found.append(f'مش قادر أقرا {entry}: {error}')
+    # استيراد حقيقي: الملف بيترجم وممكن يبقى سليم وهو مش بيستورد خالص (كود
+    # المكتبة بيعتمد على حزمة اتغيّر شكلها، أو على وحدة مش موجودة). قبل كده
+    # كان الفحص بيقول "سليمة" على مكتبة `استورد` بيرمي عليها خطأ.
+    imports = _imports(folder, name, meta, entry)
+    if imports:
+        found.append(imports)
+
     requires = meta.get('requires') or []
     missing = []
     if isinstance(requires, list) and requires and not cli._deps_present(requires):
@@ -110,6 +117,64 @@ def problems(folder, name=None):
     if missing:
         found.append('حزم Python ناقصة: ' + '، '.join(missing))
     return found, bool([item for item in found if not item.startswith('حزم Python')]), missing
+
+
+def _imports(folder, name, meta, entry):
+    """استيراد المكتبة وحزمها في عملية منفصلة. بيرجّع وصف المشكلة أو ''.
+
+    بيتشغّل بكود المكتبة نفسه (زي أي استخدام ليها)، وبسقف وقت، وبمجلد المكتبة
+    وحزم Python على المسار. مابيكتبش في مجلد المكتبة.
+    """
+    import json
+    import subprocess
+    import tempfile
+    if not entry:
+        return ''
+    from core import pyenv
+    modules = []
+    requires = meta.get('requires') or []
+    if isinstance(requires, list) and requires:
+        from core import cli
+        modules = [m for m in cli._pip_modules(requires) if m]
+    module = entry[:-3] if entry.endswith('.py') else entry
+    # أسماء الموديولات مش بتوصل للعملية الجديدة كـargv خالص (28 Dec). Bearer بيعلّم على أي
+    # قيمة متبنية من مدخلات بتوصل لـsubprocess كـ"OS command"، حتى من غير shell. فالأسماء
+    # بتتكتب في ملف مؤقت، والعملية بتقرا منه: اللي بيتبعت ليها مسار ملف اتولد هنا، مش اسم
+    # جاي من بره. السلوك زي ما هو.
+    script = (
+        'import importlib, json, sys\n'
+        'spec = json.load(open(sys.argv[1], encoding="utf-8"))\n'
+        'sys.path.insert(0, spec["site"])\n'
+        'for m in spec["modules"]:\n'
+        '    importlib.import_module(m)\n'
+        'importlib.import_module(spec["module"])\n'
+    )
+    python = pyenv.find_python() or sys.executable
+    env = dict(os.environ, PYTHONIOENCODING='utf-8', APL_NO_CACHE='1')
+    # TemporaryDirectory بيمسح المجلد وكل اللي جواه على الخروج، حتى لو العملية الجديدة رمت
+    # أو الوقت خلص: مفيش ملف فيه أسماء موديولات بيفضل في /tmp. والملف نفسه 0600 مش 0644 -
+    # مش سر، بس مفيش سبب إن مستخدم تاني على الجهاز يقراه.
+    with tempfile.TemporaryDirectory(prefix='apl-import-check-') as tmp:
+        spec_path = os.path.join(tmp, 'spec.json')
+        fd = os.open(spec_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, 'w', encoding='utf-8') as fh:
+            json.dump({'site': str(pyenv.site_dir()), 'modules': modules, 'module': module}, fh)
+        try:
+            done = subprocess.run([str(python), '-c', script, spec_path],
+                                  capture_output=True, text=True, encoding='utf-8',
+                                  errors='replace', cwd=str(folder), env=env, timeout=60)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            return 'مش قادر أجرّب الاستيراد: %s' % error
+    if done.returncode == 0:
+        return ''
+    last = (done.stderr or done.stdout or '').strip().splitlines()
+    detail = last[-1][:200] if last else 'خطأ من غير رسالة'
+    # حزمة ناقصة مش عيب في المكتبة: لو الاستيراد وقع على ModuleNotFoundError، السبب في
+    # البيئة (حزمة متسطّبتش) زي ما كان قبل الفحص الجديد بالظبط، والمسؤول يفضل انت.
+    # الفحص الجديد بيضيف الحالات التانية بس: المكتبة بترمي لسبب جوه كودها.
+    if 'ModuleNotFoundError' in detail or 'ImportError' in detail:
+        return 'حزم Python ناقصة: ' + detail
+    return 'المكتبة مش بتستورد: ' + detail
 
 
 def _origin_folder(source, name):
