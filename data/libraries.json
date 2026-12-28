@@ -45722,5 +45722,35 @@
     "name": "energicast",
     "repo": "AmmarBasha2011/apl-energicast",
     "title": "مكتبة energicast للغة APL"
+  },
+  {
+    "name": "ctneat",
+    "repo": "AmmarBasha2011/apl-ctneat",
+    "title": "مكتبة ctneat للغة APL"
+  },
+  {
+    "name": "focusstacker",
+    "repo": "AmmarBasha2011/apl-focusstacker",
+    "title": "مكتبة focusstacker للغة APL"
+  },
+  {
+    "name": "genai_processors_url_fetch",
+    "repo": "AmmarBasha2011/apl-genai_processors_url_fetch",
+    "title": "مكتبة genai_processors_url_fetch للغة APL"
+  },
+  {
+    "name": "lambda_dev_server",
+    "repo": "AmmarBasha2011/apl-lambda_dev_server",
+    "title": "مكتبة lambda_dev_server للغة APL"
+  },
+  {
+    "name": "mcp_server_duckdb",
+    "repo": "AmmarBasha2011/apl-mcp_server_duckdb",
+    "title": "مكتبة mcp_server_duckdb للغة APL"
+  },
+  {
+    "name": "voice_notes",
+    "repo": "AmmarBasha2011/apl-voice_notes",
+    "title": "مكتبة voice_notes للغة APL"
   }
 ]
