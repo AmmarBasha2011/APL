@@ -134,12 +134,13 @@ jobs:
           meta = json.loads(Path("data/word_index/meta.json").read_text(encoding="utf-8"))
           catalog = json.loads(Path("data/libraries.json").read_text(encoding="utf-8"))
           libs = meta["libs"]
-          # المكتبة المولّدة اللي مفيهاش أسماء عربية بتفضل من غير كلمات لحد ما
-          # المولّد يطلّع أسماء حقيقية. pycaw: PYCAW_FUNCS وPYCAW_CONSTS فاضيين.
-          # القائمة صريحة وقصيرة: أي مكتبة تانية من غير كلمات بتفشّل البناء زي
-          # الأول، وأي مكتبة في القائمة بقى ليها كلمات لازم تتشال منها، عشان
-          # الاستثناء مايبقاش باب خلفي.
-          KNOWN_WORDLESS = {"pycaw"}
+          # القائمة صريحة وقصيرة: أي مكتبة من غير كلمات بتفشّل البناء، وأي مكتبة
+          # في القائمة بقى ليها كلمات لازم تتشال منها، عشان الاستثناء مايبقاش باب
+          # خلفي. فاضية من ٢٩ ديسمبر ٢٠٢٦: الفهرس بقى 8517/8517 مكتبة ليها كلمات
+          # و122238 مقطع، وpycaw (PYCAW_FUNCS وPYCAW_CONSTS فاضيين) بقى ليها
+          # كلمات من ast fallback (#929/#930)، فالاستثناء بقى بايت.
+          # متوسّعش القايمة من غير سبب مكتوب هنا.
+          KNOWN_WORDLESS = set()
           empty = [lib["n"] for lib in libs if not lib["w"]]
           unexpected = [n for n in empty if n not in KNOWN_WORDLESS]
           stale = sorted(KNOWN_WORDLESS & {lib["n"] for lib in libs if lib["w"]})
@@ -316,12 +317,16 @@ jobs:
           if (-not (Test-Path "$dir\عمار.exe")) { throw "missing عمار.exe" }
           $userPath = [Environment]::GetEnvironmentVariable("Path","User")
           if (($userPath -split ";") -notcontains $dir) { throw "PATH not updated: $userPath" }
+          # أيقونة واحدة: اختصار APL اللي بيفتح اللانشر، ومفيش أثر لاختصارات
+          # البرامج اللي اتشالت في #942 (29 ديسمبر).
           $menu = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\APL"
-          foreach ($n in "Terminal","REPL","Libraries","Docs","Examples","Benchmark") {
-            if (-not (Test-Path "$menu\APL $n.lnk")) { throw "missing shortcut APL $n" }
-            $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut("$menu\APL $n.lnk")
-            if ($lnk.IconLocation -notlike "*icons*") { throw "shortcut APL $n has no icon: $($lnk.IconLocation)" }
-          }
+          $shortcut = Join-Path $menu "APL.lnk"
+          if (-not (Test-Path $shortcut)) { throw "missing shortcut APL" }
+          $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
+          if ($lnk.IconLocation -notlike "*icons*") { throw "shortcut APL has no icon: $($lnk.IconLocation)" }
+          if ($lnk.Arguments -notmatch 'launcher') { throw "shortcut APL does not start the launcher: $($lnk.Arguments)" }
+          $old = @(Get-ChildItem $menu -Filter *.lnk | Where-Object { $_.Name -match '^APL (Terminal|REPL|Libraries|Docs|Examples|Benchmark|Studio|Playground|Debugger|Packager|Learn|Projects|Profiler|Formatter|Tests|Games|Store|Update)\.lnk$' })
+          if ($old.Count -ne 0) { throw "old per-app shortcuts still installed: $($old.Name -join ', ')" }
           & "$dir\apl.exe" نسخة
           python tools/smoke_apps.py "$dir\apl.exe"
           if ($LASTEXITCODE -ne 0) { throw "installed apps failed" }
@@ -349,10 +354,13 @@ jobs:
           sudo dpkg -i installer/*.deb
           apl نسخة
           عمار نسخة
-          for n in terminal repl libraries docs examples benchmark; do
-            test -f "/usr/share/applications/apl-$n.desktop"
-            test -f "/usr/share/icons/hicolor/256x256/apps/apl-$n.png"
-          done
+          # أيقونة واحدة: اللانشر. الاختصارات دي اتشالت في #942 (29 ديسمبر)،
+          # فالبوابة بتتأكد إن مفيش أثر لاختصار لكل برنامج.
+          test -f /usr/share/applications/apl-apl.desktop
+          test -f /usr/share/applications/apl-run.desktop
+          test -f /usr/share/icons/hicolor/256x256/apps/apl-apl.png
+          grep -q '^Exec=/opt/apl/apl launcher$' /usr/share/applications/apl-apl.desktop
+          test "$(ls /usr/share/applications/apl-*.desktop | wc -l)" -eq 2
           python tools/smoke_apps.py /usr/bin/apl
           sudo dpkg -r apl
           hash -r; if [ -e /usr/bin/apl ] || command -v apl; then echo "apl still on PATH after removal"; exit 1; fi
@@ -370,12 +378,13 @@ jobs:
           /usr/local/bin/apl نسخة
           /usr/local/bin/عمار نسخة
           echo "$PATH" | tr ':' '\n' | grep -qx /usr/local/bin
-          for n in Terminal REPL Libraries Docs Examples Benchmark; do
-            app="/Applications/APL/APL $n.app"
-            test -x "$app/Contents/MacOS/launcher"
-            plutil -lint "$app/Contents/Info.plist"
-            ls "$app/Contents/Resources/"*.icns
-          done
+          # أيقونة واحدة في /Applications/APL: APL.app اللي بيفتح اللانشر (#942).
+          app="/Applications/APL/APL.app"
+          test -x "$app/Contents/MacOS/launcher"
+          plutil -lint "$app/Contents/Info.plist"
+          ls "$app/Contents/Resources/"*.icns
+          grep -q launcher "$app/Contents/MacOS/launcher"
+          test "$(ls -d /Applications/APL/*.app | wc -l | tr -d ' ')" -eq 1
           python3 tools/smoke_apps.py /usr/local/bin/apl
 
       - name: رفع المثبّتات
