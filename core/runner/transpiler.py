@@ -564,7 +564,9 @@ def transpile_line(line: str) -> str:
         rest = stripped.split(":", 1)[1] if ":" in stripped else ""
         return f"{indent}finally:{rest}"
     for _ekw in ("إمسك", "امسك", "خطأ_في", "استثناء"):
-        if stripped.startswith(_ekw):
+        # `_kw` مش `startswith`: «استثناءات = [...]» بتبدأ بـ«استثناء» وهي متغير
+        # عادي، والحد اللي بيفرق الكلمة عن اللي مغرّقة فيها هو `_kw`.
+        if _kw(stripped, _ekw):
             rest = stripped[len(_ekw):].strip()
             # "إمسك مثل خطأ:" -> "except Exception as خطأ:"
             # Capture the Arabic name BEFORE inline replacement: خطأ is a core
