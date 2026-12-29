@@ -154,7 +154,10 @@ def funcs_source(item):
 def load_words(item, cache, offline):
     f = cache / f"{item['name']}.txt" if cache else None
     if f and f.is_file():
-        return item["name"], f.read_text(encoding="utf-8").split("\n") if f.stat().st_size else []
+        cached = f.read_text(encoding="utf-8").split("\n") if f.stat().st_size else []
+        # ملف كاش فاضي = نتيجة قديمة فاضية، مش حقيقة عن الصف: بتتعاد القراءة.
+        if cached or offline:
+            return item["name"], cached
     if offline:
         return item["name"], None
     source = funcs_source(item)
@@ -163,7 +166,11 @@ def load_words(item, cache, offline):
     words = words_of(source)
     if words is None:
         return item["name"], None
-    if f:
+    # النتيجة الفاضية مش بتتخزن (29 ديسمبر ٢٠٢٦): pycaw كانت فاضية في كاش بناء
+    # alpha.29، وبعد ما بقى ليها كلمات من ast fallback (#929/#930) بناء alpha.30
+    # استخدم النتيجة الفاضية من الكاش و--strict وقّف الإصدار. الكاش بيحفظ اللي
+    # اتقرا فعلاً؛ مكتبة فاضية بتتعاد قراءتها كل بناء، وده أرخص من فهرس ناقص.
+    if f and words:
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text("\n".join(words), encoding="utf-8")
     return item["name"], words
