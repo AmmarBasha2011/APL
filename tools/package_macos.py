@@ -14,6 +14,7 @@ The package is not signed. The first time, right-click it and choose Open.
 """
 import json
 import os
+import re
 import plistlib
 import shutil
 import subprocess
@@ -22,9 +23,41 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-package, version, arch, out = Path(sys.argv[1]), sys.argv[2], sys.argv[3], Path(sys.argv[4])
+
+#: A name that goes into a shell script has to be a name, not a line of shell.
+SAFE_NAME = re.compile(r"^[A-Za-z0-9_\u0600-\u06FF-]+$")
+
+
+def checked_path(raw: str) -> Path:
+    """A path from the command line, resolved, and refused when it leaves the project folder.
+
+    The package folder and the output folder arrive as arguments, and both are copied from and
+    written to. Resolving first and then checking containment means `../..` or a symlink cannot
+    quietly point the build at somewhere else.
+    """
+    path = Path(raw).expanduser().resolve()
+    root = ROOT.resolve()
+    if path != root and root not in path.parents:
+        raise SystemExit(f"مسار خارج مجلد المشروع: {path} (المسموح جوّه {root})")
+    return path
+
+
+def safe_field(value, what: str) -> str:
+    """One field that ends up inside a generated shell script."""
+    if not isinstance(value, str) or not SAFE_NAME.match(value):
+        raise SystemExit(f"{what} فيه حروف مش مسموحة: {value!r}")
+    return value
+
+
+package, out = checked_path(sys.argv[1]), checked_path(sys.argv[4])
+version, arch = sys.argv[2], sys.argv[3]
 clean_version = version.lstrip("v")
 apps = json.loads((ROOT / "packaging" / "apps.json").read_text(encoding="utf-8"))
+for _app in apps:
+    safe_field(_app.get("id"), "معرّف البرنامج")
+    safe_field(_app.get("name"), "اسم البرنامج")
+    if "sub" in _app:
+        safe_field(_app.get("sub"), "أمر البرنامج")
 LIB = "/usr/local/lib/apl"
 
 
@@ -66,10 +99,17 @@ with tempfile.TemporaryDirectory() as tmp:
         (bundle / "Contents" / "Resources").mkdir(parents=True)
         make_icns(app["id"], bundle / "Contents" / "Resources" / f"{app['id']}.icns")
         launcher = bundle / "Contents" / "MacOS" / "launcher"
-        launcher.write_text(
-            "#!/bin/sh\n"
-            f"/usr/bin/osascript -e 'tell application \"Terminal\" to do script \"{LIB}/apl {app['sub']}\"' "
-            "-e 'tell application \"Terminal\" to activate'\n", encoding="utf-8")
+        if app.get("console"):
+            # برنامج طرفية: بيتفتح جوه Terminal.
+            launcher.write_text(
+                "#!/bin/sh\n"
+                f"/usr/bin/osascript -e 'tell application \"Terminal\" to do script \"{LIB}/apl {app['sub']}\"' "
+                "-e 'tell application \"Terminal\" to activate'\n", encoding="utf-8")
+        else:
+            # نافذة رسومية: بتتفتح على طول، من غير نافذة Terminal حوالينها.
+            launcher.write_text(
+                "#!/bin/sh\n"
+                f"exec \"{LIB}/apl\" {app['sub']} \"$@\"\n", encoding="utf-8")
         launcher.chmod(0o755)
         with open(bundle / "Contents" / "Info.plist", "wb") as handle:
             plistlib.dump({

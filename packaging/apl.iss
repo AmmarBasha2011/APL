@@ -55,27 +55,10 @@ Source: "{#SourceDir}\python\*"; DestDir: "{app}\python"; Flags: ignoreversion r
 Source: "{#SourceDir}\icons\*.ico"; DestDir: "{app}\icons"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\APL Terminal"; Filename: "{app}\apl.exe"; Parameters: "terminal"; IconFilename: "{app}\icons\terminal.ico"; Comment: "Command-line terminal for the system and APL"
-Name: "{group}\APL REPL"; Filename: "{app}\apl.exe"; Parameters: "repl"; IconFilename: "{app}\icons\repl.ico"; Comment: "Try APL commands directly"
-Name: "{group}\APL Libraries"; Filename: "{app}\apl.exe"; Parameters: "libraries"; IconFilename: "{app}\icons\libraries.ico"; Comment: "The libraries we maintain"
-Name: "{group}\APL Docs"; Filename: "{app}\apl.exe"; Parameters: "docs"; IconFilename: "{app}\icons\docs.ico"; Comment: "Offline docs"
-Name: "{group}\APL Examples"; Filename: "{app}\apl.exe"; Parameters: "examples"; IconFilename: "{app}\icons\examples.ico"; Comment: "Browse, copy and run examples"
-Name: "{group}\APL Benchmark"; Filename: "{app}\apl.exe"; Parameters: "benchmark"; IconFilename: "{app}\icons\benchmark.ico"; Comment: "Speed benchmark"
-Name: "{group}\APL Repair"; Filename: "{app}\apl.exe"; Parameters: "repair"; IconFilename: "{app}\icons\apl.ico"; Comment: "Check the install and fix problems"
-Name: "{group}\APL Studio"; Filename: "{app}\apl.exe"; Parameters: "studio"; IconFilename: "{app}\icons\apl.ico"; Comment: "Code editor with one-click run"
-Name: "{group}\APL Playground"; Filename: "{app}\apl.exe"; Parameters: "playground"; IconFilename: "{app}\icons\apl.ico"; Comment: "Type a line, see the result"
-Name: "{group}\APL Debugger"; Filename: "{app}\apl.exe"; Parameters: "debugger"; IconFilename: "{app}\icons\apl.ico"; Comment: "Step through a program"
-Name: "{group}\APL Packager"; Filename: "{app}\apl.exe"; Parameters: "packager"; IconFilename: "{app}\icons\apl.ico"; Comment: "Build a program into an executable"
-Name: "{group}\APL Learn"; Filename: "{app}\apl.exe"; Parameters: "learn-app"; IconFilename: "{app}\icons\apl.ico"; Comment: "Lessons with runnable examples"
-Name: "{group}\APL Projects"; Filename: "{app}\apl.exe"; Parameters: "projects"; IconFilename: "{app}\icons\apl.ico"; Comment: "Create and open projects"
-Name: "{group}\APL Profiler"; Filename: "{app}\apl.exe"; Parameters: "profiler"; IconFilename: "{app}\icons\apl.ico"; Comment: "Which line is slow"
-Name: "{group}\APL Formatter"; Filename: "{app}\apl.exe"; Parameters: "formatter"; IconFilename: "{app}\icons\apl.ico"; Comment: "Auto-format your code"
-Name: "{group}\APL Tests"; Filename: "{app}\apl.exe"; Parameters: "tests"; IconFilename: "{app}\icons\apl.ico"; Comment: "Run your project tests"
-Name: "{group}\APL Games"; Filename: "{app}\apl.exe"; Parameters: "games"; IconFilename: "{app}\icons\apl.ico"; Comment: "Games to learn from and edit"
-Name: "{group}\APL Store"; Filename: "{app}\apl.exe"; Parameters: "store"; IconFilename: "{app}\icons\apl.ico"; Comment: "Libraries and ready projects"
-Name: "{group}\APL Update"; Filename: "{app}\apl.exe"; Parameters: "update-app"; IconFilename: "{app}\icons\apl.ico"; Comment: "What is new and library updates"
+; أيقونة واحدة بس: كل البرامج بتتفتح من اللانشر. Uninstall لوحده.
+Name: "{group}\APL"; Filename: "{app}\apl.exe"; Parameters: "launcher"; IconFilename: "{app}\icons\apl.ico"; Comment: "كل برامج APL في نافذة واحدة"
+Name: "{autodesktop}\APL"; Filename: "{app}\apl.exe"; Parameters: "launcher"; IconFilename: "{app}\icons\apl.ico"; Comment: "كل برامج APL في نافذة واحدة"; Tasks: desktopicon
 Name: "{group}\Uninstall APL"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\APL REPL"; Filename: "{app}\apl.exe"; Parameters: "repl"; IconFilename: "{app}\icons\repl.ico"; Tasks: desktopicon
 
 [Registry]
 ; PATH: add the install folder once.

@@ -9,6 +9,7 @@
     عمار مساعدة               المساعدة الكاملة
     عمار محطة                 APL Terminal: طرفية للنظام وكود APL (سطر أوامر)
     عمار توثيق                APL Docs: التوثيق بدون نت، ومتزامن مع الريبو
+    عمار برامج                لانشر: كل برامج APL في نافذة واحدة (مجمّعة)
     عمار معرض-المكتبات        APL Libraries: صفحة المكتبات المعتمدة
     عمار أمثلة                APL Examples: تصفح الأمثلة وانسخها وشغلها
     عمار قياس                 APL Benchmark: قياس السرعة (--أساس ملف --حد 20 بوابة أداء للـCI)
@@ -99,6 +100,7 @@ ALIASES = {
     'ألعاب': 'app-games', 'games': 'app-games',
     'متجر': 'app-store', 'store': 'app-store',
     'تحديثات': 'app-update', 'update-app': 'app-update',
+    'برامج': 'app-launcher', 'لانشر': 'app-launcher', 'launcher': 'app-launcher', 'apps': 'app-launcher',
     'تحديث': 'update', 'حدّث': 'update', 'حدث': 'update', 'update': 'update',
     'رمل': 'sandbox', 'صندوق': 'sandbox', 'sandbox': 'sandbox',
     'تغطية': 'coverage', 'تغطيه': 'coverage', 'coverage': 'coverage',
