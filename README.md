@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/icons/apl/256.png" alt="APL logo" width="112"></p>
 
+Last updated: 2026-12-30
+
 # APL
 
 APL is an Arabic programming language built on Python. Programs are written in
