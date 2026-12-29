@@ -15,11 +15,8 @@ Usage:
 """
 from __future__ import annotations
 
-import contextlib
-import io
 import json
 import os
-import signal
 import subprocess
 import sys
 import tempfile
@@ -47,6 +44,7 @@ _socket.create_connection = _no_network
 _socket.getaddrinfo = _no_network
 """
 TIMED_OUT = 0
+TRIED = 0
 
 
 def utf8_streams() -> None:
@@ -80,27 +78,6 @@ def ask_finder() -> dict:
     return json.loads(clean(result.stdout))
 
 
-def namespace() -> dict:
-    from core.runner.runtime import _RUNTIME
-    space: dict = {"__name__": "__finder_example__"}
-    exec(compile(_RUNTIME, "<runtime>", "exec"), space)
-    return space
-
-
-def _alarm(_signum, _frame):
-    raise TimeoutError("took too long")
-
-
-# The isolation here is a barrier, not a jail. The socket guard and the empty environment stop
-# the accident and the lazy attempt: an example that reaches for the network, or for a token in
-# our environment, fails instead of succeeding. They do not stop a determined snippet - a separate
-# interpreter with the same privileges can still touch the filesystem it is given and call
-# anything Python can call. Real isolation needs a lower-privilege user, a container or a sandbox;
-# if finder examples ever come from somewhere we do not trust at all, that is the step to take, and
-# this comment is the record that we knew the difference.
-#
-# A rising timed_out count in the built file is a signal about one package's example being heavy,
-# not about the build being broken.
 def run_snippet(snippet: str, space: dict | None = None) -> str | None:
     """The snippet's printed output, or None when it does not run.
 
@@ -120,7 +97,7 @@ def run_snippet(snippet: str, space: dict | None = None) -> str | None:
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(script)
         env = {
-            "PATH": os.environ.get("PATH", ""),
+            "PATH": os.defpath,
             "HOME": scratch,
             "TMPDIR": scratch,
             "LANG": "C.UTF-8",
@@ -157,8 +134,10 @@ def build() -> dict:
     # An example may write a file; run it in a scratch folder so nothing lands
     # in the repo (a probe like `اكتب_json("ا", "ى")` writes a file named «ا»).
     entries = data.get("entries", [])
+    global TRIED
     examples = {}
     tried = 0
+    TRIED = 0
     here = os.getcwd()
     os.chdir(tempfile.mkdtemp(prefix="finder-examples-"))
     for entry in entries:
@@ -169,8 +148,14 @@ def build() -> dict:
         best = None
         for snippet in candidates:
             tried += 1
-            out = run_snippet(snippet, namespace())
+            TRIED = tried
+            out = run_snippet(snippet)
             if out is None:
+                continue
+            # The file is compared byte for byte by --check, so an example has to print the same
+            # thing every time. A snippet that prints a duration, a path or a memory address
+            # differs between two runs of the same build; those are not examples, they are noise.
+            if run_snippet(snippet) != out:
                 continue
             if best is None:
                 best = {"code": snippet, "out": out}
@@ -185,8 +170,6 @@ def build() -> dict:
         "about": "أمثلة متحقّقة: كل مثال هنا اتشغّل على المترجم وطبعت ناتجه. "
                  "بيتولّد بـ tools/build_finder_examples.py.",
         "entries": len(entries),
-        "tried": tried,
-        "timed_out": TIMED_OUT,
         "examples": examples,
     }
 
@@ -205,8 +188,11 @@ def main(argv: list[str]) -> int:
         print(f"الأمثلة متجدّدة: {len(built['examples'])} مثال")
         return 0
     TARGET.write_text(text, encoding="utf-8")
+    # The counts stay on the console and out of the file on purpose: --check compares the file
+    # byte for byte, and how many attempts a snippet took depends on the interpreter and the
+    # machine, so a count inside the file would make it stale on every runner that differs.
     print(f"اتكتب {TARGET.name}: {len(built['examples'])} مثال متحقّق "
-          f"من {built['entries']} مدخل ({built['tried']} محاولة)")
+          f"من {built['entries']} مدخل ({TRIED} محاولة، {TIMED_OUT} timeout)")
     return 0
 
 
