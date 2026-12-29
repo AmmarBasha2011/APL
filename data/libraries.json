@@ -45912,5 +45912,10 @@
     "name": "kivera",
     "repo": "AmmarBasha2011/apl-kivera",
     "title": "مكتبة kivera للغة APL"
+  },
+  {
+    "name": "baidu_mcp_server",
+    "repo": "AmmarBasha2011/apl-baidu_mcp_server",
+    "title": "مكتبة baidu_mcp_server للغة APL"
   }
 ]
