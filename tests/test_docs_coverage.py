@@ -50,6 +50,11 @@ help_text = clean(subprocess.run([sys.executable, str(APL), "مساعدة"], cap
                                  text=True, encoding="utf-8", errors="replace",
                                  env=env, cwd=str(work), timeout=90).stdout)
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
+# من ٣٠ ديسمبر ٢٠٢٦ الـREADME اتقصّر، وجدول الأوامر الكامل بقى في docs/commands.md.
+# الشرط زي ما هو: كل أمر لازم يكون مكتوب في توثيق بيقراه المستخدم — بس المكان
+# بقى الـREADME أو صفحة الأوامر، مش الـREADME بالضرورة.
+user_docs = readme + "\n" + (ROOT / "docs" / "commands.md").read_text(encoding="utf-8") \
+    + "\n" + (ROOT / "docs" / "programs.md").read_text(encoding="utf-8")
 check("المساعدة فيها أوامر", "عمار شغل" in help_text, help_text[:200])
 check("README فيه جدول", "|" in readme, readme[:200])
 
@@ -58,8 +63,9 @@ missing_help = [(command, aliases[:3]) for command, aliases in sorted(by_command
 check(f"كل الأوامر ({len(by_command)}) مذكورة في المساعدة", not missing_help, missing_help)
 
 missing_readme = [(command, aliases[:3]) for command, aliases in sorted(by_command.items())
-                  if not any(alias in readme for alias in aliases)]
-check(f"كل الأوامر ({len(by_command)}) مذكورة في README", not missing_readme, missing_readme)
+                  if not any(alias in user_docs for alias in aliases)]
+check(f"كل الأوامر ({len(by_command)}) مذكورة في الـREADME أو docs/commands.md",
+      not missing_readme, missing_readme)
 
 windows = sorted(command for command in by_command if command.startswith("app-"))
 missing_windows = [command for command in windows

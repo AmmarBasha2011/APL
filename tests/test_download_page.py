@@ -72,7 +72,8 @@ check("روابط التنزيل كلها من مجلد الإصدار نفسه"
       links.group(1) if links else "no LINKS")
 
 # --- نفس الكلام في README، اللي بيقراه اللي بينزّل من GitHub ----------------
-check("README فيه تحذير التوقيع", "مش موقّعة" in readme, readme[:400])
+check("README فيه تحذير التوقيع",
+      "مش موقّعة" in readme or "not signed" in readme, readme[:400])
 # من 48 بقى التأكد بأمر عمار نفسه، مش بأوامر بصمة بالإيد زي ما كان قبل كده.
 check("README فيه خطوات التأكد من البصمة",
       "SHA256SUMS.txt" in readme and "عمار تحقق-تنزيل" in readme,

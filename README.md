@@ -52,12 +52,15 @@ The installers are not signed. Windows SmartScreen shows "Unknown publisher":
 choose **More info**, then **Run anyway**. On macOS, right-click the package and
 choose **Open**.
 
-Each release ships `SHA256SUMS.txt` with one SHA-256 hash per file. Put it next
-to the download and check the file before installing:
+Each release ships `SHA256SUMS.txt` with one SHA-256 hash per file. After
+installing, check a download against it with APL itself:
 
 ```sh
-sha256sum -c SHA256SUMS.txt --ignore-missing
+عمار تحقق-تنزيل APL-1.0.0-alpha.30-linux-amd64.deb
 ```
+
+It prints `سليم` and exits 0 when the file matches, and exits 1 with both hashes
+when it does not.
 
 There is no package-manager install yet. winget, Homebrew and AUR manifests are
 generated in `packaging/` but not published; see
@@ -110,8 +113,7 @@ $ عمار شغل hello.apl
   compiles to.
 - **Arabic-aware output.** Arabic and Latin text on the same line keep their
   direction, with the bidi marks that terminals need.
-- **Libraries.** The catalog lists 8,517 Python libraries with Arabic
-  descriptions; `عمار ثبت <name>` installs one.
+- **Libraries.** The catalog lists <!--عدد_المكتبات-->8517<!--/عدد_المكتبات--> Python libraries with Arabic descriptions; `عمار ثبت <name>` installs one.
 - **Examples that are run, not just listed.** CI runs the full example suite from
   [APL-Examples](https://github.com/AmmarBasha2011/APL-Examples) on every push to
   `main`: 3,000 examples, all passing on the commit `v1.0.0-alpha.30` was built
