@@ -45987,5 +45987,30 @@
     "name": "tailcam",
     "repo": "AmmarBasha2011/apl-tailcam",
     "title": "مكتبة tailcam للغة APL"
+  },
+  {
+    "name": "coast",
+    "repo": "AmmarBasha2011/apl-coast",
+    "title": "مكتبة coast للغة APL"
+  },
+  {
+    "name": "demus_dl",
+    "repo": "AmmarBasha2011/apl-demus_dl",
+    "title": "مكتبة demus_dl للغة APL"
+  },
+  {
+    "name": "gapms_v1",
+    "repo": "AmmarBasha2011/apl-gapms_v1",
+    "title": "مكتبة gapms_v1 للغة APL"
+  },
+  {
+    "name": "plantuml_mcp_server",
+    "repo": "AmmarBasha2011/apl-plantuml_mcp_server",
+    "title": "مكتبة plantuml_mcp_server للغة APL"
+  },
+  {
+    "name": "terria_catalog",
+    "repo": "AmmarBasha2011/apl-terria_catalog",
+    "title": "مكتبة terria_catalog للغة APL"
   }
 ]
