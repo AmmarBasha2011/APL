@@ -125,7 +125,6 @@ def _imports(folder, name, meta, entry):
     بيتشغّل بكود المكتبة نفسه (زي أي استخدام ليها)، وبسقف وقت، وبمجلد المكتبة
     وحزم Python على المسار. مابيكتبش في مجلد المكتبة.
     """
-    import json
     import subprocess
     import tempfile
     if not entry:

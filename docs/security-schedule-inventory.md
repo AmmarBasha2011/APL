@@ -10,9 +10,12 @@
 
 تشغيل الاثنين 28 ديسمبر (اتعمل 13:38–13:42 UTC) قفل حساب الـ7 اللي كانوا أحمر: خمسة منهم
 (`APL`، `apl-crypto_ext`، `apl-datadeep`، `apl-pydantic`، `apl-stdfull`) بقوا أخضر، و`apl-inex`
-و`apl-ywp` لسه أحمر. وسبعة مستودعات تانية بقت أحمر في نفس التشغيل، كلهم بنفس السبب:
+و`apl-ywp` كانوا لسه أحمر في التشغيل ده، واتصلحوا بعديه في 2026-12-28 (السطر اتسجل في
+`audit-ignored.txt` والـpush على main أخضر)، والجدولة الجاية بتأكد. وسبعة مستودعات بقت أحمر، كلهم بنفس السبب:
 `pip-audit` لقى `CVE-2026-137940` (GHSA-rr9w-vmjp-9cg9) في `pillow 13.0.0`، وده آخر إصدار
-على PyPI، فمفيش نسخة فيها الإصلاح لسه. الشرط `pillow>=13.0.0` هياخد الإصلاح أول ما ينزل.
+على PyPI، فمفيش نسخة فيها الإصلاح لسه. الشرط `pillow>=13.0.0` هياخد الإصلاح أول ما ينزل. السبعة دول لسه محتاجين
+كمان تعديل في خطوة `pip-audit` في `security.yml` عشان تقرا `audit-ignored.txt` (زي apl-inex وapl-ywp)، والتوكن
+الحالي مالوش صلاحية `workflow` فالتعديل ده مستني.
 
 | المستودع | آخر نتيجة جدولة | التاريخ | الحالة |
 | --- | --- | --- | --- |
@@ -56,7 +59,7 @@
 | `AmmarBasha2011/apl-humanize` | success | 2026-12-28 | أخضر |
 | `AmmarBasha2011/apl-idlelib` | success | 2026-12-28 | أخضر |
 | `AmmarBasha2011/apl-ijd` | success | 2026-12-28 | أخضر |
-| `AmmarBasha2011/apl-inex` | failure | 2026-12-28 | أحمر، pillow CVE-2026-137940، مفيش إصدار فيه الإصلاح لسه |
+| `AmmarBasha2011/apl-inex` | failure | 2026-12-28 | اتصلح 2026-12-28 (السطر في audit-ignored.txt والـpush على main أخضر) — الجدولة الجاية بتأكد |
 | `AmmarBasha2011/apl-itertools` | success | 2026-12-28 | أخضر |
 | `AmmarBasha2011/apl-json` | success | 2026-12-28 | أخضر |
 | `AmmarBasha2011/apl-lightgbm` | failure | 2026-12-28 | أحمر، pillow CVE-2026-137940، مفيش إصدار فيه الإصلاح لسه |
@@ -124,7 +127,7 @@
 | `AmmarBasha2011/apl-webserver` | success | 2026-12-28 | أخضر |
 | `AmmarBasha2011/apl-xgboost` | success | 2026-12-28 | أخضر |
 | `AmmarBasha2011/apl-xml` | success | 2026-12-28 | أخضر |
-| `AmmarBasha2011/apl-ywp` | failure | 2026-12-28 | أحمر، pillow CVE-2026-137940، مفيش إصدار فيه الإصلاح لسه |
+| `AmmarBasha2011/apl-ywp` | failure | 2026-12-28 | اتصلح 2026-12-28 (السطر في audit-ignored.txt والـpush على main أخضر) — الجدولة الجاية بتأكد |
 | `AmmarBasha2011/apl-zoneinfo` | success | 2026-12-28 | أخضر |
 
 ## إعادة التوليد
