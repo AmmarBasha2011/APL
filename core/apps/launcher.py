@@ -5,6 +5,7 @@ them on Windows). This is the single entry point instead: one icon, four
 groups, and a card per program. Everything it shows also still runs as its own
 command — the launcher only decides what is worth showing first.
 """
+import re
 import subprocess
 
 #: (group, [(glyph, name, what it does, command)]). The command is what the CLI
@@ -50,6 +51,10 @@ def programs():
             for group, items in CATALOGUE for glyph, name, what, command in items]
 
 
+#: A program name, and nothing else: it becomes one argument in an argv list.
+SAFE_COMMAND = re.compile(r"^[A-Za-z][A-Za-z0-9_-]{0,40}$")
+
+
 def allowed_commands():
     """The commands this launcher may start: the ones it lists, and nothing else.
 
@@ -78,6 +83,14 @@ def launch(command):
     arguments with no shell, and a name that has to be one we already show.
     """
     from core.apps import common
+    # Two gates, in this order: the shape of the name, then membership of the list we show.
+    # Only the value that passed both reaches Popen.
+    if not isinstance(command, str):
+        return None
+    match = SAFE_COMMAND.fullmatch(command)
+    if match is None:
+        return None
+    command = match.group(0)
     if command not in allowed_commands():
         return None
     try:
