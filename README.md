@@ -129,7 +129,7 @@ $ عمار شغل hello.apl
 - Lessons: [`docs/tutorials`](docs/tutorials) — run them with `عمار درس شغّل`
 - Library catalog: <https://ammarbasha2011.github.io/APL-Docs/libraries.html>
 - Playground: <https://ammarbasha2011.github.io/APL/playground/>
-- Command reference: `عمار مساعدة`, and the CLI section of the docs
+- Programs, commands and language reference (Arabic): [programs](docs/programs.md) · [commands](docs/commands.md) · [language](docs/language.md)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - Security policy: [SECURITY.md](SECURITY.md)
