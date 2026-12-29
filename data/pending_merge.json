@@ -1,14 +1,12 @@
 {
- "generated_at": "2026-12-29T01:51:53Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-29T04:53:52Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1415,
-   "name": "kivera",
-   "title": "مكتبة kivera للغة APL",
-   "repo": "AmmarBasha2011/apl-kivera"
+   "name": "baidu_mcp_server",
+   "repo": "AmmarBasha2011/apl-baidu_mcp_server",
+   "title": "مكتبة baidu_mcp_server للغة APL",
+   "row": 1416
   }
- ],
- "closed_from": "2026-12-29T00:52:54Z"
+ ]
 }
