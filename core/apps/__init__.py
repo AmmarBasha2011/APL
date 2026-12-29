@@ -1,4 +1,4 @@
-"""APL companion apps: Terminal, Docs, Libraries, Examples and Benchmark.
+"""APL companion apps: the Launcher, Terminal, Docs, Libraries, Examples and Benchmark.
 
 Each one is a small program that ships inside the same executable as the
 language and starts with `عمار <اسم>`. They use only the standard library.
@@ -13,6 +13,9 @@ MODULES = {"studio": "studio", "playground": "playground", "debugger": "stepper"
 
 def launch(name, argv):
     """Start a companion app by name. Returns an exit code."""
+    if name == "launcher":
+        from core.apps import launcher
+        return launcher.run(argv)
     if name == "terminal":
         from core.apps import terminal
         return terminal.run(argv)

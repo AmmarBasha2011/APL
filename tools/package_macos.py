@@ -66,10 +66,17 @@ with tempfile.TemporaryDirectory() as tmp:
         (bundle / "Contents" / "Resources").mkdir(parents=True)
         make_icns(app["id"], bundle / "Contents" / "Resources" / f"{app['id']}.icns")
         launcher = bundle / "Contents" / "MacOS" / "launcher"
-        launcher.write_text(
-            "#!/bin/sh\n"
-            f"/usr/bin/osascript -e 'tell application \"Terminal\" to do script \"{LIB}/apl {app['sub']}\"' "
-            "-e 'tell application \"Terminal\" to activate'\n", encoding="utf-8")
+        if app.get("console"):
+            # برنامج طرفية: بيتفتح جوه Terminal.
+            launcher.write_text(
+                "#!/bin/sh\n"
+                f"/usr/bin/osascript -e 'tell application \"Terminal\" to do script \"{LIB}/apl {app['sub']}\"' "
+                "-e 'tell application \"Terminal\" to activate'\n", encoding="utf-8")
+        else:
+            # نافذة رسومية: بتتفتح على طول، من غير نافذة Terminal حوالينها.
+            launcher.write_text(
+                "#!/bin/sh\n"
+                f"exec \"{LIB}/apl\" {app['sub']} \"$@\"\n", encoding="utf-8")
         launcher.chmod(0o755)
         with open(bundle / "Contents" / "Info.plist", "wb") as handle:
             plistlib.dump({

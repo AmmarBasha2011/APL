@@ -53,7 +53,8 @@ with tempfile.TemporaryDirectory() as tmp:
             "[Desktop Entry]\nType=Application\nVersion=1.0\n"
             f"Name={app['name']}\nComment={app['comment']}\n"
             f"Exec=/opt/apl/apl {app['sub']}\nIcon=apl-{app['id']}\n"
-            "Terminal=true\nCategories=Development;\nStartupNotify=false\n", encoding="utf-8")
+            f"Terminal={'true' if app.get('console') else 'false'}\n"
+            "Categories=Development;\nStartupNotify=false\n", encoding="utf-8")
     # .apl files open with APL.
     (applications / "apl-run.desktop").write_text(
         "[Desktop Entry]\nType=Application\nName=APL\nComment=Run an APL program\n"
