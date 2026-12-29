@@ -1,50 +1,30 @@
 {
- "generated_at": "2026-12-29T15:54:26Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-29T23:01:37Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1425,
-   "name": "adb_connect_qr",
-   "title": "مكتبة adb_connect_qr للغة APL",
-   "repo": "AmmarBasha2011/apl-adb_connect_qr"
+   "name": "coast",
+   "repo": "AmmarBasha2011/apl-coast",
+   "title": "مكتبة coast للغة APL",
+   "row": 1432
   },
   {
-   "row": 1426,
-   "name": "doorknock",
-   "title": "مكتبة doorknock للغة APL",
-   "repo": "AmmarBasha2011/apl-doorknock"
+   "name": "gapms_v1",
+   "repo": "AmmarBasha2011/apl-gapms_v1",
+   "title": "مكتبة gapms_v1 للغة APL",
+   "row": 1434
   },
   {
-   "row": 1427,
-   "name": "fakepilot",
-   "title": "مكتبة fakepilot للغة APL",
-   "repo": "AmmarBasha2011/apl-fakepilot"
+   "name": "plantuml_mcp_server",
+   "repo": "AmmarBasha2011/apl-plantuml_mcp_server",
+   "title": "مكتبة plantuml_mcp_server للغة APL",
+   "row": 1436
   },
   {
-   "row": 1428,
-   "name": "nousviz_client",
-   "title": "مكتبة nousviz_client للغة APL",
-   "repo": "AmmarBasha2011/apl-nousviz_client"
-  },
-  {
-   "row": 1429,
-   "name": "pytrosna",
-   "title": "مكتبة pytrosna للغة APL",
-   "repo": "AmmarBasha2011/apl-pytrosna"
-  },
-  {
-   "row": 1430,
-   "name": "totpkit",
-   "title": "مكتبة totpkit للغة APL",
-   "repo": "AmmarBasha2011/apl-totpkit"
-  },
-  {
-   "row": 1431,
-   "name": "tailcam",
-   "title": "مكتبة tailcam للغة APL",
-   "repo": "AmmarBasha2011/apl-tailcam"
+   "name": "terria_catalog",
+   "repo": "AmmarBasha2011/apl-terria_catalog",
+   "title": "مكتبة terria_catalog للغة APL",
+   "row": 1438
   }
- ],
- "closed_from": "2026-12-29T15:29:08Z"
+ ]
 }
