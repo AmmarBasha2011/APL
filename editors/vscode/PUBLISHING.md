@@ -1,3 +1,5 @@
+Last updated: 2026-12-04
+
 # نشر الإضافة على VS Code Marketplace
 
 الإضافة منشورة بالفعل: https://marketplace.visualstudio.com/items?itemName=AmmarBasha2011.apl-ammar

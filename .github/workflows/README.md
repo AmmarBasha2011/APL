@@ -1,3 +1,5 @@
+Last updated: 2026-12-12
+
 # Workflows
 
 ## Adding a scanner: read its pin, and check the language exists

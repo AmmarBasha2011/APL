@@ -1,4 +1,13 @@
+Last updated: 2026-12-30
+
 # APL in a minute — working plan for episodes 9-25
+
+> **حالة الخطة النهاردة (٣٠ ديسمبر ٢٠٢٦):** ده مستند تخطيط من ١١ ديسمبر. الفجوات اللي
+> تحت اتقفلت: `حزمة-بداية` و`مكتبة ولّد` و`بحث-كلمة` و`كلمة` كلهم في `v1.0.0-alpha.30`،
+> وفهرس كلمات المكتبات بقى بيتشحن جوه الإصدار، و`عمار نسخة` بيطبع رقم الإصدار المنشور
+> جنب رقم اللغة (`APL v1.13 (إصدار 1.0.0-alpha.30)`). أي رقم `alpha.26` تحت هو اللي
+> كان وقت كتابة الخطة، مش الواقع دلوقتي.
+
 
 **This is a working plan, not a promise.** It is the current thinking for the rest of the
 series, it will change as episodes get built, and nothing in it is committed to a date.

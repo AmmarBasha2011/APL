@@ -1,3 +1,5 @@
+Last updated: 2026-12-22
+
 # Wave 3 pipeline notes (shared by w3d, w3e, w3f)
 
 ## Base venv pins
