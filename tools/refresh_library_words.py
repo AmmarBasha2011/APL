@@ -47,6 +47,18 @@ SCAN = ROOT / "data" / "library_word_scan.json"
 # still provides.
 SUFFIXES = ("FUNCS", "CONSTANTS", "CONSTS", "METHODS", "PROPS", "KWARGS")
 ARABIC_WORD = re.compile(r"^[\u0600-\u06FF][\u0600-\u06FF\s]*$")
+# الكلمات اللي اتعملت عشان تحل تعارض مع كلمة لغة، وبتفضل في الخريطة رغم الـ_:
+# التسمية بتحل التعارض في المكتبة، ولازم تتحل في خريطة اللغة كمان وإلا الكلمة
+# البديلة تبقى غير معروفة للمحرر. المصدر: بيانات صفوف المكتبات بعد تصليح
+# 28 ديسمبر (todo-01MAYQ8WP3YZPCMM9QZHQCG2JQ).
+#   28 Dec: fastapi  استثناء -> استثناء_ويب، حالة -> حالة_صحة
+#            sqlite3  تأكد -> تأكيد_قاعدة
+#            datafiles مصفوفة -> مصفوفة_أرقام
+# ليه مش قاعدة عامة: أي كلمة فيها _ في المكتبات عددها 98,588، وده اللي الفلتر
+# موجود عشانه؛ والقاعدة اللي بتقبل <كلمة لغة>_<مقطع> بتقبل 830 كلمة، مش الأربعة.
+RENAMED_WORDS = frozenset({
+    "استثناء_ويب", "حالة_صحة", "تأكيد_قاعدة", "مصفوفة_أرقام",
+})
 HAS_ARABIC = re.compile(r"[\u0600-\u06FF]")
 RAW = "https://raw.githubusercontent.com/{repo}/{branch}/{name}_funcs.py"
 # A run fetches a funcs file for every library in the catalog, which is minutes of network
@@ -246,7 +258,7 @@ def build(provided: dict[str, set[str]], catalog: dict[str, str]):
         for word in sorted(table):
             if not (1 < len(word) <= 20) or word in reserved:
                 continue
-            plain = bool(ARABIC_WORD.match(word))
+            plain = bool(ARABIC_WORD.match(word)) or word in RENAMED_WORDS
             # Retention: a word the catalog already carries stays as long as the
             # library really provides it, even when it would not be added today
             # (older entries include Arabic words with underscores, like
