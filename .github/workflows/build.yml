@@ -134,12 +134,13 @@ jobs:
           meta = json.loads(Path("data/word_index/meta.json").read_text(encoding="utf-8"))
           catalog = json.loads(Path("data/libraries.json").read_text(encoding="utf-8"))
           libs = meta["libs"]
-          # المكتبة المولّدة اللي مفيهاش أسماء عربية بتفضل من غير كلمات لحد ما
-          # المولّد يطلّع أسماء حقيقية. pycaw: PYCAW_FUNCS وPYCAW_CONSTS فاضيين.
-          # القائمة صريحة وقصيرة: أي مكتبة تانية من غير كلمات بتفشّل البناء زي
-          # الأول، وأي مكتبة في القائمة بقى ليها كلمات لازم تتشال منها، عشان
-          # الاستثناء مايبقاش باب خلفي.
-          KNOWN_WORDLESS = {"pycaw"}
+          # القائمة صريحة وقصيرة: أي مكتبة من غير كلمات بتفشّل البناء، وأي مكتبة
+          # في القائمة بقى ليها كلمات لازم تتشال منها، عشان الاستثناء مايبقاش باب
+          # خلفي. فاضية من ٢٩ ديسمبر ٢٠٢٦: الفهرس بقى 8517/8517 مكتبة ليها كلمات
+          # و122238 مقطع، وpycaw (PYCAW_FUNCS وPYCAW_CONSTS فاضيين) بقى ليها
+          # كلمات من ast fallback (#929/#930)، فالاستثناء بقى بايت.
+          # متوسّعش القايمة من غير سبب مكتوب هنا.
+          KNOWN_WORDLESS = set()
           empty = [lib["n"] for lib in libs if not lib["w"]]
           unexpected = [n for n in empty if n not in KNOWN_WORDLESS]
           stale = sorted(KNOWN_WORDLESS & {lib["n"] for lib in libs if lib["w"]})
