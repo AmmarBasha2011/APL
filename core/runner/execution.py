@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import types
 import traceback
+import warnings
 from contextlib import contextmanager
 
 from core.runner.source import read_source, source_line
@@ -13,6 +14,29 @@ from .errors import did_you_mean as _dym
 
 
 class Compilation:
+    def _compile(self):
+        """بيترجم لبايثون، وتحذير الهوية الحرفية بيطلع عربي.
+
+        «هو» و«مش هو» بيتترجموا لـ`is`/`is not`، وبايثون بيطلّع تحذير على
+        أي `is` مع قيمة حرفية. لو سبناه، المستخدم بيشوف مسار ملف بايثون
+        ونص إنجليزي بيتكلم عن كلمة `is` هو عمره ما كتبها، والرسالة بتقوله
+        «Did you mean ==?» على لغة هو مكتوبهاش.
+        """
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter('always', SyntaxWarning)
+            code = compile(self.python, self.filename, 'exec')
+        seen = set()
+        for item in caught:
+            if not issubclass(item.category, SyntaxWarning):
+                continue
+            line = source_line(self.python, getattr(item, 'lineno', 1) or 1)
+            if line in seen:
+                continue
+            seen.add(line)
+            print('%s:%s: تحذير: «هو» و«مش هو» بيقارنوا الهوية مش القيمة — استخدم == لو تقصد القيمة.'
+                  % (self.filename, line), file=sys.stderr)
+        return code
+
     def __init__(self, source, filename):
         self.source, self.filename = source, filename
         self.python = ''
@@ -30,7 +54,7 @@ class Compilation:
                 self.python = transpile(source)
             fresh = code is None
             if fresh:
-                code = compile(self.python, filename, 'exec')
+                code = self._compile()
             self.code = code
             if path.is_file():
                 if not hit:
