@@ -72,6 +72,7 @@ def allowed_commands():
             if isinstance(app, dict) and isinstance(app.get("sub"), str):
                 commands.add(app["sub"])
     except (OSError, ValueError):
+        # packaging/apps.json is optional: without it the list from programs() is the whole surface.
         pass
     return commands
 
