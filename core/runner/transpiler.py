@@ -33,6 +33,27 @@ _DECORATOR_ALIASES = {
 _IN_MATCH = False
 
 
+def _property_name(rest: str) -> str:
+    """اسم الخاصية من «اسم:» أو «اسم(ذات, قيمة):» — اللي قبل القوس أو النقطتين."""
+    return rest.split("(", 1)[0].rstrip(":").strip()
+
+
+def _property_decorator(indent: str, line: str) -> str:
+    """«@خاصية» و«@محدد ع»: سطر المزخرف بس، والدالة بتيجي في السطر اللي بعده.
+
+    الفرق عن الشكل من غير @ إن ده مزخرف زي أي `@اسم` تاني: مابيعرّفش الدالة،
+    عشان `دالة ع(ذات, قيمة):` اللي بعده يبقى هو التعريف.
+    """
+    if _kw(line, "خاصية"):
+        return f"{indent}@property"
+    keyword = "محدد_حذف" if _kw(line, "محدد_حذف") else "محدد"
+    name = _property_name(line[len(keyword):])
+    if not name:
+        raise SyntaxError("محدد محتاجة اسم الخاصية: اكتب «@محدد اسم» أو «محدد اسم:»")
+    return f"{indent}@{name}.{'deleter' if keyword == 'محدد_حذف' else 'setter'}"
+
+
+
 def _split_statements(line: str) -> list:
     """قسّم السطر على الفواصل المنقوطة خارج النصوص الحرفية.
 
@@ -383,7 +404,8 @@ def transpile_line(line: str) -> str:
     # else-if is checked before plain else: "والا لو شرط" starts with "والا ",
     # so the else branch below would swallow it and emit a bare "else".
     # "وإلا" (with hamza) is the same keyword as "والا"; people type both.
-    if stripped.startswith(("والا_لو", "والا لو", "وإلا_لو", "وإلا لو")):
+    if stripped.startswith(("والا_لو", "والا لو", "وإلا_لو", "وإلا لو",
+                            "الا_لو", "الا لو")):
         cond = stripped.split("لو", 1)[1].strip().rstrip(":").strip()
         return f"{indent}elif {_inline_replace(cond)}:"
     if stripped in ("والا", "وإلا") or stripped.startswith(
@@ -427,6 +449,11 @@ def transpile_line(line: str) -> str:
     # Decorators: @اسم  ->  @python_name
     if stripped.startswith("@"):
         name = stripped[1:].strip()
+        # خاصية/محدد/محدد_حذف بيتكتبوا من غير @ كمان، و«@خاصية» لازم تبقى
+        # property مش مزخرف من عند المستخدم (كانت بتطلع NameError).
+        if "(" not in name and (_kw(name, "خاصية") or _kw(name, "محدد_حذف")
+                                or _kw(name, "محدد")):
+            return _property_decorator(indent, name)
         if "(" in name:
             head, _, tail = name.partition("(")
             mapped = _DECORATOR_ALIASES.get(head, head)
@@ -445,19 +472,20 @@ def transpile_line(line: str) -> str:
         return f"{indent}@_APL_UDF_{name}"
 
     if _kw(stripped, "محدد_حذف"):
-        rest = stripped[len('محدد_حذف'):].strip().rstrip(":").strip()
-        if not rest:
-            return f"{indent}@deleter"
-        return f"{indent}@{rest}.deleter\n{indent}def {rest}(ذات):"
+        rest = stripped[len('محدد_حذف'):].strip()
+        name = _property_name(rest)
+        if not name:
+            raise SyntaxError("محدد_حذف محتاجة اسم الخاصية: اكتب «محدد_حذف اسم:»")
+        return f"{indent}@{name}.deleter\n{indent}def {name}(ذات):"
     if _kw(stripped, "محدد"):
         rest = stripped[len('محدد'):].strip()
-        # "محدد اسم:" is the setter of the property اسم
-        if rest.endswith(":") or not rest:
-            name = rest.rstrip(":").strip()
-            if not name:
-                return f"{indent}@setter"
-            return f"{indent}@{name}.setter\n{indent}def {name}(ذات, قيمة):"
-        return f"{indent}@{rest}.setter"
+        # "محدد اسم:" is the setter of the property اسم، و«محدد اسم(ذات, قيمة):»
+        # نفس الحاجة بالتوقيع مكتوب. التوقيع اللي بين القوسين بيتشال، لأن
+        # السطر بيتحول لدالة كاملة بتوقيعها هو.
+        name = _property_name(rest)
+        if not name:
+            raise SyntaxError("محدد محتاجة اسم الخاصية: اكتب «محدد اسم:»")
+        return f"{indent}@{name}.setter\n{indent}def {name}(ذات, قيمة):"
     if _kw(stripped, "خاصية"):
         rest = stripped[len('خاصية'):].strip()
         if not rest:
@@ -535,10 +563,7 @@ def transpile_line(line: str) -> str:
     if stripped.startswith("أخيراً") or stripped.startswith("أخيرا") or stripped.startswith("في_الاخير"):
         rest = stripped.split(":", 1)[1] if ":" in stripped else ""
         return f"{indent}finally:{rest}"
-    if stripped.startswith("خطأ_في") or _kw(stripped, "استثناء"):
-        rest = stripped.split(":", 1)[1] if ":" in stripped else ""
-        return f"{indent}except{rest}"
-    for _ekw in ("إمسك", "امسك", "خطأ_في"):
+    for _ekw in ("إمسك", "امسك", "خطأ_في", "استثناء"):
         if stripped.startswith(_ekw):
             rest = stripped[len(_ekw):].strip()
             # "إمسك مثل خطأ:" -> "except Exception as خطأ:"
@@ -566,10 +591,22 @@ def transpile_line(line: str) -> str:
                 name = m.group(1)
                 return (f"{indent}except Exception as _apl_caught:\n"
                         f"{indent}    {name} = _apl_exception(_apl_caught)")
+            # "استثناء ValueError:" / "خطأ_في ValueError:" / "امسك ValueError:":
+            # النوع قبل النقطتين، والنقطتين علينا نضيفها. الكود القديم كان بياخد
+            # اللي بعد النقطتين بس، فـ`استثناء ValueError:` كانت بتطلع `except`
+            # لوحدها — بايثون غلط.
+            rest = rest.rstrip(":").strip()
+            m3 = re.match(r"^(.+?)\s+(?:ك|كـ|اسـ|as)\s+([\w\u0600-\u06FF]+)$", rest)
+            if m3:
+                caught = m3.group(1).strip()
+                caught = ("Exception" if caught in ("خطأ", "استثناء")
+                          else _inline_replace(caught))
+                return (f"{indent}except {caught} as _apl_caught:\n"
+                        f"{indent}    {m3.group(2)} = _apl_exception(_apl_caught)")
             rest = _inline_replace(rest)
-            if not rest or rest == ":":
+            if not rest:
                 return f"{indent}except:"
-            return f"{indent}except {rest}"
+            return f"{indent}except {rest}:"
 
     if stripped.startswith("استورد"):
         return f"{indent}import {stripped[7:].strip()}"
@@ -699,6 +736,19 @@ def transpile_line(line: str) -> str:
         return f"{indent}del {stripped[3:].strip()}"
     if stripped.startswith("أبدا"):
         return f"{indent}while True:{stripped[5:]}"
+
+    if _kw(stripped, "عالمي"):
+        # «عالمي س» كانت بتطلع سطر مش مفهوم. الكلمة معلنة في قوايم الكلمات
+        # (build_grammar CONTROL)، فلازم تشتغل فعلًا أو تتشال.
+        rest = stripped[len("عالمي"):].strip()
+        if not rest:
+            raise SyntaxError("«عالمي» محتاجة اسم متغير: عالمي س")
+        return f"{indent}global {rest}"
+    if _kw(stripped, "غير_محلي"):
+        rest = stripped[len("غير_محلي"):].strip()
+        if not rest:
+            raise SyntaxError("«غير_محلي» محتاجة اسم متغير: غير_محلي س")
+        return f"{indent}nonlocal {rest}"
 
     if stripped.startswith("نسخ ملف"):
         rest = _inline_replace(stripped[len('نسخ ملف'):].strip())

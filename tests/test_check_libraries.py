@@ -81,7 +81,21 @@ errors, _warnings, _facts = with_files(
     [{"name": "demo", "repo": "AmmarBasha2011/apl-demo", "title": "مكتبة تجريبية"}],
     {"ادخل": "demo"})
 check("a library word that is a language word is an error",
-      any("اللغة" in e and "ادخل" in e for e in errors), errors)
+      any("محجوزة للغة" in e and "ادخل" in e for e in errors), errors)
+
+# 5b. الكلمة المحجوزة للغة بتتقفل حتى لو مش في KEYWORDS: «تأكد» كلمة في المترجم
+# (commit في sqlite3) ومش معلنة في KEYWORDS، فالقايمة المكتوبة بالإيد كانت
+# بتسيبها تعدي. المترجم نفسه هو اللي بيتسأل دلوقتي.
+errors, _warnings, _facts = with_files(
+    [{"name": "demo", "repo": "AmmarBasha2011/apl-demo", "title": "مكتبة تجريبية"}],
+    {"تأكد": "demo"})
+check("a library word that is a reserved keyword is an error",
+      any("تأكد" in e and "محجوزة للغة" in e for e in errors), errors)
+
+# 5c. خريطة الكلمات الحقيقية في الريبو مافيهاش ولا كلمة محجوزة.
+errors, _warnings, _facts = tool.check(quiet=True)
+check("the word map in the repo has no word the language reserves",
+      not any("محجوزة للغة" in e for e in errors), [e for e in errors if "محجوزة" in e][:5])
 
 # 6. A word map that is not a map is refused instead of crashing.
 errors, _warnings, _facts = with_files(
