@@ -89,7 +89,29 @@ def language_words():
     for pattern in (r'_kw\(stripped, "' + word + r'"\)', r'startswith\("' + word + r'"\)',
                     r'stripped == "' + word + r'"'):
         bare |= set(re.findall(pattern, source))
+    # الكلمات اللي المترجم بيعرفها من غير ما تتحط في _kw/startswith (زي «استثناء»
+    # و«تأكد» اللي جوه tuples): بنسأل المترجم نفسه. الكلمة اللي ترجمتها مابتغيّرش
+    # حاجة مش كلمة لغة، فمفيش اسم بيتحسب بالغلط.
+    bare |= confirmed_words(bare | set(re.findall(r'"' + word + r'"', source)))
     return bare, dot
+
+
+def confirmed_words(words):
+    """الكلمات اللي المترجم بيعمل منها كود مختلف فعلًا."""
+    sys.path.insert(0, str(ROOT))
+    from core.runner.compiler import transpile
+    confirmed = set()
+    for word in words:
+        for shape in (word, word + " 1:", word + " 1", word + "(1)", word + '("x")'):
+            try:
+                code = transpile(shape)
+            except Exception:  # noqa: BLE001 - كلمة مش مفهومة مش كلمة لغة
+                continue
+            body = code.split("# apl-source:1", 1)[-1].strip()
+            if body and body != shape.strip():
+                confirmed.add(word)
+                break
+    return confirmed
 
 
 def table_rows(source):
@@ -297,11 +319,16 @@ def check(quiet=False, base=None, strict=True):
         warnings.append(f"{len(non_arabic)} كلمة مش عربية في الخريطة، أولها: {', '.join(non_arabic[:5])}")
     facts.append(f"خريطة الكلمات: {len(words)} كلمة لـ {len(set(words.values()))} مكتبة")
 
-    core = core_words()
-    clash = sorted(word for word in words if word in core)
+    # كلمة مكتبة تطابق كلمة لغة = خطأ: اللغة بتحجز كلماتها، والمكتبة لازم تغيّر
+    # كلمتها. المقارنة على كلمات اللغة الحقيقية (language_words)، مش على قايمة
+    # مكتوبة بالإيد، عشان كلمة زي «تأكد» أو «استثناء» ماتعديش من غير ما حد يشوفها.
+    core = language_words()[0]
+    clash = sorted((word, words[word]) for word in words if word in core)
     if clash:
-        errors.append("كلمات مكتبات بتطابق كلمات اللغة نفسها (بتتكسر وقت التشغيل): " + ", ".join(clash[:20])
-                      + (f" و{len(clash) - 20} كمان" if len(clash) > 20 else ""))
+        for word, library in clash[:20]:
+            errors.append(f"«{word}» (مكتبة {library}): الكلمة دي محجوزة للغة، المكتبة لازم تغيّرها")
+        if len(clash) > 20:
+            errors.append(f"و{len(clash) - 20} كلمة كمان بنفس المشكلة")
     else:
         facts.append("مفيش كلمة مكتبة بتطابق كلمة من اللغة")
 
