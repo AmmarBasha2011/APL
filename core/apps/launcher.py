@@ -50,9 +50,36 @@ def programs():
             for group, items in CATALOGUE for glyph, name, what, command in items]
 
 
+def allowed_commands():
+    """The commands this launcher may start: the ones it lists, and nothing else.
+
+    A launcher is a place where a name can arrive from somewhere we do not control. Building a
+    command out of whatever arrives is how a launcher becomes a way to run anything, so the list
+    below is the whole surface and a name that is not on it is refused rather than passed through.
+    """
+    commands = {command for _group, _glyph, _name, _what, command in programs()}
+    try:
+        import json
+        from pathlib import Path
+        apps = json.loads((Path(__file__).resolve().parents[2] / "packaging" / "apps.json")
+                          .read_text(encoding="utf-8"))
+        for app in apps:
+            if isinstance(app, dict) and isinstance(app.get("sub"), str):
+                commands.add(app["sub"])
+    except (OSError, ValueError):
+        pass
+    return commands
+
+
 def launch(command):
-    """Run one program in its own process. Returns the Popen, or None on failure."""
+    """Run one program in its own process. Returns the Popen, or None on failure.
+
+    `command` is checked against the launcher's own list before it reaches Popen: a list of
+    arguments with no shell, and a name that has to be one we already show.
+    """
     from core.apps import common
+    if command not in allowed_commands():
+        return None
     try:
         return subprocess.Popen(common.apl_command() + [command], env=common.child_env())
     except OSError:
