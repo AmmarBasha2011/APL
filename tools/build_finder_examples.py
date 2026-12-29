@@ -92,10 +92,9 @@ def run_snippet(snippet: str, space: dict | None = None) -> str | None:
         return None
     from core.runner.runtime import _RUNTIME
     script = GUARD + "\n" + _RUNTIME + "\n" + code
+    # The program goes in on stdin instead of a file on disk: nothing of a third party's code
+    # needs to exist as a file, and `python -` reads the program from stdin.
     with tempfile.TemporaryDirectory(prefix="finder-example-") as scratch:
-        path = os.path.join(scratch, "example.py")
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(script)
         env = {
             "PATH": os.defpath,
             "HOME": scratch,
@@ -105,9 +104,10 @@ def run_snippet(snippet: str, space: dict | None = None) -> str | None:
         }
         try:
             done = subprocess.run(  # nosec B603 - fixed argv, no shell, no user string
-                [sys.executable, "-I", "-B", path],
+                [sys.executable, "-I", "-B", "-"],
                 cwd=scratch,
                 env=env,
+                input=script,
                 capture_output=True,
                 text=True,
                 encoding="utf-8",
@@ -155,7 +155,7 @@ def build() -> dict:
             # The file is compared byte for byte by --check, so an example has to print the same
             # thing every time. A snippet that prints a duration, a path or a memory address
             # differs between two runs of the same build; those are not examples, they are noise.
-            if run_snippet(snippet) != out:
+            if any(run_snippet(snippet) != out for _ in range(2)):
                 continue
             if best is None:
                 best = {"code": snippet, "out": out}
