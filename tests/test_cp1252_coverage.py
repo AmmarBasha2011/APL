@@ -52,6 +52,8 @@ COVERS = {
     "build_search_page": "صفحة البحث على cp1252",
     "build_word_index": "فهرس الكلمات على cp1252",
     "build_word_pages": "صفحات الكلمات على cp1252",
+    "build_finder_libraries": "كلمات مكتبات APL Finders على cp1252",
+    "build_finder_examples": "أمثلة APL Finders على cp1252",
     "build_first_calls": "أول نداء لكل مكتبة على cp1252",
     "catalog_deps_scan": "فحص ثغرات الحزم على cp1252",
     "check_libraries": "فحص المكتبات على cp1252",

@@ -562,6 +562,16 @@ def survey_paths_case(work):
             work, {})
 
 
+def finder_libraries_case(work):
+    """كلمات مكتبات APL Finders: بيفحص الملف اللي جنبه، من غير شبكة."""
+    return ([sys.executable, str(ROOT / "tools" / "build_finder_libraries.py"), "--check"], work)
+
+
+def finder_examples_case(work):
+    """أمثلة APL Finders: بيسأل البرنامج عن كل كلمة ويشغّل الأمثلة على المترجم."""
+    return ([sys.executable, str(ROOT / "tools" / "build_finder_examples.py"), "--check"], ROOT)
+
+
 CASES = [
     ("فهرس الكلمات على cp1252", word_index_case, 0, "مقطع عربي"),
     ("بناء برنامج على cp1252", build_program_case, 1, "حدد ملف"),
@@ -592,6 +602,8 @@ CASES = [
     ("بوابة فحص الأنواع على cp1252", pyrefly_ratchet_case, 0, "السقف"),
     ("حارس CLAIMS على cp1252", check_claims_case, 1, "مسارات بتتركّب"),
     ("مسح المسارات على cp1252", survey_paths_case, 0, "مواضع: 1"),
+    ("كلمات مكتبات APL Finders على cp1252", finder_libraries_case, 0, "كلمة من"),
+    ("أمثلة APL Finders على cp1252", finder_examples_case, 0, "مثال"),
 ]
 
 

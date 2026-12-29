@@ -1,0 +1,6968 @@
+{
+ "version": 1,
+ "about": "كلمات المكتبات اللي بتلف وحدات بايثون القياسية. بيتولّد بـ tools/build_finder_libraries.py من جداول المكتبات نفسها.",
+ "libraries": 40,
+ "words": {
+  "ABC": {
+   "target": "abc.ABC",
+   "library": "dataclasses"
+  },
+  "ABCMeta": {
+   "target": "abc.ABCMeta",
+   "library": "dataclasses"
+  },
+  "BasicInterpolation": {
+   "target": "configparser.BasicInterpolation",
+   "library": "configparser"
+  },
+  "CalledProcessError": {
+   "target": "subprocess.CalledProcessError",
+   "library": "subprocess"
+  },
+  "Coroutine_مهمة": {
+   "target": "task.get_coro",
+   "library": "asyncio"
+  },
+  "DEFAULT": {
+   "target": "configparser.DEFAULTSECT",
+   "library": "configparser"
+  },
+  "Enum": {
+   "target": "enum.Enum",
+   "library": "dataclasses"
+  },
+  "EnumMeta": {
+   "target": "enum.EnumMeta",
+   "library": "dataclasses"
+  },
+  "ExpiredTimeout": {
+   "target": "subprocess.TimeoutExpired",
+   "library": "subprocess"
+  },
+  "ExtendedInterpolation": {
+   "target": "configparser.ExtendedInterpolation",
+   "library": "configparser"
+  },
+  "FILE": {
+   "target": "argparse.FileType",
+   "library": "argparse"
+  },
+  "FileNotFoundError": {
+   "target": "FileNotFoundError",
+   "library": "subprocess"
+  },
+  "Flag": {
+   "target": "enum.Flag",
+   "library": "dataclasses"
+  },
+  "IntEnum": {
+   "target": "enum.IntEnum",
+   "library": "dataclasses"
+  },
+  "IntFlag": {
+   "target": "enum.IntFlag",
+   "library": "dataclasses"
+  },
+  "MISSING": {
+   "target": "dataclasses.MISSING",
+   "library": "dataclasses"
+  },
+  "MagicMock": {
+   "target": "unittest.mock.MagicMock",
+   "library": "unittest"
+  },
+  "Mock": {
+   "target": "unittest.mock.Mock",
+   "library": "unittest"
+  },
+  "Namespace": {
+   "target": "argparse.Namespace",
+   "library": "argparse"
+  },
+  "PY_امتداد": {
+   "target": "idlelib.browser.py_extensions",
+   "library": "idlelib"
+  },
+  "Popen": {
+   "target": "subprocess.Popen",
+   "library": "subprocess"
+  },
+  "RawConfigParser": {
+   "target": "configparser.RawConfigParser",
+   "library": "configparser"
+  },
+  "SH_صفحة": {
+   "target": "idlelib.configdialog.ShedPage",
+   "library": "idlelib"
+  },
+  "SH_صفحة_تهيئة_متحققون": {
+   "target": "idlelib.configdialog.ShedPage.init_validators",
+   "library": "idlelib"
+  },
+  "StrEnum": {
+   "target": "enum.StrEnum",
+   "library": "dataclasses"
+  },
+  "abstract_method": {
+   "target": "abc.abstractmethod",
+   "library": "dataclasses"
+  },
+  "assertAlmostEqual": {
+   "target": "assertAlmostEqual",
+   "library": "unittest"
+  },
+  "assertCountEqual": {
+   "target": "assertCountEqual",
+   "library": "unittest"
+  },
+  "assertDictEqual": {
+   "target": "assertDictEqual",
+   "library": "unittest"
+  },
+  "assertEqual": {
+   "target": "assertEqual",
+   "library": "unittest"
+  },
+  "assertFalse": {
+   "target": "assertFalse",
+   "library": "unittest"
+  },
+  "assertGreater": {
+   "target": "assertGreater",
+   "library": "unittest"
+  },
+  "assertGreaterEqual": {
+   "target": "assertGreaterEqual",
+   "library": "unittest"
+  },
+  "assertIn": {
+   "target": "assertIn",
+   "library": "unittest"
+  },
+  "assertIs": {
+   "target": "assertIs",
+   "library": "unittest"
+  },
+  "assertIsInstance": {
+   "target": "assertIsInstance",
+   "library": "unittest"
+  },
+  "assertIsNone": {
+   "target": "assertIsNone",
+   "library": "unittest"
+  },
+  "assertIsNot": {
+   "target": "assertIsNot",
+   "library": "unittest"
+  },
+  "assertIsNotNone": {
+   "target": "assertIsNotNone",
+   "library": "unittest"
+  },
+  "assertLess": {
+   "target": "assertLess",
+   "library": "unittest"
+  },
+  "assertLessEqual": {
+   "target": "assertLessEqual",
+   "library": "unittest"
+  },
+  "assertListEqual": {
+   "target": "assertListEqual",
+   "library": "unittest"
+  },
+  "assertLogs": {
+   "target": "assertLogs",
+   "library": "unittest"
+  },
+  "assertMultiLineEqual": {
+   "target": "assertMultiLineEqual",
+   "library": "unittest"
+  },
+  "assertNotAlmostEqual": {
+   "target": "assertNotAlmostEqual",
+   "library": "unittest"
+  },
+  "assertNotEqual": {
+   "target": "assertNotEqual",
+   "library": "unittest"
+  },
+  "assertNotIn": {
+   "target": "assertNotIn",
+   "library": "unittest"
+  },
+  "assertNotIsInstance": {
+   "target": "assertNotIsInstance",
+   "library": "unittest"
+  },
+  "assertNotRegex": {
+   "target": "assertNotRegex",
+   "library": "unittest"
+  },
+  "assertRaises": {
+   "target": "assertRaises",
+   "library": "unittest"
+  },
+  "assertRaisesRegex": {
+   "target": "assertRaisesRegex",
+   "library": "unittest"
+  },
+  "assertRegex": {
+   "target": "assertRegex",
+   "library": "unittest"
+  },
+  "assertSequenceEqual": {
+   "target": "assertSequenceEqual",
+   "library": "unittest"
+  },
+  "assertSetEqual": {
+   "target": "assertSetEqual",
+   "library": "unittest"
+  },
+  "assertTrue": {
+   "target": "assertTrue",
+   "library": "unittest"
+  },
+  "assertTupleEqual": {
+   "target": "assertTupleEqual",
+   "library": "unittest"
+  },
+  "assertWarns": {
+   "target": "assertWarns",
+   "library": "unittest"
+  },
+  "assertWarnsRegex": {
+   "target": "assertWarnsRegex",
+   "library": "unittest"
+  },
+  "auto": {
+   "target": "enum.auto",
+   "library": "dataclasses"
+  },
+  "call": {
+   "target": "subprocess.call",
+   "library": "subprocess"
+  },
+  "class_method": {
+   "target": "classmethod",
+   "library": "dataclasses"
+  },
+  "getoutput": {
+   "target": "subprocess.getoutput",
+   "library": "subprocess"
+  },
+  "getstatusoutput": {
+   "target": "subprocess.getstatusoutput",
+   "library": "subprocess"
+  },
+  "items": {
+   "target": "config.items",
+   "library": "configparser"
+  },
+  "mock": {
+   "target": "unittest.mock",
+   "library": "unittest"
+  },
+  "patch.object": {
+   "target": "unittest.mock.patch.object",
+   "library": "unittest"
+  },
+  "setUp": {
+   "target": "setUp",
+   "library": "unittest"
+  },
+  "setUpClass": {
+   "target": "setUpClass",
+   "library": "unittest"
+  },
+  "static_method": {
+   "target": "staticmethod",
+   "library": "dataclasses"
+  },
+  "tearDown": {
+   "target": "tearDown",
+   "library": "unittest"
+  },
+  "tearDownClass": {
+   "target": "tearDownClass",
+   "library": "unittest"
+  },
+  "أب": {
+   "target": "parent",
+   "library": "logging"
+  },
+  "أب_بيانات": {
+   "target": "super",
+   "library": "dataclasses"
+  },
+  "أب_وسائط": {
+   "target": "parser.parents",
+   "library": "argparse"
+  },
+  "أبلغ_الكل": {
+   "target": "condition.notify_all",
+   "library": "asyncio"
+  },
+  "أبلغ_شرط": {
+   "target": "condition.notify",
+   "library": "asyncio"
+  },
+  "أبناء_مباشرون": {
+   "target": "_apl_xml_children",
+   "library": "xml"
+  },
+  "أحداث_المحلل": {
+   "target": "read_events",
+   "library": "xml"
+  },
+  "أحرف_كبيرة_أول_كل_كلمة": {
+   "target": "string.capwords",
+   "library": "string"
+  },
+  "أخف_افتراضي_حدث_اسم": {
+   "target": "idlelib.autocomplete_w.HIDE_VIRTUAL_EVENT_NAME",
+   "library": "idlelib"
+  },
+  "أخف_بؤرة_خارج_تسلسل": {
+   "target": "idlelib.autocomplete_w.HIDE_FOCUS_OUT_SEQUENCE",
+   "library": "idlelib"
+  },
+  "أخف_تسلسلات": {
+   "target": "idlelib.autocomplete_w.HIDE_SEQUENCES",
+   "library": "idlelib"
+  },
+  "أخف_حدث": {
+   "target": "idlelib.calltip_w.HIDE_EVENT",
+   "library": "idlelib"
+  },
+  "أخف_نافذة": {
+   "target": "idlelib.autocomplete_w.AutoCompleteWindow.hide_window",
+   "library": "idlelib"
+  },
+  "أخير_مفتاح_محدد": {
+   "target": "idlelib.config_key.GetKeysFrame.final_key_selected",
+   "library": "idlelib"
+  },
+  "أخيرا_تزامن": {
+   "target": "finally",
+   "library": "asyncio"
+  },
+  "أدخل_2": {
+   "target": "idlelib.debugger.INSERT",
+   "library": "idlelib"
+  },
+  "أدرج_عنصر": {
+   "target": "insert",
+   "library": "xml"
+  },
+  "أرسل": {
+   "target": "process.communicate",
+   "library": "subprocess"
+  },
+  "أرسل_إشارة": {
+   "target": "process.send_signal",
+   "library": "subprocess"
+  },
+  "أرسل_إشارة_عملية": {
+   "target": "process.send_signal",
+   "library": "asyncio"
+  },
+  "أرضي": {
+   "target": "math.floor",
+   "library": "math"
+  },
+  "أرقام_ثابتة": {
+   "target": "string.digits",
+   "library": "string"
+  },
+  "أزل_إشارة": {
+   "target": "loop.remove_signal_handler",
+   "library": "asyncio"
+  },
+  "أزل_استدعاء": {
+   "target": "task.remove_done_callback",
+   "library": "asyncio"
+  },
+  "أزل_المسافات": {
+   "target": "_apl_xml_strip",
+   "library": "xml"
+  },
+  "أزل_خيار": {
+   "target": "config.remove_option",
+   "library": "configparser"
+  },
+  "أزل_فلتر": {
+   "target": "removeFilter",
+   "library": "logging"
+  },
+  "أزل_قسم": {
+   "target": "config.remove_section",
+   "library": "configparser"
+  },
+  "أزل_مستقبل": {
+   "target": "future.remove_done_callback",
+   "library": "asyncio"
+  },
+  "أزل_معالج": {
+   "target": "removeHandler",
+   "library": "logging"
+  },
+  "أس": {
+   "target": "math.exp",
+   "library": "math"
+  },
+  "أس_ناقص_واحد": {
+   "target": "math.expm1",
+   "library": "math"
+  },
+  "أساسي": {
+   "target": "logging.basicConfig",
+   "library": "logging"
+  },
+  "أسفل_2": {
+   "target": "idlelib.debugger.BOTTOM",
+   "library": "idlelib"
+  },
+  "أسماء_التعداد": {
+   "target": "_apl_enum_all_names",
+   "library": "enum"
+  },
+  "أسماء_الخصائص": {
+   "target": "keys",
+   "library": "xml"
+  },
+  "أصغر": {
+   "target": "min",
+   "library": "math"
+  },
+  "أصغر_أو_يساوي": {
+   "target": "assertLessEqual",
+   "library": "unittest"
+  },
+  "أصغر_اختبار": {
+   "target": "assertLess",
+   "library": "unittest"
+  },
+  "أصغر_عامل": {
+   "target": "operator.lt",
+   "library": "operator"
+  },
+  "أضف_إشارة": {
+   "target": "loop.add_signal_handler",
+   "library": "asyncio"
+  },
+  "أضف_اختبار": {
+   "target": "testSuite.addTest",
+   "library": "unittest"
+  },
+  "أضف_استدعاء": {
+   "target": "task.add_done_callback",
+   "library": "asyncio"
+  },
+  "أضف_ثابت": {
+   "target": "append_const",
+   "library": "argparse"
+  },
+  "أضف_حجة": {
+   "target": "parser.add_argument",
+   "library": "argparse"
+  },
+  "أضف_حجة_وضعية": {
+   "target": "parser.add_argument",
+   "library": "argparse"
+  },
+  "أضف_خيار": {
+   "target": "parser.add_argument",
+   "library": "argparse"
+  },
+  "أضف_علم": {
+   "target": "parser.add_argument",
+   "library": "argparse"
+  },
+  "أضف_عناصر": {
+   "target": "extend",
+   "library": "xml"
+  },
+  "أضف_عنصر": {
+   "target": "append",
+   "library": "xml"
+  },
+  "أضف_فرعي": {
+   "target": "parser.add_subparsers",
+   "library": "argparse"
+  },
+  "أضف_فلتر": {
+   "target": "addFilter",
+   "library": "logging"
+  },
+  "أضف_قسم": {
+   "target": "config.add_section",
+   "library": "configparser"
+  },
+  "أضف_قيمة": {
+   "target": "append",
+   "library": "argparse"
+  },
+  "أضف_مجموعة": {
+   "target": "parser.add_argument_group",
+   "library": "argparse"
+  },
+  "أضف_محلل_فرعي": {
+   "target": "subparsers.add_parser",
+   "library": "argparse"
+  },
+  "أضف_مستقبل": {
+   "target": "future.add_done_callback",
+   "library": "asyncio"
+  },
+  "أضف_معالج": {
+   "target": "addHandler",
+   "library": "logging"
+  },
+  "أضف_وسيط": {
+   "target": "append",
+   "library": "argparse"
+  },
+  "أطلق": {
+   "target": "lock.release",
+   "library": "asyncio"
+  },
+  "أطلق_إشارة": {
+   "target": "semaphore.release",
+   "library": "asyncio"
+  },
+  "أطلق_حدث": {
+   "target": "event.set",
+   "library": "asyncio"
+  },
+  "أطلق_حدث_خيوط": {
+   "target": "set",
+   "library": "threading"
+  },
+  "أطلق_خيوط": {
+   "target": "release",
+   "library": "threading"
+  },
+  "أعد_تسمية": {
+   "target": "_apl_xml_set_tag",
+   "library": "xml"
+  },
+  "أعد_تسمية_له": {
+   "target": "rename",
+   "library": "pathlib"
+  },
+  "أعلى_2": {
+   "target": "idlelib.debugger.TOP",
+   "library": "idlelib"
+  },
+  "أغلق": {
+   "target": "logging.shutdown",
+   "library": "logging"
+  },
+  "أغلق_اتصال": {
+   "target": "close",
+   "library": "sqlite3"
+  },
+  "أغلق_اتصال_تزامن": {
+   "target": "writer.close",
+   "library": "asyncio"
+  },
+  "أغلق_اتصالات": {
+   "target": "server.close_clients",
+   "library": "asyncio"
+  },
+  "أغلق_الباني": {
+   "target": "close",
+   "library": "xml"
+  },
+  "أغلق_الشجرة": {
+   "target": "close",
+   "library": "xml"
+  },
+  "أغلق_المحلل": {
+   "target": "close",
+   "library": "xml"
+  },
+  "أغلق_خادم": {
+   "target": "server.close",
+   "library": "asyncio"
+  },
+  "أغلق_قاعدة": {
+   "target": "close",
+   "library": "sqlite3"
+  },
+  "أغلق_مؤشر": {
+   "target": "close",
+   "library": "sqlite3"
+  },
+  "أغلق_مجرى": {
+   "target": "writer.close",
+   "library": "asyncio"
+  },
+  "أفرغ_العنصر": {
+   "target": "clear",
+   "library": "xml"
+  },
+  "أفقي_2": {
+   "target": "idlelib.debugger.HORIZONTAL",
+   "library": "idlelib"
+  },
+  "أقصى_دقة": {
+   "target": "decimal.MAX_PREC",
+   "library": "decimal"
+  },
+  "أكبر": {
+   "target": "max",
+   "library": "math"
+  },
+  "أكبر_أو_يساوي": {
+   "target": "assertGreaterEqual",
+   "library": "unittest"
+  },
+  "أكبر_أو_يساوي_عامل": {
+   "target": "operator.ge",
+   "library": "operator"
+  },
+  "أكبر_اختبار": {
+   "target": "assertGreater",
+   "library": "unittest"
+  },
+  "أكبر_عامل": {
+   "target": "operator.gt",
+   "library": "operator"
+  },
+  "ألسنة": {
+   "target": "idlelib.configdialog.Notebook.tabs",
+   "library": "idlelib"
+  },
+  "ألغى": {
+   "target": "asyncio.CancelledError",
+   "library": "asyncio"
+  },
+  "ألغى_أوامر": {
+   "target": "process.terminate",
+   "library": "subprocess"
+  },
+  "ألغى_خيوط": {
+   "target": "cancel",
+   "library": "threading"
+  },
+  "ألغى_مهمة": {
+   "target": "asyncio.Task.cancel",
+   "library": "asyncio"
+  },
+  "ألقى_استثناء": {
+   "target": "raise",
+   "library": "asyncio"
+  },
+  "أمر_2": {
+   "target": "idlelib.debugger.COMMAND",
+   "library": "idlelib"
+  },
+  "أمر_النظام": {
+   "target": "shutil.which",
+   "library": "shutil"
+  },
+  "أنشئ_إشارة": {
+   "target": "threading.Semaphore",
+   "library": "threading"
+  },
+  "أنشئ_ثريد": {
+   "target": "threading.Thread",
+   "library": "threading"
+  },
+  "أنشئ_حدث": {
+   "target": "threading.Event",
+   "library": "threading"
+  },
+  "أنشئ_خادم": {
+   "target": "asyncio.start_server",
+   "library": "asyncio"
+  },
+  "أنشئ_عملية": {
+   "target": "asyncio.create_subprocess_exec",
+   "library": "asyncio"
+  },
+  "أنشئ_عملية_أوامر": {
+   "target": "subprocess.Popen",
+   "library": "subprocess"
+  },
+  "أنشئ_عملية_قشرة": {
+   "target": "asyncio.create_subprocess_shell",
+   "library": "asyncio"
+  },
+  "أنشئ_عنصر": {
+   "target": "makeelement",
+   "library": "xml"
+  },
+  "أنشئ_قفل": {
+   "target": "threading.Lock",
+   "library": "threading"
+  },
+  "أنشئ_مؤشر": {
+   "target": "cursor",
+   "library": "sqlite3"
+  },
+  "أنشئ_مؤقت_خيوط": {
+   "target": "threading.Timer",
+   "library": "threading"
+  },
+  "أنشئ_مجلد_مسار": {
+   "target": "pathlib.Path.mkdir",
+   "library": "pathlib"
+  },
+  "أنشئ_محلل": {
+   "target": "argparse.ArgumentParser",
+   "library": "argparse"
+  },
+  "أنشئ_مستقبل": {
+   "target": "loop.create_future",
+   "library": "asyncio"
+  },
+  "أنشئ_مسجل": {
+   "target": "logging.getLogger",
+   "library": "logging"
+  },
+  "أنشئ_مهمة": {
+   "target": "asyncio.create_task",
+   "library": "asyncio"
+  },
+  "أنشئ_مُكوِّن": {
+   "target": "configparser.ConfigParser",
+   "library": "configparser"
+  },
+  "أنهِ": {
+   "target": "_apl_xml_event_end",
+   "library": "xml"
+  },
+  "أنهِ_عنصر": {
+   "target": "_apl_xml_event_end",
+   "library": "xml"
+  },
+  "أنهِ_وسم": {
+   "target": "end",
+   "library": "xml"
+  },
+  "أنواع": {
+   "target": "dataclasses.fields",
+   "library": "dataclasses"
+  },
+  "أول_2": {
+   "target": "idlelib.debugger.FIRST",
+   "library": "idlelib"
+  },
+  "أي_من_الكل": {
+   "target": "_apl_operator_any",
+   "library": "operator"
+  },
+  "أيام_الفرق": {
+   "target": "days",
+   "library": "datetime"
+  },
+  "أيام_من_التاريخ": {
+   "target": "datetime.date.toordinal",
+   "library": "datetime"
+  },
+  "إجبار": {
+   "target": "idlelib.autocomplete.FORCE",
+   "library": "idlelib"
+  },
+  "إجبار_افتح_نداء_تلميح_حدث": {
+   "target": "idlelib.calltip.Calltip.force_open_calltip_event",
+   "library": "idlelib"
+  },
+  "إحصاء_له": {
+   "target": "stat",
+   "library": "pathlib"
+  },
+  "إدخال_2": {
+   "target": "idlelib.debugger.Entry",
+   "library": "idlelib"
+  },
+  "إدخال_أدخل_2": {
+   "target": "idlelib.debugger.Entry.insert",
+   "library": "idlelib"
+  },
+  "إدخال_احصل_2": {
+   "target": "idlelib.debugger.Entry.get",
+   "library": "idlelib"
+  },
+  "إدخال_اختر_إلى_2": {
+   "target": "idlelib.debugger.Entry.select_to",
+   "library": "idlelib"
+  },
+  "إدخال_اختر_ضبط_2": {
+   "target": "idlelib.debugger.Entry.select_adjust",
+   "library": "idlelib"
+  },
+  "إدخال_اختر_مدى_2": {
+   "target": "idlelib.debugger.Entry.select_range",
+   "library": "idlelib"
+  },
+  "إدخال_اختر_مسح_2": {
+   "target": "idlelib.debugger.Entry.select_clear",
+   "library": "idlelib"
+  },
+  "إدخال_اختر_من_2": {
+   "target": "idlelib.debugger.Entry.select_from",
+   "library": "idlelib"
+  },
+  "إدخال_اختر_موجود_2": {
+   "target": "idlelib.debugger.Entry.select_present",
+   "library": "idlelib"
+  },
+  "إدخال_انتقاء_إلى_2": {
+   "target": "idlelib.debugger.Entry.selection_to",
+   "library": "idlelib"
+  },
+  "إدخال_انتقاء_ضبط_2": {
+   "target": "idlelib.debugger.Entry.selection_adjust",
+   "library": "idlelib"
+  },
+  "إدخال_انتقاء_مدى_2": {
+   "target": "idlelib.debugger.Entry.selection_range",
+   "library": "idlelib"
+  },
+  "إدخال_انتقاء_مسح_2": {
+   "target": "idlelib.debugger.Entry.selection_clear",
+   "library": "idlelib"
+  },
+  "إدخال_انتقاء_من_2": {
+   "target": "idlelib.debugger.Entry.selection_from",
+   "library": "idlelib"
+  },
+  "إدخال_انتقاء_موجود_2": {
+   "target": "idlelib.debugger.Entry.selection_present",
+   "library": "idlelib"
+  },
+  "إدخال_تحقق": {
+   "target": "idlelib.config_key.Entry.validate",
+   "library": "idlelib"
+  },
+  "إدخال_حذف_2": {
+   "target": "idlelib.debugger.Entry.delete",
+   "library": "idlelib"
+  },
+  "إدخال_فهرس_2": {
+   "target": "idlelib.debugger.Entry.index",
+   "library": "idlelib"
+  },
+  "إرفاق": {
+   "target": "idlelib.configdialog.VarTrace.attach",
+   "library": "idlelib"
+  },
+  "إزاحة_نص": {
+   "target": "textwrap.indent",
+   "library": "textwrap"
+  },
+  "إزالة_التفافات": {
+   "target": "textwrap.dedent",
+   "library": "textwrap"
+  },
+  "إشارة": {
+   "target": "asyncio.Semaphore",
+   "library": "asyncio"
+  },
+  "إشارة_أوامر": {
+   "target": "process.send_signal",
+   "library": "subprocess"
+  },
+  "إشارة_إنهاء": {
+   "target": "signal.SIGINT",
+   "library": "asyncio"
+  },
+  "إشارة_قتل": {
+   "target": "signal.SIGTERM",
+   "library": "asyncio"
+  },
+  "إصدار_المحلل": {
+   "target": "parser.version",
+   "library": "argparse"
+  },
+  "إصدار_وسائط": {
+   "target": "version",
+   "library": "argparse"
+  },
+  "إضافة_مساعدة": {
+   "target": "parser.add_help",
+   "library": "argparse"
+  },
+  "إطار_2": {
+   "target": "idlelib.debugger.Frame",
+   "library": "idlelib"
+  },
+  "إطار_جدول": {
+   "target": "idlelib.debugger_r.frametable",
+   "library": "idlelib"
+  },
+  "إطار_حالة_2": {
+   "target": "idlelib.debugger.Frame.state",
+   "library": "idlelib"
+  },
+  "إطار_وكيل": {
+   "target": "idlelib.debugger_r.FrameProxy",
+   "library": "idlelib"
+  },
+  "إعادة_ضبط_مسار_المناطق": {
+   "target": "zoneinfo.reset_tzpath",
+   "library": "zoneinfo"
+  },
+  "إعداد_تغيير": {
+   "target": "idlelib.config.ConfigChanges",
+   "library": "idlelib"
+  },
+  "إعداد_تغيير_أضف_خيار": {
+   "target": "idlelib.config.ConfigChanges.add_option",
+   "library": "idlelib"
+  },
+  "إعداد_تغيير_احفظ_خيار": {
+   "target": "idlelib.config.ConfigChanges.save_option",
+   "library": "idlelib"
+  },
+  "إعداد_تغيير_احفظ_كل": {
+   "target": "idlelib.config.ConfigChanges.save_all",
+   "library": "idlelib"
+  },
+  "إعداد_تغيير_حذف_قسم": {
+   "target": "idlelib.config.ConfigChanges.delete_section",
+   "library": "idlelib"
+  },
+  "إعداد_تغيير_مسح": {
+   "target": "idlelib.config.ConfigChanges.clear",
+   "library": "idlelib"
+  },
+  "إعداد_حوار": {
+   "target": "idlelib.configdialog.ConfigDialog",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_N": {
+   "target": "idlelib.configdialog.NS",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_W": {
+   "target": "idlelib.configdialog.W",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_e": {
+   "target": "idlelib.configdialog.E",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_أسفل": {
+   "target": "idlelib.configdialog.BOTTOM",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_أعلى": {
+   "target": "idlelib.configdialog.TOP",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_أفقي": {
+   "target": "idlelib.configdialog.HORIZONTAL",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_ألغِ": {
+   "target": "idlelib.configdialog.ConfigDialog.cancel",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_إنشاء_عناصر": {
+   "target": "idlelib.configdialog.ConfigDialog.create_widgets",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_تدمير": {
+   "target": "idlelib.configdialog.ConfigDialog.destroy",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_تسمية_إطار": {
+   "target": "idlelib.configdialog.LabelFrame",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_تطبيق": {
+   "target": "idlelib.configdialog.ConfigDialog.apply",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_حالي": {
+   "target": "idlelib.configdialog.Combobox.current",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_خطأ": {
+   "target": "idlelib.configdialog.FALSE",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_خيار_قائمة": {
+   "target": "idlelib.configdialog.OptionMenu",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_خيار_قائمة_تدمير": {
+   "target": "idlelib.configdialog.OptionMenu.destroy",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_زر_اختيار": {
+   "target": "idlelib.configdialog.Radiobutton",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_س": {
+   "target": "idlelib.configdialog.X",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_ص": {
+   "target": "idlelib.configdialog.Y",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_صحيح": {
+   "target": "idlelib.configdialog.TRUE",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_صلب": {
+   "target": "idlelib.configdialog.SOLID",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_صندوق_تدوير": {
+   "target": "idlelib.configdialog.Spinbox",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_عمودي": {
+   "target": "idlelib.configdialog.VERTICAL",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_كلاهما": {
+   "target": "idlelib.configdialog.BOTH",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_لا_شيء": {
+   "target": "idlelib.configdialog.NONE",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_لسان": {
+   "target": "idlelib.configdialog.Notebook.tab",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_متغير_تتبّع": {
+   "target": "idlelib.configdialog.VarTrace",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_متغير_تتبّع_أضف": {
+   "target": "idlelib.configdialog.VarTrace.add",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_مرساة": {
+   "target": "idlelib.configdialog.ANCHOR",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_مساعدة": {
+   "target": "idlelib.configdialog.ConfigDialog.help",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_ناجح": {
+   "target": "idlelib.configdialog.ConfigDialog.ok",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_نشط": {
+   "target": "idlelib.configdialog.ACTIVE",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_نهاية": {
+   "target": "idlelib.configdialog.END",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_يسار": {
+   "target": "idlelib.configdialog.LEFT",
+   "library": "idlelib"
+  },
+  "إعداد_حوار_يمين": {
+   "target": "idlelib.configdialog.RIGHT",
+   "library": "idlelib"
+  },
+  "إعداد_مفتاح_إدخال": {
+   "target": "idlelib.config_key.Entry",
+   "library": "idlelib"
+  },
+  "إعداد_مفتاح_إدخال_صندوق_محاذ": {
+   "target": "idlelib.config_key.Entry.bbox",
+   "library": "idlelib"
+  },
+  "إعداد_مفتاح_تسمية": {
+   "target": "idlelib.config_key.Label",
+   "library": "idlelib"
+  },
+  "إعداد_مفتاح_زر": {
+   "target": "idlelib.config_key.Button",
+   "library": "idlelib"
+  },
+  "إعداد_مفتاح_زر_تحقق": {
+   "target": "idlelib.config_key.Checkbutton",
+   "library": "idlelib"
+  },
+  "إعداد_مفتاح_قائمة": {
+   "target": "idlelib.config_key.Listbox",
+   "library": "idlelib"
+  },
+  "إعداد_نافذة_تسلسل": {
+   "target": "idlelib.autocomplete_w.WINCONFIG_SEQUENCE",
+   "library": "idlelib"
+  },
+  "إعداد_نافذة_حدث": {
+   "target": "idlelib.autocomplete_w.AutoCompleteWindow.winconfig_event",
+   "library": "idlelib"
+  },
+  "إفلات_مفتاح_افتراضي_حدث_اسم": {
+   "target": "idlelib.autocomplete_w.KEYRELEASE_VIRTUAL_EVENT_NAME",
+   "library": "idlelib"
+  },
+  "إفلات_مفتاح_تسلسل": {
+   "target": "idlelib.autocomplete_w.KEYRELEASE_SEQUENCE",
+   "library": "idlelib"
+  },
+  "إفلات_مفتاح_حدث": {
+   "target": "idlelib.autocomplete_w.AutoCompleteWindow.keyrelease_event",
+   "library": "idlelib"
+  },
+  "إكس_إم_إل_إلى_أسطر": {
+   "target": "_apl_xml_tolist",
+   "library": "xml"
+  },
+  "إكس_إم_إل_إلى_نص": {
+   "target": "_apl_xml_tostring",
+   "library": "xml"
+  },
+  "إكس_إم_إل_إلى_نص_خام": {
+   "target": "_apl_xml_tostring_raw",
+   "library": "xml"
+  },
+  "إكس_إم_إل_قياسي": {
+   "target": "_apl_xml_canonicalize",
+   "library": "xml"
+  },
+  "إكس_إم_إل_من_أسطر": {
+   "target": "_apl_xml_fromstringlist",
+   "library": "xml"
+  },
+  "إكس_إم_إل_من_ملف": {
+   "target": "_apl_xml_parse",
+   "library": "xml"
+  },
+  "إكس_إم_إل_من_نص": {
+   "target": "_apl_xml_fromstring",
+   "library": "xml"
+  },
+  "إكمال_تلقائي_W_N": {
+   "target": "idlelib.autocomplete_w.NE",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_N_2": {
+   "target": "idlelib.autocomplete_w.NS",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_S": {
+   "target": "idlelib.autocomplete_w.SE",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_أخير": {
+   "target": "idlelib.autocomplete_w.LAST",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_أدخل": {
+   "target": "idlelib.autocomplete_w.INSERT",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_أعلى": {
+   "target": "idlelib.autocomplete_w.TOP",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_أول": {
+   "target": "idlelib.autocomplete_w.FIRST",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_استثناء": {
+   "target": "idlelib.autocomplete_w.EXCEPTION",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_تشغيل": {
+   "target": "idlelib.autocomplete_w.ON",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_تصفّح": {
+   "target": "idlelib.autocomplete_w.BROWSE",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_حدث": {
+   "target": "idlelib.autocomplete_w.Event",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_خطأ": {
+   "target": "idlelib.autocomplete_w.FALSE",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_سمات": {
+   "target": "idlelib.autocomplete_w.ATTRS",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_ص": {
+   "target": "idlelib.autocomplete_w.YES",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_صحيح": {
+   "target": "idlelib.autocomplete_w.TRUE",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_صفحة": {
+   "target": "idlelib.autocomplete_w.PAGES",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_صورة": {
+   "target": "idlelib.autocomplete_w.Image",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_ضع": {
+   "target": "idlelib.autocomplete_w.Place",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_عادي": {
+   "target": "idlelib.autocomplete_w.NORMAL",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_عددي": {
+   "target": "idlelib.autocomplete_w.NUMERIC",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_عمودي": {
+   "target": "idlelib.autocomplete_w.VERTICAL",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_فاصل": {
+   "target": "idlelib.autocomplete_w.SEPARATOR",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_قائمة_2": {
+   "target": "idlelib.autocomplete_w.Menu",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_قابل_للقراءة": {
+   "target": "idlelib.autocomplete_w.READABLE",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_قاعدة_سطر": {
+   "target": "idlelib.autocomplete_w.BASELINE",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_كل": {
+   "target": "idlelib.autocomplete_w.ALL",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_لا_شيء": {
+   "target": "idlelib.autocomplete_w.NONE",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_متغير": {
+   "target": "idlelib.autocomplete_w.Variable",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_مقياس": {
+   "target": "idlelib.autocomplete_w.Scale",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_ملفات": {
+   "target": "idlelib.autocomplete_w.FILES",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_نشط": {
+   "target": "idlelib.autocomplete_w.ACTIVE",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_نهاية": {
+   "target": "idlelib.autocomplete_w.END",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_وحدة": {
+   "target": "idlelib.autocomplete_w.UNITS",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_وسّع": {
+   "target": "idlelib.autocomplete_w.EXTENDED",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_W_يمين": {
+   "target": "idlelib.autocomplete_w.RIGHT",
+   "library": "idlelib"
+  },
+  "إكمال_تلقائي_فاصل": {
+   "target": "idlelib.autocomplete.SEPS",
+   "library": "idlelib"
+  },
+  "إلا": {
+   "target": "except",
+   "library": "asyncio"
+  },
+  "إلى_ملف": {
+   "target": "parser.parse_args",
+   "library": "argparse"
+  },
+  "إلى_نص_إكس_إم_إل": {
+   "target": "_apl_xml_tostring",
+   "library": "xml"
+  },
+  "إنشاء_إجراء_أزرار": {
+   "target": "idlelib.configdialog.ConfigDialog.create_action_buttons",
+   "library": "idlelib"
+  },
+  "إنشاء_إطار_مساعدة": {
+   "target": "idlelib.configdialog.HelpFrame.create_frame_help",
+   "library": "idlelib"
+  },
+  "إنشاء_امتداد_إطار": {
+   "target": "idlelib.configdialog.ExtPage.create_extension_frame",
+   "library": "idlelib"
+  },
+  "إنشاء_جديد": {
+   "target": "idlelib.configdialog.HighPage.create_new",
+   "library": "idlelib"
+  },
+  "إنشاء_جديد_مفتاح_عيّن": {
+   "target": "idlelib.configdialog.KeysPage.create_new_key_set",
+   "library": "idlelib"
+  },
+  "إنشاء_صفحة_SH": {
+   "target": "idlelib.configdialog.ShedPage.create_page_shed",
+   "library": "idlelib"
+  },
+  "إنشاء_صفحة_إبراز": {
+   "target": "idlelib.configdialog.HighPage.create_page_highlight",
+   "library": "idlelib"
+  },
+  "إنشاء_صفحة_امتداد": {
+   "target": "idlelib.configdialog.ExtPage.create_page_extensions",
+   "library": "idlelib"
+  },
+  "إنشاء_صفحة_خط": {
+   "target": "idlelib.configdialog.FontPage.create_page_font",
+   "library": "idlelib"
+  },
+  "إنشاء_صفحة_مفاتيح": {
+   "target": "idlelib.configdialog.KeysPage.create_page_keys",
+   "library": "idlelib"
+  },
+  "إنشاء_صفحة_نوافذ": {
+   "target": "idlelib.configdialog.WinPage.create_page_windows",
+   "library": "idlelib"
+  },
+  "ابحث_الكل": {
+   "target": "findall",
+   "library": "xml"
+  },
+  "ابحث_شجرة": {
+   "target": "find",
+   "library": "xml"
+  },
+  "ابحث_عنصر": {
+   "target": "find",
+   "library": "xml"
+  },
+  "ابحث_في_المسار": {
+   "target": "shutil.which",
+   "library": "shutil"
+  },
+  "ابحث_كل_شجرة": {
+   "target": "findall",
+   "library": "xml"
+  },
+  "ابحث_له": {
+   "target": "glob",
+   "library": "pathlib"
+  },
+  "ابحث_نص": {
+   "target": "findtext",
+   "library": "xml"
+  },
+  "ابحث_نص_شجرة": {
+   "target": "findtext",
+   "library": "xml"
+  },
+  "ابدأ_خيوط": {
+   "target": "start",
+   "library": "threading"
+  },
+  "ابدأ_عنصر": {
+   "target": "_apl_xml_event_start",
+   "library": "xml"
+  },
+  "ابدأ_وسم": {
+   "target": "start",
+   "library": "xml"
+  },
+  "اتصال_تزامن": {
+   "target": "asyncio.StreamWriter",
+   "library": "asyncio"
+  },
+  "اتصل_أوامر": {
+   "target": "process.communicate",
+   "library": "subprocess"
+  },
+  "اتصل_قاعدة": {
+   "target": "sqlite3.connect",
+   "library": "sqlite3"
+  },
+  "اجعل_حلقة": {
+   "target": "asyncio.set_event_loop",
+   "library": "asyncio"
+  },
+  "اجلب_تلميح": {
+   "target": "idlelib.calltip.Calltip.fetch_tip",
+   "library": "idlelib"
+  },
+  "اجمع": {
+   "target": "asyncio.gather",
+   "library": "asyncio"
+  },
+  "اجمع_عشري": {
+   "target": "_apl_decimal_add",
+   "library": "decimal"
+  },
+  "اجمع_مفتاح": {
+   "target": "itertools.groupby",
+   "library": "itertools"
+  },
+  "احذف_خاصية": {
+   "target": "delattr",
+   "library": "dataclasses"
+  },
+  "احذف_شجرة": {
+   "target": "shutil.rmtree",
+   "library": "shutil"
+  },
+  "احذف_عنصر": {
+   "target": "remove",
+   "library": "xml"
+  },
+  "احذف_مجلد": {
+   "target": "os.rmdir",
+   "library": "os"
+  },
+  "احذف_مجلدات": {
+   "target": "os.removedirs",
+   "library": "os"
+  },
+  "احذف_ملف": {
+   "target": "os.remove",
+   "library": "os"
+  },
+  "احسب_المسار": {
+   "target": "_apl_xml_path",
+   "library": "xml"
+  },
+  "احصل": {
+   "target": "config.get",
+   "library": "configparser"
+  },
+  "احصل_الآن": {
+   "target": "queue.get_nowait",
+   "library": "asyncio"
+  },
+  "احصل_جديد_سمة_اسم": {
+   "target": "idlelib.configdialog.HighPage.get_new_theme_name",
+   "library": "idlelib"
+  },
+  "احصل_جديد_مفاتيح": {
+   "target": "idlelib.configdialog.KeysPage.get_new_keys",
+   "library": "idlelib"
+  },
+  "احصل_جديد_مفاتيح_اسم": {
+   "target": "idlelib.configdialog.KeysPage.get_new_keys_name",
+   "library": "idlelib"
+  },
+  "احصل_خاصية": {
+   "target": "getattr",
+   "library": "dataclasses"
+  },
+  "احصل_سطر_معلومة": {
+   "target": "idlelib.codecontext.get_line_info",
+   "library": "idlelib"
+  },
+  "احصل_عدد_صحيح": {
+   "target": "config.getint",
+   "library": "configparser"
+  },
+  "احصل_عدد_عشري": {
+   "target": "config.getfloat",
+   "library": "configparser"
+  },
+  "احصل_على_منطقي_2": {
+   "target": "idlelib.debugger.getboolean",
+   "library": "idlelib"
+  },
+  "احصل_كل": {
+   "target": "config.items",
+   "library": "configparser"
+  },
+  "احصل_كيان": {
+   "target": "idlelib.calltip.get_entity",
+   "library": "idlelib"
+  },
+  "احصل_لون": {
+   "target": "idlelib.configdialog.HighPage.get_color",
+   "library": "idlelib"
+  },
+  "احصل_مسافات_أول_كلمة": {
+   "target": "idlelib.codecontext.get_spaces_firstword",
+   "library": "idlelib"
+  },
+  "احصل_مفاتيح_إطار": {
+   "target": "idlelib.config_key.GetKeysFrame",
+   "library": "idlelib"
+  },
+  "احصل_مفاتيح_إطار_إنشاء_عناصر": {
+   "target": "idlelib.config_key.GetKeysFrame.create_widgets",
+   "library": "idlelib"
+  },
+  "احصل_مفاتيح_إطار_اعرض_خطأ": {
+   "target": "idlelib.config_key.GetKeysFrame.showerror",
+   "library": "idlelib"
+  },
+  "احصل_مفاتيح_إطار_ناجح": {
+   "target": "idlelib.config_key.GetKeysFrame.ok",
+   "library": "idlelib"
+  },
+  "احصل_مفاتيح_نافذة": {
+   "target": "idlelib.config_key.GetKeysWindow",
+   "library": "idlelib"
+  },
+  "احصل_مفاتيح_نافذة_ألغِ": {
+   "target": "idlelib.config_key.GetKeysWindow.cancel",
+   "library": "idlelib"
+  },
+  "احصل_مفاتيح_نافذة_ناجح": {
+   "target": "idlelib.config_key.GetKeysWindow.ok",
+   "library": "idlelib"
+  },
+  "احصل_مفاتيح_نافذة_نتيجة": {
+   "target": "idlelib.config_key.GetKeysWindow.result",
+   "library": "idlelib"
+  },
+  "احصل_من_طابور": {
+   "target": "queue.get",
+   "library": "asyncio"
+  },
+  "احصل_منطقي": {
+   "target": "config.getboolean",
+   "library": "configparser"
+  },
+  "احفظ_إكس_إم_إل": {
+   "target": "_apl_xml_save",
+   "library": "xml"
+  },
+  "احفظ_جديد": {
+   "target": "idlelib.configdialog.HighPage.save_new",
+   "library": "idlelib"
+  },
+  "احفظ_جديد_مفتاح_عيّن": {
+   "target": "idlelib.configdialog.KeysPage.save_new_key_set",
+   "library": "idlelib"
+  },
+  "احفظ_قاعدة": {
+   "target": "commit",
+   "library": "sqlite3"
+  },
+  "احفظ_كـ_جديد_سمة": {
+   "target": "idlelib.configdialog.HighPage.save_as_new_theme",
+   "library": "idlelib"
+  },
+  "احفظ_كـ_جديد_مفتاح_عيّن": {
+   "target": "idlelib.configdialog.KeysPage.save_as_new_key_set",
+   "library": "idlelib"
+  },
+  "احفظ_كل_تغيّر_امتداد": {
+   "target": "idlelib.configdialog.ExtPage.save_all_changed_extensions",
+   "library": "idlelib"
+  },
+  "اختبر_2": {
+   "target": "idlelib.testing",
+   "library": "idlelib"
+  },
+  "اختر_اختيار": {
+   "target": "field.omit",
+   "library": "dataclasses"
+  },
+  "اختر_اسم": {
+   "target": "__name__",
+   "library": "dataclasses"
+  },
+  "اختر_النوع": {
+   "target": "type",
+   "library": "dataclasses"
+  },
+  "اختر_تجزئة": {
+   "target": "field.hash",
+   "library": "dataclasses"
+  },
+  "اختر_تمثيل": {
+   "target": "field.repr",
+   "library": "dataclasses"
+  },
+  "اختر_عشوائي": {
+   "target": "secrets.choice",
+   "library": "secrets"
+  },
+  "اختر_فئة": {
+   "target": "type",
+   "library": "dataclasses"
+  },
+  "اختر_مفتاح": {
+   "target": "field.kw_only",
+   "library": "dataclasses"
+  },
+  "اختر_مقارنة": {
+   "target": "field.compare",
+   "library": "dataclasses"
+  },
+  "اختر_ملف": {
+   "target": "__file__",
+   "library": "dataclasses"
+  },
+  "اختر_وثيقة": {
+   "target": "__doc__",
+   "library": "dataclasses"
+  },
+  "اختر_وحدة": {
+   "target": "__module__",
+   "library": "dataclasses"
+  },
+  "اختصار_نص": {
+   "target": "textwrap.shorten",
+   "library": "textwrap"
+  },
+  "اختصر_دالة": {
+   "target": "functools.reduce",
+   "library": "functools"
+  },
+  "اختياري": {
+   "target": "?",
+   "library": "argparse"
+  },
+  "ادمج": {
+   "target": "joinpath",
+   "library": "pathlib"
+  },
+  "اربط_ناجح": {
+   "target": "idlelib.config_key.GetKeysFrame.bind_ok",
+   "library": "idlelib"
+  },
+  "ارتباط": {
+   "target": "statistics.correlation",
+   "library": "statistics"
+  },
+  "اس_عشري": {
+   "target": "_apl_decimal_pow",
+   "library": "decimal"
+  },
+  "استبدال": {
+   "target": "dataclasses.replace",
+   "library": "dataclasses"
+  },
+  "استبدال_حقل": {
+   "target": "dataclasses.replace",
+   "library": "dataclasses"
+  },
+  "استبدل": {
+   "target": "re.sub",
+   "library": "re"
+  },
+  "استبدل_عدد": {
+   "target": "re.subn",
+   "library": "re"
+  },
+  "استبدل_له": {
+   "target": "replace",
+   "library": "pathlib"
+  },
+  "استثناء_2": {
+   "target": "idlelib.debugger.EXCEPTION",
+   "library": "idlelib"
+  },
+  "استثناء_تزامن": {
+   "target": "Exception",
+   "library": "asyncio"
+  },
+  "استثناء_تسجيل": {
+   "target": "logging.exception",
+   "library": "logging"
+  },
+  "استثناء_سجل": {
+   "target": "logging.exception",
+   "library": "logging"
+  },
+  "استثناء_مستقبل": {
+   "target": "future.exception",
+   "library": "asyncio"
+  },
+  "استثناء_مهمة": {
+   "target": "task.exception",
+   "library": "asyncio"
+  },
+  "استخدام_كامل": {
+   "target": "parser.format_usage",
+   "library": "argparse"
+  },
+  "استخدم_بعد_التحليل": {
+   "target": "parser.exit",
+   "library": "argparse"
+  },
+  "استخرج_أول": {
+   "target": "_apl_re.first",
+   "library": "re"
+  },
+  "اسم": {
+   "target": "name",
+   "library": "threading"
+  },
+  "اسم_العنصر": {
+   "target": "tag",
+   "library": "xml"
+  },
+  "اسم_المستخدم_الحالي": {
+   "target": "getpass.getuser",
+   "library": "getpass"
+  },
+  "اسم_المسجل": {
+   "target": "name",
+   "library": "logging"
+  },
+  "اسم_حجة": {
+   "target": "name",
+   "library": "argparse"
+  },
+  "اسم_حقل": {
+   "target": "field.name",
+   "library": "dataclasses"
+  },
+  "اسم_مجلد": {
+   "target": "os.path.dirname",
+   "library": "os"
+  },
+  "اسم_ملف": {
+   "target": "os.path.basename",
+   "library": "os"
+  },
+  "اسم_مهمة": {
+   "target": "task.get_name",
+   "library": "asyncio"
+  },
+  "اسم_وسائط": {
+   "target": "parser.prog",
+   "library": "argparse"
+  },
+  "اشتق_مفتاح": {
+   "target": "hashlib.pbkdf2_hmac",
+   "library": "hashlib"
+  },
+  "اضرب_عشري": {
+   "target": "_apl_decimal_mul",
+   "library": "decimal"
+  },
+  "اطبع_إكس_إم_إل": {
+   "target": "_apl_xml_dump",
+   "library": "xml"
+  },
+  "اطبع_استخدام": {
+   "target": "parser.print_usage",
+   "library": "argparse"
+  },
+  "اطبع_مساعدة": {
+   "target": "parser.print_help",
+   "library": "argparse"
+  },
+  "اطرح_عشري": {
+   "target": "_apl_decimal_sub",
+   "library": "decimal"
+  },
+  "اعد_تسمية": {
+   "target": "os.rename",
+   "library": "os"
+  },
+  "اعرض_مكدس_إطار": {
+   "target": "idlelib.debugger.StackViewer.show_stack_frame",
+   "library": "idlelib"
+  },
+  "اعرض_نافذة": {
+   "target": "idlelib.autocomplete_w.AutoCompleteWindow.show_window",
+   "library": "idlelib"
+  },
+  "اعمل_رد_النداء": {
+   "target": "idlelib.configdialog.VarTrace.make_callback",
+   "library": "idlelib"
+  },
+  "افتح_اتصال": {
+   "target": "asyncio.open_connection",
+   "library": "asyncio"
+  },
+  "افتح_قاعدة": {
+   "target": "sqlite3.connect",
+   "library": "sqlite3"
+  },
+  "افتح_له": {
+   "target": "open",
+   "library": "pathlib"
+  },
+  "افتح_نداء_تلميح": {
+   "target": "idlelib.calltip.Calltip.open_calltip",
+   "library": "idlelib"
+  },
+  "افتراضي": {
+   "target": "default",
+   "library": "argparse"
+  },
+  "افتراضي_إعدادات": {
+   "target": "config.defaults",
+   "library": "configparser"
+  },
+  "اقتباس": {
+   "target": "quotechar",
+   "library": "csv"
+  },
+  "اقتباس_نمط": {
+   "target": "quoting",
+   "library": "csv"
+  },
+  "اقتطاع": {
+   "target": "math.trunc",
+   "library": "math"
+  },
+  "اقتل": {
+   "target": "process.kill",
+   "library": "subprocess"
+  },
+  "اقتل_عملية": {
+   "target": "process.kill",
+   "library": "asyncio"
+  },
+  "اقرأ_csv": {
+   "target": "csv.reader",
+   "library": "csv"
+  },
+  "اقرأ_إعداد": {
+   "target": "config.read",
+   "library": "configparser"
+  },
+  "اقرأ_إكس_إم_إل": {
+   "target": "_apl_xml_parse",
+   "library": "xml"
+  },
+  "اقرأ_إكس_إم_إل_آمن": {
+   "target": "_apl_xml_safe_parse",
+   "library": "xml"
+  },
+  "اقرأ_اتصال": {
+   "target": "reader.read",
+   "library": "asyncio"
+  },
+  "اقرأ_الأحداث": {
+   "target": "read_events",
+   "library": "xml"
+  },
+  "اقرأ_جسون": {
+   "target": "json.loads",
+   "library": "json"
+  },
+  "اقرأ_خاصية": {
+   "target": "_apl_xml_get",
+   "library": "xml"
+  },
+  "اقرأ_سطر": {
+   "target": "reader.readline",
+   "library": "asyncio"
+  },
+  "اقرأ_سلسلة": {
+   "target": "config.read_string",
+   "library": "configparser"
+  },
+  "اقرأ_قاموس": {
+   "target": "csv.DictReader",
+   "library": "csv"
+  },
+  "اقرأ_قاموس_إعدادات": {
+   "target": "config.read_dict",
+   "library": "configparser"
+  },
+  "اقرأ_كل": {
+   "target": "reader.readexactly",
+   "library": "asyncio"
+  },
+  "اقرأ_له": {
+   "target": "read_text",
+   "library": "pathlib"
+  },
+  "اقرأ_ملف": {
+   "target": "config.read_file",
+   "library": "configparser"
+  },
+  "اقرأ_ملف_csv": {
+   "target": "open",
+   "library": "csv"
+  },
+  "اقرأ_ملف_جسون": {
+   "target": "_apl_json_load_file",
+   "library": "json"
+  },
+  "اقرأ_نص_شجرة": {
+   "target": "findtext",
+   "library": "xml"
+  },
+  "اقرب_أرض": {
+   "target": "decimal.ROUND_FLOOR",
+   "library": "decimal"
+  },
+  "اقرب_سقف": {
+   "target": "decimal.ROUND_CEILING",
+   "library": "decimal"
+  },
+  "اقرب_لأسفل": {
+   "target": "decimal.ROUND_DOWN",
+   "library": "decimal"
+  },
+  "اقرب_لأعلى": {
+   "target": "decimal.ROUND_UP",
+   "library": "decimal"
+  },
+  "اقرب_منتصف": {
+   "target": "decimal.ROUND_HALF_UP",
+   "library": "decimal"
+  },
+  "اقسم_باقي_عشري": {
+   "target": "_apl_decimal_mod",
+   "library": "decimal"
+  },
+  "اقسم_عشري": {
+   "target": "_apl_decimal_div",
+   "library": "decimal"
+  },
+  "اكتب_csv": {
+   "target": "csv.writer",
+   "library": "csv"
+  },
+  "اكتب_إعداد": {
+   "target": "config.write",
+   "library": "configparser"
+  },
+  "اكتب_اتصال": {
+   "target": "writer.write",
+   "library": "asyncio"
+  },
+  "اكتب_الشجرة": {
+   "target": "write",
+   "library": "xml"
+  },
+  "اكتب_جسون": {
+   "target": "json.dumps",
+   "library": "json"
+  },
+  "اكتب_قاموس": {
+   "target": "csv.DictWriter",
+   "library": "csv"
+  },
+  "اكتب_لعملية": {
+   "target": "process.stdin.write",
+   "library": "asyncio"
+  },
+  "اكتب_له": {
+   "target": "write_text",
+   "library": "pathlib"
+  },
+  "اكتب_مجرى": {
+   "target": "writer.write",
+   "library": "asyncio"
+  },
+  "اكتب_ملف": {
+   "target": "config.write",
+   "library": "configparser"
+  },
+  "اكتب_ملف_csv": {
+   "target": "open",
+   "library": "csv"
+  },
+  "اكتب_ملف_جسون": {
+   "target": "_apl_json_dump_file",
+   "library": "json"
+  },
+  "اكتمال": {
+   "target": "idlelib.autocomplete_w.AutoCompleteWindow.complete",
+   "library": "idlelib"
+  },
+  "الآن": {
+   "target": "datetime.datetime.now",
+   "library": "time"
+  },
+  "الأقسام": {
+   "target": "config.sections",
+   "library": "configparser"
+  },
+  "الإجراء": {
+   "target": "action",
+   "library": "argparse"
+  },
+  "الافتراضي": {
+   "target": "configparser.DEFAULTSECT",
+   "library": "configparser"
+  },
+  "الالتفاف_نص": {
+   "target": "textwrap.fill",
+   "library": "textwrap"
+  },
+  "التاريخ_إلى_نص": {
+   "target": "datetime.date.isoformat",
+   "library": "datetime"
+  },
+  "التاريخ_الآن": {
+   "target": "datetime.datetime.now",
+   "library": "datetime"
+  },
+  "التاريخ_اليوم": {
+   "target": "datetime.date.today",
+   "library": "datetime"
+  },
+  "التاريخ_من_رقم": {
+   "target": "datetime.date.fromordinal",
+   "library": "datetime"
+  },
+  "التالي": {
+   "target": "math.nextafter",
+   "library": "math"
+  },
+  "التفاف_إطار": {
+   "target": "idlelib.debugger_r.wrap_frame",
+   "library": "idlelib"
+  },
+  "التفاف_سطر": {
+   "target": "textwrap.wrap",
+   "library": "textwrap"
+  },
+  "التفاف_معلومة": {
+   "target": "idlelib.debugger_r.wrap_info",
+   "library": "idlelib"
+  },
+  "التفاف_نص": {
+   "target": "textwrap.fill",
+   "library": "textwrap"
+  },
+  "الحجم_البشري": {
+   "target": "shutil.disk_usage",
+   "library": "shutil"
+  },
+  "الخيارات": {
+   "target": "config.options",
+   "library": "configparser"
+  },
+  "السماح_الاختصارات": {
+   "target": "parser.allow_abbrev",
+   "library": "argparse"
+  },
+  "الكل": {
+   "target": "*",
+   "library": "argparse"
+  },
+  "المسار_الحالي": {
+   "target": "pathlib.Path.cwd",
+   "library": "pathlib"
+  },
+  "المسار_المنزل": {
+   "target": "pathlib.Path.home",
+   "library": "pathlib"
+  },
+  "الوقت_عالمي_الآن": {
+   "target": "datetime.datetime.utcnow",
+   "library": "datetime"
+  },
+  "اليوم": {
+   "target": "datetime.date.today",
+   "library": "time"
+  },
+  "امتداد": {
+   "target": "os.path.splitext",
+   "library": "os"
+  },
+  "امتداد_صفحة": {
+   "target": "idlelib.configdialog.ExtPage",
+   "library": "idlelib"
+  },
+  "امتداد_محدد": {
+   "target": "idlelib.configdialog.ExtPage.extension_selected",
+   "library": "idlelib"
+  },
+  "امتلك": {
+   "target": "lock.acquire",
+   "library": "asyncio"
+  },
+  "امتلك_إشارة": {
+   "target": "semaphore.acquire",
+   "library": "asyncio"
+  },
+  "امتلك_خيوط": {
+   "target": "acquire",
+   "library": "threading"
+  },
+  "امسح_حدث": {
+   "target": "event.clear",
+   "library": "asyncio"
+  },
+  "امسح_حدث_خيوط": {
+   "target": "clear",
+   "library": "threading"
+  },
+  "انتظر": {
+   "target": "asyncio.wait",
+   "library": "asyncio"
+  },
+  "انتظر_أي": {
+   "target": "asyncio.wait_for",
+   "library": "asyncio"
+  },
+  "انتظر_إغلاق": {
+   "target": "writer.wait_closed",
+   "library": "asyncio"
+  },
+  "انتظر_إنهاء": {
+   "target": "process.wait",
+   "library": "subprocess"
+  },
+  "انتظر_حدث": {
+   "target": "event.wait",
+   "library": "asyncio"
+  },
+  "انتظر_حدث_خيوط": {
+   "target": "wait",
+   "library": "threading"
+  },
+  "انتظر_خادم": {
+   "target": "server.serve_forever",
+   "library": "asyncio"
+  },
+  "انتظر_خيوط": {
+   "target": "join",
+   "library": "threading"
+  },
+  "انتظر_شرط": {
+   "target": "condition.wait",
+   "library": "asyncio"
+  },
+  "انتظر_عملية": {
+   "target": "process.wait",
+   "library": "asyncio"
+  },
+  "انتهت_عملية": {
+   "target": "process.returncode",
+   "library": "asyncio"
+  },
+  "انتهى": {
+   "target": "process.poll",
+   "library": "subprocess"
+  },
+  "انحراف_معياري": {
+   "target": "statistics.stdev",
+   "library": "statistics"
+  },
+  "انحراف_معياري_مجتمع": {
+   "target": "statistics.pstdev",
+   "library": "statistics"
+  },
+  "انسخ_البيانات": {
+   "target": "shutil.copyfileobj",
+   "library": "shutil"
+  },
+  "انسخ_العنصر": {
+   "target": "_apl_xml_copy",
+   "library": "xml"
+  },
+  "انسخ_شجرة": {
+   "target": "shutil.copytree",
+   "library": "shutil"
+  },
+  "انسخ_ملف": {
+   "target": "shutil.copy",
+   "library": "shutil"
+  },
+  "انسخ_ملف_كامل": {
+   "target": "shutil.copy2",
+   "library": "shutil"
+  },
+  "انشئ_مجلد": {
+   "target": "os.mkdir",
+   "library": "os"
+  },
+  "انشئ_مجلدات": {
+   "target": "os.makedirs",
+   "library": "os"
+  },
+  "انضم_طابور": {
+   "target": "queue.join",
+   "library": "asyncio"
+  },
+  "انقل_ملف": {
+   "target": "shutil.move",
+   "library": "shutil"
+  },
+  "بادئة_تعليق": {
+   "target": "config._comment_prefixes",
+   "library": "configparser"
+  },
+  "بادئة_حجة": {
+   "target": "parser.prefix_chars",
+   "library": "argparse"
+  },
+  "باقي": {
+   "target": "math.remainder",
+   "library": "math"
+  },
+  "باقي_قسمة": {
+   "target": "math.fmod",
+   "library": "math"
+  },
+  "بانتظار_الكل": {
+   "target": "_apl_operator_all",
+   "library": "operator"
+  },
+  "باني_الشجرة": {
+   "target": "_apl_xml_treebuilder",
+   "library": "xml"
+  },
+  "بحث_شامل": {
+   "target": "re.findall",
+   "library": "re"
+  },
+  "بحث_كامل": {
+   "target": "re.fullmatch",
+   "library": "re"
+  },
+  "بحث_مكرر": {
+   "target": "re.finditer",
+   "library": "re"
+  },
+  "بحث_نمطي": {
+   "target": "re.search",
+   "library": "re"
+  },
+  "بدقة_عشري": {
+   "target": "_apl_decimal_fma",
+   "library": "decimal"
+  },
+  "بديل_كائن_شجرة_عنصر": {
+   "target": "idlelib.debugobj_r.StubObjectTreeItem",
+   "library": "idlelib"
+  },
+  "بذرة": {
+   "target": "random.seed",
+   "library": "random"
+  },
+  "برنامج_مجموعة_اسم_إلى_وسم": {
+   "target": "idlelib.colorizer.prog_group_name_to_tag",
+   "library": "idlelib"
+  },
+  "بسط_كسر": {
+   "target": "numerator",
+   "library": "fractions"
+  },
+  "بعيد_كائن_شجرة_عنصر": {
+   "target": "idlelib.debugobj_r.remote_object_tree_item",
+   "library": "idlelib"
+  },
+  "بلا_2": {
+   "target": "idlelib.debugger.NO",
+   "library": "idlelib"
+  },
+  "بلا_افتراضي_جذر_2": {
+   "target": "idlelib.debugger.NoDefaultRoot",
+   "library": "idlelib"
+  },
+  "بناء_الرابط": {
+   "target": "urllib.parse.urlencode",
+   "library": "urllib"
+  },
+  "بناء_مفتاح_نص": {
+   "target": "idlelib.config_key.GetKeysFrame.build_key_string",
+   "library": "idlelib"
+  },
+  "بيانات_إضافية": {
+   "target": "extra",
+   "library": "logging"
+  },
+  "بيانات_وصفية": {
+   "target": "field.metadata",
+   "library": "dataclasses"
+  },
+  "تأكد": {
+   "target": "commit",
+   "library": "sqlite3"
+  },
+  "تأكد_طابور": {
+   "target": "queue.task_done",
+   "library": "asyncio"
+  },
+  "تأكيد": {
+   "target": "assertTrue",
+   "library": "unittest"
+  },
+  "تاريخ": {
+   "target": "datetime.date",
+   "library": "time"
+  },
+  "تاريخ_ووقت": {
+   "target": "datetime.datetime",
+   "library": "time"
+  },
+  "تان": {
+   "target": "math.tau",
+   "library": "math"
+  },
+  "تباديل": {
+   "target": "math.perm",
+   "library": "math"
+  },
+  "تباديل_مع_إرجاع": {
+   "target": "itertools.product",
+   "library": "itertools"
+  },
+  "تباين": {
+   "target": "statistics.variance",
+   "library": "statistics"
+  },
+  "تباين_مجتمع": {
+   "target": "statistics.pvariance",
+   "library": "statistics"
+  },
+  "تتبع_الخطأ_جدول": {
+   "target": "idlelib.debugger_r.tracebacktable",
+   "library": "idlelib"
+  },
+  "تجد": {
+   "target": "_apl_xml_find",
+   "library": "xml"
+  },
+  "تجد_الكل": {
+   "target": "_apl_xml_findall",
+   "library": "xml"
+  },
+  "تجد_نص": {
+   "target": "_apl_xml_findtext",
+   "library": "xml"
+  },
+  "تجزئة_md5": {
+   "target": "hashlib.md5",
+   "library": "hashlib"
+  },
+  "تجزئة_sha1": {
+   "target": "hashlib.sha1",
+   "library": "hashlib"
+  },
+  "تجزئة_sha256": {
+   "target": "hashlib.sha256",
+   "library": "hashlib"
+  },
+  "تجزئة_sha512": {
+   "target": "hashlib.sha512",
+   "library": "hashlib"
+  },
+  "تجميع": {
+   "target": "itertools.chain",
+   "library": "itertools"
+  },
+  "تجميع_من_قوائم": {
+   "target": "itertools.chain.from_iterable",
+   "library": "itertools"
+  },
+  "تحديث_نداء_تلميح_حدث": {
+   "target": "idlelib.calltip.Calltip.refresh_calltip_event",
+   "library": "idlelib"
+  },
+  "تحذف": {
+   "target": "_apl_xml_remove",
+   "library": "xml"
+  },
+  "تحذير": {
+   "target": "logging.warning",
+   "library": "logging"
+  },
+  "تحذيرات_مرة": {
+   "target": "logging.captureWarnings",
+   "library": "logging"
+  },
+  "تحرير_مفاتيح": {
+   "target": "idlelib.config_key.EDIT_KEYS",
+   "library": "idlelib"
+  },
+  "تحقق_أوامر": {
+   "target": "subprocess.check_call",
+   "library": "subprocess"
+  },
+  "تحقق_من_القيمة": {
+   "target": "_apl_enum_has_value",
+   "library": "enum"
+  },
+  "تحقق_من_عنصر": {
+   "target": "_apl_xml_check",
+   "library": "xml"
+  },
+  "تحقق_نمط": {
+   "target": "_apl_re.test",
+   "library": "re"
+  },
+  "تحليل_استعلام": {
+   "target": "urllib.parse.parse_qs",
+   "library": "urllib"
+  },
+  "تحليل_الرابط": {
+   "target": "urllib.parse.urlparse",
+   "library": "urllib"
+  },
+  "تحليل_وقت": {
+   "target": "time.strptime",
+   "library": "time"
+  },
+  "تحويل_لصف": {
+   "target": "dataclasses.astuple",
+   "library": "dataclasses"
+  },
+  "تحويل_لقاموس": {
+   "target": "dataclasses.asdict",
+   "library": "dataclasses"
+  },
+  "تخطى": {
+   "target": "unittest.skip",
+   "library": "unittest"
+  },
+  "تخطى_إذا": {
+   "target": "unittest.skipIf",
+   "library": "unittest"
+  },
+  "تخطى_ما_لم": {
+   "target": "unittest.skipUnless",
+   "library": "unittest"
+  },
+  "تخطي_مسافات": {
+   "target": "skipinitialspace",
+   "library": "csv"
+  },
+  "تخطيط": {
+   "target": "idlelib.configdialog.Style.layout",
+   "library": "idlelib"
+  },
+  "تراجع": {
+   "target": "rollback",
+   "library": "sqlite3"
+  },
+  "تراكم": {
+   "target": "itertools.accumulate",
+   "library": "itertools"
+  },
+  "ترجم_مفتاح": {
+   "target": "idlelib.config_key.translate_key",
+   "library": "idlelib"
+  },
+  "ترقيم_مفاتيح": {
+   "target": "idlelib.config_key.PUNCTUATION_KEYS",
+   "library": "idlelib"
+  },
+  "ترميز_آمن_للروابط": {
+   "target": "base64.urlsafe_b64encode",
+   "library": "base64"
+  },
+  "ترميز_أساس_32": {
+   "target": "base64.b32encode",
+   "library": "base64"
+  },
+  "ترميز_أسطر": {
+   "target": "base64.encodebytes",
+   "library": "base64"
+  },
+  "ترميز_الرابط": {
+   "target": "urllib.parse.quote",
+   "library": "urllib"
+  },
+  "ترميز_سداسي": {
+   "target": "base64.b16encode",
+   "library": "base64"
+  },
+  "ترميز_قاعد64": {
+   "target": "base64.b64encode",
+   "library": "base64"
+  },
+  "تسجيل": {
+   "target": "logging.log",
+   "library": "logging"
+  },
+  "تسطير_2": {
+   "target": "idlelib.debugger.UNDERLINE",
+   "library": "idlelib"
+  },
+  "تسلسل_شجرة_عنصر": {
+   "target": "idlelib.debugobj.SequenceTreeItem",
+   "library": "idlelib"
+  },
+  "تسلسل_شجرة_عنصر_مفاتيح": {
+   "target": "idlelib.debugobj.SequenceTreeItem.keys",
+   "library": "idlelib"
+  },
+  "تسمية_2": {
+   "target": "idlelib.debugger.Label",
+   "library": "idlelib"
+  },
+  "تسمية_إطار_2": {
+   "target": "idlelib.debugger.LabelFrame",
+   "library": "idlelib"
+  },
+  "تشغيل_2": {
+   "target": "idlelib.debugger.ON",
+   "library": "idlelib"
+  },
+  "تشغيل_جديد_لون_عيّن": {
+   "target": "idlelib.configdialog.HighPage.on_new_color_set",
+   "library": "idlelib"
+  },
+  "تشغيل_خط_قائمة_اختر": {
+   "target": "idlelib.configdialog.FontPage.on_fontlist_select",
+   "library": "idlelib"
+  },
+  "تصحيح": {
+   "target": "logging.debug",
+   "library": "logging"
+  },
+  "تصحيح_اختبار": {
+   "target": "unittest.mock.patch",
+   "library": "unittest"
+  },
+  "تصفّح_2": {
+   "target": "idlelib.debugger.BROWSE",
+   "library": "idlelib"
+  },
+  "تصفّح_ملف": {
+   "target": "idlelib.configdialog.HelpSource.browse_file",
+   "library": "idlelib"
+  },
+  "تضيف": {
+   "target": "_apl_xml_append",
+   "library": "xml"
+  },
+  "تعداد": {
+   "target": "enum.Enum",
+   "library": "dataclasses"
+  },
+  "تعليق_باني": {
+   "target": "comment",
+   "library": "xml"
+  },
+  "تعليمات_باني": {
+   "target": "pi",
+   "library": "xml"
+  },
+  "تعيين_حالة": {
+   "target": "random.setstate",
+   "library": "random"
+  },
+  "تغليف_دالة": {
+   "target": "functools.wraps",
+   "library": "functools"
+  },
+  "تفرغ": {
+   "target": "_apl_xml_clear",
+   "library": "xml"
+  },
+  "تفكيك": {
+   "target": "math.frexp",
+   "library": "math"
+  },
+  "تقريبا": {
+   "target": "assertAlmostEqual",
+   "library": "unittest"
+  },
+  "تكرار_لا_نهائي": {
+   "target": "itertools.cycle",
+   "library": "itertools"
+  },
+  "تكوين_افتراضي": {
+   "target": "configparser.DEFAULTSECT",
+   "library": "configparser"
+  },
+  "تكوين_تسجيل": {
+   "target": "logging.basicConfig",
+   "library": "logging"
+  },
+  "تلقائي_اكتمال": {
+   "target": "idlelib.autocomplete.AutoComplete",
+   "library": "idlelib"
+  },
+  "تلقائي_اكتمال_أعد_التحميل": {
+   "target": "idlelib.autocomplete.AutoComplete.reload",
+   "library": "idlelib"
+  },
+  "تلقائي_اكتمال_إجبار_افتح_إكمال_حدث": {
+   "target": "idlelib.autocomplete.AutoComplete.force_open_completions_event",
+   "library": "idlelib"
+  },
+  "تلقائي_اكتمال_إكمال_تلقائي_حدث": {
+   "target": "idlelib.autocomplete.AutoComplete.autocomplete_event",
+   "library": "idlelib"
+  },
+  "تلقائي_اكتمال_اجلب_إكمال": {
+   "target": "idlelib.autocomplete.AutoComplete.fetch_completions",
+   "library": "idlelib"
+  },
+  "تلقائي_اكتمال_احصل_كيان": {
+   "target": "idlelib.autocomplete.AutoComplete.get_entity",
+   "library": "idlelib"
+  },
+  "تلقائي_اكتمال_افتح_إكمال": {
+   "target": "idlelib.autocomplete.AutoComplete.open_completions",
+   "library": "idlelib"
+  },
+  "تلقائي_اكتمال_محاولة_افتح_إكمال_حدث": {
+   "target": "idlelib.autocomplete.AutoComplete.try_open_completions_event",
+   "library": "idlelib"
+  },
+  "تلقائي_اكتمال_منبثق_انتظر": {
+   "target": "idlelib.autocomplete.AutoComplete.popupwait",
+   "library": "idlelib"
+  },
+  "تلقائي_اكتمال_نافذة": {
+   "target": "idlelib.autocomplete_w.AutoCompleteWindow",
+   "library": "idlelib"
+  },
+  "تلقائي_اكتمال_نافذة_أخف_حدث": {
+   "target": "idlelib.autocomplete_w.AutoCompleteWindow.hide_event",
+   "library": "idlelib"
+  },
+  "تلقائي_اكتمال_نافذة_مزدوج_نقرة_حدث": {
+   "target": "idlelib.autocomplete_w.AutoCompleteWindow.doubleclick_event",
+   "library": "idlelib"
+  },
+  "تلقائي_اكتمال_نافذة_هو_نشط": {
+   "target": "idlelib.autocomplete_w.AutoCompleteWindow.is_active",
+   "library": "idlelib"
+  },
+  "تلقائي_بيانات": {
+   "target": "enum.auto",
+   "library": "dataclasses"
+  },
+  "تلقائي_توسيع": {
+   "target": "idlelib.autoexpand.AutoExpand",
+   "library": "idlelib"
+  },
+  "تلقائي_توسيع_كلمة_أحرف": {
+   "target": "idlelib.autoexpand.AutoExpand.wordchars",
+   "library": "idlelib"
+  },
+  "تلميح": {
+   "target": "help",
+   "library": "argparse"
+  },
+  "تلميح_استخدام": {
+   "target": "parser.usage",
+   "library": "argparse"
+  },
+  "تلميح_قاعدة": {
+   "target": "idlelib.calltip_w.TooltipBase",
+   "library": "idlelib"
+  },
+  "تلميح_قاعدة_أخف_تلميح": {
+   "target": "idlelib.calltip_w.TooltipBase.hidetip",
+   "library": "idlelib"
+  },
+  "تلميح_قاعدة_احصل_موضع": {
+   "target": "idlelib.calltip_w.TooltipBase.get_position",
+   "library": "idlelib"
+  },
+  "تلميح_قاعدة_اعرض_تلميح": {
+   "target": "idlelib.calltip_w.TooltipBase.showtip",
+   "library": "idlelib"
+  },
+  "تلميح_قاعدة_اعرض_محتويات": {
+   "target": "idlelib.calltip_w.TooltipBase.showcontents",
+   "library": "idlelib"
+  },
+  "تلميح_قاعدة_موضع_نافذة": {
+   "target": "idlelib.calltip_w.TooltipBase.position_window",
+   "library": "idlelib"
+  },
+  "تم_إنهاء": {
+   "target": "process.poll",
+   "library": "subprocess"
+  },
+  "تنسخ": {
+   "target": "_apl_xml_copy",
+   "library": "xml"
+  },
+  "تنسيق_فقرة": {
+   "target": "idlelib.configdialog.FormatParagraph",
+   "library": "idlelib"
+  },
+  "تنسيق_فقرة_أعد_التحميل": {
+   "target": "idlelib.configdialog.FormatParagraph.reload",
+   "library": "idlelib"
+  },
+  "تنسيق_فقرة_أقصى_عرض": {
+   "target": "idlelib.configdialog.FormatParagraph.max_width",
+   "library": "idlelib"
+  },
+  "تنسيق_فقرة_إغلاق": {
+   "target": "idlelib.configdialog.FormatParagraph.close",
+   "library": "idlelib"
+  },
+  "تنسيق_فقرة_حدث": {
+   "target": "idlelib.configdialog.FormatParagraph.format_paragraph_event",
+   "library": "idlelib"
+  },
+  "تنسيق_وقت": {
+   "target": "time.strftime",
+   "library": "time"
+  },
+  "تنظيف": {
+   "target": "logging.shutdown",
+   "library": "logging"
+  },
+  "تهيئة": {
+   "target": "field.init",
+   "library": "dataclasses"
+  },
+  "تهيئة_بعد": {
+   "target": "__post_init__",
+   "library": "dataclasses"
+  },
+  "تواصل_عملية": {
+   "target": "process.communicate",
+   "library": "asyncio"
+  },
+  "توافيق": {
+   "target": "math.comb",
+   "library": "math"
+  },
+  "توافيق_مع_إرجاع": {
+   "target": "itertools.combinations_with_replacement",
+   "library": "itertools"
+  },
+  "توسيع_كلمة_حدث": {
+   "target": "idlelib.autoexpand.AutoExpand.expand_word_event",
+   "library": "idlelib"
+  },
+  "تي_كي_2": {
+   "target": "idlelib.debugger.Tk",
+   "library": "idlelib"
+  },
+  "تي_كي_أدنى_حجم_2": {
+   "target": "idlelib.debugger.Tk.minsize",
+   "library": "idlelib"
+  },
+  "تي_كي_أقصى_حجم_2": {
+   "target": "idlelib.debugger.Tk.maxsize",
+   "library": "idlelib"
+  },
+  "تي_كي_أمر_2": {
+   "target": "idlelib.debugger.Tk.command",
+   "library": "idlelib"
+  },
+  "تي_كي_أيقونة_اسم_2": {
+   "target": "idlelib.debugger.Tk.iconname",
+   "library": "idlelib"
+  },
+  "تي_كي_أيقونة_صورة_2": {
+   "target": "idlelib.debugger.Tk.iconphoto",
+   "library": "idlelib"
+  },
+  "تي_كي_أيقونة_قناع_2": {
+   "target": "idlelib.debugger.Tk.iconmask",
+   "library": "idlelib"
+  },
+  "تي_كي_أيقونة_موضع_2": {
+   "target": "idlelib.debugger.Tk.iconposition",
+   "library": "idlelib"
+  },
+  "تي_كي_أيقونة_نافذة_2": {
+   "target": "idlelib.debugger.Tk.iconwindow",
+   "library": "idlelib"
+  },
+  "تي_كي_إدارة_2": {
+   "target": "idlelib.debugger.Tk.manage",
+   "library": "idlelib"
+  },
+  "تي_كي_إصدار": {
+   "target": "idlelib.autocomplete_w.TkVersion",
+   "library": "idlelib"
+  },
+  "تي_كي_إصدار_2": {
+   "target": "idlelib.debugger.TkVersion",
+   "library": "idlelib"
+  },
+  "تي_كي_إطار_2": {
+   "target": "idlelib.debugger.Tk.frame",
+   "library": "idlelib"
+  },
+  "تي_كي_بؤرة_نموذج_2": {
+   "target": "idlelib.debugger.Tk.focusmodel",
+   "library": "idlelib"
+  },
+  "تي_كي_بروتوكول_2": {
+   "target": "idlelib.debugger.Tk.protocol",
+   "library": "idlelib"
+  },
+  "تي_كي_تجاوز_إعادة_توجيه_2": {
+   "target": "idlelib.debugger.Tk.overrideredirect",
+   "library": "idlelib"
+  },
+  "تي_كي_تدمير_2": {
+   "target": "idlelib.debugger.Tk.destroy",
+   "library": "idlelib"
+  },
+  "تي_كي_حالة_2": {
+   "target": "idlelib.debugger.Tk.state",
+   "library": "idlelib"
+  },
+  "تي_كي_حجم_من_2": {
+   "target": "idlelib.debugger.Tk.sizefrom",
+   "library": "idlelib"
+  },
+  "تي_كي_حمّل_تي_كي_2": {
+   "target": "idlelib.debugger.Tk.loadtk",
+   "library": "idlelib"
+  },
+  "تي_كي_سمات_2": {
+   "target": "idlelib.debugger.Tk.attributes",
+   "library": "idlelib"
+  },
+  "تي_كي_شبكة_2": {
+   "target": "idlelib.debugger.Tk.grid",
+   "library": "idlelib"
+  },
+  "تي_كي_عميل_2": {
+   "target": "idlelib.debugger.Tk.client",
+   "library": "idlelib"
+  },
+  "تي_كي_عنوان_2": {
+   "target": "idlelib.debugger.Tk.title",
+   "library": "idlelib"
+  },
+  "تي_كي_قراءة_ملف_شخصي_2": {
+   "target": "idlelib.debugger.Tk.readprofile",
+   "library": "idlelib"
+  },
+  "تي_كي_مجموعة_2": {
+   "target": "idlelib.debugger.Tk.group",
+   "library": "idlelib"
+  },
+  "تي_كي_موضع_من_2": {
+   "target": "idlelib.debugger.Tk.positionfrom",
+   "library": "idlelib"
+  },
+  "تي_كي_هندسة_2": {
+   "target": "idlelib.debugger.Tk.geometry",
+   "library": "idlelib"
+  },
+  "ثابت": {
+   "target": "const",
+   "library": "argparse"
+  },
+  "ثانية_الآن": {
+   "target": "datetime.datetime.now().second",
+   "library": "time"
+  },
+  "ثريد": {
+   "target": "threading.Thread",
+   "library": "threading"
+  },
+  "ثريد_حالي": {
+   "target": "threading.current_thread",
+   "library": "threading"
+  },
+  "ثنائي_إلى_نص": {
+   "target": "_apl_bytes_to_text",
+   "library": "base64"
+  },
+  "جالب_عنصر": {
+   "target": "operator.itemgetter",
+   "library": "operator"
+  },
+  "جاما": {
+   "target": "math.gamma",
+   "library": "math"
+  },
+  "جب": {
+   "target": "math.sin",
+   "library": "math"
+  },
+  "جب_زائدي": {
+   "target": "math.sinh",
+   "library": "math"
+  },
+  "جتا": {
+   "target": "math.cos",
+   "library": "math"
+  },
+  "جتا_زائدي": {
+   "target": "math.cosh",
+   "library": "math"
+  },
+  "جداء": {
+   "target": "math.prod",
+   "library": "math"
+  },
+  "جذر": {
+   "target": "math.sqrt",
+   "library": "math"
+  },
+  "جذر_الشجرة": {
+   "target": "getroot",
+   "library": "xml"
+  },
+  "جذر_تسجيل": {
+   "target": "logging.getLogger",
+   "library": "logging"
+  },
+  "جذر_صحيح": {
+   "target": "math.isqrt",
+   "library": "math"
+  },
+  "جذر_عشري": {
+   "target": "_apl_decimal_sqrt",
+   "library": "decimal"
+  },
+  "جرافليب_توبولوجيكال_سورتير": {
+   "target": "graphlib.TopologicalSorter",
+   "library": "graphlib"
+  },
+  "جرافليب_توبولوجيكال_سورتير_أضف": {
+   "target": "graphlib.TopologicalSorter.add",
+   "library": "graphlib"
+  },
+  "جرافليب_توبولوجيكال_سورتير_بريبار": {
+   "target": "graphlib.TopologicalSorter.prepare",
+   "library": "graphlib"
+  },
+  "جرافليب_توبولوجيكال_سورتير_جلب_ريدي": {
+   "target": "graphlib.TopologicalSorter.get_ready",
+   "library": "graphlib"
+  },
+  "جرافليب_توبولوجيكال_سورتير_دون": {
+   "target": "graphlib.TopologicalSorter.done",
+   "library": "graphlib"
+  },
+  "جرافليب_توبولوجيكال_سورتير_ستاتيك_وردير": {
+   "target": "graphlib.TopologicalSorter.static_order",
+   "library": "graphlib"
+  },
+  "جرافليب_توبولوجيكال_سورتير_هل_اكتيف": {
+   "target": "graphlib.TopologicalSorter.is_active",
+   "library": "graphlib"
+  },
+  "جرافليب_دورة_خطأ": {
+   "target": "graphlib.CycleError",
+   "library": "graphlib"
+  },
+  "جزئي_دالة": {
+   "target": "functools.partial",
+   "library": "functools"
+  },
+  "جسون": {
+   "target": "json.loads",
+   "library": "json"
+  },
+  "جسون_تحويل": {
+   "target": "json.dumps",
+   "library": "json"
+  },
+  "جلب_الكل": {
+   "target": "fetchall",
+   "library": "sqlite3"
+  },
+  "جلب_عدد": {
+   "target": "fetchmany",
+   "library": "sqlite3"
+  },
+  "جلب_واحد": {
+   "target": "fetchone",
+   "library": "sqlite3"
+  },
+  "جمع_نمط": {
+   "target": "re.compile",
+   "library": "re"
+  },
+  "حالة_اختبار": {
+   "target": "unittest.TestCase",
+   "library": "unittest"
+  },
+  "حالة_عشوائي": {
+   "target": "random.getstate",
+   "library": "random"
+  },
+  "حالة_مهمة": {
+   "target": "task.done",
+   "library": "asyncio"
+  },
+  "حالي_2": {
+   "target": "idlelib.debugger.CURRENT",
+   "library": "idlelib"
+  },
+  "حاول_تزامن": {
+   "target": "try",
+   "library": "asyncio"
+  },
+  "حجة": {
+   "target": "parser.add_argument",
+   "library": "argparse"
+  },
+  "حجة_وضعية": {
+   "target": "parser.add_argument",
+   "library": "argparse"
+  },
+  "حجم_تقريبي": {
+   "target": "operator.length_hint",
+   "library": "operator"
+  },
+  "حجم_طابور": {
+   "target": "queue.qsize",
+   "library": "asyncio"
+  },
+  "حجم_ملف": {
+   "target": "os.path.getsize",
+   "library": "os"
+  },
+  "حد_المقام": {
+   "target": "limit_denominator",
+   "library": "fractions"
+  },
+  "حدث_بداية": {
+   "target": "\"start\"",
+   "library": "xml"
+  },
+  "حدث_بداية_مساحة": {
+   "target": "\"start-ns\"",
+   "library": "xml"
+  },
+  "حدث_تزامن": {
+   "target": "asyncio.Event",
+   "library": "asyncio"
+  },
+  "حدث_خيوط": {
+   "target": "threading.Event",
+   "library": "threading"
+  },
+  "حدث_نهاية": {
+   "target": "\"end\"",
+   "library": "xml"
+  },
+  "حدث_نهاية_مساحة": {
+   "target": "\"end-ns\"",
+   "library": "xml"
+  },
+  "حدث_نوع_2": {
+   "target": "idlelib.debugger.EventType",
+   "library": "idlelib"
+  },
+  "حدث_نوع_إلغاء_الخريطة_2": {
+   "target": "idlelib.debugger.EventType.Unmap",
+   "library": "idlelib"
+  },
+  "حدث_نوع_إنشاء_2": {
+   "target": "idlelib.debugger.EventType.Create",
+   "library": "idlelib"
+  },
+  "حدث_نوع_افتراضي_حدث_2": {
+   "target": "idlelib.debugger.EventType.VirtualEvent",
+   "library": "idlelib"
+  },
+  "حدث_نوع_انتقاء_2": {
+   "target": "idlelib.debugger.EventType.Selection",
+   "library": "idlelib"
+  },
+  "حدث_نوع_انتقاء_اطلب_2": {
+   "target": "idlelib.debugger.EventType.SelectionRequest",
+   "library": "idlelib"
+  },
+  "حدث_نوع_انتقاء_مسح_2": {
+   "target": "idlelib.debugger.EventType.SelectionClear",
+   "library": "idlelib"
+  },
+  "حدث_نوع_انكشاف_2": {
+   "target": "idlelib.debugger.EventType.Expose",
+   "library": "idlelib"
+  },
+  "حدث_نوع_بؤرة_خارج_2": {
+   "target": "idlelib.debugger.EventType.FocusOut",
+   "library": "idlelib"
+  },
+  "حدث_نوع_بؤرة_في_2": {
+   "target": "idlelib.debugger.EventType.FocusIn",
+   "library": "idlelib"
+  },
+  "حدث_نوع_بلا_انكشاف_2": {
+   "target": "idlelib.debugger.EventType.NoExpose",
+   "library": "idlelib"
+  },
+  "حدث_نوع_تدمير_2": {
+   "target": "idlelib.debugger.EventType.Destroy",
+   "library": "idlelib"
+  },
+  "حدث_نوع_حركة_2": {
+   "target": "idlelib.debugger.EventType.Motion",
+   "library": "idlelib"
+  },
+  "حدث_نوع_خريطة_2": {
+   "target": "idlelib.debugger.EventType.Map",
+   "library": "idlelib"
+  },
+  "حدث_نوع_خريطة_3": {
+   "target": "idlelib.debugger.EventType.Mapping",
+   "library": "idlelib"
+  },
+  "حدث_نوع_خريطة_اطلب_2": {
+   "target": "idlelib.debugger.EventType.MapRequest",
+   "library": "idlelib"
+  },
+  "حدث_نوع_دخول_2": {
+   "target": "idlelib.debugger.EventType.Enter",
+   "library": "idlelib"
+  },
+  "حدث_نوع_رؤية_2": {
+   "target": "idlelib.debugger.EventType.Visibility",
+   "library": "idlelib"
+  },
+  "حدث_نوع_زر_إفلات_2": {
+   "target": "idlelib.debugger.EventType.ButtonRelease",
+   "library": "idlelib"
+  },
+  "حدث_نوع_زر_ضغط_2": {
+   "target": "idlelib.debugger.EventType.ButtonPress",
+   "library": "idlelib"
+  },
+  "حدث_نوع_سمة_صنف_2": {
+   "target": "idlelib.debugger.EventType.Property",
+   "library": "idlelib"
+  },
+  "حدث_نوع_ضبط_2": {
+   "target": "idlelib.debugger.EventType.Configure",
+   "library": "idlelib"
+  },
+  "حدث_نوع_ضبط_اطلب_2": {
+   "target": "idlelib.debugger.EventType.ConfigureRequest",
+   "library": "idlelib"
+  },
+  "حدث_نوع_عميل_رسالة_2": {
+   "target": "idlelib.debugger.EventType.ClientMessage",
+   "library": "idlelib"
+  },
+  "حدث_نوع_غيّر_الحجم_اطلب_2": {
+   "target": "idlelib.debugger.EventType.ResizeRequest",
+   "library": "idlelib"
+  },
+  "حدث_نوع_لون_خريطة_2": {
+   "target": "idlelib.debugger.EventType.Colormap",
+   "library": "idlelib"
+  },
+  "حدث_نوع_مغادرة_2": {
+   "target": "idlelib.debugger.EventType.Leave",
+   "library": "idlelib"
+  },
+  "حدث_نوع_مفتاح_إفلات_2": {
+   "target": "idlelib.debugger.EventType.KeyRelease",
+   "library": "idlelib"
+  },
+  "حدث_نوع_مفتاح_ضغط_2": {
+   "target": "idlelib.debugger.EventType.KeyPress",
+   "library": "idlelib"
+  },
+  "حدّث_مساعدة_تغيير": {
+   "target": "idlelib.configdialog.HelpFrame.update_help_changes",
+   "library": "idlelib"
+  },
+  "حذف_مُخصّص": {
+   "target": "idlelib.configdialog.HighPage.delete_custom",
+   "library": "idlelib"
+  },
+  "حذف_مُخصّص_مفاتيح": {
+   "target": "idlelib.configdialog.KeysPage.delete_custom_keys",
+   "library": "idlelib"
+  },
+  "حذف_نداء_تلميح_نافذة": {
+   "target": "idlelib.calltip.Calltip.remove_calltip_window",
+   "library": "idlelib"
+  },
+  "حرج": {
+   "target": "logging.critical",
+   "library": "logging"
+  },
+  "حرف_2": {
+   "target": "idlelib.debugger.CHAR",
+   "library": "idlelib"
+  },
+  "حروف_انجليزية": {
+   "target": "string.ascii_letters",
+   "library": "string"
+  },
+  "حروف_سداسية": {
+   "target": "string.hexdigits",
+   "library": "string"
+  },
+  "حروف_صغيرة_ثابتة": {
+   "target": "string.ascii_lowercase",
+   "library": "string"
+  },
+  "حروف_قابلة_للطباعة": {
+   "target": "string.printable",
+   "library": "string"
+  },
+  "حروف_كبيرة_ثابتة": {
+   "target": "string.ascii_uppercase",
+   "library": "string"
+  },
+  "حرّك_إلى": {
+   "target": "idlelib.autocomplete_w.MOVETO",
+   "library": "idlelib"
+  },
+  "حرّك_إلى_2": {
+   "target": "idlelib.debugger.MOVETO",
+   "library": "idlelib"
+  },
+  "حرّك_مفاتيح": {
+   "target": "idlelib.config_key.MOVE_KEYS",
+   "library": "idlelib"
+  },
+  "حزمة_2": {
+   "target": "idlelib.debugger.Pack",
+   "library": "idlelib"
+  },
+  "حزمة_إعداد_2": {
+   "target": "idlelib.debugger.Pack.config",
+   "library": "idlelib"
+  },
+  "حزمة_انشر_2": {
+   "target": "idlelib.debugger.Pack.propagate",
+   "library": "idlelib"
+  },
+  "حزمة_حزمة_انشر_2": {
+   "target": "idlelib.debugger.Pack.pack_propagate",
+   "library": "idlelib"
+  },
+  "حزمة_حزمة_فروع_2": {
+   "target": "idlelib.debugger.Pack.pack_slaves",
+   "library": "idlelib"
+  },
+  "حزمة_ضبط_2": {
+   "target": "idlelib.debugger.Pack.configure",
+   "library": "idlelib"
+  },
+  "حزمة_فروع_2": {
+   "target": "idlelib.debugger.Pack.slaves",
+   "library": "idlelib"
+  },
+  "حقل_بيانات": {
+   "target": "dataclasses.field",
+   "library": "dataclasses"
+  },
+  "حقول_بيانات": {
+   "target": "dataclasses.fields",
+   "library": "dataclasses"
+  },
+  "حلقة": {
+   "target": "asyncio.get_event_loop",
+   "library": "asyncio"
+  },
+  "حلقة_جديدة": {
+   "target": "asyncio.new_event_loop",
+   "library": "asyncio"
+  },
+  "حلل": {
+   "target": "parser.parse_args",
+   "library": "argparse"
+  },
+  "حلل_معروف": {
+   "target": "parser.parse_known_args",
+   "library": "argparse"
+  },
+  "حلل_من_سلسلة": {
+   "target": "parser.parse_args",
+   "library": "argparse"
+  },
+  "حلل_وسائط": {
+   "target": "parser.parse_args",
+   "library": "argparse"
+  },
+  "حلل_وسائط_من_ملف": {
+   "target": "parser.parse_args",
+   "library": "argparse"
+  },
+  "حمّل_الرابط": {
+   "target": "urllib.request.urlopen",
+   "library": "urllib"
+  },
+  "حمّل_خط_إعداد": {
+   "target": "idlelib.configdialog.FontPage.load_font_cfg",
+   "library": "idlelib"
+  },
+  "حمّل_سمة_إعداد": {
+   "target": "idlelib.configdialog.HighPage.load_theme_cfg",
+   "library": "idlelib"
+  },
+  "حمّل_قاموس": {
+   "target": "idlelib.debugger.NamespaceViewer.load_dict",
+   "library": "idlelib"
+  },
+  "حمّل_مساعدة_قائمة": {
+   "target": "idlelib.configdialog.HelpFrame.load_helplist",
+   "library": "idlelib"
+  },
+  "حمّل_مفاتيح_قائمة": {
+   "target": "idlelib.configdialog.KeysPage.load_keys_list",
+   "library": "idlelib"
+  },
+  "حمّل_مفتاح_إعداد": {
+   "target": "idlelib.configdialog.KeysPage.load_key_cfg",
+   "library": "idlelib"
+  },
+  "حمّل_مكدس": {
+   "target": "idlelib.debugger.StackViewer.load_stack",
+   "library": "idlelib"
+  },
+  "حمّل_نوافذ_إعداد": {
+   "target": "idlelib.configdialog.WinPage.load_windows_cfg",
+   "library": "idlelib"
+  },
+  "حوّل_أبناء": {
+   "target": "idlelib.browser.transform_children",
+   "library": "idlelib"
+  },
+  "حوّل_نص_لتاريخ": {
+   "target": "datetime.date.fromisoformat",
+   "library": "datetime"
+  },
+  "حوّل_نص_لوقت": {
+   "target": "datetime.datetime.fromisoformat",
+   "library": "datetime"
+  },
+  "خاتمة_مساعدة": {
+   "target": "parser.epilog",
+   "library": "argparse"
+  },
+  "خارج_2": {
+   "target": "idlelib.debugger.OUTSIDE",
+   "library": "idlelib"
+  },
+  "خاصية_مجردة": {
+   "target": "abc.abstractproperty",
+   "library": "dataclasses"
+  },
+  "خرج_معياري": {
+   "target": "process.stdout",
+   "library": "asyncio"
+  },
+  "خروج": {
+   "target": "parser.exit",
+   "library": "argparse"
+  },
+  "خريطة": {
+   "target": "map",
+   "library": "itertools"
+  },
+  "خزن": {
+   "target": "store",
+   "library": "argparse"
+  },
+  "خزن_ثابت": {
+   "target": "store_const",
+   "library": "argparse"
+  },
+  "خزن_خطأ": {
+   "target": "store_false",
+   "library": "argparse"
+  },
+  "خزن_صحيح": {
+   "target": "store_true",
+   "library": "argparse"
+  },
+  "خصائص_العنصر": {
+   "target": "attrib",
+   "library": "xml"
+  },
+  "خط_إعداد": {
+   "target": "idlelib.config.Font.config",
+   "library": "idlelib"
+  },
+  "خط_احصل_على_إعداد": {
+   "target": "idlelib.config.Font.cget",
+   "library": "idlelib"
+  },
+  "خط_صفحة": {
+   "target": "idlelib.configdialog.FontPage",
+   "library": "idlelib"
+  },
+  "خط_ضبط": {
+   "target": "idlelib.config.Font.configure",
+   "library": "idlelib"
+  },
+  "خط_عدّاد": {
+   "target": "idlelib.config.Font.counter",
+   "library": "idlelib"
+  },
+  "خط_عيّنة_نص": {
+   "target": "idlelib.configdialog.font_sample_text",
+   "library": "idlelib"
+  },
+  "خط_قياس": {
+   "target": "idlelib.config.Font.measure",
+   "library": "idlelib"
+  },
+  "خط_نسخ": {
+   "target": "idlelib.config.Font.copy",
+   "library": "idlelib"
+  },
+  "خطأ_اختبار": {
+   "target": "assertFalse",
+   "library": "unittest"
+  },
+  "خطأ_التحقق": {
+   "target": "_apl_xml_check_message",
+   "library": "xml"
+  },
+  "خطأ_تسجيل": {
+   "target": "logging.error",
+   "library": "logging"
+  },
+  "خطأ_معياري": {
+   "target": "process.stderr",
+   "library": "asyncio"
+  },
+  "خطأ_وسائط": {
+   "target": "parser.error",
+   "library": "argparse"
+  },
+  "خلط": {
+   "target": "random.shuffle",
+   "library": "random"
+  },
+  "خيار": {
+   "target": "parser.add_argument",
+   "library": "argparse"
+  },
+  "خيار_قائمة_2": {
+   "target": "idlelib.debugger.OptionMenu",
+   "library": "idlelib"
+  },
+  "خيار_قائمة_تدمير_2": {
+   "target": "idlelib.debugger.OptionMenu.destroy",
+   "library": "idlelib"
+  },
+  "خيار_قائمة_عيّن_قائمة": {
+   "target": "idlelib.configdialog.OptionMenu.set_menu",
+   "library": "idlelib"
+  },
+  "خيارات_وسائط": {
+   "target": "choices",
+   "library": "argparse"
+  },
+  "داخل_مهلة": {
+   "target": "async with asyncio.timeout",
+   "library": "asyncio"
+  },
+  "دالة_الخطأ": {
+   "target": "math.erf",
+   "library": "math"
+  },
+  "دالة_الخطأ_المكملة": {
+   "target": "math.erfc",
+   "library": "math"
+  },
+  "دالة_مجردة": {
+   "target": "abc.abstractmethod",
+   "library": "dataclasses"
+  },
+  "دالة_مفاتيح": {
+   "target": "idlelib.config_key.FUNCTION_KEYS",
+   "library": "idlelib"
+  },
+  "دايمون": {
+   "target": "daemon",
+   "library": "threading"
+  },
+  "دخل_معياري": {
+   "target": "process.stdin",
+   "library": "asyncio"
+  },
+  "درجات": {
+   "target": "math.degrees",
+   "library": "math"
+  },
+  "دقيقة_الآن": {
+   "target": "datetime.datetime.now().minute",
+   "library": "time"
+  },
+  "دمج_مسار": {
+   "target": "os.path.join",
+   "library": "os"
+  },
+  "دوار": {
+   "target": "logging.handlers.RotatingFileHandler",
+   "library": "logging"
+  },
+  "ذري_كائن_شجرة_عنصر": {
+   "target": "idlelib.debugobj.AtomicObjectTreeItem",
+   "library": "idlelib"
+  },
+  "ذري_كائن_شجرة_عنصر_هو_قابل_للتوسيع": {
+   "target": "idlelib.debugobj.AtomicObjectTreeItem.IsExpandable",
+   "library": "idlelib"
+  },
+  "ذيل_العنصر": {
+   "target": "tail",
+   "library": "xml"
+  },
+  "رئيسي": {
+   "target": "unittest.main",
+   "library": "unittest"
+  },
+  "رئيسي_حلقة_2": {
+   "target": "idlelib.debugger.mainloop",
+   "library": "idlelib"
+  },
+  "راديان": {
+   "target": "math.radians",
+   "library": "math"
+  },
+  "رتّب_الشجرة": {
+   "target": "_apl_xml_indent",
+   "library": "xml"
+  },
+  "رسالة_2": {
+   "target": "idlelib.debugger.Message",
+   "library": "idlelib"
+  },
+  "رقم_الثانية": {
+   "target": "second",
+   "library": "datetime"
+  },
+  "رقم_الدقيقة": {
+   "target": "minute",
+   "library": "datetime"
+  },
+  "رقم_الساعة": {
+   "target": "hour",
+   "library": "datetime"
+  },
+  "رقم_السنة": {
+   "target": "year",
+   "library": "datetime"
+  },
+  "رقم_الشهر": {
+   "target": "month",
+   "library": "datetime"
+  },
+  "رقم_الميكروثانية": {
+   "target": "microsecond",
+   "library": "datetime"
+  },
+  "رقم_اليوم": {
+   "target": "day",
+   "library": "datetime"
+  },
+  "رمز_N": {
+   "target": "idlelib.autocomplete_w.N",
+   "library": "idlelib"
+  },
+  "رمز_N_2": {
+   "target": "idlelib.debugger.N",
+   "library": "idlelib"
+  },
+  "رمز_N_3": {
+   "target": "idlelib.debugger.NE",
+   "library": "idlelib"
+  },
+  "رمز_N_4": {
+   "target": "idlelib.debugger.NS",
+   "library": "idlelib"
+  },
+  "رمز_S_2": {
+   "target": "idlelib.debugger.S",
+   "library": "idlelib"
+  },
+  "رمز_S_3": {
+   "target": "idlelib.debugger.SE",
+   "library": "idlelib"
+  },
+  "رمز_W_2": {
+   "target": "idlelib.debugger.W",
+   "library": "idlelib"
+  },
+  "رمز_e": {
+   "target": "idlelib.autocomplete_w.E",
+   "library": "idlelib"
+  },
+  "رمز_e_2": {
+   "target": "idlelib.debugger.E",
+   "library": "idlelib"
+  },
+  "رموز_خاصة": {
+   "target": "string.punctuation",
+   "library": "string"
+  },
+  "زر_اختيار": {
+   "target": "idlelib.autocomplete_w.RADIOBUTTON",
+   "library": "idlelib"
+  },
+  "زر_اختيار_2": {
+   "target": "idlelib.debugger.RADIOBUTTON",
+   "library": "idlelib"
+  },
+  "زر_اختيار_3": {
+   "target": "idlelib.debugger.Radiobutton",
+   "library": "idlelib"
+  },
+  "زر_اختيار_اختر_2": {
+   "target": "idlelib.debugger.Radiobutton.select",
+   "library": "idlelib"
+  },
+  "زر_تحقق": {
+   "target": "idlelib.autocomplete_w.CHECKBUTTON",
+   "library": "idlelib"
+  },
+  "زر_تحقق_2": {
+   "target": "idlelib.debugger.CHECKBUTTON",
+   "library": "idlelib"
+  },
+  "زر_تحقق_3": {
+   "target": "idlelib.debugger.Checkbutton",
+   "library": "idlelib"
+  },
+  "زر_تحقق_اختر_2": {
+   "target": "idlelib.debugger.Checkbutton.select",
+   "library": "idlelib"
+  },
+  "زر_قائمة_2": {
+   "target": "idlelib.debugger.Menubutton",
+   "library": "idlelib"
+  },
+  "زوجي": {
+   "target": "itertools.zip_longest",
+   "library": "itertools"
+  },
+  "س_عرض_2": {
+   "target": "idlelib.debugger.XView",
+   "library": "idlelib"
+  },
+  "ساعة_الآن": {
+   "target": "datetime.datetime.now().hour",
+   "library": "time"
+  },
+  "ساوي": {
+   "target": "assertEqual",
+   "library": "unittest"
+  },
+  "سجل_أساسي": {
+   "target": "logging.basicConfig",
+   "library": "logging"
+  },
+  "سجل_إضافي": {
+   "target": "logging.LoggerAdapter",
+   "library": "logging"
+  },
+  "سجل_جذر": {
+   "target": "logging.getLogger",
+   "library": "logging"
+  },
+  "سجل_مساحة_أسماء": {
+   "target": "_apl_xml_register_namespace",
+   "library": "xml"
+  },
+  "سر_آمن_لرابط": {
+   "target": "secrets.token_urlsafe",
+   "library": "secrets"
+  },
+  "سر_بايتات": {
+   "target": "secrets.token_bytes",
+   "library": "secrets"
+  },
+  "سر_سداسي": {
+   "target": "secrets.token_hex",
+   "library": "secrets"
+  },
+  "سر_في_مجال": {
+   "target": "_apl_secret_int",
+   "library": "secrets"
+  },
+  "سطر_جديد": {
+   "target": "lineterminator",
+   "library": "csv"
+  },
+  "سقف": {
+   "target": "math.ceil",
+   "library": "math"
+  },
+  "سلسلة": {
+   "target": "itertools.chain",
+   "library": "itertools"
+  },
+  "سلسلة_مرتبة": {
+   "target": "collections.OrderedDict",
+   "library": "collections"
+  },
+  "سمة_أسماء": {
+   "target": "idlelib.configdialog.Style.theme_names",
+   "library": "idlelib"
+  },
+  "سمة_إعدادات": {
+   "target": "idlelib.configdialog.Style.theme_settings",
+   "library": "idlelib"
+  },
+  "سمة_إنشاء": {
+   "target": "idlelib.configdialog.Style.theme_create",
+   "library": "idlelib"
+  },
+  "سمة_استخدم": {
+   "target": "idlelib.configdialog.Style.theme_use",
+   "library": "idlelib"
+  },
+  "سنة_الآن": {
+   "target": "datetime.datetime.now().year",
+   "library": "time"
+  },
+  "سياق_العشري": {
+   "target": "decimal.getcontext",
+   "library": "decimal"
+  },
+  "سياق_محلي": {
+   "target": "decimal.localcontext",
+   "library": "decimal"
+  },
+  "شبكة_2": {
+   "target": "idlelib.debugger.Grid",
+   "library": "idlelib"
+  },
+  "شبكة_إعداد_2": {
+   "target": "idlelib.debugger.Grid.config",
+   "library": "idlelib"
+  },
+  "شبكة_اضبط_صف_2": {
+   "target": "idlelib.debugger.Grid.rowconfigure",
+   "library": "idlelib"
+  },
+  "شبكة_انشر_2": {
+   "target": "idlelib.debugger.Grid.propagate",
+   "library": "idlelib"
+  },
+  "شبكة_حجم_2": {
+   "target": "idlelib.debugger.Grid.size",
+   "library": "idlelib"
+  },
+  "شبكة_شبكة_اضبط_صف_2": {
+   "target": "idlelib.debugger.Grid.grid_rowconfigure",
+   "library": "idlelib"
+  },
+  "شبكة_شبكة_انشر_2": {
+   "target": "idlelib.debugger.Grid.grid_propagate",
+   "library": "idlelib"
+  },
+  "شبكة_شبكة_حجم_2": {
+   "target": "idlelib.debugger.Grid.grid_size",
+   "library": "idlelib"
+  },
+  "شبكة_شبكة_صندوق_محاذ_2": {
+   "target": "idlelib.debugger.Grid.grid_bbox",
+   "library": "idlelib"
+  },
+  "شبكة_شبكة_عمود_ضبط_2": {
+   "target": "idlelib.debugger.Grid.grid_columnconfigure",
+   "library": "idlelib"
+  },
+  "شبكة_شبكة_فروع_2": {
+   "target": "idlelib.debugger.Grid.grid_slaves",
+   "library": "idlelib"
+  },
+  "شبكة_شبكة_موضع_2": {
+   "target": "idlelib.debugger.Grid.grid_location",
+   "library": "idlelib"
+  },
+  "شبكة_صندوق_محاذ_2": {
+   "target": "idlelib.debugger.Grid.bbox",
+   "library": "idlelib"
+  },
+  "شبكة_ضبط_2": {
+   "target": "idlelib.debugger.Grid.configure",
+   "library": "idlelib"
+  },
+  "شبكة_عمود_ضبط_2": {
+   "target": "idlelib.debugger.Grid.columnconfigure",
+   "library": "idlelib"
+  },
+  "شبكة_فروع_2": {
+   "target": "idlelib.debugger.Grid.slaves",
+   "library": "idlelib"
+  },
+  "شبكة_معلومة_2": {
+   "target": "idlelib.debugger.Grid.info",
+   "library": "idlelib"
+  },
+  "شجرة": {
+   "target": "_apl_xml_tree",
+   "library": "xml"
+  },
+  "شجرة_إكس_إم_إل": {
+   "target": "_apl_xml_tree",
+   "library": "xml"
+  },
+  "شجرة_عنصر": {
+   "target": "idlelib.browser.TreeItem",
+   "library": "idlelib"
+  },
+  "شجرة_عنصر_احصل_أيقونة_اسم": {
+   "target": "idlelib.browser.TreeItem.GetIconName",
+   "library": "idlelib"
+  },
+  "شجرة_عنصر_احصل_تسمية_نص": {
+   "target": "idlelib.browser.TreeItem.GetLabelText",
+   "library": "idlelib"
+  },
+  "شجرة_عنصر_احصل_فرعي_قائمة": {
+   "target": "idlelib.browser.TreeItem.GetSubList",
+   "library": "idlelib"
+  },
+  "شجرة_عنصر_احصل_محدد_أيقونة_اسم": {
+   "target": "idlelib.browser.TreeItem.GetSelectedIconName",
+   "library": "idlelib"
+  },
+  "شجرة_عنصر_احصل_نص": {
+   "target": "idlelib.browser.TreeItem.GetText",
+   "library": "idlelib"
+  },
+  "شجرة_عنصر_تشغيل_مزدوج_نقرة": {
+   "target": "idlelib.browser.TreeItem.OnDoubleClick",
+   "library": "idlelib"
+  },
+  "شجرة_عنصر_عيّن_نص": {
+   "target": "idlelib.browser.TreeItem.SetText",
+   "library": "idlelib"
+  },
+  "شجرة_عنصر_قابل_للتوسيع": {
+   "target": "idlelib.browser.TreeItem.expandable",
+   "library": "idlelib"
+  },
+  "شجرة_عنصر_هو_قابل_للتوسيع": {
+   "target": "idlelib.browser.TreeItem.IsExpandable",
+   "library": "idlelib"
+  },
+  "شجرة_عُقدة": {
+   "target": "idlelib.browser.TreeNode",
+   "library": "idlelib"
+  },
+  "شجرة_عُقدة_اختر": {
+   "target": "idlelib.browser.TreeNode.select",
+   "library": "idlelib"
+  },
+  "شجرة_عُقدة_اختر_أو_تحرير": {
+   "target": "idlelib.browser.TreeNode.select_or_edit",
+   "library": "idlelib"
+  },
+  "شجرة_عُقدة_اطوِ": {
+   "target": "idlelib.browser.TreeNode.collapse",
+   "library": "idlelib"
+  },
+  "شجرة_عُقدة_تحرير": {
+   "target": "idlelib.browser.TreeNode.edit",
+   "library": "idlelib"
+  },
+  "شجرة_عُقدة_تحرير_ألغِ": {
+   "target": "idlelib.browser.TreeNode.edit_cancel",
+   "library": "idlelib"
+  },
+  "شجرة_عُقدة_تحرير_أنهِ": {
+   "target": "idlelib.browser.TreeNode.edit_finish",
+   "library": "idlelib"
+  },
+  "شجرة_عُقدة_تدمير": {
+   "target": "idlelib.browser.TreeNode.destroy",
+   "library": "idlelib"
+  },
+  "شجرة_عُقدة_توسيع": {
+   "target": "idlelib.browser.TreeNode.expand",
+   "library": "idlelib"
+  },
+  "شجرة_عُقدة_حدّث": {
+   "target": "idlelib.browser.TreeNode.update",
+   "library": "idlelib"
+  },
+  "شجرة_عُقدة_عرض": {
+   "target": "idlelib.browser.TreeNode.view",
+   "library": "idlelib"
+  },
+  "شجرة_عُقدة_قلب": {
+   "target": "idlelib.browser.TreeNode.flip",
+   "library": "idlelib"
+  },
+  "شرط": {
+   "target": "asyncio.Condition",
+   "library": "asyncio"
+  },
+  "شريط_تمرير_2": {
+   "target": "idlelib.debugger.Scrollbar",
+   "library": "idlelib"
+  },
+  "شريط_تمرير_احصل_2": {
+   "target": "idlelib.debugger.Scrollbar.get",
+   "library": "idlelib"
+  },
+  "شريط_تمرير_عيّن_2": {
+   "target": "idlelib.debugger.Scrollbar.set",
+   "library": "idlelib"
+  },
+  "شريط_تمرير_كسر_2": {
+   "target": "idlelib.debugger.Scrollbar.fraction",
+   "library": "idlelib"
+  },
+  "شغل_اختبارات": {
+   "target": "unittest.TextTestRunner",
+   "library": "unittest"
+  },
+  "شغل_تزامن": {
+   "target": "asyncio.run",
+   "library": "asyncio"
+  },
+  "شكل": {
+   "target": "logging.Formatter",
+   "library": "logging"
+  },
+  "شهر_الآن": {
+   "target": "datetime.datetime.now().month",
+   "library": "time"
+  },
+  "شيفرة_جدول": {
+   "target": "idlelib.debugger_r.codetable",
+   "library": "idlelib"
+  },
+  "شيفرة_سياق": {
+   "target": "idlelib.codecontext.CodeContext",
+   "library": "idlelib"
+  },
+  "شيفرة_سياق_أعد_التحميل": {
+   "target": "idlelib.codecontext.CodeContext.reload",
+   "library": "idlelib"
+  },
+  "شيفرة_سياق_إطار": {
+   "target": "idlelib.codecontext.Frame",
+   "library": "idlelib"
+  },
+  "شيفرة_سياق_احصل_سياق": {
+   "target": "idlelib.codecontext.CodeContext.get_context",
+   "library": "idlelib"
+  },
+  "شيفرة_سياق_حدّث_إبراز_ألوان": {
+   "target": "idlelib.codecontext.CodeContext.update_highlight_colors",
+   "library": "idlelib"
+  },
+  "شيفرة_سياق_حدّث_خط": {
+   "target": "idlelib.codecontext.CodeContext.update_font",
+   "library": "idlelib"
+  },
+  "شيفرة_سياق_حدّث_شيفرة_سياق": {
+   "target": "idlelib.codecontext.CodeContext.update_code_context",
+   "library": "idlelib"
+  },
+  "شيفرة_سياق_حدّث_فترة": {
+   "target": "idlelib.codecontext.CodeContext.UPDATEINTERVAL",
+   "library": "idlelib"
+  },
+  "شيفرة_سياق_مؤقّت_حدث": {
+   "target": "idlelib.codecontext.CodeContext.timer_event",
+   "library": "idlelib"
+  },
+  "شيفرة_سياق_نص": {
+   "target": "idlelib.codecontext.Text",
+   "library": "idlelib"
+  },
+  "شيفرة_وكيل": {
+   "target": "idlelib.debugger_r.CodeProxy",
+   "library": "idlelib"
+  },
+  "ص_عرض_2": {
+   "target": "idlelib.debugger.YView",
+   "library": "idlelib"
+  },
+  "صارم": {
+   "target": "strict",
+   "library": "csv"
+  },
+  "صحيح": {
+   "target": "assertTrue",
+   "library": "unittest"
+  },
+  "صحيح_3": {
+   "target": "idlelib.debugger.TRUE",
+   "library": "idlelib"
+  },
+  "صف_انتظار": {
+   "target": "collections.deque",
+   "library": "collections"
+  },
+  "صف_انتظار_محدود": {
+   "target": "collections.deque",
+   "library": "collections"
+  },
+  "صف_مسمى": {
+   "target": "collections.namedtuple",
+   "library": "collections"
+  },
+  "صف_مصنع": {
+   "target": "row_factory",
+   "library": "sqlite3"
+  },
+  "صفحة_2": {
+   "target": "idlelib.debugger.PAGES",
+   "library": "idlelib"
+  },
+  "صفر": {
+   "target": "0",
+   "library": "argparse"
+  },
+  "صلب_2": {
+   "target": "idlelib.debugger.SOLID",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_2": {
+   "target": "idlelib.debugger.Spinbox",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_أدخل_2": {
+   "target": "idlelib.debugger.Spinbox.insert",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_احصل_2": {
+   "target": "idlelib.debugger.Spinbox.get",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_انتقاء_2": {
+   "target": "idlelib.debugger.Spinbox.selection",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_انتقاء_إلى_2": {
+   "target": "idlelib.debugger.Spinbox.selection_to",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_انتقاء_ضبط_2": {
+   "target": "idlelib.debugger.Spinbox.selection_adjust",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_انتقاء_عنصر_2": {
+   "target": "idlelib.debugger.Spinbox.selection_element",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_انتقاء_مدى_2": {
+   "target": "idlelib.debugger.Spinbox.selection_range",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_انتقاء_مسح_2": {
+   "target": "idlelib.debugger.Spinbox.selection_clear",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_انتقاء_من_2": {
+   "target": "idlelib.debugger.Spinbox.selection_from",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_انتقاء_موجود_2": {
+   "target": "idlelib.debugger.Spinbox.selection_present",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_حذف_2": {
+   "target": "idlelib.debugger.Spinbox.delete",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_صندوق_محاذ_2": {
+   "target": "idlelib.debugger.Spinbox.bbox",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_عيّن": {
+   "target": "idlelib.configdialog.Spinbox.set",
+   "library": "idlelib"
+  },
+  "صندوق_تدوير_فهرس_2": {
+   "target": "idlelib.debugger.Spinbox.index",
+   "library": "idlelib"
+  },
+  "صندوق_مركب": {
+   "target": "idlelib.configdialog.Combobox",
+   "library": "idlelib"
+  },
+  "صندوق_مركب_عيّن": {
+   "target": "idlelib.configdialog.Combobox.set",
+   "library": "idlelib"
+  },
+  "صنف_شجرة_عنصر": {
+   "target": "idlelib.debugobj.ClassTreeItem",
+   "library": "idlelib"
+  },
+  "صنف_شجرة_عنصر_احصل_فرعي_قائمة": {
+   "target": "idlelib.debugobj.ClassTreeItem.GetSubList",
+   "library": "idlelib"
+  },
+  "صنف_شجرة_عنصر_هو_قابل_للتوسيع": {
+   "target": "idlelib.debugobj.ClassTreeItem.IsExpandable",
+   "library": "idlelib"
+  },
+  "صورة_أسماء_2": {
+   "target": "idlelib.debugger.image_names",
+   "library": "idlelib"
+  },
+  "صورة_أنواع_2": {
+   "target": "idlelib.debugger.image_types",
+   "library": "idlelib"
+  },
+  "صورة_إعداد_2": {
+   "target": "idlelib.debugger.Image.config",
+   "library": "idlelib"
+  },
+  "صورة_ارتفاع_2": {
+   "target": "idlelib.debugger.Image.height",
+   "library": "idlelib"
+  },
+  "صورة_صورة_2": {
+   "target": "idlelib.debugger.PhotoImage",
+   "library": "idlelib"
+  },
+  "صورة_صورة_احصل_2": {
+   "target": "idlelib.debugger.PhotoImage.get",
+   "library": "idlelib"
+  },
+  "صورة_صورة_احصل_على_إعداد_2": {
+   "target": "idlelib.debugger.PhotoImage.cget",
+   "library": "idlelib"
+  },
+  "صورة_صورة_بيانات_2": {
+   "target": "idlelib.debugger.PhotoImage.data",
+   "library": "idlelib"
+  },
+  "صورة_صورة_تقريب_2": {
+   "target": "idlelib.debugger.PhotoImage.zoom",
+   "library": "idlelib"
+  },
+  "صورة_صورة_ضع_2": {
+   "target": "idlelib.debugger.PhotoImage.put",
+   "library": "idlelib"
+  },
+  "صورة_صورة_فارغ_2": {
+   "target": "idlelib.debugger.PhotoImage.blank",
+   "library": "idlelib"
+  },
+  "صورة_صورة_قراءة_2": {
+   "target": "idlelib.debugger.PhotoImage.read",
+   "library": "idlelib"
+  },
+  "صورة_صورة_كتابة_2": {
+   "target": "idlelib.debugger.PhotoImage.write",
+   "library": "idlelib"
+  },
+  "صورة_صورة_نسخ_2": {
+   "target": "idlelib.debugger.PhotoImage.copy",
+   "library": "idlelib"
+  },
+  "صورة_صورة_نسخ_استبدال_2": {
+   "target": "idlelib.debugger.PhotoImage.copy_replace",
+   "library": "idlelib"
+  },
+  "صورة_ضبط_2": {
+   "target": "idlelib.debugger.Image.configure",
+   "library": "idlelib"
+  },
+  "صورة_عرض_2": {
+   "target": "idlelib.debugger.Image.width",
+   "library": "idlelib"
+  },
+  "صورة_نوع_2": {
+   "target": "idlelib.debugger.Image.type",
+   "library": "idlelib"
+  },
+  "ضرب_أس": {
+   "target": "math.ldexp",
+   "library": "math"
+  },
+  "ضع": {
+   "target": "config.set",
+   "library": "configparser"
+  },
+  "ضع_إعداد_2": {
+   "target": "idlelib.debugger.Place.config",
+   "library": "idlelib"
+  },
+  "ضع_استثناء": {
+   "target": "future.set_exception",
+   "library": "asyncio"
+  },
+  "ضع_اسم": {
+   "target": "task.set_name",
+   "library": "asyncio"
+  },
+  "ضع_الآن": {
+   "target": "queue.put_nowait",
+   "library": "asyncio"
+  },
+  "ضع_خاصية": {
+   "target": "setattr",
+   "library": "dataclasses"
+  },
+  "ضع_شكل": {
+   "target": "setFormatter",
+   "library": "logging"
+  },
+  "ضع_ضبط_2": {
+   "target": "idlelib.debugger.Place.configure",
+   "library": "idlelib"
+  },
+  "ضع_ضع_فروع_2": {
+   "target": "idlelib.debugger.Place.place_slaves",
+   "library": "idlelib"
+  },
+  "ضع_فروع_2": {
+   "target": "idlelib.debugger.Place.slaves",
+   "library": "idlelib"
+  },
+  "ضع_في_طابور": {
+   "target": "queue.put",
+   "library": "asyncio"
+  },
+  "ضع_مستوى": {
+   "target": "setLevel",
+   "library": "logging"
+  },
+  "ضع_معلومة_2": {
+   "target": "idlelib.debugger.Place.info",
+   "library": "idlelib"
+  },
+  "ضع_نتيجة": {
+   "target": "future.set_result",
+   "library": "asyncio"
+  },
+  "ضغط": {
+   "target": "itertools.compress",
+   "library": "itertools"
+  },
+  "ضغط_مفتاح_افتراضي_حدث_اسم": {
+   "target": "idlelib.autocomplete_w.KEYPRESS_VIRTUAL_EVENT_NAME",
+   "library": "idlelib"
+  },
+  "ضغط_مفتاح_تسلسلات": {
+   "target": "idlelib.autocomplete_w.KEYPRESS_SEQUENCES",
+   "library": "idlelib"
+  },
+  "ضغط_مفتاح_حدث": {
+   "target": "idlelib.autocomplete_w.AutoCompleteWindow.keypress_event",
+   "library": "idlelib"
+  },
+  "ضمني_تزامن": {
+   "target": "async with",
+   "library": "asyncio"
+  },
+  "طا": {
+   "target": "math.pi",
+   "library": "math"
+  },
+  "طابور": {
+   "target": "asyncio.Queue",
+   "library": "asyncio"
+  },
+  "طابور_سجل": {
+   "target": "logging.handlers.QueueHandler",
+   "library": "logging"
+  },
+  "طابور_فارغ": {
+   "target": "queue.empty",
+   "library": "asyncio"
+  },
+  "طابور_ممتلئ": {
+   "target": "queue.full",
+   "library": "asyncio"
+  },
+  "طباعة_ب": {
+   "target": "pprint.pp",
+   "library": "pprint"
+  },
+  "طباعة_بريتي_برينتير": {
+   "target": "pprint.PrettyPrinter",
+   "library": "pprint"
+  },
+  "طباعة_بريتي_برينتير_برينت": {
+   "target": "pprint.PrettyPrinter.pprint",
+   "library": "pprint"
+  },
+  "طباعة_بريتي_برينتير_بفورمات": {
+   "target": "pprint.PrettyPrinter.pformat",
+   "library": "pprint"
+  },
+  "طباعة_بريتي_برينتير_فورمات": {
+   "target": "pprint.PrettyPrinter.format",
+   "library": "pprint"
+  },
+  "طباعة_بريتي_برينتير_يسريدابل": {
+   "target": "pprint.PrettyPrinter.isreadable",
+   "library": "pprint"
+  },
+  "طباعة_بريتي_برينتير_يسريكورسيف": {
+   "target": "pprint.PrettyPrinter.isrecursive",
+   "library": "pprint"
+  },
+  "طباعة_جميلة": {
+   "target": "pprint.pprint",
+   "library": "pprint"
+  },
+  "طباعة_سافيريبر": {
+   "target": "pprint.saferepr",
+   "library": "pprint"
+  },
+  "طباعة_نص_جميل": {
+   "target": "pprint.pformat",
+   "library": "pprint"
+  },
+  "طباعة_يسريدابل": {
+   "target": "pprint.isreadable",
+   "library": "pprint"
+  },
+  "طباعة_يسريكورسيف": {
+   "target": "pprint.isrecursive",
+   "library": "pprint"
+  },
+  "ظا": {
+   "target": "math.tan",
+   "library": "math"
+  },
+  "ظا_زائدي": {
+   "target": "math.tanh",
+   "library": "math"
+  },
+  "عادي_2": {
+   "target": "idlelib.debugger.NORMAL",
+   "library": "idlelib"
+  },
+  "عالٍ_صفحة": {
+   "target": "idlelib.configdialog.HighPage",
+   "library": "idlelib"
+  },
+  "عالٍ_صفحة_متغير_تغيّر_مُخصّص_اسم": {
+   "target": "idlelib.configdialog.HighPage.var_changed_custom_name",
+   "library": "idlelib"
+  },
+  "عامل_أس": {
+   "target": "operator.pow",
+   "library": "operator"
+  },
+  "عامل_أو": {
+   "target": "operator.or_",
+   "library": "operator"
+  },
+  "عامل_باقي": {
+   "target": "operator.mod",
+   "library": "operator"
+  },
+  "عامل_جمع": {
+   "target": "operator.add",
+   "library": "operator"
+  },
+  "عامل_سالب": {
+   "target": "operator.neg",
+   "library": "operator"
+  },
+  "عامل_ضرب": {
+   "target": "operator.mul",
+   "library": "operator"
+  },
+  "عامل_طرح": {
+   "target": "operator.sub",
+   "library": "operator"
+  },
+  "عامل_قسمة": {
+   "target": "operator.truediv",
+   "library": "operator"
+  },
+  "عامل_قسمة_أرضية": {
+   "target": "operator.floordiv",
+   "library": "operator"
+  },
+  "عامل_مطلق": {
+   "target": "operator.abs",
+   "library": "operator"
+  },
+  "عامل_و": {
+   "target": "operator.and_",
+   "library": "operator"
+  },
+  "عد_العناصر": {
+   "target": "_apl_xml_count",
+   "library": "xml"
+  },
+  "عد_عناصر": {
+   "target": "collections.Counter",
+   "library": "collections"
+  },
+  "عد_لا_نهائي": {
+   "target": "itertools.count",
+   "library": "itertools"
+  },
+  "عد_مرات": {
+   "target": "count",
+   "library": "argparse"
+  },
+  "عد_وسيط": {
+   "target": "count",
+   "library": "argparse"
+  },
+  "عداد": {
+   "target": "collections.Counter",
+   "library": "collections"
+  },
+  "عداد_ثريدات": {
+   "target": "threading.active_count",
+   "library": "threading"
+  },
+  "عدد_صحيح_متغير_2": {
+   "target": "idlelib.debugger.IntVar",
+   "library": "idlelib"
+  },
+  "عدد_صحيح_متغير_احصل_2": {
+   "target": "idlelib.debugger.IntVar.get",
+   "library": "idlelib"
+  },
+  "عدد_صحيح_متغير_تتبّع_2": {
+   "target": "idlelib.debugger.IntVar.trace",
+   "library": "idlelib"
+  },
+  "عدد_صحيح_متغير_تتبّع_أضف_2": {
+   "target": "idlelib.debugger.IntVar.trace_add",
+   "library": "idlelib"
+  },
+  "عدد_صحيح_متغير_تتبّع_حذف_2": {
+   "target": "idlelib.debugger.IntVar.trace_remove",
+   "library": "idlelib"
+  },
+  "عدد_صحيح_متغير_تتبّع_متغير_2": {
+   "target": "idlelib.debugger.IntVar.trace_variable",
+   "library": "idlelib"
+  },
+  "عدد_صحيح_متغير_تتبّع_معلومة_2": {
+   "target": "idlelib.debugger.IntVar.trace_info",
+   "library": "idlelib"
+  },
+  "عدد_صحيح_متغير_تهيئة_2": {
+   "target": "idlelib.debugger.IntVar.initialize",
+   "library": "idlelib"
+  },
+  "عدد_صحيح_متغير_عيّن_2": {
+   "target": "idlelib.debugger.IntVar.set",
+   "library": "idlelib"
+  },
+  "عددي_2": {
+   "target": "idlelib.debugger.NUMERIC",
+   "library": "idlelib"
+  },
+  "عرض_نص": {
+   "target": "idlelib.configdialog.view_text",
+   "library": "idlelib"
+  },
+  "عزل_مستوى": {
+   "target": "isolation_level",
+   "library": "sqlite3"
+  },
+  "عشري_دقيق": {
+   "target": "decimal.Decimal",
+   "library": "decimal"
+  },
+  "عشوائي": {
+   "target": "random.choice",
+   "library": "random"
+  },
+  "عشوائي_أسي": {
+   "target": "random.expovariate",
+   "library": "random"
+  },
+  "عشوائي_أوزان": {
+   "target": "random.choices",
+   "library": "random"
+  },
+  "عشوائي_باريتو": {
+   "target": "random.paretovariate",
+   "library": "random"
+  },
+  "عشوائي_بيتا": {
+   "target": "random.betavariate",
+   "library": "random"
+  },
+  "عشوائي_جاما": {
+   "target": "random.gammavariate",
+   "library": "random"
+  },
+  "عشوائي_خطوة": {
+   "target": "random.randrange",
+   "library": "random"
+  },
+  "عشوائي_طبيعي": {
+   "target": "random.gauss",
+   "library": "random"
+  },
+  "عشوائي_عائم": {
+   "target": "random.uniform",
+   "library": "random"
+  },
+  "عشوائي_عدد": {
+   "target": "random.randint",
+   "library": "random"
+  },
+  "عشوائي_عينة": {
+   "target": "random.sample",
+   "library": "random"
+  },
+  "عشوائي_فونميس": {
+   "target": "random.vonmisesvariate",
+   "library": "random"
+  },
+  "عشوائي_كسر": {
+   "target": "random.random",
+   "library": "random"
+  },
+  "عشوائي_لوغ": {
+   "target": "random.lognormvariate",
+   "library": "random"
+  },
+  "عشوائي_متماثل": {
+   "target": "random.normalvariate",
+   "library": "random"
+  },
+  "عشوائي_ويبول": {
+   "target": "random.weibullvariate",
+   "library": "random"
+  },
+  "عضو_تعداد": {
+   "target": "enum.member",
+   "library": "dataclasses"
+  },
+  "علامة_يمين": {
+   "target": "idlelib.calltip_w.MARK_RIGHT",
+   "library": "idlelib"
+  },
+  "علم": {
+   "target": "parser.add_argument",
+   "library": "argparse"
+  },
+  "عملية": {
+   "target": "subprocess.run",
+   "library": "subprocess"
+  },
+  "عمودي_2": {
+   "target": "idlelib.debugger.VERTICAL",
+   "library": "idlelib"
+  },
+  "عناصر_الخصائص": {
+   "target": "items",
+   "library": "xml"
+  },
+  "عنصر": {
+   "target": "_apl_xml_element",
+   "library": "xml"
+  },
+  "عنصر_4": {
+   "target": "idlelib.debugger.Widget",
+   "library": "idlelib"
+  },
+  "عنصر_أسماء": {
+   "target": "idlelib.configdialog.Style.element_names",
+   "library": "idlelib"
+  },
+  "عنصر_أكثر": {
+   "target": "collections.Counter.most_common",
+   "library": "collections"
+  },
+  "عنصر_إنشاء": {
+   "target": "idlelib.configdialog.Style.element_create",
+   "library": "idlelib"
+  },
+  "عنصر_بالمعرف": {
+   "target": "_apl_xml_by_id",
+   "library": "xml"
+  },
+  "عنصر_جديد": {
+   "target": "_apl_xml_element",
+   "library": "xml"
+  },
+  "عنصر_خيارات": {
+   "target": "idlelib.configdialog.Style.element_options",
+   "library": "idlelib"
+  },
+  "عنصر_فرعي_جديد": {
+   "target": "_apl_xml_subelement",
+   "library": "xml"
+  },
+  "عنصر_ناجح": {
+   "target": "idlelib.configdialog.HelpSource.item_ok",
+   "library": "idlelib"
+  },
+  "عنوان_مجرى": {
+   "target": "writer.get_extra_info",
+   "library": "asyncio"
+  },
+  "عين_خاصية": {
+   "target": "_apl_xml_set",
+   "library": "xml"
+  },
+  "عين_خصائص": {
+   "target": "_apl_xml_set_attrib",
+   "library": "xml"
+  },
+  "عين_وسم": {
+   "target": "_apl_xml_set_tag",
+   "library": "xml"
+  },
+  "عيّن_أضف_حذف_حالة": {
+   "target": "idlelib.configdialog.HelpFrame.set_add_delete_state",
+   "library": "idlelib"
+  },
+  "عيّن_إبراز_هدف": {
+   "target": "idlelib.configdialog.HighPage.set_highlight_target",
+   "library": "idlelib"
+  },
+  "عيّن_امتداد_قيمة": {
+   "target": "idlelib.configdialog.ExtPage.set_extension_value",
+   "library": "idlelib"
+  },
+  "عيّن_سمة_نوع": {
+   "target": "idlelib.configdialog.HighPage.set_theme_type",
+   "library": "idlelib"
+  },
+  "عيّن_عيّنة": {
+   "target": "idlelib.configdialog.FontPage.set_samples",
+   "library": "idlelib"
+  },
+  "عيّن_لون_عيّنة": {
+   "target": "idlelib.configdialog.HighPage.set_color_sample",
+   "library": "idlelib"
+  },
+  "عيّن_لون_عيّنة_ربط": {
+   "target": "idlelib.configdialog.HighPage.set_color_sample_binding",
+   "library": "idlelib"
+  },
+  "عيّن_مفاتيح_نوع": {
+   "target": "idlelib.configdialog.KeysPage.set_keys_type",
+   "library": "idlelib"
+  },
+  "غذِّ": {
+   "target": "data",
+   "library": "xml"
+  },
+  "غذِّ_العنصر": {
+   "target": "data",
+   "library": "xml"
+  },
+  "غذِّ_المحلل": {
+   "target": "feed",
+   "library": "xml"
+  },
+  "غذِّ_ذيل_العنصر": {
+   "target": "_apl_xml_set_tail",
+   "library": "xml"
+  },
+  "غذِّ_شجرة": {
+   "target": "feed",
+   "library": "xml"
+  },
+  "غذِّ_نص": {
+   "target": "data",
+   "library": "xml"
+  },
+  "غذِّ_نص_العنصر": {
+   "target": "_apl_xml_set_text",
+   "library": "xml"
+  },
+  "غير_صالح_إعداد_عيّن": {
+   "target": "idlelib.config.InvalidConfigSet",
+   "library": "idlelib"
+  },
+  "غير_صالح_إعداد_نوع": {
+   "target": "idlelib.config.InvalidConfigType",
+   "library": "idlelib"
+  },
+  "غير_صالح_سمة": {
+   "target": "idlelib.config.InvalidTheme",
+   "library": "idlelib"
+  },
+  "غير_متزامن": {
+   "target": "async with",
+   "library": "asyncio"
+  },
+  "غير_مجلد": {
+   "target": "os.chdir",
+   "library": "os"
+  },
+  "فئة_الأم": {
+   "target": "super",
+   "library": "dataclasses"
+  },
+  "فئة_بيانات": {
+   "target": "dataclasses.dataclass",
+   "library": "dataclasses"
+  },
+  "فئة_بيانات_مجمدة": {
+   "target": "frozen",
+   "library": "dataclasses"
+  },
+  "فاصل": {
+   "target": "delimiter",
+   "library": "csv"
+  },
+  "فاصل_2": {
+   "target": "idlelib.debugger.SEPARATOR",
+   "library": "idlelib"
+  },
+  "فاصل_سطر": {
+   "target": "os.linesep",
+   "library": "os"
+  },
+  "فاصل_مسار": {
+   "target": "os.sep",
+   "library": "os"
+  },
+  "فتحة": {
+   "target": "__slots__",
+   "library": "dataclasses"
+  },
+  "فحص_أخف_تسلسلات": {
+   "target": "idlelib.calltip_w.CHECKHIDE_SEQUENCES",
+   "library": "idlelib"
+  },
+  "فحص_أخف_حدث": {
+   "target": "idlelib.calltip_w.CHECKHIDE_EVENT",
+   "library": "idlelib"
+  },
+  "فحص_أخف_وقت": {
+   "target": "idlelib.calltip_w.CHECKHIDE_TIME",
+   "library": "idlelib"
+  },
+  "فحص_فئة_بيانات": {
+   "target": "dataclasses.is_dataclass",
+   "library": "dataclasses"
+  },
+  "فرعي": {
+   "target": "subparsers",
+   "library": "argparse"
+  },
+  "فرغ_مجرى": {
+   "target": "writer.drain",
+   "library": "asyncio"
+  },
+  "فرق_الوقت": {
+   "target": "datetime.timedelta",
+   "library": "datetime"
+  },
+  "فريد": {
+   "target": "enum.unique",
+   "library": "dataclasses"
+  },
+  "فشل_متوقع": {
+   "target": "unittest.expectedFailure",
+   "library": "unittest"
+  },
+  "فصل_مسار": {
+   "target": "os.path.split",
+   "library": "os"
+  },
+  "فك_الوقت": {
+   "target": "datetime.datetime.strptime",
+   "library": "datetime"
+  },
+  "فك_ترميز_آمن": {
+   "target": "base64.urlsafe_b64decode",
+   "library": "base64"
+  },
+  "فك_ترميز_أساس_32": {
+   "target": "base64.b32decode",
+   "library": "base64"
+  },
+  "فك_ترميز_أسطر": {
+   "target": "base64.decodebytes",
+   "library": "base64"
+  },
+  "فك_ترميز_الرابط": {
+   "target": "urllib.parse.unquote",
+   "library": "urllib"
+  },
+  "فك_ترميز_الرابط_كامل": {
+   "target": "urllib.parse.unquote_plus",
+   "library": "urllib"
+  },
+  "فك_ترميز_سداسي": {
+   "target": "base64.b16decode",
+   "library": "base64"
+  },
+  "فك_ترميز_قاعد64": {
+   "target": "base64.b64decode",
+   "library": "base64"
+  },
+  "فلتر": {
+   "target": "filter",
+   "library": "itertools"
+  },
+  "فلترة_خاطئة": {
+   "target": "itertools.filterfalse",
+   "library": "itertools"
+  },
+  "في_اختبار": {
+   "target": "assertIn",
+   "library": "unittest"
+  },
+  "قائمة_أدخل_2": {
+   "target": "idlelib.debugger.Listbox.insert",
+   "library": "idlelib"
+  },
+  "قائمة_أدخل_3": {
+   "target": "idlelib.debugger.Menu.insert",
+   "library": "idlelib"
+  },
+  "قائمة_أدخل_أمر_2": {
+   "target": "idlelib.debugger.Menu.insert_command",
+   "library": "idlelib"
+  },
+  "قائمة_أدخل_زر_اختيار_2": {
+   "target": "idlelib.debugger.Menu.insert_radiobutton",
+   "library": "idlelib"
+  },
+  "قائمة_أدخل_زر_تحقق_2": {
+   "target": "idlelib.debugger.Menu.insert_checkbutton",
+   "library": "idlelib"
+  },
+  "قائمة_أدخل_فاصل_2": {
+   "target": "idlelib.debugger.Menu.insert_separator",
+   "library": "idlelib"
+  },
+  "قائمة_أضف_2": {
+   "target": "idlelib.debugger.Menu.add",
+   "library": "idlelib"
+  },
+  "قائمة_أضف_أمر_2": {
+   "target": "idlelib.debugger.Menu.add_command",
+   "library": "idlelib"
+  },
+  "قائمة_أضف_زر_اختيار_2": {
+   "target": "idlelib.debugger.Menu.add_radiobutton",
+   "library": "idlelib"
+  },
+  "قائمة_أضف_زر_تحقق_2": {
+   "target": "idlelib.debugger.Menu.add_checkbutton",
+   "library": "idlelib"
+  },
+  "قائمة_أضف_فاصل_2": {
+   "target": "idlelib.debugger.Menu.add_separator",
+   "library": "idlelib"
+  },
+  "قائمة_ألغِ_النشر_2": {
+   "target": "idlelib.debugger.Menu.unpost",
+   "library": "idlelib"
+  },
+  "قائمة_إدخال_إعداد_2": {
+   "target": "idlelib.debugger.Menu.entryconfig",
+   "library": "idlelib"
+  },
+  "قائمة_إدخال_احصل_على_إعداد_2": {
+   "target": "idlelib.debugger.Menu.entrycget",
+   "library": "idlelib"
+  },
+  "قائمة_إدخال_ضبط_2": {
+   "target": "idlelib.debugger.Menu.entryconfigure",
+   "library": "idlelib"
+  },
+  "قائمة_احصل_2": {
+   "target": "idlelib.debugger.Listbox.get",
+   "library": "idlelib"
+  },
+  "قائمة_اختر_تضمين_2": {
+   "target": "idlelib.debugger.Listbox.select_includes",
+   "library": "idlelib"
+  },
+  "قائمة_اختر_حدث": {
+   "target": "idlelib.autocomplete_w.AutoCompleteWindow.listselect_event",
+   "library": "idlelib"
+  },
+  "قائمة_اختر_عيّن_2": {
+   "target": "idlelib.debugger.Listbox.select_set",
+   "library": "idlelib"
+  },
+  "قائمة_اختر_مرساة_2": {
+   "target": "idlelib.debugger.Listbox.select_anchor",
+   "library": "idlelib"
+  },
+  "قائمة_اختر_مسح_2": {
+   "target": "idlelib.debugger.Listbox.select_clear",
+   "library": "idlelib"
+  },
+  "قائمة_اضبط_عنصراً_2": {
+   "target": "idlelib.debugger.Listbox.itemconfig",
+   "library": "idlelib"
+  },
+  "قائمة_انتقاء_تضمين_2": {
+   "target": "idlelib.debugger.Listbox.selection_includes",
+   "library": "idlelib"
+  },
+  "قائمة_انتقاء_عيّن_2": {
+   "target": "idlelib.debugger.Listbox.selection_set",
+   "library": "idlelib"
+  },
+  "قائمة_انتقاء_مرساة_2": {
+   "target": "idlelib.debugger.Listbox.selection_anchor",
+   "library": "idlelib"
+  },
+  "قائمة_انتقاء_مسح_2": {
+   "target": "idlelib.debugger.Listbox.selection_clear",
+   "library": "idlelib"
+  },
+  "قائمة_انشر_3": {
+   "target": "idlelib.debugger.Menu.post",
+   "library": "idlelib"
+  },
+  "قائمة_انظر_2": {
+   "target": "idlelib.debugger.Listbox.see",
+   "library": "idlelib"
+  },
+  "قائمة_تي_كي_منبثق_2": {
+   "target": "idlelib.debugger.Menu.tk_popup",
+   "library": "idlelib"
+  },
+  "قائمة_حجم_2": {
+   "target": "idlelib.debugger.Listbox.size",
+   "library": "idlelib"
+  },
+  "قائمة_حدّث_تسلسل": {
+   "target": "idlelib.autocomplete_w.LISTUPDATE_SEQUENCE",
+   "library": "idlelib"
+  },
+  "قائمة_حذف_2": {
+   "target": "idlelib.debugger.Listbox.delete",
+   "library": "idlelib"
+  },
+  "قائمة_حذف_3": {
+   "target": "idlelib.debugger.Menu.delete",
+   "library": "idlelib"
+  },
+  "قائمة_صندوق_محاذ_2": {
+   "target": "idlelib.debugger.Listbox.bbox",
+   "library": "idlelib"
+  },
+  "قائمة_عنصر_احصل_على_إعداد_2": {
+   "target": "idlelib.debugger.Listbox.itemcget",
+   "library": "idlelib"
+  },
+  "قائمة_عنصر_ضبط_2": {
+   "target": "idlelib.debugger.Listbox.itemconfigure",
+   "library": "idlelib"
+  },
+  "قائمة_فهرس_2": {
+   "target": "idlelib.debugger.Listbox.index",
+   "library": "idlelib"
+  },
+  "قائمة_فهرس_3": {
+   "target": "idlelib.debugger.Menu.index",
+   "library": "idlelib"
+  },
+  "قائمة_مزدوجة": {
+   "target": "collections.deque",
+   "library": "collections"
+  },
+  "قائمة_مستوى_علوي": {
+   "target": "idlelib.browser.ListedToplevel",
+   "library": "idlelib"
+  },
+  "قائمة_مستوى_علوي_أيقِظ": {
+   "target": "idlelib.browser.ListedToplevel.wakeup",
+   "library": "idlelib"
+  },
+  "قائمة_مستوى_علوي_احصل_عنوان": {
+   "target": "idlelib.browser.ListedToplevel.get_title",
+   "library": "idlelib"
+  },
+  "قائمة_مستوى_علوي_تدمير": {
+   "target": "idlelib.browser.ListedToplevel.destroy",
+   "library": "idlelib"
+  },
+  "قائمة_مستوى_علوي_حدّث_نافذة_قائمة_سجلّ": {
+   "target": "idlelib.browser.ListedToplevel.update_windowlist_registry",
+   "library": "idlelib"
+  },
+  "قائمة_ملفات": {
+   "target": "os.listdir",
+   "library": "os"
+  },
+  "قائمة_نوع_2": {
+   "target": "idlelib.debugger.Menu.type",
+   "library": "idlelib"
+  },
+  "قابس_مجرى": {
+   "target": "writer.get_extra_info",
+   "library": "asyncio"
+  },
+  "قابل_للقراءة_2": {
+   "target": "idlelib.debugger.READABLE",
+   "library": "idlelib"
+  },
+  "قابل_للكتابة_2": {
+   "target": "idlelib.debugger.WRITABLE",
+   "library": "idlelib"
+  },
+  "قابل_للنداء": {
+   "target": "callable",
+   "library": "dataclasses"
+  },
+  "قاسم_مشترك": {
+   "target": "math.gcd",
+   "library": "math"
+  },
+  "قاعدة_سطر_2": {
+   "target": "idlelib.debugger.BASELINE",
+   "library": "idlelib"
+  },
+  "قالب_سلسلة": {
+   "target": "string.Template",
+   "library": "string"
+  },
+  "قاموس_افتراضي": {
+   "target": "collections.defaultdict",
+   "library": "collections"
+  },
+  "قاموس_جدول": {
+   "target": "idlelib.debugger_r.dicttable",
+   "library": "idlelib"
+  },
+  "قاموس_شجرة_عنصر": {
+   "target": "idlelib.debugobj.DictTreeItem",
+   "library": "idlelib"
+  },
+  "قاموس_شجرة_عنصر_احصل_أيقونة_اسم": {
+   "target": "idlelib.debugobj.DictTreeItem.GetIconName",
+   "library": "idlelib"
+  },
+  "قاموس_شجرة_عنصر_احصل_تسمية_نص": {
+   "target": "idlelib.debugobj.DictTreeItem.GetLabelText",
+   "library": "idlelib"
+  },
+  "قاموس_شجرة_عنصر_احصل_فرعي_قائمة": {
+   "target": "idlelib.debugobj.DictTreeItem.GetSubList",
+   "library": "idlelib"
+  },
+  "قاموس_شجرة_عنصر_احصل_نص": {
+   "target": "idlelib.debugobj.DictTreeItem.GetText",
+   "library": "idlelib"
+  },
+  "قاموس_شجرة_عنصر_عيّن_نص": {
+   "target": "idlelib.debugobj.DictTreeItem.SetText",
+   "library": "idlelib"
+  },
+  "قاموس_شجرة_عنصر_مفاتيح": {
+   "target": "idlelib.debugobj.DictTreeItem.keys",
+   "library": "idlelib"
+  },
+  "قاموس_شجرة_عنصر_هو_قابل_للتوسيع": {
+   "target": "idlelib.debugobj.DictTreeItem.IsExpandable",
+   "library": "idlelib"
+  },
+  "قاموس_وكيل_2": {
+   "target": "idlelib.debugger_r.DictProxy",
+   "library": "idlelib"
+  },
+  "قاموس_وكيل_مفاتيح_2": {
+   "target": "idlelib.debugger_r.DictProxy.keys",
+   "library": "idlelib"
+  },
+  "قريب_من": {
+   "target": "math.isclose",
+   "library": "math"
+  },
+  "قرّب_2": {
+   "target": "idlelib.debugger.ROUND",
+   "library": "idlelib"
+  },
+  "قرّب_عشري": {
+   "target": "_apl_decimal_quantize",
+   "library": "decimal"
+  },
+  "قسم_اسم": {
+   "target": "idlelib.configdialog.SectionName",
+   "library": "idlelib"
+  },
+  "قسم_اسم_إدخال_ناجح": {
+   "target": "idlelib.configdialog.SectionName.entry_ok",
+   "library": "idlelib"
+  },
+  "قسم_اسم_إنشاء_إضافي": {
+   "target": "idlelib.configdialog.SectionName.create_extra",
+   "library": "idlelib"
+  },
+  "قسم_نمطي": {
+   "target": "re.split",
+   "library": "re"
+  },
+  "قطّع": {
+   "target": "itertools.islice",
+   "library": "itertools"
+  },
+  "قفل": {
+   "target": "asyncio.Lock",
+   "library": "asyncio"
+  },
+  "قفل_خيوط": {
+   "target": "threading.Lock",
+   "library": "threading"
+  },
+  "قوة": {
+   "target": "pow",
+   "library": "math"
+  },
+  "قوة_مركبة": {
+   "target": "_apl_operator_pow",
+   "library": "operator"
+  },
+  "قياس_وقت": {
+   "target": "asyncio.get_event_loop().time",
+   "library": "asyncio"
+  },
+  "قيم": {
+   "target": "enum.EnumType",
+   "library": "dataclasses"
+  },
+  "قيمة_افتراضية": {
+   "target": "field.default",
+   "library": "dataclasses"
+  },
+  "قيمة_خطأ": {
+   "target": "False",
+   "library": "argparse"
+  },
+  "قيمة_صحيح": {
+   "target": "True",
+   "library": "argparse"
+  },
+  "قيمة_كسر": {
+   "target": "_apl_fraction_value",
+   "library": "fractions"
+  },
+  "قيمة_لا_شيء": {
+   "target": "None",
+   "library": "argparse"
+  },
+  "قيمة_من": {
+   "target": "_apl_enum_value",
+   "library": "enum"
+  },
+  "قيمة_من_اسم": {
+   "target": "_apl_enum_value",
+   "library": "enum"
+  },
+  "كائن_شجرة_عنصر": {
+   "target": "idlelib.debugobj.ObjectTreeItem",
+   "library": "idlelib"
+  },
+  "كائن_شجرة_عنصر_احصل_فرعي_قائمة": {
+   "target": "idlelib.debugobj.ObjectTreeItem.GetSubList",
+   "library": "idlelib"
+  },
+  "كائن_شجرة_عنصر_هو_قابل_للتوسيع": {
+   "target": "idlelib.debugobj.ObjectTreeItem.IsExpandable",
+   "library": "idlelib"
+  },
+  "كاش_بلا_حد": {
+   "target": "functools.cache",
+   "library": "functools"
+  },
+  "كاش_مؤقت_دالة": {
+   "target": "functools.lru_cache",
+   "library": "functools"
+  },
+  "كرر": {
+   "target": "iter",
+   "library": "xml"
+  },
+  "كرر_الشجرة": {
+   "target": "iter",
+   "library": "xml"
+  },
+  "كرر_بحث": {
+   "target": "iterfind",
+   "library": "xml"
+  },
+  "كرر_بحث_شجرة": {
+   "target": "iterfind",
+   "library": "xml"
+  },
+  "كرر_شجرة": {
+   "target": "iter",
+   "library": "xml"
+  },
+  "كرر_لا_نهائي": {
+   "target": "itertools.repeat",
+   "library": "itertools"
+  },
+  "كرر_نصوص": {
+   "target": "itertext",
+   "library": "xml"
+  },
+  "كسر": {
+   "target": "fractions.Fraction",
+   "library": "fractions"
+  },
+  "كسر_صحيح": {
+   "target": "math.modf",
+   "library": "math"
+  },
+  "كل_الأسماء": {
+   "target": "_apl_enum_all_names",
+   "library": "enum"
+  },
+  "كل_القيم": {
+   "target": "_apl_enum_all_values",
+   "library": "enum"
+  },
+  "كل_المناطق_الزمنية": {
+   "target": "zoneinfo.available_timezones",
+   "library": "zoneinfo"
+  },
+  "كلاهما": {
+   "target": "idlelib.autocomplete_w.BOTH",
+   "library": "idlelib"
+  },
+  "كلاهما_2": {
+   "target": "idlelib.debugger.BOTH",
+   "library": "idlelib"
+  },
+  "كلمة_2": {
+   "target": "idlelib.debugger.WORD",
+   "library": "idlelib"
+  },
+  "كلمة_سر_مخفية": {
+   "target": "getpass.getpass",
+   "library": "getpass"
+  },
+  "ل_جسون": {
+   "target": "json.dumps",
+   "library": "json"
+  },
+  "لا_ساوي": {
+   "target": "assertNotEqual",
+   "library": "unittest"
+  },
+  "لا_شيء": {
+   "target": "assertIsNone",
+   "library": "unittest"
+  },
+  "لا_شيء_2": {
+   "target": "idlelib.debugger.NONE",
+   "library": "idlelib"
+  },
+  "لا_نهائي": {
+   "target": "math.isinf",
+   "library": "math"
+  },
+  "لا_يطابق_نمط": {
+   "target": "assertNotRegex",
+   "library": "unittest"
+  },
+  "لانهائي": {
+   "target": "math.inf",
+   "library": "math"
+  },
+  "لتنسيق_وقت": {
+   "target": "datetime.datetime.strftime",
+   "library": "time"
+  },
+  "لمس_له": {
+   "target": "touch",
+   "library": "pathlib"
+  },
+  "لملف_جسون": {
+   "target": "json.dump",
+   "library": "json"
+  },
+  "لوغاريتم": {
+   "target": "math.log",
+   "library": "math"
+  },
+  "لوغاريتم_10": {
+   "target": "math.log10",
+   "library": "math"
+  },
+  "لوغاريتم_2": {
+   "target": "math.log2",
+   "library": "math"
+  },
+  "لوغاريتم_جاما": {
+   "target": "math.lgamma",
+   "library": "math"
+  },
+  "لوغاريتم_زائد_واحد": {
+   "target": "math.log1p",
+   "library": "math"
+  },
+  "لون_إعداد": {
+   "target": "idlelib.colorizer.color_config",
+   "library": "idlelib"
+  },
+  "ليس_تقريبا": {
+   "target": "assertNotAlmostEqual",
+   "library": "unittest"
+  },
+  "ليس_رقم": {
+   "target": "math.isnan",
+   "library": "math"
+  },
+  "ليس_في": {
+   "target": "assertNotIn",
+   "library": "unittest"
+  },
+  "ليس_لا_شيء": {
+   "target": "assertIsNotNone",
+   "library": "unittest"
+  },
+  "ليس_من_نوع": {
+   "target": "assertNotIsInstance",
+   "library": "unittest"
+  },
+  "ليس_هو": {
+   "target": "assertIsNot",
+   "library": "unittest"
+  },
+  "م_جب": {
+   "target": "math.asin",
+   "library": "math"
+  },
+  "م_جب_زائدي": {
+   "target": "math.asinh",
+   "library": "math"
+  },
+  "م_جتا": {
+   "target": "math.acos",
+   "library": "math"
+  },
+  "م_جتا_زائدي": {
+   "target": "math.acosh",
+   "library": "math"
+  },
+  "م_ظا": {
+   "target": "math.atan",
+   "library": "math"
+  },
+  "م_ظا2": {
+   "target": "math.atan2",
+   "library": "math"
+  },
+  "م_ظا_زائدي": {
+   "target": "math.atanh",
+   "library": "math"
+  },
+  "مؤشر": {
+   "target": "cursor",
+   "library": "sqlite3"
+  },
+  "مؤشر_أداء": {
+   "target": "time.perf_counter",
+   "library": "time"
+  },
+  "مؤقت_خيوط": {
+   "target": "threading.Timer",
+   "library": "threading"
+  },
+  "مؤقت_دوار": {
+   "target": "logging.handlers.TimedRotatingFileHandler",
+   "library": "logging"
+  },
+  "متاح_مفاتيح": {
+   "target": "idlelib.config_key.AVAILABLE_KEYS",
+   "library": "idlelib"
+  },
+  "متتبّع": {
+   "target": "idlelib.configdialog.tracers",
+   "library": "idlelib"
+  },
+  "متطابق_مسمّى_مجموعات": {
+   "target": "idlelib.colorizer.matched_named_groups",
+   "library": "idlelib"
+  },
+  "متعدد_2": {
+   "target": "idlelib.debugger.MULTIPLE",
+   "library": "idlelib"
+  },
+  "متغير_احصل_2": {
+   "target": "idlelib.debugger.Variable.get",
+   "library": "idlelib"
+  },
+  "متغير_بيئة": {
+   "target": "os.environ.get",
+   "library": "os"
+  },
+  "متغير_تتبّع_مسح": {
+   "target": "idlelib.configdialog.VarTrace.clear",
+   "library": "idlelib"
+  },
+  "متغير_تغيّر_إبراز_هدف": {
+   "target": "idlelib.configdialog.HighPage.var_changed_highlight_target",
+   "library": "idlelib"
+  },
+  "متغير_تغيّر_خط": {
+   "target": "idlelib.configdialog.FontPage.var_changed_font",
+   "library": "idlelib"
+  },
+  "متغير_تغيّر_سمة_مصدر": {
+   "target": "idlelib.configdialog.HighPage.var_changed_theme_source",
+   "library": "idlelib"
+  },
+  "متغير_تغيّر_لون": {
+   "target": "idlelib.configdialog.HighPage.var_changed_color",
+   "library": "idlelib"
+  },
+  "متفرقات_2": {
+   "target": "idlelib.debugger.Misc",
+   "library": "idlelib"
+  },
+  "متفرقات_تدمير_2": {
+   "target": "idlelib.debugger.Misc.destroy",
+   "library": "idlelib"
+  },
+  "متوسط": {
+   "target": "statistics.mean",
+   "library": "statistics"
+  },
+  "متوسط_توافقي": {
+   "target": "statistics.harmonic_mean",
+   "library": "statistics"
+  },
+  "متوسط_حسابي": {
+   "target": "statistics.mean",
+   "library": "statistics"
+  },
+  "متوسط_هندسي": {
+   "target": "statistics.geometric_mean",
+   "library": "statistics"
+  },
+  "مجرد": {
+   "target": "abc.ABC",
+   "library": "dataclasses"
+  },
+  "مجرى": {
+   "target": "asyncio.StreamReader",
+   "library": "asyncio"
+  },
+  "مجلد_حالي": {
+   "target": "os.getcwd",
+   "library": "os"
+  },
+  "مجلد_منزل": {
+   "target": "os.path.expanduser",
+   "library": "os"
+  },
+  "مجموع": {
+   "target": "sum",
+   "library": "math"
+  },
+  "مجموع_دقيق": {
+   "target": "math.fsum",
+   "library": "math"
+  },
+  "مجموعات_نمطية": {
+   "target": "_apl_re.groups",
+   "library": "re"
+  },
+  "مجموعة_حجة": {
+   "target": "parser.add_argument_group",
+   "library": "argparse"
+  },
+  "مجموعة_حجج": {
+   "target": "parser.add_argument_group",
+   "library": "argparse"
+  },
+  "مجموعة_متنافية": {
+   "target": "parser.add_mutually_exclusive_group",
+   "library": "argparse"
+  },
+  "مجموعة_نمطية": {
+   "target": "_apl_re.group",
+   "library": "re"
+  },
+  "محاولة_F": {
+   "target": "idlelib.autocomplete.TRY_F",
+   "library": "idlelib"
+  },
+  "محاولة_افتح_نداء_تلميح_حدث": {
+   "target": "idlelib.calltip.Calltip.try_open_calltip_event",
+   "library": "idlelib"
+  },
+  "محتويات_له": {
+   "target": "iterdir",
+   "library": "pathlib"
+  },
+  "محدود": {
+   "target": "math.isfinite",
+   "library": "math"
+  },
+  "محرر_أسفل": {
+   "target": "idlelib.editor.BOTTOM",
+   "library": "idlelib"
+  },
+  "محرر_تصفّح": {
+   "target": "idlelib.editor.BROWSE",
+   "library": "idlelib"
+  },
+  "محرر_زر": {
+   "target": "idlelib.editor.Button",
+   "library": "idlelib"
+  },
+  "محرر_قاعدة_سطر": {
+   "target": "idlelib.editor.BASELINE",
+   "library": "idlelib"
+  },
+  "محرر_كل": {
+   "target": "idlelib.editor.ALL",
+   "library": "idlelib"
+  },
+  "محرر_كلاهما": {
+   "target": "idlelib.editor.BOTH",
+   "library": "idlelib"
+  },
+  "محرر_مرساة": {
+   "target": "idlelib.editor.ANCHOR",
+   "library": "idlelib"
+  },
+  "محرر_نشط": {
+   "target": "idlelib.editor.ACTIVE",
+   "library": "idlelib"
+  },
+  "محفزات": {
+   "target": "idlelib.autocomplete.TRIGGERS",
+   "library": "idlelib"
+  },
+  "محلل": {
+   "target": "argparse.ArgumentParser",
+   "library": "argparse"
+  },
+  "محلل_إعدادات": {
+   "target": "configparser.ConfigParser",
+   "library": "configparser"
+  },
+  "محلل_سحب": {
+   "target": "_apl_xml_pull_parser",
+   "library": "xml"
+  },
+  "محلل_فرعي": {
+   "target": "subparsers.add_parser",
+   "library": "argparse"
+  },
+  "محلل_وسائط": {
+   "target": "argparse.ArgumentParser",
+   "library": "argparse"
+  },
+  "محول_سجل": {
+   "target": "logging.LoggerAdapter",
+   "library": "logging"
+  },
+  "مخفي_2": {
+   "target": "idlelib.debugger.HIDDEN",
+   "library": "idlelib"
+  },
+  "مدة": {
+   "target": "datetime.timedelta",
+   "library": "time"
+  },
+  "مرساة": {
+   "target": "idlelib.autocomplete_w.ANCHOR",
+   "library": "idlelib"
+  },
+  "مزدوج_متغير_2": {
+   "target": "idlelib.debugger.DoubleVar",
+   "library": "idlelib"
+  },
+  "مزدوج_متغير_احصل_2": {
+   "target": "idlelib.debugger.DoubleVar.get",
+   "library": "idlelib"
+  },
+  "مزدوج_نقرة_تسلسل": {
+   "target": "idlelib.autocomplete_w.DOUBLECLICK_SEQUENCE",
+   "library": "idlelib"
+  },
+  "مساحة_أسماء": {
+   "target": "_apl_xml_namespace",
+   "library": "xml"
+  },
+  "مسار_أبوين": {
+   "target": "parent",
+   "library": "pathlib"
+  },
+  "مسار_أجزاء": {
+   "target": "parts",
+   "library": "pathlib"
+  },
+  "مسار_أصول": {
+   "target": "parents",
+   "library": "pathlib"
+  },
+  "مسار_ابحث": {
+   "target": "pathlib.Path.glob",
+   "library": "pathlib"
+  },
+  "مسار_احذف": {
+   "target": "pathlib.Path.unlink",
+   "library": "pathlib"
+  },
+  "مسار_ادمج": {
+   "target": "pathlib.Path.joinpath",
+   "library": "pathlib"
+  },
+  "مسار_اسم": {
+   "target": "name",
+   "library": "pathlib"
+  },
+  "مسار_اقرأ": {
+   "target": "pathlib.Path.read_text",
+   "library": "pathlib"
+  },
+  "مسار_اكتب": {
+   "target": "pathlib.Path.write_text",
+   "library": "pathlib"
+  },
+  "مسار_المناطق": {
+   "target": "zoneinfo.TZPATH",
+   "library": "zoneinfo"
+  },
+  "مسار_امتداد": {
+   "target": "suffix",
+   "library": "pathlib"
+  },
+  "مسار_امتدادات": {
+   "target": "suffixes",
+   "library": "pathlib"
+  },
+  "مسار_بحث": {
+   "target": "sys.path",
+   "library": "os"
+  },
+  "مسار_بدون_امتداد": {
+   "target": "stem",
+   "library": "pathlib"
+  },
+  "مسار_جديد": {
+   "target": "pathlib.Path",
+   "library": "pathlib"
+  },
+  "مسار_محتويات": {
+   "target": "pathlib.Path.iterdir",
+   "library": "pathlib"
+  },
+  "مسار_مطلق": {
+   "target": "os.path.abspath",
+   "library": "os"
+  },
+  "مسار_موجود": {
+   "target": "_apl_path_exists",
+   "library": "pathlib"
+  },
+  "مسار_ناجح": {
+   "target": "idlelib.configdialog.HelpSource.path_ok",
+   "library": "idlelib"
+  },
+  "مساعدة_Metavar": {
+   "target": "MetavarTypeHelpFormatter",
+   "library": "argparse"
+  },
+  "مساعدة_إطار": {
+   "target": "idlelib.configdialog.HelpFrame",
+   "library": "idlelib"
+  },
+  "مساعدة_تلقائية": {
+   "target": "ArgumentDefaultsHelpFormatter",
+   "library": "argparse"
+  },
+  "مساعدة_شائع": {
+   "target": "idlelib.configdialog.help_common",
+   "library": "idlelib"
+  },
+  "مساعدة_صفحة": {
+   "target": "idlelib.configdialog.help_pages",
+   "library": "idlelib"
+  },
+  "مساعدة_قائمة_عنصر_أضف": {
+   "target": "idlelib.configdialog.HelpFrame.helplist_item_add",
+   "library": "idlelib"
+  },
+  "مساعدة_قائمة_عنصر_تحرير": {
+   "target": "idlelib.configdialog.HelpFrame.helplist_item_edit",
+   "library": "idlelib"
+  },
+  "مساعدة_قائمة_عنصر_حذف": {
+   "target": "idlelib.configdialog.HelpFrame.helplist_item_remove",
+   "library": "idlelib"
+  },
+  "مساعدة_كاملة": {
+   "target": "parser.format_help",
+   "library": "argparse"
+  },
+  "مساعدة_مصدر": {
+   "target": "idlelib.configdialog.HelpSource",
+   "library": "idlelib"
+  },
+  "مساعدة_مصدر_ألغِ": {
+   "target": "idlelib.configdialog.HelpSource.cancel",
+   "library": "idlelib"
+  },
+  "مساعدة_مصدر_إدخال_ناجح": {
+   "target": "idlelib.configdialog.HelpSource.entry_ok",
+   "library": "idlelib"
+  },
+  "مساعدة_مصدر_إنشاء_إضافي": {
+   "target": "idlelib.configdialog.HelpSource.create_extra",
+   "library": "idlelib"
+  },
+  "مساعدة_مصدر_إنشاء_عناصر": {
+   "target": "idlelib.configdialog.HelpSource.create_widgets",
+   "library": "idlelib"
+  },
+  "مساعدة_مصدر_اعرض_خطأ": {
+   "target": "idlelib.configdialog.HelpSource.showerror",
+   "library": "idlelib"
+  },
+  "مساعدة_مصدر_تدمير": {
+   "target": "idlelib.configdialog.HelpSource.destroy",
+   "library": "idlelib"
+  },
+  "مساعدة_مصدر_محدد": {
+   "target": "idlelib.configdialog.HelpFrame.help_source_selected",
+   "library": "idlelib"
+  },
+  "مساعدة_مصدر_ناجح": {
+   "target": "idlelib.configdialog.HelpSource.ok",
+   "library": "idlelib"
+  },
+  "مساعدة_نصية": {
+   "target": "RawDescriptionHelpFormatter",
+   "library": "argparse"
+  },
+  "مساعدة_نصية_فقط": {
+   "target": "RawTextHelpFormatter",
+   "library": "argparse"
+  },
+  "مساعدة_وسائط": {
+   "target": "help",
+   "library": "argparse"
+  },
+  "مسافات_بيضاء": {
+   "target": "string.whitespace",
+   "library": "string"
+  },
+  "مسافة": {
+   "target": "math.dist",
+   "library": "math"
+  },
+  "مسافة_بيضاء_مفاتيح": {
+   "target": "idlelib.config_key.WHITESPACE_KEYS",
+   "library": "idlelib"
+  },
+  "مساواة_عامل": {
+   "target": "operator.eq",
+   "library": "operator"
+  },
+  "مستقبل_مكتمل": {
+   "target": "future.done",
+   "library": "asyncio"
+  },
+  "مستقبل_ملغى": {
+   "target": "future.cancelled",
+   "library": "asyncio"
+  },
+  "مستمع_سجل": {
+   "target": "logging.handlers.QueueListener",
+   "library": "logging"
+  },
+  "مستوى": {
+   "target": "setLevel",
+   "library": "logging"
+  },
+  "مستوى_تحذير": {
+   "target": "logging.WARNING",
+   "library": "logging"
+  },
+  "مستوى_تصحيح": {
+   "target": "logging.DEBUG",
+   "library": "logging"
+  },
+  "مستوى_حرج": {
+   "target": "logging.CRITICAL",
+   "library": "logging"
+  },
+  "مستوى_خطأ": {
+   "target": "logging.ERROR",
+   "library": "logging"
+  },
+  "مستوى_علوي_2": {
+   "target": "idlelib.debugger.Toplevel",
+   "library": "idlelib"
+  },
+  "مستوى_فعّال": {
+   "target": "getEffectiveLevel",
+   "library": "logging"
+  },
+  "مستوى_معلومات": {
+   "target": "logging.INFO",
+   "library": "logging"
+  },
+  "مسجل": {
+   "target": "logging.getLogger",
+   "library": "logging"
+  },
+  "مسجّل": {
+   "target": "logging.getLogger",
+   "library": "logging"
+  },
+  "مسح_مفتاح_تسلسل": {
+   "target": "idlelib.config_key.GetKeysFrame.clear_key_seq",
+   "library": "idlelib"
+  },
+  "مصنع_افتراضي": {
+   "target": "field.default_factory",
+   "library": "dataclasses"
+  },
+  "مضاعف_مشترك": {
+   "target": "math.lcm",
+   "library": "math"
+  },
+  "مضروب": {
+   "target": "math.factorial",
+   "library": "math"
+  },
+  "مطابقة": {
+   "target": "re.fullmatch",
+   "library": "re"
+  },
+  "مطلق": {
+   "target": "abs",
+   "library": "math"
+  },
+  "مطلق_عشري": {
+   "target": "math.fabs",
+   "library": "math"
+  },
+  "مطلق_له": {
+   "target": "resolve",
+   "library": "pathlib"
+  },
+  "مطلوب": {
+   "target": "required",
+   "library": "argparse"
+  },
+  "معالج": {
+   "target": "logging.Handler",
+   "library": "logging"
+  },
+  "معالج_http": {
+   "target": "logging.handlers.HTTPHandler",
+   "library": "logging"
+  },
+  "معالج_nt": {
+   "target": "logging.handlers.NTEventLogHandler",
+   "library": "logging"
+  },
+  "معالج_syslog": {
+   "target": "logging.handlers.SysLogHandler",
+   "library": "logging"
+  },
+  "معالج_tcp": {
+   "target": "logging.handlers.SocketHandler",
+   "library": "logging"
+  },
+  "معالج_udp": {
+   "target": "logging.handlers.DatagramHandler",
+   "library": "logging"
+  },
+  "معالج_شاشة": {
+   "target": "logging.StreamHandler",
+   "library": "logging"
+  },
+  "معالج_ملف": {
+   "target": "logging.FileHandler",
+   "library": "logging"
+  },
+  "معرف_أحرف": {
+   "target": "idlelib.autocomplete.ID_CHARS",
+   "library": "idlelib"
+  },
+  "معرف_النسخة": {
+   "target": "version",
+   "library": "uuid"
+  },
+  "معرف_بالاسم": {
+   "target": "uuid.uuid3",
+   "library": "uuid"
+  },
+  "معرف_زمني": {
+   "target": "uuid.uuid1",
+   "library": "uuid"
+  },
+  "معرف_عملية": {
+   "target": "os.getpid",
+   "library": "os"
+  },
+  "معرف_فريد": {
+   "target": "uuid.uuid4",
+   "library": "uuid"
+  },
+  "معرف_من_نص": {
+   "target": "uuid.UUID",
+   "library": "uuid"
+  },
+  "معرف_نص": {
+   "target": "str",
+   "library": "uuid"
+  },
+  "معطّل": {
+   "target": "idlelib.autocomplete_w.DISABLED",
+   "library": "idlelib"
+  },
+  "معطّل_2": {
+   "target": "idlelib.debugger.DISABLED",
+   "library": "idlelib"
+  },
+  "معلومات": {
+   "target": "logging.info",
+   "library": "logging"
+  },
+  "مفاتيح": {
+   "target": "__slots__",
+   "library": "dataclasses"
+  },
+  "مفاتيح_افتراضية": {
+   "target": "config.defaults",
+   "library": "configparser"
+  },
+  "مفاتيح_صفحة": {
+   "target": "idlelib.configdialog.KeysPage",
+   "library": "idlelib"
+  },
+  "مفاتيح_صفحة_متغير_تغيّر_مُخصّص_اسم": {
+   "target": "idlelib.configdialog.KeysPage.var_changed_custom_name",
+   "library": "idlelib"
+  },
+  "مفاتيح_ناجح": {
+   "target": "idlelib.config_key.GetKeysFrame.keys_ok",
+   "library": "idlelib"
+  },
+  "مفتاح_المنطقة": {
+   "target": "key",
+   "library": "zoneinfo"
+  },
+  "مفرد_2": {
+   "target": "idlelib.debugger.SINGLE",
+   "library": "idlelib"
+  },
+  "مفرز": {
+   "target": "sorted",
+   "library": "math"
+  },
+  "مفصول_نافذة_2": {
+   "target": "idlelib.debugger.PanedWindow",
+   "library": "idlelib"
+  },
+  "مفصول_نافذة_أضف_2": {
+   "target": "idlelib.debugger.PanedWindow.add",
+   "library": "idlelib"
+  },
+  "مفصول_نافذة_حذف_2": {
+   "target": "idlelib.debugger.PanedWindow.remove",
+   "library": "idlelib"
+  },
+  "مفصول_نافذة_وكيل_2": {
+   "target": "idlelib.debugger.PanedWindow.proxy",
+   "library": "idlelib"
+  },
+  "مفصول_نافذة_وكيل_ضع_2": {
+   "target": "idlelib.debugger.PanedWindow.proxy_place",
+   "library": "idlelib"
+  },
+  "مفكرة": {
+   "target": "idlelib.configdialog.Notebook",
+   "library": "idlelib"
+  },
+  "مفكرة_أدخل": {
+   "target": "idlelib.configdialog.Notebook.insert",
+   "library": "idlelib"
+  },
+  "مفكرة_أضف": {
+   "target": "idlelib.configdialog.Notebook.add",
+   "library": "idlelib"
+  },
+  "مفكرة_اختر": {
+   "target": "idlelib.configdialog.Notebook.select",
+   "library": "idlelib"
+  },
+  "مفكرة_فهرس": {
+   "target": "idlelib.configdialog.Notebook.index",
+   "library": "idlelib"
+  },
+  "مقارن_بالعكس": {
+   "target": "functools.cmp_to_key",
+   "library": "functools"
+  },
+  "مقارنة_آمنة": {
+   "target": "secrets.compare_digest",
+   "library": "secrets"
+  },
+  "مقارنة_عشري": {
+   "target": "_apl_decimal_cmp",
+   "library": "decimal"
+  },
+  "مقام_كسر": {
+   "target": "denominator",
+   "library": "fractions"
+  },
+  "مقرب": {
+   "target": "round",
+   "library": "math"
+  },
+  "مقلوب_القيمة": {
+   "target": "_apl_operator_invert",
+   "library": "operator"
+  },
+  "مقلوب_كسر": {
+   "target": "_apl_fraction_recip",
+   "library": "fractions"
+  },
+  "مقياس_إحداثيات_2": {
+   "target": "idlelib.debugger.Scale.coords",
+   "library": "idlelib"
+  },
+  "مقياس_احصل_2": {
+   "target": "idlelib.debugger.Scale.get",
+   "library": "idlelib"
+  },
+  "مقياس_عيّن_2": {
+   "target": "idlelib.debugger.Scale.set",
+   "library": "idlelib"
+  },
+  "مكدس_عرض": {
+   "target": "idlelib.debugger.StackViewer",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_أضف_ذيلياً": {
+   "target": "idlelib.debugger.StackViewer.append",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_إغلاق": {
+   "target": "idlelib.debugger.StackViewer.close",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_احصل": {
+   "target": "idlelib.debugger.StackViewer.get",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_اختر": {
+   "target": "idlelib.debugger.StackViewer.select",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_اعرض_مصدر": {
+   "target": "idlelib.debugger.StackViewer.show_source",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_اعمل_قائمة": {
+   "target": "idlelib.debugger.StackViewer.make_menu",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_افتراضي": {
+   "target": "idlelib.debugger.StackViewer.default",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_تشغيل_اختر": {
+   "target": "idlelib.debugger.StackViewer.on_select",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_تشغيل_مزدوج": {
+   "target": "idlelib.debugger.StackViewer.on_double",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_قائمة": {
+   "target": "idlelib.debugger.StackViewer.menu",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_لأسفل_حدث": {
+   "target": "idlelib.debugger.StackViewer.down_event",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_لأعلى_حدث": {
+   "target": "idlelib.debugger.StackViewer.up_event",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_مزدوج_نقرة_حدث": {
+   "target": "idlelib.debugger.StackViewer.double_click_event",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_مسح": {
+   "target": "idlelib.debugger.StackViewer.clear",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_ملء_قائمة": {
+   "target": "idlelib.debugger.StackViewer.fill_menu",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_منبثق_حدث": {
+   "target": "idlelib.debugger.StackViewer.popup_event",
+   "library": "idlelib"
+  },
+  "مكدس_عرض_نقرة_حدث": {
+   "target": "idlelib.debugger.StackViewer.click_event",
+   "library": "idlelib"
+  },
+  "مكدس_مهمة": {
+   "target": "task.print_stack",
+   "library": "asyncio"
+  },
+  "ملف_افتح_2": {
+   "target": "idlelib.browser.file_open",
+   "library": "idlelib"
+  },
+  "ملفوف_كائن_شجرة_عنصر": {
+   "target": "idlelib.debugobj_r.WrappedObjectTreeItem",
+   "library": "idlelib"
+  },
+  "من_النص_إلى_منطقة": {
+   "target": "_apl_zone_from_key",
+   "library": "zoneinfo"
+  },
+  "من_جسون": {
+   "target": "json.loads",
+   "library": "json"
+  },
+  "من_عددين": {
+   "target": "fractions.Fraction",
+   "library": "fractions"
+  },
+  "من_ملف": {
+   "target": "parser.parse_args",
+   "library": "argparse"
+  },
+  "من_ملف_جسون": {
+   "target": "json.load",
+   "library": "json"
+  },
+  "من_ملف_وسائط": {
+   "target": "parser.fromfile_prefix_chars",
+   "library": "argparse"
+  },
+  "من_نص_إكس_إم_إل": {
+   "target": "_apl_xml_fromstring",
+   "library": "xml"
+  },
+  "من_نص_عشري": {
+   "target": "decimal.Decimal",
+   "library": "decimal"
+  },
+  "من_نص_وقت": {
+   "target": "datetime.datetime.strptime",
+   "library": "time"
+  },
+  "من_نوع": {
+   "target": "assertIsInstance",
+   "library": "unittest"
+  },
+  "من_نوع_بيانات": {
+   "target": "isinstance",
+   "library": "dataclasses"
+  },
+  "منتشر": {
+   "target": "propagate",
+   "library": "logging"
+  },
+  "منطقة_زمنية": {
+   "target": "zoneinfo.ZoneInfo",
+   "library": "zoneinfo"
+  },
+  "منطقة_من_النص": {
+   "target": "zoneinfo.ZoneInfo",
+   "library": "zoneinfo"
+  },
+  "منفذ_مجرى": {
+   "target": "writer.get_extra_info",
+   "library": "asyncio"
+  },
+  "منوال": {
+   "target": "statistics.mode",
+   "library": "statistics"
+  },
+  "مهام_معلقة": {
+   "target": "pending",
+   "library": "asyncio"
+  },
+  "مهام_مكتملة": {
+   "target": "done",
+   "library": "asyncio"
+  },
+  "مهلة_تزامن": {
+   "target": "asyncio.timeout",
+   "library": "asyncio"
+  },
+  "مهمة_تزامن": {
+   "target": "asyncio.Task",
+   "library": "asyncio"
+  },
+  "مهمة_خيوط": {
+   "target": "threading.Thread",
+   "library": "threading"
+  },
+  "موجود": {
+   "target": "os.path.exists",
+   "library": "os"
+  },
+  "موجود_له": {
+   "target": "exists",
+   "library": "pathlib"
+  },
+  "ميل": {
+   "target": "statistics.linear_regression",
+   "library": "statistics"
+  },
+  "مُعَطَّل": {
+   "target": "disabled",
+   "library": "logging"
+  },
+  "مُكوِّن": {
+   "target": "configparser.ConfigParser",
+   "library": "configparser"
+  },
+  "مُكوِّن_إعدادات": {
+   "target": "configparser.ConfigParser",
+   "library": "configparser"
+  },
+  "مُنسَق": {
+   "target": "parser.formatter_class",
+   "library": "argparse"
+  },
+  "ناتج_أوامر": {
+   "target": "subprocess.check_output",
+   "library": "subprocess"
+  },
+  "ناتج_ديكارتي": {
+   "target": "itertools.product",
+   "library": "itertools"
+  },
+  "نتيجة_مستقبل": {
+   "target": "future.result",
+   "library": "asyncio"
+  },
+  "نتيجة_مهمة": {
+   "target": "task.result",
+   "library": "asyncio"
+  },
+  "نداء_تلميح": {
+   "target": "idlelib.calltip.Calltip",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_W_أخف_تسلسلات": {
+   "target": "idlelib.calltip_w.HIDE_SEQUENCES",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_W_صلب": {
+   "target": "idlelib.calltip_w.SOLID",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_W_فحص_أخف_حدث": {
+   "target": "idlelib.calltip_w.CalltipWindow.checkhide_event",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_W_يسار": {
+   "target": "idlelib.calltip_w.LEFT",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_إغلاق": {
+   "target": "idlelib.calltip.Calltip.close",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_مفرط_محلل": {
+   "target": "idlelib.calltip.HyperParser",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_مفرط_محلل_احصل_تعبير": {
+   "target": "idlelib.calltip.HyperParser.get_expression",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_مفرط_محلل_احصل_محيط_أقواس": {
+   "target": "idlelib.calltip.HyperParser.get_surrounding_brackets",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_مفرط_محلل_عيّن_فهرس": {
+   "target": "idlelib.calltip.HyperParser.set_index",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_مفرط_محلل_هو_في_شيفرة": {
+   "target": "idlelib.calltip.HyperParser.is_in_code",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_مفرط_محلل_هو_في_نص": {
+   "target": "idlelib.calltip.HyperParser.is_in_string",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_نافذة": {
+   "target": "idlelib.calltip_w.CalltipWindow",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_نافذة_أخف_تلميح": {
+   "target": "idlelib.calltip_w.CalltipWindow.hidetip",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_نافذة_أخف_حدث": {
+   "target": "idlelib.calltip_w.CalltipWindow.hide_event",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_نافذة_احصل_موضع": {
+   "target": "idlelib.calltip_w.CalltipWindow.get_position",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_نافذة_اعرض_تلميح": {
+   "target": "idlelib.calltip_w.CalltipWindow.showtip",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_نافذة_اعرض_محتويات": {
+   "target": "idlelib.calltip_w.CalltipWindow.showcontents",
+   "library": "idlelib"
+  },
+  "نداء_تلميح_نافذة_موضع_نافذة": {
+   "target": "idlelib.calltip_w.CalltipWindow.position_window",
+   "library": "idlelib"
+  },
+  "نسبي_له": {
+   "target": "absolute",
+   "library": "pathlib"
+  },
+  "نسخ_الإشارة": {
+   "target": "math.copysign",
+   "library": "math"
+  },
+  "نسخ_العنصر": {
+   "target": "_apl_xml_copy",
+   "library": "xml"
+  },
+  "نسخ_عشري": {
+   "target": "_apl_decimal_copy",
+   "library": "decimal"
+  },
+  "نسخ_محتوى": {
+   "target": "shutil.copyfile",
+   "library": "shutil"
+  },
+  "نسخ_ملف": {
+   "target": "shutil.copy",
+   "library": "os"
+  },
+  "نسخة_المعرف": {
+   "target": "version",
+   "library": "uuid"
+  },
+  "نسق_الوقت": {
+   "target": "datetime.datetime.strftime",
+   "library": "datetime"
+  },
+  "نسّق_إكس_إم_إل": {
+   "target": "_apl_xml_pretty",
+   "library": "xml"
+  },
+  "نشط": {
+   "target": "is_alive",
+   "library": "threading"
+  },
+  "نشط_2": {
+   "target": "idlelib.debugger.ACTIVE",
+   "library": "idlelib"
+  },
+  "نشط_أوامر": {
+   "target": "process.poll",
+   "library": "subprocess"
+  },
+  "نص_أدخل_2": {
+   "target": "idlelib.debugger.Text.insert",
+   "library": "idlelib"
+  },
+  "نص_أفرغ_2": {
+   "target": "idlelib.debugger.Text.dump",
+   "library": "idlelib"
+  },
+  "نص_ابحث_2": {
+   "target": "idlelib.debugger.Text.search",
+   "library": "idlelib"
+  },
+  "نص_احصل_2": {
+   "target": "idlelib.debugger.Text.get",
+   "library": "idlelib"
+  },
+  "نص_استبدال_2": {
+   "target": "idlelib.debugger.Text.replace",
+   "library": "idlelib"
+  },
+  "نص_العنصر": {
+   "target": "text",
+   "library": "xml"
+  },
+  "نص_انظر_2": {
+   "target": "idlelib.debugger.Text.see",
+   "library": "idlelib"
+  },
+  "نص_تحرير_2": {
+   "target": "idlelib.debugger.Text.edit",
+   "library": "idlelib"
+  },
+  "نص_تحرير_صفّر_2": {
+   "target": "idlelib.debugger.Text.edit_reset",
+   "library": "idlelib"
+  },
+  "نص_تحرير_فاصل_2": {
+   "target": "idlelib.debugger.Text.edit_separator",
+   "library": "idlelib"
+  },
+  "نص_تحرير_مُعدّل_2": {
+   "target": "idlelib.debugger.Text.edit_modified",
+   "library": "idlelib"
+  },
+  "نص_تصحيح_2": {
+   "target": "idlelib.debugger.Text.debug",
+   "library": "idlelib"
+  },
+  "نص_حذف_2": {
+   "target": "idlelib.debugger.Text.delete",
+   "library": "idlelib"
+  },
+  "نص_صندوق_محاذ_2": {
+   "target": "idlelib.debugger.Text.bbox",
+   "library": "idlelib"
+  },
+  "نص_صورة_أسماء_2": {
+   "target": "idlelib.debugger.Text.image_names",
+   "library": "idlelib"
+  },
+  "نص_صورة_إنشاء_2": {
+   "target": "idlelib.debugger.Text.image_create",
+   "library": "idlelib"
+  },
+  "نص_صورة_احصل_على_إعداد_2": {
+   "target": "idlelib.debugger.Text.image_cget",
+   "library": "idlelib"
+  },
+  "نص_صورة_ضبط_2": {
+   "target": "idlelib.debugger.Text.image_configure",
+   "library": "idlelib"
+  },
+  "نص_عدد_2": {
+   "target": "idlelib.debugger.Text.count",
+   "library": "idlelib"
+  },
+  "نص_علامة_أسماء_2": {
+   "target": "idlelib.debugger.Text.mark_names",
+   "library": "idlelib"
+  },
+  "نص_علامة_إلغاء_تعيين_2": {
+   "target": "idlelib.debugger.Text.mark_unset",
+   "library": "idlelib"
+  },
+  "نص_علامة_التالي_2": {
+   "target": "idlelib.debugger.Text.mark_next",
+   "library": "idlelib"
+  },
+  "نص_علامة_سابق_2": {
+   "target": "idlelib.debugger.Text.mark_previous",
+   "library": "idlelib"
+  },
+  "نص_علامة_عيّن_2": {
+   "target": "idlelib.debugger.Text.mark_set",
+   "library": "idlelib"
+  },
+  "نص_فهرس_2": {
+   "target": "idlelib.debugger.Text.index",
+   "library": "idlelib"
+  },
+  "نص_كامل": {
+   "target": "_apl_xml_text",
+   "library": "xml"
+  },
+  "نص_له": {
+   "target": "as_posix",
+   "library": "pathlib"
+  },
+  "نص_متغير_2": {
+   "target": "idlelib.debugger.StringVar",
+   "library": "idlelib"
+  },
+  "نص_متغير_احصل_2": {
+   "target": "idlelib.debugger.StringVar.get",
+   "library": "idlelib"
+  },
+  "نص_مصنع": {
+   "target": "text_factory",
+   "library": "sqlite3"
+  },
+  "نص_مقارنة_2": {
+   "target": "idlelib.debugger.Text.compare",
+   "library": "idlelib"
+  },
+  "نص_نافذة_أسماء_2": {
+   "target": "idlelib.debugger.Text.window_names",
+   "library": "idlelib"
+  },
+  "نص_نافذة_إعداد_2": {
+   "target": "idlelib.debugger.Text.window_config",
+   "library": "idlelib"
+  },
+  "نص_نافذة_إنشاء_2": {
+   "target": "idlelib.debugger.Text.window_create",
+   "library": "idlelib"
+  },
+  "نص_نافذة_احصل_على_إعداد_2": {
+   "target": "idlelib.debugger.Text.window_cget",
+   "library": "idlelib"
+  },
+  "نص_نافذة_ضبط_2": {
+   "target": "idlelib.debugger.Text.window_configure",
+   "library": "idlelib"
+  },
+  "نص_نظير_أسماء_2": {
+   "target": "idlelib.debugger.Text.peer_names",
+   "library": "idlelib"
+  },
+  "نص_نظير_إنشاء_2": {
+   "target": "idlelib.debugger.Text.peer_create",
+   "library": "idlelib"
+  },
+  "نص_وسم_أسماء_2": {
+   "target": "idlelib.debugger.Text.tag_names",
+   "library": "idlelib"
+  },
+  "نص_وسم_أضف_2": {
+   "target": "idlelib.debugger.Text.tag_add",
+   "library": "idlelib"
+  },
+  "نص_وسم_ألغِ_الربط_2": {
+   "target": "idlelib.debugger.Text.tag_unbind",
+   "library": "idlelib"
+  },
+  "نص_وسم_إعداد_2": {
+   "target": "idlelib.debugger.Text.tag_config",
+   "library": "idlelib"
+  },
+  "نص_وسم_احصل_على_إعداد_2": {
+   "target": "idlelib.debugger.Text.tag_cget",
+   "library": "idlelib"
+  },
+  "نص_وسم_اربط_2": {
+   "target": "idlelib.debugger.Text.tag_bind",
+   "library": "idlelib"
+  },
+  "نص_وسم_ارفع_2": {
+   "target": "idlelib.debugger.Text.tag_raise",
+   "library": "idlelib"
+  },
+  "نص_وسم_التالي_مدى_2": {
+   "target": "idlelib.debugger.Text.tag_nextrange",
+   "library": "idlelib"
+  },
+  "نص_وسم_السابق_مدى_2": {
+   "target": "idlelib.debugger.Text.tag_prevrange",
+   "library": "idlelib"
+  },
+  "نص_وسم_حذف_2": {
+   "target": "idlelib.debugger.Text.tag_delete",
+   "library": "idlelib"
+  },
+  "نص_وسم_حذف_3": {
+   "target": "idlelib.debugger.Text.tag_remove",
+   "library": "idlelib"
+  },
+  "نص_وسم_صغّر_2": {
+   "target": "idlelib.debugger.Text.tag_lower",
+   "library": "idlelib"
+  },
+  "نص_وسم_ضبط_2": {
+   "target": "idlelib.debugger.Text.tag_configure",
+   "library": "idlelib"
+  },
+  "نص_وسم_مديات_2": {
+   "target": "idlelib.debugger.Text.tag_ranges",
+   "library": "idlelib"
+  },
+  "نطاق_اسم_عرض": {
+   "target": "idlelib.debugger.NamespaceViewer",
+   "library": "idlelib"
+  },
+  "نطاق_اسم_عرض_إغلاق": {
+   "target": "idlelib.debugger.NamespaceViewer.close",
+   "library": "idlelib"
+  },
+  "نطاق_الرابط": {
+   "target": "urllib.parse.urlparse",
+   "library": "urllib"
+  },
+  "نطاق_دنس": {
+   "target": "uuid.NAMESPACE_DNS",
+   "library": "uuid"
+  },
+  "نطاق_رابط": {
+   "target": "uuid.NAMESPACE_URL",
+   "library": "uuid"
+  },
+  "نطاق_شهادة": {
+   "target": "uuid.NAMESPACE_X500",
+   "library": "uuid"
+  },
+  "نطاق_معرف": {
+   "target": "uuid.NAMESPACE_OID",
+   "library": "uuid"
+  },
+  "نفذ": {
+   "target": "execute",
+   "library": "sqlite3"
+  },
+  "نفذ_أوامر": {
+   "target": "subprocess.run",
+   "library": "subprocess"
+  },
+  "نفذ_اختبار": {
+   "target": "testRunner.run",
+   "library": "unittest"
+  },
+  "نفذ_استعلام": {
+   "target": "execute",
+   "library": "sqlite3"
+  },
+  "نفذ_سكريبت": {
+   "target": "executescript",
+   "library": "sqlite3"
+  },
+  "نفذ_كثير": {
+   "target": "executemany",
+   "library": "sqlite3"
+  },
+  "نفس_التسلسل": {
+   "target": "assertSequenceEqual",
+   "library": "unittest"
+  },
+  "نفس_السطر": {
+   "target": "assertMultiLineEqual",
+   "library": "unittest"
+  },
+  "نفس_الصف": {
+   "target": "assertTupleEqual",
+   "library": "unittest"
+  },
+  "نفس_العدد": {
+   "target": "assertCountEqual",
+   "library": "unittest"
+  },
+  "نفس_القائمة": {
+   "target": "assertListEqual",
+   "library": "unittest"
+  },
+  "نفس_القاموس": {
+   "target": "assertDictEqual",
+   "library": "unittest"
+  },
+  "نفس_المجموعة": {
+   "target": "assertSetEqual",
+   "library": "unittest"
+  },
+  "نقطة_عشرية": {
+   "target": "decimal.getcontext().prec",
+   "library": "decimal"
+  },
+  "نقل_ملف": {
+   "target": "shutil.move",
+   "library": "os"
+  },
+  "نمط_أرقام": {
+   "target": "r'\\d+'",
+   "library": "re"
+  },
+  "نمط_أي_حرف": {
+   "target": "r'.'",
+   "library": "re"
+  },
+  "نمط_بداية": {
+   "target": "r'^'",
+   "library": "re"
+  },
+  "نمط_حرف": {
+   "target": "r'\\w'",
+   "library": "re"
+  },
+  "نمط_حروف": {
+   "target": "r'\\w+'",
+   "library": "re"
+  },
+  "نمط_رقم": {
+   "target": "r'\\d'",
+   "library": "re"
+  },
+  "نمط_زائد": {
+   "target": "r'\\+'",
+   "library": "re"
+  },
+  "نمط_ضبط": {
+   "target": "idlelib.configdialog.Style.configure",
+   "library": "idlelib"
+  },
+  "نمط_علامة_استفهام": {
+   "target": "r'\\?'",
+   "library": "re"
+  },
+  "نمط_مسافات": {
+   "target": "r'\\s+'",
+   "library": "re"
+  },
+  "نمط_مسافة": {
+   "target": "r'\\s'",
+   "library": "re"
+  },
+  "نمط_نجمة": {
+   "target": "r'\\*'",
+   "library": "re"
+  },
+  "نمط_نقطة": {
+   "target": "r'\\.'",
+   "library": "re"
+  },
+  "نمط_نهاية": {
+   "target": "r'$'",
+   "library": "re"
+  },
+  "نهاية_2": {
+   "target": "idlelib.debugger.END",
+   "library": "idlelib"
+  },
+  "نهاية_مساعدة": {
+   "target": "parser.formatter_class",
+   "library": "argparse"
+  },
+  "نوع": {
+   "target": "type",
+   "library": "argparse"
+  },
+  "نوع_بيانات": {
+   "target": "type",
+   "library": "dataclasses"
+  },
+  "نوع_تعداد": {
+   "target": "_apl_enum",
+   "library": "enum"
+  },
+  "نوع_حقل": {
+   "target": "field.type",
+   "library": "dataclasses"
+  },
+  "نوع_صف": {
+   "target": "tuple",
+   "library": "argparse"
+  },
+  "نوع_عدد_صحيح": {
+   "target": "int",
+   "library": "argparse"
+  },
+  "نوع_عدد_عشري": {
+   "target": "float",
+   "library": "argparse"
+  },
+  "نوع_قائمة": {
+   "target": "list",
+   "library": "argparse"
+  },
+  "نوع_قاموس": {
+   "target": "dict",
+   "library": "argparse"
+  },
+  "نوع_مجموعة": {
+   "target": "set",
+   "library": "argparse"
+  },
+  "نوع_منطقي": {
+   "target": "bool",
+   "library": "argparse"
+  },
+  "نوع_نص": {
+   "target": "str",
+   "library": "argparse"
+  },
+  "نوم": {
+   "target": "asyncio.sleep",
+   "library": "asyncio"
+  },
+  "نوم_خيوط": {
+   "target": "time.sleep",
+   "library": "threading"
+  },
+  "هرب": {
+   "target": "re.escape",
+   "library": "re"
+  },
+  "هروب": {
+   "target": "escapechar",
+   "library": "csv"
+  },
+  "هل_مغلق": {
+   "target": "writer.is_closing",
+   "library": "asyncio"
+  },
+  "هو": {
+   "target": "assertIs",
+   "library": "unittest"
+  },
+  "هو_رابط_مطلق": {
+   "target": "os.path.isabs",
+   "library": "os"
+  },
+  "هو_مجلد": {
+   "target": "os.path.isdir",
+   "library": "os"
+  },
+  "هو_مجلد_له": {
+   "target": "is_dir",
+   "library": "pathlib"
+  },
+  "هو_ملف": {
+   "target": "os.path.isfile",
+   "library": "os"
+  },
+  "هو_ملف_له": {
+   "target": "is_file",
+   "library": "pathlib"
+  },
+  "واحد": {
+   "target": "1",
+   "library": "argparse"
+  },
+  "واحد_أو_أكثر": {
+   "target": "+",
+   "library": "argparse"
+  },
+  "وتر": {
+   "target": "math.hypot",
+   "library": "math"
+  },
+  "وجهة": {
+   "target": "dest",
+   "library": "argparse"
+  },
+  "وحدة_2": {
+   "target": "idlelib.debugger.UNITS",
+   "library": "idlelib"
+  },
+  "وحدة_الدقة": {
+   "target": "math.ulp",
+   "library": "math"
+  },
+  "وسائط": {
+   "target": "parser.parse_args",
+   "library": "argparse"
+  },
+  "وسيط": {
+   "target": "statistics.median",
+   "library": "statistics"
+  },
+  "وسيط_مجمع": {
+   "target": "statistics.median_grouped",
+   "library": "statistics"
+  },
+  "وسيط_مرتفع": {
+   "target": "statistics.median_high",
+   "library": "statistics"
+  },
+  "وسيط_منخفض": {
+   "target": "statistics.median_low",
+   "library": "statistics"
+  },
+  "وصف": {
+   "target": "parser.description",
+   "library": "argparse"
+  },
+  "وقت": {
+   "target": "time.time",
+   "library": "time"
+  },
+  "وقت_تعديل": {
+   "target": "os.path.getmtime",
+   "library": "os"
+  },
+  "وقت_حلقة": {
+   "target": "loop.time",
+   "library": "asyncio"
+  },
+  "وقت_رتيب": {
+   "target": "time.monotonic",
+   "library": "time"
+  },
+  "وقت_عالمي": {
+   "target": "time.gmtime",
+   "library": "time"
+  },
+  "وقت_عملية": {
+   "target": "time.process_time",
+   "library": "time"
+  },
+  "وقت_فقط": {
+   "target": "datetime.time",
+   "library": "time"
+  },
+  "وقت_محلي": {
+   "target": "time.localtime",
+   "library": "time"
+  },
+  "وقت_نص": {
+   "target": "time.ctime",
+   "library": "time"
+  },
+  "وقت_نومي": {
+   "target": "time.sleep",
+   "library": "time"
+  },
+  "ويندوز_صفحة": {
+   "target": "idlelib.configdialog.WinPage",
+   "library": "idlelib"
+  },
+  "ويندوز_صفحة_تهيئة_متحققون": {
+   "target": "idlelib.configdialog.WinPage.init_validators",
+   "library": "idlelib"
+  },
+  "ي": {
+   "target": "math.e",
+   "library": "math"
+  },
+  "يحذر": {
+   "target": "assertWarns",
+   "library": "unittest"
+  },
+  "يحذر_نمط": {
+   "target": "assertWarnsRegex",
+   "library": "unittest"
+  },
+  "يرفع": {
+   "target": "assertRaises",
+   "library": "unittest"
+  },
+  "يرفع_نمط": {
+   "target": "assertRaisesRegex",
+   "library": "unittest"
+  },
+  "يسار_2": {
+   "target": "idlelib.debugger.LEFT",
+   "library": "idlelib"
+  },
+  "يسجل": {
+   "target": "assertLogs",
+   "library": "unittest"
+  },
+  "يطابق_نمط": {
+   "target": "assertRegex",
+   "library": "unittest"
+  },
+  "يملك": {
+   "target": "hasattr",
+   "library": "dataclasses"
+  },
+  "يمين_2": {
+   "target": "idlelib.debugger.RIGHT",
+   "library": "idlelib"
+  },
+  "يوجد_خيار": {
+   "target": "config.has_option",
+   "library": "configparser"
+  },
+  "يوجد_قسم": {
+   "target": "config.has_section",
+   "library": "configparser"
+  },
+  "يوم_أسبوع_الآن": {
+   "target": "datetime.datetime.now().weekday()",
+   "library": "time"
+  },
+  "يوم_الآن": {
+   "target": "datetime.datetime.now().day",
+   "library": "time"
+  }
+ },
+ "failed": {}
+}
