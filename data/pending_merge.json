@@ -1,50 +1,48 @@
 {
- "generated_at": "2026-12-29T14:57:38Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-29T15:29:08Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1417,
-   "name": "bunsetsu",
-   "title": "مكتبة bunsetsu للغة APL",
-   "repo": "AmmarBasha2011/apl-bunsetsu"
+   "name": "adb_connect_qr",
+   "repo": "AmmarBasha2011/apl-adb_connect_qr",
+   "title": "مكتبة adb_connect_qr للغة APL",
+   "row": 1425
   },
   {
-   "row": 1418,
-   "name": "flashlib",
-   "title": "مكتبة flashlib للغة APL",
-   "repo": "AmmarBasha2011/apl-flashlib"
+   "name": "doorknock",
+   "repo": "AmmarBasha2011/apl-doorknock",
+   "title": "مكتبة doorknock للغة APL",
+   "row": 1426
   },
   {
-   "row": 1420,
-   "name": "mcp_html_uploader",
-   "title": "مكتبة mcp_html_uploader للغة APL",
-   "repo": "AmmarBasha2011/apl-mcp_html_uploader"
+   "name": "fakepilot",
+   "repo": "AmmarBasha2011/apl-fakepilot",
+   "title": "مكتبة fakepilot للغة APL",
+   "row": 1427
   },
   {
-   "row": 1421,
-   "name": "npysearch",
-   "title": "مكتبة npysearch للغة APL",
-   "repo": "AmmarBasha2011/apl-npysearch"
+   "name": "nousviz_client",
+   "repo": "AmmarBasha2011/apl-nousviz_client",
+   "title": "مكتبة nousviz_client للغة APL",
+   "row": 1428
   },
   {
-   "row": 1422,
-   "name": "soundsource",
-   "title": "مكتبة soundsource للغة APL",
-   "repo": "AmmarBasha2011/apl-soundsource"
+   "name": "pytrosna",
+   "repo": "AmmarBasha2011/apl-pytrosna",
+   "title": "مكتبة pytrosna للغة APL",
+   "row": 1429
   },
   {
-   "row": 1423,
-   "name": "codex_sdlc",
-   "title": "مكتبة codex_sdlc للغة APL",
-   "repo": "AmmarBasha2011/apl-codex_sdlc"
+   "name": "totpkit",
+   "repo": "AmmarBasha2011/apl-totpkit",
+   "title": "مكتبة totpkit للغة APL",
+   "row": 1430
   },
   {
-   "row": 1424,
-   "name": "xpublish_erddap",
-   "title": "مكتبة xpublish_erddap للغة APL",
-   "repo": "AmmarBasha2011/apl-xpublish_erddap"
+   "name": "tailcam",
+   "repo": "AmmarBasha2011/apl-tailcam",
+   "title": "مكتبة tailcam للغة APL",
+   "row": 1431
   }
- ],
- "closed_from": "2026-12-29T13:40:19Z"
+ ]
 }
