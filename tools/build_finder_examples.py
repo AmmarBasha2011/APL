@@ -28,7 +28,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FINDER = ROOT / "tools" / "finders" / "finders.apl"
 TARGET = ROOT / "tools" / "finder_examples.json"
-LIMIT_SECONDS = 3
+LIMIT_SECONDS = 30  # a snippet runs in its own process now: startup alone costs ~0.2 s
+
+# A snippet is written by a third party, so it runs in a separate interpreter with a clean
+# environment, a scratch cwd, no bytecode and -I (no user site, no PYTHON* env). The guard below
+# closes the Python-level network paths; it is a barrier, not a jail, and the point is that a
+# package's example cannot reach our tokens, our cwd or the network by accident or on purpose.
+GUARD = """
+import socket as _socket
+
+
+def _no_network(*_args, **_kwargs):
+    raise OSError("network is disabled while building finder examples")
+
+
+_socket.socket = _no_network
+_socket.create_connection = _no_network
+_socket.getaddrinfo = _no_network
+"""
+TIMED_OUT = 0
 
 
 def utf8_streams() -> None:
@@ -73,25 +91,51 @@ def _alarm(_signum, _frame):
     raise TimeoutError("took too long")
 
 
-def run_snippet(snippet: str, space: dict) -> str | None:
-    """The snippet's printed output, or None when it does not run."""
+def run_snippet(snippet: str, space: dict | None = None) -> str | None:
+    """The snippet's printed output, or None when it does not run.
+
+    `space` is accepted for call compatibility and is no longer used: the snippet runs in its
+    own process, which builds the runtime itself.
+    """
     from core.runner.compiler import transpile
+    global TIMED_OUT
     try:
         code = transpile(snippet)
     except Exception:
         return None
-    buffer = io.StringIO()
-    old = signal.signal(signal.SIGALRM, _alarm)
-    signal.alarm(LIMIT_SECONDS)
-    try:
-        with contextlib.redirect_stdout(buffer):
-            exec(compile(code, "<finder-example>", "exec"), space)
-    except BaseException:  # noqa: BLE001 - any failure means "no example"
+    from core.runner.runtime import _RUNTIME
+    script = GUARD + "\n" + _RUNTIME + "\n" + code
+    with tempfile.TemporaryDirectory(prefix="finder-example-") as scratch:
+        path = os.path.join(scratch, "example.py")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(script)
+        env = {
+            "PATH": os.environ.get("PATH", ""),
+            "HOME": scratch,
+            "TMPDIR": scratch,
+            "LANG": "C.UTF-8",
+            "PYTHONIOENCODING": "utf-8",
+        }
+        try:
+            done = subprocess.run(  # nosec B603 - fixed argv, no shell, no user string
+                [sys.executable, "-I", "-B", path],
+                cwd=scratch,
+                env=env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=LIMIT_SECONDS,
+            )
+        except subprocess.TimeoutExpired:
+            # A snippet that hangs is a failed example, not a failed build.
+            TIMED_OUT += 1
+            return None
+        except OSError:
+            return None
+    if done.returncode != 0:
         return None
-    finally:
-        signal.alarm(0)
-        signal.signal(signal.SIGALRM, old)
-    out = clean(buffer.getvalue())
+    out = clean(done.stdout)
     # A repr with a memory address changes on every run and teaches nothing.
     if "object at 0x" in out:
         return None
@@ -132,6 +176,7 @@ def build() -> dict:
                  "بيتولّد بـ tools/build_finder_examples.py.",
         "entries": len(entries),
         "tried": tried,
+        "timed_out": TIMED_OUT,
         "examples": examples,
     }
 
