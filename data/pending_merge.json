@@ -1,12 +1,14 @@
 {
- "generated_at": "2026-12-29T00:52:54Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-29T01:51:53Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1415,
    "name": "kivera",
-   "repo": "AmmarBasha2011/apl-kivera",
    "title": "مكتبة kivera للغة APL",
-   "row": 1415
+   "repo": "AmmarBasha2011/apl-kivera"
   }
- ]
+ ],
+ "closed_from": "2026-12-29T00:52:54Z"
 }
