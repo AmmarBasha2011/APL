@@ -1,48 +1,50 @@
 {
- "generated_at": "2026-12-29T13:40:19Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-29T14:57:38Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1417,
    "name": "bunsetsu",
-   "repo": "AmmarBasha2011/apl-bunsetsu",
    "title": "مكتبة bunsetsu للغة APL",
-   "row": 1417
+   "repo": "AmmarBasha2011/apl-bunsetsu"
   },
   {
+   "row": 1418,
    "name": "flashlib",
-   "repo": "AmmarBasha2011/apl-flashlib",
    "title": "مكتبة flashlib للغة APL",
-   "row": 1418
+   "repo": "AmmarBasha2011/apl-flashlib"
   },
   {
+   "row": 1420,
    "name": "mcp_html_uploader",
-   "repo": "AmmarBasha2011/apl-mcp_html_uploader",
    "title": "مكتبة mcp_html_uploader للغة APL",
-   "row": 1420
+   "repo": "AmmarBasha2011/apl-mcp_html_uploader"
   },
   {
+   "row": 1421,
    "name": "npysearch",
-   "repo": "AmmarBasha2011/apl-npysearch",
    "title": "مكتبة npysearch للغة APL",
-   "row": 1421
+   "repo": "AmmarBasha2011/apl-npysearch"
   },
   {
+   "row": 1422,
    "name": "soundsource",
-   "repo": "AmmarBasha2011/apl-soundsource",
    "title": "مكتبة soundsource للغة APL",
-   "row": 1422
+   "repo": "AmmarBasha2011/apl-soundsource"
   },
   {
+   "row": 1423,
    "name": "codex_sdlc",
-   "repo": "AmmarBasha2011/apl-codex_sdlc",
    "title": "مكتبة codex_sdlc للغة APL",
-   "row": 1423
+   "repo": "AmmarBasha2011/apl-codex_sdlc"
   },
   {
+   "row": 1424,
    "name": "xpublish_erddap",
-   "repo": "AmmarBasha2011/apl-xpublish_erddap",
    "title": "مكتبة xpublish_erddap للغة APL",
-   "row": 1424
+   "repo": "AmmarBasha2011/apl-xpublish_erddap"
   }
- ]
+ ],
+ "closed_from": "2026-12-29T13:40:19Z"
 }
