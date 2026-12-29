@@ -118,10 +118,6 @@
    "code": "اكتب(\"/tmp/finders_probe.json\", \"[1, 2]\")\nاطبع(اقرأ_json(\"/tmp/finders_probe.json\"))",
    "out": "[1, 2]"
   },
-  "اقرأ_سطر|io|_apl_input": {
-   "code": "اكتب(\"/tmp/finders_probe.txt\", \"سطر\")\nاطبع(اقرأ_سطر(\"/tmp/finders_probe.txt\"))",
-   "out": "/tmp/finders_probe.txt"
-  },
   "اقرأ|io|_apl_read": {
    "code": "اكتب(\"/tmp/finders_probe.txt\", \"سطر\")\nاطبع(اقرأ(\"/tmp/finders_probe.txt\"))",
    "out": "سطر"
@@ -447,8 +443,8 @@
    "out": "[1, 2, 3]"
   },
   "فرق_متماثل|method|symmetric_difference": {
-   "code": "ق = set([1, 2])\nق.فرق_متماثل(\"ا\")\nاطبع(ق)",
-   "out": "{1, 2}"
+   "code": "اطبع(set([1, 2]).فرق_متماثل(\"ا\"))",
+   "out": "{1, 2, 'ا'}"
   },
   "فرق|method|difference": {
    "code": "اطبع(set([1, 2]).فرق())",

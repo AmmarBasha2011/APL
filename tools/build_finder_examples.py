@@ -15,8 +15,10 @@ Usage:
 """
 from __future__ import annotations
 
+import ast
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -45,6 +47,41 @@ _socket.getaddrinfo = _no_network
 """
 TIMED_OUT = 0
 TRIED = 0
+
+# Only snippets that stay inside the standard library can be trusted to print the same thing on a
+# runner we have never seen. An example that needs a package the machine happens to have is not an
+# example of the finder, it is an example of that machine - and that is what made this file
+# disagree with itself between CI and a laptop.
+STDLIB = set(getattr(sys, "stdlib_module_names", set()))
+
+# Anything that moves between two runs of the same machine: an address, a clock, a pid, a path.
+NONDETERMINISTIC = re.compile(
+    r"0x[0-9a-fA-F]{6,}"
+    r"|\b\d{1,2}:\d{2}(:\d{2})?\b"
+    r"|\b(?:pid|PID)\b"
+    r"|(?:^|\s)(?:/|[A-Za-z]:\\)"
+)
+
+
+def imports_only_stdlib(code: str) -> bool:
+    """False when the snippet imports anything that is not part of the standard library."""
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return False
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name.split(".")[0] not in STDLIB:
+                    return False
+        elif isinstance(node, ast.ImportFrom):
+            if node.level:
+                return False
+            root = (node.module or "").split(".")[0]
+            if root and root not in STDLIB:
+                return False
+    return True
+
 
 
 def utf8_streams() -> None:
@@ -91,6 +128,8 @@ def run_snippet(snippet: str, space: dict | None = None) -> str | None:
     except Exception:
         return None
     from core.runner.runtime import _RUNTIME
+    if not imports_only_stdlib(code):
+        return None
     script = GUARD + "\n" + _RUNTIME + "\n" + code
     # The program goes in on stdin instead of a file on disk: nothing of a third party's code
     # needs to exist as a file, and `python -` reads the program from stdin.
@@ -123,6 +162,8 @@ def run_snippet(snippet: str, space: dict | None = None) -> str | None:
     if done.returncode != 0:
         return None
     out = clean(done.stdout)
+    if NONDETERMINISTIC.search(out):
+        return None
     # A repr with a memory address changes on every run and teaches nothing.
     if "object at 0x" in out:
         return None
