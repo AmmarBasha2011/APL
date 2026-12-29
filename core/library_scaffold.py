@@ -19,6 +19,7 @@ import json
 import pkgutil
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 WORDS = dict(
@@ -338,8 +339,12 @@ def write_library(top, out_dir, lib, title):
     return out, {'funcs': funcs, 'consts': consts, 'mods': mods}
 
 
-def _readme(top, lib, title, funcs, consts):
-    lines = [f'# مكتبة {title} — `{lib}`', '',
+def _readme(top, lib, title, funcs, consts, updated=None):
+    # السطر الأول بيقول إمتى الـREADME ده اتولّد أو اتحدّث آخر مرة. النشر بيحدّثه
+    # بتاريخ كل تعديل، وده بيخلّي القارئ يعرف إذا كان اللي بيقراه قديم.
+    stamp = updated or date.today().isoformat()
+    lines = [f'Last updated: {stamp}', '',
+             f'# مكتبة {title} — `{lib}`', '',
              f'اتولّدت من الحزمة `{top}`: {len(funcs)} دالة و{len(consts)} ثابت.', '',
              '**الكلمات هنا تحويل حرفي للأسماء الإنجليزية، مش ترجمة.** '
              'الاسم الإنجليزي في العمود التاني هو الحقيقة، والكلمة العربية طريقة كتابة.', '',

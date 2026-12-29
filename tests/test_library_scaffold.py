@@ -104,6 +104,8 @@ def main():
         check("the README says the words are transliterations, not translations",
               "تحويل حرفي" in readme and "مش ترجمة" in readme, readme[:400])
         check("the README points at عمار مكتبة ناقص", "عمار مكتبة ناقص" in readme, readme[:600])
+        check("the README records when it was generated",
+              readme.startswith("Last updated: "), readme[:200])
         check("the command output says the same thing", "مش ترجمة" in text, text)
 
         # --- it refuses to overwrite a library ---------------------------
