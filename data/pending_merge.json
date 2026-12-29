@@ -1,12 +1,14 @@
 {
- "generated_at": "2026-12-29T04:53:52Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-29T05:24:31Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1416,
    "name": "baidu_mcp_server",
-   "repo": "AmmarBasha2011/apl-baidu_mcp_server",
    "title": "مكتبة baidu_mcp_server للغة APL",
-   "row": 1416
+   "repo": "AmmarBasha2011/apl-baidu_mcp_server"
   }
- ]
+ ],
+ "closed_from": "2026-12-29T04:53:52Z"
 }
