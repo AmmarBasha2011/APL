@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T23:01:37Z",
+ "generated_at": "2026-12-29T23:01:56Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -7,6 +7,12 @@
    "repo": "AmmarBasha2011/apl-coast",
    "title": "مكتبة coast للغة APL",
    "row": 1432
+  },
+  {
+   "name": "demus_dl",
+   "repo": "AmmarBasha2011/apl-demus_dl",
+   "title": "مكتبة demus_dl للغة APL",
+   "row": 1433
   },
   {
    "name": "gapms_v1",
