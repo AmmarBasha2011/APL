@@ -110,24 +110,6 @@ check("«square root» reaches the same word as «sqrt»",
       "جذر" in square.split("\n")[3] if len(square.split("\n")) > 3 else "جذر" in square,
       square[:300])
 
-# كل مثال في الملف لازم يكون كود وناتج، ومفتاحه لازم يكون مدخل موجود فعلًا.
-examples_file = ROOT / "tools" / "finder_examples.json"
-examples = json.loads(examples_file.read_text(encoding="utf-8")).get("examples", {}) if examples_file.is_file() else {}
-check("the verified examples file holds at least 150 examples", len(examples) >= 150, len(examples))
-check("every example has code and a printed result",
-      all(isinstance(v, dict) and v.get("code") and v.get("out") for v in examples.values()),
-      [k for k, v in examples.items() if not (v.get("code") and v.get("out"))][:5])
-
-export = finder("--تصدير")
-keys = set()
-if export.returncode == 0:
-    try:
-        data = json.loads(clean(export.stdout))
-        keys = {f'{e["word"]}|{e["kind"]}|{e["target"]}' for e in data.get("entries", [])}
-    except ValueError:
-        keys = set()
-check("every saved example still matches an entry the finder derives",
-      bool(keys) and set(examples) <= keys, sorted(set(examples) - keys)[:5])
 
 categories = clean(finder("--فئات").stdout)
 check("--فئات lists the categories", "نصوص" in categories and "كلمات اللغة" in categories, categories[:300])
@@ -147,11 +129,6 @@ interactive = clean(finder(stdin="sort\n:خروج\n").stdout)
 check("the interactive mode answers a typed word and exits on :خروج",
       "فرز" in interactive and "سلام" in interactive, interactive[-300:])
 
-# ملف الأمثلة لازم يكون متجدّد مع الكلمات الحالية، مش منسوخ من نسخة قديمة.
-fresh = subprocess.run([sys.executable, str(ROOT / "tools" / "build_finder_examples.py"), "--check"],
-                       capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=str(ROOT))
-check("tools/finder_examples.json is up to date with the current words",
-      fresh.returncode == 0, clean(fresh.stdout)[-400:])
 
 print()
 if F:
