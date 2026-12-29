@@ -1,3 +1,5 @@
+Last updated: 2026-12-29
+
 # APL for AI agents
 
 Read this whole file before you write any APL code. It teaches you the language from zero.

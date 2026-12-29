@@ -1,3 +1,5 @@
+Last updated: 2026-12-08
+
 # Wave 3/4 pipeline: durable copy
 
 Everything a fresh task agent needs to screen PyPI candidates, generate Arabized APL

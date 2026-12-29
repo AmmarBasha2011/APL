@@ -1,3 +1,5 @@
+Last updated: 2026-12-29
+
 # سيرفر اللغة (LSP)
 
 `editors/lsp/apl_lsp.py` سيرفر لغة للعمار بيشتغل مع أي محرر بيدعم LSP.

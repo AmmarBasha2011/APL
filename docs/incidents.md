@@ -1,3 +1,5 @@
+Last updated: 2026-12-27
+
 # Incidents
 
 One entry per alarm that turned out to be real. A false alarm that the alarm itself caused

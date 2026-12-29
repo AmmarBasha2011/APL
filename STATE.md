@@ -1,4 +1,10 @@
+Last updated: 2026-12-30
+
 # APL additions: state (Dec 6 2026, ~20:57 Cairo)
+
+> Snapshot from 6 December 2026, kept as a record. The additions listed below shipped in
+> later releases (the current one is `v1.0.0-alpha.30`); "nothing pushed, no PR" describes
+> that day, not the repo now.
 Local clone of AmmarBasha2011/APL, base 56c367f, branch apl-additions. Nothing pushed, no PR, data/ untouched (wave 3 is publishing).
 Environment: Python 3.10 (repo targets 3.11), standard library only, no pip packages. Network needed only for tools/build_health.py --fetch and the live-catalog test. No docker on the box.
 

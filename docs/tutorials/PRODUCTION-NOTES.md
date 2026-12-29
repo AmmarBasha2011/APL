@@ -1,4 +1,13 @@
+Last updated: 2026-12-30
+
 # APL in a minute — production notes (episodes 5-8)
+
+> **Status on 30 December 2026.** These notes were written on 11 December against
+> `v1.0.0-alpha.26`. The newest release is now `v1.0.0-alpha.30`: it carries
+> `عمار حزمة-بداية`, `عمار مكتبة ولّد`, `عمار بحث-كلمة` and `عمار كلمة`, ships the word
+> index inside the build, and `عمار نسخة` prints the release next to the language version.
+> Read `alpha.26` below as "the build at the time", not as the current one.
+
 
 Production notes for the video series, written so episode 9 can be made without working
 anything out again.
