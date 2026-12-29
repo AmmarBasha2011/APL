@@ -1,6 +1,6 @@
 {
  "about": "أمثلة متحقّقة: كل مثال هنا اتشغّل على المترجم وطبعت ناتجه. بيتولّد بـ tools/build_finder_examples.py.",
- "entries": 3652,
+ "entries": 3657,
  "examples": {
   "dataclass|decorator|dataclass": {
    "code": "@dataclass\nصنف س:\n    ع = 1\n\nاطبع(س().ع)",
