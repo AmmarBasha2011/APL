@@ -91,6 +91,16 @@ def _alarm(_signum, _frame):
     raise TimeoutError("took too long")
 
 
+# The isolation here is a barrier, not a jail. The socket guard and the empty environment stop
+# the accident and the lazy attempt: an example that reaches for the network, or for a token in
+# our environment, fails instead of succeeding. They do not stop a determined snippet - a separate
+# interpreter with the same privileges can still touch the filesystem it is given and call
+# anything Python can call. Real isolation needs a lower-privilege user, a container or a sandbox;
+# if finder examples ever come from somewhere we do not trust at all, that is the step to take, and
+# this comment is the record that we knew the difference.
+#
+# A rising timed_out count in the built file is a signal about one package's example being heavy,
+# not about the build being broken.
 def run_snippet(snippet: str, space: dict | None = None) -> str | None:
     """The snippet's printed output, or None when it does not run.
 
