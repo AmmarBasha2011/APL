@@ -102,14 +102,19 @@ jobs:
       # بيعمله، والكاش بيخلّي المرة اللي بعده سريعة.
       - name: كاش كلمات المكتبات
         if: inputs.release_tag != ''
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .wordcache
           # المفتاح بيشمل قارئ الجداول كمان: الكاش بيحفظ اللي القارئ طلّعه،
           # فمكتبة اتقريت غلط مرة (httpkit، جدولها فهم قاموس) بتفضل فاضية في
           # الكاش حتى بعد ما القارئ يتصلح. أي تغيير في القارئ لازم يكبّر المفتاح.
-          key: wordcache-${{ hashFiles('data/libraries.json', 'tools/build_word_index.py') }}
-          restore-keys: wordcache-
+          #
+          # v2 (29 ديسمبر ٢٠٢٦): كاش v1 كان فيه نتايج فاضية (pycaw) من بناء
+          # alpha.29، و`restore-keys: wordcache-` كان بيرجّعه حتى لما المفتاح
+          # الكامل يتغيّر — فبناء alpha.30 فشل في --strict. البادئة بقت v2،
+          # والاسترجاع محصور في v2، فكاش v1 مايتستخدموش تاني.
+          key: wordcache-v2-${{ hashFiles('data/libraries.json', 'tools/build_word_index.py') }}
+          restore-keys: wordcache-v2-
 
       # بيشتغل في البناء الأسبوعي كمان، مش في الإصدار بس: الخطوة دي بالظبط هي
       # اللي وقفت إصدار alpha.28 (٣٠ مكتبة اسمها مش اسم ملفها)، والبناء الأسبوعي
@@ -153,6 +158,16 @@ jobs:
                              + "، ".join(stale))
           assert meta["segments"] > 0, "الفهرس فاضي"
           PY
+
+      # الكاش بيتحفظ بعد نجاح الفهرس بس (29 ديسمبر ٢٠٢٦). قبل كده actions/cache
+      # كان بيحفظ في آخر الوظيفة، فبناء فشل في --strict كان ممكن يسجّل نتايج
+      # فاضية تفضل تسمّم كل بناء بعده (pycaw في alpha.30).
+      - name: حفظ كاش كلمات المكتبات
+        if: inputs.release_tag != '' && success()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .wordcache
+          key: wordcache-v2-${{ hashFiles('data/libraries.json', 'tools/build_word_index.py') }}
 
       - name: بناء الملف التنفيذي
         run: python tools/build_exe.py
