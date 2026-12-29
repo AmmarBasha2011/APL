@@ -1,50 +1,12 @@
 {
- "generated_at": "2026-12-28T20:49:18Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-29T00:52:54Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1397,
-   "name": "context_portal_mcp",
-   "title": "مكتبة context_portal_mcp للغة APL",
-   "repo": "AmmarBasha2011/apl-context_portal_mcp"
-  },
-  {
-   "row": 1408,
-   "name": "async_mariadb_connector",
-   "title": "مكتبة async_mariadb_connector للغة APL",
-   "repo": "AmmarBasha2011/apl-async_mariadb_connector"
-  },
-  {
-   "row": 1409,
-   "name": "csmc",
-   "title": "مكتبة csmc للغة APL",
-   "repo": "AmmarBasha2011/apl-csmc"
-  },
-  {
-   "row": 1410,
-   "name": "django_opensearch_dsl_filtering",
-   "title": "مكتبة django_opensearch_dsl_filtering للغة APL",
-   "repo": "AmmarBasha2011/apl-django_opensearch_dsl_filtering"
-  },
-  {
-   "row": 1411,
-   "name": "flowline",
-   "title": "مكتبة flowline للغة APL",
-   "repo": "AmmarBasha2011/apl-flowline"
-  },
-  {
-   "row": 1412,
-   "name": "open_compute",
-   "title": "مكتبة open_compute للغة APL",
-   "repo": "AmmarBasha2011/apl-open_compute"
-  },
-  {
-   "row": 1413,
-   "name": "wisent_plots",
-   "title": "مكتبة wisent_plots للغة APL",
-   "repo": "AmmarBasha2011/apl-wisent_plots"
+   "name": "kivera",
+   "repo": "AmmarBasha2011/apl-kivera",
+   "title": "مكتبة kivera للغة APL",
+   "row": 1415
   }
- ],
- "closed_from": "2026-12-28T19:57:48Z"
+ ]
 }
