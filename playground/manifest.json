@@ -32,6 +32,9 @@
       "path": "core/apps/gui.py"
     },
     {
+      "path": "core/apps/launcher.py"
+    },
+    {
       "path": "core/apps/learn.py"
     },
     {
