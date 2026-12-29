@@ -25,7 +25,10 @@ for _stream in (sys.stdout, sys.stderr):
         _stream.reconfigure(encoding="utf-8", errors="replace")
 
 MARKS = ("\u202a", "\u202b", "\u202c", "\u200e", "\u200f", "\u2066", "\u2067", "\u2068", "\u2069")
-failures = 0
+# Annotated on purpose: pyrefly narrows an unannotated `failures = 0` to Literal[0] and never
+# sees the `global failures` increments, so `if failures:` reads as "integer literal as condition"
+# and the type gate counts one more warning for every test file that uses this shape.
+failures: int = 0
 
 
 def clean(text):
