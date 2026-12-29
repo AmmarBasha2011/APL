@@ -45952,5 +45952,40 @@
     "name": "xpublish_erddap",
     "repo": "AmmarBasha2011/apl-xpublish_erddap",
     "title": "مكتبة xpublish_erddap للغة APL"
+  },
+  {
+    "name": "adb_connect_qr",
+    "repo": "AmmarBasha2011/apl-adb_connect_qr",
+    "title": "مكتبة adb_connect_qr للغة APL"
+  },
+  {
+    "name": "doorknock",
+    "repo": "AmmarBasha2011/apl-doorknock",
+    "title": "مكتبة doorknock للغة APL"
+  },
+  {
+    "name": "fakepilot",
+    "repo": "AmmarBasha2011/apl-fakepilot",
+    "title": "مكتبة fakepilot للغة APL"
+  },
+  {
+    "name": "nousviz_client",
+    "repo": "AmmarBasha2011/apl-nousviz_client",
+    "title": "مكتبة nousviz_client للغة APL"
+  },
+  {
+    "name": "pytrosna",
+    "repo": "AmmarBasha2011/apl-pytrosna",
+    "title": "مكتبة pytrosna للغة APL"
+  },
+  {
+    "name": "totpkit",
+    "repo": "AmmarBasha2011/apl-totpkit",
+    "title": "مكتبة totpkit للغة APL"
+  },
+  {
+    "name": "tailcam",
+    "repo": "AmmarBasha2011/apl-tailcam",
+    "title": "مكتبة tailcam للغة APL"
   }
 ]
