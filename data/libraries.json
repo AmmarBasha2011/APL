@@ -46042,5 +46042,65 @@
     "name": "lazysort",
     "repo": "AmmarBasha2011/apl-lazysort",
     "title": "مكتبة lazysort للغة APL"
+  },
+  {
+    "name": "apexquant",
+    "repo": "AmmarBasha2011/apl-apexquant",
+    "title": "مكتبة apexquant للغة APL"
+  },
+  {
+    "name": "clickhouse_mcp",
+    "repo": "AmmarBasha2011/apl-clickhouse_mcp",
+    "title": "مكتبة clickhouse_mcp للغة APL"
+  },
+  {
+    "name": "emusynth",
+    "repo": "AmmarBasha2011/apl-emusynth",
+    "title": "مكتبة emusynth للغة APL"
+  },
+  {
+    "name": "fb_ddns",
+    "repo": "AmmarBasha2011/apl-fb_ddns",
+    "title": "مكتبة fb_ddns للغة APL"
+  },
+  {
+    "name": "goldfish",
+    "repo": "AmmarBasha2011/apl-goldfish",
+    "title": "مكتبة goldfish للغة APL"
+  },
+  {
+    "name": "labware",
+    "repo": "AmmarBasha2011/apl-labware",
+    "title": "مكتبة labware للغة APL"
+  },
+  {
+    "name": "myrssfeed",
+    "repo": "AmmarBasha2011/apl-myrssfeed",
+    "title": "مكتبة myrssfeed للغة APL"
+  },
+  {
+    "name": "nos_private_api",
+    "repo": "AmmarBasha2011/apl-nos_private_api",
+    "title": "مكتبة nos_private_api للغة APL"
+  },
+  {
+    "name": "odooghost",
+    "repo": "AmmarBasha2011/apl-odooghost",
+    "title": "مكتبة odooghost للغة APL"
+  },
+  {
+    "name": "pysoniq",
+    "repo": "AmmarBasha2011/apl-pysoniq",
+    "title": "مكتبة pysoniq للغة APL"
+  },
+  {
+    "name": "SAARubetekAPI",
+    "repo": "AmmarBasha2011/apl-SAARubetekAPI",
+    "title": "مكتبة SAARubetekAPI للغة APL"
+  },
+  {
+    "name": "std",
+    "repo": "AmmarBasha2011/apl-std",
+    "title": "مكتبة std للغة APL"
   }
 ]
