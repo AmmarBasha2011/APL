@@ -106,6 +106,8 @@ def confirmed_words(words):
             try:
                 code = transpile(shape)
             except Exception:  # noqa: BLE001 - كلمة مش مفهومة مش كلمة لغة
+                code = None
+            if code is None:
                 continue
             body = code.split("# apl-source:1", 1)[-1].strip()
             if body and body != shape.strip():
