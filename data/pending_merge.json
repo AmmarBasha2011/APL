@@ -1,36 +1,38 @@
 {
- "generated_at": "2026-12-30T19:51:44Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-30T20:06:56Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1458,
    "name": "dipo",
-   "repo": "AmmarBasha2011/apl-dipo",
    "title": "مكتبة dipo للغة APL",
-   "row": 1458
+   "repo": "AmmarBasha2011/apl-dipo"
   },
   {
+   "row": 1459,
    "name": "fleetwright",
-   "repo": "AmmarBasha2011/apl-fleetwright",
    "title": "مكتبة fleetwright للغة APL",
-   "row": 1459
+   "repo": "AmmarBasha2011/apl-fleetwright"
   },
   {
+   "row": 1460,
    "name": "pinch",
-   "repo": "AmmarBasha2011/apl-pinch",
    "title": "مكتبة pinch للغة APL",
-   "row": 1460
+   "repo": "AmmarBasha2011/apl-pinch"
   },
   {
+   "row": 1462,
    "name": "maybempi",
-   "repo": "AmmarBasha2011/apl-maybempi",
    "title": "مكتبة maybempi للغة APL",
-   "row": 1462
+   "repo": "AmmarBasha2011/apl-maybempi"
   },
   {
+   "row": 1465,
    "name": "pydra",
-   "repo": "AmmarBasha2011/apl-pydra",
    "title": "مكتبة pydra للغة APL",
-   "row": 1465
+   "repo": "AmmarBasha2011/apl-pydra"
   }
- ]
+ ],
+ "closed_from": "2026-12-30T19:51:44Z"
 }
