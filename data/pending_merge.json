@@ -1,38 +1,42 @@
 {
- "generated_at": "2026-12-29T23:34:42Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-30T07:33:05Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1432,
-   "name": "coast",
-   "title": "مكتبة coast للغة APL",
-   "repo": "AmmarBasha2011/apl-coast"
+   "name": "aiocarbon",
+   "repo": "AmmarBasha2011/apl-aiocarbon",
+   "title": "مكتبة aiocarbon للغة APL",
+   "row": 1439
   },
   {
-   "row": 1433,
-   "name": "demus_dl",
-   "title": "مكتبة demus_dl للغة APL",
-   "repo": "AmmarBasha2011/apl-demus_dl"
+   "name": "dfcode_remote",
+   "repo": "AmmarBasha2011/apl-dfcode_remote",
+   "title": "مكتبة dfcode_remote للغة APL",
+   "row": 1440
   },
   {
-   "row": 1434,
-   "name": "gapms_v1",
-   "title": "مكتبة gapms_v1 للغة APL",
-   "repo": "AmmarBasha2011/apl-gapms_v1"
+   "name": "dnpy",
+   "repo": "AmmarBasha2011/apl-dnpy",
+   "title": "مكتبة dnpy للغة APL",
+   "row": 1441
   },
   {
-   "row": 1436,
-   "name": "plantuml_mcp_server",
-   "title": "مكتبة plantuml_mcp_server للغة APL",
-   "repo": "AmmarBasha2011/apl-plantuml_mcp_server"
+   "name": "fpsql",
+   "repo": "AmmarBasha2011/apl-fpsql",
+   "title": "مكتبة fpsql للغة APL",
+   "row": 1442
   },
   {
-   "row": 1438,
-   "name": "terria_catalog",
-   "title": "مكتبة terria_catalog للغة APL",
-   "repo": "AmmarBasha2011/apl-terria_catalog"
+   "name": "hermes_jr",
+   "repo": "AmmarBasha2011/apl-hermes_jr",
+   "title": "مكتبة hermes_jr للغة APL",
+   "row": 1443
+  },
+  {
+   "name": "lazysort",
+   "repo": "AmmarBasha2011/apl-lazysort",
+   "title": "مكتبة lazysort للغة APL",
+   "row": 1444
   }
- ],
- "closed_from": "2026-12-29T23:01:56Z"
+ ]
 }
