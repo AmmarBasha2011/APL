@@ -9,9 +9,9 @@
     `STATE["visual"]` مش مستخدمين هنا خالص.
   * الاتجاه RTL على مستوى التطبيق والنافذة، وبيتأكد في الاختبار.
 """
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QColor, QPalette
-from PySide6.QtWidgets import (
+from PySide6.QtCore import Qt  # pyrefly: ignore[missing-import]
+from PySide6.QtGui import QColor, QPalette  # pyrefly: ignore[missing-import]
+from PySide6.QtWidgets import (  # pyrefly: ignore[missing-import]
     QFrame, QHBoxLayout, QLabel, QMainWindow, QSizePolicy, QVBoxLayout, QWidget,
 )
 

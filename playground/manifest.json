@@ -50,6 +50,18 @@
       "path": "core/apps/projects.py"
     },
     {
+      "path": "core/apps/qt/__init__.py"
+    },
+    {
+      "path": "core/apps/qt/formatter.py"
+    },
+    {
+      "path": "core/apps/qt/shell.py"
+    },
+    {
+      "path": "core/apps/qt/text_layout.py"
+    },
+    {
       "path": "core/apps/repair.py"
     },
     {

@@ -18,7 +18,7 @@ import os
 def available():
     """True لما PySide6 يكون متاح في البيئة اللي بنشتغل فيها."""
     try:
-        import PySide6.QtWidgets  # noqa: F401
+        import PySide6.QtWidgets  # noqa: F401  # pyrefly: ignore[missing-import]
     except Exception:
         return False
     return True
@@ -35,9 +35,9 @@ def app():
     بتتنادى من كل أداة قبل ما تفتح نافذتها. لو التطبيق موجود بترجّعه زي ما هو،
     عشان Qt ما بيسمحش بأكتر من QApplication واحدة في نفس العملية.
     """
-    from PySide6.QtCore import Qt
-    from PySide6.QtGui import QFont, QFontDatabase
-    from PySide6.QtWidgets import QApplication
+    from PySide6.QtCore import Qt  # pyrefly: ignore[missing-import]
+    from PySide6.QtGui import QFont, QFontDatabase  # pyrefly: ignore[missing-import]
+    from PySide6.QtWidgets import QApplication  # pyrefly: ignore[missing-import]
 
     if _headless():
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -60,7 +60,7 @@ ARABIC_FAMILIES = (
 
 def arabic_font(size=11, bold=False):
     """QFont بخط عربي موجود فعلًا في النظام (مش بس اسم متمنّى)."""
-    from PySide6.QtGui import QFont, QFontDatabase
+    from PySide6.QtGui import QFont, QFontDatabase  # pyrefly: ignore[missing-import]
 
     families = set(QFontDatabase.families())
     for family in ARABIC_FAMILIES:

@@ -26,8 +26,8 @@ if not available():
     print("SKIP  PySide6 مش متاح في البيئة دي (نصّبه من requirements-gui.txt)")
     raise SystemExit(0)
 
-from PySide6.QtCore import Qt  # noqa: E402
-from PySide6.QtWidgets import QLabel  # noqa: E402
+from PySide6.QtCore import Qt  # noqa: E402  # pyrefly: ignore[missing-import]
+from PySide6.QtWidgets import QLabel  # noqa: E402  # pyrefly: ignore[missing-import]
 
 from core.apps.qt import app as qt_app, arabic_font  # noqa: E402
 from core.apps.qt.shell import Shell  # noqa: E402

@@ -16,8 +16,8 @@
 """
 from dataclasses import dataclass, field
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QTextLayout, QTextOption
+from PySide6.QtCore import Qt  # pyrefly: ignore[missing-import]
+from PySide6.QtGui import QTextLayout, QTextOption  # pyrefly: ignore[missing-import]
 
 ARABIC_RANGES = (
     (0x0600, 0x06FF),  # عربي
@@ -29,12 +29,12 @@ ARABIC_RANGES = (
 TASHKEEL = set(range(0x064B, 0x0660)) | {0x0670} | set(range(0x06D6, 0x06ED))
 
 
-def is_arabic(ch):
+def is_arabic(ch: str) -> bool:
     code = ord(ch)
     return any(lo <= code <= hi for lo, hi in ARABIC_RANGES)
 
 
-def is_tashkeel(ch):
+def is_tashkeel(ch: str) -> bool:
     return ord(ch) in TASHKEEL
 
 
@@ -46,10 +46,10 @@ class Run:
     x: float = 0.0      # مكان المقطع على السطر
     width: float = 0.0
     layout: QTextLayout | None = None
-    char_x: list = field(default_factory=list)  # x لكل حرف داخل المقطع
+    char_x: list[float] = field(default_factory=list)  # x لكل حرف داخل المقطع
 
 
-def split_runs(line):
+def split_runs(line: str) -> list[Run]:
     """السطر → مقاطع (نص، بداية، rtl). العربي والتشكيل في مقطع واحد."""
     runs = []
     if not line:
@@ -64,7 +64,6 @@ def split_runs(line):
             if current:
                 current.append(ch)
                 continue
-            current_rtl = current_rtl
         rtl = is_arabic(ch) or is_tashkeel(ch)
         if rtl != current_rtl and current:
             runs.append(Run("".join(current), start, current_rtl))
@@ -77,7 +76,7 @@ def split_runs(line):
     return [r for r in runs if r.text]
 
 
-def line_layout(line, font):
+def line_layout(line: str, font) -> list[Run]:
     """مقاطع السطر بمواضعها وحروفها — الترتيب المنطقي من الشمال لليمين."""
     runs = split_runs(line)
     x = 0.0
@@ -100,7 +99,7 @@ def line_layout(line, font):
     return runs
 
 
-def x_of(runs, index):
+def x_of(runs: list[Run], index: int) -> float:
     """x لأي فهرس منطقي في السطر (للمؤشر والتحديد)."""
     for run in runs:
         # الفهرس على حدود مقطعين بيتبع المقطع اللي بيبدأ عنده، إلا آخر السطر.
@@ -116,13 +115,13 @@ def x_of(runs, index):
     return 0.0
 
 
-def line_width(runs):
+def line_width(runs: list[Run]) -> float:
     return runs[-1].x + runs[-1].width if runs else 0.0
 
 
-def draw_line(painter, runs, y):
+def draw_line(painter, runs: list[Run], y: float) -> None:
     """رسم السطر: كل مقطع في مكانه، من الشمال لليمين."""
-    from PySide6.QtCore import QPointF
+    from PySide6.QtCore import QPointF  # pyrefly: ignore[missing-import]
     for run in runs:
         if run.layout is None:
             continue

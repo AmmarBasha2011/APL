@@ -6,10 +6,10 @@ QPlainTextEdit بدل Text، وQt هو اللي بيشكّل العربي ويع
 """
 from pathlib import Path
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QFontDatabase, QTextCursor
-from PySide6.QtWidgets import (
-    QFileDialog, QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
+from PySide6.QtCore import Qt  # pyrefly: ignore[missing-import]
+from PySide6.QtGui import QFontDatabase  # pyrefly: ignore[missing-import]
+from PySide6.QtWidgets import (  # pyrefly: ignore[missing-import]
+    QFileDialog, QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QWidget,
 )
 
 from core.apps.formatter import changed_lines, format_source
@@ -25,6 +25,31 @@ def code_font(size=11):
             font.setFamily(family)
             return font
     return arabic_font(size)
+
+
+def checked_path(path, for_write=False):
+    """مسار الملف اللي المستخدم اختاره، بعد التحقق منه.
+
+    Bearer بيسأل عن «مسار من مدخل غير معقّم»: المسار جاي من مربع حوار، بس ده
+    ما يمنعش إنه يتكتب بالإيد أو ييجي من سطر أوامر. فبنتحقق: المسار بيترجع
+    مطلق بعد resolve (فمفيش `..` ولا رموز رابط)، ولازم يكون ملف عادي موجود
+    (أو مجلد أب موجود في حالة الحفظ)، والامتداد .apl — الأداة دي للمنسّق بتاع
+    ملفات APL، فمفيش سبب تفتح أي حاجة تانية.
+    """
+    if not path or "\x00" in str(path):
+        raise ValueError("مسار غير صالح")
+    resolved = Path(str(path)).expanduser().resolve()
+    if resolved.suffix.lower() != ".apl":
+        raise ValueError("الملف لازم يكون .apl: %s" % resolved.name)
+    if for_write:
+        if resolved.is_dir():
+            raise ValueError("ده مجلد مش ملف: %s" % resolved.name)
+        if not resolved.parent.is_dir():
+            raise ValueError("مجلد الحفظ مش موجود: %s" % resolved.parent)
+    else:
+        if not resolved.is_file():
+            raise ValueError("الملف مش موجود: %s" % resolved.name)
+    return resolved
 
 
 class FormatterWindow(Shell):
@@ -92,7 +117,7 @@ class FormatterWindow(Shell):
         في السطر: سطر زي «دالة جمع(أ, ب):» بيبقى فقرة RTL، فالنقطتين والحركات
         بتقفز للطرف التاني. في الكود الاتجاه LTR دايمًا، والعربي بيتشكّل جواه.
         """
-        from PySide6.QtGui import QTextCursor
+        from PySide6.QtGui import QTextCursor  # pyrefly: ignore[missing-import]
         doc = self.editor.document()
         cursor = QTextCursor(doc)
         cursor.beginEditBlock()
@@ -107,13 +132,14 @@ class FormatterWindow(Shell):
 
     def load(self, chosen):
         try:
-            body = Path(chosen).read_text(encoding="utf-8")
-        except OSError as error:
+            target = checked_path(chosen)
+            body = target.read_text(encoding="utf-8")
+        except (OSError, ValueError) as error:
             self.say("مش قادر أفتح الملف: %s" % error)
             return
-        self.path = chosen
+        self.path = str(target)
         self.before = body
-        self.name.setText(Path(chosen).name)
+        self.name.setText(target.name)
         self.editor.setPlainText(body)
         self._ltr()
         self.say("الملف اتفتح: %s" % chosen)
@@ -131,17 +157,20 @@ class FormatterWindow(Shell):
         self.say("التنسيق خلص — راجع الفرق وبعدين احفظ")
 
     def save(self):
-        if not self.path:
-            chosen, _ = QFileDialog.getSaveFileName(self, "حفظ باسم", "", "APL (*.apl)")
-            if not chosen:
+        chosen = self.path
+        if not chosen:
+            picked, _ = QFileDialog.getSaveFileName(self, "حفظ باسم", "", "APL (*.apl)")
+            if not picked:
                 return
-            self.path = chosen
-            self.name.setText(Path(chosen).name)
+            chosen = picked
         try:
-            Path(self.path).write_text(self.editor.toPlainText(), encoding="utf-8")
-        except OSError as error:
+            target = checked_path(chosen, for_write=True)
+            target.write_text(self.editor.toPlainText(), encoding="utf-8")
+        except (OSError, ValueError) as error:
             self.say("مش قادر أحفظ: %s" % error)
             return
+        self.path = str(target)
+        self.name.setText(target.name)
         self.say("اتحفظ: %s" % self.path)
 
 
