@@ -62,6 +62,14 @@ _AR_MESSAGES = (
     ('APL-E047', "^No module named '(.+?)'$", "مفيش وحدة باسم '\\1'"),
     ('APL-E048', "^unsupported format spec '(.+?)' in '(.+?)'$",
      "مواصفة التنسيق '\\1' في '\\2' مش مدعومة. المدعوم زي >6 و03d و.2f و,.1%"),
+    # بايثون بيكتب اسم الدالة `max()`/`min()` جوه الرسالة، والمستخدم كتب «أقصى»
+    # و«أدنى»؛ الرسالة لازم تسمّي الكلمة اللي هو كتبها.
+    ('APL-E049', '^max\\(\\) arg is an empty sequence$',
+     '«أقصى» مالقاش حاجة ياخد منها أكبر قيمة — القائمة فاضية'),
+    ('APL-E050', '^min\\(\\) arg is an empty sequence$',
+     '«أدنى» مالقاش حاجة ياخد منها أصغر قيمة — القائمة فاضية'),
+    ('APL-E051', '^must be str or None, not (.+)$',
+     'لازم نص أو لا_شيء، مش \\1'),
 )
 
 #: Python type names in the Arabic words a beginner knows.
@@ -143,6 +151,9 @@ _CODE_TOPICS = {
     "APL-E046": "UnboundLocalError",
     "APL-E047": "ModuleNotFoundError",
     "APL-E048": "ValueError",
+    "APL-E049": "ValueError",
+    "APL-E050": "ValueError",
+    "APL-E051": "TypeError",
     "APL-E101": "SyntaxError",
     "APL-E102": "NameError",
     "APL-E103": "TypeError",
