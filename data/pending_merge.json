@@ -1,42 +1,44 @@
 {
- "generated_at": "2026-12-30T07:33:05Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-30T07:47:45Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1439,
    "name": "aiocarbon",
-   "repo": "AmmarBasha2011/apl-aiocarbon",
    "title": "مكتبة aiocarbon للغة APL",
-   "row": 1439
+   "repo": "AmmarBasha2011/apl-aiocarbon"
   },
   {
+   "row": 1440,
    "name": "dfcode_remote",
-   "repo": "AmmarBasha2011/apl-dfcode_remote",
    "title": "مكتبة dfcode_remote للغة APL",
-   "row": 1440
+   "repo": "AmmarBasha2011/apl-dfcode_remote"
   },
   {
+   "row": 1441,
    "name": "dnpy",
-   "repo": "AmmarBasha2011/apl-dnpy",
    "title": "مكتبة dnpy للغة APL",
-   "row": 1441
+   "repo": "AmmarBasha2011/apl-dnpy"
   },
   {
+   "row": 1442,
    "name": "fpsql",
-   "repo": "AmmarBasha2011/apl-fpsql",
    "title": "مكتبة fpsql للغة APL",
-   "row": 1442
+   "repo": "AmmarBasha2011/apl-fpsql"
   },
   {
+   "row": 1443,
    "name": "hermes_jr",
-   "repo": "AmmarBasha2011/apl-hermes_jr",
    "title": "مكتبة hermes_jr للغة APL",
-   "row": 1443
+   "repo": "AmmarBasha2011/apl-hermes_jr"
   },
   {
+   "row": 1444,
    "name": "lazysort",
-   "repo": "AmmarBasha2011/apl-lazysort",
    "title": "مكتبة lazysort للغة APL",
-   "row": 1444
+   "repo": "AmmarBasha2011/apl-lazysort"
   }
- ]
+ ],
+ "closed_from": "2026-12-30T07:33:05Z"
 }
