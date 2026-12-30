@@ -46102,5 +46102,30 @@
     "name": "std",
     "repo": "AmmarBasha2011/apl-std",
     "title": "مكتبة std للغة APL"
+  },
+  {
+    "name": "dipo",
+    "repo": "AmmarBasha2011/apl-dipo",
+    "title": "مكتبة dipo للغة APL"
+  },
+  {
+    "name": "fleetwright",
+    "repo": "AmmarBasha2011/apl-fleetwright",
+    "title": "مكتبة fleetwright للغة APL"
+  },
+  {
+    "name": "pinch",
+    "repo": "AmmarBasha2011/apl-pinch",
+    "title": "مكتبة pinch للغة APL"
+  },
+  {
+    "name": "maybempi",
+    "repo": "AmmarBasha2011/apl-maybempi",
+    "title": "مكتبة maybempi للغة APL"
+  },
+  {
+    "name": "pydra",
+    "repo": "AmmarBasha2011/apl-pydra",
+    "title": "مكتبة pydra للغة APL"
   }
 ]
