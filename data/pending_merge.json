@@ -1,80 +1,36 @@
 {
- "generated_at": "2026-12-30T14:05:11Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-30T19:51:44Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1445,
-   "name": "apexquant",
-   "title": "مكتبة apexquant للغة APL",
-   "repo": "AmmarBasha2011/apl-apexquant"
+   "name": "dipo",
+   "repo": "AmmarBasha2011/apl-dipo",
+   "title": "مكتبة dipo للغة APL",
+   "row": 1458
   },
   {
-   "row": 1446,
-   "name": "clickhouse_mcp",
-   "title": "مكتبة clickhouse_mcp للغة APL",
-   "repo": "AmmarBasha2011/apl-clickhouse_mcp"
+   "name": "fleetwright",
+   "repo": "AmmarBasha2011/apl-fleetwright",
+   "title": "مكتبة fleetwright للغة APL",
+   "row": 1459
   },
   {
-   "row": 1447,
-   "name": "emusynth",
-   "title": "مكتبة emusynth للغة APL",
-   "repo": "AmmarBasha2011/apl-emusynth"
+   "name": "pinch",
+   "repo": "AmmarBasha2011/apl-pinch",
+   "title": "مكتبة pinch للغة APL",
+   "row": 1460
   },
   {
-   "row": 1448,
-   "name": "fb_ddns",
-   "title": "مكتبة fb_ddns للغة APL",
-   "repo": "AmmarBasha2011/apl-fb_ddns"
+   "name": "maybempi",
+   "repo": "AmmarBasha2011/apl-maybempi",
+   "title": "مكتبة maybempi للغة APL",
+   "row": 1462
   },
   {
-   "row": 1449,
-   "name": "goldfish",
-   "title": "مكتبة goldfish للغة APL",
-   "repo": "AmmarBasha2011/apl-goldfish"
-  },
-  {
-   "row": 1450,
-   "name": "labware",
-   "title": "مكتبة labware للغة APL",
-   "repo": "AmmarBasha2011/apl-labware"
-  },
-  {
-   "row": 1451,
-   "name": "myrssfeed",
-   "title": "مكتبة myrssfeed للغة APL",
-   "repo": "AmmarBasha2011/apl-myrssfeed"
-  },
-  {
-   "row": 1452,
-   "name": "nos_private_api",
-   "title": "مكتبة nos_private_api للغة APL",
-   "repo": "AmmarBasha2011/apl-nos_private_api"
-  },
-  {
-   "row": 1453,
-   "name": "odooghost",
-   "title": "مكتبة odooghost للغة APL",
-   "repo": "AmmarBasha2011/apl-odooghost"
-  },
-  {
-   "row": 1454,
-   "name": "pysoniq",
-   "title": "مكتبة pysoniq للغة APL",
-   "repo": "AmmarBasha2011/apl-pysoniq"
-  },
-  {
-   "row": 1455,
-   "name": "SAARubetekAPI",
-   "title": "مكتبة SAARubetekAPI للغة APL",
-   "repo": "AmmarBasha2011/apl-SAARubetekAPI"
-  },
-  {
-   "row": 1456,
-   "name": "std",
-   "title": "مكتبة std للغة APL",
-   "repo": "AmmarBasha2011/apl-std"
+   "name": "pydra",
+   "repo": "AmmarBasha2011/apl-pydra",
+   "title": "مكتبة pydra للغة APL",
+   "row": 1465
   }
- ],
- "closed_from": "2026-12-30T13:46:23Z"
+ ]
 }
