@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import sys
+from datetime import date
 
 LICENSE_SRC = os.path.expanduser("~/gen/LICENSE")
 
@@ -66,8 +67,11 @@ def smoke_gate(lib, work, meta):
     return False, last
 
 
-def readme(lib, top, pip_req, title, funcs, consts):
-    out = [f"# مكتبة {lib} للغة APL", "",
+def readme(lib, top, pip_req, title, funcs, consts, updated=None):
+    # السطر الأول بيتحدّث مع كل نشر، فالـREADME بيقول آخر مرة اتغيّر فيها فعلًا.
+    stamp = updated or date.today().isoformat()
+    out = [f"Last updated: {stamp}", "",
+           f"# مكتبة {lib} للغة APL", "",
            f"{title}. كلمات عربية للغة APL تلف حزمة Python الحقيقية `{top}`.", "",
            "## التثبيت", "", "```", f"عمار مكتبة تحميل {lib}", "```", "",
            "أو من داخل مشروعك:", "", "```apl", f"استورد {top}", "```", "",
