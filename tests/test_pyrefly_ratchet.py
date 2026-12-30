@@ -59,6 +59,32 @@ check("خطأ زيادة بيفشل", len(grown_errors) == 1 and "زادت" in g
 grown_warnings = ratchet.compare(baseline["errors"], baseline["warnings"] + 1, baseline)
 check("تحذير زيادة بيفشل", len(grown_warnings) == 1 and "التحذيرات" in grown_warnings[0],
       grown_warnings)
+# 2ب. المقموع ليه سقف كمان: قمع من غير سقف = بوابة بلا معنى (تقمع خطأ جديد
+#     والرقم يفضل ثابت). ولازم السقف يكون مسجّل في البايزلاين.
+check("سقف المقموع مسجّل", "suppressed" in baseline, list(baseline))
+grown_suppressed = ratchet.compare(baseline["errors"], baseline["warnings"], baseline,
+                                   baseline.get("suppressed", 0) + 1)
+check("مقموع زيادة بيفشل",
+      len(grown_suppressed) == 1 and "المقموع" in grown_suppressed[0], grown_suppressed)
+check("مقموع عند السقف بيعدّي",
+      ratchet.compare(baseline["errors"], baseline["warnings"], baseline,
+                      baseline.get("suppressed", 0)) == [])
+
+# 2ج. القمع مسموح على سطر استيراد PySide6 بس. أي سطر تاني = خطأ في البوابة،
+#     وإلا القمع يبقى باب خلفي يقمع أي حاجة.
+check("القمع الحالي كله على سطور PySide6", ratchet.bad_ignores() == [], ratchet.bad_ignores())
+check("سطر مش استيراد PySide6 بيتفشل",
+      ratchet.IGNORE_ALLOWED.match("    x = 1  # pyrefly: ignore[bad-index]") is None)
+check("سطر استيراد PySide6 بيعدّي",
+      bool(ratchet.IGNORE_ALLOWED.match(
+          "from PySide6.QtCore import Qt  # pyrefly: ignore[missing-import]")))
+check("قمع PySide6 بنوع تاني مش مسموح",
+      ratchet.IGNORE_ALLOWED.match(
+          "from PySide6.QtCore import Qt  # pyrefly: ignore[bad-index]") is None)
+check("قمع مش استيراد بيتحسب مشكلة في المقارنة",
+      any("مش استيراد PySide6" in p for p in
+          ratchet.compare(baseline["errors"], baseline["warnings"], baseline,
+                          baseline.get("suppressed", 0), ["x.py:3"])))
 
 # 3. السقف مربوط بالأداة المثبّتة: لو الإصدار اتغيّر في requirements والسقف لأ،
 #    الأرقام مش قابلة للمقارنة، والفحص لازم يقول كده.
