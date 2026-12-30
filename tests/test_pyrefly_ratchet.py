@@ -41,6 +41,14 @@ check("بيقرا المفرد", ratchet.counts_from(" INFO 1 error (1 warning)"
 check("بياخد آخر سطر ملخص لو فيه أكتر من واحد",
       ratchet.counts_from("INFO 5 errors (0 warnings)\nINFO 7 errors (2 warnings)") == (7, 2))
 check("مفيش سطر ملخص = None", ratchet.counts_from("كلام عادي") is None)
+# 1ب. الصيغة اللي فيها قمع: Pyrefly بيزوّد «, N suppressed» جوه القوسين. من غير
+#     ما الصيغة تعرفه، الأداة نفسها بتفشل (exit 2) والقمع بيكسر البوابة.
+with_suppressed = " INFO 502 errors (67 warnings, 17 suppressed)"
+check("بيقرا سطر فيه قمع", ratchet.counts_from(with_suppressed) == (502, 67),
+      ratchet.counts_from(with_suppressed))
+check("بيقرا عدد المقموع", ratchet.suppressed_from(with_suppressed) == 17,
+      ratchet.suppressed_from(with_suppressed))
+check("مفيش قمع = صفر", ratchet.suppressed_from("INFO 491 errors (73 warnings)") == 0)
 
 # 2. المقارنة: نفس السقف بيعدّي، والنقص بيعدّي، والزيادة بتفشل.
 check("نفس السقف بيعدّي", ratchet.compare(baseline["errors"], baseline["warnings"], baseline) == [])

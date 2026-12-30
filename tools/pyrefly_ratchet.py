@@ -19,6 +19,10 @@
 الصيغة اللي بيتقرا منها: Pyrefly بيطبع في الآخر سطر زي
 
     INFO 491 errors (73 warnings)
+    INFO 502 errors (67 warnings, 17 suppressed)   # لما يبقى فيه قمع
+
+الرقم اللي البوابة بتحرسه هو الأولين. عدد المقموع بيتطبع في سطر الحكم عشان
+القمع يفضل ظاهر، لكنه مش داخل في المقارنة (مفيش سقف ليه لحد الآن).
 
 والسقف في `.github/pyrefly-baseline.json`، وفيه كمان إصدار الأداة اللي اتقاس بيه،
 عشان ترقية Pyrefly تبقى قرار مقصود مش رقم بيتغيّر لوحده.
@@ -37,7 +41,14 @@ ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / ".github" / "pyrefly-baseline.json"
 REQUIREMENTS = ROOT / ".github" / "pyrefly-requirements.txt"
 
-SUMMARY = re.compile(r"INFO\s+(\d+)\s+errors?\s+\((\d+)\s+warnings?\)")
+# Pyrefly بيزوّد «, N suppressed» جوه القوسين لما يبقى فيه قمع بـ
+# `# pyrefly: ignore[...]`. السطر ده كان بيفشل الأداة نفسها (exit 2،
+# «مش لاقي سطر ملخص») قبل ما الصيغة تتظبط، فالقمع كان بيكسر البوابة
+# بدل ما يعدّي منها.
+SUMMARY = re.compile(
+    r"INFO\s+(\d+)\s+errors?\s+\((\d+)\s+warnings?"
+    r"(?:,\s*(\d+)\s+suppressed)?\)"
+)
 
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
@@ -58,8 +69,16 @@ def counts_from(output):
     found = SUMMARY.findall(output)
     if not found:
         return None
-    errors, warnings = found[-1]
+    errors, warnings, _suppressed = found[-1]
     return int(errors), int(warnings)
+
+
+def suppressed_from(output):
+    """عدد الأخطاء المقموعة بـ`# pyrefly: ignore[...]` في آخر سطر ملخص."""
+    found = SUMMARY.findall(output)
+    if not found:
+        return 0
+    return int(found[-1][2] or 0)
 
 
 def measure():
@@ -132,11 +151,13 @@ def main(argv=None):
             print("مفيش سطر ملخص في اللي جاي على الأنبوب.")
             return 2
         errors, warnings = counts
+        suppressed = suppressed_from(saved)
     else:
-        errors, warnings, _ = measure()
+        errors, warnings, output = measure()
+        suppressed = suppressed_from(output)
     baseline = load_baseline()
-    print("Pyrefly: %d خطأ، %d تحذير. السقف: %d خطأ، %d تحذير."
-          % (errors, warnings, baseline["errors"], baseline["warnings"]))
+    print("Pyrefly: %d خطأ، %d تحذير، %d مقموع. السقف: %d خطأ، %d تحذير."
+          % (errors, warnings, suppressed, baseline["errors"], baseline["warnings"]))
 
     if args.update:
         save_baseline(errors, warnings, args.reason)
