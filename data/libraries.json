@@ -46012,5 +46012,35 @@
     "name": "terria_catalog",
     "repo": "AmmarBasha2011/apl-terria_catalog",
     "title": "مكتبة terria_catalog للغة APL"
+  },
+  {
+    "name": "aiocarbon",
+    "repo": "AmmarBasha2011/apl-aiocarbon",
+    "title": "مكتبة aiocarbon للغة APL"
+  },
+  {
+    "name": "dfcode_remote",
+    "repo": "AmmarBasha2011/apl-dfcode_remote",
+    "title": "مكتبة dfcode_remote للغة APL"
+  },
+  {
+    "name": "dnpy",
+    "repo": "AmmarBasha2011/apl-dnpy",
+    "title": "مكتبة dnpy للغة APL"
+  },
+  {
+    "name": "fpsql",
+    "repo": "AmmarBasha2011/apl-fpsql",
+    "title": "مكتبة fpsql للغة APL"
+  },
+  {
+    "name": "hermes_jr",
+    "repo": "AmmarBasha2011/apl-hermes_jr",
+    "title": "مكتبة hermes_jr للغة APL"
+  },
+  {
+    "name": "lazysort",
+    "repo": "AmmarBasha2011/apl-lazysort",
+    "title": "مكتبة lazysort للغة APL"
   }
 ]
