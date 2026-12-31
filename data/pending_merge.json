@@ -1,74 +1,48 @@
 {
- "generated_at": "2026-12-31T13:51:13Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-31T19:47:49Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1492,
-   "name": "addressverify",
-   "title": "مكتبة addressverify للغة APL",
-   "repo": "AmmarBasha2011/apl-addressverify"
+   "name": "crewmemory",
+   "repo": "AmmarBasha2011/apl-crewmemory",
+   "title": "مكتبة crewmemory للغة APL",
+   "row": 1505
   },
   {
-   "row": 1494,
-   "name": "autoannotate",
-   "title": "مكتبة autoannotate للغة APL",
-   "repo": "AmmarBasha2011/apl-autoannotate"
+   "name": "haspi",
+   "repo": "AmmarBasha2011/apl-haspi",
+   "title": "مكتبة haspi للغة APL",
+   "row": 1507
   },
   {
-   "row": 1495,
-   "name": "blaze",
-   "title": "مكتبة blaze للغة APL",
-   "repo": "AmmarBasha2011/apl-blaze"
+   "name": "mcpvuln",
+   "repo": "AmmarBasha2011/apl-mcpvuln",
+   "title": "مكتبة mcpvuln للغة APL",
+   "row": 1508
   },
   {
-   "row": 1496,
-   "name": "addons",
-   "title": "مكتبة addons للغة APL",
-   "repo": "AmmarBasha2011/apl-addons"
+   "name": "morvix",
+   "repo": "AmmarBasha2011/apl-morvix",
+   "title": "مكتبة morvix للغة APL",
+   "row": 1509
   },
   {
-   "row": 1497,
-   "name": "fidx",
-   "title": "مكتبة fidx للغة APL",
-   "repo": "AmmarBasha2011/apl-fidx"
+   "name": "netpeek",
+   "repo": "AmmarBasha2011/apl-netpeek",
+   "title": "مكتبة netpeek للغة APL",
+   "row": 1510
   },
   {
-   "row": 1498,
-   "name": "kombu_pyamqp_threadsafe",
-   "title": "مكتبة kombu_pyamqp_threadsafe للغة APL",
-   "repo": "AmmarBasha2011/apl-kombu_pyamqp_threadsafe"
+   "name": "brotato_coach",
+   "repo": "AmmarBasha2011/apl-brotato_coach",
+   "title": "مكتبة brotato_coach للغة APL",
+   "row": 1511
   },
   {
-   "row": 1499,
-   "name": "llm_cost",
-   "title": "مكتبة llm_cost للغة APL",
-   "repo": "AmmarBasha2011/apl-llm_cost"
-  },
-  {
-   "row": 1500,
-   "name": "ozon_sdk",
-   "title": "مكتبة ozon_sdk للغة APL",
-   "repo": "AmmarBasha2011/apl-ozon_sdk"
-  },
-  {
-   "row": 1501,
-   "name": "promptci",
-   "title": "مكتبة promptci للغة APL",
-   "repo": "AmmarBasha2011/apl-promptci"
-  },
-  {
-   "row": 1502,
-   "name": "volcengine_audio",
-   "title": "مكتبة volcengine_audio للغة APL",
-   "repo": "AmmarBasha2011/apl-volcengine_audio"
-  },
-  {
-   "row": 1503,
-   "name": "winnow",
-   "title": "مكتبة winnow للغة APL",
-   "repo": "AmmarBasha2011/apl-winnow"
+   "name": "yt_framework",
+   "repo": "AmmarBasha2011/apl-yt_framework",
+   "title": "مكتبة yt_framework للغة APL",
+   "row": 1512
   }
- ],
- "closed_from": "2026-12-31T13:37:00Z"
+ ]
 }
