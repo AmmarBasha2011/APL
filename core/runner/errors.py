@@ -73,6 +73,15 @@ _AR_MESSAGES = (
      '«أدنى» مالقاش حاجة ياخد منها أصغر قيمة — القائمة فاضية'),
     ('APL-E051', '^must be str or None, not (.+)$',
      'لازم نص أو لا_شيء، مش \\1'),
+    ('APL-E052', '^slice step cannot be zero$',
+     'خطوة التقطيع مش ممكن تبقى صفر'),
+    ('APL-E053', '^list assignment index out of range$',
+     'الفهرس خارج حدود القائمة — مفيش عنصر عند الفهرس ده عشان تسند له'),
+    # بايثون بيحط مسار ملف الوحدة في الرسالة، والمستخدم عمره ما هيحتاجه.
+    ('APL-E054', "^cannot import name '(.+?)' from '(.+?)' \\(.*\\)$",
+     "مفيش اسم '\\1' في الوحدة '\\2'"),
+    ('APL-E054', "^cannot import name '(.+?)' from '(.+?)'$",
+     "مفيش اسم '\\1' في الوحدة '\\2'"),
 )
 
 #: Python type names in the Arabic words a beginner knows.
@@ -157,6 +166,9 @@ _CODE_TOPICS = {
     "APL-E049": "ValueError",
     "APL-E050": "ValueError",
     "APL-E051": "TypeError",
+    "APL-E052": "ValueError",
+    "APL-E053": "IndexError",
+    "APL-E054": "ImportError",
     "APL-E101": "SyntaxError",
     "APL-E102": "NameError",
     "APL-E103": "TypeError",
