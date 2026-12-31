@@ -1,68 +1,72 @@
 {
- "generated_at": "2026-12-31T08:10:37Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2026-12-31T13:37:00Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1482,
-   "name": "logicroot",
-   "title": "مكتبة logicroot للغة APL",
-   "repo": "AmmarBasha2011/apl-logicroot"
+   "name": "addressverify",
+   "repo": "AmmarBasha2011/apl-addressverify",
+   "title": "مكتبة addressverify للغة APL",
+   "row": 1492
   },
   {
-   "row": 1483,
-   "name": "stacker",
-   "title": "مكتبة stacker للغة APL",
-   "repo": "AmmarBasha2011/apl-stacker"
+   "name": "autoannotate",
+   "repo": "AmmarBasha2011/apl-autoannotate",
+   "title": "مكتبة autoannotate للغة APL",
+   "row": 1494
   },
   {
-   "row": 1484,
-   "name": "qemu_mcp",
-   "title": "مكتبة qemu_mcp للغة APL",
-   "repo": "AmmarBasha2011/apl-qemu_mcp"
+   "name": "blaze",
+   "repo": "AmmarBasha2011/apl-blaze",
+   "title": "مكتبة blaze للغة APL",
+   "row": 1495
   },
   {
-   "row": 1485,
-   "name": "swiss_truth_langchain",
-   "title": "مكتبة swiss_truth_langchain للغة APL",
-   "repo": "AmmarBasha2011/apl-swiss_truth_langchain"
+   "name": "addons",
+   "repo": "AmmarBasha2011/apl-addons",
+   "title": "مكتبة addons للغة APL",
+   "row": 1496
   },
   {
-   "row": 1486,
-   "name": "tad_libcint",
-   "title": "مكتبة tad_libcint للغة APL",
-   "repo": "AmmarBasha2011/apl-tad_libcint"
+   "name": "fidx",
+   "repo": "AmmarBasha2011/apl-fidx",
+   "title": "مكتبة fidx للغة APL",
+   "row": 1497
   },
   {
-   "row": 1487,
-   "name": "terminal_demo_studio",
-   "title": "مكتبة terminal_demo_studio للغة APL",
-   "repo": "AmmarBasha2011/apl-terminal_demo_studio"
+   "name": "kombu_pyamqp_threadsafe",
+   "repo": "AmmarBasha2011/apl-kombu_pyamqp_threadsafe",
+   "title": "مكتبة kombu_pyamqp_threadsafe للغة APL",
+   "row": 1498
   },
   {
-   "row": 1488,
-   "name": "tesla_wall_connector",
-   "title": "مكتبة tesla_wall_connector للغة APL",
-   "repo": "AmmarBasha2011/apl-tesla_wall_connector"
+   "name": "llm_cost",
+   "repo": "AmmarBasha2011/apl-llm_cost",
+   "title": "مكتبة llm_cost للغة APL",
+   "row": 1499
   },
   {
-   "row": 1489,
-   "name": "tonie_sync",
-   "title": "مكتبة tonie_sync للغة APL",
-   "repo": "AmmarBasha2011/apl-tonie_sync"
+   "name": "ozon_sdk",
+   "repo": "AmmarBasha2011/apl-ozon_sdk",
+   "title": "مكتبة ozon_sdk للغة APL",
+   "row": 1500
   },
   {
-   "row": 1490,
-   "name": "wolfscribe",
-   "title": "مكتبة wolfscribe للغة APL",
-   "repo": "AmmarBasha2011/apl-wolfscribe"
+   "name": "promptci",
+   "repo": "AmmarBasha2011/apl-promptci",
+   "title": "مكتبة promptci للغة APL",
+   "row": 1501
   },
   {
-   "row": 1491,
-   "name": "xoomar",
-   "title": "مكتبة xoomar للغة APL",
-   "repo": "AmmarBasha2011/apl-xoomar"
+   "name": "volcengine_audio",
+   "repo": "AmmarBasha2011/apl-volcengine_audio",
+   "title": "مكتبة volcengine_audio للغة APL",
+   "row": 1502
+  },
+  {
+   "name": "winnow",
+   "repo": "AmmarBasha2011/apl-winnow",
+   "title": "مكتبة winnow للغة APL",
+   "row": 1503
   }
- ],
- "closed_from": "2026-12-31T07:53:24Z"
+ ]
 }
