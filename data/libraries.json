@@ -46287,5 +46287,40 @@
     "name": "winnow",
     "repo": "AmmarBasha2011/apl-winnow",
     "title": "مكتبة winnow للغة APL"
+  },
+  {
+    "name": "crewmemory",
+    "repo": "AmmarBasha2011/apl-crewmemory",
+    "title": "مكتبة crewmemory للغة APL"
+  },
+  {
+    "name": "haspi",
+    "repo": "AmmarBasha2011/apl-haspi",
+    "title": "مكتبة haspi للغة APL"
+  },
+  {
+    "name": "mcpvuln",
+    "repo": "AmmarBasha2011/apl-mcpvuln",
+    "title": "مكتبة mcpvuln للغة APL"
+  },
+  {
+    "name": "morvix",
+    "repo": "AmmarBasha2011/apl-morvix",
+    "title": "مكتبة morvix للغة APL"
+  },
+  {
+    "name": "netpeek",
+    "repo": "AmmarBasha2011/apl-netpeek",
+    "title": "مكتبة netpeek للغة APL"
+  },
+  {
+    "name": "brotato_coach",
+    "repo": "AmmarBasha2011/apl-brotato_coach",
+    "title": "مكتبة brotato_coach للغة APL"
+  },
+  {
+    "name": "yt_framework",
+    "repo": "AmmarBasha2011/apl-yt_framework",
+    "title": "مكتبة yt_framework للغة APL"
   }
 ]
