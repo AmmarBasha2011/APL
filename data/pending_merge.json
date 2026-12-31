@@ -1,72 +1,74 @@
 {
- "generated_at": "2026-12-31T13:37:00Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-31T13:51:13Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1492,
    "name": "addressverify",
-   "repo": "AmmarBasha2011/apl-addressverify",
    "title": "مكتبة addressverify للغة APL",
-   "row": 1492
+   "repo": "AmmarBasha2011/apl-addressverify"
   },
   {
+   "row": 1494,
    "name": "autoannotate",
-   "repo": "AmmarBasha2011/apl-autoannotate",
    "title": "مكتبة autoannotate للغة APL",
-   "row": 1494
+   "repo": "AmmarBasha2011/apl-autoannotate"
   },
   {
+   "row": 1495,
    "name": "blaze",
-   "repo": "AmmarBasha2011/apl-blaze",
    "title": "مكتبة blaze للغة APL",
-   "row": 1495
+   "repo": "AmmarBasha2011/apl-blaze"
   },
   {
+   "row": 1496,
    "name": "addons",
-   "repo": "AmmarBasha2011/apl-addons",
    "title": "مكتبة addons للغة APL",
-   "row": 1496
+   "repo": "AmmarBasha2011/apl-addons"
   },
   {
+   "row": 1497,
    "name": "fidx",
-   "repo": "AmmarBasha2011/apl-fidx",
    "title": "مكتبة fidx للغة APL",
-   "row": 1497
+   "repo": "AmmarBasha2011/apl-fidx"
   },
   {
+   "row": 1498,
    "name": "kombu_pyamqp_threadsafe",
-   "repo": "AmmarBasha2011/apl-kombu_pyamqp_threadsafe",
    "title": "مكتبة kombu_pyamqp_threadsafe للغة APL",
-   "row": 1498
+   "repo": "AmmarBasha2011/apl-kombu_pyamqp_threadsafe"
   },
   {
+   "row": 1499,
    "name": "llm_cost",
-   "repo": "AmmarBasha2011/apl-llm_cost",
    "title": "مكتبة llm_cost للغة APL",
-   "row": 1499
+   "repo": "AmmarBasha2011/apl-llm_cost"
   },
   {
+   "row": 1500,
    "name": "ozon_sdk",
-   "repo": "AmmarBasha2011/apl-ozon_sdk",
    "title": "مكتبة ozon_sdk للغة APL",
-   "row": 1500
+   "repo": "AmmarBasha2011/apl-ozon_sdk"
   },
   {
+   "row": 1501,
    "name": "promptci",
-   "repo": "AmmarBasha2011/apl-promptci",
    "title": "مكتبة promptci للغة APL",
-   "row": 1501
+   "repo": "AmmarBasha2011/apl-promptci"
   },
   {
+   "row": 1502,
    "name": "volcengine_audio",
-   "repo": "AmmarBasha2011/apl-volcengine_audio",
    "title": "مكتبة volcengine_audio للغة APL",
-   "row": 1502
+   "repo": "AmmarBasha2011/apl-volcengine_audio"
   },
   {
+   "row": 1503,
    "name": "winnow",
-   "repo": "AmmarBasha2011/apl-winnow",
    "title": "مكتبة winnow للغة APL",
-   "row": 1503
+   "repo": "AmmarBasha2011/apl-winnow"
   }
- ]
+ ],
+ "closed_from": "2026-12-31T13:37:00Z"
 }
