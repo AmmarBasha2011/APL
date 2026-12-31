@@ -1,72 +1,74 @@
 {
- "generated_at": "2026-12-31T01:53:30Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-31T02:14:25Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1469,
    "name": "twisted",
-   "repo": "AmmarBasha2011/apl-twisted",
    "title": "مكتبة twisted للغة APL",
-   "row": 1469
+   "repo": "AmmarBasha2011/apl-twisted"
   },
   {
+   "row": 1470,
    "name": "agentto",
-   "repo": "AmmarBasha2011/apl-agentto",
    "title": "مكتبة agentto للغة APL",
-   "row": 1470
+   "repo": "AmmarBasha2011/apl-agentto"
   },
   {
+   "row": 1471,
    "name": "agent_vcr",
-   "repo": "AmmarBasha2011/apl-agent_vcr",
    "title": "مكتبة agent_vcr للغة APL",
-   "row": 1471
+   "repo": "AmmarBasha2011/apl-agent_vcr"
   },
   {
+   "row": 1472,
    "name": "cliffcompaction",
-   "repo": "AmmarBasha2011/apl-cliffcompaction",
    "title": "مكتبة cliffcompaction للغة APL",
-   "row": 1472
+   "repo": "AmmarBasha2011/apl-cliffcompaction"
   },
   {
+   "row": 1473,
    "name": "cogstack_model_gateway_client",
-   "repo": "AmmarBasha2011/apl-cogstack_model_gateway_client",
    "title": "مكتبة cogstack_model_gateway_client للغة APL",
-   "row": 1473
+   "repo": "AmmarBasha2011/apl-cogstack_model_gateway_client"
   },
   {
+   "row": 1474,
    "name": "devpilot_mcp",
-   "repo": "AmmarBasha2011/apl-devpilot_mcp",
    "title": "مكتبة devpilot_mcp للغة APL",
-   "row": 1474
+   "repo": "AmmarBasha2011/apl-devpilot_mcp"
   },
   {
+   "row": 1475,
    "name": "guidelinely",
-   "repo": "AmmarBasha2011/apl-guidelinely",
    "title": "مكتبة guidelinely للغة APL",
-   "row": 1475
+   "repo": "AmmarBasha2011/apl-guidelinely"
   },
   {
+   "row": 1477,
    "name": "isofit",
-   "repo": "AmmarBasha2011/apl-isofit",
    "title": "مكتبة isofit للغة APL",
-   "row": 1477
+   "repo": "AmmarBasha2011/apl-isofit"
   },
   {
+   "row": 1478,
    "name": "labmcp_ni_daqmx",
-   "repo": "AmmarBasha2011/apl-labmcp_ni_daqmx",
    "title": "مكتبة labmcp_ni_daqmx للغة APL",
-   "row": 1478
+   "repo": "AmmarBasha2011/apl-labmcp_ni_daqmx"
   },
   {
+   "row": 1479,
    "name": "mopinion",
-   "repo": "AmmarBasha2011/apl-mopinion",
    "title": "مكتبة mopinion للغة APL",
-   "row": 1479
+   "repo": "AmmarBasha2011/apl-mopinion"
   },
   {
+   "row": 1481,
    "name": "octowatch_mcp",
-   "repo": "AmmarBasha2011/apl-octowatch_mcp",
    "title": "مكتبة octowatch_mcp للغة APL",
-   "row": 1481
+   "repo": "AmmarBasha2011/apl-octowatch_mcp"
   }
- ]
+ ],
+ "closed_from": "2026-12-31T01:53:30Z"
 }
