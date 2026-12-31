@@ -46232,5 +46232,60 @@
     "name": "xoomar",
     "repo": "AmmarBasha2011/apl-xoomar",
     "title": "مكتبة xoomar للغة APL"
+  },
+  {
+    "name": "addressverify",
+    "repo": "AmmarBasha2011/apl-addressverify",
+    "title": "مكتبة addressverify للغة APL"
+  },
+  {
+    "name": "autoannotate",
+    "repo": "AmmarBasha2011/apl-autoannotate",
+    "title": "مكتبة autoannotate للغة APL"
+  },
+  {
+    "name": "blaze",
+    "repo": "AmmarBasha2011/apl-blaze",
+    "title": "مكتبة blaze للغة APL"
+  },
+  {
+    "name": "addons",
+    "repo": "AmmarBasha2011/apl-addons",
+    "title": "مكتبة addons للغة APL"
+  },
+  {
+    "name": "fidx",
+    "repo": "AmmarBasha2011/apl-fidx",
+    "title": "مكتبة fidx للغة APL"
+  },
+  {
+    "name": "kombu_pyamqp_threadsafe",
+    "repo": "AmmarBasha2011/apl-kombu_pyamqp_threadsafe",
+    "title": "مكتبة kombu_pyamqp_threadsafe للغة APL"
+  },
+  {
+    "name": "llm_cost",
+    "repo": "AmmarBasha2011/apl-llm_cost",
+    "title": "مكتبة llm_cost للغة APL"
+  },
+  {
+    "name": "ozon_sdk",
+    "repo": "AmmarBasha2011/apl-ozon_sdk",
+    "title": "مكتبة ozon_sdk للغة APL"
+  },
+  {
+    "name": "promptci",
+    "repo": "AmmarBasha2011/apl-promptci",
+    "title": "مكتبة promptci للغة APL"
+  },
+  {
+    "name": "volcengine_audio",
+    "repo": "AmmarBasha2011/apl-volcengine_audio",
+    "title": "مكتبة volcengine_audio للغة APL"
+  },
+  {
+    "name": "winnow",
+    "repo": "AmmarBasha2011/apl-winnow",
+    "title": "مكتبة winnow للغة APL"
   }
 ]
