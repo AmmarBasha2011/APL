@@ -1,12 +1,14 @@
 {
- "generated_at": "2026-12-31T20:10:13Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-31T20:24:50Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1504,
    "name": "SEA_pytorch",
-   "repo": "AmmarBasha2011/apl-SEA_pytorch",
    "title": "مكتبة SEA_pytorch للغة APL",
-   "row": 1504
+   "repo": "AmmarBasha2011/apl-SEA_pytorch"
   }
- ]
+ ],
+ "closed_from": "2026-12-31T20:10:13Z"
 }
