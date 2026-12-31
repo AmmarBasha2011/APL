@@ -1,48 +1,50 @@
 {
- "generated_at": "2026-12-31T19:47:49Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2026-12-31T20:07:35Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1505,
    "name": "crewmemory",
-   "repo": "AmmarBasha2011/apl-crewmemory",
    "title": "مكتبة crewmemory للغة APL",
-   "row": 1505
+   "repo": "AmmarBasha2011/apl-crewmemory"
   },
   {
+   "row": 1507,
    "name": "haspi",
-   "repo": "AmmarBasha2011/apl-haspi",
    "title": "مكتبة haspi للغة APL",
-   "row": 1507
+   "repo": "AmmarBasha2011/apl-haspi"
   },
   {
+   "row": 1508,
    "name": "mcpvuln",
-   "repo": "AmmarBasha2011/apl-mcpvuln",
    "title": "مكتبة mcpvuln للغة APL",
-   "row": 1508
+   "repo": "AmmarBasha2011/apl-mcpvuln"
   },
   {
+   "row": 1509,
    "name": "morvix",
-   "repo": "AmmarBasha2011/apl-morvix",
    "title": "مكتبة morvix للغة APL",
-   "row": 1509
+   "repo": "AmmarBasha2011/apl-morvix"
   },
   {
+   "row": 1510,
    "name": "netpeek",
-   "repo": "AmmarBasha2011/apl-netpeek",
    "title": "مكتبة netpeek للغة APL",
-   "row": 1510
+   "repo": "AmmarBasha2011/apl-netpeek"
   },
   {
+   "row": 1511,
    "name": "brotato_coach",
-   "repo": "AmmarBasha2011/apl-brotato_coach",
    "title": "مكتبة brotato_coach للغة APL",
-   "row": 1511
+   "repo": "AmmarBasha2011/apl-brotato_coach"
   },
   {
+   "row": 1512,
    "name": "yt_framework",
-   "repo": "AmmarBasha2011/apl-yt_framework",
    "title": "مكتبة yt_framework للغة APL",
-   "row": 1512
+   "repo": "AmmarBasha2011/apl-yt_framework"
   }
- ]
+ ],
+ "closed_from": "2026-12-31T19:47:49Z"
 }
