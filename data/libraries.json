@@ -46127,5 +46127,60 @@
     "name": "pydra",
     "repo": "AmmarBasha2011/apl-pydra",
     "title": "مكتبة pydra للغة APL"
+  },
+  {
+    "name": "twisted",
+    "repo": "AmmarBasha2011/apl-twisted",
+    "title": "مكتبة twisted للغة APL"
+  },
+  {
+    "name": "agentto",
+    "repo": "AmmarBasha2011/apl-agentto",
+    "title": "مكتبة agentto للغة APL"
+  },
+  {
+    "name": "agent_vcr",
+    "repo": "AmmarBasha2011/apl-agent_vcr",
+    "title": "مكتبة agent_vcr للغة APL"
+  },
+  {
+    "name": "cliffcompaction",
+    "repo": "AmmarBasha2011/apl-cliffcompaction",
+    "title": "مكتبة cliffcompaction للغة APL"
+  },
+  {
+    "name": "cogstack_model_gateway_client",
+    "repo": "AmmarBasha2011/apl-cogstack_model_gateway_client",
+    "title": "مكتبة cogstack_model_gateway_client للغة APL"
+  },
+  {
+    "name": "devpilot_mcp",
+    "repo": "AmmarBasha2011/apl-devpilot_mcp",
+    "title": "مكتبة devpilot_mcp للغة APL"
+  },
+  {
+    "name": "guidelinely",
+    "repo": "AmmarBasha2011/apl-guidelinely",
+    "title": "مكتبة guidelinely للغة APL"
+  },
+  {
+    "name": "isofit",
+    "repo": "AmmarBasha2011/apl-isofit",
+    "title": "مكتبة isofit للغة APL"
+  },
+  {
+    "name": "labmcp_ni_daqmx",
+    "repo": "AmmarBasha2011/apl-labmcp_ni_daqmx",
+    "title": "مكتبة labmcp_ni_daqmx للغة APL"
+  },
+  {
+    "name": "mopinion",
+    "repo": "AmmarBasha2011/apl-mopinion",
+    "title": "مكتبة mopinion للغة APL"
+  },
+  {
+    "name": "octowatch_mcp",
+    "repo": "AmmarBasha2011/apl-octowatch_mcp",
+    "title": "مكتبة octowatch_mcp للغة APL"
   }
 ]
