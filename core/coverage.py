@@ -157,8 +157,15 @@ def _jump_edges(code, found=None):
             continue
         here = _line_at(starts, offsets, instruction.offset)
         target = _line_at(starts, offsets, instruction.argval)
-        after = (_line_at(starts, offsets, instructions[position + 1].offset)
-                 if position + 1 < len(instructions) else None)
+        # السطر اللي بيتنفّذ لو الشرط ماطلعش: أول سطر مختلف عن سطر الشرط.
+        # من 3.14 فيه تعليمة NOT_TAKEN من غير سطر بعد القفزة، فلو خدنا اللي
+        # بعدها على طول بنرجع نفس سطر الشرط ونفقد الفرع التاني.
+        after = None
+        for following in instructions[position + 1:position + 12]:
+            line = _line_at(starts, offsets, following.offset)
+            if line is not None and line != here:
+                after = line
+                break
         if here is None:
             continue
         sides = {line for line in (target, after) if line is not None}

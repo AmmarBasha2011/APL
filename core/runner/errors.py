@@ -64,9 +64,12 @@ _AR_MESSAGES = (
      "مواصفة التنسيق '\\1' في '\\2' مش مدعومة. المدعوم زي >6 و03d و.2f و,.1%"),
     # بايثون بيكتب اسم الدالة `max()`/`min()` جوه الرسالة، والمستخدم كتب «أقصى»
     # و«أدنى»؛ الرسالة لازم تسمّي الكلمة اللي هو كتبها.
-    ('APL-E049', '^max\\(\\) arg is an empty sequence$',
+    # بايثون 3.14 غيّر نص الرسالة من "arg is an empty sequence" لـ
+    # "iterable argument is empty"، والنمط لازم يقبل الاتنين وإلا الخطأ
+    # بيرجع للنمط العام وبيقول حل مالهوش علاقة بالقائمة الفاضية.
+    ('APL-E049', '^max\\(\\) (arg is an empty sequence|iterable argument is empty)$',
      '«أقصى» مالقاش حاجة ياخد منها أكبر قيمة — القائمة فاضية'),
-    ('APL-E050', '^min\\(\\) arg is an empty sequence$',
+    ('APL-E050', '^min\\(\\) (arg is an empty sequence|iterable argument is empty)$',
      '«أدنى» مالقاش حاجة ياخد منها أصغر قيمة — القائمة فاضية'),
     ('APL-E051', '^must be str or None, not (.+)$',
      'لازم نص أو لا_شيء، مش \\1'),
