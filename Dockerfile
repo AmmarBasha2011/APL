@@ -21,8 +21,12 @@ ENV PYTHONIOENCODING=utf-8 \
 # فعلاً. اللغة قايمة على المكتبة القياسية، فمفيش حاجة في الصورة محتاجة
 # setuptools: بنشيلها بدل ما نرقّيها، عشان الصورة تفضل من غير أي تثبيت pip.
 # passwd وlogin اتضافوا هنا لأن CVE-2026-150246 اتصلح في 1:4.17.5-0+deb13u1.
+# libsqlite3-0 اتسمّت هنا وإحنا عارفين إن مفيش إصلاح لسه: CVE-2026-159452
+# (heap overflow في FTS5) اتصلح في SQLite 3.55.0 وديبِان ١٣ لسه على 3.46.1.
+# الحزمة موجودة في الصورة أصلًا كاعتماد على libpython3.11-stdlib، بس حزمة مش
+# مسمّاة في السطر ده مش مضمون إنها تاخد الترقية أول ما تنزل، والتنبيه يرجع تاني.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libc6 libc-bin openssl libssl3t64 passwd login \
+    && apt-get install -y --no-install-recommends libc6 libc-bin openssl libssl3t64 passwd login libsqlite3-0 \
     && rm -rf /var/lib/apt/lists/* \
     && pip uninstall -y setuptools
 

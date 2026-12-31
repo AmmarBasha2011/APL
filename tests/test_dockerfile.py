@@ -21,6 +21,7 @@ copies = re.findall(r"^COPY\s+(\S+)\s+\S+", text, re.M)
 check("every COPY source exists", all((ROOT / c).exists() for c in copies), copies)
 check("runs as a non-root user", re.search(r"^USER\s+apl", text, re.M) is not None)
 check("does not pip install anything", "pip install" not in text)
+check("names libsqlite3-0 so a Debian fix is picked up", "libsqlite3-0" in text)
 ci = (ROOT / ".github/workflows/docker.yml").read_text(encoding="utf-8")
 before_publish = ci.split("\n  publish:\n")[0]
 check("workflow does not push on a pull request", "docker push" not in before_publish, before_publish)
