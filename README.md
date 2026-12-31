@@ -115,7 +115,7 @@ $ عمار شغل hello.apl
   compiles to.
 - **Arabic-aware output.** Arabic and Latin text on the same line keep their
   direction, with the bidi marks that terminals need.
-- **Libraries.** The catalog lists <!--عدد_المكتبات-->8577<!--/عدد_المكتبات--> Python libraries with Arabic descriptions; `عمار ثبت <name>` installs one.
+- **Libraries.** The catalog lists <!--عدد_المكتبات-->8584<!--/عدد_المكتبات--> Python libraries with Arabic descriptions; `عمار ثبت <name>` installs one.
 - **Examples that are run, not just listed.** CI runs the full example suite from
   [APL-Examples](https://github.com/AmmarBasha2011/APL-Examples) on every push to
   `main`: 3,000 examples, all passing on the commit `v1.0.0-alpha.30` was built
