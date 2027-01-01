@@ -46327,5 +46327,25 @@
     "name": "SEA_pytorch",
     "repo": "AmmarBasha2011/apl-SEA_pytorch",
     "title": "مكتبة SEA_pytorch للغة APL"
+  },
+  {
+    "name": "bash2yaml",
+    "repo": "AmmarBasha2011/apl-bash2yaml",
+    "title": "مكتبة bash2yaml للغة APL"
+  },
+  {
+    "name": "halo_format",
+    "repo": "AmmarBasha2011/apl-halo_format",
+    "title": "مكتبة halo_format للغة APL"
+  },
+  {
+    "name": "project_init",
+    "repo": "AmmarBasha2011/apl-project_init",
+    "title": "مكتبة project_init للغة APL"
+  },
+  {
+    "name": "spatialflow_mcp",
+    "repo": "AmmarBasha2011/apl-spatialflow_mcp",
+    "title": "مكتبة spatialflow_mcp للغة APL"
   }
 ]
