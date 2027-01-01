@@ -1,60 +1,62 @@
 {
- "generated_at": "2027-01-01T07:54:46Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2027-01-01T08:11:42Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1520,
    "name": "tep_cli",
-   "repo": "AmmarBasha2011/apl-tep_cli",
    "title": "مكتبة tep_cli للغة APL",
-   "row": 1520
+   "repo": "AmmarBasha2011/apl-tep_cli"
   },
   {
+   "row": 1521,
    "name": "including_machine",
-   "repo": "AmmarBasha2011/apl-including_machine",
    "title": "مكتبة including_machine للغة APL",
-   "row": 1521
+   "repo": "AmmarBasha2011/apl-including_machine"
   },
   {
+   "row": 1522,
    "name": "json_duplicate_keys",
-   "repo": "AmmarBasha2011/apl-json_duplicate_keys",
    "title": "مكتبة json_duplicate_keys للغة APL",
-   "row": 1522
+   "repo": "AmmarBasha2011/apl-json_duplicate_keys"
   },
   {
+   "row": 1523,
    "name": "logbrew_flask",
-   "repo": "AmmarBasha2011/apl-logbrew_flask",
    "title": "مكتبة logbrew_flask للغة APL",
-   "row": 1523
+   "repo": "AmmarBasha2011/apl-logbrew_flask"
   },
   {
+   "row": 1525,
    "name": "pymetrix_eviews",
-   "repo": "AmmarBasha2011/apl-pymetrix_eviews",
    "title": "مكتبة pymetrix_eviews للغة APL",
-   "row": 1525
+   "repo": "AmmarBasha2011/apl-pymetrix_eviews"
   },
   {
+   "row": 1526,
    "name": "pytest_cov_container",
-   "repo": "AmmarBasha2011/apl-pytest_cov_container",
    "title": "مكتبة pytest_cov_container للغة APL",
-   "row": 1526
+   "repo": "AmmarBasha2011/apl-pytest_cov_container"
   },
   {
+   "row": 1527,
    "name": "seamm_widgets",
-   "repo": "AmmarBasha2011/apl-seamm_widgets",
    "title": "مكتبة seamm_widgets للغة APL",
-   "row": 1527
+   "repo": "AmmarBasha2011/apl-seamm_widgets"
   },
   {
+   "row": 1528,
    "name": "selenodriver",
-   "repo": "AmmarBasha2011/apl-selenodriver",
    "title": "مكتبة selenodriver للغة APL",
-   "row": 1528
+   "repo": "AmmarBasha2011/apl-selenodriver"
   },
   {
+   "row": 1529,
    "name": "strands_vjepa",
-   "repo": "AmmarBasha2011/apl-strands_vjepa",
    "title": "مكتبة strands_vjepa للغة APL",
-   "row": 1529
+   "repo": "AmmarBasha2011/apl-strands_vjepa"
   }
- ]
+ ],
+ "closed_from": "2027-01-01T07:54:46Z"
 }
