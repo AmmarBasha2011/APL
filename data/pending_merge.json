@@ -1,32 +1,30 @@
 {
- "generated_at": "2027-01-01T02:12:08Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2027-01-01T07:52:18Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1513,
-   "name": "bash2yaml",
-   "title": "مكتبة bash2yaml للغة APL",
-   "repo": "AmmarBasha2011/apl-bash2yaml"
+   "name": "tep_cli",
+   "repo": "AmmarBasha2011/apl-tep_cli",
+   "title": "مكتبة tep_cli للغة APL",
+   "row": 1520
   },
   {
-   "row": 1514,
-   "name": "halo_format",
-   "title": "مكتبة halo_format للغة APL",
-   "repo": "AmmarBasha2011/apl-halo_format"
+   "name": "including_machine",
+   "repo": "AmmarBasha2011/apl-including_machine",
+   "title": "مكتبة including_machine للغة APL",
+   "row": 1521
   },
   {
-   "row": 1516,
-   "name": "project_init",
-   "title": "مكتبة project_init للغة APL",
-   "repo": "AmmarBasha2011/apl-project_init"
+   "name": "json_duplicate_keys",
+   "repo": "AmmarBasha2011/apl-json_duplicate_keys",
+   "title": "مكتبة json_duplicate_keys للغة APL",
+   "row": 1522
   },
   {
-   "row": 1517,
-   "name": "spatialflow_mcp",
-   "title": "مكتبة spatialflow_mcp للغة APL",
-   "repo": "AmmarBasha2011/apl-spatialflow_mcp"
+   "name": "logbrew_flask",
+   "repo": "AmmarBasha2011/apl-logbrew_flask",
+   "title": "مكتبة logbrew_flask للغة APL",
+   "row": 1523
   }
- ],
- "closed_from": "2027-01-01T01:50:54Z"
+ ]
 }
