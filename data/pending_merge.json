@@ -1,30 +1,32 @@
 {
- "generated_at": "2027-01-01T01:50:54Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2027-01-01T02:12:08Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1513,
    "name": "bash2yaml",
-   "repo": "AmmarBasha2011/apl-bash2yaml",
    "title": "مكتبة bash2yaml للغة APL",
-   "row": 1513
+   "repo": "AmmarBasha2011/apl-bash2yaml"
   },
   {
+   "row": 1514,
    "name": "halo_format",
-   "repo": "AmmarBasha2011/apl-halo_format",
    "title": "مكتبة halo_format للغة APL",
-   "row": 1514
+   "repo": "AmmarBasha2011/apl-halo_format"
   },
   {
+   "row": 1516,
    "name": "project_init",
-   "repo": "AmmarBasha2011/apl-project_init",
    "title": "مكتبة project_init للغة APL",
-   "row": 1516
+   "repo": "AmmarBasha2011/apl-project_init"
   },
   {
+   "row": 1517,
    "name": "spatialflow_mcp",
-   "repo": "AmmarBasha2011/apl-spatialflow_mcp",
    "title": "مكتبة spatialflow_mcp للغة APL",
-   "row": 1517
+   "repo": "AmmarBasha2011/apl-spatialflow_mcp"
   }
- ]
+ ],
+ "closed_from": "2027-01-01T01:50:54Z"
 }
