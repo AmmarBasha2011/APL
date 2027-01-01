@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T13:38:57Z",
+ "generated_at": "2027-01-01T13:44:40Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,30 @@
    "repo": "AmmarBasha2011/apl-pdf2dcm",
    "title": "مكتبة pdf2dcm للغة APL",
    "row": 1534
+  },
+  {
+   "name": "sbo3l_llamaindex",
+   "repo": "AmmarBasha2011/apl-sbo3l_llamaindex",
+   "title": "مكتبة sbo3l_llamaindex للغة APL",
+   "row": 1536
+  },
+  {
+   "name": "tackit",
+   "repo": "AmmarBasha2011/apl-tackit",
+   "title": "مكتبة tackit للغة APL",
+   "row": 1537
+  },
+  {
+   "name": "stripe_payments",
+   "repo": "AmmarBasha2011/apl-stripe_payments",
+   "title": "مكتبة stripe_payments للغة APL",
+   "row": 1538
+  },
+  {
+   "name": "vamp_graphql_audit",
+   "repo": "AmmarBasha2011/apl-vamp_graphql_audit",
+   "title": "مكتبة vamp_graphql_audit للغة APL",
+   "row": 1539
   }
  ]
 }
