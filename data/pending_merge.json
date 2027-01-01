@@ -1,54 +1,56 @@
 {
- "generated_at": "2027-01-01T13:44:40Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2027-01-01T13:59:42Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1531,
    "name": "jupyterlab_wall",
-   "repo": "AmmarBasha2011/apl-jupyterlab_wall",
    "title": "مكتبة jupyterlab_wall للغة APL",
-   "row": 1531
+   "repo": "AmmarBasha2011/apl-jupyterlab_wall"
   },
   {
+   "row": 1532,
    "name": "nomad_analysis",
-   "repo": "AmmarBasha2011/apl-nomad_analysis",
    "title": "مكتبة nomad_analysis للغة APL",
-   "row": 1532
+   "repo": "AmmarBasha2011/apl-nomad_analysis"
   },
   {
+   "row": 1533,
    "name": "open_rag_eval",
-   "repo": "AmmarBasha2011/apl-open_rag_eval",
    "title": "مكتبة open_rag_eval للغة APL",
-   "row": 1533
+   "repo": "AmmarBasha2011/apl-open_rag_eval"
   },
   {
+   "row": 1534,
    "name": "pdf2dcm",
-   "repo": "AmmarBasha2011/apl-pdf2dcm",
    "title": "مكتبة pdf2dcm للغة APL",
-   "row": 1534
+   "repo": "AmmarBasha2011/apl-pdf2dcm"
   },
   {
+   "row": 1536,
    "name": "sbo3l_llamaindex",
-   "repo": "AmmarBasha2011/apl-sbo3l_llamaindex",
    "title": "مكتبة sbo3l_llamaindex للغة APL",
-   "row": 1536
+   "repo": "AmmarBasha2011/apl-sbo3l_llamaindex"
   },
   {
+   "row": 1537,
    "name": "tackit",
-   "repo": "AmmarBasha2011/apl-tackit",
    "title": "مكتبة tackit للغة APL",
-   "row": 1537
+   "repo": "AmmarBasha2011/apl-tackit"
   },
   {
+   "row": 1538,
    "name": "stripe_payments",
-   "repo": "AmmarBasha2011/apl-stripe_payments",
    "title": "مكتبة stripe_payments للغة APL",
-   "row": 1538
+   "repo": "AmmarBasha2011/apl-stripe_payments"
   },
   {
+   "row": 1539,
    "name": "vamp_graphql_audit",
-   "repo": "AmmarBasha2011/apl-vamp_graphql_audit",
    "title": "مكتبة vamp_graphql_audit للغة APL",
-   "row": 1539
+   "repo": "AmmarBasha2011/apl-vamp_graphql_audit"
   }
- ]
+ ],
+ "closed_from": "2027-01-01T13:44:40Z"
 }
