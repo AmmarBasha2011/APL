@@ -121,7 +121,7 @@ def used_libraries(source, entries=None):
         try:
             mod = registry.module(entry)
         except Exception:  # noqa: BLE001 - مكتبة مكسورة مش هتمنع التشغيل
-            continue
+            continue  # nosec B112 - مكتبة مكسورة مش هتمنع التشغيل
         for attr in dir(mod):
             if not attr.endswith("_PATTERN"):
                 continue

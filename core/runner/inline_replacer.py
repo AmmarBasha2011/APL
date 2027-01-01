@@ -49,7 +49,7 @@ def _library_kwargs():
             try:
                 mod = _registry.module(entry)
             except Exception:
-                continue
+                continue  # nosec B112 - مكتبة مكسورة تتخطى، والباقي بيتفحص عادي
             for attr in dir(mod):
                 if not (attr.isupper() and attr.endswith('_KWARGS')):
                     continue
@@ -565,7 +565,7 @@ def replace_bare_word(word: str) -> str:
         try:
             mod = _registry.module(entry)
         except Exception:
-            continue
+            continue  # nosec B112 - مكتبة مكسورة تتخطى، والاسم بيفضل زي ما هو
         full = entry['name'].upper() + '_'
         for prefix in [full] + _registry._short_prefixes(mod, full):
             for suffix in ('CONSTANTS', 'PROPS', 'FUNCS', 'METHODS'):

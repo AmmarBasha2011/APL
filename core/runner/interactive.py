@@ -45,7 +45,7 @@ def library_words(refresh=False):
                         if isinstance(table, dict):
                             (methods if table_suffix in ('METHODS', 'PROPS') else words).update(str(k) for k in table)
             except Exception:  # noqa: BLE001 - one broken library must not break completion
-                continue
+                continue  # nosec B112 - مكتبة مكسورة ماتوقفش الإكمال
     except Exception:  # noqa: BLE001
         pass
     _LIBRARY_WORDS.update(words=sorted(words), methods=sorted(methods))
