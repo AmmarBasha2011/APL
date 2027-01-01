@@ -1,42 +1,44 @@
 {
- "generated_at": "2027-01-01T19:47:27Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
+ "generated_at": "2027-01-01T20:01:36Z",
+ "source": "pypi/close_merge.py, after verifying every row landed",
+ "rows": [],
+ "closed": [
   {
+   "row": 1541,
    "name": "claude_artifact_cli",
-   "repo": "AmmarBasha2011/apl-claude_artifact_cli",
    "title": "مكتبة claude_artifact_cli للغة APL",
-   "row": 1541
+   "repo": "AmmarBasha2011/apl-claude_artifact_cli"
   },
   {
+   "row": 1542,
    "name": "mapmatching4gmns",
-   "repo": "AmmarBasha2011/apl-mapmatching4gmns",
    "title": "مكتبة mapmatching4gmns للغة APL",
-   "row": 1542
+   "repo": "AmmarBasha2011/apl-mapmatching4gmns"
   },
   {
+   "row": 1543,
    "name": "mcp_zip",
-   "repo": "AmmarBasha2011/apl-mcp_zip",
    "title": "مكتبة mcp_zip للغة APL",
-   "row": 1543
+   "repo": "AmmarBasha2011/apl-mcp_zip"
   },
   {
+   "row": 1544,
    "name": "oceanumlab",
-   "repo": "AmmarBasha2011/apl-oceanumlab",
    "title": "مكتبة oceanumlab للغة APL",
-   "row": 1544
+   "repo": "AmmarBasha2011/apl-oceanumlab"
   },
   {
+   "row": 1545,
    "name": "oxbar",
-   "repo": "AmmarBasha2011/apl-oxbar",
    "title": "مكتبة oxbar للغة APL",
-   "row": 1545
+   "repo": "AmmarBasha2011/apl-oxbar"
   },
   {
+   "row": 1546,
    "name": "purrcept_litellm",
-   "repo": "AmmarBasha2011/apl-purrcept_litellm",
    "title": "مكتبة purrcept_litellm للغة APL",
-   "row": 1546
+   "repo": "AmmarBasha2011/apl-purrcept_litellm"
   }
- ]
+ ],
+ "closed_from": "2027-01-01T19:47:27Z"
 }
