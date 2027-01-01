@@ -46392,5 +46392,20 @@
     "name": "strands_vjepa",
     "repo": "AmmarBasha2011/apl-strands_vjepa",
     "title": "مكتبة strands_vjepa للغة APL"
+  },
+  {
+    "name": "ansys_mechanical_stubs",
+    "repo": "AmmarBasha2011/apl-ansys_mechanical_stubs",
+    "title": "مكتبة ansys_mechanical_stubs للغة APL"
+  },
+  {
+    "name": "b3_prosaic_runtime",
+    "repo": "AmmarBasha2011/apl-b3_prosaic_runtime",
+    "title": "مكتبة b3_prosaic_runtime للغة APL"
+  },
+  {
+    "name": "cobrapy",
+    "repo": "AmmarBasha2011/apl-cobrapy",
+    "title": "مكتبة cobrapy للغة APL"
   }
 ]
