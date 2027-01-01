@@ -82,6 +82,12 @@ _AR_MESSAGES = (
      "مفيش اسم '\\1' في الوحدة '\\2'"),
     ('APL-E054', "^cannot import name '(.+?)' from '(.+?)'$",
      "مفيش اسم '\\1' في الوحدة '\\2'"),
+    # الإسناد لعنصر في نوع ثابت: بايثون بيقول item assignment وإحنا بنقول
+    # إن النوع ده مش بيتغيّر بالطريقة دي، بالكلمة اللي المستخدم عارفها.
+    ('APL-E055', "^'(.+?)' object does not support item assignment$",
+     "'\\1' مش ممكن نغيّر فيه بالإسناد — النوع ده ثابت، اعمل واحد جديد"),
+    ('APL-E056', '^string indices must be integers.*$',
+     'فهرس النص لازم يبقى رقم صحيح'),
 )
 
 #: Python type names in the Arabic words a beginner knows.
@@ -169,6 +175,8 @@ _CODE_TOPICS = {
     "APL-E052": "ValueError",
     "APL-E053": "IndexError",
     "APL-E054": "ImportError",
+    "APL-E055": "TypeError",
+    "APL-E056": "TypeError",
     "APL-E101": "SyntaxError",
     "APL-E102": "NameError",
     "APL-E103": "TypeError",
