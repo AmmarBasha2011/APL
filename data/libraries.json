@@ -46447,5 +46447,35 @@
     "name": "vamp_graphql_audit",
     "repo": "AmmarBasha2011/apl-vamp_graphql_audit",
     "title": "مكتبة vamp_graphql_audit للغة APL"
+  },
+  {
+    "name": "claude_artifact_cli",
+    "repo": "AmmarBasha2011/apl-claude_artifact_cli",
+    "title": "مكتبة claude_artifact_cli للغة APL"
+  },
+  {
+    "name": "mapmatching4gmns",
+    "repo": "AmmarBasha2011/apl-mapmatching4gmns",
+    "title": "مكتبة mapmatching4gmns للغة APL"
+  },
+  {
+    "name": "mcp_zip",
+    "repo": "AmmarBasha2011/apl-mcp_zip",
+    "title": "مكتبة mcp_zip للغة APL"
+  },
+  {
+    "name": "oceanumlab",
+    "repo": "AmmarBasha2011/apl-oceanumlab",
+    "title": "مكتبة oceanumlab للغة APL"
+  },
+  {
+    "name": "oxbar",
+    "repo": "AmmarBasha2011/apl-oxbar",
+    "title": "مكتبة oxbar للغة APL"
+  },
+  {
+    "name": "purrcept_litellm",
+    "repo": "AmmarBasha2011/apl-purrcept_litellm",
+    "title": "مكتبة purrcept_litellm للغة APL"
   }
 ]
