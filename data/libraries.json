@@ -46407,5 +46407,45 @@
     "name": "cobrapy",
     "repo": "AmmarBasha2011/apl-cobrapy",
     "title": "مكتبة cobrapy للغة APL"
+  },
+  {
+    "name": "jupyterlab_wall",
+    "repo": "AmmarBasha2011/apl-jupyterlab_wall",
+    "title": "مكتبة jupyterlab_wall للغة APL"
+  },
+  {
+    "name": "nomad_analysis",
+    "repo": "AmmarBasha2011/apl-nomad_analysis",
+    "title": "مكتبة nomad_analysis للغة APL"
+  },
+  {
+    "name": "open_rag_eval",
+    "repo": "AmmarBasha2011/apl-open_rag_eval",
+    "title": "مكتبة open_rag_eval للغة APL"
+  },
+  {
+    "name": "pdf2dcm",
+    "repo": "AmmarBasha2011/apl-pdf2dcm",
+    "title": "مكتبة pdf2dcm للغة APL"
+  },
+  {
+    "name": "sbo3l_llamaindex",
+    "repo": "AmmarBasha2011/apl-sbo3l_llamaindex",
+    "title": "مكتبة sbo3l_llamaindex للغة APL"
+  },
+  {
+    "name": "tackit",
+    "repo": "AmmarBasha2011/apl-tackit",
+    "title": "مكتبة tackit للغة APL"
+  },
+  {
+    "name": "stripe_payments",
+    "repo": "AmmarBasha2011/apl-stripe_payments",
+    "title": "مكتبة stripe_payments للغة APL"
+  },
+  {
+    "name": "vamp_graphql_audit",
+    "repo": "AmmarBasha2011/apl-vamp_graphql_audit",
+    "title": "مكتبة vamp_graphql_audit للغة APL"
   }
 ]
