@@ -1,56 +1,42 @@
 {
- "generated_at": "2027-01-01T13:59:42Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2027-01-01T19:47:27Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1531,
-   "name": "jupyterlab_wall",
-   "title": "مكتبة jupyterlab_wall للغة APL",
-   "repo": "AmmarBasha2011/apl-jupyterlab_wall"
+   "name": "claude_artifact_cli",
+   "repo": "AmmarBasha2011/apl-claude_artifact_cli",
+   "title": "مكتبة claude_artifact_cli للغة APL",
+   "row": 1541
   },
   {
-   "row": 1532,
-   "name": "nomad_analysis",
-   "title": "مكتبة nomad_analysis للغة APL",
-   "repo": "AmmarBasha2011/apl-nomad_analysis"
+   "name": "mapmatching4gmns",
+   "repo": "AmmarBasha2011/apl-mapmatching4gmns",
+   "title": "مكتبة mapmatching4gmns للغة APL",
+   "row": 1542
   },
   {
-   "row": 1533,
-   "name": "open_rag_eval",
-   "title": "مكتبة open_rag_eval للغة APL",
-   "repo": "AmmarBasha2011/apl-open_rag_eval"
+   "name": "mcp_zip",
+   "repo": "AmmarBasha2011/apl-mcp_zip",
+   "title": "مكتبة mcp_zip للغة APL",
+   "row": 1543
   },
   {
-   "row": 1534,
-   "name": "pdf2dcm",
-   "title": "مكتبة pdf2dcm للغة APL",
-   "repo": "AmmarBasha2011/apl-pdf2dcm"
+   "name": "oceanumlab",
+   "repo": "AmmarBasha2011/apl-oceanumlab",
+   "title": "مكتبة oceanumlab للغة APL",
+   "row": 1544
   },
   {
-   "row": 1536,
-   "name": "sbo3l_llamaindex",
-   "title": "مكتبة sbo3l_llamaindex للغة APL",
-   "repo": "AmmarBasha2011/apl-sbo3l_llamaindex"
+   "name": "oxbar",
+   "repo": "AmmarBasha2011/apl-oxbar",
+   "title": "مكتبة oxbar للغة APL",
+   "row": 1545
   },
   {
-   "row": 1537,
-   "name": "tackit",
-   "title": "مكتبة tackit للغة APL",
-   "repo": "AmmarBasha2011/apl-tackit"
-  },
-  {
-   "row": 1538,
-   "name": "stripe_payments",
-   "title": "مكتبة stripe_payments للغة APL",
-   "repo": "AmmarBasha2011/apl-stripe_payments"
-  },
-  {
-   "row": 1539,
-   "name": "vamp_graphql_audit",
-   "title": "مكتبة vamp_graphql_audit للغة APL",
-   "repo": "AmmarBasha2011/apl-vamp_graphql_audit"
+   "name": "purrcept_litellm",
+   "repo": "AmmarBasha2011/apl-purrcept_litellm",
+   "title": "مكتبة purrcept_litellm للغة APL",
+   "row": 1546
   }
- ],
- "closed_from": "2027-01-01T13:44:40Z"
+ ]
 }
