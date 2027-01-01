@@ -46347,5 +46347,50 @@
     "name": "spatialflow_mcp",
     "repo": "AmmarBasha2011/apl-spatialflow_mcp",
     "title": "مكتبة spatialflow_mcp للغة APL"
+  },
+  {
+    "name": "tep_cli",
+    "repo": "AmmarBasha2011/apl-tep_cli",
+    "title": "مكتبة tep_cli للغة APL"
+  },
+  {
+    "name": "including_machine",
+    "repo": "AmmarBasha2011/apl-including_machine",
+    "title": "مكتبة including_machine للغة APL"
+  },
+  {
+    "name": "json_duplicate_keys",
+    "repo": "AmmarBasha2011/apl-json_duplicate_keys",
+    "title": "مكتبة json_duplicate_keys للغة APL"
+  },
+  {
+    "name": "logbrew_flask",
+    "repo": "AmmarBasha2011/apl-logbrew_flask",
+    "title": "مكتبة logbrew_flask للغة APL"
+  },
+  {
+    "name": "pymetrix_eviews",
+    "repo": "AmmarBasha2011/apl-pymetrix_eviews",
+    "title": "مكتبة pymetrix_eviews للغة APL"
+  },
+  {
+    "name": "pytest_cov_container",
+    "repo": "AmmarBasha2011/apl-pytest_cov_container",
+    "title": "مكتبة pytest_cov_container للغة APL"
+  },
+  {
+    "name": "seamm_widgets",
+    "repo": "AmmarBasha2011/apl-seamm_widgets",
+    "title": "مكتبة seamm_widgets للغة APL"
+  },
+  {
+    "name": "selenodriver",
+    "repo": "AmmarBasha2011/apl-selenodriver",
+    "title": "مكتبة selenodriver للغة APL"
+  },
+  {
+    "name": "strands_vjepa",
+    "repo": "AmmarBasha2011/apl-strands_vjepa",
+    "title": "مكتبة strands_vjepa للغة APL"
   }
 ]
