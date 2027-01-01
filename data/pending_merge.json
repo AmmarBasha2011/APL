@@ -1,14 +1,30 @@
 {
- "generated_at": "2026-12-31T20:24:50Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2027-01-01T01:50:54Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1504,
-   "name": "SEA_pytorch",
-   "title": "مكتبة SEA_pytorch للغة APL",
-   "repo": "AmmarBasha2011/apl-SEA_pytorch"
+   "name": "bash2yaml",
+   "repo": "AmmarBasha2011/apl-bash2yaml",
+   "title": "مكتبة bash2yaml للغة APL",
+   "row": 1513
+  },
+  {
+   "name": "halo_format",
+   "repo": "AmmarBasha2011/apl-halo_format",
+   "title": "مكتبة halo_format للغة APL",
+   "row": 1514
+  },
+  {
+   "name": "project_init",
+   "repo": "AmmarBasha2011/apl-project_init",
+   "title": "مكتبة project_init للغة APL",
+   "row": 1516
+  },
+  {
+   "name": "spatialflow_mcp",
+   "repo": "AmmarBasha2011/apl-spatialflow_mcp",
+   "title": "مكتبة spatialflow_mcp للغة APL",
+   "row": 1517
   }
- ],
- "closed_from": "2026-12-31T20:10:13Z"
+ ]
 }
