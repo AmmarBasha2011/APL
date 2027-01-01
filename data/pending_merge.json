@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T07:52:18Z",
+ "generated_at": "2027-01-01T07:54:46Z",
  "source": "pypi/flip_rows.py, written in the same commit as the flip",
  "rows": [
   {
@@ -25,6 +25,36 @@
    "repo": "AmmarBasha2011/apl-logbrew_flask",
    "title": "مكتبة logbrew_flask للغة APL",
    "row": 1523
+  },
+  {
+   "name": "pymetrix_eviews",
+   "repo": "AmmarBasha2011/apl-pymetrix_eviews",
+   "title": "مكتبة pymetrix_eviews للغة APL",
+   "row": 1525
+  },
+  {
+   "name": "pytest_cov_container",
+   "repo": "AmmarBasha2011/apl-pytest_cov_container",
+   "title": "مكتبة pytest_cov_container للغة APL",
+   "row": 1526
+  },
+  {
+   "name": "seamm_widgets",
+   "repo": "AmmarBasha2011/apl-seamm_widgets",
+   "title": "مكتبة seamm_widgets للغة APL",
+   "row": 1527
+  },
+  {
+   "name": "selenodriver",
+   "repo": "AmmarBasha2011/apl-selenodriver",
+   "title": "مكتبة selenodriver للغة APL",
+   "row": 1528
+  },
+  {
+   "name": "strands_vjepa",
+   "repo": "AmmarBasha2011/apl-strands_vjepa",
+   "title": "مكتبة strands_vjepa للغة APL",
+   "row": 1529
   }
  ]
 }
