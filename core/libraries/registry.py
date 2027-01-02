@@ -484,6 +484,54 @@ def _short_prefixes(mod, full):
     return found
 
 
+#: كلمات كل مكتبة مسطّبة: الاسم ← مجموعة الكلمات اللي بتعرّفها.
+#:
+#: substitute_all بتتنادى مرة لكل سطر في البرنامج، وكانت بتحمّل كل مكتبة في
+#: المخزن في كل سطر: 7,078 مكتبة × عدد السطور. الفهرس بيتحسب مرة واحدة لكل
+#: عملية، والسطر بيعمل بحث نصّي رخيص قبل ما يحمّل حاجة.
+#:
+#: القاعدة الآمنة: مكتبة كلماتها مش معروفة (فشلت تحمّل، أو بتصدّر دالة
+#: substitute بدل الجداول) بتتحسب دايمًا ومش بتتخطى. التخطي بيحصل بس لمكتبة
+#: كلماتها معروفة ومفيش ولا كلمة منها في النص — والبحث ده substring، يعني
+#: أوسع من المطابقة الحقيقية، فمستحيل يفوت كلمة موجودة.
+_WORD_INDEX = None
+
+
+def _entry_words(entry, mod) -> set:
+    """الكلمات اللي المكتبة بتعرّفها، من جداولها."""
+    words = set()
+    full = entry['name'].upper() + '_'
+    try:
+        prefixes = [full] + _short_prefixes(mod, full)
+    except Exception:
+        return None
+    for prefix in prefixes:
+        try:
+            for _pattern, table, _opens in _vocabulary(mod, prefix):
+                words.update(table.keys())
+        except Exception:
+            return None
+    return words
+
+
+def word_index() -> dict:
+    """{name: set of words} لكل المكتبات، أو None للكلمات المجهولة."""
+    global _WORD_INDEX
+    if _WORD_INDEX is None:
+        index = {}
+        for entry in ENTRIES:
+            try:
+                mod = loaded(entry)
+            except Exception:
+                mod = None
+            if mod is None:
+                index[entry['name']] = None
+                continue
+            index[entry['name']] = _entry_words(entry, mod)
+        _WORD_INDEX = index
+    return _WORD_INDEX
+
+
 def substitute_all(text, user_names):
     """Apply every installed library's Arabic vocabulary.
 
@@ -505,7 +553,17 @@ def substitute_all(text, user_names):
             protected[token] = match.group(0)
             return token
         text = pattern.sub(hide, text)
+    try:
+        _index = word_index()
+    except Exception:
+        _index = None
     for entry in ENTRIES:
+        if _index is not None:
+            words = _index.get(entry['name'])
+            # None يعني كلمات مجهولة: بتتحسب دايمًا. مجموعة فاضية يعني المكتبة
+            # مش بتعرّف كلمات (دالة substitute مثلًا): بتتحسب برضه.
+            if words and not any(w in text for w in words):
+                continue
         mod = loaded(entry)
         if mod is None:
             continue
@@ -519,11 +577,17 @@ def substitute_all(text, user_names):
                     break
         if callable(substitute):
             mod.USER_NAMES = user_names
-            text = substitute(text)
+            # مكتبة بترجّع None معناها إنها مالقيتش حاجة تعملها: النص بيفضل زي
+            # ما هو. قبل الفلتر كان ترتيب المكتبات بيخبّي الحالة دي.
+            _out = substitute(text)
+            if isinstance(_out, str):
+                text = _out
             continue
         for prefix in prefixes:
             if any(True for _ in _vocabulary(mod, prefix)):
-                text = _apply_vocabulary(text, mod, prefix)
+                _out = _apply_vocabulary(text, mod, prefix)
+                if isinstance(_out, str):
+                    text = _out
                 break
     if protected:
         text = _re.sub(r'_APL_BOUND_\d+_', lambda m: protected.get(m.group(0), m.group(0)), text)
