@@ -16,6 +16,12 @@ sys.path.insert(0, str(ROOT))
 from core.apps.playground import share_link  # noqa: E402
 MARKS = re.compile("[\u202a-\u202e]")
 
+#: تاريخ آخر تغيير في نص الدروس (LESSONS) وآخر تغيير في نص فهرس README. بيتكتب
+#: في أول كل ملف مولّد، لأن الملفات دي بتتولّد من هنا: تاريخ الملف هو تاريخ
+#: المحتوى اللي جواه. زوّد التاريخ ده لما تعدّل LESSONS أو نص الفهرس.
+LESSONS_UPDATED = "2026-12-10"
+README_UPDATED = "2026-12-21"
+
 LESSONS = [
  ("أول برنامج", "هنكتب أول برنامج ونشغله. الملف بامتداد .apl وبيتشغل بـ `عمار ملف.apl`.", [
    ("`اطبع` بتعرض أي حاجة على الشاشة:", 'اطبع "أهلا يا عالم"'),
@@ -65,7 +71,7 @@ def render():
     files = {}
     for i, (title, intro, steps) in enumerate(LESSONS, 1):
         nxt = f"\n\nالدرس الجاي: [{LESSONS[i][0]}]({i + 1:02d}.md)" if i < len(LESSONS) else "\n\nخلصت السلسلة. جرّب `عمار تمارين` للتدريب."
-        parts = [f"# الدرس {i}: {title}\n", intro + "\n"]
+        parts = [f"Last updated: {LESSONS_UPDATED}\n", f"# الدرس {i}: {title}\n", intro + "\n"]
         for text, code in steps:
             rc, out, err = run(code, env)
             if rc != 0:
@@ -76,7 +82,7 @@ def render():
                 if link:
                     parts.append(f"[جرّبه في الملعب]({link})\n")
         files[f"{i:02d}.md"] = "\n".join(parts).rstrip("\n") + nxt + "\n"
-    idx = ["# سلسلة دروس APL\n", "تسع دروس قصيرة من أول برنامج لحد الأصناف والمكتبات. كل كود اتشغّل فعلاً والناتج تحته حقيقي.\n"]
+    idx = [f"Last updated: {README_UPDATED}\n", "# سلسلة دروس APL\n", "تسع دروس قصيرة من أول برنامج لحد الأصناف والمكتبات. كل كود اتشغّل فعلاً والناتج تحته حقيقي.\n"]
     idx += [f"{i}. [{t}]({i:02d}.md)" for i, (t, _a, _b) in enumerate(LESSONS, 1)]
     idx += ["", "## الدروس بتتجرّب", "",
             "الأمثلة هنا بتتشغّل وقت التوليد، فالناتج اللي تحت كل مثال هو اللي اللغة",

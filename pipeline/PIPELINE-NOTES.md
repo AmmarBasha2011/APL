@@ -1,4 +1,4 @@
-Last updated: 2026-12-22
+Last updated: 2026-12-30
 
 # Wave 3 pipeline notes (shared by w3d, w3e, w3f)
 

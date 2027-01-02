@@ -1,4 +1,4 @@
-Last updated: 2026-12-29
+Last updated: 2027-01-02
 
 # سيرفر اللغة (LSP)
 
