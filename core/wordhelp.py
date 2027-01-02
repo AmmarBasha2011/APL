@@ -74,7 +74,7 @@ def signature_of(entry, target):
         try:
             obj = importlib.import_module(module_name)
         except Exception:  # noqa: BLE001
-            continue
+            continue  # nosec B112 - بنجرّب أقصر اسم، واللي بيفشل استيراده بيتخطى
         try:
             for piece in rest:
                 obj = getattr(obj, piece)

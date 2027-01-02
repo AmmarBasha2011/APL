@@ -428,7 +428,7 @@ def installed_tables():
             try:
                 mtime = registry.library_path(entry).stat().st_mtime
             except Exception:  # noqa: BLE001 - مكتبة مش مقروءة: بنسيبها
-                continue
+                continue  # nosec B112 - مكتبة مش مقروءة بتتخطى، وجداولها ماتتبنيش
             stamp.append((name, mtime))
             cached = _TABLES.get(name)
             if cached and cached[0] == mtime:

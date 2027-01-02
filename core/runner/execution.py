@@ -95,7 +95,7 @@ def library_word_owner(name):
         try:
             mod = registry.module(entry)
         except Exception:  # noqa: BLE001 - مكتبة مكسورة متوقفش رسالة الخطأ
-            continue
+            continue  # nosec B112 - مكتبة مكسورة تتخطى، ورسالة الخطأ بتطلع وقت الاستخدام
         for attr in dir(mod):
             if not attr.isupper():
                 continue

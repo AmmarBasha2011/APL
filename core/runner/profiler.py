@@ -130,7 +130,7 @@ def measure_memory(compilation, namespace: dict, top: int = 10):
         try:
             size = sys.getsizeof(obj)
         except Exception:
-            continue
+            continue  # nosec B112 - نوع مش بيتقاس حجمه بيتخطى
         objects.append((size, type(obj).__name__, describe(obj), name))
     objects.sort(key=lambda row: row[0], reverse=True)
 
