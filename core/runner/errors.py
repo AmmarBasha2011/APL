@@ -88,6 +88,14 @@ _AR_MESSAGES = (
      "'\\1' مش ممكن نغيّر فيه بالإسناد — النوع ده ثابت، اعمل واحد جديد"),
     ('APL-E056', '^string indices must be integers.*$',
      'فهرس النص لازم يبقى رقم صحيح'),
+    # التحويل بـ`صحيح`/`عشري` بـقيمة مش نص ولا رقم، و`ضم` على حاجة مش قائمة.
+    # بايثون بيكتب اسم الدالة بالإنجليزي جوه الرسالة.
+    ('APL-E057', "^int\\(\\) argument must be a string, a bytes-like object or a real number, not '(.+?)'$",
+     '«صحيح» بياخد نص أو رقم، مش \\1'),
+    ('APL-E058', "^float\\(\\) argument must be a string or a real number, not '(.+?)'$",
+     '«عشري» بياخد نص أو رقم، مش \\1'),
+    ('APL-E059', '^can only join an iterable$',
+     '«ضم» بياخد قائمة من النصوص، مش قيمة واحدة'),
 )
 
 #: Python type names in the Arabic words a beginner knows.
@@ -177,6 +185,9 @@ _CODE_TOPICS = {
     "APL-E054": "ImportError",
     "APL-E055": "TypeError",
     "APL-E056": "TypeError",
+    "APL-E057": "TypeError",
+    "APL-E058": "TypeError",
+    "APL-E059": "TypeError",
     "APL-E101": "SyntaxError",
     "APL-E102": "NameError",
     "APL-E103": "TypeError",
