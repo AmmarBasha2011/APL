@@ -1,12 +1,5 @@
 {
- "generated_at": "2027-01-02T01:59:49Z",
- "source": "pypi/flip_rows.py, written in the same commit as the flip",
- "rows": [
-  {
-   "name": "myrtui",
-   "repo": "AmmarBasha2011/apl-myrtui",
-   "title": "مكتبة myrtui للغة APL",
-   "row": 1480
-  }
- ]
+  "generated_at": "2027-01-02T01:59:49Z",
+  "source": "pypi/flip_rows.py, written in the same commit as the flip",
+  "rows": []
 }
