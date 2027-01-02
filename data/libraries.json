@@ -46477,5 +46477,25 @@
     "name": "purrcept_litellm",
     "repo": "AmmarBasha2011/apl-purrcept_litellm",
     "title": "مكتبة purrcept_litellm للغة APL"
+  },
+  {
+    "name": "prefdiff",
+    "repo": "AmmarBasha2011/apl-prefdiff",
+    "title": "مكتبة prefdiff للغة APL"
+  },
+  {
+    "name": "pyxations",
+    "repo": "AmmarBasha2011/apl-pyxations",
+    "title": "مكتبة pyxations للغة APL"
+  },
+  {
+    "name": "throughline",
+    "repo": "AmmarBasha2011/apl-throughline",
+    "title": "مكتبة throughline للغة APL"
+  },
+  {
+    "name": "websum",
+    "repo": "AmmarBasha2011/apl-websum",
+    "title": "مكتبة websum للغة APL"
   }
 ]
