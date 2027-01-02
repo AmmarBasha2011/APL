@@ -497,7 +497,7 @@ def _short_prefixes(mod, full):
 _WORD_INDEX = None
 
 
-def _entry_words(entry, mod) -> set:
+def _entry_words(entry, mod):
     """الكلمات اللي المكتبة بتعرّفها، من جداولها."""
     words = set()
     full = entry['name'].upper() + '_'
@@ -514,7 +514,7 @@ def _entry_words(entry, mod) -> set:
     return words
 
 
-def word_index() -> dict:
+def word_index():
     """{name: set of words} لكل المكتبات، أو None للكلمات المجهولة."""
     global _WORD_INDEX
     if _WORD_INDEX is None:
