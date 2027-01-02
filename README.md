@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/icons/apl/256.png" alt="APL logo" width="112"></p>
 
-Last updated: 2026-12-30
+Last updated: 2027-01-02
 
 # APL
 

@@ -1,4 +1,4 @@
-Last updated: 2026-12-20
+Last updated: 2026-12-30
 
 # Pyre — محفوظ كتاريخ، مش شغّال
 

@@ -1,4 +1,4 @@
-Last updated: 2026-12-26
+Last updated: 2026-12-30
 
 # Pins في `requires` — كل حد أعلى كتبناه بإيدينا
 
