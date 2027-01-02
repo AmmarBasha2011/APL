@@ -19,6 +19,10 @@
 الصيغة اللي بيتقرا منها: Pyrefly بيطبع في الآخر سطر زي
 
     INFO 491 errors (73 warnings)
+    INFO 502 errors (67 warnings, 17 suppressed)   # لما يبقى فيه قمع
+
+الرقم اللي البوابة بتحرسه هو الأولين. عدد المقموع بيتطبع في سطر الحكم عشان
+القمع يفضل ظاهر، لكنه مش داخل في المقارنة (مفيش سقف ليه لحد الآن).
 
 والسقف في `.github/pyrefly-baseline.json`، وفيه كمان إصدار الأداة اللي اتقاس بيه،
 عشان ترقية Pyrefly تبقى قرار مقصود مش رقم بيتغيّر لوحده.
@@ -27,17 +31,26 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import io
 import json
 import re
 import subprocess
 import sys
+import tokenize
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / ".github" / "pyrefly-baseline.json"
 REQUIREMENTS = ROOT / ".github" / "pyrefly-requirements.txt"
 
-SUMMARY = re.compile(r"INFO\s+(\d+)\s+errors?\s+\((\d+)\s+warnings?\)")
+# Pyrefly بيزوّد «, N suppressed» جوه القوسين لما يبقى فيه قمع بـ
+# تعليق pyrefly ignore. السطر ده كان بيفشل الأداة نفسها (exit 2،
+# «مش لاقي سطر ملخص») قبل ما الصيغة تتظبط، فالقمع كان بيكسر البوابة
+# بدل ما يعدّي منها.
+SUMMARY = re.compile(
+    r"INFO\s+(\d+)\s+errors?\s+\((\d+)\s+warnings?"
+    r"(?:,\s*(\d+)\s+suppressed)?\)"
+)
 
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
@@ -58,8 +71,16 @@ def counts_from(output):
     found = SUMMARY.findall(output)
     if not found:
         return None
-    errors, warnings = found[-1]
+    errors, warnings, _suppressed = found[-1]
     return int(errors), int(warnings)
+
+
+def suppressed_from(output):
+    """عدد الأخطاء المقموعة بتعليق pyrefly ignore في آخر سطر ملخص."""
+    found = SUMMARY.findall(output)
+    if not found:
+        return 0
+    return int(found[-1][2] or 0)
 
 
 def measure():
@@ -86,13 +107,14 @@ def load_baseline():
     return json.loads(BASELINE.read_text(encoding="utf-8"))
 
 
-def save_baseline(errors, warnings, reason=""):
+def save_baseline(errors, warnings, reason="", suppressed=None):
     data = load_baseline()
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=str(ROOT),
                           capture_output=True, text=True).stdout.strip()
     data.update({
         "errors": errors,
         "warnings": warnings,
+        **({"suppressed": suppressed} if suppressed is not None else {}),
         "tool": "pyrefly",
         "tool_version": pinned_version(),
         "measured_at": datetime.date.today().isoformat(),
@@ -101,17 +123,59 @@ def save_baseline(errors, warnings, reason=""):
     if reason:
         data["note"] = reason
     BASELINE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("اتكتب السقف: %d خطأ، %d تحذير (على %s)" % (errors, warnings, head or "HEAD"))
+    print("اتكتب السقف: %d خطأ، %d تحذير، %d مقموع (على %s)"
+          % (errors, warnings, suppressed if suppressed is not None else -1, head or "HEAD"))
 
 
-def compare(errors, warnings, baseline):
-    """قائمة الزيادات اللي تفشل البوابة."""
+def compare(errors, warnings, baseline, suppressed=None, bad_ignores=()):
+    """قائمة الزيادات اللي تفشل البوابة.
+
+    `suppressed` بيعدّ الأخطاء المقموعة بتعليق pyrefly ignore. ليه سقف؟ لأن
+    القمع من غير سقف بيلغي البوابة: تقمع خطأ جديد، الرقم يفضل ثابت، والفحص
+    يعدّي. السقف بيتحرك مع الرقم في الاتجاهين (زي سقف الأخطاء).
+    """
     problems = []
     if errors > baseline["errors"]:
         problems.append("أخطاء الأنواع زادت من %d لـ%d" % (baseline["errors"], errors))
     if warnings > baseline["warnings"]:
         problems.append("التحذيرات زادت من %d لـ%d" % (baseline["warnings"], warnings))
+    if suppressed is not None and "suppressed" in baseline:
+        if suppressed > baseline["suppressed"]:
+            problems.append("المقموع زاد من %d لـ%d" % (baseline["suppressed"], suppressed))
+    for where in bad_ignores:
+        problems.append("قمع على سطر مش استيراد PySide6: %s" % where)
     return problems
+
+
+# القمع مسموح على سطر استيراد PySide6 بس: PySide6 مش منزّل في مهمة الفحص،
+# فاستيراده مش قابل للحل هناك. أي قمع على سطر تاني = خطأ في البوابة.
+IGNORE_MARK = re.compile(r"pyrefly:\s*ignore")
+IGNORE_ALLOWED = re.compile(r"^\s*(?:from|import)\s+PySide6\b.*#\s*pyrefly:\s*ignore\[missing-import\]")
+
+
+def bad_ignores(root=None):
+    """سطور فيها قمع ومش استيراد PySide6، في صيغة `مسار:سطر`."""
+    root = Path(root or ROOT)
+    found = []
+    for path in sorted(root.rglob("*.py")):
+        rel = path.relative_to(root)
+        if rel.parts and rel.parts[0] in (".git", "frozen"):
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+            lines = text.splitlines()
+            tokens = list(tokenize.generate_tokens(io.StringIO(text).readline))
+        except (OSError, UnicodeDecodeError, tokenize.TokenError, IndentationError):
+            continue
+        # تعليقات بس: العلامة ممكن تتكتب جوه دوكسترينج أو نص في اختبار، وده مش قمع.
+        for token in tokens:
+            if token.type != tokenize.COMMENT or not IGNORE_MARK.search(token.string):
+                continue
+            number = token.start[0]
+            line = lines[number - 1] if number <= len(lines) else ""
+            if not IGNORE_ALLOWED.match(line):
+                found.append("%s:%d" % (rel.as_posix(), number))
+    return found
 
 
 def main(argv=None):
@@ -132,19 +196,22 @@ def main(argv=None):
             print("مفيش سطر ملخص في اللي جاي على الأنبوب.")
             return 2
         errors, warnings = counts
+        suppressed = suppressed_from(saved)
     else:
-        errors, warnings, _ = measure()
+        errors, warnings, output = measure()
+        suppressed = suppressed_from(output)
     baseline = load_baseline()
-    print("Pyrefly: %d خطأ، %d تحذير. السقف: %d خطأ، %d تحذير."
-          % (errors, warnings, baseline["errors"], baseline["warnings"]))
+    print("Pyrefly: %d خطأ، %d تحذير، %d مقموع. السقف: %d خطأ، %d تحذير."
+          % (errors, warnings, suppressed, baseline["errors"], baseline["warnings"]))
 
     if args.update:
-        save_baseline(errors, warnings, args.reason)
+        save_baseline(errors, warnings, args.reason, suppressed)
         return 0
     if args.print_only:
         return 0
 
-    problems = compare(errors, warnings, baseline)
+    ignores = bad_ignores()
+    problems = compare(errors, warnings, baseline, suppressed, ignores)
     if problems:
         for line in problems:
             print("::error::" + line)

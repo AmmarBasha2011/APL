@@ -1,0 +1,4 @@
+# واجهات Qt: أول اعتمادية خارجية للبرنامج (قرار عمار، 29 ديسمبر 2026).
+# PySide6-Essentials فيه QtCore/QtGui/QtWidgets اللي بنحتاجها، من غير الوحدات
+# الإضافية (3D/Charts/Multimedia) اللي بتضاعف الحجم بلا استخدام.
+PySide6-Essentials==6.12.1
