@@ -1,32 +1,12 @@
 {
- "generated_at": "2027-01-02T01:59:46Z",
- "source": "pypi/close_merge.py, after verifying every row landed",
- "rows": [],
- "closed": [
+ "generated_at": "2027-01-02T01:59:49Z",
+ "source": "pypi/flip_rows.py, written in the same commit as the flip",
+ "rows": [
   {
-   "row": 1550,
-   "name": "prefdiff",
-   "title": "مكتبة prefdiff للغة APL",
-   "repo": "AmmarBasha2011/apl-prefdiff"
-  },
-  {
-   "row": 1551,
-   "name": "pyxations",
-   "title": "مكتبة pyxations للغة APL",
-   "repo": "AmmarBasha2011/apl-pyxations"
-  },
-  {
-   "row": 1552,
-   "name": "throughline",
-   "title": "مكتبة throughline للغة APL",
-   "repo": "AmmarBasha2011/apl-throughline"
-  },
-  {
-   "row": 1553,
-   "name": "websum",
-   "title": "مكتبة websum للغة APL",
-   "repo": "AmmarBasha2011/apl-websum"
+   "name": "myrtui",
+   "repo": "AmmarBasha2011/apl-myrtui",
+   "title": "مكتبة myrtui للغة APL",
+   "row": 1480
   }
- ],
- "closed_from": "2027-01-02T01:48:40Z"
+ ]
 }
