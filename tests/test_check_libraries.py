@@ -288,6 +288,25 @@ check("with only known clashes nothing is new", tool.apply_known({"flask": ["خ�
 known_file = json.loads((ROOT / "tools" / "known_clashes.json").read_text(encoding="utf-8"))
 check("known_clashes.json no longer lists the four renamed words", not ({"حاول", "أخيرا", "دالة", "ليس"} & {w for ws in known_file.values() for w in ws}))
 
+# 13. لاحقة تقنية لاتينية معروفة بعد كلمة عربية مسموحة: اللغة نفسها بتسمّي
+# «اقرأ_json» و«اكتب_csv»، فالكلمة دي عربية مش لاتينية. أي لاحقة تانية بتفضل تحذير.
+check("a known tech suffix passes", tool.is_arabic_word("اكتب_csv") and tool.is_arabic_word("رد_json")
+      and tool.is_arabic_word("رد_html"), [w for w in ("اكتب_csv", "رد_json", "رد_html") if not tool.is_arabic_word(w)])
+check("a plain arabic word still passes", tool.is_arabic_word("نزّل_ملف"))
+check("an unknown latin suffix still warns", not tool.is_arabic_word("ارسل_mail"))
+check("a word starting with latin is still not arabic", not tool.is_arabic_word("write_csv"))
+check("a latin segment in the middle still warns", not tool.is_arabic_word("رد_json_سريع"))
+errors, warnings, _facts = with_files(
+    [{"name": "demo", "repo": "AmmarBasha2011/apl-demo", "title": "مكتبة تجريبية"}],
+    {"اكتب_csv": "demo", "رد_json": "demo"})
+check("a word map with a known tech suffix carries no warning",
+      not any("مش عربية" in w for w in warnings), warnings)
+errors, warnings, _facts = with_files(
+    [{"name": "demo", "repo": "AmmarBasha2011/apl-demo", "title": "مكتبة تجريبية"}],
+    {"ارسل_mail": "demo"})
+check("a word map with an unknown latin suffix still warns",
+      any("مش عربية" in w for w in warnings), warnings)
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} فشل: " + ", ".join(FAILURES))

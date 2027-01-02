@@ -35,6 +35,21 @@ WORDS = ROOT / "data" / "library_words.json"
 SOURCES = ROOT / "data" / "library_word_sources.json"
 ARABIC_WORD = re.compile(r"^[\u0600-\u06FF][\u0600-\u06FF\s_0-9]*$")
 HAS_ARABIC = re.compile(r"[\u0600-\u06FF]")
+#: لاحقة تقنية لاتينية مسموحة في آخر كلمة عربية. اللغة نفسها بتسمّي «اقرأ_json»
+#: و«اكتب_json» و«اقرأ_csv» و«اكتب_csv» (docs/language.md)، فالكلمة اللي بتبدأ
+#: عربي وتنتهي بواحدة من دول كلمة عربية مش لاتينية. القايمة مقفولة بالقصد: أي
+#: لاحقة تانية بتفضل تحذير، عشان القاعدة ماتبقاش باب مفتوح.
+TECH_SUFFIXES = frozenset({"json", "csv", "html", "xml", "sql", "pdf"})
+
+
+def is_arabic_word(word: str) -> bool:
+    """كلمة عربية، بلاحقة تقنية لاتينية معروفة أو من غيرها."""
+    if not isinstance(word, str) or not word:
+        return False
+    if ARABIC_WORD.match(word):
+        return True
+    head, sep, tail = word.rpartition("_")
+    return bool(sep) and tail.lower() in TECH_SUFFIXES and bool(ARABIC_WORD.match(head))
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 REPO = re.compile(r"^[A-Za-z0-9_.-]+/apl-[A-Za-z0-9_.-]+$")
 #: الأسماء الجديدة بتحكمها نفس شروط المثبّت (core/cli.py: _valid_library_name)،
@@ -313,7 +328,7 @@ def check(quiet=False, base=None, strict=True):
             continue
         if library not in names:
             unknown.setdefault(library, []).append(word)
-        if not ARABIC_WORD.match(word):
+        if not is_arabic_word(word):
             non_arabic.append(word)
     for library, owned in sorted(unknown.items()):
         errors.append(f"خريطة الكلمات بتشاور على مكتبة مش في الكتالوج: {library} ({len(owned)} كلمة)")
